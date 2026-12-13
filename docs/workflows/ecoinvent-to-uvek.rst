@@ -18035,12 +18035,24 @@ heater. The link leaves separate manufacturing and end-of-life
 accounting unchanged. It is limited to this powerplant.
 `GENESIS medium-term GT-bat Base, PP1. processes <https://zenodo.org/records/8250228>`_.
 
-Both powerplants also use a generic carbon-fibre composite input for nacelle
-and propeller manufacture. Keep it outside the battery-pack and airframe
-composite approvals: those use different targets, and the powerplant
-workbooks do not establish the fibre architecture, resin system or forming
-route, or whether the separate utilities already cover forming. Verify the
-component material and processing before choosing either existing helper.
+The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
+and 4291) reuse the scoped nacelle and propeller material supply below.
+The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
+respectively. Following the individual propeller and nacelle purchases
+through the assembled workbooks reproduces those totals. The nacelle
+share ranges from 69.65% to 82.69%. Reusing the common 72.32% nacelle
+scenario changes the material supply score by at most 4.33% compared
+with the four individually weighted versions across 16 EF 3.1 indicators.
+
+Two foreground issues remain. The 2030 conventional assembly records
+66.77 kg of composite scrap for a 50.0775 kg purchase per propeller.
+Its smaller steel scrap entry appears to have been transposed with
+the composite entry. The 2040 gas turbine hybrid assembly also gives
+different propeller masses from the engineering workbook. The supplier
+approval follows the archived purchases and leaves both source
+inventory questions open.
+`GENESIS assembled powerplant workbooks, conventional and 2040 hybrid designs <https://doi.org/10.5281/zenodo.8250228>`_,
+`GENESIS engineering workbooks, powerplant Tables A1.2, C1, C2 and E1 <https://doi.org/10.5281/zenodo.8155003>`_.
 
 The two 2050 fuel-cell hybrid powerplants (4299 and 4313) combine the
 same 155.27 kg for the propellers and 405.65 kg for the electric-motor

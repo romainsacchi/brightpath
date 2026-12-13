@@ -258,15 +258,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "the scope of the foam core and overlap with the separate manufacturing utilities need confirmation."
     ),
     **dict.fromkeys(
-        (("bp-03942baa1554f280", rid) for rid in (4268, 4291)),
-        "The archived powerplant records assign this composite input to nacelle and propeller manufacture. "
-        "The battery-pack recipe is injection-moulded carbon fibre in nylon; the prior propeller review identifies "
-        "a braided laminate and resin-transfer route. The airframe prepreg helper ends before part forming. "
-        "These workbooks do not establish fibre architecture, resin system, forming route or overlap with the "
-        "separate manufacturing utilities. Keep the uses outside both approvals until the powerplant workbooks "
-        "resolve those details.",
-    ),
-    **dict.fromkeys(
         (("bp-3f469d7044efc437", rid) for rid in (4302, 4315)),
         "The GENESIS pump workbooks specify epoxy paint by purchased mass and use a liquid-paint proxy. The "
         "cabin approval covers aqueous alkyd. The native epoxy-polyester powder has a dry reference. Confirm "

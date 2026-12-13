@@ -969,9 +969,6 @@ def test_genesis_powerplant_composite_does_not_reuse_pack_or_airframe_targets():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
-    reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, 4268)]
-    assert "nacelle and propeller manufacture" in reason
-    assert "fibre architecture, resin system, forming route" in reason
     assert decision["confidence"] == "medium"
     assert {scope["recipe_id"] for scope in audit.reviewed_recipe_alternatives(decision)} == {
         "clic-genesis-airframe-carbon-epoxy-prepreg",
@@ -984,21 +981,19 @@ def test_genesis_powerplant_composite_does_not_reuse_pack_or_airframe_targets():
     ]
     owners = (
         (
-            4268,
             "050092cf6b7fec5e197342f0aba59e9a",
             "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
             "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+            331.083,
         ),
         (
-            4291,
             "0e3443feef3b33c892828488ddfb566c",
             "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
             "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+            324.83685,
         ),
     )
-    for owner_id, code, name, product in owners:
-        reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, owner_id)]
-        assert "fibre architecture, resin system, forming route" in reason
+    for code, name, product, amount in owners:
         owner = {
             "code": code,
             "name": name,
@@ -1006,11 +1001,24 @@ def test_genesis_powerplant_composite_does_not_reuse_pack_or_airframe_targets():
             "location": "RER",
             "unit": "unit",
         }
-        # Synthetic positive marker only; no archived composite quantity is included.
-        exchange = {**mapping["source"], "type": "technosphere", "amount": 1}
+        exchange = {
+            **mapping["source"],
+            "type": "technosphere",
+            "amount": amount,
+            "comment": "Input to nacelle manufacture and propellers manufacture.",
+        }
         owner["exchanges"] = [exchange]
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=owner, exchange=exchange
+        ) == ("keep", rule_id)
+        scope = audit.recipe_alternative_for_owner(
+            decision, audit._reviewed_owner(owner), exchange=exchange, exchanges=owner["exchanges"]
+        )
+        assert scope["recipe_id"] == "clic-genesis-2050-powerplant-composite-material-supply"
+        unrelated_exchange = {**exchange, "amount": 1}
+        owner["exchanges"] = [unrelated_exchange]
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=unrelated_exchange
         ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
