@@ -27973,6 +27973,24 @@ landfill or measured residue composition.
 `Non-ferrous foundry waste management guidance, Table 8 <https://www.sepa.org.uk/media/90839/ippc_sg4_guidance_for_a2_activities_in_the_nonferrous_metals_sector.pdf#page=48>`_,
 `Taishet waste-site register, entry 38-00266-З-00293-300622 <https://bazanpa.ru/rosprirodnadzor-prikaz-n293-ot30062022-h5680165/>`_.
 
+Three European aluminium inventories report segregated refractory
+for external recycling. BrightPath preserves 3.151 g per kilogram of
+anode paste (4346), 0.0581 g per kilogram of liquid aluminium (4347),
+and 0.144 g per kilogram of cast ingot (4348). They share one
+medium-confidence mechanical recycling model with European electricity.
+It covers collection, controlled crushing and screening, and treatment
+of ordinary mineral fines. The reference study attributes fines to
+15% of its original mixed intake after removing 40% at sorting. On the
+already segregated mass reported here, that corresponds to a 25% fines
+scenario. The model uses 50 km for incoming collection and 30 km
+for fines hauled to landfill. The actual receiver and waste
+composition remain unverified. Separate landfill exchanges and
+refractory spent pot lining retain their own review decisions.
+`IAI European survey, cells G79, I79 and K79 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR4 rows 50, 94 and 139 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`European non-ferrous metals reference, refractory waste recovery <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_ and
+`CESAREF, mechanical recycling and residue scenario <https://www.cesaref.eu/wp-content/uploads/sites/23/2025/09/D1.3-LCA-of-recycling-processes-of-refract-mat-with-eco-design-recommendations-v1.4.pdf#page=11>`_.
+
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
 perlite, German light clay brick, native passive electronic components

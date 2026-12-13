@@ -4978,18 +4978,17 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4346,
             6547,
-            [10, 14, 15, 16, 17],
-            ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [14, 15, 16, 17],
+            ["scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
         (
             4347,
             6548,
-            [6, 9, 10, 11, 14, 16, 17],
+            [6, 9, 10, 14, 16, 17],
             [
                 "cathode carbon",
                 "carbon fraction",
                 "refractory fraction",
-                "IAI row 79",
                 "waste alumina from electrolysis",
                 "scrubber sludge",
                 "IAI row 93",
@@ -7435,6 +7434,24 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-roe-anode-refractory-external-recycling",
             -0.0001551472782719414,
             -0.0000775736391359707,
+        ),
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-europe-aluminium-refractory-recycling",
+            -0.003151442763676094,
+            -0.001380318987964864,
+        ),
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-europe-aluminium-refractory-recycling",
+            -0.00005811785831638383,
+            -0.000465748621661346,
+        ),
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-europe-aluminium-refractory-recycling",
+            -0.000144363759216037,
+            -0.000388777219008382,
         ),
         (
             "bp-6a25c2f421b746dc",
