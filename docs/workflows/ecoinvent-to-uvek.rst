@@ -21250,21 +21250,28 @@ The borate purchase is about 75 kg per kg of gold. Cano's thesis
 identifies borax for casting. In 2016 Colombia imported about 8,210
 tonnes of hydrated borax, mainly from the US and Turkey, and 16.5 tonnes
 of anhydrous borax. The comparison supports a hydrated borax supply
-scenario while leaving the mine's grade and origin unverified.
+scenario while leaving the mine's grade and origin unverified. Eti Maden
+specifies its pentahydrate as a slag-forming flux for nonferrous metals.
 
 The native US sodium borates inventory covers extraction and crushing.
 Adding freight alone would still leave out refining of the casting flux.
 The separate native anhydrous powder has a different product basis.
 The Turkish Court of Accounts reports 1.66 kg of steam, 0.09133 kWh of
-electricity and about 2.64 kg of crushed ore per kg of pentahydrate at
-Kırka Penta-I in 2016. The line takes crushed ore directly, so adding
+electricity, 5.46 g of soda, 0.48 g of flocculant and about 2.64 kg
+of crushed ore per kg of pentahydrate at Kırka Penta-I in 2016.
+At the archived dose, that is about 125 kg of steam and 6.85 kWh per
+kg of gold in a Kırka Penta-I supply scenario. Kırka generated electricity
+equal to 91% of site consumption in 2016, so grid power alone would
+misrepresent this case. The line takes crushed ore directly, so adding
 concentration as a separate stage would count processing twice.
 A published inventory models a different route through concentrate and
 reports 5 kg of steam per kg of pentahydrate. Its table and supporting
 calculation disagree on the ore required per kg of concentrate. The
-reports still give no line-specific fresh-water balance. The audit and
-Premise keep the exchange open pending a defensible model for refining
-and delivery.
+Court of Accounts records 63% condensate return for the shared steam
+system excluding Penta-V and documents the return of settled pond
+water to the Penta plants. The Penta-I figures leave fresh-water intake
+and releases from residue handling unquantified. BrightPath keeps the
+exchange open pending a defensible model for refining and delivery.
 `RAWCLIC alluvial gold workbook, PR9 reagent and casting rows <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Cano, thesis section 1.3.3 and Table 1-2 <https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0>`_,
@@ -21274,6 +21281,8 @@ and delivery.
 `Türkbay et al., Table S2 and calculations g–k <https://www.mdpi.com/article/10.3390/su14031787/s1>`_,
 `Turkish Court of Accounts, 2016 Eti Maden report, Table 24 <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122>`_,
 `Turkish Court of Accounts, Kırka shared water and steam system <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=138>`_,
+`Turkish Court of Accounts, Table 29 and Kırka waste ponds <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=141>`_,
+`Eti Maden, Etibor-48 applications in nonferrous metallurgy <https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2>`_,
 `KFN, dry ground calcium carbonate technical data <https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf>`_.
 
 The study uses propane for drying and ferrous-mineral separation. Its
@@ -23457,9 +23466,17 @@ change the reported mass balance. The operator distinguishes chemical
 industrial treatment and sludge dewatering from domestic wastewater
 treatment. Keep the three exchanges blocked until their basis and
 receiving industrial treatment can be matched.
+At Kırka, the 2016 audit describes settled pond water pumped back to
+the Penta plants. A separate operator tender describes conveyors,
+truck haul and placement of solid residues from all five Penta plants
+at an onsite dump slope. The two accounts identify distinct routes.
+They leave the allocation of the archived wet mass and any releases
+to the environment unresolved.
 `Türkbay et al., supplementary calculation notes f and m–o <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`_,
 `RAWCLIC boron workbook, PR1 row 40, PR2 rows 39–40 and PR3 rows 13–14 <https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx>`_,
-`Eti Maden sustainability report, wastewater treatment <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43>`_.
+`Eti Maden sustainability report, wastewater treatment <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43>`_,
+`Turkish Court of Accounts, 2016, Penta process-water reuse <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142>`_,
+`Eti Maden solid waste haulage tender, sections 1.3 and 1.3.1 <https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3>`_.
 
 The exact RoW inert waste market also used by these records now has a
 documented mapping rejection. It sends all accepted waste to a

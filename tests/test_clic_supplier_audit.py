@@ -5153,7 +5153,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11], ["dross recycling"]),
-        (4406, 6607, [4, 5], ["This is not domestic sewage", "boron-bearing residues"]),
+        (4406, 6607, [4, 5], ["pumping water back to the Penta plants", "boron-bearing residues"]),
         (4409, 6610, [4, 5], ["boron-bearing residues", "modelled liquid unexplained"]),
         (
             4447,
@@ -5211,7 +5211,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             4537,
             6738,
             [5, 9, 10],
-            ["organic load carried by domestic wastewater", "wastewater-treatment coagulant", "ore-to-concentrate"],
+            ["organic load carried by domestic wastewater", "wastewater-treatment coagulant", "91% of site consumption"],
         ),
         (4541, 6742, [10], ["Confirm the exact stage"]),
         (4925, 7126, [10], ["Confirm the exact stage"]),

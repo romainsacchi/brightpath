@@ -9937,7 +9937,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing, and the separate native anhydrous powder represents a different grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The Kırka plant audit gives measured pentahydrate steam and electricity but no line-specific fresh-water balance. Add grade-appropriate refining and delivered freight before approving this exact purchase.",
+      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing, and the separate native anhydrous powder represents a different grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. Eti Maden confirms its pentahydrate is sold as a nonferrous casting flux. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The 2016 Kırka Penta-I audit instead gives 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Kırka generated electricity equal to 91% of site consumption and pumped settled pond water back to the Penta plants. The plant figures leave fresh-water intake, the handling and releases of the boron-bearing residues, and delivered freight unresolved.",
       "links": [
         {
           "consumer_id": 4537,
@@ -9967,7 +9967,10 @@
         "https://db.ecoinvent.org/reports/08_Chemicals.pdf (section 16.4 and Figure 16.1, mining and crushing boundary for the legacy sodium borates model)",
         "https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284019 (Colombian imports of non-anhydrous borax by origin)",
         "https://www.mdpi.com/article/10.3390/su14031787/s1 (Türkbay et al., Table S2 and calculations g–k, grade-specific refining and conflicting concentration basis)",
-        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122 (Court of Accounts, Table 24, Kırka Penta-I input and output measurements)"
+        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122 (Court of Accounts, Table 24, Kırka Penta-I input and output measurements)",
+        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=141 (Court of Accounts, Table 29, Kırka electricity production and consumption)",
+        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142 (Court of Accounts, Kırka waste ponds and Penta process-water reuse)",
+        "https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2 (Eti Maden, pentahydrate uses in nonferrous metallurgy)"
       ]
     },
     {
@@ -11444,7 +11447,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.001950416088765604,
-      "basis": "The study reports 1.40625 kg of wet refining sludge per kilogram of borax pentahydrate and assumes 40% solids. The archived cubic metres imply 721 kg/m³ using the whole wet mass, not just the 0.5625 kg of mineral solids. The archived unit conversion does not establish the density or physical fate of the mineral sludge. This is not domestic sewage. Verify the source basis and industrial treatment boundary before mapping; preserve this row and the separate mineral waste.",
+      "basis": "The study reports 1.40625 kg of wet refining sludge per kilogram of borax pentahydrate and assumes 40% solids. The archived cubic metres imply 721 kg/m³ using the whole wet mass, not just the 0.5625 kg of mineral solids. Court of Accounts records show settling in shared Kırka ponds and pumping water back to the Penta plants. The operator's tender describes a separate conveyor and truck route for solids from those plants to an onsite dump slope. The sources leave the split of the archived wet mass between these routes and the release rates unresolved. Verify the quantity and receiving treatment before mapping this row or the separate mineral waste.",
       "links": [
         {
           "consumer_id": 4406,
@@ -11467,6 +11470,8 @@
       "evidence": [
         "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Türkbay et al. supporting inventory, note m–n)",
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 39)",
+        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142 (Court of Accounts, Kırka waste ponds and Penta process-water reuse)",
+        "https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3 (Eti Maden tender, sections 1.3 and 1.3.1, separate handling of solid waste from all five Penta plants)",
         "https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43 (distinguishes chemical industrial treatment and domestic wastewater)",
         "https://polen.itu.edu.tr/entities/publication/7f9068ef-ccd4-4a8d-9785-39cdb860740d/full (Kırka concentrator and boron-derivatives tailings ponds)"
       ]
