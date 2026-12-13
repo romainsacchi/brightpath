@@ -18044,21 +18044,29 @@ component material and processing before choosing either existing helper.
 
 The two 2050 fuel-cell hybrid powerplants (4299 and 4313) combine the
 same 155.27 kg for the propellers and 405.65 kg for the electric-motor
-nacelles in one archived purchase. The propeller worksheet uses this
-material for the composite part of its ASC-II proxy. The nacelle worksheet
-models carbon-fibre composite separately from the aluminium. Both
-worksheets already account for composite scrap and factory utilities.
-Commercial nacelles use carbon-epoxy prepreg, which supports evaluating
-the existing prepreg helper for the nacelle share. Hartzell describes
-an infused blade with carbon and aramid reinforcement and a foam core.
-The combined exchange remains outside the helper approval while the
-propeller material balance and the processing boundary are unresolved.
-The storage-system exchange is a different purchase, supported by
-its own engineering bill of materials.
+nacelles in one archived purchase. The assembled workbook records
+10.35 kg of retained composite and 41.40 kg of retained steel per propeller.
+Together they match the 51.76 kg subtotal labelled composite in the
+earlier engineering workbook, with the same gross-to-net ratio. The
+nacelle composite matches the engineering workbook directly.
+
+One medium-confidence helper supplies the exact combined purchases.
+It uses carbon-epoxy prepreg for the nacelle share and dry carbon
+reinforcement, epoxy and a rigid foam core for the propeller share.
+The 16.7% core fraction in the propeller share is a scenario based on a
+published blade comparison. That study uses a different foam and does
+not measure the Hartzell blade. Carbon fibre approximates the combined
+reinforcement, including the blade's unquantified aramid content. The
+proxy keeps the original metal purchases, part-manufacturing utilities
+and composite scrap treatment. Doubling the assumed core fraction in
+the screened material supply lowers its climate result from 41.6 to
+40.0 kg CO2-equivalent per kg of combined composite. Both the storage
+system and airframe tooling purchases have their own review scopes.
 `GENESIS 2050 assembled workbooks, PP processes rows 14–15, 78–93 and 111–124 <https://doi.org/10.5281/zenodo.8250228>`_,
 `GENESIS engineering workbooks, Tables C2 and E1 <https://doi.org/10.5281/zenodo.8155003>`_,
-`Hexcel, engines and nacelles <https://www.hexcel.com/industries/commercial-aerospace/>`_,
-`Hartzell, propeller materials and manufacturing <https://hartzellprop.com/composite-propellers-why-make-the-switch/>`_.
+`Hexcel, nacelle prepreg <https://www.hexcel.com/wp-content/uploads/2026/01/HexcelinAerospace-1.pdf#page=3>`_,
+`Hartzell, propeller materials and manufacturing <https://hartzellprop.com/composite-propellers-why-make-the-switch/>`_,
+`Zhang et al., foam-core and hollow blade mass, Table 1 <https://doi.org/10.3390/engproc2026133048>`_.
 
 Eight GENESIS inventories use bottle-grade PET granulate as a material
 proxy in laminated busbars and fuel-cell subgaskets. The positive

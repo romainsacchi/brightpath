@@ -7880,14 +7880,19 @@ def test_taranto_coking_coal_uses_one_delivered_supply_after_version_migration()
 def test_airframes_and_tanks_share_prepreg_and_battery_packs_use_moulded_composite():
     rule_id = "bp-03942baa1554f280"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (prepreg,) = uvek_quality.reviewed_recipe_alternatives(decision)
-    assert len(prepreg["foregrounds"]) == 8
-    assert sum("cryogenic insulated liquid hydrogen storage" in s["identity"][0] for s in prepreg["foregrounds"]) == 2
-    assert any("compressed hydrogen insulated storage" in s["identity"][0] for s in prepreg["foregrounds"])
+    (prepreg,) = [
+        scope
+        for scope in uvek_quality.reviewed_recipe_alternatives(decision)
+        if scope["recipe_id"] == "clic-genesis-airframe-carbon-epoxy-prepreg"
+    ]
+    unique_buyers = {tuple(scope["identity"]): scope for scope in prepreg["foregrounds"]}
+    assert len(unique_buyers) == 8
+    assert sum("cryogenic insulated liquid hydrogen storage" in identity[0] for identity in unique_buyers) == 2
+    assert any("compressed hydrogen insulated storage" in identity[0] for identity in unique_buyers)
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2}
     fields = ("name", "reference product", "location", "unit")
     datasets = []
-    for scope in (*prepreg["foregrounds"], decision["foregrounds"][0]):
+    for scope in (*unique_buyers.values(), decision["foregrounds"][0]):
         identity = dict(zip(fields, scope["identity"], strict=True))
         datasets.append(
             {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
@@ -15937,7 +15942,7 @@ def test_stationary_battery_cable_preserves_mass_on_the_native_length_basis(scop
 def test_battery_pack_carbon_composite_keeps_mass_and_scopes_the_helper(scope_index):
     rule_id = "bp-03942baa1554f280"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    assert len(decision["foregrounds"]) == 5
+    assert len({tuple(scope["identity"]) for scope in decision["foregrounds"]}) == 5
     owner = decision["foregrounds"][scope_index]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))

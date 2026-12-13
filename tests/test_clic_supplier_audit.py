@@ -973,7 +973,10 @@ def test_genesis_powerplant_composite_does_not_reuse_pack_or_airframe_targets():
     assert "nacelle and propeller manufacture" in reason
     assert "fibre architecture, resin system, forming route" in reason
     assert decision["confidence"] == "medium"
-    assert decision["recipe_alternative"]["recipe_id"] == "clic-genesis-airframe-carbon-epoxy-prepreg"
+    assert {scope["recipe_id"] for scope in audit.reviewed_recipe_alternatives(decision)} == {
+        "clic-genesis-airframe-carbon-epoxy-prepreg",
+        "clic-genesis-2050-powerplant-composite-material-supply",
+    }
 
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[
