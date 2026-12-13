@@ -19629,22 +19629,33 @@ filtration water to a tailings pond for settling and reuse. The
 workbook gives no receiving route for its 1.44 litres or any split
 between water reused on site and water sent for treatment.
 
-The other 4.60 litres per kilogram come from the combined slag
-smelting, chlorination and refining stage. The Pangang sponge plant
-report documents recovery of dilute hydrochloric acid and separate
-salt-water recovery. It also sends other streams through on-site
-neutralisation and settling before treatment at the industrial park.
-The report lists 331,183 cubic metres per year generated at the
-plant and 289,560 sent to the park. This difference includes the
-separate recovery routes. Two acceptance-monitoring days recorded
-22.4 and 26.3 litres sent out per kilogram of sponge for the whole
-site. Neither figure has the same boundary as the 4.60-litre row.
-The workbook does not say which streams that row covers or whether
-it starts before or after pretreatment. Keep both wastewater links
-open and preserve their separate volumes.
+The other row is 4.60 litres per kilogram in the archived workbook.
+Gao et al.'s Table 2 reports the matching figure as 4.60 kilograms
+of spent alkali liquor per kilogram of sponge. It lists the mine's
+wastewater and the hydrochloric acid coproduct separately. The
+workbook's conversion to litres implies a density of 1.00 kg/L.
+The published study gives neither the liquor density nor its
+composition and receiving treatment.
+
+The Pangang sponge plant assessment gives an independent comparison
+for this type of liquor. Its planned gas-scrubbing stream has a
+density of 1.265 kg/L, with 9.65% sodium hypochlorite and 7.63%
+sodium chloride by mass. At that density, the original 4.60 kg would
+occupy about 3.64 litres. Pangang projects about 1.48 litres of this
+stream per kg of sponge at the design capacity of its expansion.
+The treatment route recovers salts for reuse and is separate from
+the site's general wastewater treatment. Two acceptance-monitoring
+days measured total outflow to the industrial park of 22.4 and
+26.3 litres per kg of sponge. That outflow has a different boundary
+from the spent liquor. The Pangang composition and density illustrate
+what a helper would need to represent. The properties and treatment
+of Gao's stream remain unverified. Both archived wastewater links
+stay open.
 `RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 15, 18 and 62 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Gao et al., Table 2, mine wastewater, spent alkali liquor and acid coproduct <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
 `Haohong ilmenite flotation assessment, wastewater routes <https://30542777.s21i.faiusr.com/61/ABUIABA9GAAgie3SwwYo4O3AwwE.pdf#page=87>`_,
 `Pangang titanium sponge assessment, Figure 2.7-3 and Table 2.7-3 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=121>`_,
+`Pangang expansion assessment, section 3.5.2 and stream W8-2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=230>`_,
 `Pangang acceptance monitoring, section 2.8.2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=140>`_.
 
 The two Chinese pigment inventories, the magnesium chloride inventory
@@ -19940,6 +19951,22 @@ of pigment, compared with 0.026 kg for the native municipal treatment
 alone. These scenarios exclude process power, treatment residues and
 releases. Neither can support a supplier approval until the original
 water and residue boundaries are confirmed.
+
+For the chloride route, the Chinese survey's 20–35 litres of design
+capacity per kilogram of pigment includes sites treating polluted
+wastewater. This range spans the archived 24.6-litre volume, so volume
+alone cannot identify clean water. At the surveyed plant's raw brine
+strength, that full volume would contain 1.97–2.95 kg of chloride per
+kg of pigment. The workbook shows 0.229 kg of make-up chlorine and
+0.0075 kg of sodium chloride brine. Even treating the entire brine
+mass as chloride leaves less than one eighth of the chlorine needed
+to support that high-brine scenario. At steady operation, internal
+chlorine recycle cannot fill a gap in net inputs. Applying that
+influent to the whole row would require a substantial unrecorded
+source of chlorine. The split between saline wastewater, other
+process water and utility water remains unknown, as does the
+treatment stage of the recorded volume.
+`China Ministry of Ecology and Environment, titanium dioxide wastewater guidance development report, Tables 5-5 and 5-7 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=15>`_.
 `RAWCLIC titanium workbook, PR1 row 33 and PR2 row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Ningbo Xinfu environmental assessment, sections 3.4, 3.10.2 and 3.12 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3428/site/attach/0/244ba378913240baabcb88fc9788d8c6.pdf#page=153>`_,
 `Chinese Ministry of Ecology and Environment, technical study, sections 5.3–5.4 and Tables 5-6 and 5-7 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=14>`_.
