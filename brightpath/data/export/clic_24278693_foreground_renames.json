@@ -16173,41 +16173,6 @@
     },
     {
       "archived_identity": [
-        "market for carbon fibre reinforced plastic, injection moulded",
-        "carbon fibre reinforced plastic, injection moulded",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 3277.461296233577,
-      "basis": "The assembled Airframe workbook exactly reconciles this purchase as 3007.202169025577 kg of structural carbon-fibre composite and 270.259127208 kg of carbon-fibre mould material attributed to biofibre manufacture. The existing structural prepreg helper is a candidate for the structural portion only. It does not include manufacture of the reusable mould. Use the assembled workbook for the mass split, preserve the already attributed tool mass, and do not double-count the separately listed pattern board or part-manufacturing electricity. The mould manufacturing burden still requires independent evidence.",
-      "links": [
-        {
-          "consumer_id": 4296,
-          "consumer_publication": 6497,
-          "exchange_index": 2,
-          "runtime_code_aliases": ["clic-2d6f46f4dd9a4e6e8b4cd293cb74edc1"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "46b3591a3f8f6a7e3508458869ae56cb",
-            "identity": [
-              "airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8155003 (GENESIS long-term PEMFC-bat airframe engineering workbook, Manufacturing row 124)",
-        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 PEMFC-bat workbook, Airframe rows 44 and 63 for mould mass, rows 78, 92, 109, 123 and 138 for structural mass)",
-        "https://zenodo.org/records/24278693 (CLIC 4296, publication 6497, exchange 2)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for polyurethane, flexible foam, flame retardant",
         "polyurethane, flexible foam, flame retardant",
         "GLO",
@@ -16245,41 +16210,6 @@
         "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)",
         "https://popups.uliege.be/esaform21/index.php?id=2542 (Forcellese et al., sections 2 and 3.1, stages of tooling reuse and approximately 1 kg fender)",
         "https://patentimages.storage.googleapis.com/49/11/17/8d47e36b5a3c4b/DE19782051B4.pdf#page=15 (Sanyo, independent machining-board formulation, Table 1 example 2)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for carbon fibre reinforced plastic, injection moulded",
-        "carbon fibre reinforced plastic, injection moulded",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 3211.918913121187,
-      "basis": "The assembled Airframe workbook exactly reconciles this purchase as 2941.6597859131866 kg of structural carbon-fibre composite and 270.259127208 kg of carbon-fibre mould material attributed to biofibre manufacture. The existing structural prepreg helper is a candidate for the structural portion only. It does not include manufacture of the reusable mould. Use the assembled workbook for the mass split, preserve the already attributed tool mass, and do not double-count the separately listed pattern board or part-manufacturing electricity. The mould manufacturing burden still requires independent evidence.",
-      "links": [
-        {
-          "consumer_id": 4309,
-          "consumer_publication": 6510,
-          "exchange_index": 2,
-          "runtime_code_aliases": ["clic-44c34364d353422da0c5c5673466bb1d"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "bb0db534e02aaf7faf973b9bba9cc9dc",
-            "identity": [
-              "airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-              "airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8155003 (GENESIS long-term SOFC-bat airframe engineering workbook, Manufacturing row 123)",
-        "https://zenodo.org/records/8250228 (GENESIS assembled 2050 SOFC-bat workbook, Airframe rows 44 and 63 for mould mass, rows 78, 92, 109, 123 and 138 for structural mass)",
-        "https://zenodo.org/records/24278693 (CLIC 4309, publication 6510, exchange 2)"
       ]
     },
     {

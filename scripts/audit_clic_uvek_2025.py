@@ -93,6 +93,9 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-carbon-epoxy-mould-for-flax-composite": "3d61e178628afe6f5ccb887f3e0123d246a09a089dc85eef75fd848e69d6b074",
+    "clic-genesis-2050-pemfc-airframe-composite-and-mould": "764a0acea72d2563e84cbf3bf0219ff66b71cc31cdd708d160899dc1124f77d4",
+    "clic-genesis-2050-sofc-airframe-composite-and-mould": "8a6d3c47aafb4ba7326aeec015040201fe4b747f874ffd2ebbe5f4e59a79cab6",
     "clic-genesis-electric-propeller-composite-material-supply": "498a3a68c90938fd3b3ce6a9e11849ded2b307c17658d41613f16eb3f0fb1862",
     "clic-genesis-triple-melt-titanium-stock": "d42f7a2f12611f3da1219925129f9a965fb84566dc685afcc3acce96361baf8d",
     "clic-genesis-2050-powerplant-composite-material-supply": "ec5042070372ea6f096bae9989b8521d60f54425d8262c0993975a6f2955ef2f",

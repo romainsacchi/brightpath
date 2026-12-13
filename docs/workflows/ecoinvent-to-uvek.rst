@@ -2530,15 +2530,22 @@ for these two exact exchanges without changing the mass or adding a
 treatment. The native blend is not a specific release formulation.
 
 The same scale factor reproduces the 270.259127208 kg of mould material
-using the paper's 11.34 kg mould over 150 cycles. The workbook also has
-a separate Ureol master at 100 kg over 10 cycles. Do not allocate those
-masses a second time. The paper reports part-curing electricity and
-confirms that mould manufacture has its own cure. Masetti Placci et al.
-report a separate consumables and electricity balance for a small
-carbon-fibre mould. It gives about 7.28 kWh per kilogram of fibre and
-epoxy, but it is not a measured industrial cure rate for the GENESIS
-tooling. The carbon-fibre mould and Ureol board still need reviewed
-supply models. The solvent approval does not clear either airframe.
+using the paper's 11.34 kg mould over 150 cycles. The two archived
+composite purchases also contain 3,007.20 kg and 2,941.66 kg of
+structural material, respectively. BrightPath reuses the reviewed
+prepreg supplier for those structural shares. The mould share uses
+the material, lay-up consumables and 7.28 kWh per kilogram of
+mould-making electricity reported by Masetti Placci et al. for a
+smaller tool. The model uses the table's fibre and resin amounts
+and estimates prepreg preparation separately. It keeps the Ureol
+master and the flax part-curing electricity in the foreground.
+Changing the mould fibre ratio from 64% to 60%, doubling mould
+electricity, adding proxy consumable disposal, or omitting prepreg
+preparation each changed the combined purchase result by less than
+1.8% across the 16 EF 3.1 indicators screened. These checks cover
+composite supply only. Both links are medium confidence, with the
+original masses and mould-use factor preserved. The separate Ureol
+board purchase still blocks both airframes.
 `Forcellese et al., Table 1 <https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5>`_,
 `Masetti Placci et al., sections 6.1–6.2 and Table 2 <https://doi.org/10.1007/s40684-025-00776-3>`_,
 `GENESIS assembled airframe workbooks, rows 44 and 59–65 <https://zenodo.org/records/8250228>`_.
@@ -18232,13 +18239,12 @@ The approval covers CLIC 4296 and 4309.
 Database of the Swiss Federal Administration, BAFU:2025, Federal Office
 for the Environment, 2025. `UVEK 2025 version 2 openLCA distribution <https://www.openlca.org/bafu-2025-version-2-is-available-on-nexus/>`_.
 
-The engineering workbooks identify the remaining composite inputs.
-The carbon-fibre row combines structural material and a reusable mould.
-The polyurethane line represents a Ureol tooling board, not the
-flame-retardant flexible foam used as a proxy in the assembled model.
-The organic solvent represents a mould-release agent, not an
-unspecified solvent allowance. BrightPath records these three issues
-for each airframe and keeps the archived quantities unchanged.
+The engineering workbooks identify three uses that the assembled
+model labels with generic suppliers. BrightPath supplies the structural
+material and reusable mould with the reviewed composite model above.
+The organic solvent purchase supplies a mould-release agent via the
+reviewed generic solvent. The polyurethane line still needs a Ureol
+tooling-board supplier and confirmation of its use-cycle basis.
 `GENESIS 2050 PEMFC-bat and SOFC-bat Airframe worksheets, rows 44 and 56–61 <https://zenodo.org/records/8250228>`_,
 `GENESIS engineering worksheets, Manufacturing, Table 1.1 <https://zenodo.org/records/8155003>`_,
 `Ramachandran et al., flax fibre and vacuum bagging, Figure 2 <https://doi.org/10.1016/j.jmapro.2023.01.068>`_,
