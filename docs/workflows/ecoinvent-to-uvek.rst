@@ -36653,12 +36653,30 @@ balances salt-water withdrawal with evaporation to air. It does not
 represent the seawater inventories' pumping demand, dissolved-ion
 balance or return to the ocean. Chlorine oxidation alone does not
 make those production boundaries equivalent. The global bromine market
-remains blocked separately.
+remains blocked for general use.
 `SEPA inorganic chemicals guidance, section 2.1.4.3
 <https://www.sepa.org.uk/media/61105/ippc-s403-inorganic-chemicals-consultation-draft-v11.pdf#page=87>`_,
 `Petrochemical Solvents inventory,
 sections 2, 16, 23 and 37
 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_.
+
+The three bromine purchases in the Spiro-OMeTAD inventory (342) use one
+delivered-supply helper. Both producers in the archived ecoinvent 3.10
+market represent generic brine oxidation. The native European plant uses
+the same historical production model, with its own upstream supplies and
+simplified brine water balance. The helper adds about 0.090 tonne-kilometres
+of European road freight and 0.025 tonne-kilometres of German rail freight
+per kilogram delivered. The estimate derives the modal mass shares from
+German freight performance and typical road and rail distances. It
+represents regional delivery, with no known laboratory procurement route.
+The three quantities remain separate. The modern 3.12 global market has
+distinct Dead Sea, other brine and seawater production routes. This
+historical replacement applies only to the three archived purchases.
+`Published CLIC inventory, bromine exchanges <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_,
+`Deutsche Bahn, freight transport in Germany <https://www.deutschebahn.com/resource/blob/13583688/ed8b87c7bec11ef11971a90d666f02e7/Competition-figures-2024_25-data.pdf#page=26>`_,
+`Bundesnetzagentur, average German rail freight distance <https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Downloads/EN/Areas/Rail/Downloads/MarketAnalysisRailway_2024_EN.pdf#page=28>`_,
+`Eurostat, average national road freight distance <https://ec.europa.eu/eurostat/statistics-explained/index.php?stable=1&title=Road_freight_transport_by_journey_characteristics>`_ and
+`Ecoinvent 3.12 change report, bromine new production routes <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.12.pdf#page=76>`_.
 
 Three shared product descriptions do not support direct substitutions.
 The native wired optical mouse includes treatment of the complete used

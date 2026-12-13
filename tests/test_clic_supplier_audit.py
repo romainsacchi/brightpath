@@ -4601,6 +4601,43 @@ def test_diethyl_ether_production_uses_the_scoped_ethanol_route():
     assert not result.succeeded
 
 
+def test_perovskite_bromine_keeps_three_purchases_and_one_delivery_helper():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-0fa3691e610e96c8"]
+    first = decision["recipe_alternative"][0]
+    (owner,) = first["foregrounds"]
+    (alias,) = first["runtime_foreground_codes"]
+    coords = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    supplier = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    amounts = [5.788606702149671e-07, 6.796444476184652e-06, 0.0003902141125109803]
+    purchases = [{**supplier, "type": "technosphere", "amount": amount} for amount in amounts]
+    exchanges = [{**coords, "type": "production", "amount": 1}, *purchases]
+    dataset = {**coords, "code": alias, "exchanges": exchanges}
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(audit.document([dataset], context), audit.TARGET, provider, audit.POLICY)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = [row for row in result.value.data if row["code"] == alias]
+    (helper,) = [
+        row for row in result.value.data if row.get("brightpath_conversion", {}).get("recipe_id") == first["recipe_id"]
+    ]
+    assert [(purchase["name"], purchase["amount"]) for purchase in converted["exchanges"][1:]] == [
+        (helper["name"], amount) for amount in amounts
+    ]
+    assert {row["name"]: row["amount"] for row in helper["exchanges"] if row["type"] == "technosphere"} == pytest.approx(
+        {
+            "Bromine, at plant": 1,
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average": 0.09012235,
+            "Transport, freight, rail": 0.02519751,
+        }
+    )
+
+    unrelated = {**dataset, "code": "unreviewed"}
+    result = audit.execute_background_migration(audit.document([unrelated], context), audit.TARGET, provider, audit.POLICY)
+    assert not result.succeeded
+
+
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
