@@ -10440,42 +10440,6 @@
     },
     {
       "archived_identity": [
-        "market for natural gas, high pressure",
-        "natural gas, high pressure",
-        "RoE",
-        "cubic meter"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.3522664847129904,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The Russia and Other Europe inventory reports gas as its only thermal fuel. Its IAI gas benchmark is about 0.76 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
-      "links": [
-        {
-          "consumer_id": 4350,
-          "consumer_publication": 6551,
-          "exchange_index": 5,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0026",
-            "identity": [
-              "alumina production",
-              "alumina",
-              "IAI Area, Russia & RER w/o EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 14)",
-        "https://zenodo.org/records/24278693 (record 4350, publication 6551, exchange 5)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy.",
-        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
-      ]
-    },
-    {
-      "archived_identity": [
         "market for wastewater treatment facility, capacity 1E9l/year",
         "wastewater treatment facility, capacity 1E9l/year",
         "GLO",

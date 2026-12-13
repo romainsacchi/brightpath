@@ -4786,9 +4786,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4350,
             6551,
-            [5, 9, 11, 12],
+            [9, 11, 12],
             [
-                "omits fuel-use carbon dioxide",
                 "external recycling",
                 "other solid industrial waste",
                 "count the subtotal twice",
@@ -7258,6 +7257,12 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-global-bauxite-residue-delivery-for-recycling",
             -0.0118203863793662,
             -0.0059101931896831,
+        ),
+        (
+            "bp-ffaef0670fe0ba5c",
+            "clic-roe-alumina-natural-gas-combustion",
+            0.3522664847129904,
+            0.1761332423564952,
         ),
         (
             "bp-ac872f2cef174e08",

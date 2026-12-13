@@ -444,15 +444,27 @@ def _valid_recipe_alternative_entry(alternative):
 
 
 def _check_recipe_alternative(resource, operation, rule, source, target, decision, alternative):
+    if operation != "replace":
+        return False
     recipe_id = alternative["recipe_id"]
     recipe = resource["recipes"].get(recipe_id)
-    factor = rule.get("conversion_factor")
     approved_target = {"recipe_ref": recipe_id}
+    outputs = decision["witnesses"]["source"].get("reference_outputs")
+    source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
+    factor = rule.get("conversion_factor")
+    # A scoped recipe measured in source units supplies its own unit conversion through its inputs.
+    unit_change = "recipe_ref" not in rule["target"] and _identity(rule["target"])[3] != _identity(rule["source"])[3]
+    exact_native_unit_change = (
+        unit_change
+        and "exchange_match" in alternative
+        and source_reference is not None
+        and factor is not None
+        and factor * source_reference > 0
+    )
     if (
-        operation != "replace"
-        or factor not in (-1, 1)
+        source_reference is None
+        or (factor != source_reference and not exact_native_unit_change)
         or rule.get("reference_flow_sign_review", {}).get("status") != "verified"
-        or decision["witnesses"]["source"].get("reference_outputs") != [[factor, True]]
         or recipe is None
         # An exact exchange can narrow an existing signed handoff approval.
         or (
@@ -467,6 +479,8 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     ):
         return False
     alternate_rule = {**rule, "target": approved_target}
+    if factor != source_reference:
+        alternate_rule["conversion_factor"] = source_reference
     return alternative["fingerprint"] == compatibility_rule_fingerprint(
         resource, operation, alternate_rule, source, target
     )
@@ -673,7 +687,11 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                         selected.pop("technosphere_information_loss", None)
                         evidence = provisional_recipe["evidence"]
                     elif recipe_alternate:
-                        selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
+                        selected = {
+                            **rule,
+                            "target": {"recipe_ref": recipe_alternate["recipe_id"]},
+                            "conversion_factor": decision["witnesses"]["source"]["reference_outputs"][0][0],
+                        }
                         selected.pop("technosphere_information_loss", None)
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):

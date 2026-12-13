@@ -2702,11 +2702,10 @@ At the recorded energy, an illustrative gas-only combustion estimate
 is 0.125–0.139 kg CO2 per kg of global alumina, 0.325–0.361 for Oceania
 and 0.722–0.802 for Russia and Other Europe. The ranges compare a
 gross-energy interpretation converted to net at 90% with a net-energy
-interpretation. They are not approved emissions factors for the
-inventory. A gas delivery mapping alone would leave an incomplete
-thermal energy boundary. Before restoring combustion, confirm the
-energy basis and which existing air releases already cover fuel use,
-so that the correction does not double count them.
+interpretation. A gas delivery mapping alone would leave an incomplete
+thermal energy boundary. The additional CO₂ depends on the energy
+basis, and any emissions already present in the inventory must be
+counted only once.
 `RAWCLIC aluminium workbook, sheets Al_Mining_GLO row 48, PR2_Al_OCA row 44 and PR5_Al_ROE row 14 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute 2019 survey, natural gas row 46, and LCI report sections 3.1 and 4.2.6–4.2.7 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Standard natural-gas CO2 factor on a net-energy basis, Annex VI <https://www.legislation.gov.uk/eur/2018/2066/adopted>`_.
@@ -2766,6 +2765,21 @@ The 2021 factors do not establish the 2019 heating-value convention or
 specify how to model the reported air releases.
 `IAI 2019 LCI, product sheets, alumina rows 44, 46 and 47 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `IAI bauxite white paper, Table 3 <https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19>`_.
+
+For Russia and Other Europe (4350), the fuel exchange now uses
+high-pressure gas delivered to Other Europe and adds the fossil
+carbon dioxide from burning it. The helper models the reported energy
+as gross, following a published comparison of the same survey and
+using the IEA's 90% gross-to-net conversion. This supplies 12.872 MJ
+net and adds 0.722 kg fossil CO₂ per kilogram of alumina. If the
+reported energy were already net, the same calculation would give
+0.802 kg fossil CO₂. The survey does not identify which convention was
+used. The helper leaves the archived nitrogen and sulfur oxides in
+place. It adds only fossil CO₂. The global and Oceania inventories
+still need a review of their gas, coal and heavy fuel oil together.
+`IAI 2019 LCI, Russia and Other Euro product sheet, rows 44–47 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`IEA, gross and net gas conversion <https://www.iea.org/files/5c2a826c-5ec7-4517-b713-1b0fc3dea05e/KeyWorldEnergyStatistics2020_Methodology.pdf#page=3>`_,
+`Resources for the Future, comparison using the IAI survey <https://media.rff.org/documents/WP_22-16_M7.pdf#page=10>`_.
 
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
