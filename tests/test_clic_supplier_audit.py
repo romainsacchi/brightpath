@@ -5174,12 +5174,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 20, 27, 46, 56],
+                [16, 20, 27, 46, 52, 56],
                 [
                     "green liquor separately",
                     "lead oxide flux",
                     "metallic copper powder",
                     "mixed discarded batteries including lead batteries",
+                    "other-dangerous-waste row",
                     "Multiplying by 3.6 restores the energy ratio",
                 ],
             )
@@ -5193,6 +5194,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ]
         ],
         (1546, 4602, [13], ["carbon retained in distillers grains and corn oil"]),
+        (4970, 7171, [27], ["24.6 litres per kilogram of pigment"]),
         (
             4978,
             7179,
