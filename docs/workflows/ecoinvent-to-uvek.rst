@@ -34551,8 +34551,8 @@ For Mapochs, the direct Swiss landfill candidates were also screened against
 the exact ecoinvent markets. In the matched technosphere demands, substituting
 the EAF dust landfill increased the non-cancer and cancer toxicity scores by
 about 39% and 31%, respectively. The largest change came from arsenic to
-surface water. The source models nearly dry dust, while UVEK assumes 15.4%
-water. For the BOF waste, the candidate raised the screened cancer toxicity
+surface water. The source models nearly dry dust. The UVEK label gives
+15.4% water. For the BOF waste, the candidate raised the screened cancer toxicity
 score to about seven times the source result and raised freshwater ecotoxicity
 by about 50%, driven by chromium to surface water and aluminium to groundwater.
 The separate collection freight accounted for less than 0.6% of each screened
@@ -34580,11 +34580,11 @@ The zinc-coating study explicitly sends unalloyed EAF dust to landfill.
 The older ecoinvent market had a co-processing route, but the exact
 migrated 3.12 European market now sends the full mass to a nearly dry
 residual-material landfill with separate truck, rail and barge collection.
-The Swiss supplier treats the same dust category but assumes 15.4%
-water and uses different waste-specific releases. At the corrected
+The Swiss supplier treats the same category of dust. Its label gives
+15.4% water, and its waste-specific releases differ. At the corrected
 quantity, using that supplier would raise the screened carcinogenic
 and non-carcinogenic toxicity scores by about 167% and 151%.
-Adjusting for the modeled moisture difference does not close the gap.
+Adjusting for the moisture stated on the label does not close the gap.
 Chromium VI and arsenic releases to surface water explain essentially
 all of the carcinogenic shift. Arsenic explains the non-carcinogenic
 shift. The difference is not primarily a change in freight.
@@ -34652,6 +34652,25 @@ constrain plausible scenarios but cannot supply long-term landfill
 emissions or justify changing just the arsenic coefficient.
 `German Environment Agency, electric steelmaking report, Table 3-3 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2488.pdf#page=32>`_,
 `Ledesma et al., Spanish furnace dust and monolith tests, Tables 4 and 7 <https://doi.org/10.3390/app11209525>`_.
+
+The installed UVEK dust landfill and its linked landfill operations
+have no cement input, although the 2021 Swiss steel report describes
+cement solidification. The 2023 FOEN workbook explicitly disables
+cement for this dust. It also retains the old composition's 10.54%
+water fraction under the 15.4% waste label. The exact UVEK surface-water
+arsenic exchange, about 398 mg/kg as received, numerically equals
+almost the entire arsenic content of the legacy dust composition.
+The 2023 workbook still uses that composition, but its method derives
+separate surface-water and groundwater releases from transfer fractions
+and the landfill climate. Treat the moisture and arsenic comparison
+as a check of the model's assumptions. A helper would need a justified
+moisture basis, conditioning choice and release model for the dust it
+treats. Keep the published waste quantity for the zinc-coating record
+and keep this link open.
+`Swiss steel inventory, section 6.2 and Table 42 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79>`_,
+`Doka, waste composition Table A.10 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=86>`_,
+`FOEN waste tools, Central Repository 2023, waste input cells CD20, CD33, CD66 and row 151 <https://www.doka.ch/WasteTools2023.zip>`_,
+`FOEN residual landfill model, sections 4.1.1 and 4.4 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`_.
 
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided

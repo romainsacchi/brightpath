@@ -8022,7 +8022,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. A zinc-recovery kiln changes that treatment, while the native Swiss dust landfill has an unresolved water-release model. Preserve the dust mass and verify a comparable stabilized dust landfill and its collection.",
+      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. A zinc-recovery kiln changes that treatment. The native Swiss process and its landfill operations contain no cement input despite the steel report's assumption. The 2023 FOEN workbook also disables cement for this waste and retains a 10.54% input water fraction under a 15.4% label. The native surface-water arsenic term is nearly equal to the entire arsenic content of the modelled waste. Preserve the archived dust mass and verify the conditioning, moisture basis, release model and collection before accepting a landfill.",
       "links": [
         {
           "consumer_id": 2041,
@@ -8049,7 +8049,9 @@
         "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx (Wulf et al., Table S3, unalloyed electric steel dust to landfill)",
         "https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/ (publication 4847 and quantity correction)",
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
-        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, Table 42)"
+        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, section 6.2 and Table 42)",
+        "https://www.doka.ch/WasteTools2023.zip (FOEN waste tools, Central Repository 2023, waste input CD20, CD33, CD66 and row 151, DS info row 603)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)"
       ]
     },
     {
