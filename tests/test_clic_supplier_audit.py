@@ -7156,9 +7156,24 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
     assert document.data == [activity]
 
 
-def test_clic_anode_refractory_recycles_the_exact_discard():
-    rule_id = "bp-6a25c2f421b746dc"
-    recipe_id = "clic-roe-anode-refractory-external-recycling"
+@pytest.mark.parametrize(
+    ("rule_id", "recipe_id", "discard_amount", "other_discard_amount"),
+    [
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-roe-anode-refractory-external-recycling",
+            -0.004838975119156464,
+            -0.01008233021894493,
+        ),
+        (
+            "bp-67f8423a34757c5d",
+            "clic-roe-anode-carbon-waste-landfill",
+            -0.01008233021894493,
+            -0.004838975119156464,
+        ),
+    ],
+)
+def test_clic_anode_waste_treats_the_exact_discard(rule_id, recipe_id, discard_amount, other_discard_amount):
     decisions = audit.load_uvek_quality_review()["decisions"]
     resource = audit.load_uvek_technosphere_resource()
     decision = decisions[rule_id]
@@ -7171,14 +7186,14 @@ def test_clic_anode_refractory_recycles_the_exact_discard():
     demand = {
         **dict(zip(audit.FIELDS, source, strict=True)),
         "type": "technosphere",
-        "amount": -0.004838975119156464,
+        "amount": discard_amount,
     }
     activity = {
         **identity,
         "code": alias,
         "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
     }
-    wrong_amount = {**demand, "amount": -0.01008233021894493}
+    wrong_amount = {**demand, "amount": other_discard_amount}
     assert audit.screen_uvek_supplier(
         resource, candidates, decisions, set(), foreground=activity, exchange=wrong_amount
     ) == ("outside_foreground_scope", rule_id)

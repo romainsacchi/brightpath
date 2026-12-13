@@ -27797,8 +27797,16 @@ CO₂-equivalent per kilogram of paste. This screen covers the helper
 only.
 
 The separate 10.082 g carbon waste exchange matches the anode column's
-landfill row. It still needs a carbon-waste treatment supplier. The
-inventory remains open for that exchange.
+landfill row. Its medium-confidence helper uses the documented Taishet
+landfill as a regional proxy. The site receives coke dust from anode
+production and uses lined cells, leachate treatment and internal water
+reuse. The helper combines UVEK landfill operations and construction
+with a one-kilometre on-site haul and Russian electricity for leachate
+treatment. It retains the full waste amount. The exact composition,
+treatment chemical quantities and long-term releases remain uncertain.
+`Taishet landfill environmental assessment, sections 1.2–1.4 and 13.2.2 <https://eco-profi.info/down-OVOS/0147.pdf>`_,
+`Taishet public consultation, drainage and water reuse <https://eco-profi.info/down-OVOS/0148.pdf#page=47>`_,
+`UNIDO leachate treatment energy, Table 11 <https://downloads.unido.org/ot/52/16/5216285/MA_EFR_FLD_ASP_CPR_CPR_2007.pdf#page=97>`_,
 `IAI 2019 regional product sheets, cells G79 and G91 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, PR5 rows 49–50 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Russian aluminium sector reference, section 3.2 <https://base.garant.ru/406092247/5ac206a89ea76855804609cd950fcaf7/>`_,
