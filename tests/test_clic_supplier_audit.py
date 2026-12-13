@@ -4757,7 +4757,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [10, 14, 15, 16, 17],
             ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
-        (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
+        (4326, 6527, [8], ["omits fuel-use carbon dioxide"]),
         (
             4335,
             6536,
@@ -7252,6 +7252,12 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-australian-bauxite-residue-delivery-for-recycling",
             -0.00823151038822556,
             -0.00411575519411278,
+        ),
+        (
+            "bp-fdb0fcdc76e53e4f",
+            "clic-global-bauxite-residue-delivery-for-recycling",
+            -0.0118203863793662,
+            -0.0059101931896831,
         ),
         (
             "bp-ac872f2cef174e08",

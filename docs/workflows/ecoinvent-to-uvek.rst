@@ -21494,11 +21494,24 @@ delivery to the Meredith Drain catchment as a regional proxy. It uses
 17 km of road freight, based on a route from the refinery to a
 representative point in the catchment, and assumes 35% moisture based
 on an Australian waste study. The helper ends at the receiving gate
-and assigns no land application or material credit. The global
-exchange still needs a reviewed recycling route.
+and assigns no land application or material credit.
 `Queensland recycling and waste report 2019, red-mud recovery <https://www.qld.gov.au/__data/assets/pdf_file/0033/129669/recycling-waste-report-2019.pdf#page=20>`_,
 `Western Australian EPA, Wagerup residue reuse trial <https://www.epa.wa.gov.au/sites/default/files/PER_documentation/A0895_R0779_CER.pdf#page=153>`_,
 `Australian waste and materials efficiency report, red-mud moisture <https://www.agriculture.gov.au/sites/default/files/documents/headline-economic-values-waste-final-report-2017.pdf#page=81>`_.
+
+For the global inventory (4326), the recycling exchange preserves
+11.820 grams of dry residue per kilogram of alumina. The helper reuses
+the four reviewed regional deliveries and adds a European coastal
+shipment proxy based on the Greek alumina-to-cement route. Multiplying
+regional alumina output by reported recycling intensity accounts for
+about 89% of the global estimate. The helper uses the same average
+freight mix for the remaining 11%, whose routes are unknown. The
+European leg assumes 80 km at 18% moisture and uses UVEK ocean bulk
+freight as a proxy for coastal dry cargo. The service ends at the
+recycler's gate. The global fuel exchange still has an open review.
+`International Aluminium Institute, Appendix A, regional and global F5 and E76 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`International Aluminium Institute, bauxite residue in cement, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/technology_roadmap_-_br_use_in_cement_2020.pdf#page=10>`_,
+`European Aluminium, commercial bauxite residue shipments <https://www.coralis-h2020.eu/wp-content/uploads/2021/10/industry-insights-of-industrial-symbiosis-in-practice.pdf#page=14>`_.
 
 The Russia and Other Europe alumina record (4350) also mislabels a
 different recycled by-product as inert waste for final disposal. Its
