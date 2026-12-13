@@ -23082,14 +23082,19 @@ Do not use either mine as the assumed source for these inventories.
 For the nickel-slag row itself, BAT4EVER records +0.0375 kg against
 a waste-treatment supplier. The corresponding RAWCLIC row records
 −0.03740625 kg, using the same 0.9975 factor as closely matching hard
-coal, iron scrap, fossil CO₂ and hazardous waste quantities. Together
-with the Sudbury smelter's description of discarding furnace slag, the
-comparison favors treatment over a usable slag feed. It does not prove
-the Canadian exchange is supposed to be a treatment demand instead of
-a credit or establish the actual split between disposal and recovery.
-The audit and runtime keep the sign unresolved and do not switch to the
-native landfill by default.
+coal, iron scrap, fossil CO₂ and hazardous waste quantities. The
+Canadian smelter flowsheets distinguish slag circulated for metal
+recovery from slag going to dedicated disposal areas. BrightPath
+interprets the BAT4EVER row as disposal and uses the native dry nickel
+slag landfill at medium confidence. It preserves the 0.0375 kg mass.
+The Swiss inventory supplies an engineered landfill and its own
+leachate assumptions. The Canadian sensitivity study gives no
+specific hauler, receiving site, moisture or recovery split.
+Only the Canadian exchange uses this disposal scenario. The worldwide
+matte and aircraft links still need evidence about their receiving
+treatments.
 `RAWCLIC nickel workbook, PR11 rows 97, 115 and 128–133 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Environment Canada, Canadian smelter flowsheets, Figures A6.6.1 and A6.7.1 <https://publications.gc.ca/collections/collection_2014/ec/En84-121-1997-eng.pdf#page=170>`_,
 `Sudbury smelter report, sections 3.2.4–3.2.5 <https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=14>`_.
 
 The old scoped ammonium thiocyanate approval for Chinese recycled

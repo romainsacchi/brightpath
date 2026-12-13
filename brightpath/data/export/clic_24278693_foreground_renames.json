@@ -21,6 +21,7 @@
     }
   ],
   "background_supplier_corrections": [
+    {"archived_identity": ["market for nickel smelter slag", "nickel smelter slag", "RoW", "kilogram"], "archived_amount_sign": 1, "basis": "The closely related RAWCLIC matte row is a negative disposal demand, with the same 0.9975 scale factor seen on several shared inputs and outputs. Published flowsheets for both Sudbury smelters distinguish slag recirculated within the smelter from final slag sent to a dedicated disposal area. Treat the 0.0375 kg BAT4EVER line as discarded dry nickel smelter slag on the published mass basis. Use the existing UVEK nickel slag landfill at receipt as a representative disposal scenario. Its engineered containment and leachate assumptions differ from a Canadian slag dump. The source is an aggregated Canadian sensitivity case, with no measured moisture, haul or local recovery split. The scoped scenario omits external collection freight and cement recovery. It applies only to the one Canadian row.", "links": [{"consumer_id": 3881, "consumer_publication": 6082, "exchange_index": 12, "runtime_owner": {"code": "d53c17875f585cbbaf007a2f2557775c", "identity": ["nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case", "nickel matte", "CA", "kilogram"], "source_version": "3.12"}, "archived_database": "ecoinvent-3.12-cutoff", "archived_amount": 0.0375, "archived_comment": "Source 0.Ni!A231; published amount 0.0375 kilogram. Published formula: =0.12/3.2. Mapping disposition: proxy. ecoinvent-version adaptation from 'market for nickel smelter slag', product 'nickel smelter slag', location 'GLO'; resolved to 'market for nickel smelter slag', product 'nickel smelter slag', location 'RoW'.", "runtime_code_aliases": ["clic-e23f43af50ee4ea28707dfc9df1f3505"], "supplier_identity": ["market for nickel smelter slag", "nickel smelter slag", "RoW", "kilogram"]}], "evidence": ["https://zenodo.org/records/12724732 (BAT4EVER workbook 0.Ni row 231, positive dose)", "https://zenodo.org/records/24278693 (CLIC record 3881, publication 6082)", "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World rows 97, 115 and 128–133)", "https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=14 (Sudbury furnace and converter slag handling; not a destination for this CLIC record)", "Exact local ecoinvent 3.12 cut-off Rest-of-World market with negative treatment reference.", "https://publications.gc.ca/collections/collection_2014/ec/En84-121-1997-eng.pdf#page=170 (Environment Canada, Figures A6.6.1 and A6.7.1, separate smelter slag disposal and internal recycling)", "https://www.onetunnel.org/documents/the-sudbury-integrated-nickel-operations-converting-practice-an-update (Sudbury operator, cleaned slag for disposal)"], "archived_amount": 0.0375, "corrected_amount": -0.0375, "restore_treatment_demand": true},
     {"archived_identity": ["treatment of municipal solid waste, municipal incineration", "municipal solid waste", "RoW", "kilogram"], "archived_amount_sign": 1, "archived_amount": 3.125e-05, "basis": "BAT4EVER groups this municipal incineration line with the separate hazardous incineration and inert landfill disposal lines. All six other entries for the same historical municipal treatment in the nickel worksheet are negative disposal demands. The separately identified sulfuric acid credit uses a negative purchase of a product and offers no basis for avoided municipal treatment. Interpret this exact row as disposal, restore its demand sign and retain 0.03125 g per kg of matte. Reuse the Swiss average municipal incineration at the gate, with its own combustion, energy recovery and residue handling. The destination and waste assay are unknown. Keep the other wastes separate.", "evidence": ["https://zenodo.org/records/12724733 (BAT4EVER 0.Ni rows 179, 265–267, 313, 319, 357, 363 and 423)", "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 32 and CLIC 4735, publication 6936)", "Exact local ecoinvent 3.12 incineration reference sign and existing BrightPath native treatment approval for the six negative BAT4EVER uses.", "https://www.doka.ch/13_II_WasteIncineration.pdf (municipal incineration service and average waste composition)"], "links": [{"consumer_id": 3881, "consumer_publication": 6082, "exchange_index": 32, "archived_database": "ecoinvent-3.12-cutoff", "archived_comment": "Source 0.Ni!A267; published amount 3.125e-05 kilogram. Published formula: =0.0001/3.2. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'.", "runtime_owner": {"code": "d53c17875f585cbbaf007a2f2557775c", "identity": ["nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case", "nickel matte", "CA", "kilogram"], "source_version": "3.12"}, "runtime_code_aliases": ["clic-e23f43af50ee4ea28707dfc9df1f3505"], "archived_amount": 3.125e-05, "supplier_identity": ["treatment of municipal solid waste, municipal incineration", "municipal solid waste", "RoW", "kilogram"]}], "restore_treatment_demand": true, "corrected_amount": -3.125e-05},
     {
       "archived_identity": [
@@ -13069,42 +13070,6 @@
         "https://www.sciencedirect.com/science/article/pii/S0022113926000771 (pure PTFE bench testing, Tables 4–5, reactor gas and analytical liquid recovery)",
         "https://doi.org/10.1016/j.chemosphere.2024.143403 (pilot incineration, section 4.2, boiler-outlet hydrogen fluoride measurements)",
         "Exact UVEK 2025 mixed plastics, polyvinyl fluoride and hazardous-waste treatment references."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for nickel smelter slag",
-        "nickel smelter slag",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The BAT4EVER low-case nickel matte worksheet records +0.0375 kg for a nickel-slag market with a negative treatment reference. The closely related RAWCLIC matte worksheet uses -0.03740625 kg. The magnitudes differ by exactly the same 0.9975 factor observed for hard coal, iron scrap, fossil CO2 and several wastes. Together with published Sudbury evidence that the furnace discards slag, this favors waste treatment over purchased slag. It does not establish whether BAT4EVER intended a treatment demand or a credit, where the waste went, or the share recovered. Keep the published sign and do not assume landfill or material recovery.",
-      "links": [
-        {
-          "consumer_id": 3881,
-          "consumer_publication": 6082,
-          "exchange_index": 12,
-          "runtime_owner": {
-            "code": "d53c17875f585cbbaf007a2f2557775c",
-            "identity": [
-              "nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case",
-              "nickel matte",
-              "CA",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.0375
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/12724732 (BAT4EVER workbook 0.Ni row 231, positive dose)",
-        "https://zenodo.org/records/24278693 (CLIC record 3881, publication 6082)",
-        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World rows 97, 115 and 128–133)",
-        "https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=14 (Sudbury furnace and converter slag handling; not a destination for this CLIC record)",
-        "Exact local ecoinvent 3.12 cut-off Rest-of-World market with negative treatment reference."
       ]
     },
     {

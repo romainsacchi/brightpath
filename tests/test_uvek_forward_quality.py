@@ -12340,7 +12340,6 @@ def test_underground_sludge_treatment_preserves_signed_demand(amount):
         ("bp-940dc711fc78410e", "spreads the original refinery sludge on land"),
         ("bp-398d99a2bc37a011", "adds truck transport of the original waste"),
         ("bp-96f56bc4c7188c9a", "without that extraction process"),
-        ("bp-705bcb5aaebc032b", "sends a share of nickel smelter slag to cement production"),
         ("bp-44635f1359c29357", "all mineral wool through sorting and construction waste landfill"),
         ("bp-8a929b8bd7efa35c", "deliberately removed that branch"),
         ("bp-03a247d66126e440", "leaves out that recovery stage"),
@@ -12370,6 +12369,45 @@ def test_waste_treatment_boundary_mismatch_stops_signed_migration(rule_id, reaso
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
     assert reason in finding.message
     assert original.data[0]["exchanges"][1]["amount"] == -3
+
+
+def test_canadian_matte_slag_disposal_is_limited_to_the_reviewed_exchange():
+    key = "bp-705bcb5aaebc032b"
+    (scope,) = uvek_quality.reviewed_native_alternatives(uvek_quality.load_uvek_quality_review()["decisions"][key])
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    slag = {
+        **rule(key)["source"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.12-cutoff",
+        "amount": 0.0375,
+        "comment": scope["exchange_match"]["comment"],
+    }
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, slag],
+    }
+    original = foreground().replace(data=[dataset])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    treated = result.value.data[0]["exchanges"][1]
+    assert tuple(treated[field] for field in fields) == tuple(scope["target_witness"]["identity"])
+    assert treated["amount"] == slag["amount"] == 0.0375
+    assert original.data[0]["exchanges"][1] == slag
+
+    for changed in (
+        {**dataset, "code": "other-matte"},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**slag, "amount": 0.075}]},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**slag, "comment": "Revised destination"}]},
+    ):
+        document = original.replace(data=[changed])
+        blocked = execute_background_migration(document, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is document
+        assert any(issue.details.get("rule_id") == key for issue in blocked.report.issues)
 
 
 def test_carma_lignite_dismantling_uses_four_scoped_native_services():
