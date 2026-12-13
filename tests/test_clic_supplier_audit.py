@@ -5205,6 +5205,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (4535, 6736, [9, 18], ["potassium amyl xanthate", "991 tonnes of hydrochloric acid"]),
         (
             4537,
             6738,
@@ -5393,25 +5394,27 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4052, 4058, 4194, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 4986, 5003}:
-        alias = {
-            4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
-            4058: "clic-1b570f25042446a0b4ed513bd374ebee",
-            4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
-            4276: "clic-72bd1a0a41b948b59455ca512779a11b",
-            4504: "rawclic-reviewed-0180",
-            4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
-            4537: "clic-1db805fcd1be4336a0b3bf918858255d",
-            4576: "clic-73356017615d45a59bc0be371d7312d4",
-            4591: "clic-bd10a48da9344c8980f5d669b72b9411",
-            4597: "clic-d5daeb8663774702a594340aaf9d306a",
-            4621: "clic-9e72de2ad9594676acb841dd66eb279c",
-            4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
-            4678: "clic-60304d89605e4c3990184d16472c48fc",
-            4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
-            4986: "clic-e911af6b6a0b4ac893178848a969ba6d",
-            5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
-        }[consumer_id]
+    published_codes = {
+        4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
+        4058: "clic-1b570f25042446a0b4ed513bd374ebee",
+        4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
+        4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+        4504: "rawclic-reviewed-0180",
+        4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
+        4535: "clic-46fdb4c1893e4f2ca38dcadd33f591e5",
+        4537: "clic-1db805fcd1be4336a0b3bf918858255d",
+        4576: "clic-73356017615d45a59bc0be371d7312d4",
+        4591: "clic-bd10a48da9344c8980f5d669b72b9411",
+        4597: "clic-d5daeb8663774702a594340aaf9d306a",
+        4621: "clic-9e72de2ad9594676acb841dd66eb279c",
+        4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
+        4678: "clic-60304d89605e4c3990184d16472c48fc",
+        4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
+        4986: "clic-e911af6b6a0b4ac893178848a969ba6d",
+        5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
+    }
+    if consumer_id in published_codes:
+        alias = published_codes[consumer_id]
         runtime = {**data[0], "code": alias}
         alias_exchanges = [
             (exchange, link)

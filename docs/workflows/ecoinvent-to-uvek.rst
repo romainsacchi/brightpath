@@ -20840,6 +20840,8 @@ potassium amyl supply remains open. The thesis separately lists
 table groups 991,000 tonnes of inorganic chemicals under elution
 and carbon regeneration. Confirm the contents of the larger quantity
 and the acid concentration before assigning a supplier.
+The audit and conversion apply both holds to the published activity code
+as well as the archive audit code.
 `RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
@@ -26868,11 +26870,27 @@ The Cantung mine lists potassium amyl xanthate for sulfide flotation.
 Its 2014 reagent register records pellets and includes the Univar
 safety sheet, which gives a broad composition range. Liaoning
 Chihong reports a design balance for potassium isoamyl xanthate.
-That balance provides a material check. It gives no attributable
-utility use or emissions for the finished pellets. UVEK has carbon
-disulfide and potassium hydroxide supplies. Its pentanol reference
-is the straight-chain isomer, so the isoamyl alcohol supply still
-needs a review.
+The balance is close to the theoretical pure-product balance. It
+does not give the assay, attributable utilities or emissions for
+finished pellets. UVEK has all three precursor references, including
+3-methyl-1-butanol, the branched isoamyl alcohol. Its European model
+shares burdens by mass across the isomers from an amyl alcohol plant.
+The separate straight-chain pentanol has nearly the same scores
+because it shares that production model.
+
+A materials-only EF 3.1 screen gives 2.80 kg CO₂-equivalent per
+kilogram of modeled pure collector. The alcohol contributes 72% of
+that climate score. Potassium hydroxide accounts for 84% of the
+screened freshwater ecotoxicity. If the archived quantities were on
+a pure-product basis, the materials would represent 6.3 g CO₂-equivalent
+per kilogram of Cantung concentrate and 77 kg per kilogram of Colombian
+gold. These are partial scores before finishing, direct releases
+and product delivery. Prospec's Canadian isoamyl pellets specify
+more than 80% active product. Its national pollution report gives
+0.225 tonnes of carbon disulfide released to air in 2024 for the whole
+site. It provides no output for the pellet grade and gives no evidence
+that Prospec supplied either mine. A finished supplier model needs
+a consistent commercial mass basis and manufacturing data.
 
 The register lists Dowfroth 250 or Polyfroth W31 and also lists
 methyl isobutyl carbinol. The technical report describes adding a
@@ -26891,7 +26909,9 @@ published activity code as well as the archive audit code.
 `Cantung 2003 site assessment, reagent list <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Renewal%20-%20Technical%20Session%20-%20Commitments%20-%20%20Phase%201%20ESA%20Report%20-%20Feb03.pdf#page=17>`_,
 `Cantung 2014 spill plan, chemical stock list, Table 35 and Univar sheet LA1352 <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf>`_,
 `Cantung 2014 technical report, mill flowsheet <https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=112>`_,
-`Liaoning Chihong assessment, Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`_,
+`Liaoning Chihong assessment, Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=25>`_,
+`Prospec pellet specification <https://assets-global.website-files.com/63189b7b1e977045f46bca92/637675bb6cfab65664c85f56_KAX%2055_en%20TDS%202021.pdf#page=1>`_,
+`Canada National Pollutant Release Inventory, Prospec 2024 <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=en&npriId=1990&reportYear=2024>`_,
 `Indunor production and cogeneration <https://www.silvateam.com/en/who-we-are/glance/indunor.html>`_.
 
 The cited spruce-bark study reports per kilogram of tannin equivalents,

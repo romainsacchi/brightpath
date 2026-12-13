@@ -15709,7 +15709,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Cano-Londoño's thesis identifies the flotation collector as potassium amyl xanthate (PAX), distinct from the frother. The annual quantities for that collector differ between the thesis tables. The existing sodium ethyl xanthate supplier cannot represent this material. Confirm the mass basis and find a finished PAX supply.",
+      "basis": "Cano-Londoño's thesis identifies the flotation collector as potassium amyl xanthate (PAX), distinct from the frother. The annual quantities for that collector differ between the thesis tables. Confirm the isomer, delivered product grade and mass basis. The exact UVEK isoamyl alcohol inventory provides one possible precursor for a verified branched product. It does not account for finished PAX production.",
       "evidence": [
         "https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189 (Cano-Londoño, Table 3-5)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, rows 18)",
@@ -15720,6 +15720,7 @@
           "consumer_id": 4535,
           "consumer_publication": 6736,
           "exchange_index": 9,
+          "runtime_code_aliases": ["clic-46fdb4c1893e4f2ca38dcadd33f591e5"],
           "runtime_owner": {
             "code": "rawclic-reviewed-0211",
             "identity": [
@@ -15754,6 +15755,7 @@
           "consumer_id": 4535,
           "consumer_publication": 6736,
           "exchange_index": 18,
+          "runtime_code_aliases": ["clic-46fdb4c1893e4f2ca38dcadd33f591e5"],
           "runtime_owner": {
             "code": "rawclic-reviewed-0211",
             "identity": [
@@ -19115,7 +19117,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.002252873563218389,
-      "basis": "The Cantung sulfide flotation inventory specifies amyl xanthate. The mine's reagent list identifies the potassium salt, and its 2014 inventory records solid pellets. The attached Univar safety sheet LA1352 gives a broad composition range, not a batch assay. The Liaoning Chihong design publishes a separate material balance for potassium isoamyl xanthate. UVEK supplies carbon disulfide and potassium hydroxide, but has no exact isoamyl alcohol supply. A finished pellet model also needs attributable utilities and releases. Keep the archived mass and leave this exact supplier unresolved.",
+      "basis": "The Cantung sulfide flotation inventory specifies amyl xanthate. The mine's reagent list identifies the potassium salt, and its 2014 inventory records solid pellets. The attached Univar safety sheet LA1352 gives a broad composition range, not a batch assay. The Liaoning Chihong design's material balance is close to the pure-product reaction balance. Existing UVEK references cover 3-methyl-1-butanol, carbon disulfide and potassium hydroxide. The finished pellet link still needs a commercial-product assay, attributable utilities and releases. Preserve the archived mass.",
       "links": [
         {
           "consumer_id": 4986,
