@@ -33158,6 +33158,42 @@ own treatment decisions.
 `RAWCLIC iron workbook, PR9_CrudeSteel_KR rows 10 and 12–13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `FOEN electricity mix update <https://www.bafu.admin.ch/dam/en/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf>`_.
 
+The Brazilian steel (4576) and South Korean refining (4606)
+workbooks send 871 and 261 g per kg of steel to the same
+basic oxygen furnace slag market. The source-selection table traces
+both inventories to Liu et al. and leaves the furnace technology
+unspecified. Worldsteel reports 126 g of basic oxygen furnace slag
+and 275 g of blast-furnace slag per kg of crude steel for the
+integrated route. The Brazilian amount exceeds the sum of those
+benchmarks. The Korean amount also exceeds the converter-slag
+benchmark and is close to the blast-furnace figure. These comparisons
+cannot establish a mix or identify a unit correction. South Korean
+industry statistics separate ironmaking and steelmaking slag and show
+that most steelmaking slag goes to recovery. They do not establish
+the type or receiving operation for the legacy workbook row.
+`RAWCLIC iron workbook, PR1_CrudeSteel_BR and PR9_CrudeSteel_KR <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`RAWCLIC source selection, LCI_Review&Analysis_Details rows 185 and 187 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Worldsteel co-products survey summary, p. 2 <https://worldsteel.org/wp-content/uploads/Co-Products-2020.pdf#page=2>`_,
+`Korean industry statistics reproduced in the 2025 slag assessment, Figure 3 <https://www.jsge.or.kr/articles/xml/dObe/>`_.
+
+The joint vanadium and steel inventory (1406) reports 104.9 g of
+outgoing converter slag per reference unit and explicitly allows for
+14% internal process recovery. The cited Worldsteel survey reports
+23.3% total internal recovery for converter slag, a broader category.
+Normalizing the survey's external recovery, stockpiling and landfill
+shares to the archived outgoing mass gives 79.6 g for external
+recovery, 9.6 g for stockpiling and 15.7 g for internal landfill.
+This is a survey-based scenario, with no verified split for the
+modeled steelworks. Using the native dry basic-oxygen-furnace-waste
+landfill for all the slag would give a landfill climate contribution
+of 31.6 g CO₂e per reference unit. Under the survey-based split
+landfill contributes 4.7 g, before accounting for recovery,
+stockpiling or transport. Keep these three exchanges open. A
+replacement should keep the recovery handoff explicit and represent
+the disposal and storage boundaries where supported.
+`CLIC joint steel and vanadium inventory, converter slag exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`_,
+`Worldsteel By-Products Report, Figure 20 and stockpiling discussion <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42>`_.
+
 The three Volkart biomass, hard-coal and lignite gasification construction
 inventories explicitly buy outdoor plywood by volume. The migration to
 ecoinvent 3.12 relabels that input as generic plywood. BrightPath restores
