@@ -5304,12 +5304,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 20, 27, 46, 52, 56],
+                [16, 20, 27, 46, 49, 52, 56],
                 [
                     "green liquor separately",
                     "lead oxide flux",
                     "metallic copper powder",
                     "mixed discarded batteries including lead batteries",
+                    "17.46% allocation",
                     "other-dangerous-waste row",
                     "Multiplying by 3.6 restores the energy ratio",
                 ],

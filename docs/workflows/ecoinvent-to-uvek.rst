@@ -23528,21 +23528,24 @@ Before building a helper, also establish which releases are already
 counted in the foreground water emissions. Do not convert bulk metal
 content or leaching-test results directly into environmental releases.
 
-The original inventory labels this row as 0.00251 kg for its
-1,000 kg copper-cathode reference. Applying that rate to the operator's
-206,059 tonnes of cathode in 2015 gives about 0.52 tonnes of sludge
-for the year. Boliden later reports up to 2,000 tonnes of dry lime
-sludge a year at the same disposal site. The comparison uses a
-study-specific, allocated inventory and a later whole-site figure.
-It cannot establish a correction factor or even the original
-wet-versus-dry basis. It identifies a discrepancy to reconcile before
-scaling a landfill inventory to these six exchanges.
+The original inventory labels this generic flow as 0.00251 kg per
+1,000 kg of Aitik-derived copper cathode. The authors assign 17.46% of
+the shared flows to 67,257 tonnes of Aitik-derived cathode in 2015.
+Reversing that allocation gives a whole-site equivalent of about
+0.97 tonnes of lime sludge. The 2013 permit reports about 3,000 dry
+tonnes of landfilled waste annually, about 90% of it lime sludge.
+Boliden's 2011 material balance also records 3,500 tonnes of lime
+sludge, without stating its moisture basis. The economic allocation
+and published moisture range cannot by themselves account for the
+difference. The archived row may have a unit or scope issue, so keep
+its amount open for confirmation.
 
 The archive uses the same ecoinvent 3.10 sludge supplier in eight
 records. Row 109 of the published workbooks traces the exchange in CLIC records
 4505, 4632, 4923, 4944, 4959 and 5032 to the Rönnskär lime
-precipitate. The pig-iron and steel refining records 4598 and 4604
-need their own waste reviews.
+precipitate. The Taranto blast-furnace record (4598) routes its separately
+reviewed sludge to internal recovery. The German steel refining record
+(4604) still needs the origin and treatment of its sludge checked.
 
 Boliden describes excavation and a short internal haul from the
 settling pond to Stage B. UVEK's residual-material landfill facility
@@ -23574,7 +23577,8 @@ This supports a starting point for modeling the disposal service.
 The study's mass basis and the actual landfill releases still need
 verification before that service can be approved for the six records.
 
-`Sanjuan-Delmás et al., original inventory SM-B row 38 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Sanjuan-Delmás et al., original inventory SM-B row 38 and allocation worksheet SM-C row 6 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`Boliden Rönnskär 2012 sustainability report, 2011 material balance <https://abcdocz.com/doc/2917474/h%C3%A5llbarhetsredovisning-r%C3%B6nnsk%C3%A4r-2012>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
 `Boliden Deponi 16 consultation, section 4.1, dry lime sludge throughput <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=9>`_,
 `RAWCLIC metal workbooks, row 109 <https://zenodo.org/records/15075067>`_,
