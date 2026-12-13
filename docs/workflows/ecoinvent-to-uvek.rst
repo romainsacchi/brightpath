@@ -32349,16 +32349,23 @@ and waste gypsum treatment remain separate.
 The same wood-to-gas inventory records two trace catalyst disposal
 exchanges. Felder describes a methanation catalyst made of equal masses
 of nickel and aluminium oxide, with 98% recycling assumed for each.
-The future plant table lists 9.97 nanograms of disposal per constituent
-per MJ. Scaling from the projected 65% conversion efficiency to the
-earlier 56% efficiency gives about 11.6 nanograms, consistent with both
-archived amounts. That calculation checks the scale and leaves the
-archived amounts intact. It does not establish a receiving facility
-or whether the two constituents are discarded together. The workbook
-uses municipal treatment of scrap aluminium and copper as proxies.
-The native nickel-based catalyst inventory supplies fresh material and
-has no spent-catalyst treatment. Both waste links remain open.
+The archived inventory assigns 11.6 nanograms of each constituent per MJ
+to municipal scrap-metal treatment. The later PSI wood-to-gas study
+sends the unrecovered catalyst to hazardous-waste incineration.
+BrightPath uses the native Swiss average hazardous-waste incinerator
+for those two exchanges at medium confidence and keeps both recorded
+amounts. The native service uses its own moisture, collection, fuel and
+ash treatment. The exact site and nickel residue partition remain
+unknown. There is no additional recycling or avoided production credit.
+
+In the EF 3.1 screen, the two treatment exchanges contribute less than
+0.000003% of the ten matched positive background inputs in all 16
+categories. Assigning the full recorded nickel mass to the most
+sensitive single modelled receiving compartment adds less than 0.01%
+in every category on that basis. These checks exclude foreground
+emissions and other waste exchanges.
 `Felder, wood-to-gas process and Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=81>`_,
+`Steubing et al., follow-up wood-to-gas assessment, section 3.1.2.5 <https://doi.org/10.1016/j.biombioe.2011.03.036>`_,
 `CLIC wood-to-gas inventory, record 72 <https://zenodo.org/records/24278693>`_.
 
 The German steel refining inventory (4604) also reuses the native

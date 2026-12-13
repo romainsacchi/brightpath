@@ -26262,6 +26262,18 @@ def test_spodumene_reagents_use_the_reviewed_supply_without_rescaling_the_foregr
             "Natural rubber based sealing, at plant",
             1,
         ),
+        (
+            "bp-143362ac3ac8e3b2",
+            "synthetic natural gas from wood, 70 bar, at plant",
+            "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+            -1,
+        ),
+        (
+            "bp-098818708c169d71",
+            "synthetic natural gas from wood, 70 bar, at plant",
+            "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+            -1,
+        ),
     ],
 )
 def test_native_reuse_is_bound_to_the_exact_purchase(rule_id, original_name, target_name, factor):
