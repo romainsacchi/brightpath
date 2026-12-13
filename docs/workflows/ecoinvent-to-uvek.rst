@@ -16595,6 +16595,28 @@ are unchanged, and no generic supplier or helper is approved.
 `TianGong LCA Data Working Group, NGL secondary copper inputs and outputs <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_,
 `Liu et al., barium sulfate in copper mould release <https://enfijournals.enfi.com.cn/lsky/article/abstract/20220303>`_.
 
+A Chinese supplier assessment links Daping Jinling underground ore to
+the production of 250-mesh ground barite. At design capacity its mill
+uses 1.00008 kg of ore, 0.001734 kWh of electricity and 0.0047 L of
+fresh water per kilogram of powder. The water balance separates fresh
+make-up from recirculated wash water. The ore approval covers extraction
+only. The mill assessment gives neither the mine's operating inventory
+nor a finished chemical assay or the powder's use in anode casting.
+A natural barite product sold for anode casting confirms the application
+but does not link this mill to the NGL copper inventory.
+
+The original inventory's 60.3 kg of barium sulfate per tonne of refined
+copper also warrants checking the purchase basis. For comparison, the
+Shahrbabak study reports 0.3 kg of sprayed suspension per tonne of anodes.
+Those quantities describe different installations and outputs. The
+comparison cannot establish whether the archived amount refers to dry
+powder, prepared suspension or a broader use. Preserve the archived
+amount while the grade and supply boundary remain open.
+`Andeli mill assessment, Tables 2-2 to 2-6 <https://www.pingli.gov.cn/UploadFiles/akjyhfj67/file/20241111/20241111094231_5497.pdf#page=12>`_,
+`Ankang mine approval, An Huan Han [2023] No. 259 <https://hbj.ankang.gov.cn/UploadFiles/akjyhfj17/file/20230912/20230912114249_4497.pdf#page=1>`_,
+`Başer Mining, natural barite for copper anode mould release <https://basermining.com/products/casting-moulding-releasing>`_,
+`Shahrbabak copper anode casting study <https://www.sciencedirect.com/science/article/pii/S1044580325001111>`_.
+
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
 UVEK's current ENTSO-E grid at the same delivered voltage. It includes the
