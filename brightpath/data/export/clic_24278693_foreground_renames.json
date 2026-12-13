@@ -13126,7 +13126,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.00117,
-      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Potato starch is not the documented supply. Preserve the archive total and the two separate crop origins, and confirm the cassava product boundary before applying a UVEK starch blend.",
+      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Potato starch is not the documented supply. A Paraná factory survey gives a useful electricity and wastewater range, but its two plants with a receiving-water outlet report more methane than their reported influent organic loads can supply on the same operating basis. Verify coincident wastewater and gas measurements, external digester feeds if any, and the final effluent before using those balances for the cassava share. Preserve the archive total and the two separate crop origins.",
       "links": [
         {
           "consumer_id": 4575,
@@ -13150,7 +13150,9 @@
         "https://www.repositorio.ufop.br/handle/123456789/3508 (Ferreira thesis, Table 4.7, printed page 74)",
         "https://doi.org/10.1016/j.jclepro.2015.05.140 (Ferreira and Leite, Tables 1 and 6)",
         "https://zenodo.org/records/24278693 (record 4575, publication 6776, exchange 12)",
-        "https://www.samarco.com/wp-content/uploads/2020/12/2012-Relatorio-Anual-de-Sustentabilidade.pdf#page=57 (documented use of both crops)"
+        "https://www.samarco.com/wp-content/uploads/2020/12/2012-Relatorio-Anual-de-Sustentabilidade.pdf#page=57 (documented use of both crops)",
+        "https://repositorio.uel.br/items/77e5f36d-04cb-49fb-8e94-6930934978f0 (Taiatele Junior, Table 6, plant output, utilities, wastewater and biogas)",
+        "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21 (IPCC, section 6.2.3.2, maximum methane production from chemical oxygen demand)"
       ]
     },
     {

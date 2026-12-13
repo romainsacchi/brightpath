@@ -14626,6 +14626,26 @@ credit or treating the applied nutrients as releases to water.
 `Tonello, Paraná mill sampling and laboratory characterization, Table 5 <https://tede.unioeste.br/bitstream/tede/6455/5/TAMIRIS_TONELLO.2022.pdf#page=40>`_,
 `Silva et al., Cianorte mill lagoon outlet and soil experiment, Table 4 <https://www.periodicos.uem.br/ojs/index.php/ActaSciAgron/article/download/1801/1258/5834#page=3>`_.
 
+A separate survey of seven Paraná starch mills identifies two plants
+with covered digestion and a treated-water outfall. For the plant with
+an interpretable electricity bill, the reported totals give 0.10–0.12
+kWh and 15–18 litres of process effluent per kilogram of output. These
+are whole-plant bounds using either reported starch alone or starch plus
+the separately reported product as the denominator. The effluent range
+assumes the reported hourly flow continues through the operating day.
+The two plants each report 90 m³ of wastewater per hour at 9 g/L
+chemical oxygen demand. At that load, even complete conversion could
+produce only about 284 normal cubic metres of methane per hour.
+Converting the reported 30 °C biogas volumes to normal conditions at
+assumed atmospheric pressure gives about 382 and 310 normal cubic
+metres of methane per hour. The reported rates may describe different
+operating periods or omit another digester feed. Before using these
+plants for a cassava helper, reconcile the gas and liquid flow basis
+and obtain final-effluent values for the documented outfall. The blend
+still requires a reviewed cassava supply.
+`Taiatele Junior, Paraná plant survey, Table 6 and section 4.1 <https://repositorio.uel.br/items/77e5f36d-04cb-49fb-8e94-6930934978f0>`_,
+`IPCC, industrial wastewater methane potential, section 6.2.3.2 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
