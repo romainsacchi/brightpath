@@ -96,7 +96,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-roe-aluminium-fresh-cathode-carbon-block": "4a07c987761531e08a65b5c65cf039b9a097a08128cb66bbd98ebd7777b7d912",
     "clic-roe-carbon-pot-lining-cryolite-recovery": "36854d4596d067b56e1eb6a7a6b998b62f06400858f13c5ffb6ffe5bebbb102f",
     "clic-roe-refractory-pot-lining-fluoride-recovery": "76bbe958efe32c935649c945daad03d370261c327f5d593249e11a3c23f2bc1d",
-    "clic-roe-electrolysis-scrubber-sludge-pond": "33bbbd2445269acd0bd4ae27a615c24060ac1f1869e86f1172917f766e289ebe",
+    "clic-roe-electrolysis-scrubber-sludge-pond": "50663ca74cebbcf5073aba7234368d2eeecad6a6a743b825425bb7a9e45da96e",
     "clic-roe-anode-carbon-waste-landfill": "2643cd13009c33c691fe0bb65920b39e8bd0cdb0d9641f9bcaf926ff4c9c632d",
     "clic-roe-anode-refractory-external-recycling": "771eee9b7f4c0d3d357d0de3b472d3097f775d2afedce7ecf0660eab5bf50613",
     "clic-xinjiang-ammonia-solution-28": "009b1c06b4b0fd59b35e45a60ca9bbc16f17e47ed64f50c9f0168f2ba16d842a",

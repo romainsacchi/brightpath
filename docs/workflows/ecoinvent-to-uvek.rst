@@ -12698,9 +12698,16 @@ registered footprint and capacity come from the waste-site register.
 Liner thickness, pumping energy and occupation time are scenario
 assumptions. Site monitoring points to possible seepage, but the
 published concentrations cannot establish a discharge mass for this
-sludge. The approval applies only to this exchange.
+sludge. The inventory's separate 22.754 g of carbon waste or mixed
+residue uses the same pond operation. The Bratsk study reports separate
+carbon-rich flotation tailings and electrofilter dust going to an
+impoundment of this type. The Bratsk and Krasnoyarsk registers list
+both streams at the facilities that accept scrubber sludge. The helper
+preserves both archived masses. Their exact composition, moisture and
+handling before delivery to the pond remain uncertain.
 `Krasnoyarsk 2019 environmental assessment, sections 11.2–11.3 <https://www.admkrsk.ru/city/areas/sov/Documents/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D0%B8%20%D0%B0%D0%B1%D1%8A%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F/%D0%9E%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BD%D0%B8%D1%8F/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0%203_%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5%20%D0%BD%D0%B5%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B0.pdf#page=44>`_,
-`Registered capacity and footprint, entry 24-00046-Х-00592-250914 <https://pravo.ppt.ru/prikaz/rosprirodnadzor/n-348-300081>`_.
+`Krasnoyarsk waste site, entry 24-00046-Х-00592-250914 <https://pravo.ppt.ru/prikaz/rosprirodnadzor/n-348-300081>`_,
+`Bratsk waste site, entry 38-00007-Х-00479-010814 <https://dcvi.tks.ru/document/843239>`_.
 
 The Oceania bauxite mine (4334) uses the native Australian hard coal
 at regional storage. The workbook converts the survey's fuel energy

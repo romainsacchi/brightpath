@@ -7182,7 +7182,13 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "bp-67f8423a34757c5d",
             "clic-roe-carbon-pot-lining-cryolite-recovery",
             -0.006515947511006691,
+            -0.0032579737555033455,
+        ),
+        (
+            "bp-67f8423a34757c5d",
+            "clic-roe-electrolysis-scrubber-sludge-pond",
             -0.02275381676899456,
+            -0.01137690838449728,
         ),
         (
             "bp-6a25c2f421b746dc",
