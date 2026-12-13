@@ -8188,6 +8188,32 @@ differences to explain before approving the substitution. The
 comparison uses the source inventory only to diagnose differences.
 Its quantities do not enter the proposed helpers.
 
+A Turkish textile mill reports 0.40 kWh and 6.5 kg of purchased
+steam per kilogram for tubular knit drying. Table 5 lists other
+drying and mechanical-finishing steps separately. At 4–8 bar
+absolute, condensation at saturation gives roughly 13.3–13.9 MJ
+per kilogram of fabric for this one drying step. The pressure
+range is a sensitivity assumption. The mill gives no steam pressure
+or fuel mix for its external supplier. The paper's separate
+30 MJ/kg aggregate for final finishing cannot be used as the heat
+demand of this single dryer.
+
+Using the Turkish drying quantities with the independent Indian
+padding inputs gives about 0.19 kg CO₂ equivalent per coat with
+UVEK wood heat, 0.72–0.74 kg with natural gas heat and 1.05 kg
+with the native European steam mix linked by measured mass. The
+native steam includes natural gas, heavy fuel oil and makeup water.
+The two useful-heat scenarios model no separate makeup water.
+The comparison leaves the padding recipe fixed and excludes
+compaction, effluent and offcut treatment. Varying the dryer heat
+alone can explain much of the difference in climate scores between
+the previously tested Indian mill and the archived supplier.
+The wood heat case also raises the land-use score to about three
+times the gas heat case. The candidate needs a defensible heat
+scenario and the remaining material balances before approval.
+`Demirel et al., Table 5 and external steam supply <https://dergipark.org.tr/en/download/article-file/5456196#page=13>`_,
+`Singapore National Environment Agency, saturated steam properties, Table 1.4 <https://www.nea.gov.sg/docs/default-source/our-services/energy-efficiency/industrial-sector/scem/scas.pdf#page=20>`_.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram
