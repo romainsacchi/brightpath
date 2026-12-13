@@ -21096,6 +21096,151 @@
   "reviewed_supplier_intent_notes": [
     {
       "archived_identity": [
+        "market for refinery sludge",
+        "refinery sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Sanjuan-Delmás et al. SM-B row 38 identifies lime sludge from the Swedish smelter. Six RAWCLIC workbooks carry the row into allocated foregrounds under the refinery sludge market. The contemporaneous permit places dewatered precipitate in the surface landfill Deponi 16. The study sheet labels the lime sludge as about 0.00251 kg per 1000 kg copper cathode. Applying that rate to the operator’s 2015 production gives about 0.52 tonnes for the year. A later consultation cites up to 2000 tonnes of dry lime sludge per year at the site. These figures have different allocation, year and possibly wet/dry bases and cannot determine a rescaling. The best available native residual landfill treatment uses decarbonising residue at 30% water with its own trace release profile. The mass basis and cell-specific releases remain open. This review does not authorize a treatment mapping.",
+      "evidence": [
+        "https://doi.org/10.1007/s11367-021-02018-5 (original SM-B row 38, lime sludge and modeled mass; row 6, cathode reference)",
+        "https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30 (2015 Rönnskär cathode production)",
+        "https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=9 (section 4.1, landfill and dry lime sludge throughput)",
+        "https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=14 (sludge characteristics and moisture after sedimentation)",
+        "https://zenodo.org/records/15075067 (RAWCLIC Cu, Pb, Se, Ag, Te and Zn workbooks, row 109 of each Rönnskär sheet)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 49,
+          "archived_amount": -6.571980302529588e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ]
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 49,
+          "archived_amount": -1.971699620206874e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ]
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 49,
+          "archived_amount": -2.569558221338839e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ]
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 49,
+          "archived_amount": -0.0006425138271236882,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ]
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 49,
+          "archived_amount": -1.854135091558338e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ]
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 49,
+          "archived_amount": -2.538394680410399e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of metal scrap, mixed, for recycling, unsorted, sorting",
         "iron scrap, sorted, pressed",
         "Europe without Switzerland",

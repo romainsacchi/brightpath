@@ -22851,6 +22851,16 @@ Before building a helper, also establish which releases are already
 counted in the foreground water emissions. Do not convert bulk metal
 content or leaching-test results directly into environmental releases.
 
+The original inventory labels this row as 0.00251 kg for its
+1,000 kg copper-cathode reference. Applying that rate to the operator's
+206,059 tonnes of cathode in 2015 gives about 0.52 tonnes of sludge
+for the year. Boliden later reports up to 2,000 tonnes of dry lime
+sludge a year at the same disposal site. The comparison uses a
+study-specific, allocated inventory and a later whole-site figure.
+It cannot establish a correction factor or even the original
+wet-versus-dry basis. It identifies a discrepancy to reconcile before
+scaling a landfill inventory to these six exchanges.
+
 The archive uses the same ecoinvent 3.10 sludge supplier in eight
 records. Row 109 of the published workbooks traces the exchange in CLIC records
 4505, 4632, 4923, 4944, 4959 and 5032 to the Rönnskär lime
@@ -22869,6 +22879,8 @@ release estimate and the mass basis of the study's sludge amount
 would allow a further review.
 
 `Sanjuan-Delmás et al., original inventory SM-B row 38 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
+`Boliden Deponi 16 consultation, section 4.1, dry lime sludge throughput <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=9>`_,
 `RAWCLIC metal workbooks, row 109 <https://zenodo.org/records/15075067>`_,
 `Rönnskär 2013 permit, sections 4.2.6.3 and 4.4.2.1.2 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=32>`_,
 `Boliden Deponi 16 consultation, section 6.3 and Table 7-1 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=16>`_,
