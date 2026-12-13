@@ -27551,9 +27551,19 @@ cathode model include assembly materials and spent refractory
 treatment. The foreground separately records spent lining. Changing
 the electricity supplier would not fix this overlap. Use a new carbon
 block supply before installation and removal, keeping the original
-kilograms and the separate waste links. The exact grade and suppliers
-are not specified by the survey. The audit and runtime flag the eight
-exact purchases pending a compatible supply.
+kilograms and the separate waste links. The survey gives no breakdown
+by grade or supplier. Seven purchases still need a compatible supply.
+
+The Russia and Other Europe inventory (4352) uses a semi-graphitic
+replacement block at medium confidence. A contract covering the survey
+year identifies Novosibirsk as a supplier to RUSAL. The manufacturer's
+N1 grade gives the model's blend of calcined anthracite and synthetic
+graphite. The helper adds coal-tar pitch, baking, machining and a rail
+delivery estimate. It represents one documented grade as a proxy for
+the regional purchase. The actual grade mix, energy use and direct
+emissions at the plant remain uncertain.
+`RUSAL cathode block supply contract, 2018–2022 <https://rusal.ru/en/press-center/press-releases/rusal_and_energoprom_entered_into_long_term_contract_for_supply_of_carbon_graphite_products/>`_,
+`EL 6 Novosibirsk cathode block grades <https://www.el6group.ru/en/assets/uploads/files/docs/2022/06/el6-group-eng.pdf#page=11>`_.
 
 The Polish Tokai COBEX study documents a plant-gate graphitized block.
 It reports 5.5 kg CO₂ equivalent per kilogram with average Polish

@@ -2620,12 +2620,12 @@ def test_iai_industrial_waste_total_and_hazardous_subtotal_are_both_flagged():
     assert not reviewed_clic_exchange_blockers([{**ds, "code": "other-refinery"}], source)
 
 
-def test_iai_cathode_boundary_finding_only_covers_the_eight_fresh_carbon_purchases():
+def test_iai_cathode_boundary_finding_covers_the_remaining_fresh_carbon_purchases():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [r for r in proof["open_supplier_intent_reviews"] if "not a finished pot assembly" in r["basis"]]
-    assert [link["consumer_id"] for link in review["links"]] == [4331, 4337, 4342, 4347, 4352, 4356, 4360, 4365]
+    assert [link["consumer_id"] for link in review["links"]] == [4331, 4337, 4342, 4347, 4356, 4360, 4365]
     for link in review["links"]:
         owner = link["runtime_owner"]
         exchange = {
@@ -4773,7 +4773,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "count the subtotal twice",
             ],
         ),
-        (4352, 6553, [3], ["cathode carbon"]),
         (
             4356,
             6557,
@@ -7191,9 +7190,15 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             -0.0002484014743001706,
             -0.004838975119156464,
         ),
+        (
+            "bp-ac872f2cef174e08",
+            "clic-roe-aluminium-fresh-cathode-carbon-block",
+            0.008939705282313934,
+            0.005980786161940384,
+        ),
     ],
 )
-def test_clic_aluminium_waste_treats_the_exact_discard(rule_id, recipe_id, discard_amount, other_discard_amount):
+def test_clic_aluminium_resolves_the_exact_exchange(rule_id, recipe_id, discard_amount, other_discard_amount):
     decisions = audit.load_uvek_quality_review()["decisions"]
     resource = audit.load_uvek_technosphere_resource()
     decision = decisions[rule_id]
@@ -7225,7 +7230,8 @@ def test_clic_aluminium_waste_treats_the_exact_discard(rule_id, recipe_id, disca
         source_document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
     )
     assert result.succeeded, result.report.to_json()
-    converted, helper = result.value.data
+    converted, *helpers = result.value.data
+    (helper,) = [item for item in helpers if item["brightpath_conversion"]["recipe_id"] == recipe_id]
     assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
     assert converted["exchanges"][1]["amount"] == abs(demand["amount"])
     assert converted["exchanges"][1]["input"][1] == helper["code"]

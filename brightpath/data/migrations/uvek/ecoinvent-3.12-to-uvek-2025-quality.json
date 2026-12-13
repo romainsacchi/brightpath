@@ -475253,20 +475253,244 @@
       }
     },
     "bp-ac872f2cef174e08": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["cathode production, for aluminium electrolysis","cathode, for aluminium electrolysis","RER","kilogram"],"inventory_sha256": "a5335154d2a37c06bdea34b0e4566a1300e1dca652365eda1f60de5648f15b3d","metadata_sha256": "61e2fdd0e61073d197c59c81d5760e5291f8dfc514e3100dd37c1d5915399f6b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "cathode production, for aluminium electrolysis",
+            "cathode, for aluminium electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "a5335154d2a37c06bdea34b0e4566a1300e1dca652365eda1f60de5648f15b3d",
+          "metadata_sha256": "61e2fdd0e61073d197c59c81d5760e5291f8dfc514e3100dd37c1d5915399f6b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 27},"identity": ["cathode production, for aluminium electrolysis","cathode, for aluminium electrolysis","RoW","kilogram"],"inventory_sha256": "bec695e58bdefb5e892e0c040fa924bda219a95928ec270cabe7618c372929b9","metadata_sha256": "93dabc6d0872f42bbf7099c0bbf2bc612a4f9344d8799b686901311b6efc909a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 27
+          },
+          "identity": [
+            "cathode production, for aluminium electrolysis",
+            "cathode, for aluminium electrolysis",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "bec695e58bdefb5e892e0c040fa924bda219a95928ec270cabe7618c372929b9",
+          "metadata_sha256": "93dabc6d0872f42bbf7099c0bbf2bc612a4f9344d8799b686901311b6efc909a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "RU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "6eda779c15b5b09461674ea9c203a2cf879b53f3380115c2a7d34ee05732b37f",
+          "metadata_sha256": "0e45adc38635aa3ffc5a9381cf4da00c1bb39fff6a5838c2f81f1cb31bbeb90a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 60,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Hard coal coke, at plant",
+            "Hard coal coke, at plant",
+            "RER",
+            "megajoule"
+          ],
+          "inventory_sha256": "83812df80bbb7b282928d52dd6145013973b67fc5bfd4d4ab05d7866cc74653b",
+          "metadata_sha256": "9ac5a9c89a26f42be1e2b216ccdb780f7da855307bd657ffc9c8457b46508381",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 21,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Hard coal, at regional storage",
+            "Hard coal, at regional storage",
+            "RU",
+            "kilogram"
+          ],
+          "inventory_sha256": "ee72627d7023517072f4f6c281ca2cee43d4944586ea4b45346e7c1ef5c02654",
+          "metadata_sha256": "5da5e2e6801a207e446188758e2bdb00b530d310fc3e665ea1a213735677a668",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 24,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Natural gas, burned in industrial furnace 1MW",
+            "Natural gas, burned in industrial furnace 1MW",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f",
+          "metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "market producer mix changes function or boundary",
-      "fingerprint": "82d365ea56079e60c561dde2a8be9e51ee593e6af053defb77be2fb13edd1f36",
-      "reason": "The source market buys about 67% of its supply from producers whose specified production this UVEK candidate cannot represent. The source operation draws almost all of its direct electricity from grids outside Europe. The UVEK candidate draws that electricity from European or Swiss grids. Replacing the source would change a material input even though the reference unit agrees.",
+      "fingerprint": "70c8a15e50690d1a4877384404a65b8e5e623161f7c2f1f5c20566651affad90",
+      "reason": "The archived cathode market and native UVEK cathode include assembly materials and spent lining treatment. Only the evidenced fresh-carbon purchase may use the new replacement block helper. The source market buys about 67% of its supply from producers whose specified production this UVEK candidate cannot represent. The source operation draws almost all of its direct electricity from grids outside Europe. The UVEK candidate draws that electricity from European or Swiss grids. Replacing the source would change a material input even though the reference unit agrees.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Russia and Other Europe electrolysis survey, I27)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 63)",
+            "https://rusal.ru/en/press-center/press-releases/rusal_and_energoprom_entered_into_long_term_contract_for_supply_of_carbon_graphite_products/ (RUSAL 2018–2022 Novosibirsk cathode block contract)",
+            "https://www.el6group.ru/en/assets/uploads/files/docs/2022/06/el6-group-eng.pdf#page=11 (Novosibirsk N1 aggregate grade and other variants)",
+            "https://www.el6group.ru/klientam/produkcziya-i-texnologii/produkcziya/katodnyie-bloki/ (coal-tar pitch binder and synthetic graphite)",
+            "https://rusal.ru/investors/info/docs/PROSPECTUS.pdf#page=1014 (historical RUSAL semi-graphitic supply and rail delivery)",
+            "https://patents.google.com/patent/CN100494507C/en (15–25% pitch in a semi-graphitic cathode block green batch)",
+            "https://tekhnosfera.com/sovershenstvovanie-tehnologii-prokalki-uglerodistogo-syrya-vo-vraschayuschihsya-pechah-elektrodnogo-proizvodstva (Table 2, Russian anthracite calcination balance)",
+            "https://www.osti.gov/servlets/purl/3008207#page=7 (Pandey et al., Figure 2, public industrial synthetic graphite block balance)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=1020 (section 10.2, baking energy and controlled stack concentration analogues)"
+          ],
+          "exchange_match": {
+            "amount": 0.008939705282313934,
+            "comment": null
+          },
+          "fingerprint": "abf1d25036e3f4aaab091ff2116b08a9a5131a4ba3d18805062e501909616948",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0028",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The regional aluminium survey specifies 8.940 g of cathode carbon per kilogram of liquid aluminium. RUSAL contracted for Novosibirsk cathode blocks during the survey period. Represent a delivered semi-graphitic replacement block with the manufacturer's N1 aggregate proportions, 70% gas-calcined anthracite and 30% synthetic graphite. Use 15% coal-tar pitch in the green batch and a 60% binder coking yield as representative assumptions. The Russian calcination balance gives anthracite losses and fuel. Use Russian hard coal for anthracite supply and public synthetic graphite block data, including its separate graphitisation energy, for the graphite aggregate. Use the existing calcined petroleum coke and finished coal-tar binder helpers. Use Russian grid power, 6 MJ of baking fuel per kilogram, and a 1,000 km rail delivery proxy. Fossil carbon dioxide from non-fuel losses assumes oxidation of 85% carbon in the losses. Controlled dust and benzo[a]pyrene use European concentration analogues and an estimated gas volume. The grade mix, suppliers of the aggregates, plant yields, heat source, haul and releases remain uncertain. The service covers fresh carbon only. Steel, refractories, installation, cell operation and spent lining disposal are outside it.",
+          "recipe_id": "clic-roe-aluminium-fresh-cathode-carbon-block",
+          "runtime_foreground_codes": {
+            "clic-0ff133ff7dd44f609aaa3fbd5c85d938": "rawclic-reviewed-0028"
+          }
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for cathode, for aluminium electrolysis","cathode, for aluminium electrolysis","GLO","kilogram"],"inventory_sha256": "807babce58888f9f39b7e7dde81574c5ffcf4b9193a81ce3b7bc5fd5ade2223f","metadata_sha256": "a554bc254903dac737502b26c75e7e780227e72e2b9636b85da5f3413b11f7f7","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for cathode, for aluminium electrolysis",
+            "cathode, for aluminium electrolysis",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "807babce58888f9f39b7e7dde81574c5ffcf4b9193a81ce3b7bc5fd5ade2223f",
+          "metadata_sha256": "a554bc254903dac737502b26c75e7e780227e72e2b9636b85da5f3413b11f7f7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["Cathode, aluminium electrolysis","Cathode, aluminium electrolysis","RER","kilogram"],"inventory_sha256": "7392e907bb530a924291c4aa3543ccd115b505b7e1cbf5143845c7fae2d2ddee","metadata_sha256": "f2c223c972124203fc0073b6fac9cf9667f046093e5e99e018b61069a2e0ae39","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "Cathode, aluminium electrolysis",
+            "Cathode, aluminium electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "7392e907bb530a924291c4aa3543ccd115b505b7e1cbf5143845c7fae2d2ddee",
+          "metadata_sha256": "f2c223c972124203fc0073b6fac9cf9667f046093e5e99e018b61069a2e0ae39",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

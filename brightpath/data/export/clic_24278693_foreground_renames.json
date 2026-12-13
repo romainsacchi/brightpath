@@ -12239,23 +12239,6 @@
           }
         },
         {
-          "consumer_id": 4352,
-          "consumer_publication": 6553,
-          "exchange_index": 3,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.008939705282313934,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0028",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, Russia & RER w/o EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
           "consumer_id": 4356,
           "consumer_publication": 6557,
           "exchange_index": 5,
