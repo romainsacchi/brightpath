@@ -22146,6 +22146,29 @@ purchases open.
 `Zibo Chenbo assessment, Table 2-2-13 and Figure 2-2-8 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=bd1d7926e0524be692a5e2efedfdcd77.pdf#page=79>`_,
 `Peruvian distributor safety data sheet, section 2 <https://www.buenaventura.com/wp-content/uploads/2024/10/HDSM_0603-A_SULFHIDRATO-DE-SODIO-70_02.10.2019.pdf#page=1>`_.
 
+The Reactivos Nacionales plant in Peru provides a local liquid-route
+candidate. It makes roughly 43% NaHS solution by recovering hydrogen
+sulfide from dithiophosphoric-acid production. The published batch
+balance yields 149.5 kg of new active NaHS after allowing for internal
+recycle. It uses about 0.71 kg of active caustic and 0.23 kg of
+added soft water per kilogram of active product. Four hours at the
+reported agitator load gives about 0.033 kWh per active kilogram
+for agitation alone. Including the associated engineering study's
+design loads for the recirculation pump and blower gives about
+0.13 kWh per active kilogram if both run for the four hours.
+The cooling-water flow is about 13 litres per active kilogram
+through the equipment. The study does not give net cooling-water
+use or a measured sulfur release at the plant boundary.
+
+Gold Fields Peru lists this producer's reagent, but that does not
+identify the source for the older Yanacocha inventory. The integrated
+route also needs an allocation decision for the recovered sulfur feed.
+Keep the 43% liquid scenario available for checking a documented
+local purchase. It does not resolve the four global-market links.
+`Reátegui-Romero et al., industrial batch balance and agitation, sections 3.6–3.7 <https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/>`_,
+`UNMSM plant engineering study, sections 6.10–6.11 and Table 52 <https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43>`_,
+`Gold Fields Peru, Reactivos Nacionales safety data sheet <https://www.goldfields.com.pe/wp-content/uploads/2022/04/GF-MP-1167A-Sulfhidrato-de-sodio-NaSH-de-Renasa.pdf#page=1>`_.
+
 The US ammonium paratungstate inventory has two separate wastewater
 quantity issues. The first copies the deionized wash-water mass in
 kilograms into a treatment demand in cubic metres without changing the
