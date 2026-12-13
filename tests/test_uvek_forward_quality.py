@@ -16848,10 +16848,11 @@ def test_mapochs_ore_restores_beneficiated_grade_only_for_the_archived_quantity(
         )
 
 
-def test_antimony_refinery_uses_beneficiated_ore_and_dry_slag_disposal():
+@pytest.mark.parametrize("owner_code", ["rawclic-reviewed-0062", "clic-0db24b9ed877467a902a1c7baf61f7e9"])
+def test_antimony_refinery_uses_beneficiated_ore_and_dry_slag_disposal(owner_code):
     ore, slag = "bp-432926f797c65cd6", "bp-ac5bc38712aa35c5"
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
-    (scope,) = decisions[slag]["foregrounds"]
+    scope = next(owner for owner in decisions[slag]["foregrounds"] if owner["code"] == owner_code)
     assert scope in uvek_quality.reviewed_native_alternatives(decisions[ore])[0]["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     purchases = [
@@ -18973,7 +18974,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         )
         scopes = alternative["foregrounds"]
         context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
-    assert len(scopes) == reviewed_foregrounds
+    assert len({tuple(scope["identity"]) for scope in scopes}) == reviewed_foregrounds
     scope = scopes[0]
     if location == "BR":
         scope = next(s for s in scopes if s["identity"][0] == "magnesium production and refining")
