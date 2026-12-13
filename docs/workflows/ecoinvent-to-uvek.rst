@@ -28386,10 +28386,17 @@ waste treatment are preserved.
 The Chinese tungsten concentrate inventory (4982) reports about 34 kg
 of waste iron per kg of concentrate. This reconciles to the reported
 64 kg per kg of tungsten carbide when converted to the workbook's
-concentrate basis. The source lists waste iron separately from gangue
-and gives neither its composition nor its treatment. This exchange
-still needs evidence for the applicable treatment.
+concentrate basis. The same table reports only 1.03 kg of iron and steel
+inputs per kg of carbide, so those inputs cannot account for the
+outgoing quantity as equipment scrap. The Dajishan tungsten mine in
+Jiangxi uses an electromagnet to remove waste iron during crushing and
+sells it to steelworks. Its operating report lists that scrap separately
+from rock and tailings. These records explain a recycling route for
+identified scrap. The source still needs confirmation of the archived
+material, mass basis and receiving treatment. BrightPath flags the
+exact exchange and preserves the reported amount.
 `Furberg et al., Table S18, original Chinese inventory comparison <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`Dajishan tungsten mine, crushing flowsheet and section 3.3.4 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=131>`_,
 `RAWCLIC tungsten inventory, PR1 row 27 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
 The Mapochs magnetite inventory uses the stationary building inputs

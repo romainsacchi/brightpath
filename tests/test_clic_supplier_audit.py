@@ -5290,8 +5290,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4982,
             7183,
-            [4, 6, 17],
-            ["reported direct discharge", "Neither identifies the iron as agglomerated iron ore", "26 tonnes"],
+            [4, 6, 17, 18],
+            [
+                "reported direct discharge",
+                "Neither identifies the iron as agglomerated iron ore",
+                "26 tonnes",
+                "64 kg of waste iron",
+            ],
         ),
         (4983, 7184, [6, 21], ["reagent as ammonium sulfide", "Confirm that final route and waste acceptance"]),
         (4405, 6606, [13, 14], ["boron-bearing residues", "mineral concentrator sludge"]),
