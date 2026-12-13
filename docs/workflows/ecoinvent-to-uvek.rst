@@ -29876,24 +29876,24 @@ landfill, without identifying the originating furnace.
 `CBA annual report 2021, p. 93 <https://relatorioanual2021.cba.com.br/storage/CBA_RA_2021.pdf#page=93>`_ and
 `Aluar solid-waste management procedure, p. 2 <https://argentinambiental.com/wp-content/uploads/pdf/AA63-60-Aluar_Gestion_Efluentes_Y_Residuos_Planta.pdf#page=2>`_.
 
-The European casting exchange (4348) still needs evidence on its
-landfill class. Aluminium Dunkerque's 2020 register lists a segregated
-cast-house refractory stream as hazardous waste sent for landfill
-or physicochemical treatment. It separately lists ladle refractory
-from electrolysis as non-hazardous and sent for physicochemical
-treatment. This is relevant to the separate electrolysis exchange
-(4347), whose regional sum gives no treatment split.
-Its later sustainability report also identifies contaminated refractories
-formerly sent to engineered landfill. These examples establish that
-European cast-house refractory can need a different service even when
-it is separate from spent pot lining. The regional survey does not
-give the share or composition of the contaminated material.
-`IAI North American and European product sheets, cell K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
-`RAWCLIC aluminium workbook, PR3 row 131 and PR4 row 142 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+The European electrolysis and casting inventories (4347 and 4348)
+report 0.466 and 0.389 g of landfilled refractory per kilogram of
+their products. The survey row excludes spent pot lining and has 44%
+and 50% production coverage, respectively. Aluminium Dunkerque's
+prefectural permit lists class-1 landfill for both electrolysis ladle
+refractory and contaminated cast-house refractory. It lists recovery
+for the separate non-hazardous cast-house refractory. The plant's
+2020 register also lists physicochemical treatment. The permit gives
+evidence of a secure-landfill route at one plant. The regional survey
+gives no mass split by landfill class, conditioning or waste assay.
+The two exchanges remain open. The UVEK refractory-specific landfill
+inventory models spent pot lining, which has a separate survey row.
+`IAI European product sheet, cells I93–L93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC aluminium workbook, PR3 row 131 and PR4 rows 100 and 142 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
 `Intalco solid waste control plan, Table 2 <https://www.whatcomcounty.us/DocumentCenter/View/94077/sepa2024-00038---Intalco-Solid-Waste-Control-Plan-01092025#page=4>`_,
 `Québec environmental review of the Alma smelter, Table 3.4 <https://archives.bape.gouv.qc.ca/sections/rapports/publications/bape120.pdf#page=94>`_,
-`Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_,
-`Aluminium Dunkerque 2025 sustainability report, waste recovery <https://www.aluminiumdunkerque.fr/wp-content/uploads/2026/03/RAPPORT_RSE_ALUMINIUM_DK_2025.pdf#page=23>`_.
+`Aluminium Dunkerque prefectural permit, section 6.3, pp. 51–52 <https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51>`_ and
+`Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_.
 
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,

@@ -10729,7 +10729,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The reported mass uniquely matches IAI row 93 for landfilled refractory excluding spent pot lining. The survey reports landfilled pot lining separately in row 89. The regional totals do not identify contaminant concentrations, conditioning or landfill class for this exact refractory. Keep the mass separate from the recycling row and do not use a spent pot lining service.",
+      "basis": "Both masses match IAI row 93 for landfilled refractory excluding spent pot lining in the Europe product sheet. The Dunkerque prefectural permit lists class-1 landfill for electrolysis ladle refractory and contaminated cast-house refractory, with recovery for the separate non-hazardous cast-house stream. The survey gives no regional landfill class split, waste assay or conditioning quantities. A matching UVEK treatment needs evidence for those parameters. Preserve both masses and their separate scopes.",
       "links": [
         {
           "consumer_id": 4347,
@@ -10775,10 +10775,9 @@
         }
       ],
       "evidence": [
-        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (regional product sheets, row 93, in the anode, electrolysis or casting column)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
-        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
-        "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe product sheet, cells I93:L93)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR rows 100 and 142)",
+        "https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51 (prefectural permit, section 6.3, electrolysis ladle refractory on page 51 and the two cast-house refractory classes on page 52)"
       ]
     },
     {
