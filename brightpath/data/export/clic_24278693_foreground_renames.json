@@ -10162,7 +10162,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Taranto converter study reports 2 tonnes of outgoing oil per million tonnes of steel. RAWCLIC and CLIC retain the corresponding 2 grams per tonne of steel separately from the adjacent solid wastes. The operator reports sending used mineral oil off-site for recovery. The national consortium reports regeneration, energy recovery and destruction for different oil streams. Its national shares do not identify the converter oil receiver or the point at which this waste became a recyclable feedstock. Keep the exact outgoing amount and review the recovery boundary before applying a treatment or recycling supplier.",
+      "basis": "The Taranto converter study reports 2 tonnes of outgoing oil per million tonnes of steel. RAWCLIC and CLIC retain the corresponding 2 grams per tonne of steel separately from the adjacent solid wastes. The operator reports sending used mineral oil off-site for recovery. The 2010 consortium directory identifies a licensed collector in Taranto and the consortium report separates collection from downstream treatment. The records do not identify the converter's collector, the destination after transfer or the point at which the oil became recyclable feedstock. Keep the exact outgoing amount and verify the recovery boundary before applying a treatment supplier.",
       "links": [
         {
           "consumer_id": 4599,
@@ -10190,6 +10190,8 @@
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 81)",
         "https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119 (oil sent to third parties for recovery)",
         "https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf (COOU, Tables 1 and 6–8, national oil routing and utility data)",
+        "https://www.conou.it/app/uploads/2015/12/EL_11_ecomondo_2010.pdf#page=2 (COOU 2010 collection concessionaires, Taranto entry)",
+        "https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=19 (COOU 2010 report, primary and secondary collection and storage boundaries)",
         "https://www.itelyum-regeneration.com/wp-content/uploads/2019/04/Viscolube_RP13_x.pdf#page=46 (Ceccano 2011–2013 site data for electricity, gas, on-site hydrogen, CO2 and sewer discharges; representative regeneration stage)",
         "https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=32 (section 5.6, public inventories for anonymised refinery operations)"
       ]

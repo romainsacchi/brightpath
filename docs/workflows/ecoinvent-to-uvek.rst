@@ -23725,6 +23725,20 @@ The prototype also does not establish the composition or disposal
 of regeneration residues or the full releases from cement-kiln
 recovery. The audit and runtime hold this exact exchange open at the
 original signed mass until the recovery boundary is established.
+The 2010 consortium directory lists a collection concessionaire in
+Taranto. The same year's report distinguishes pickup from waste
+holders, storage at the collector and transfer to consortium
+depots. Puglia's later waste plan lists the Taranto operator for
+preparation and storage before recovery. These records establish a
+local collection option during the study period. They give no
+shipment of the converter's oil or its receiving refinery. Even
+scaling the study's oil rate to the mill's 12-million-tonne annual
+capacity gives 24 tonnes per year, under 2% of the mill's 1,362
+tonnes of used oil sent for recovery in 2010. The mill total is
+too broad to assign the converter's own destination.
+`COOU, 2010 collection concessionaires <https://www.conou.it/app/uploads/2015/12/EL_11_ecomondo_2010.pdf#page=2>`_,
+`COOU 2010 report, primary and secondary collection <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=19>`_ and
+`Puglia regional waste plan, Taranto waste preparation and storage <https://pugliacon.regione.puglia.it/documents/455951/545205/DEL_1908_2021.pdf/c4363c4b-5171-9d53-4800-f2ab689e2610>`_.
 
 Viscolube's Ceccano plant provides a measured Italian regeneration
 example close to the Taranto study period. For 2011–2013 it reported
