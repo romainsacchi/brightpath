@@ -2599,19 +2599,31 @@ finishing. Dividing its annual amounts by design output gives 3.83 kWh
 of electricity, 1.52 m³ of gas and 1.16 kg of water per kilogram of
 glass bubbles. The quantities include a small experimental line,
 and the report does not establish output for the same annual period.
-It leaves the borax hydration unspecified. A first UVEK screen
-using a pentahydrate scenario and proxy oven duty gives 4.72 kg
-CO₂-equivalent per kilogram of board, before master machining and
-unmodelled production losses and releases. Changing the oil carrier,
-glass route or board oven assumption can still alter individual EF
-3.1 indicators by more than 40%. The supplier stays open pending a
-matched castor-oil inventory and a board-manufacturing energy and
-yield basis. The tested proxies for the castor-oil carrier were
-soybean oil and palm oil.
+It leaves the borax hydration unspecified. The screen uses
+pentahydrate as one scenario and applies the reported curing schedule
+to a comparable oven. Interpolating the manufacturer's empty-oven
+power and allowing for warm-up and heating the stock gives 0.14–0.43
+kWh per kilogram for 20–80 kg batches. The batch sizes are assumptions.
+
+For the oil carrier, a UVEK sensitivity combines two measured Greek
+field trials with a published screw-press experiment. The oil accounts
+for 3.35% of the board mass. Including that carrier and the oven range
+gives 4.59–4.78 kg CO₂-equivalent per kilogram of board. The estimated
+land-use score ranges from 15.9 to 40.6 EF 3.1 points per kilogram.
+The fields received the equivalent of 0.17–0.37 m³ of irrigation water
+per kilogram of board. The share consumed by the crop is unknown.
+A separate global castor-oil estimate implies about 0.10 m³ of
+consumed irrigation water per kilogram of board, from the carrier
+alone. These are screening results before machining and losses.
+The actual carrier supply, oven loading and saleable output remain
+unknown, so the board mapping stays open for both aircraft.
 `Ciba-Geigy, US4916173A, example 1, formulation 1 <https://patents.google.com/patent/US4916173A/en>`_,
 `EPCE, 3A molecular-sieve paste composition <https://www.epce.nl/zeolietpasta-3a.html>`_,
 `Ma'anshan, hollow glass microsphere acceptance report, Table 2-6 and section 7-1 <https://www.mimr.cn/cms/index/show/cate_id/92/id/2475>`_,
-`Pari et al., field and oil extraction inventory for castor oil <https://doi.org/10.3390/su12166339>`_.
+`Pari et al., Greek castor field trials, section 2 and Tables 1–3 <https://doi.org/10.3390/agriculture12020206>`_,
+`Khalaf et al., castor screw-press experiment, Table 1 <https://doi.org/10.1155/2023/1780536>`_,
+`BINDER FD 260 technical data <https://www.binder-world.com/uk-en/products/drying-ovens/product/fd-260>`_,
+`Mekonnen and Hoekstra, crop and oil water footprints, Table 3 <https://doi.org/10.5194/hess-15-1577-2011>`_.
 
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
