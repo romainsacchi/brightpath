@@ -26959,6 +26959,16 @@ washing plants, using a water density of 1,000 kg/m³. The differences
 in both volume and reference product leave the workbook's stage and
 treatment boundary unresolved. Keep the archived volume without
 assigning a mine-water or coal-washing treatment.
+Mine water sent for treatment and water discharged can also have
+very different volumes. China Shenhua reports that two Yushen coal
+mines treated their mine water by coagulation, sedimentation and air
+flotation in 2020 and reused all the treated water underground.
+The operator reports 75% mine-water reuse across the wider group
+that year. These are examples of treatment before reuse, without
+evidence that the 52.6-litre CLIC quantity represents either the
+treatment inlet or the residual volume.
+`China Shenhua, 2020 ESG report, wastewater and mine-water reuse <https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0328/2021032800237.pdf#page=68>`_.
+
 The workbook's fossil carbon dioxide emission is about 15.6 g per
 kg of coal produced. Burning the recorded coal purchase alone as
 typical bituminous coal would release about 30.7 g per kg of output,
@@ -33955,6 +33965,23 @@ destination can be identified.
 `Feng Li et al., Chinese blast-furnace and converter inventory <https://doi.org/10.1016/j.jclepro.2020.125075>`_,
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN row 86 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Chinese steel wastewater standard, HJ 2019-2012, section 6.3.6 and Figure 8 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/W020121023553859878208.pdf#page=10>`_.
+
+A Chinese converter upgrade shows how similar volumes can describe
+different water flows. The Longmen design gives 400 m³/h in the
+primary dust-control water loop and 4 m³/h transferred from that
+loop for slag treatment. At 296 operating days and 2.359 million
+tonnes of liquid steel per year, these are about 1.20 and 0.012 m³
+per tonne of steel. The converter workshop sends no process water
+to external treatment in this design. The 1.12 m³ per tonne in the
+CLIC inventory is close to that example's circulation rate, but
+the site and measurement point in CLIC are unidentified. At a
+different Chinese works, the Rizhao assessment sends small purges
+from the filtered cooling loops to the site's industrial drains.
+These examples narrow the choice to the original flow boundary.
+Treating the full recorded volume as municipal sewage would
+model both a different service and a potentially different volume.
+`Longmen converter assessment, Table 2.2-2, Figure 3.2-3 and section 3.3.2 <https://sthjt.shaanxi.gov.cn/sy/gs/202209/P020241011609224522203.pdf#page=157>`_,
+`Rizhao works assessment, steelmaking wastewater streams <https://www.mee.gov.cn/ywdt/gsgg/gongshi/gsq/201210/W020121019511826041151.pdf#page=24>`_.
 
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native
