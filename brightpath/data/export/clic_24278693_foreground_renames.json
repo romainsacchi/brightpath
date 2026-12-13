@@ -9112,48 +9112,6 @@
       "basis": "The reported mass uniquely matches IAI row 79 for refractory sent to external recycling. The survey reports spent pot lining refractory separately in row 78. The alumina-rich lining can be recovered after testing and preparation, but the regional survey does not identify the receiver, material acceptance or the recovery handoff. Keep this mass separate from the landfill row and do not use a spent pot lining service.",
       "links": [
         {
-          "consumer_id": 4330,
-          "consumer_publication": 6531,
-          "exchange_index": 8,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001898719753239164,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 75.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0006",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-c06baff24f1649af8fae005cfb4d7713"
-          ]
-        },
-        {
-          "consumer_id": 4331,
-          "consumer_publication": 6532,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.004561387993149776,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 107.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0007",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-49a1f6ed40bf46de9146951626826054"
-          ]
-        },
-        {
           "consumer_id": 4337,
           "consumer_publication": 6538,
           "exchange_index": 11,
@@ -9172,48 +9130,6 @@
           },
           "runtime_code_aliases": [
             "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
-          ]
-        },
-        {
-          "consumer_id": 4341,
-          "consumer_publication": 6542,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001190519059226103,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 51.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0017",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, North America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-64adac653c824ccfbaabfbe872e76219"
-          ]
-        },
-        {
-          "consumer_id": 4342,
-          "consumer_publication": 6543,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0001947715725216876,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 87.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0018",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, North America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-b50b5823d6ca44b0a63b9e6fbc834422"
           ]
         },
         {

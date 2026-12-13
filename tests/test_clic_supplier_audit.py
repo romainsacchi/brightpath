@@ -4934,14 +4934,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4330,
             6531,
-            [8, 11, 12, 13],
-            ["IAI row 79", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [11, 12, 13],
+            ["IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
         (
             4331,
             6532,
-            [5, 8, 9, 10, 15],
-            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge"],
+            [5, 8, 9, 15],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"],
         ),
         (
             4332,
@@ -4959,8 +4959,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4342,
             6543,
-            [5, 8, 9, 10, 15, 16],
-            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge", "IAI row 93"],
+            [5, 8, 9, 15, 16],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge", "IAI row 93"],
         ),
         (
             4343,
@@ -7452,6 +7452,30 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-europe-aluminium-refractory-recycling",
             -0.000144363759216037,
             -0.000388777219008382,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-north-america-aluminium-refractory-recycling",
+            -0.001190519059226103,
+            -0.001194551556387504,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-north-america-aluminium-refractory-recycling",
+            -0.0001947715725216876,
+            -0.0005947309105780671,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-south-america-aluminium-refractory-recycling",
+            -0.001898719753239164,
+            -0.0005790478699042379,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-south-america-aluminium-refractory-recycling",
+            -0.004561387993149776,
+            -0.01355013921764877,
         ),
         (
             "bp-6a25c2f421b746dc",
