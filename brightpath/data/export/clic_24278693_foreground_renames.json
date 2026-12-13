@@ -22863,6 +22863,254 @@
   ],
   "reference_reviews": [
     {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-ammonia.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-coal-gasification.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":1115,"consumer_publication":1115,"exchange_index":8,"archived_key":[],"archived_database":"new_activities","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-ammonia.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-coal-gasification_CCS.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":1116,"consumer_publication":1116,"exchange_index":8,"archived_key":[],"archived_database":"new_activities","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-ammonia.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":1117,"consumer_publication":1117,"exchange_index":9,"archived_key":[],"archived_database":"new_activities","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-cement-plant.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2843,"consumer_publication":2843,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2844,"consumer_publication":2844,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2845,"consumer_publication":2845,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2846,"consumer_publication":2846,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2847,"consumer_publication":5952,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2848,"consumer_publication":5953,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2849,"consumer_publication":2849,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2850,"consumer_publication":2850,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-coal-with-CCS.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-coal-gasification_CCS.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2863,"consumer_publication":2863,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2864,"consumer_publication":2864,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2865,"consumer_publication":2865,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2866,"consumer_publication":2866,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2867,"consumer_publication":2867,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2868,"consumer_publication":2868,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2869,"consumer_publication":2869,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2870,"consumer_publication":2870,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030},
+        {"consumer_id":2872,"consumer_publication":2872,"exchange_index":7,"archived_key":[],"archived_database":"Car db","identity":["hydrogen production, coal gasification, with CCS","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2030],"supplier_id":2030,"supplier_publication":2030}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-coal.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-coal-gasification.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2881,"consumer_publication":2881,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2882,"consumer_publication":2882,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2883,"consumer_publication":2883,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2884,"consumer_publication":2884,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2885,"consumer_publication":2885,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2886,"consumer_publication":2886,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2887,"consumer_publication":2887,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027},
+        {"consumer_id":2888,"consumer_publication":2888,"exchange_index":3,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, coal gasification","hydrogen, gaseous, low pressure","RoW","kilogram"],"archived_candidate_ids":[2027],"supplier_id":2027,"supplier_publication":2027}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-electrolysis.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2899,"consumer_publication":2899,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2900,"consumer_publication":2900,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2901,"consumer_publication":2901,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2902,"consumer_publication":2902,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2903,"consumer_publication":5954,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2904,"consumer_publication":5955,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2905,"consumer_publication":2905,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2906,"consumer_publication":2906,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-wood.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2918,"consumer_publication":2918,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2919,"consumer_publication":2919,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2920,"consumer_publication":2920,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2921,"consumer_publication":2921,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2922,"consumer_publication":5956,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2923,"consumer_publication":5957,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2924,"consumer_publication":2924,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848},
+        {"consumer_id":2925,"consumer_publication":2925,"exchange_index":4,"archived_key":[],"archived_database":"ecoinvent","identity":["hydrogen production, gaseous, 30 bar, from PEM electrolysis, from grid electricity","hydrogen, gaseous, 30 bar","RER","kilogram"],"archived_candidate_ids":[2049],"supplier_id":2049,"supplier_publication":4848}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-smr-atr-biogas.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2088,"consumer_publication":2088,"exchange_index":23,"archived_key":[],"archived_database":"Elegancy","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186},
+        {"consumer_id":2091,"consumer_publication":2091,"exchange_index":6,"archived_key":[],"archived_database":"ecoinvent 3.6 cutoff","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-smr-atr-natgas.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2094,"consumer_publication":2094,"exchange_index":23,"archived_key":[],"archived_database":"ecoinvent 3.6 cutoff","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186},
+        {"consumer_id":2096,"consumer_publication":2096,"exchange_index":6,"archived_key":[],"archived_database":"ecoinvent 3.6 cutoff","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-wood-gasification.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2106,"consumer_publication":2106,"exchange_index":2,"archived_key":[],"archived_database":"Car db","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186},
+        {"consumer_id":2108,"consumer_publication":2108,"exchange_index":2,"archived_key":[],"archived_database":"Car db","identity":["carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","carbon dioxide, captured at hydrogen production plant, pre, pipeline 200km, storage 1000m","RER","kilogram"],"archived_candidate_ids":[4],"supplier_id":4,"supplier_publication":4186}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-ammonia.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-pyrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":1119,"consumer_publication":1119,"exchange_index":8,"archived_key":[],"archived_database":"new_activities","identity":["hydrogen production, gaseous, 100 bar, from methane pyrolysis","hydrogen, gaseous, 100 bar","RER","kilogram"],"archived_candidate_ids":[2087],"supplier_id":2087,"supplier_publication":4884}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-hydrogen-smr-atr-biogas.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-biogas.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2088,"consumer_publication":2088,"exchange_index":24,"archived_key":[],"archived_database":"Elegancy","identity":["biomethane production, from biogas upgrading, using amine scrubbing","biomethane, from biogas upgrading, using amine scrubbing","RER","kilogram"],"archived_candidate_ids":[1616],"supplier_id":1616,"supplier_publication":4670},
+        {"consumer_id":2089,"consumer_publication":2089,"exchange_index":23,"archived_key":[],"archived_database":"Elegancy","identity":["biomethane production, from biogas upgrading, using amine scrubbing","biomethane, from biogas upgrading, using amine scrubbing","RER","kilogram"],"archived_candidate_ids":[1616],"supplier_id":1616,"supplier_publication":4670},
+        {"consumer_id":2090,"consumer_publication":2090,"exchange_index":21,"archived_key":[],"archived_database":"ecoinvent 3.6 cutoff","identity":["biomethane production, from biogas upgrading, using amine scrubbing","biomethane, from biogas upgrading, using amine scrubbing","RER","kilogram"],"archived_candidate_ids":[1616],"supplier_id":1616,"supplier_publication":4670},
+        {"consumer_id":2091,"consumer_publication":2091,"exchange_index":23,"archived_key":[],"archived_database":"Elegancy","identity":["biomethane production, from biogas upgrading, using amine scrubbing","biomethane, from biogas upgrading, using amine scrubbing","RER","kilogram"],"archived_candidate_ids":[1616],"supplier_id":1616,"supplier_publication":4670}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-coal-with-CCS.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2871,"consumer_publication":2871,"exchange_index":5,"archived_key":[],"archived_database":"LPG","identity":["methanol production facility, construction","methanol production facility, construction","RER","unit"],"archived_candidate_ids":[2909],"supplier_id":2909,"supplier_publication":2909},
+        {"consumer_id":2872,"consumer_publication":2872,"exchange_index":0,"archived_key":[],"archived_database":"Car db","identity":["methanol production facility, construction","methanol production facility, construction","RER","unit"],"archived_candidate_ids":[2909],"supplier_id":2909,"supplier_publication":2909}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-electrolysis.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2945,"consumer_publication":2945,"exchange_index":4,"archived_key":[],"archived_database":"LPG","identity":["methanol production facility, construction","methanol production facility, construction","RER","unit"],"archived_candidate_ids":[2909],"supplier_id":2909,"supplier_publication":2909},
+        {"consumer_id":2946,"consumer_publication":2946,"exchange_index":0,"archived_key":[],"archived_database":"Car db","identity":["methanol production facility, construction","methanol production facility, construction","RER","unit"],"archived_candidate_ids":[2909],"supplier_id":2909,"supplier_publication":2909}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol-from-electrolysis.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-carbon-capture.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2908,"consumer_publication":2908,"exchange_index":8,"archived_key":[],"archived_database":"Car db","identity":["carbon dioxide, captured, with a solvent-based direct air capture system, 1MtCO2","carbon dioxide, captured","RER","kilogram"],"archived_candidate_ids":[1769],"supplier_id":1769,"supplier_publication":1769}
+      ]
+    },
+    {
+      "basis": "The original consumer and supplier inventories match the corresponding records in the pinned CLIC archive by physical exchange fingerprints. The original workbook identifies this supplier for the positive demand. The current publication preserves its reference identity, unit and location. The archive has one matching foreground supplier and the declared background catalog has none. Use the reviewed published supplier at the current recorded quantity.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (pinned publications and exchange positions below)",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-synfuels-from-methanol.xlsx",
+        "https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-carbon-capture.xlsx",
+        "BrightPath packaged CLIC workbook review, original workbook checksums and signed-demand checks"
+      ],
+      "links": [
+        {"consumer_id":2946,"consumer_publication":2946,"exchange_index":8,"archived_key":[],"archived_database":"Car db","identity":["carbon dioxide, captured, with a solvent-based direct air capture system, 1MtCO2","carbon dioxide, captured","RER","kilogram"],"archived_candidate_ids":[1769],"supplier_id":1769,"supplier_publication":1769}
+      ]
+    },
+    {
       "basis": "The original Premise Syngas worksheet specifies low-pressure coal-gasification hydrogen as a separate foreground input in row 35. The CLIC exchange table names and links the exact published gasification inventory without capture. Both original and latest methane versions preserve the positive kilogram demand. Use the linked publication even though the background catalog has an identically named supplier. Keep the foreground carbon-dioxide transfer as recorded.",
       "evidence": [
         "https://clic.psi.ch/datasets/methane-from-coal-based-hydrogen/versions/1.0.1/ (hydrogen exchange links to the published foreground)",
