@@ -1122,9 +1122,13 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 raise ValueError(error)
             exchange = exchanges[position]
             archived_amount = link.get("archived_amount", review.get("archived_amount"))
+            if key == "foreground_quantity_corrections" and "archived_biosphere_exchange" in link:
+                matches = exchange["type"] == "biosphere" and exchange == link["archived_biosphere_exchange"]
+            else:
+                matches = exchange["type"] == "technosphere"
             if (
                 _identity(exchange) != tuple(review["archived_identity"])
-                or exchange["type"] != "technosphere"
+                or not matches
                 or not isfinite(exchange["amount"])
                 or exchange["amount"] * archived_sign <= 0
                 or (archived_amount is not None and exchange["amount"] != archived_amount)

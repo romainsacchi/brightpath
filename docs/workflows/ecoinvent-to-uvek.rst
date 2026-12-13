@@ -28527,12 +28527,17 @@ per kg of hydroxide and keep its existing heavy-road freight mapping.
 The Utah permit locates the mine about 47 miles from the mill. The
 operator distinguishes the Class 8 ore haul from on-site waste stripping.
 The archived beryllium resource amount, 3.12 kg per kilogram of
-hydroxide, still duplicates the ammonia dose. One kilogram of hydroxide
-contains about 0.21 kg of elemental beryllium. The tailings and resource
-bases are still unresolved.
+hydroxide, duplicates the ammonia dose. Table S2 gives 1 kg of
+beryllium in 4.77 kg of hydroxide, and the study reports 87% recovery
+from ore. Archive preparation now uses 0.24097 kg of beryllium from
+the ground per kilogram of hydroxide. This implies about 0.264%
+contained beryllium in the study's 435 kg ore charge. Grades for ore
+milled at the site in 1999–2019 correspond to about 0.21–0.35% elemental
+beryllium. These later-published grades provide a check on the
+calculation. The tailings treatment stays open.
 `Nuss and Eckelman, Supporting Information S1, Table S2 <https://doi.org/10.1371/journal.pone.0101298.s001>`_,
 `RAWCLIC beryllium workbook, PR1_Be_US rows 10 and 15–20 <https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx>`_,
-`Materion Spor Mountain technical report, sections 14.1.2–14.1.5 <https://www.sec.gov/Archives/edgar/data/1104657/000110465722000021/mtrn-ex96_20211231.htm>`_,
+`Materion Spor Mountain technical report, Table 10-1 and sections 14.1.2–14.1.5 <https://www.sec.gov/Archives/edgar/data/1104657/000110465722000021/mtrn-ex96_20211231.htm>`_,
 `Utah air permit, Delta mill source information <https://daqpermitting.utah.gov/DocViewer?IntDocID=124196&contentType=application%2Fpdf>`_,
 `Utah Division of Water Quality, Delta tailings permit statement of basis <https://lf-public.deq.utah.gov/WebLink/ElectronicFile.aspx?dbid=0&docid=444663&eqdocs=DWQ-2024-005195&repo=Public>`_,
 `U.S. EPA, metals mining waste survey, pp. 275–276 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100DQ6A.TXT>`_.

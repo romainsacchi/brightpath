@@ -1081,6 +1081,27 @@ def test_reviewed_foreground_quantity_correction_scales_the_exchange_without_cha
         audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
 
 
+def test_reviewed_biosphere_quantity_uses_the_exact_resource_exchange():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (correction,) = [
+        review for review in proof["foreground_quantity_corrections"] if review["archived_identity"][0] == "Beryllium"
+    ]
+    (link,) = correction["links"]
+    archived = link["archived_biosphere_exchange"]
+    exchanges = [{}] * link["exchange_index"] + [archived.copy()]
+    latest = {link["consumer_id"]: {"id": link["consumer_publication"], "inventory_snapshot": {"exchanges": exchanges}}}
+
+    quantity_review = {"foreground_quantity_corrections": [correction]}
+    revised = audit.apply_reviewed_foreground_amounts(latest, quantity_review, kind="quantity")
+    result = revised[link["consumer_id"]]["inventory_snapshot"]["exchanges"][link["exchange_index"]]
+    assert result == {**archived, "amount": pytest.approx(1 / 0.87 / 4.77)}
+    assert exchanges[-1] == archived
+
+    exchanges[-1] = {**archived, "categories": ["air"]}
+    with pytest.raises(ValueError, match="disagrees with publication"):
+        audit.apply_reviewed_foreground_amounts(latest, quantity_review, kind="quantity")
+
+
 def test_corn_ethanol_urea_correction_is_shared_with_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 

@@ -18223,7 +18223,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -47.79874213836479,
-      "basis": "The workbook preserves the 228 kg of tailings in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The study leaves treatment outside its inventory and describes return to the mine. The operating mill's permit instead routes its leach residue and liquids to a mill pond. Confirm which route the published CLIC proxy represents and whether the reported mass counts dry solids or wet slurry. The workbook's beryllium resource amount also duplicates its ammonia dose and does not reproduce the 435 kg ore row or the contained-beryllium basis of the original table.",
+      "basis": "The workbook preserves the 228 kg of tailings in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The study leaves treatment outside its inventory and describes return to the mine. The operating mill's permit instead routes its leach residue and liquids to a mill pond. Confirm which route the published CLIC proxy represents and whether the reported mass counts dry solids or wet slurry. Table S2 and the reported ore recovery determine the beryllium resource amount separately from the tailings treatment.",
       "links": [
         {
           "consumer_id": 4392,
@@ -25248,6 +25248,33 @@
     }
   ],
   "foreground_quantity_corrections": [
+    {
+      "archived_identity": ["Beryllium", "", "", "kilogram"],
+      "archived_amount_sign": 1,
+      "archived_amount": 3.123689727463313,
+      "corrected_amount": 0.24096966191956434,
+      "basis": "The archived beryllium resource repeats the ammonia input of 14.9 kg per batch divided by 4.77 kg of hydroxide. Nuss and Eckelman Table S2 specifies 1 kg of beryllium in that batch of hydroxide. The study reports 87% recovery from ore, giving 1 / 0.87 / 4.77, or 0.24097 kg of beryllium in ground per kg of hydroxide. The 435 kg in Table S2 counts whole ore. Use the contained metal mass for this exact elementary flow. Leave the independent ammonia input and both waste exchanges as reported.",
+      "links": [
+        {
+          "consumer_id": 4392,
+          "consumer_publication": 6593,
+          "exchange_index": 11,
+          "archived_biosphere_exchange": {
+            "amount": 3.123689727463313,
+            "categories": ["natural resource", "in ground"],
+            "database": "biosphere",
+            "name": "Beryllium",
+            "pedigree": "[3.0, 2.0, 4.0, 3.0, 1.0]",
+            "type": "biosphere",
+            "unit": "kilogram"
+          }
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1371/journal.pone.0101298.s001 (beryllium section, ore recovery and Table S2)",
+        "https://zenodo.org/records/24278693 (record 4392, publication 6593, ammonia exchange 1 and resource exchange 11)"
+      ]
+    },
     {
       "archived_identity": [
         "market for copper-rich materials",
