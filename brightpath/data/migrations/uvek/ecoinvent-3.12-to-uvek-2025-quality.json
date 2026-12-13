@@ -152874,7 +152874,9 @@
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m LP:Resistor)",
         "https://zenodo.org/records/24278693 (records 4063, 4064, 4114, 4117, 4194, 4370, 4583, 4603)",
         "https://doi.org/10.17632/w3gyzc4x5s.1 (SHIFT6m and Fairphone component inventories)",
-        "https://doi.org/10.5281/zenodo.15075067 (PR3_Steel_CN_Shandong, PR7_CrudeSteel_IN and PR9_Al_CN)"
+        "https://doi.org/10.5281/zenodo.15075067 (PR3_Steel_CN_Shandong, PR7_CrudeSteel_IN and PR9_Al_CN)",
+        "https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12 (Furberg et al., Table S11, pig iron proxy for the iron input)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., Table S18, the distinct 0.15 kg iron charge)"
       ],
       "foregrounds": [
         {
@@ -153030,9 +153032,27 @@
         {"code":"clic-2e60ddd468a14b7099dccda68d2c0626","identity":["light emitting diode supply","light emitting diode","GLO","kilogram"]},
         {"code":"clic-b6f910874f0b460aae9f7ed89283ac79","identity":["microphone/speaker supply","microphone/speaker","GLO","kilogram"]},
         {"code":"clic-7e437f3a7a024c489d2afa08ad26264f","identity":["resistor supply","resistor","GLO","kilogram"]},
-        {"code":"clic-c6e572c1d7da49f58b03bc948a0839a9","identity":["steel production, in india","steel","IN","kilogram"]}
+        {"code":"clic-c6e572c1d7da49f58b03bc948a0839a9","identity":["steel production, in india","steel","IN","kilogram"]},
+        {
+          "code": "rawclic-reviewed-0658",
+          "identity": [
+            "mining and concentration of tungsten, concentrate",
+            "tungsten concentrate",
+            "CN",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "clic-484dd0215b47427b8fc03cd8fbdb9b28",
+          "identity": [
+            "mining and concentration of tungsten, concentrate",
+            "tungsten concentrate",
+            "CN",
+            "kilogram"
+          ]
+        }
       ],
-      "reason": "The reviewed capacitor models use pig iron as the inventory proxy for iron in the component. The UVEK through-hole capacitor uses global plant-gate pig iron for the same input. Keep the mass across both regional branches. UVEK uses its own blast-furnace production, ore freight and allocation, up to the point of production. The antimony-metal oxidation recipe purchases generic pig iron and uses an assumed effective iron fraction in the foreground balance. The native plant supplies bulk pig iron by kilogram. Keep the archived pig iron mass and nominal iron accounting. The native blast-furnace route, delivery boundary and allocation differ. The foreground assumption does not set a supplier assay or validate the commercial reductant mix. The original SHIFT6m resistor inventory lists two generic pig iron material inputs. The native global blast-furnace inventory supplies the same commodity by kilogram. Keep both recorded masses. The native ore sourcing, blast-furnace operation and allocation differ. Its boundary ends at the plant gate. The reviewed SHIFT6m and Fairphone components specify positive generic pig iron purchases. The three RAWCLIC metal workbooks likewise explicitly purchase generic pig iron by kilogram. Reuse the native mass-based pig iron as the named iron material. Keep each purchase, distinct regional branches and separate processing. The native blast-furnace route has its own material sourcing and allocation and ends at the plant gate.",
+      "reason": "The reviewed capacitor models use pig iron as the inventory proxy for iron in the component. The UVEK through-hole capacitor uses global plant-gate pig iron for the same input. Keep the mass across both regional branches. UVEK uses its own blast-furnace production, ore freight and allocation, up to the point of production. The antimony-metal oxidation recipe purchases generic pig iron and uses an assumed effective iron fraction in the foreground balance. The native plant supplies bulk pig iron by kilogram. Keep the archived pig iron mass and nominal iron accounting. The native blast-furnace route, delivery boundary and allocation differ. The foreground assumption does not set a supplier assay or validate the commercial reductant mix. The original SHIFT6m resistor inventory lists two generic pig iron material inputs. The native global blast-furnace inventory supplies the same commodity by kilogram. Keep both recorded masses. The native ore sourcing, blast-furnace operation and allocation differ. Its boundary ends at the plant gate. The reviewed SHIFT6m and Fairphone components specify positive generic pig iron purchases. The three RAWCLIC metal workbooks likewise explicitly purchase generic pig iron by kilogram. Reuse the native mass-based pig iron as the named iron material. Keep each purchase, distinct regional branches and separate processing. The native blast-furnace route has its own material sourcing and allocation and ends at the plant gate. The corrected Chinese tungsten mining inventory uses the separately documented pig iron proxy for its iron input. Keep the recorded mass and leave the distinct steel and waste iron rows alone.",
       "witnesses": {
         "source": {
           "exchange_counts": {

@@ -41353,10 +41353,14 @@ ammonium sulfate in row 53. The published comparison with the Ma
 inventory lists 0.060 kg of 17% ammonium sulfide solution at the same
 stage and has matching adjacent reagent doses to the reported precision.
 These are different chemicals. The exact UVEK 2025 catalogue has no
-ammonium sulfide supplier. Keep the original exchange blocked until
-its intent is confirmed.
+ammonium sulfide supplier. A later study explicitly calls the reagent
+ammonium sulfide and identifies ammonium sulfate as its inventory
+proxy. This explains how the two names can appear in the same modelling
+lineage. The sulfate proxy does not cover the sulfide production route.
+The exchange stays open pending a supported supply for the solution.
 `RAWCLIC tungsten workbook, PR1_WC_CN row 53 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+`Furberg et al., Table S11, reagent and background proxy <https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12>`_.
 
 A public Chinese design shows that recovering sulfur-bearing gas can
 yield a solution near the grade listed in Table S18. The design
@@ -41370,6 +41374,18 @@ the allocation and loss assumptions for one production route before
 using its material requirements.
 `Chinese gas-recovery design, example 1 <https://patents.google.com/patent/CN110052119B/zh>`_,
 `Chemical Products Corporation, product identity and concentration, sections 1 and 3 <https://www.chemicalproductscorp.com/images/2017SDS/bariumsds/2023_SDS/Ammonium_Sulfide_Solutiion_20-22_2022.pdf>`_.
+
+The Ji'an Tianzhuo project reports ammonium sulfide solution as a
+coproduct of flotation-reagent production. One line reports 2,122 tonnes
+of solution per year on a shared material balance. The published table
+does not give the solution assay or allocate inputs to that product.
+A separate U.S. refinery design documents production from sour-water
+stripper gas and records estimated releases from the absorber and
+incinerator. The two inventories have different sources for the sulfur
+and different shared processes. They cannot be combined into a single
+representative production balance.
+`Ji'an Tianzhuo project assessment, Table 2.6.1.2-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41>`_,
+`Refinery recovery project, Appendix A <https://www.ohioattorneygeneral.gov/Files/About/Departments-and-Offices/Environmental-Enforcement-Section/Consent-Orders/BP-Exploration-Oil-Co-Fifth-Amend-to-Consent-Decre#page=11>`_.
 
 The same tungsten carbide inventory uses the existing European
 factory-gate supply for the separate peroxide purchase. The RAWCLIC
@@ -41454,6 +41470,16 @@ It preserves the purchase volume and the separate waste amount.
 `Furberg et al., Table S18, wood input and waste output <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
 `Brazilian particleboard inventory, Table 3 <https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN, particleboard and waste wood <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The tungsten mine inventory (4982) lists separate iron and steel inputs.
+The follow-up study uses pig iron for the iron input, which the archived
+workbook links to iron ore pellets. BrightPath restores the pig iron
+proxy and uses the global UVEK blast-furnace supply for this exact
+exchange. The plant-gate model keeps 0.07979 kg per kilogram of
+concentrate and leaves the separate steel input and waste iron
+exchange intact. The study gives no specific supplier or iron grade.
+`Furberg et al., Table S11, iron proxy and separate steel supplier <https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12>`__,
+`RAWCLIC tungsten workbook, PR1_WC_CN row 15 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
 The Chinese manganese inventory (4682) uses 1.3 g of tungsten carbide
 per tonne of manganese metal and models the purchase as powder.

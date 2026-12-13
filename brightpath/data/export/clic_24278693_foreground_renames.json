@@ -23,6 +23,51 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for iron pellet",
+        "iron pellet",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0797872340425532,
+      "basis": "Table S18 reports 0.15 kg of iron per kilogram of tungsten carbide, separately from steel. The follow-up model explicitly represents this iron input with pig iron. Restore that published proxy for the exact iron-pellet exchange and preserve the 0.0797872340425532 kg per kilogram of concentrate. The existing native global blast-furnace inventory supplies pig iron at the plant gate. This models the documented proxy without establishing the site-specific grade or supplier. Keep the separate steel and waste iron exchanges.",
+      "evidence": [
+        "https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12 (Furberg et al., Table S11, pig iron proxy for the iron input)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., Table S18, the distinct 0.15 kg iron charge)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 15)",
+        "https://zenodo.org/records/24278693 (record 4982, publication 7183, exchange 6)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4982,
+          "consumer_publication": 7183,
+          "exchange_index": 6,
+          "runtime_code_aliases": [
+            "clic-484dd0215b47427b8fc03cd8fbdb9b28"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0658",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "supplier_identity": [
+            "market for pig iron",
+            "pig iron",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
@@ -12680,42 +12725,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "archived_amount": 0.0797872340425532,
-      "basis": "The Chinese tungsten mining and concentration study and its reproduced inventory list iron separately from steel. Neither identifies the iron as agglomerated iron ore or as metallic iron for a specific use. The RAWCLIC choice of an iron pellet market does not establish the original material. Preserve the purchased mass and separate steel exchange until the specification is known.",
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 15)",
-        "https://www.sciencedirect.com/science/article/pii/S0959652617304109 (Ma et al., Chinese tungsten foreground)",
-        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., comparative table, separate Iron and Steel inputs)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4982,
-          "consumer_publication": 7183,
-          "exchange_index": 6,
-          "runtime_code_aliases": ["clic-484dd0215b47427b8fc03cd8fbdb9b28"],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0658",
-            "identity": [
-              "mining and concentration of tungsten, concentrate",
-              "tungsten concentrate",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for iron pellet",
-        "iron pellet",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "archived_amount": 0.007792968750000001,
       "basis": "Both inventories cite the 2021 Nickel Institute study. Multiplying BAT4EVER’s Canadian dry wood-pellet dose by 0.9975 reproduces this worldwide iron-pellet dose, the same factor seen in many adjoining quantities. The inventories also contain documented differences in other material choices. The shared arithmetic is strong evidence to check the label, not proof that RAWCLIC intended wood rather than an industrial iron input. Keep the exact amount and retain the separate iron scrap. Confirm the intended material before relinking to either UVEK pellet supplier.",
       "evidence": [
@@ -20275,7 +20284,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and the independent inventory transcription identify the corresponding reagent as ammonium sulfide. The latter specifies a 17% solution. Confirm the intended chemical and whether the published mass counts solution or active substance before converting this purchase.",
+      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and Furberg et al. Table S18 identify the corresponding reagent as ammonium sulfide, with a 17% solution specified in Table S18. The follow-up Table S11 explicitly uses an ammonium sulfate dataset as the background proxy for ammonium sulfide. Keep the exchange open until the actual reagent and solution mass can be represented with an evidenced sulfide supply. The sulfate proxy represents a different chemical production route.",
       "links": [
         {
           "consumer_id": 4983,
@@ -20300,7 +20309,8 @@
         "https://zenodo.org/records/24278693 (CLIC record 4983, publication 7184)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, row 53)",
         "https://doi.org/10.1021/acssuschemeng.1c01286 (Figure 8)",
-        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S18, ammonium sulphide, 17%)"
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S18, ammonium sulphide, 17%)",
+        "https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12 (Table S11, sulfide named separately from sulfate proxy)"
       ]
     },
     {
