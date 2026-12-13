@@ -12129,6 +12129,32 @@ residue model. The original carbonate purchase remains blocked.
 `Tenke competent person's report, sections 10.3.2 and 10.3.6 <https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0329/ltn20170329745.pdf>`_,
 `Sphera crude cobalt hydroxide inventory, publication and ownership <https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?lang=en&uuid=121e9553-953f-4e7d-9bb8-46b34a1531a3&version=00.00.001>`_.
 
+The Awaruite refinery study documents a saleable cobalt carbonate from
+sulfate liquor and soda ash. The design washes the filter cake, packages
+it at 20% moisture and sends the excess filtrate to the refinery's
+magnesium recovery circuit. The separate nickel sulfate line has a
+dryer. For the carbonate, if the testwork assay of 51% cobalt refers
+to dry solids, the wet cake would carry about 0.24 kg of water per
+kilogram of dry CoCO₃ equivalent. The assay alone does not prove the
+proportion of cobalt bound as carbonate or the equivalent acid demand.
+The design gives no separate flow and cobalt concentration for the
+filtrate leaving carbonate production. Do not count that internal
+stream as a discharge or assign a treatment credit.
+
+Using the study's planned output, grades and prices, cobalt carbonate
+accounts for about 0.48% of dry saleable product mass and 2.30% of
+product revenue. This sensitivity applies only to shared operations.
+The study does not itemise enough physical inputs and releases to
+calculate a complete carbonate inventory for either allocation.
+It is a proposed refinery. Tongxiang reports actual carbonate output
+of 1,390 tonnes on a contained-cobalt basis in 2022, using chloride
+feed and gas-fired drying. Its shared utilities and the Canadian
+wet-cake design describe different routes. The carbonate purchase
+for CLIC 3827 and its three otherwise convertible downstream cases
+remain open.
+`FPX Nickel, Awaruite refinery study, Table 2-2, sections 2.6.7 and 4.2.2 and Table 8-1 <https://fpxnickel.com/wp-content/uploads/263522_0000_BA00_RPT_0001_RA.pdf#page=29>`_,
+`Tongxiang assessment, Table 3.1-2 and section 3.1 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf#page=78>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
