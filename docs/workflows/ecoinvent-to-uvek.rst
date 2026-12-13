@@ -29816,6 +29816,36 @@ treatment decisions.
 `Western Australian EPA, proposed Kemerton smelter, Table 7 <https://library.dbca.wa.gov.au/Journals/080239/080239-214.pdf#page=52>`_,
 `Kurri Kurri site assessment, section 7.5 and Table 5 <https://apps.planningportal.nsw.gov.au/prweb/PRRestService/DocMgmt/v1/PublicDocuments/DATA-WORKATTACH-FILE%20PEC-DPE-EP-WORK%20PP-2021-1005%2120210130T001829.130%20GMT#page=19>`_.
 
+The North American casting inventory (4343) reports 0.0834 g of
+landfilled furnace refractory per kilogram of cast aluminium. Its
+quantity matches the survey row excluding spent pot lining. The Intalco
+demolition plan designates used cast-house furnace brick for
+non-hazardous industrial landfill. The Alma assessment also records cast-house
+refractory separately among its residues for disposal. BrightPath uses
+the existing inert mineral waste collection and landfill proxy at
+medium confidence and keeps the archived mass. The named facilities
+document the treatment route. The survey gives no actual destination,
+haul distance or composition for the regional waste.
+
+The European casting exchange (4348) still needs evidence on its
+landfill class. Aluminium Dunkerque's 2020 register lists a segregated
+cast-house refractory stream as hazardous waste sent for landfill
+or physicochemical treatment. It separately lists ladle refractory
+from electrolysis as non-hazardous and sent for physicochemical
+treatment. This is relevant to the separate electrolysis exchange
+(4347), whose regional sum gives no treatment split.
+Its later sustainability report also identifies contaminated refractories
+formerly sent to engineered landfill. These examples establish that
+European cast-house refractory can need a different service even when
+it is separate from spent pot lining. The regional survey does not
+give the share or composition of the contaminated material.
+`IAI North American and European product sheets, cell K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR3 row 131 and PR4 row 142 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Intalco solid waste control plan, Table 2 <https://www.whatcomcounty.us/DocumentCenter/View/94077/sepa2024-00038---Intalco-Solid-Waste-Control-Plan-01092025#page=4>`_,
+`Québec environmental review of the Alma smelter, Table 3.4 <https://archives.bape.gouv.qc.ca/sections/rapports/publications/bape120.pdf#page=94>`_,
+`Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_,
+`Aluminium Dunkerque 2025 sustainability report, waste recovery <https://www.aluminiumdunkerque.fr/wp-content/uploads/2026/03/RAPPORT_RSE_ALUMINIUM_DK_2025.pdf#page=23>`_.
+
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,
 and Indian aluminium refractory reuse and third-party recycling, support
