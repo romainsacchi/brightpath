@@ -7805,6 +7805,46 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for wastewater, unpolluted",
+        "wastewater, unpolluted",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.0246,
+      "basis": "The chloride-route inventory requests treatment of 24.6 litres per kilogram of pigment. The workbook combines mining, concentration and pigment production and gives no wastewater split or receiving treatment. China's HJ 1279\u20132023 places the typical design flow for chloride-route combined industrial wastewater at 20\u201335 litres per kilogram, with an acidic inlet and potentially high dissolved chloride. Its treatment diagram uses neutralisation and settling with a separate sludge stream. A Shandong project distinguishes contaminated process drains from recirculated cooling-water blowdown, which can have a separate outfall. The archived volume fits the industrial design range but does not identify either stream or whether treatment is already included. Keep this exact exchange open for the relative volumes and treatment basis. Do not reuse the clean-water approval or assign the design pollutant concentrations to the CLIC volume.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4970, publication 7171, exchange index 27)",
+        "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR2_TiO2_CN_ChlorideRoute, row 36)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0195925523003785-mmc1.docx (Dai et al., Table S2, chemicals and modeled boundary)",
+        "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202302/W020230214359330526593.pdf (HJ 1279\u20132023, Table 2, section 5.1.1 and Figure 3)",
+        "https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=119 (Shandong chloride-route project, section 8.4, distinct wastewater and cooling-water boundaries)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4970,
+          "consumer_publication": 7171,
+          "exchange_index": 27,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0646",
+            "identity": [
+              "mining, concentration and production of titanium dioxide pigment through chloride route in china",
+              "titanium dioxide, pigment",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1f0302cd7c944818b9eef3228e2c3747"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "chemical production, inorganic",
         "chemical, inorganic",
         "GLO",
