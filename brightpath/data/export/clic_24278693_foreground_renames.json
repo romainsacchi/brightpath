@@ -12022,6 +12022,44 @@
     },
     {
       "archived_identity": [
+        "market for cobalt oxide",
+        "cobalt oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Fairphone 1 grouped inventory specifies 2.60 mg of elemental cobalt per camera, earpiece, speaker and vibrator group. The SHIFT6m microphone model records 1.41 g as cobalt oxide, about 542 times the original mass. Its other nine kilogram-labelled inputs show the same pattern. Confirm the amount of elemental cobalt per microphone before applying the existing bulk cobalt mapping. The original grouped mass supplies no microphone share.",
+      "links": [
+        {
+          "consumer_id": 4194,
+          "consumer_publication": 6395,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.00141,
+          "runtime_code_aliases": [
+            "clic-ed024c84532c4378aafa2c69a2f21f98"
+          ],
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "84543d409749590788a185f95fea1d14",
+            "identity": [
+              "fairphone microphone production",
+              "fairphone microphone",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: exact. Source provider: market for cobalt oxide | cobalt oxide | GLO; target ecoinvent 3.12: market for cobalt oxide | cobalt oxide | GLO."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m microphone process bb0bb37e-f827-4fdf-a3c4-56cc907b269f)",
+        "https://www.fairphone.com/resources/pdf/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Fairphone 1 grouped process P4089, elemental cobalt at plant)",
+        "https://zenodo.org/records/24278693 (CLIC 4194, publication 6395, exchange 10)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ferrite",
         "ferrite",
         "GLO",

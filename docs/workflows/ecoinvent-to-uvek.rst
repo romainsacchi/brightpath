@@ -20514,9 +20514,12 @@ inventory at about 543 times the reported kilograms per group. This
 includes inductor production as well as the metals and oxides. The
 close match points to a shared source but does not establish why the
 values were scaled or what share belongs to one microphone. The donor
-uses elemental chromium and mixed rare-earth concentrate rather than
-the chromium trioxide and mixed oxide in the archived links. Both
-links need a confirmed product and amount. The separate 6.3 g liquid
+uses elemental chromium, mixed rare-earth concentrate and elemental
+cobalt. The archived links name chromium trioxide, mixed oxide and
+cobalt oxide. The donor reports 2.60 mg of cobalt for the whole group,
+while the microphone records 1.41 g of cobalt oxide. UVEK bulk cobalt
+is a candidate for the original metal input once a per-microphone mass
+is confirmed. All three exchanges stay open. The separate 6.3 g liquid
 CO₂ input is explicitly specified in the SHIFT6m file and is unchanged.
 `Fairphone 1 assessment, grouped process P4089 <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87>`_,
 `Published CLIC archive, record 4194 <https://zenodo.org/records/24278693>`__.
@@ -29723,6 +29726,23 @@ product boundary used by the model, not the actual grade or outlet of
 the Canadian inventory scenario. The European supplier uses its own
 production and distribution mix. Neither credit adds fertilizer use,
 treats a process liquor or applies to the tungsten ammonium-salt link.
+The separate zinc sulfide credits are 0.00023 kg per kilogram of nickel
+sulfate and 0.0023 kg per kilogram of class 1 nickel. Rows 194 and 430
+of the workbook confirm both credits. The source market models
+pigment-grade zinc sulfide powder. Canadian nickel refining can instead
+recover a zinc-bearing material for further refining or for feed.
+Sherritt's commercial example contains 45–54% zinc by mass. Pure zinc
+sulfide contains about 67% zinc. The UVEK zinc concentrate covers mining
+and beneficiation and represents a different product and production
+boundary. Making pigment-grade zinc sulfide would also require chemical
+conversion and finishing, with a documented source for the sulfide
+reagent. The workbook gives no product specification or destination
+for the two credits. Both remain open pending confirmation of the
+product they are intended to displace.
+`BAT4EVER workbook, sheet 0.Ni, rows 194 and 430 <https://zenodo.org/records/12724733>`_,
+`Sherritt zinc sulfide product specification <https://sherritt.com/operations/our-products/>`_,
+`European Commission, zinc sulfide pigment production, Section 6.1.2.7.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=191>`_.
+
 The formaldehyde purchases use the separate active-mass approval
 described above. The class 1 nickel worksheet specifies liquid hydrogen,
 while the CLIC link specifies low-pressure gas. Its underground
