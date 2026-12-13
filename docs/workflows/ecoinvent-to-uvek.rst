@@ -29480,6 +29480,38 @@ identify the supplied grade before using the block recipe.
 `Pandey et al., graphite block balance and packing losses, Figure 2 and section 2.3 <https://www.osti.gov/servlets/purl/3008207#page=7>`_,
 `Carbone Savoie, cathode grades and graphitization energy, sections 2 and 3 <https://icsoba.org/assets/files/publications/2016/AL28.pdf#page=2>`_.
 
+The Gulf electrolysis inventory (4356) uses 5.446 g of new cathode carbon
+per kilogram of liquid aluminium. The IAI survey confirms the amount
+and reports 85% regional production coverage for that row. Emirates
+Global Aluminium documents graphitized and pitch-impregnated blocks
+across its pot designs in 2019. Its 2.57 million tonnes of cast output
+show the scale of the operator alongside the survey's 5.65 million tonnes
+of regional prebake liquid output. The production figures refer to
+different stages, and neither establishes the regional cathode grade mix.
+Tokai COBEX identifies itself as a major supplier for the 2021 Al
+Taweelah expansion. The announcement leaves the 2019 supplying plants
+and replacement mix unspecified.
+`IAI Gulf product sheet, cells I4, I27 and J27 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`EGA pot design history, Table 2 <https://icsoba.org/assets/files/publications/2022/Papers/KN03%20-%20EGA%20Story%20from%20Humble%20Beginnings%20to%20a%20Mega%20Smelter.pdf#page=12>`_,
+`EGA 2019 sustainability report, cast production <https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=19>`_ and
+`Tokai COBEX, Al Taweelah expansion <https://tokaicobex.com/emirates-global-aluminium-starts-up-second-phase-of-al-taweelah-smelter-expansion-ahead-of-schedule/>`_.
+
+At the archived amount, the published French and Polish factory
+footprints give 22 and 30 g CO₂ equivalent per kilogram of aluminium,
+respectively, using national electricity mixes. The earlier
+crucible-block proxy with Polish electricity gives 57–59 g at the
+same dose. These figures compare methods and manufacturing scenarios.
+They give no Gulf supplier footprint. The Chinese cathode energy
+standard gives separate limits for calcination, forming and baking,
+and graphitization with finishing. Its graphitization and finishing
+limits are 460, 480 and 660 kg of standard coal equivalent per tonne,
+depending on the efficiency class. These are combined energy limits.
+The Gulf exchange remains open until there is an applicable inventory
+for manufacturing the new block, including impregnation, covering
+the recorded purchase separately from installation and disposal.
+`Tokai COBEX cathode footprints, section 3 <https://icsoba.org/assets/files/publications/2024/Shorts/AL31S%20-%20Towards%20Greener%20Aluminium%20Production%20-%20A%20Carbon%20Footprint%20Assessment%20of%20Graphitized%20Cathodes%20for%20Electrolysis%20Pots.pdf#page=3>`_ and
+`China National Institute of Standardization, GB 25324–2022, Table 3 <https://www.cnis.ac.cn/ynbm/zhfy/kydt/202306/t20230606_55426.html>`_.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
