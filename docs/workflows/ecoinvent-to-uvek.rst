@@ -19481,21 +19481,31 @@ waste treatment or the foreground's own water balance.
 `RAWCLIC titanium workbook, sheets PR1 and PR2, especially PR2 rows 18, 38 and 41 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Ecoinvent solution-mined NaCl reference basis <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6930/documentation>`_.
 
-The sulfate and chloride pigment workbooks name sodium ethyl xanthate
-for a small mining-stage purchase. Dai et al.'s chemical table does not
-identify it, and the Panzhihua inventory lists no collector in its joint
-mining and beneficiation table. A separate Panzhihua flotation trial
-distinguishes the fatty-acid collector for ilmenite from an unspecified
-xanthate used to remove sulfides earlier in the circuit. Another trial
-names butyl xanthate in its desulfurisation step. These studies support
-the possible use of a xanthate but not the ethyl identity in the two
-archived pigment records. For Kroll sponge (4974), Argonne's transcription
-of the Gao inventory reproduces about 0.034 kg per kilogram of sponge
-but identifies only a flotation agent. Keep the three doses and their
-suppliers under review rather than pooling them under the ethyl label.
+The sulfate and chloride pigment inventories (4967 and 4970) use
+sodium ethyl xanthate as a proxy in their shared model for ilmenite
+mining and concentration. Panzhihua process records place xanthate in
+the sulfide-removal step ahead of ilmenite flotation. Independent tests
+on raw ilmenite document sodium ethyl xanthate for that separation.
+Another Panzhihua trial uses butyl xanthate. BrightPath reuses the
+delivered ethyl xanthate helper at medium confidence for the two
+archived purchases, each about 19 mg per kilogram of pigment.
+The two collector supply scenarios differ by less than 0.08% of the
+recorded grid electricity contribution in every screened EF 3.1 indicator.
+The actual mines' collector grades and delivery routes are unknown.
+
+Kroll sponge (4974) remains open. Argonne's transcription reproduces
+the 34.4 g per kilogram of sponge but identifies the input only as a
+flotation agent. At that dose, the two supply scenarios differ by up
+to 152% of the mining and concentration electricity contribution,
+in acidification. The published amount is preserved pending evidence
+of the reagent and its role. The sensitivity uses the UVEK Chinese
+grid as a proxy for the recorded regional electricity and excludes
+the other foreground inputs and releases.
 `Liao et al., mining and beneficiation inventory, supporting Table S2 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-012-0429-4/MediaObjects/11367_2012_429_MOESM1_ESM.doc>`_,
 `Panzhihua ilmenite flotation study, section 2.1 <https://doi.org/10.3390/min7010013>`_,
 `Panzhihua desulfurisation trial, process diagram <https://artefacts-discovery.researcher.life/full_text_files/DA-2/63/6301cd92811a3674b1a895e27c8c0d42/full_text/bZMEaW4T8kmqTKs4r0vaiVyWBoJFA88qrDL7t253EOI%3D.pdf#page=5>`_,
+`Raw ilmenite desulfurisation with sodium ethyl xanthate, US2822256 <https://patentimages.storage.googleapis.com/1a/57/5b/34652b9e29353e/US2822256.pdf#page=3>`_,
+`Québec ilmenite-hematite flotation tests, report GM03744 <https://gq.mines.gouv.qc.ca/documents/examine/GM03744/GM03744.pdf#page=103>`_,
 `Argonne titanium inventory, Table 19 <https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47>`_.
 
 The chloride workbook's 0.229 kg chlorine row links to chlorine from
@@ -27281,14 +27291,30 @@ xanthate proxy. Chinese lead flotation documents ethyl xanthate use,
 and the Yanshan plant in Jiangxi makes the sodium ethyl salt. These
 are evidence for the proxy, not for the actual supplier or grade.
 The conversion keeps the positive active-equivalent amount and reuses
-the existing South African production and freight scenario. The
-separate Jiangxi zinc inventory remains open for its unspecified
-collector. The comparator distinguishes ethyl xanthate in lead
-flotation from butyl xanthate in the zinc circuit.
+the existing South African production and freight scenario. The comparator
+distinguishes ethyl xanthate in lead flotation from butyl xanthate in
+the zinc circuit.
 `Yang et al., lead concentrate, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1>`_,
 `RAWCLIC lead workbook, PR1_Pb_CN_Jiangxi row 12 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Lead and zinc flotation collector comparison, p. 52 <https://hj.chncgri.cn/cn/article/pdf/preview/8d7effc5-4e03-470e-9e40-d66f0fe68a3f.pdf#page=5>`_,
 `Jiangxi Yanshan assessment, Table 2.1-1 <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271077115428.pdf#page=25>`_.
+
+The Jiangxi zinc concentrator (5023) also reuses the delivered ethyl
+xanthate helper at medium confidence. Qi et al. report 0.40 kg of
+xanthate and a separate copper sulfate purchase per 1.41 tonnes of
+concentrate. That gives the archived 0.284 g of collector per kilogram.
+A Chinese zinc-flotation example uses ethyl xanthate with copper
+sulfate activation. A Jiangxi trial uses butyl xanthate in its zinc
+circuit. BrightPath keeps the ethyl proxy selected in the workbook and
+its exact dose. The actual mine's collector, assay and freight remain
+unknown. In a comparison at the recorded dose, the difference between
+the ethyl-liquid and butyl-powder suppliers is at most 3.76% of the
+grid electricity contribution across the 16 screened EF 3.1 indicators.
+The process wastewater and other reagents retain their separate reviews.
+`Qi et al., zinc concentrator reagent masses, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`RAWCLIC zinc workbook, PR1_Zn_CN_Jiangxi_Hydro row 11 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Chinese sulfide zinc flotation using ethyl xanthate, section 3.2 <https://html.rhhz.net/KCBHYLY/html/6eb16246-9e9d-4dcb-adfc-80b5e9087aa4.htm>`_,
+`Jiangxi zinc flotation trial using butyl xanthate <https://html.rhhz.net/YSJSYKXGC/html/201202016.htm>`_.
 
 Fankou's later purchasing notice specifies a first-grade powder under
 YS/T 269-2008. That narrows the representative form, but does not
