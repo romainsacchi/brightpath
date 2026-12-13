@@ -29945,6 +29945,26 @@ treatment decisions.
 `Western Australian EPA, proposed Kemerton smelter, Table 7 <https://library.dbca.wa.gov.au/Journals/080239/080239-214.pdf#page=52>`_,
 `Kurri Kurri site assessment, section 7.5 and Table 5 <https://apps.planningportal.nsw.gov.au/prweb/PRRestService/DocMgmt/v1/PublicDocuments/DATA-WORKATTACH-FILE%20PEC-DPE-EP-WORK%20PP-2021-1005%2120210130T001829.130%20GMT#page=19>`_.
 
+The Australian electrolysis inventory (4337) reports 0.464 g of
+landfilled refractory per kilogram of liquid aluminium, excluding
+spent pot lining. The Kemerton proposal lists about 0.304 g/kg each
+for potline service ladle refractory and non-contaminated brick from
+the rodding shop at design output. It gives ordinary landfill for
+the rodding-shop brick and leaves the ladle stream's destination
+unspecified. The survey gives no split between these or other
+refractories.
+
+Tomago's 2019 figures include 1,114 tonnes of general waste and
+16 tonnes of restricted waste sent to landfill. Applying the regional
+refractory rate to Tomago's 600,000-tonne capacity gives approximately
+278 tonnes per year. That comparison is a scale check. The report
+aggregates several wastes by landfill class, and the survey rate
+cannot identify Tomago's share. The exact CLIC exchange remains open.
+`IAI Oceania product sheet, cells I93 and J93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC aluminium workbook, PR2 row 112 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`Western Australian EPA, Kemerton proposal, section 5 and Table 7 <https://library.dbca.wa.gov.au/Journals/080239/080239-214.pdf#page=52>`_ and
+`Tomago 2020 annual environment report, section 3 and Table 9.2 <https://www.tomago.com.au/wp-content/uploads/2021/11/TAC-2020-Annual-Environment-Report.pdf#page=79>`_.
+
 The North American casting inventory (4343) reports 0.0834 g of
 landfilled furnace refractory per kilogram of cast aluminium. Its
 quantity matches the survey row excluding spent pot lining. The Intalco

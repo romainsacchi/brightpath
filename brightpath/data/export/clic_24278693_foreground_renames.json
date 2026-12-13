@@ -10814,27 +10814,6 @@
           ]
         },
         {
-          "consumer_id": 4337,
-          "consumer_publication": 6538,
-          "exchange_index": 16,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0004640686427778082,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 112.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0013",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
-          ]
-        },
-        {
           "consumer_id": 4342,
           "consumer_publication": 6543,
           "exchange_index": 16,
@@ -10903,6 +10882,46 @@
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
         "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
         "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "IAI Oceania cell I93 records landfilled electrolysis refractory excluding spent pot lining. The Kemerton assessment distinguishes potline service ladle refractory with no assigned destination from non-contaminated rodding-shop furnace and ladle brick sent to municipal landfill. Tomago documents ladle strip-out but reports general and restricted landfills in aggregate. Keep the archived mass and require evidence of which refractory and landfill class the regional exchange represents.",
+      "links": [
+        {
+          "consumer_id": 4337,
+          "consumer_publication": 6538,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0004640686427778082,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 112.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0013",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania product sheet, cells I93 and J93)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA, row 112)",
+        "https://library.dbca.wa.gov.au/Journals/080239/080239-214.pdf#page=52 (Kemerton proposal, Table 7, separate potline services and rodding-shop refractories)",
+        "https://www.africa.veolia.com/en/our-clients/integrated-water-waste-and-energy-solution (Tomago potline and ladle strip-out service)",
+        "https://www.tomago.com.au/wp-content/uploads/2021/11/TAC-2020-Annual-Environment-Report.pdf#page=79 (Tomago Table 9.2, 2019 landfill total by class and recycling distinctions)"
       ]
     },
     {
