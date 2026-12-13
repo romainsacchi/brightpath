@@ -14588,6 +14588,43 @@
     },
     {
       "archived_identity": [
+        "treatment of wastewater, average, wastewater treatment",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.00021134427,
+      "basis": "Francini Table A20 separately records spent wash containing 198 g of water and 76.83 g of acetone after its modeled air releases. The published 76.9 percent allocation is already applied to the archived exchange. At 28 percent acetone by mass, the wash cannot reuse the ordinary reflux-chiller wastewater approval. The reported wash quantity accounts for a theoretical oxygen demand of about 0.130 kg on the allocated basis. Specialist collection is plausible, but the public source does not establish a receiving treatment plant, solvent recovery or thermal disposal. Preserve the mass-equivalent archived volume and confirm the treatment boundary before using a UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4009,
+          "consumer_publication": 6210,
+          "exchange_index": 24,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": ["clic-538ae6f6b21642bfa68d77804f7f132b"],
+          "runtime_owner": {
+            "code": "97367dfe22a15979baa2c953463d8a7b",
+            "identity": [
+              "leaching of waste ram, stage 1",
+              "leached waste ram intermediate, stage 1",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (Francini Table A20, rows 44, 45, 61, 62, 65 and 66)",
+        "https://zenodo.org/records/24278693 (CLIC 4009, publication 6210)",
+        "https://web.unica.it/unica/protected/20875/0/def/ref/DOC20872/#page=1 (University of Cagliari contract, separate collection of laboratory waste)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=83 (industrial treatment of liquid hazardous waste)",
+        "Read-only comparison of exact UVEK 2025 aqueous and solvent incineration inventories."
+      ]
+    },
+    {
+      "archived_identity": [
         "market for spent activated carbon, granular",
         "spent activated carbon, granular",
         "GLO",

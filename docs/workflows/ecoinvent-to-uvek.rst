@@ -38920,6 +38920,30 @@ SOFC exception or resolve the separate acetone-containing wastewater exchange.
 `Environment Agency Austria, REP-0548, section 2.10 and Tables 293 and 295 <https://www.umweltbundesamt.at/fileadmin/site/publikationen/REP0548.pdf#page=200>`_,
 `Jungbunzlauer Marckolsheim environmental assessment, pp. 59–60 <https://www.uvp-verbund.de/documents-ige-ng/igc_bw/12d5243f-8c9b-4650-af04-e5520901b382/_JBL%20rapport%2020241014%20r%C3%A9sum%C3%A9%20non%20technique.pdf#page=5>`_.
 
+The first leaching step records two different liquid wastes. The
+reflux-chiller replacement water already uses the reviewed average
+treatment model. The separate residue wash contains 198 g of water
+and 76.83 g of acetone after the study's estimated air releases.
+Applying its 76.9% allocation gives 0.21134 kg of mixture, recorded
+as 0.21134 L under the archive's water-density assumption. Preserve
+the recorded amount and keep this exchange out of the chiller approval.
+The wash is about 28% acetone by mass. The acetone alone would require
+about 130 g of oxygen for full oxidation on the allocated basis.
+
+Complete thermal oxidation would release about 134 g of fossil CO₂
+from the acetone on the same basis. The native UVEK solvent incinerator
+would record about 366 g of direct fossil CO₂ at that waste mass.
+The UVEK antifreeze model records about 159 g but treats glycols and
+uses about 22 MJ of auxiliary fuel oil per kg. The closeness of those
+two CO₂ values does not make the antifreeze model an acetone-wash
+inventory. A laboratory collection contract distinguishes these wastes
+from ordinary wastewater. It cannot establish the receiving treatment
+for this exchange. Keep the wash open until the route and treatment
+requirements can support a model for the actual mixture.
+`Francini et al., worksheet LCI_leaching_recovery, Table A20 rows 44–45 and 61–66 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_,
+`University of Cagliari, laboratory waste collection contract <https://web.unica.it/unica/protected/20875/0/def/ref/DOC20872/#page=1>`_,
+`European Commission, waste incineration reference, section 2.3.2.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=83>`_.
+
 The GENESIS pressure-vessel insulation (4314) cannot use the Swiss
 building glass wool as a same-material replacement. The original
 engineering workbook specifies alumina-silica insulation. Its mass
