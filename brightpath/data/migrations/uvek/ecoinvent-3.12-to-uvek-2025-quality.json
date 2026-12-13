@@ -25059,7 +25059,8 @@
         {"code": "9ca88e6599a53461a6a64f49abf9d4e2","identity": ["crude oil extraction","crude oil","CN","kilogram"]
         },
         {"code": "87109a84a1169be6a7a2431ce828d146","identity": ["drilling, deep borehole","drilling, deep borehole","RER","meter"]
-        }
+        },
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "native_alternative": [
         {"runtime_foreground_codes":{"clic-6ff7e30eefff4f4eb7260ddeba68d719":"16e8b1fa7ca9014d716abede951f31dc"},"evidence": ["https://zenodo.org/records/24278693 (record 1697, archived fuel use, tank capacity, distance and occupancy)","https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_bus/blob/c173206ab1223f9a864fc530e755e824bc49c58b/carculator_bus/model.py#L867-L913 (stored fuel energy in kilowatt-hours)","https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_bus/blob/c173206ab1223f9a864fc530e755e824bc49c58b/carculator_bus/inventory.py#L269-L312 (allocation to generator fuel per distance)"],"exchange_match": {"amount": 0.004350642283585299,"comment": null},"foregrounds": [{"code": "16e8b1fa7ca9014d716abede951f31dc","identity": ["transport, passenger bus, battery electric - battery-equipped trolleybus, LTO battery, 13m single deck urban bus","transport, passenger bus","RER","person kilometer"]}],"reason": "The original in-motion trolleybus inventory divides stored diesel fuel energy in kilowatt-hours by daily distance and occupancy. The published amount reproduces the fuel-tank capacity in the foreground notes and was labelled megajoules. Convert the recorded kilowatt-hours to megajoules of fuel burned and reuse the native diesel generator. The native engine, exhaust and capital assumptions differ. Keep the separate overhead electricity and all other vehicle exchanges.","recorded_energy_unit": "kilowatt hour","target_witness": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["Diesel, burned in diesel-electric generating set","Diesel, burned in diesel-electric generating set","GLO","megajoule"],"inventory_sha256": "1d9f9cd43f94f9273b5983b7a624a5bc4600d9ade439bcfc9b36d385a95551f1","metadata_sha256": "9cce9647c27f6284c68adc7608bd38754198aeb2f7cc6fb9d3c7f1acdacac810","reference_outputs": [[1.0,true]]}
@@ -91885,7 +91886,8 @@
         {"code":"clic-7222967c77e342f597e3545e827946b1","identity":["mining, concentration, production and refining of ferrochromium through closed furnace smelting with preheating","ferrochromium","GLO","kilogram"]},
         {"code":"clic-6a45e20d876a4bb686bab512bc5366d5","identity":["mining, concentration, production and refining of chromium, metal","chromium, metal","GLO","kilogram"]},
         {"code":"clic-f6b28de0dfc1425da3a2512159515cb2","identity":["nickel production and refining, anode plate","nickel, anode plate","CN","kilogram"]},
-        {"code":"clic-a77b206a909c44ce90f7590c97beda50","identity":["concentration of rare earths (rare earth) concentrate, flotation","rare earth concentrate","AU","kilogram"]}
+        {"code":"clic-a77b206a909c44ce90f7590c97beda50","identity":["concentration of rare earths (rare earth) concentrate, flotation","rare earth concentrate","AU","kilogram"]},
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "native_alternative": [
         {
@@ -170934,7 +170936,8 @@
         },
         {"code":"clic-7e56bf4c66bd4854901f4c3360a4ebc8","identity":["syngas, from biomass gasification","Syngas, from biomass gasification","RER","megajoule"]},
         {"code":"clic-1341ee79f9644da694e9025bbf433249","identity":["syngas, from biomass gasification, pre, pipeline 200km, storage 1000m","Syngas, from biomass gasification, pre, pipeline 200km, storage 1000m","RER","megajoule"]},
-        {"code":"clic-f60c684fff4444858c515d02339e5292","identity":["syngas, from biomass gasification, pre, pipeline 400km, storage 3000m","Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m","RER","megajoule"]}
+        {"code":"clic-f60c684fff4444858c515d02339e5292","identity":["syngas, from biomass gasification, pre, pipeline 400km, storage 3000m","Syngas, from biomass gasification, pre, pipeline 400km, storage 3000m","RER","megajoule"]},
+        {"code":"clic-4cf739f9fdb743ac9c79609de722c833","identity":["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]}
       ],
       "reason": "The German CIS laminate specifies the Swiss inert mineral-waste landfill proxy. Its solvent and silicon-wafer waste streams are separate. Preserve the documented discarded mass and use the native generic mineral-waste service, including its own landfill and moisture model. The six reviewed CdTe recycling inventories also specify the same mineral-residue landfill, separately from their plastics disposal. The reviewed carbon dioxide pipeline uses the same Swiss landfill for separately reported inert material by mass. The three CARMA biomass syngas cases specify the same Swiss inert landfill service for a distinct waste stream, with wood ash separately sent to landfarming. Keep the waste mass and convert the negative waste reference to positive treatment demand once. The native landfill uses a generic mineral construction waste and 5% water assumption, with its own disposal burdens. This is a proxy for the recorded facility service, not evidence for the actual waste composition or eligibility for landfill.",
       "witnesses": {
@@ -177581,7 +177584,8 @@
         {"code": "b2908986040d80bd2e85e826e9736b6e","identity": ["pipeline, hydrogen, high pressure transmission network","pipeline, for hydrogen transmission","RER","kilometer"]
         },
         {"code": "d6bc91cdfbc4857996706771d5402453","identity": ["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]
-        }
+        },
+        {"code":"clic-4cf739f9fdb743ac9c79609de722c833","identity":["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]}
       ],
       "reason": "The reviewed carbon dioxide pipeline records flight hours independently of take-off and landing. The native single-engine inventory without these cycles equals the native freight inventory in all inventory exchanges. The source report and native kerosene basis define one flight hour, although the catalog labels the reference year. Preserve the actual flight hours and separate cycles. UVEK uses a Swiss single-engine model with its own fuel supply and emissions instead of a global fleet. The European hydrogen distribution and transmission inventories list flight hours for use and maintenance and model take-off and landing separately. Their ecoinvent 3.7 links migrate to the same 3.12 references. Use the existing flight-hour helper and preserve the published hours. The defined Swiss single-engine aircraft is a proxy for the generic market service.",
       "witnesses": {
@@ -205134,7 +205138,8 @@
         {"code": "6b53ec27e2a81658c2c6646675302b27","identity": ["electricity production, at lignite-fired IGCC power plant, pre, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]
         },
         {"code": "4a28e71415b8a8a516df266f7898b035","identity": ["electricity production, at lignite-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]
-        }
+        },
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "reason": "The published bill of materials uses unburned European lignite as a drilling additive. Tables 6.2 and 6.3 name the native supplier and record bulk drilling freight separately. Restore the study's original material supply and retain its quantities and freight. The native inventories use their own production mixes, utilities and modelling assumptions. The deep-borehole foreground uses this mine-gate lignite supply in the original drilling inventory and records freight separately. The four Volkart lignite power inventories purchase unburned European lignite by mass. The historical energy chain uses mine-mouth lignite, and the native European mine supply covers that fuel function. Preserve the published fuel amount, separately recorded freight, combustion, ash handling and capture services. The native reference uses its own mining and methane assumptions and ends at the mine. The market's delivery assumptions differ. The Volkart lignite IGCC case without capture specifies the same European fuel and heating-value basis as the approved capture case. Apply the native mine-gate supply on the recorded fuel mass and keep the separate freight. Preserve the foreground efficiency, combustion and waste treatment. Native extraction and methane assumptions differ.",
       "witnesses": {
@@ -225685,7 +225690,8 @@
         {"code":"clic-1319d0e0bb4643f8b42ee14f4e4c0bf5","identity":["concentrating solar power plant construction, 110 MW","concentrating power plant, 110 MW","CH","unit"]},
         {"code":"clic-e13d456f5a0c4d85b4dd138c0a48413e","identity":["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]},
         {"code":"clic-fd0c1c4abd6546bc8181e9322f29c8a4","identity":["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]},
-        {"code":"clic-367ec7625ad940059c0d9952fee9b14c","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}
+        {"code":"clic-367ec7625ad940059c0d9952fee9b14c","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "reason": "The EPR inventories' original SimaPro metadata and the published well-drilling and diesel-generator inventories identify European factory-gate lubricant. UVEK supplies liquid lubricant on that same kilogram basis. The regional ecoinvent market supplies onward freight, while the native production model uses different feedstock and utilities and has limited process-emission data. Restore the documented supply boundary and preserve the foreground's separate freight, where recorded, and waste treatment. The original inventory used for the reviewed motorcycle powertrain also specifies this factory-gate lubricant. The deep-borehole foreground names this plant-gate lubricating-oil proxy. The inventory reports freight directly. The native petroleum route uses its own feedstock and lubricant-production inventory. The original European electric and hybrid lorry component sets also use this native lubricating oil for their aggregate oil input. Keep the generic lubricant mass from the published CLIC variants. The native petroleum model uses other refining, utility and process-emissions assumptions. It ends at the factory gate and omits the finished-lubricant freight modelled by the ecoinvent market. The hybrid flow-battery foil inventory uses European generic lubricant for casting and rolling. The European market obtains lubricating oil from a regional production model. The native plant supplies the same generic liquid lubricant by kilogram. The industrial rolling reference reports an emulsion and CLIC models it using generic oil. Keep the archived approximation, the small processing input and the separate electricity and zinc. The native refinery uses its own feedstock and utility assumptions, has limited process-emission coverage and omits the market's finished-lubricant delivery. The reviewed CLIC power, industrial equipment, mining, packaging and aircraft records buy generic European lubricating oil by kilogram. Their exchanges give no oil grade or supplier-specific specification. The existing European lubricant plant supplies the same generic liquid product by mass. Preserve the positive amount and leave recorded process energy, waste treatment and freight in their original exchanges. The UVEK plant uses its own base-oil refining, additives and manufacturing assumptions and omits finished-product market freight. The approval extends only to the enumerated CLIC foreground records. The bipolar plate purchases generic lubricating oil by mass as a manufacturing input. Use the reviewed European plant-gate oil and preserve the separate transport and process operations. The retained combustion-engine equipment records a separate European lubricating oil purchase. Use the reviewed European lubricant by kilogram and retain the rest of the equipment scope. Reuse the reviewed European plant-gate lubricating oil for the same separate power-plant material input. Keep the recorded oil demand and separate waste treatment and transport.",
       "witnesses": {
@@ -241641,7 +241647,8 @@
       "native_alternative": {
         "evidence": ["https://doi.org/10.1016/j.ijggc.2013.03.003","https://clic.psi.ch/datasets/pipeline-supercritical-carbon-dioxide/","https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/60c7593a4c8919c972ad4d29/original/si-life-cycle-assessment-of-direct-air-carbon-capture-and-storage-with-low-carbon-energy-sources.pdf","The corresponding UVEK 2025 pipeline construction inventory and its direct suppliers","https://www.doka.ch/CCSDiplomaWildbolz07.pdf","https://zenodo.org/records/24278693 (records 3, 46, 50, 75, 78 and 1842, packed stone wool by mass)","https://clic.psi.ch/datasets/electric-storage-heater-production-5-kw/ (storage heater)","Exact UVEK 2025 packed rock wool at plant and read-only EF 3.1 market delivery comparison"
         ],
-        "foregrounds": [{"code": "d6bc91cdfbc4857996706771d5402453","identity": ["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]},{"code": "78df8748df1aa78578e7c49c44c3ca80","identity": ["auto-thermal reforming-hydrogen GT power plant, 400MWe","auto-thermal reforming-hydrogen GT power plant, 400MWe","RER","unit"]},{"code": "4a28e71415b8a8a516df266f7898b035","identity": ["electricity production, at lignite-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]},{"code": "6b53ec27e2a81658c2c6646675302b27","identity": ["electricity production, at lignite-fired IGCC power plant, pre, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]},{"code": "c5d7e30b48301cab6a237b618bde4666","identity": ["construction, lignite IGCC power plant 450MW","construction, lignite IGCC power plant 450MW","RER","unit"]},{"code": "2bee9e44212f70cf376df4a478e82a65","identity": ["market for gas power plant, combined cycle, 400MW electrical","NGCC power plant, 400MWe","GLO","unit"]},{"code": "af006e2de4d0b4235b3d79d53337ecc4","identity": ["electric storage heater production, 5 kW","electric storage heater, 5 kW","RER","unit"]}
+        "foregrounds": [{"code": "d6bc91cdfbc4857996706771d5402453","identity": ["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]},{"code": "78df8748df1aa78578e7c49c44c3ca80","identity": ["auto-thermal reforming-hydrogen GT power plant, 400MWe","auto-thermal reforming-hydrogen GT power plant, 400MWe","RER","unit"]},{"code": "4a28e71415b8a8a516df266f7898b035","identity": ["electricity production, at lignite-fired IGCC power plant","electricity, high voltage","RER","kilowatt hour"]},{"code": "6b53ec27e2a81658c2c6646675302b27","identity": ["electricity production, at lignite-fired IGCC power plant, pre, pipeline 200km, storage 1000m","electricity, high voltage","RER","kilowatt hour"]},{"code": "c5d7e30b48301cab6a237b618bde4666","identity": ["construction, lignite IGCC power plant 450MW","construction, lignite IGCC power plant 450MW","RER","unit"]},{"code": "2bee9e44212f70cf376df4a478e82a65","identity": ["market for gas power plant, combined cycle, 400MW electrical","NGCC power plant, 400MWe","GLO","unit"]},{"code": "af006e2de4d0b4235b3d79d53337ecc4","identity": ["electric storage heater production, 5 kW","electric storage heater, 5 kW","RER","unit"]},
+        {"code":"clic-4cf739f9fdb743ac9c79609de722c833","identity":["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]}
         ],
         "reason": "Wildbolz Table 17 specifies packed rock wool and lists road and rail freight separately. Use the native Swiss plant-gate inventory for the same packed insulation. Preserve the reported material mass and freight. The plant, packaging and upstream supply reflect the native model. The reviewed power-plant and heater inventories use generic packed stone wool by mass. Use the Swiss factory that supplies the same packed mineral insulation. Preserve each purchase and keep the other construction and insulation inputs. Native rock wool uses its own quarry, binder and manufacturing assumptions. The plant-gate link omits finished-wool delivery, which did not exceed ten percent of any of the 16 screened EF 3.1 categories of the source market.",
         "target_witness": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Rock wool, packed, at plant","Rock wool, packed, at plant","CH","kilogram"],"inventory_sha256": "137950105070d3d2cb27bd01db07a15ed1c69cf46689b757f8428eb6da27e6db","metadata_sha256": "9327165ffd4dc272d1b77a7d89a2d16f67c3d703590b1cc09dcef81d6a3d2d37","reference_outputs": [[1.0,true]]
@@ -430063,7 +430070,8 @@
       "fingerprint": "5843126f2f2a9e5c6fe46d4080ff750c5c6df45d5b2a97de5298d6bcda224aad",
       "foregrounds": [
         {"code": "87109a84a1169be6a7a2431ce828d146","identity": ["drilling, deep borehole","drilling, deep borehole","RER","meter"]
-        }
+        },
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "reason": "The borehole inventory specifies Swiss Portland cement at the plant. The original native cement covers Portland clinker and grinding and supplies the same binder function in the well inventory. Retain the cement mass and the foreground freight. The cement production mix and vintage differ.",
       "witnesses": {
@@ -492553,7 +492561,8 @@
       "fingerprint": "dc7b8204d244438a53df293e5b8cc23ccecddb7353e22f2ec7be2f4a46eb1559",
       "foregrounds": [
         {"code": "d6bc91cdfbc4857996706771d5402453","identity": ["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]
-        }
+        },
+        {"code":"clic-4cf739f9fdb743ac9c79609de722c833","identity":["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]}
       ],
       "reason": "The pipeline explicitly sends used mineral-wool insulation to a Swiss construction landfill. Link to the landfill inside the native disposal inventory at its gate. The archive carries its own freight. Preserve the waste mass and apply the native landfill infrastructure and insulation waste composition.",
       "witnesses": {
@@ -546642,7 +546651,8 @@
       "fingerprint": "84dcd6147a4548b11745be4b501126574409b5b8ded18fd83367a7f8e42481de",
       "foregrounds": [
         {"code": "87109a84a1169be6a7a2431ce828d146","identity": ["drilling, deep borehole","drilling, deep borehole","RER","meter"]
-        }
+        },
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "reason": "The original borehole model specifies barite for the drilling fluid. The native plant proxy covers regional barite extraction, process electricity and short transport. Use the original historical proxy and keep the reported mass and separate freight. The later source models beneficiation explicitly. The native proxy has no independently specified grading or separately resolved beneficiation.",
       "witnesses": {
@@ -560971,7 +560981,8 @@
         {"code":"clic-7f8ff74331084c76a15f2aca7ca7cac3","identity":["mining and concentration of zinc concentrate, for indium supply chain","zinc concentrate","CN","kilogram"]},
         {"code":"clic-7b53583c4c9745ec8e4558e7d8c22f7a","identity":["mining and concentration of lead concentrate, zinc","lead concentrate","CN","kilogram"]},
         {"code":"clic-a40799d1f8274d12a70a973721301c41","identity":["separated rare earth oxide mix production","rare earth oxides, separated mixture","US-WECC","kilogram"]},
-        {"code":"clic-2b9dde8e8b56421da69aafbe29ff5a04","identity":["mining and concentration of zinc concentrate in guangdong, china","zinc concentrate","CN-GD","kilogram"]}
+        {"code":"clic-2b9dde8e8b56421da69aafbe29ff5a04","identity":["mining and concentration of zinc concentrate in guangdong, china","zinc concentrate","CN-GD","kilogram"]},
+        {"code":"clic-b04504a357fd4ceca726598d16cdb4c4","identity":["drilling, deep borehole","drilling, deep borehole","RER","meter"]}
       ],
       "native_alternative": [
         {"evidence": ["https://doi.org/10.1016/j.resconrec.2021.105762","https://zenodo.org/records/12724732","https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx","https://www.sec.gov/Archives/edgar/data/909037/000090903726000020/exhibit961-technicalrepo.htm"],"foregrounds": [{"code": "rawclic-reviewed-0317","identity": ["lithium carbonate production, battery grade, salar de atacama","lithium carbonate, battery grade","CL","kilogram"]}],"reason": "The reviewed Atacama inventory uses a generic organic allowance for the solvent and alcohol named in the source study. Use the native unspecified solvent blend, which includes solvents and alcohols, on the same mass basis. The native 15-component blend is a production proxy because the actual formulation and compound quantities are unspecified. Keep the foreground amounts and any separate inputs.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Solvents, organic, unspecified, at plant","Solvents, organic, unspecified, at plant","GLO","kilogram"],"inventory_sha256": "b9d4915117fa25bae5fe2c8e6c0a422b0045c27343afe2afd70ec2a0fb13360a","metadata_sha256": "e0fdf4d528732a0d0b3061c2c42d726ed5e1e33d4837bfa624fd0bdab5a5a38b","reference_outputs": [[1.0,true]]}
@@ -598586,7 +598597,8 @@
         {"code": "b2908986040d80bd2e85e826e9736b6e","identity": ["pipeline, hydrogen, high pressure transmission network","pipeline, for hydrogen transmission","RER","kilometer"]
         },
         {"code": "d6bc91cdfbc4857996706771d5402453","identity": ["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]
-        }
+        },
+        {"code":"clic-4cf739f9fdb743ac9c79609de722c833","identity":["pipeline, supercritical carbon dioxide","pipeline, supercritical carbon dioxide","RER","kilometer"]}
       ],
       "reason": "The carbon dioxide pipeline records take-off and landing separately from flight hours. Restore the original Swiss single-engine cycle and retain the cycle count. This aircraft and its emissions inventory differ from the later generic fleet. The same pipelines list maintenance take-off and landing cycles separately from flight hours. Use the existing native single-engine cycle as the paired service and preserve the cycle count.",
       "witnesses": {
