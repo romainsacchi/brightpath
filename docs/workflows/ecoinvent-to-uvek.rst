@@ -41317,19 +41317,26 @@ market approvals are unchanged.
 `ecoinvent water-supply module <https://support.ecoinvent.org/water-supply>`_,
 `IEA PVPS regionalised water accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31>`_.
 
-The Swiss and non-Swiss European pig-iron wastewater markets in the
-vanadium-bearing sinter inventory (1412) include sewer infrastructure,
-untreated discharge and the return of treated water to surface water.
-The older helpers keep the untreated discharge but route the rest
-through the Swiss class 3 treatment. That native dataset models
-pollutants, overflow and sludge, but has no bulk return of treated water
-to surface water. The result is a missing water return, not just a
-different electricity mix or treatment efficiency. The source market
-also reports trivalent chromium where the native model reports
-hexavalent chromium, and the non-Swiss market sends a larger share
-directly to discharge. Neither historical helper is approved for
-the 3.12 route. The archived sinter quantities and the separate
-Mount Weld plant-gate treatment approval are unchanged.
+The vanadium-bearing sinter inventory (1412) keeps its two archived
+wastewater volumes, which together give about 42 mL per kilogram of
+sinter. The published UVEK inventory for European sinter routes a
+comparable 45 mL through the Swiss class 3 pig-iron effluent service.
+BrightPath uses that service and adds a bulk return to surface water
+equal to the influent volume, rounding off the small losses to
+evaporation and sludge. The helper retains UVEK's sewer, sludge and
+pollutant inventory. It does not reproduce the untreated fractions or
+chromium split of the generic European markets. The approval applies
+to these two exchanges. The separate Mount Weld plant-gate treatment
+has its own approval.
+
+Changing these two links shifts each of the 16 EF 3.1 midpoint scores
+by less than 0.05% of the corresponding score from the sinter
+inventory's matched positive background inputs. This comparison
+excludes direct foreground emissions.
+`Swiss iron and steel inventory, Table 3 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18>`_,
+`European sinter wastewater treatment guidance, Annex 1.2.4 <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32012D0135>`_,
+`Water Research Foundation, treatment water losses, section 3.3 <https://www.waterrf.org/serve-file/resource/DRPT-4962.pdf#page=50>`_,
+`Zhang et al., sodium-ion battery inventory <https://doi.org/10.1016/j.resconrec.2023.107362>`_.
 
 The pig-iron workbook (1414) gives 0.121643 m³ of wastewater output per
 tonne of hot metal and records cooling and process water withdrawals
