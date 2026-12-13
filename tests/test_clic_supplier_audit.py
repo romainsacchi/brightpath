@@ -4288,7 +4288,9 @@ def test_silver_nitrate_combines_both_exact_proxy_purchases():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    (review,) = proof["background_supplier_combinations"]
+    (review,) = [
+        r for r in proof["background_supplier_combinations"] if r["archived_identity"][0] == "market for silver"
+    ]
     (link,) = review["links"]
     owner = link["runtime_owner"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -4411,6 +4413,61 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
         "unit": "square meter",
     }
     assert not prepare_clic_foregrounds([owner], source)
+
+
+def test_oceania_alumina_landfill_subtracts_only_the_exact_hazardous_subtotal():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    ((review, link),) = [
+        (r, ln) for r in proof["background_supplier_combinations"] for ln in r["links"] if ln["consumer_id"] == 4335
+    ]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    total, hazardous = [
+        {
+            **dict(zip(audit.FIELDS, item["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": item["archived_amount"],
+            "comment": item["archived_comment"],
+            "database": item["archived_database"],
+        }
+        for item in ({**review, **link}, link["companion"])
+    ]
+    recycling = {
+        **total,
+        "amount": -0.0004124659513078536,
+        "comment": total["comment"].replace("row 51.", "row 49."),
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    for code in (owner["code"], *link["runtime_code_aliases"]):
+        dataset = {**identity, "code": code, "exchanges": [production, recycling, total, hazardous]}
+        issues = reviewed_clic_exchange_blockers([dataset], source)
+        assert {issue.path for issue in issues} == {"datasets[0].exchanges[1]", "datasets[0].exchanges[3]"}
+        assert any("external recycling" in issue.message for issue in issues)
+        assert prepare_clic_foregrounds([dataset], source)
+        _, retained_recycling, corrected, retained = dataset["exchanges"]
+        assert retained_recycling == recycling
+        assert retained == hazardous
+        assert corrected["amount"] + retained["amount"] == total["amount"]
+        assert not prepare_clic_foregrounds([dataset], source)
+
+        # Replay the independently approved treatment while both unresolved rows remain blocked.
+        dataset["exchanges"] = [production, corrected]
+        result = audit.execute_background_migration(
+            audit.document([dataset], context), audit.TARGET, audit.PackageCatalogProvider(), audit.SCREEN
+        )
+        assert result.succeeded, result.report.to_json()
+        _, disposal = result.value.data[0]["exchanges"]
+        assert disposal["name"] == "Disposal, inert material, 0% water, to sanitary landfill"
+        assert disposal["amount"] == -corrected["amount"]
+
+        for other in ([], [{**hazardous, "amount": 2 * hazardous["amount"]}], [hazardous, hazardous.copy()]):
+            dataset["exchanges"] = [production, total, *other]
+            assert not prepare_clic_foregrounds([dataset], source)
+            assert reviewed_clic_exchange_blockers([dataset], source)[0].path == "datasets[0].exchanges[1]"
 
 
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
@@ -4756,15 +4813,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             6547,
             [10, 14, 15, 16, 17],
             ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
-        ),
-        (
-            4335,
-            6536,
-            [14, 15],
-            [
-                "other solid industrial waste",
-                "other solid industrial waste",
-            ],
         ),
         (
             4347,

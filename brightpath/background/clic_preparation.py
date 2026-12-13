@@ -186,8 +186,14 @@ def reviewed_clic_exchange_blockers(data, source):
     for number, dataset in enumerate(data):
         owner = (source.version, dataset.get("code"), _technosphere_identity(dataset))
         seen = set()
+        edits = None
         for review, link in blockers.get(owner, ()):
             for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
+                if link.get("allow_reviewed_subtotal_correction") is True:
+                    if edits is None:
+                        edits = reviewed_exchange_edits(dataset, source)
+                    if position in edits and edits[position][2].get("companion", {}).get("subtract_subtotal") is True:
+                        continue
                 key = position, link["consumer_publication"], review["basis"]
                 if key in seen:
                     continue
@@ -332,11 +338,14 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         ((position, exchange),) = matches
         if position in edits:
             continue
+        subtract_subtotal = False
         if companion := link.get("companion"):
             other = _matching_archived_exchanges(dataset, companion, companion)
             if len(other) != 1:
                 continue
             ((companion_position, companion_exchange),) = other
+            subtract_subtotal = companion.get("subtract_subtotal") is True
+            amount, companion_amount = exchange["amount"], companion_exchange["amount"]
             if (
                 target is None
                 or split is not None
@@ -347,14 +356,21 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
                 or companion_exchange.get("formula")
                 or exchange.get("uncertainty type", 0) not in (0, 1)
                 or companion_exchange.get("uncertainty type", 0) not in (0, 1)
-                or exchange["amount"] <= 0
-                or companion_exchange["amount"] <= 0
                 or target[3] != exchange["unit"]
                 or companion_exchange["unit"] != exchange["unit"]
                 or "corrected_amount" not in review
                 or not isinstance(link.get("corrected_comment"), str)
                 or not link["corrected_comment"]
             ):
+                continue
+            if subtract_subtotal:
+                if not (
+                    isfinite(amount)
+                    and amount < companion_amount < 0
+                    and review["corrected_amount"] == amount - companion_amount
+                ):
+                    continue
+            elif amount <= 0 or companion_amount <= 0:
                 continue
         if split is not None:
             if (
@@ -417,7 +433,8 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
             replacement["amount"] = corrected
         if companion:
             replacement["comment"] = link["corrected_comment"]
-            edits[companion_position] = (None, review, link)
+            if not subtract_subtotal:
+                edits[companion_position] = (None, review, link)
         edits[position] = (replacement, review, link)
     return edits
 

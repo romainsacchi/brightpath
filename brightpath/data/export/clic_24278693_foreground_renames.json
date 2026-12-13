@@ -7474,6 +7474,7 @@
     }
   ],
   "background_supplier_combinations": [
+    {"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.01810822424974421,"corrected_amount":-0.013647001386517381,"basis":"The Oceania survey covers 100% of production for both the landfill total and its hazardous subtotal. Subtract 4.461 g of hazardous waste from 18.108 g total per kg of alumina. Model the remaining 13.647 g with the native Swiss sanitary landfill service for inert material. Australian refineries document onsite Class II disposal, including inert and low-hazard waste, and route hazardous waste separately. The landfill is a medium-confidence proxy for non-hazardous industrial solids. Its Swiss operating, waste composition, moisture and release assumptions represent the Australian service. The survey gives no composition, moisture or separate haul for this remainder, so retain as-reported mass and add no road freight. Keep the exact hazardous subtotal open pending its own treatment review.","evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania product sheet E96–F97, 100% response for both quantities)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA rows 51–52)","https://aacomaua.apps.alcoa.com/australia/en/pdf/WAG_Chapter_8_Environmental_Impacts_and_Management.pdf#page=106 (secure onsite disposal of non-recyclable inert and low-hazard waste)","https://aacomaua.apps.alcoa.com/australia/en/pdf/2017-wagerup-refinery-ltrms.pdf#page=40 (onsite Class II landfill and separated process residues)","https://epa.wa.gov.au/sites/default/files/PER_documentation2/Pinjarra%20Refinery%20Efficiency%20Upgrade%20EPS%20-%20Dec%202003.pdf#page=120 (onsite Class II disposal of low-hazard solids)"],"links":[{"consumer_id":4335,"consumer_publication":6536,"exchange_index":14,"runtime_owner":{"code":"rawclic-reviewed-0011","identity":["alumina production","alumina","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_amount":-0.01810822424974421,"archived_comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 51.","runtime_code_aliases":["clic-c5bdab4537ad4170b010af410933a153"],"supplier_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"corrected_comment":"IAI Oceania E96 less hazardous subtotal E97, both at 100% survey coverage.","companion":{"exchange_index":15,"archived_identity":["market for hazardous waste, for incineration","hazardous waste, for incineration","RoW","kilogram"],"archived_amount":-0.004461222863226829,"archived_database":"ecoinvent-3.10-cutoff","archived_comment":null,"subtract_subtotal":true}}]},
     {
       "archived_identity": [
         "market for silver",
@@ -7542,6 +7543,7 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.0004124659513078536,"basis":"The Oceania survey records this 0.412 g per kg of alumina as other by-products for external recycling. The archive points to inert waste for final disposal. Preserve the distinction from bauxite residue recycling and landfill. The survey does not identify the by-product or its receiving process.","evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania product sheet E83 under by-products for external recycling)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 49)","https://zenodo.org/records/24278693 (CLIC 4335, publication 6536, exchange 12)"],"links":[{"consumer_id":4335,"consumer_publication":6536,"exchange_index":12,"runtime_owner":{"code":"rawclic-reviewed-0011","identity":["alumina production","alumina","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 49.","runtime_code_aliases":["clic-c5bdab4537ad4170b010af410933a153"]}]},
     {
       "archived_identity": [
         "market for sodium ethyl xanthate",
@@ -12244,7 +12246,8 @@
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 51.",
           "runtime_code_aliases": [
             "clic-c5bdab4537ad4170b010af410933a153"
-          ]
+          ],
+          "allow_reviewed_subtotal_correction": true
         },
         {
           "consumer_id": 4340,
@@ -12341,7 +12344,10 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.004461222863226829
+          "archived_amount": -0.004461222863226829,
+          "runtime_code_aliases": [
+            "clic-c5bdab4537ad4170b010af410933a153"
+          ]
         },
         {
           "consumer_id": 4340,

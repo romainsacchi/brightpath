@@ -1063,6 +1063,12 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 or ("archived_comment" in link and exchange.get("comment") != link["archived_comment"])
             ):
                 raise ValueError(error)
+            if key == "open_supplier_intent_reviews" and link.get("allow_reviewed_subtotal_correction") is True:
+                edits = reviewed_exchange_edits(
+                    migration_snapshot(consumer), source_context(consumer).technosphere, proof=proof
+                )
+                if position in edits and edits[position][2].get("companion", {}).get("subtract_subtotal") is True:
+                    continue
             findings.setdefault(link["consumer_id"], []).append(
                 {
                     **link,
@@ -1270,18 +1276,29 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 companion_position = companion["exchange_index"]
                 if (
                     companion_position in positions
-                    or companion_position not in runtime_edits
-                    or runtime_edits[companion_position][0] is not None
-                    or runtime_edits[companion_position][2] != runtime_edits[position][2]
                     or not 0 <= companion_position < len(exchanges)
                     or _identity(exchanges[companion_position]) != tuple(companion["archived_identity"])
+                    or exchanges[companion_position]["amount"] != companion["archived_amount"]
                 ):
-                    raise ValueError(f"Invalid supplier combination for CLIC publication {row['id']}, exchange {position}.")
-                positions.add(companion_position)
-                # Keep the archived position for the census and remove the zero demand before migration.
-                exchanges[companion_position] = {**exchanges[companion_position], "amount": 0}
-                if not inactive_zero_demand(exchanges[companion_position]):
-                    raise ValueError(f"Invalid inactive companion for CLIC publication {row['id']}, exchange {position}.")
+                    raise ValueError(
+                        f"Invalid supplier combination for CLIC publication {row['id']}, exchange {position}."
+                    )
+                if companion.get("subtract_subtotal") is not True:
+                    if (
+                        companion_position not in runtime_edits
+                        or runtime_edits[companion_position][0] is not None
+                        or runtime_edits[companion_position][2] != runtime_edits[position][2]
+                    ):
+                        raise ValueError(
+                            f"Invalid removed companion for CLIC publication {row['id']}, exchange {position}."
+                        )
+                    positions.add(companion_position)
+                    # Keep the archived position for the census and remove the zero demand before migration.
+                    exchanges[companion_position] = {**exchanges[companion_position], "amount": 0}
+                    if not inactive_zero_demand(exchanges[companion_position]):
+                        raise ValueError(
+                            f"Invalid inactive companion for CLIC publication {row['id']}, exchange {position}."
+                        )
             exchanges[position] = (
                 runtime_edits[position][0]
                 if "runtime_owner" in correction
