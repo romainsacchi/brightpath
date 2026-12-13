@@ -12656,10 +12656,12 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 215.2389928897444,
-      "basis": "The South African gold balance names this input only as iron, without a grade or physical form. The allocation reproduces the iron dose, not the choice of iron ore pellets. Confirm the material from the underlying production inventory. Do not assume ore pellets, scrap or elemental iron from the generic label.",
+      "basis": "The South African regional balance names the input only as iron. Its unallocated total is 97,000 tonnes per 450 tonnes of gold output. Applying the reported 2001 national recovered grade gives about 0.88 kg of iron per tonne of ore as a scale check. Blyvoor reports grinding balls per tonne of ore and steel wool separately per tonne of carbon. The amount is consistent with grinding media, but the historical inventory gives no material specification or split by use. Confirm the underlying form before replacing the archived ore-pellet link.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR13_Au_ZA row 11)",
-        "https://doi.org/10.1021/es0709829.s001 (Andrae et al., supporting Tables S4 and S5)"
+        "https://doi.org/10.1021/es0709829.s001 (Andrae et al., supporting Tables S4 and S5)",
+        "https://www.sec.gov/Archives/edgar/data/932419/000102140802015281/dex99d.htm (2001 South African national average recovered grade)",
+        "https://www.sec.gov/Archives/edgar/data/2025049/000182912624004947/projectblazerigel_ex96-1.htm (Blyvoor, Table 32, separate grinding-ball and steel-wool consumables)"
       ],
       "links": [
         {
@@ -12726,10 +12728,10 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.007792968750000001,
-      "basis": "Both inventories cite the 2021 Nickel Institute study. Multiplying BAT4EVER’s Canadian dry wood-pellet dose by 0.9975 reproduces this worldwide iron-pellet dose, the same factor seen in many adjoining quantities. The inventories also contain documented differences in other material choices. The shared arithmetic is strong evidence to check the label, not proof that RAWCLIC intended wood rather than an industrial iron input. Keep the exact amount and retain the separate iron scrap. Confirm the intended material before relinking to either UVEK pellet supplier.",
+      "basis": "Both inventories cite the 2021 Nickel Institute study. The BAT4EVER row calculates dry wood pellets as 0.025 kg divided by 3.2. Multiplying this by 0.9975 reproduces the archived worldwide iron-pellet dose. The same factor relates the worldwide crushed gravel purchase to the Canadian sand row, so agreement in scaling alone cannot identify the material. Confirm the original pellet input before applying a UVEK supplier. Preserve the archived amount and the separate iron scrap purchase.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World row 114)",
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni rows 206, 220, 226, 235, 238 and 242–244)",
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni rows 206, 220, 226, 230, 235, 238 and 242–244)",
         "https://nickelinstitute.org/en/resources/publications/life-cycle-data-nickel-sulphate/ (cited study; public summary does not resolve the exchange)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx (ProductionRoutes_Details row 85, worldwide route)"
       ],

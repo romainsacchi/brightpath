@@ -22078,8 +22078,16 @@ quantity is traceable but the physical form is not. The A100 pellet
 approval does not carry over to these purchases.
 
 The CSIRO gold flowsheet lists steel grinding media and steel wool
-at different steps. Either is a plausible use of ferrous material,
-but that flowsheet cannot identify the input in the regional balances.
+at different steps. The regional balances imply 86.7 and 215.6 kg of
+iron per kilogram of gold output in Australia and South Africa,
+respectively, before allocation between metals. Using the reported
+South African average recovered grade of 4.1 g/t in 2001 as a check,
+the South African balance implies 0.88 kg of iron per tonne of ore.
+Blyvoor reports 1.57 kg of grinding balls per tonne of ore and reports
+steel wool separately per tonne of carbon processed. This makes
+grinding media a candidate for the South African row. The plant and
+sector figures refer to different periods. They give no split by use
+or specification for the archived purchase.
 At the recorded dose, a comparison of native ore pellets, cast iron and
 low-alloy steel changes climate by 2.7–3.7% across the gold and silver
 inventories and changes some human-toxicity scores by up to 68%. The
@@ -22087,30 +22095,34 @@ comparison covers the matched positive background inputs and excludes
 direct releases and co-product credits. The form of the purchased iron
 needs confirmation before applying a supplier to these three records.
 `CSIRO gold process flowsheet, slide 31 <https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/quantifying_the_environmental_impacts_of_materials_and_processes.pdf#page=31>`_.
+`South African Department of Minerals and Energy, 2001 recovered grade <https://www.sec.gov/Archives/edgar/data/932419/000102140802015281/dex99d.htm>`_,
+`Blyvoor Gold Mine technical report, Table 32 <https://www.sec.gov/Archives/edgar/data/2025049/000182912624004947/projectblazerigel_ex96-1.htm>`_.
 
-Two other inventories use the same pellet market but need separate
-material checks. The Chinese tungsten concentrate study reports iron
-and steel separately without specifying the form of the iron. The same
+Two other inventories use the same pellet market. The follow-up study
+of Chinese tungsten concentrate uses pig iron for the separate iron
+input. The conversion restores that proxy for the purchase. The same
 reported balance has 64 kg of waste iron per kg of carbide, compared with
 1.03 kg of iron and steel combined. The two inputs cannot account for the
 waste on that basis. The industry beneficiation
 guide describes the removal of iron-bearing minerals from ore, which
 could account for an additional waste stream. The source does not
-identify the waste as that mineral stream. The purchase and waste links
-therefore need separate evidence.
+identify the waste as that mineral stream. The waste link stays open.
 
 The worldwide nickel matte record gives 0.007793 kg of iron pellets per
 kilogram. The BAT4EVER Canadian case cites the same Nickel Institute
-study and gives a dry wood-pellet input. Multiplying that wood-pellet
-dose by 0.9975 exactly reproduces the worldwide iron-pellet dose, a
-factor also found in twelve other inputs. The scenarios differ in
-other material labels as well. The Nickel Institute's public summary
+study and gives a dry wood-pellet input. The Canadian formula divides
+0.025 kg by 3.2. Multiplying that result by 0.9975 exactly reproduces
+the worldwide iron-pellet dose, a factor also found in twelve other
+inputs. For example, the same factor links an archived crushed gravel
+purchase to the Canadian sand row. Equal scaling supports shared data
+lineage and leaves the material identity to be verified. The Nickel
+Institute's public summary
 reports final nickel sulphate scores and omits the matte input
 breakdown. A comparison using native pellet suppliers changes the
 matched positive background climate score by less than 0.01% and land
-use by 7.3% if wood replaces ore pellets. The tungsten and nickel
-purchase links stay open.
+use by 7.3% if wood replaces ore pellets. The nickel purchase stays open.
 `Furberg et al., supplemental comparison of tungsten inventories <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`Furberg et al., follow-up background inventory, Table S11 <https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12>`_,
 `International Tungsten Industry Association, beneficiation flow and magnetic separation <https://www.itia.info/wp-content/uploads/2024/10/2024_Mining_Part_2.pdf#page=16>`_,
 `RAWCLIC nickel workbook, PR11 rows 114–115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_,
@@ -22164,12 +22176,10 @@ reported doses, this change alters each matched positive-input EF 3.1
 score by less than 0.0001%. This does not estimate the foreground's own
 mercury emissions.
 
-The tables identify the archived pellet exchange only as iron. They
-do not establish that the input was an ore pellet rather than another
-iron-bearing material. The pellet approval therefore does not extend
-to these exchanges. The lime rows also remain open. The South African
-follow-on inventory distinguishes several gold extraction routes but
-does not identify the lime grade for the mass carried over from Andrae.
+The South African follow-on inventory distinguishes several gold
+extraction routes. Its detailed spreadsheets were distributed separately
+with the report. The published flowsheets and tables do not identify the
+physical form of the iron reported by Andrae.
 `Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
 `South African Water Research Commission, gold sector inventory, Appendix A <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf>`_.
 
