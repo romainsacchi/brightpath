@@ -1385,6 +1385,22 @@ still block those chains.
 `BAT4EVER nickel worksheet, rows 177, 265, 311 and 355 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 1187, 4447, 4575 and 4733–4736 <https://zenodo.org/records/24278693>`_.
 
+The Canadian low-carbon nickel refining scenario (3884) assigns
+57 g of hazardous waste per kilogram of nickel to underground disposal.
+The native German salt-mine inventory supplies that modelled service
+from waste reception. BrightPath converts the 57 g to positive
+treatment demand. The native inventory includes its own packaging and
+mine operations. The workbook gives no receiving site or collection
+route. The mapping leaves out the generic collection in the source
+market and applies to this exact waste exchange.
+
+For the waste exchange alone, the EF 3.1 climate score changes from
+0.0142 to 0.0147 kg CO₂-equivalent per kilogram of nickel. Freshwater
+ecotoxicity is about 54% lower and the water-use score is about 55%
+higher. These differences describe the disposal models' supply chains.
+`BAT4EVER workbook, 0.Ni row 410 <https://zenodo.org/records/12724732>`_,
+`Doka, underground hazardous waste disposal, section 10 <https://www.doka.ch/13_III_Landfills.pdf#page=82>`_.
+
 The Xinjiang cobalt sulfate inventory (4447) models a natural gas
 purchase using a pipeline transport link. The source study reports
 the gas by mass, and TianGong identifies the input as high-pressure
