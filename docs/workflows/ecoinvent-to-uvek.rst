@@ -7836,6 +7836,36 @@ matched plant-level treatment balance and a market delivery basis.
 `European Commission, chemical-sector wastewater reference levels, Table 2 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng/pdf#page=13>`_,
 `ERASM, European dimethylamine fact sheet, Table 1 <https://www.erasm.org/wp-content/uploads/2022/07/17-ERASM-Environmental-Fact-Sheet-Dimethylamine.pdf#page=3>`_.
 
+An integrated process example gives a second production route for the
+same solvent. Per kg of finished dimethylformamide, its reported fresh
+inputs are 0.900 kg of methanol, 0.238 kg of ammonia, about 0.432 kg of
+carbon monoxide assuming normal cubic metres at 0 °C and 1 atmosphere,
+and 0.0115 kg of sodium methoxide solution. The distillation columns
+use 3.06 kg of steam. The process returns its recovered trimethylamine
+to the methylamines stage. The example sends about 0.514 kg of raw
+wastewater out for treatment and produces a 0.0125 kg heavy distillation
+cut. It gives the treatment destination of the off-gas without a flow
+or composition for the treated release.
+
+Using UVEK suppliers for the documented inputs and a commercial 30%
+catalyst solution as a proxy gives 2.68–2.94 kg CO₂-equivalent per kg of
+solvent, depending on the ammonia supplier. Substituting the example's
+conventional steam rate alone raises the first result to 3.52 kg. A
+generic sewage and hazardous-incineration sensitivity adds about 0.03 kg
+to the first result. The actual treatment technology and waste chemistry
+are unverified. The screen excludes compressor power, cooling water
+makeup, direct releases and delivery.
+
+At the published flow rates, about 4.2 g of the fresh feed nitrogen
+per kg of solvent remains after accounting for the finished product.
+This covers all other nitrogen-bearing outputs, including the heavy cut,
+vent and wastewater, assuming stable operation and no unreported nitrogen
+inputs. It is a material-balance check, not an effluent estimate. The
+example narrows the production recipe, but approval of the CLIC purchase
+still needs support for the treatment and delivery assumptions.
+`Nitto Chemical, integrated process example and conventional comparison <https://patents.google.com/patent/US4251460A/en#description>`_,
+`BASF, commercial sodium methoxide catalyst solution <https://download.basf.com/p1/000000000030036699_SDS_GEN_CA/en/Na-Methylate_sol._30__Safety_Data_Sheet_English.pdf>`_.
+
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
 release. The published experiment at degree 1.95 uses
@@ -20475,6 +20505,12 @@ and water use is about 6.6 times higher. The negative exchange stays
 open. The original converter takes more raw scrap than this separate
 exchange returns. The pair therefore still carries upstream freight.
 The study does not establish the destination of the returned scrap.
+The source study explicitly excludes the use and end-of-life of the
+sold module. It describes manufacturing waste handling in general.
+The two scrap entries in the assembly worksheet have no supplier notes.
+The recorded negative exchange could represent a manufacturing scrap
+handoff, but the public sources do not establish who accepts it, what
+collection is included, or whether the sign is intended as a credit.
 `CLIC perovskite module assembly, version 1.0.0 <https://clic.psi.ch/datasets/perovskite-photovoltaic-module-assembly/versions/1.0.0/>`_,
 `Roffeis et al., section 2.2 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`_,
 `Boliden Rönnskär, secondary copper conversion <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
