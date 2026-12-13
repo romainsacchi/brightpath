@@ -9357,13 +9357,17 @@ European plant-gate acid changes the sum of matched positive inputs
 by up to 138%, before direct emissions and waste treatment. Keep the
 acid purchase outside the existing approval until its mass and supply
 boundaries can be justified. The screen does not establish site impacts.
-Process-equipment and industry records identify concentrated sulfuric
-acid made from copper smelter off-gas in Kerman. They do not identify
-those plants as suppliers to the study site. Do not assume their
-production mix, acid concentration or transport route for this purchase.
+The Kerman smelters offered acid above 98.5% by mass for sale at their
+plants. This gives a plausible regional supply scenario. If the
+study's 11.4 tonnes were purchased at that strength, they would
+contain at least 11.229 tonnes of active acid. The study inventory
+reports water and acid separately but gives no concentration for the
+purchased acid or delivery route. The tender applies to Kerman
+production and does not tie the Siasteragi purchase to those plants.
 `RAWCLIC copper workbook, PR8_Cu_IR_Hydro row 15 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Shahraki et al., Siasteragi copper cathode inventory <https://doi.org/10.1002/ieam.4857>`_,
-`Outotec, Kerman copper-smelter acid plants <https://www.globenewswire.com/news-release/2017/01/18/906658/0/en/Outotec-to-deliver-two-sulfuric-acid-plants-to-Iran.html>`_.
+`Outotec, Kerman copper-smelter acid plants <https://www.globenewswire.com/news-release/2017/01/18/906658/0/en/Outotec-to-deliver-two-sulfuric-acid-plants-to-Iran.html>`_,
+`NICICO Kerman tender, reported concentration and pickup locations <https://www.trend.az/iran/business/2778687.html>`_.
 
 The same inventory's urban wastewater row is explicitly separate
 from the sulfuric acid effluent and refinery sludge. The published
@@ -9604,7 +9608,8 @@ delivered helper remains in use for its already approved applications.
 `RAWCLIC nickel workbook, PR11 row 117 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
 The BAT4EVER low-case nickel matte (3881) credits 0.78125 kg of sulfuric
-acid per kilogram of matte and separately reports a small air release.
+acid per kilogram of matte. The workbook calculates the credit as
+2.5 divided by 3.2, with a separate 0.0061 divided by 3.2 kg air release.
 For the Canadian smelting route, Glencore documents commercial acid
 sales at 93.5% strength and North American distribution. That evidence
 supports the coproduct but does not establish the market displaced by
@@ -9614,11 +9619,13 @@ substantially in several categories, so the credit stays open.
 
 A public North American sulfur-burning inventory offers an independent
 plant-gate comparison. It records 0.33 kg of sulfur per kilogram of
-acid and documents steam export. The database table lists the boiler
-energy as a positive input even though the exchange description calls
-it an export credit. Verify how that exchange is calculated before
-using the inventory. It also does not specify the displaced merchant
-mix or delivery to the acid user. In contrast, the native UVEK
+acid. Version 00.00.004 of the JSON-LD inventory records 1.977 MJ of
+recovered energy as a coproduct output with no avoided-product flag.
+The current public table shows about 1.977 MJ of natural gas boiler
+heat as a positive input and describes it as an export credit. That
+release needs clarification before it can supply an avoided heat
+factor. Neither version specifies the displaced merchant mix or
+delivery to the acid user. The native UVEK
 plant-gate mix assigns no upstream burden to its reported 35% share
 of smelter-gas acid. Neither model alone establishes the avoided
 supply for this credit.
@@ -9626,7 +9633,10 @@ supply for this credit.
 `US EPA, sulfuric acid supply-chain profile <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017QFW.txt>`_.
 
 The RAWCLIC matte inventory (4735) records the same credit and a separate
-air release, plus an agricultural-soil release. Its two reported releases
+air release, plus an agricultural-soil release. Its detailed workbook
+explicitly labels the credit as substitution, while the BAT4EVER
+low case reports no corresponding acid release to agricultural soil.
+The RAWCLIC inventory's two reported releases
 total 0.78120 kg per kilogram of matte, almost exactly the amount credited
 as sold. This is a foreground evidence gap, not proof that one exchange
 should be deleted. Keep both releases and the credit in the archive and
