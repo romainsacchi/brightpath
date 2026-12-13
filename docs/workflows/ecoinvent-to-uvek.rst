@@ -29229,6 +29229,27 @@ candidate uses a European average, so the screen does not establish
 the actual magnesium burden. About 2.44 g of the regional additive
 mass also remains outside the two-metal screen.
 
+The EGA report gives 28,300 tonnes of silicon and 6,020 tonnes of
+magnesium in its Al Taweelah casting diagram. Its shipping table gives
+32,816 and 8,392 tonnes for that site. The two sets of figures have
+different quantities and different proportions. A Gulf-wide blend
+would require a common basis for the casting and shipping figures,
+and evidence for the remaining additives.
+
+The UVEK magnesium candidate emits 2.9 g of sulfur hexafluoride per
+kilogram of magnesium. That single flow accounts for 0.240 of the
+0.259 kg CO₂ equivalent contributed by the European magnesium in
+the Gulf screen, per kilogram of ingot. The reported Chinese Pidgeon
+route instead reduces dolomite with ferrosilicon. Semi-coke oven gas
+and producer gas account for 86% of the surveyed 2019 production
+between them. The published climate benchmarks of 21.8 and 28 kg
+CO₂ equivalent per kilogram of magnesium imply 0.072–0.092 kg for
+the magnesium contribution at the screened dose. Those figures
+are sensitivity checks only. A reusable supply model needs the
+fuel and emissions inventories for the major thermal routes.
+The same supplies would also help resolve the fuel review for
+CLIC record 4675.
+
 For North America, a separate extrusion-industry survey gives about
 8.0 kg of alloy additions per tonne of billet. Magnesium, silicon
 and copper make up about 73% of that mass. A three-metal screen
@@ -29242,7 +29263,8 @@ the other regions. Leave the eight purchases open until the
 regional blend, including the smaller additions, can be mapped
 on the reported additive mass basis.
 `International Aluminium Institute, 2019 casting survey, row 30 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
-`EGA, alloy-additive composition and shipping, section 3.2.7.2 and Tables 4–5 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=31>`_,
+`EGA, alloy-additive composition, casting and shipping, section 3.2.7.2, Figure 12 and Tables 4–5 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=31>`_,
+`Ehrenberger, Chinese magnesium process and emissions by fuel, sections 3.1.2–3.1.3 <https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf#page=15>`_,
 `Aluminum Extruders Council, North American billet casting inventory, Table 3-6 <https://aec.org/sites/default/files/2022-11/AEC_EPDs_Background_Report_20221107_signed.pdf#page=25>`_.
 
 Eight regional RAWCLIC ingot-casting inventories originally sent dross
