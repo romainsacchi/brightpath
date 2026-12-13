@@ -2309,11 +2309,32 @@ reported by Brazilian dry-process ceramic tile producers for their
 raw clay. This represents regional delivery and keeps the recorded
 mass. The steelworks' actual route is unspecified. At 20 km the
 helper's climate score is about 36% lower than the source market's.
-At 60 km the same helper would score about 31% higher. The
-ilmenite link remains open because the native candidate would omit
-delivery and use a different mining route. The manganese workbook
-row gives a mass without identifying the purchased grade. It stays
-outside the existing metallic manganese approval.
+At 60 km the same helper would score about 31% higher. The manganese
+workbook row gives a mass without identifying the purchased grade.
+It stays outside the existing metallic manganese approval.
+
+The steel workbook's 0.190 g of 54% ilmenite per kilogram of steel
+uses a delivered helper. The historical Guaju mine in Brazil made
+54.5% concentrate by separating heavy minerals from coastal sands.
+The native Australian mineral-sand supply represents that production
+route. The helper adds 1,100 km of road freight, based on Guaju's
+documented shipment to a pigment plant in Bahia. The actual
+steelworks supplier and freight are unknown. The European lorry and
+native mine and energy inventories are proxies. This approval applies
+only to the archived purchase and preserves its mass.
+
+At 1,100 km, road freight accounts for 52% of the helper's climate
+score. The whole helper gives 0.40 kg CO₂e per kilogram of concentrate
+compared with 0.14 kg from the original global market. At the archived
+dose that is about 0.075 g CO₂e per kilogram of steel. The helper's
+supplier-level water-use score is about eight times that of the original
+market. The global market includes hard-rock supply and a different
+freight mix. These comparisons cover the supply exchange only.
+`RAWCLIC iron workbook, PR1_CrudeSteel_BR row 57 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`CETEM, Guaju mineral sands and concentrate grades <https://mineralis.cetem.gov.br/bitstream/cetem/1088/1/31.%20MIN.deTIT%C3%82NIO.pdf#page=10>`_,
+`GEUS, Guaju to Bahia shipment distance <https://data.geus.dk/pure-pdf/30732_GEUS_R_2015_82_opt.pdf#page=22>`_,
+`Brazilian Ministry of Mines and Energy, concentrate delivery by road <https://www.gov.br/mme/pt-br/arquivos/p28-rt49-perfil-da-zirconita.pdf#page=24>`_.
+
 The older sand helper is rejected for 3.12. It substitutes a Swiss
 joint sand-and-gravel mine for both Brazilian hydraulic extraction routes.
 The riverbed model includes dredging, vessel movement to a loading port,
