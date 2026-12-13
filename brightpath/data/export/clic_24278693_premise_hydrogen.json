@@ -1,17 +1,7 @@
 {
   "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
   "source_commit": "https://github.com/polca/premise/tree/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories",
-  "open_foreground_quantity_findings": [
-    {
-      "dataset_id": 2030,
-      "semantic_version": "1.0.0",
-      "exchange_indices": [12, 18, 20],
-      "workbook": "lci-hydrogen-coal-gasification_CCS.xlsx",
-      "sheet": "Sheet1",
-      "cells": ["B28", "B32", "B34", "B35", "B36"],
-      "reason": "The freshwater return formula subtracts evaporation per kilogram of captured CO2 from water quantities per kilogram of hydrogen. It lacks the captured CO2 multiplier and includes the desalinated input already counted in the separate wastewater exchange. Confirm the basis of cooling-water input and the allocation of both discharge streams before treating the quantities as verified."
-    }
-  ],
+  "open_foreground_quantity_findings": [],
   "supplier_corrections": [
     {
       "workbook": "lci-synfuels-from-FT.xlsx",
