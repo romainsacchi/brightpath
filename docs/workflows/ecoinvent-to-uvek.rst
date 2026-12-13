@@ -15707,6 +15707,46 @@ monomer scenario, once the fresh inputs, utilities and coproduct
 allocation are known. The binder mapping remains open.
 `Shandong Kaisheng environmental assessment, section 2.4.7, Tables 2-62 and 2-63 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=66>`_.
 
+The Vapi plant's published permit balance closes at 2,720 kg of
+polymer-grade monomer per batch. Per kilogram of monomer, it uses
+0.680 kg sulfur trioxide, 0.202 kg dimethyl sulfate and 0.932 kg
+fresh monochlorobenzene. Each has an exact UVEK plant-gate supply.
+The design sends 6.38 kg of wastewater per kilogram of monomer to
+the plant's treatment system and produces 1.24 kg of 70% sulfuric
+acid for sale. The proposed solvent recovery option lowers the
+wastewater load to 4.77 kg and identifies a separate recovered
+solvent mixture. Both designs report 36.8 g of monochlorobenzene
+lost at the dryer per kilogram of monomer. The report documents the
+sulfur oxide scrubber but gives no dryer-specific split between
+captured solvent and air emissions. The UVEK target flow list has
+monochlorobenzene for water releases only. The 0.708 g/kg air figure
+from Shandong describes a different plant and cannot close this balance.
+Vapi reports shared utility capacity. Vaporising the recycled
+monochlorobenzene alone represents about 0.94 MJ/kg before heat
+recovery. In a partial UVEK screen, changing the assumed steam from
+1 to 10 kg/kg raised climate impact from 2.47 to 4.81 kg CO₂-equivalent
+per kilogram of monomer, with all burdens assigned to the monomer.
+Allocating by dry product mass reduced the 1 kg steam case to
+1.33 kg CO₂-equivalent. These cases exclude electricity, wastewater
+treatment, the unidentified additive and any direct dryer emissions.
+`Ganesh Polychem assessment, section 2.4.1 and Tables 2.12 and 2.23–2.25 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=75>`_,
+`NIST, chlorobenzene enthalpy of vaporisation <https://webbook.nist.gov/cgi/cbook.cgi?ID=C108907&Mask=44>`_.
+
+Jiangmen publishes a separate polysulfone line balance. It uses
+200 g/mol for bisphenol A in its calculation, while the actual
+molar mass is 228.29 g/mol. The reported 291.58 tonnes of bisphenol A
+can supply roughly 565 tonnes of base resin before losses, short of
+the reported 600 tonnes. The report also names NMP in the detailed
+wastewater balance and sulfolane in the summary. Its feed and
+wastewater coefficients therefore need reconciliation before use.
+The same polysulfone supplier remains blocked for CLIC 1375 and 3711.
+The next approval needs plant-level energy and solvent fate for a
+matched monomer route, followed by a resin balance with consistent
+material quantities and solvent treatment.
+`Jiangmen Youju assessment, section 4.4.3.1 and Table 4.4-12 <https://www.jiangmen.gov.cn/attachment/0/310/310021/3129045.pdf#page=216>`_,
+`NIST, bisphenol A molecular mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=C80057>`_,
+`US DOE, polysulfone repeating unit <https://stage.energy.gov/sites/default/files/2014/05/f15/APR13_Energy_Storage_g_VI_Focused_Fundmntl_Research_0.pdf#page=135>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
