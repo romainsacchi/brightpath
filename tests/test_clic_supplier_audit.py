@@ -7156,6 +7156,46 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
     assert document.data == [activity]
 
 
+def test_clic_anode_refractory_recycles_the_exact_discard():
+    rule_id = "bp-6a25c2f421b746dc"
+    recipe_id = "clic-roe-anode-refractory-external-recycling"
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    resource = audit.load_uvek_technosphere_resource()
+    decision = decisions[rule_id]
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    (scope,) = [row for row in audit.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    (owner,) = scope["foregrounds"]
+    (alias,) = scope["runtime_foreground_codes"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    demand = {
+        **dict(zip(audit.FIELDS, source, strict=True)),
+        "type": "technosphere",
+        "amount": -0.004838975119156464,
+    }
+    activity = {
+        **identity,
+        "code": alias,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    wrong_amount = {**demand, "amount": -0.01008233021894493}
+    assert audit.screen_uvek_supplier(
+        resource, candidates, decisions, set(), foreground=activity, exchange=wrong_amount
+    ) == ("outside_foreground_scope", rule_id)
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    source_document = audit.document([activity], context)
+    result = audit.execute_background_migration(
+        source_document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert converted["exchanges"][1]["amount"] == abs(demand["amount"])
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert source_document.data == [activity]
+
+
 def test_clic_nickel_residue_uses_one_signed_helper_and_preserves_collection():
     from brightpath.background.uvek_quality import reviewed_recipe_alternatives
 

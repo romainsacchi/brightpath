@@ -27774,6 +27774,38 @@ regional landfill row gives no batch assay or landfill class.
 `Tomago environmental report, Table 9.2 and note 4 <https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80>`_,
 `NSW refractory brick exemption, section 1.2 <https://resources.reglii.com/NSWGG.2019.12.6.G166.pdf#page=122>`_.
 
+The Russia and Other Europe anode-paste inventory (4351) sends
+4.839 g of refractory per kilogram of paste to external recycling.
+The quantity matches the regional survey's anode-production column
+and its recycling row. Russian industry guidance describes sending
+spent anode-furnace lining to refractory producers. A medium-confidence
+helper preserves the archived mass and models delivery for mechanical
+recycling, including crushing, screening and disposal of mineral fines.
+It uses Russian electricity and UVEK equipment operation, road freight
+and landfill. The scenario assumes a 50 km incoming haul, 15% fines
+after segregation and a further 30 km to landfill for those fines.
+These assumptions represent a recycling route and leave the exact
+handler, residue composition, and plant site unspecified. The
+downstream use of the recovered material is outside the helper and
+there is no avoided-material credit.
+
+The UVEK-based climate screen gives about 0.010 kg CO₂-equivalent per
+kilogram sent to recycling. Varying the incoming haul over 25–100 km
+and the landfill fraction over 15–55% gives 0.006–0.019 kg. At the
+archived dose, that range contributes about 0.03–0.09 g of
+CO₂-equivalent per kilogram of paste. This screen covers the helper
+only.
+
+The separate 10.082 g carbon waste exchange matches the anode column's
+landfill row. It still needs a carbon-waste treatment supplier. The
+inventory remains open for that exchange.
+`IAI 2019 regional product sheets, cells G79 and G91 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR5 rows 49–50 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Russian aluminium sector reference, section 3.2 <https://base.garant.ru/406092247/5ac206a89ea76855804609cd950fcaf7/>`_,
+`CESAREF refractory recovery scenario, section 2.4.2 <https://www.cesaref.eu/wp-content/uploads/sites/23/2025/09/D1.3-LCA-of-recycling-processes-of-refract-mat-with-eco-design-recommendations-v1.4.pdf#page=11>`_,
+`Recycled-aggregate operating data <https://doi.org/10.3390/su17093872>`_,
+`US EPA controlled mineral processing dust, Table 11.19.2-2 <https://www.epa.gov/sites/default/files/2020-10/documents/c11s1902.pdf#page=6>`_.
+
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
 perlite, German light clay brick, native passive electronic components
