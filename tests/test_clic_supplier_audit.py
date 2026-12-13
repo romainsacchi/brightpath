@@ -2458,56 +2458,80 @@ def test_gansu_matte_wastewater_unit_error_is_scoped_to_two_exact_exchanges():
         assert not prepare_clic_foregrounds([{**identity, "code": "unreviewed", "exchanges": [demand]}], source)
 
 
+def test_cast_house_dross_recycling_uses_one_delivery_helper_for_eight_exact_exchanges():
+    recipe_id = "clic-primary-cast-house-dross-delivery-for-recycling"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    expected = {
+        "bp-bc96d772dac35486": {-0.0143665788722003, -0.007281396547648239},
+        "bp-3bbb29d97d8417c4": {
+            -0.01184025992363555,
+            -0.006414855010885268,
+            -0.01743677160084655,
+            -0.0104047780511438,
+            -0.007713467876633188,
+            -0.004459372218926987,
+        },
+    }
+    activities = []
+    for rule_id, amounts in expected.items():
+        decision = decisions[rule_id]
+        identity = tuple(decision["witnesses"]["source"]["identity"])
+        candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[identity])[identity]
+        scopes = [scope for scope in audit.reviewed_recipe_alternatives(decision) if scope["recipe_id"] == recipe_id]
+        assert {scope["exchange_match"]["amount"] for scope in scopes} == amounts
+        for scope in scopes:
+            (owner,) = scope["foregrounds"]
+            (alias,) = scope["runtime_foreground_codes"]
+            product = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+            demand = {**dict(zip(audit.FIELDS, identity, strict=True)), **scope["exchange_match"], "type": "technosphere"}
+            activity = {
+                **product,
+                "code": alias,
+                "exchanges": [{**product, "type": "production", "amount": 1}, demand],
+            }
+            activities.append(activity)
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=activity, exchange=demand
+            ) == ("keep", rule_id)
+            changed_demand = {**demand, "amount": -0.5}
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=activity, exchange=changed_demand
+            ) == ("outside_foreground_scope", rule_id)
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document(activities, context), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    assert audit.generated_helper_provenance(result, audit.reviewed_helper_provenance(resource)) == {
+        recipe_id: "uvek_or_public"
+    }
+    (helper,) = [row for row in result.value.data if row.get("brightpath_conversion", {}).get("recipe_id") == recipe_id]
+    converted = {row["code"]: row for row in result.value.data if row["code"] != helper["code"]}
+    for activity in activities:
+        demand = converted[activity["code"]]["exchanges"][1]
+        assert demand["amount"] == abs(activity["exchanges"][1]["amount"])
+        assert demand["input"][1] == helper["code"]
+
+
 @pytest.mark.parametrize(
-    "record_id, recycle_exchange, landfill_exchange",
-    [(4353, 10, -0.0001614680933126501), (4366, 9, -0.00147619994717922)],
+    ("rid", "landfill_amount"),
+    [
+        ("bp-3bbb29d97d8417c4", -0.00147619994717922),
+        ("bp-bc96d772dac35486", -0.0001614680933126501),
+    ],
 )
-def test_cast_house_dross_fate_finding_does_not_include_actual_landfill_row(
-    record_id, recycle_exchange, landfill_exchange
-):
-    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
-
-    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    reviews = [
-        (row, link)
-        for row in proof["open_supplier_intent_reviews"]
-        if "IAI 2019 cast-house workbook" in row["basis"]
-        for link in row["links"]
-    ]
-    assert {link["consumer_id"] for _, link in reviews} == {4332, 4338, 4343, 4348, 4353, 4357, 4361, 4366}
-    ((review, link),) = [(row, link) for row, link in reviews if link["consumer_id"] == record_id]
-    assert link["exchange_index"] == recycle_exchange
-    owner = link["runtime_owner"]
-    exchange = {
-        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
-        "type": "technosphere",
-        "database": link["archived_database"],
-        "amount": link["archived_amount"],
-    }
-    ds = {
-        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
-        "code": owner["code"],
-        "exchanges": [exchange, {**exchange, "amount": landfill_exchange}],
-    }
-    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
-    (finding,) = reviewed_clic_exchange_blockers([ds], source)
-    assert finding.path == "datasets[0].exchanges[0]"
-    assert finding.details["consumer_publication"] == link["consumer_publication"]
-
-
-def test_other_asia_dross_landfill_helper_applies_to_the_actual_landfill_amount_only():
-    rid = "bp-3bbb29d97d8417c4"
+def test_dross_landfill_helper_applies_to_the_actual_landfill_amount_only(rid, landfill_amount):
     recipe_id = "clic-cast-house-dross-collection-and-landfill"
     resource = audit.load_uvek_technosphere_resource()
     d = audit.load_uvek_quality_review()["decisions"][rid]
-    (alternative,) = d["recipe_alternative"]
+    (alternative,) = [item for item in d["recipe_alternative"] if item["recipe_id"] == recipe_id]
     (owner,) = alternative["foregrounds"]
-    assert alternative["recipe_id"] == recipe_id
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     exchange = {
         **dict(zip(audit.FIELDS, d["witnesses"]["source"]["identity"], strict=True)),
         "type": "technosphere",
-        "amount": -0.00147619994717922,
+        "amount": landfill_amount,
         "comment": alternative["exchange_match"]["comment"],
     }
     ds = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, exchange]}
@@ -2526,7 +2550,7 @@ def test_other_asia_dross_landfill_helper_applies_to_the_actual_landfill_amount_
         ("kilogram", 1),
         ("ton kilometer", 0.05),
     ]
-    changed = {**ds, "exchanges": [ds["exchanges"][0], {**exchange, "amount": -0.004459372218926987}]}
+    changed = {**ds, "exchanges": [ds["exchanges"][0], {**exchange, "amount": -0.5}]}
     changed_result = audit.execute_background_migration(
         audit.document([changed], original.context.background), audit.TARGET, provider, audit.POLICY
     )
@@ -4698,11 +4722,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4332,
             6533,
-            [1, 9, 10, 11, 12, 13],
+            [1, 9, 11, 12, 13],
             [
                 "alloy additives",
                 "external recycling",
-                "dross for external recycling",
                 "explicitly excluding spent pot lining",
                 "hazardous waste entry is a subtotal",
                 "hazardous subtotal",
@@ -4718,11 +4741,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4343,
             6544,
-            [1, 10, 11, 12, 13, 14, 15],
+            [1, 10, 12, 13, 14, 15],
             [
                 "alloy additives",
                 "external recycling",
-                "dross for external recycling",
                 "explicitly excluding spent pot lining",
                 "filter dust under solid waste for landfilling",
                 "hazardous waste entry is a subtotal",

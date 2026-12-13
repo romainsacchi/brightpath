@@ -674,6 +674,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                         evidence = provisional_recipe["evidence"]
                     elif recipe_alternate:
                         selected = {**rule, "target": {"recipe_ref": recipe_alternate["recipe_id"]}}
+                        selected.pop("technosphere_information_loss", None)
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):
                         selected = rule

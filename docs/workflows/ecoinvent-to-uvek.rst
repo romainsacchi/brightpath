@@ -27498,20 +27498,21 @@ boundary and those burdens are resolved.
 `Henan Haixing assessment, Tables 3.2.2-1/8/13/14, 3.2.6-7, 3.2.7-1, 3.2.8-6, 3.4-2, 5.2.1-1 and Section 7.1.2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
 `IPCC, stationary combustion, coke-oven gas factor <https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18>`_.
 
-Eight regional RAWCLIC ingot-casting inventories send dross to a landfill
-market. Their published masses match the International Aluminium
-Institute's separate row for dross sent to external recycling, not
-its landfill row. For example, the European inventory sends 14.37 kg
-per tonne to the landfill market, although that is the amount the survey
-lists for recycling. The same mismatch appears in South America,
-Oceania, North America, Russia and other Europe, the Gulf, Africa and
-other Asia. The audit and runtime flag only the eight matching exchanges.
-They preserve the original quantities and do not infer a recovery credit.
+Eight regional RAWCLIC ingot-casting inventories originally sent dross
+to a landfill market. Their published masses match the International
+Aluminium Institute's row for external recycling. The conversion now
+sends those exact masses to the recycler's gate through one shared
+medium-confidence helper. It uses UVEK road freight and a 150 km
+outbound haul, half of the round trip in a published cast-house study.
+The haul and European truck model are regional proxies. The helper
+covers delivery of the segregated dross. The recycling plant's
+processing belongs to the recovered material, and no substitution
+credit is applied.
 Russia and other Europe and other Asia report additional dross explicitly
 for landfill, about 0.16 and 1.48 kg per tonne respectively. Those
 exchanges stay separate. The European secondary-aluminium inventory comes
 from a different source and is not part of this finding.
-The other-Asia landfill row uses a two-input medium-confidence helper.
+Both landfill rows use the same two-input medium-confidence helper.
 It adds one assumed 50 km road haul to one kilogram of UVEK dry-dross
 landfill treatment. The haul is a public waste-transport scenario, not
 a measured local distance. No ecoinvent quantities enter the helper.
@@ -27519,21 +27520,12 @@ With 50–100 km of road haul, the screening result is 0.020–0.030 kg
 CO₂ equivalent per kilogram of dross, compared with 0.019 for the
 source treatment market. The 50 km scenario roughly doubles the
 water-use score per kilogram of treated waste. It does not validate
-the local landfill, transport or waste composition. The separate
-Russia and other Europe landfill exchange remains blocked because its
-market route carries unresolved loss of information about its components.
+the local landfill, transport or waste composition.
 `International Aluminium Institute, 2019 regional product sheets, rows 75, 81, 85 and 94 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Public waste transport scenario, C2 <https://epdnorway.lca-data.com/resource/sources/0669fe62-be82-450f-8657-463da6bab9e1/d7da630d-793a-49ba-86d1-7cf752b4bf40.pdf?version=00.01.000#page=6>`_.
 
-The IAI report treats recycling separately from the primary aluminium
-inventory. RAWCLIC's main paper defines cut-off for inputs to secondary
-production, but that does not by itself assign zero burden to outgoing
-dross before it reaches a recycler. Later IAI guidance places handling
-and transport up to the remelter gate on the product that generates the
-dross and remelting on the recovered aluminium. A future correction
-needs to state where the handoff is. Do not add the recycler's full
-inventory or an avoided primary aluminium credit to the cast house.
+`Primary cast-house transport scenario, Koltun et al. <https://doi.org/10.4028/www.scientific.net/MSF.630.27>`_,
 `Lai et al., section 2.2.3 <https://doi.org/10.1016/j.resconrec.2025.108709>`_,
 `IAI guidance on scrap in carbon footprints, section 7.3 <https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16>`_.
 

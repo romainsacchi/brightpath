@@ -172833,6 +172833,27 @@
             ]
           ],
           "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "29b2551f58926da6f007590ddeb32b6d5685389ee2cacd22fbaa655df0a43ada",
+          "metadata_sha256": "b77ed2e80f5ddc275106b2208b3812bec95ca9293a26ce3f51c378329e712deb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -172866,6 +172887,240 @@
           ],
           "reason": "Treat one kilogram of separately reported cast-house dross for landfill. The IAI regional product sheets place these exact two flows in the landfilling category, separate from dross sent for external recycling. Use native Swiss dry aluminium dross residual landfill as a proxy at the recorded kilograms and include one assumed 50 km road haul with the native fleet. The distance is a public end-of-life scenario for transported waste including landfill, not measured at either cast house. The fleet, transport distance, dry composition and management of leachate are proxy choices. This service includes the trip from waste generation to landfill, without adding recovery or an avoided production credit. Do not apply to the larger recyclable streams or secondary remelter skimmings.",
           "recipe_id": "clic-cast-house-dross-collection-and-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.01184025992363555,
+            "comment": null
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0008",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, South America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-b6e12fba02484d47870dcfaffe8aa3da": "rawclic-reviewed-0008"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.006414855010885268,
+            "comment": null
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0014",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-d295806a516c4488a08a9c6b94cd5c7a": "rawclic-reviewed-0014"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.01743677160084655,
+            "comment": null
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0019",
+              "identity": [
+                "refining of aluminium",
+                "aluminium, ingot",
+                "IAI Area, North America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-3f98eeeee5cd4b9f9230ad189204b56f": "rawclic-reviewed-0019"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.0104047780511438,
+            "comment": null
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0033",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3": "rawclic-reviewed-0033"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.007713467876633188,
+            "comment": null
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0037",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-2f31b79a3152449e9bda8cd85ae639d7": "rawclic-reviewed-0037"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 142, CLIC publication 6533)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 141, CLIC publication 6539)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 130, CLIC publication 6544)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 82, CLIC publication 6558)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 75, CLIC publication 6562)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 111, CLIC publication 6567)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.004459372218926987,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 111."
+          },
+          "fingerprint": "450a9c28dd4a375ba2ce7a2f568661563d4bd92e4e6c7c5409983b2bd472cd1b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0042",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Asia, without China and GCC",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-079bbd1425eb4b748e18a2b245a581ea": "rawclic-reviewed-0042"
+          }
         }
       ],
       "witnesses": {
@@ -518091,22 +518346,235 @@
       }
     },
     "bp-bc96d772dac35486": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 20},"identity": ["treatment of dross from Al electrolysis, residual material landfill","dross from Al electrolysis","RER","kilogram"],"inventory_sha256": "ec7be0c3abcef97cbd0282b749b92e503850a143960b834f9fb63917670dc22e","metadata_sha256": "7d5aaa885819cb5a0ff244a413414ba3c72f54e6647cc5dee27474069c760666","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 29,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "treatment of dross from Al electrolysis, residual material landfill",
+            "dross from Al electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ec7be0c3abcef97cbd0282b749b92e503850a143960b834f9fb63917670dc22e",
+          "metadata_sha256": "7d5aaa885819cb5a0ff244a413414ba3c72f54e6647cc5dee27474069c760666",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, fleet average",
+            "Transport, freight, lorry, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
+          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 2},"identity": ["xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill","xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "bf31fbb9fed730d5c804314dfa2560b85b0d636049b766c04659db65fabe3885","metadata_sha256": "941709de086fd858f8bdb383b3705015045a8e2622eafbefed2fbea961e8ee88","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 12,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill",
+            "xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "bf31fbb9fed730d5c804314dfa2560b85b0d636049b766c04659db65fabe3885",
+          "metadata_sha256": "941709de086fd858f8bdb383b3705015045a8e2622eafbefed2fbea961e8ee88",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "29b2551f58926da6f007590ddeb32b6d5685389ee2cacd22fbaa655df0a43ada",
+          "metadata_sha256": "b77ed2e80f5ddc275106b2208b3812bec95ca9293a26ce3f51c378329e712deb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "market shares or freight require an independent source",
       "fingerprint": "5d205cd1cc1905025f841f1ffd79fe458a7590785e723b274338bf47f5875043",
-      "reason": "The archived multi-input helper uses the licensed source market's exact supplier mix, freight amounts or other operating coefficients. Changing the supplier names to UVEK names does not provide an independent basis for those amounts. A plant-gate link or equal-weight mix would not preserve the market boundary and is not approved. Earlier physical review: The helper preserves landfill treatment of aluminium smelting dross with the original road delivery. The native treatment uses a Swiss residual-material landfill and its own leachate and infrastructure assumptions.",
+      "reason": "Only the independently reviewed dross handoff is approved. The archived multi-input helper uses the licensed source market's exact supplier mix, freight amounts or other operating coefficients. Changing the supplier names to UVEK names does not provide an independent basis for those amounts. A plant-gate link or equal-weight mix would not preserve the market boundary and is not approved. Earlier physical review: The helper preserves landfill treatment of aluminium smelting dross with the original road delivery. The native treatment uses a Swiss residual-material landfill and its own leachate and infrastructure assumptions.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 140, CLIC publication 6549)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 103, CLIC publication 6554)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.0143665788722003,
+            "comment": null
+          },
+          "fingerprint": "fc4ab6f526d587e29ae1f846148c4983c8958b618f67f9363968ddb81a013b88",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0024",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-1b67396500164022b7d95cfbaa01fbaf": "rawclic-reviewed-0024"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 140, CLIC publication 6549)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro product sheet, rows 75 and 81)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 103, CLIC publication 6554)",
+            "https://international-aluminium.org/wp-content/uploads/2025/10/Carbon-Footprint-of-Recycled-Aluminium-IAI-Document-Final.pdf#page=16 (section 7.3, allocation to the remelter gate)",
+            "https://doi.org/10.4028/www.scientific.net/MSF.630.27 (Koltun et al., Assumptions, 300 km round trip from primary cast house to external dross processor)"
+          ],
+          "exchange_match": {
+            "amount": -0.007281396547648239,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR5_Al_ROE / row 103."
+          },
+          "fingerprint": "fc4ab6f526d587e29ae1f846148c4983c8958b618f67f9363968ddb81a013b88",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0029",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The 2019 International Aluminium Institute survey reports these segregated primary cast-house dross amounts as material sent to external recycling. The published masses match the recycling row, with separate amounts for any stated landfill. Use the industry's handoff at the recycling plant gate. Charge 150 km of outbound road transport per kilogram of dross, half of the published 300 km round-trip scenario for a primary aluminium cast house. The native fleet service accounts for its own empty returns. This common scenario uses European truck operations as a proxy. The actual hauls, any separate handling energy, and receiving sites remain uncertain. Dross is already segregated in the casting inventory. Downstream recovery burdens belong to the recovered material. No substitution credit is applied.",
+          "recipe_id": "clic-primary-cast-house-dross-delivery-for-recycling",
+          "runtime_foreground_codes": {
+            "clic-115f2d7555944f46bbd1213307ea07ab": "rawclic-reviewed-0029"
+          }
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro and Other Asia product sheets, distinct dross rows 81 and 94)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 105 and PR8_Al_OAS row 113)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native UVEK residual landfill model and leachate management)",
+            "https://epdnorway.lca-data.com/resource/sources/0669fe62-be82-450f-8657-463da6bab9e1/d7da630d-793a-49ba-86d1-7cf752b4bf40.pdf?version=00.01.000#page=6 (generic 50 km road scenario to waste processing, analogue only)",
+            "https://zenodo.org/records/24278693 (CLIC records 4353 and 4366, publications 6554 and 6567)"
+          ],
+          "exchange_match": {
+            "amount": -0.0001614680933126501,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR5_Al_ROE / row 105."
+          },
+          "fingerprint": "a6fccfd59d68e778e9fd5d9b1fd3e10719fac9858a376af4ca3a98ef929077a8",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0029",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The reported 0.1615 g of cast-house dross per kilogram of aluminium matches the Russian regional survey's explicit landfill row and is separate from its 7.2814 g recycling row. Reuse the reviewed dry-dross residual landfill and 50 km collection model on the full recorded mass. Facility type, transport distance and moisture are proxies. The regional survey does not identify the specific landfill.",
+          "recipe_id": "clic-cast-house-dross-collection-and-landfill",
+          "runtime_foreground_codes": {
+            "clic-115f2d7555944f46bbd1213307ea07ab": "rawclic-reviewed-0029"
+          }
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for dross from Al electrolysis","dross from Al electrolysis","RER","kilogram"],"inventory_sha256": "03c48be656a84470ac08d7f2e1c0f96fedc1f1e410d9475732f172c72df1d39a","metadata_sha256": "9ca87adc08375525b0066b0c999f7049bc769cb5a74fd0f2f9c09e0366569c52","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for dross from Al electrolysis",
+            "dross from Al electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "03c48be656a84470ac08d7f2e1c0f96fedc1f1e410d9475732f172c72df1d39a",
+          "metadata_sha256": "9ca87adc08375525b0066b0c999f7049bc769cb5a74fd0f2f9c09e0366569c52",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

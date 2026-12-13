@@ -93,6 +93,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-primary-cast-house-dross-delivery-for-recycling": "a0961f2119bca1d9e1a7a8b6277b666b4b68e7c1d14c43dba4ef02a66e2b9fa7",
     "clic-roe-aluminium-fresh-cathode-carbon-block": "4a07c987761531e08a65b5c65cf039b9a097a08128cb66bbd98ebd7777b7d912",
     "clic-roe-carbon-pot-lining-cryolite-recovery": "36854d4596d067b56e1eb6a7a6b998b62f06400858f13c5ffb6ffe5bebbb102f",
     "clic-roe-refractory-pot-lining-fluoride-recovery": "76bbe958efe32c935649c945daad03d370261c327f5d593249e11a3c23f2bc1d",
@@ -1753,10 +1754,10 @@ def screen_uvek_supplier(resource, candidates, decisions, unreviewed_recipes, *,
     exchanges = foreground.get("exchanges", ()) if foreground else ()
     if native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
         return outcome, rule_id
-    if rule.get("technosphere_information_loss"):
+    alternate = recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
+    if rule.get("technosphere_information_loss") and not alternate:
         return INFORMATION_LOSS, rule_id
     if operation == "replace":
-        alternate = recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges)
         recipe = alternate["recipe_id"] if alternate else rule["target"].get("recipe_ref")
         if recipe in unreviewed_recipes:
             return UNREVIEWED_HELPER, rule_id
