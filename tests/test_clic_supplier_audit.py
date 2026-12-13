@@ -4974,7 +4974,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4941, 7142, [2], ["Confirm the native supplier grade"]),
         (4957, 7158, [2], ["Confirm the native supplier grade"]),
         (4958, 7159, [2], ["Confirm the native supplier grade"]),
-        (4501, 6702, [13], ["factor-of-1,000 discrepancy"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (
             4539,
@@ -5833,11 +5832,11 @@ def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
     assert not blocked.succeeded and blocked.value is unreviewed
 
 
-def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
+def test_australian_copper_restores_only_the_reviewed_purchases_and_dry_tailings():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    expected = {5: 0.1296, 6: 0.06156, 7: 0.2997, 8: 0.1215, 9: 0.022032, 10: 0.0033048, 11: 0.0022032}
+    expected = {5: 0.1296, 6: 0.06156, 7: 0.2997, 8: 0.1215, 9: 0.022032, 10: 0.0033048, 11: 0.0022032, 13: 15.2}
     purchases = {}
     for review in proof["background_supplier_corrections"]:
         for link in review["links"]:
@@ -5849,7 +5848,7 @@ def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
                 "type": "technosphere",
                 "database": link["archived_database"],
                 "amount": review["archived_amount"],
-                "comment": link["archived_comment"],
+                "comment": link.get("archived_comment"),
             }
     assert purchases.keys() == expected.keys()
     production = {**identity, "type": "production", "amount": 1}
@@ -5874,9 +5873,11 @@ def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
     ] * 4 + [("Quicklime, milled, loose, at plant", "CH")]
     assert linked[5]["input"][1] == xanthate["code"]
     assert (linked[6]["name"], linked[6]["location"]) == ("Sodium cyanide, at plant", "RER")
+    assert purchases[13]["amount"] == -0.037
+    assert (linked[7]["name"], linked[7]["amount"]) == ("Disposal, sulfidic tailings, off-site", 15.2)
     assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
     duplicate = {**owner, "exchanges": [*exchanges, dict(purchases[11])]}
-    assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6}
+    assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6, 8}
 
 
 def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():

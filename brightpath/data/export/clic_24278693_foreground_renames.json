@@ -21,6 +21,7 @@
     }
   ],
   "background_supplier_corrections": [
+    {"archived_identity":["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.037,"corrected_amount":-15.2,"basis":"The source lists 37 tonnes of tailings per tonne of concentrate, inconsistent with 0.037 kg/kg in the archive. Treat 37 kg/kg as slurry. The ore-to-concentrate balance gives 16.2 minus 1 kg, or 15.2 kg of dry tailings. That is about 41% solids, within the published 40–60% range for conventional copper flotation. This is a balanced scenario because the original study leaves moisture unspecified. Use the native global sulfidic impoundment for the 15.2 kg of solids, with a positive treatment demand. It supplies land and long-term leachate burdens. The regional mineralogy, actual surface storage versus backfill split, and site water recovery are uncertain. The slurry carrier water is not an added fresh-water demand. Preserve existing concentrator electricity and water and add no separate freight or pumping to the impoundment. This approval covers the audited Australian concentrate row only.","evidence":["https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2, ore and tailings per tonne of concentrate)","https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf#page=30 (SERENE public inventory, Table 18, tailings and modeled tailings handling)","https://pubs.usgs.gov/of/2012/1089/pdf/ofr2012-1089.pdf#page=6 (conventional copper flotation tailings slurry, typically 40–60% solids)","https://www.industrialchemicals.gov.au/sites/default/files/SN6%20Public%20Report%20PDF.pdf#page=7 (Australian copper flotation and pumping slurry to tailings storage)","https://www.onetunnel.org/documents/tailing-management-data-in-australian-copper-and-gold-operations-n-haque-w-bruckard-s-stoddart-and-s-northey (Australian operating survey used to assess variability)","https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf#page=8 (generic solids-based impoundment with land and leaching, Table 4.5)","https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_Cu_AU row 22)"],"links":[{"consumer_id":4501,"consumer_publication":6702,"exchange_index":13,"runtime_owner":{"code":"rawclic-reviewed-0177","identity":["mining and concentration of copper concentrate, in australia","copper concentrate","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_amount":-0.037,"runtime_code_aliases":["clic-d7b29f7b211140c78dfa2fd92e02ce1f"],"supplier_identity":["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","RoW","kilogram"]}]},
     {
       "archived_identity": [
         "market for metal working, average for copper product manufacturing",
@@ -18632,40 +18633,6 @@
         "https://greet.anl.gov/files/update_cobalt (Dai et al., mining and hydrometallurgical ore processing)",
         "https://doi.org/10.1007/s11367-022-02084-3 (Arvidsson et al., section 2.4 and Tables S4–S5)",
         "https://zenodo.org/records/24278693 (CLIC publication 6051)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sulfidic tailings, from copper mine operation",
-        "sulfidic tailings, from copper mine operation",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The Australian copper concentrate workbook and archive assign 0.037 kg of tailings per kg of concentrate. Norgate and Haque Table 2 lists 37 tonnes per tonne of concentrate, equivalent to 37 kg/kg, and 2.3 tonnes per tonne of ore with 16.2 tonnes of ore per tonne of concentrate. Confirm the factor-of-1,000 discrepancy and the wet or dry basis of the published tailings before selecting a treatment quantity.",
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 13,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.037
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU row 22)",
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2)",
-        "https://zenodo.org/records/24278693 (CLIC publication 6702)"
       ]
     },
     {

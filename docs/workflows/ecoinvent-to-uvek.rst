@@ -14113,15 +14113,18 @@ need confirmation before the BAT4EVER treatment link can pass.
 `Dai et al., GREET cobalt update <https://greet.anl.gov/files/update_cobalt>`_,
 `BAT4EVER workbook, sheet 0.Co, rows 112–134 <https://zenodo.org/records/12724732>`_.
 
-The Australian copper concentrate workbook records 0.037 kg of tailings
-per kilogram of concentrate. The cited study gives 37 tonnes per tonne
-of concentrate. The conversion to kilograms per kilogram leaves that
-ratio at 37. The study lists only 16.2 kg of ore per kilogram of
-concentrate, so 37 kg cannot represent dry residues from that ore.
-If it is wet slurry, over half of its mass would have to be liquid.
-The study does not state that moisture basis or how the material is
-split between ponds and backfill. The conversion keeps the exchange
-blocked.
+The Australian copper concentrate workbook (4501) records 0.037 kg of
+tailings per kilogram of concentrate. The cited study gives 37 tonnes
+per tonne. The conversion treats this as slurry and estimates the dry
+tailings as 16.2 kg of ore less 1 kg of concentrate, or 15.2 kg. The
+implied slurry concentration of 41% solids is within the documented
+range for conventional copper flotation. BrightPath uses the native
+global sulfidic tailings impoundment for the dry solids. This is a
+medium-confidence scenario with generic leachate and land assumptions.
+The actual split between surface disposal and backfill is unknown.
+The separate water and electricity exchanges stay as recorded.
+`USGS, conventional copper flotation tailings and water balance <https://pubs.usgs.gov/of/2012/1089/pdf/ofr2012-1089.pdf#page=6>`_,
+`Doka, global impoundment inventory, Table 4.5 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf#page=8>`_.
 
 The Siasteragi copper workbook and its source both account for 190 kg
 of ore sludge per kilogram of cathode. The source reports heap leaching
