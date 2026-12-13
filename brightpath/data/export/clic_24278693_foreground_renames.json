@@ -14876,7 +14876,7 @@
       ],
       "archived_amount": -0.00511120780116068,
       "archived_amount_sign": -1,
-      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "basis": "The 2019 North American survey records this scrubber sludge separately as solid waste for landfilling. The archived hazardous incineration link does not represent that service. EPA reports 80% calcium fluoride for historic scrubber solids sent to the Columbia Falls pond. That is about 0.389 kg of contained fluorine per kilogram on the reported composition basis. The public composition behind the native silicon wafer residual-landfill proxy has about 0.041 kg of fluorine per kilogram of its mixed waste. That native inventory also assigns cement, collection transport and release of nearly the entire fluoride content to water over its modeled timescales. The historical US pond cannot establish either the regional survey's cake moisture or a release factor for a contemporary lined recipient. A Canadian contractor documents a separate case of lagoon-sludge dewatering with water returned to the plant, but does not identify where the solids are disposed. Retain the archived sludge mass and the separate spent lining and waste alumina. Confirm the receiving landfill, moisture and fluorine basis and the fate of leachate before reusing landfill infrastructure.",
       "links": [
         {
           "consumer_id": 4342,
@@ -14899,7 +14899,11 @@
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM (product), I92, solid waste for landfilling)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, row 92)",
-        "https://zenodo.org/records/24278693 (CLIC 4342, publication 6543, exchange 15)"
+        "https://zenodo.org/records/24278693 (CLIC 4342, publication 6543, exchange 15)",
+        "https://www.epa.gov/system/files/documents/2025-06/columbia-falls-aluminum-company-site.pdf#page=3 (historic scrubber sludge composition and disposal pond, separate from spent pot lining)",
+        "https://www.altragroup.com/wp-content/uploads/2025/01/Business-Rio-Tinto_Jan15_EN.pdf#page=1 (Laterri\u00e8re lagoon-sludge dewatering and return of treated water)",
+        "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf (section 4.13.1 and Table 4.7, composition of the silicon wafer landfill mixture)",
+        "Exact UVEK 2025 silicon wafer residual-landfill reference and its direct fluoride flows."
       ]
     },
     {
