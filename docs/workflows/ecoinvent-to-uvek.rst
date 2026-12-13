@@ -15982,10 +15982,11 @@ before using a UVEK oil supplier for this exchange.
 `Engels et al., supplementary Table 5 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 33–34 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
-The pine oil links in graphite flotation (4554) and tungsten flotation
-(4986) can use the same product definition, but their supply is not yet
-approved. The No. 2 flotation oil reference specifies a mixed oil with
-at least 45–49% terpene alcohol, depending on grade. It is not pure
+The two source inventories list pine oil for graphite flotation (4554)
+and tungsten flotation (4986). Cantung's reagent register identifies
+several possible frothers, so the two records need separate decisions
+before any approval. The No. 2 flotation oil reference specifies a
+mixed oil with at least 45–49% terpene alcohol, depending on grade. It is not pure
 terpineol. The published route recovers acid and ethanol, so its batch
 charge does not quantify fresh chemicals. A Guangdong plant's separate
 gum-turpentine inventory, allocated by the mass of turpentine and rosin
@@ -16018,10 +16019,9 @@ A Fujian timber producer reports roughly 600–700 tonnes per year of
 resin from 2,800 hectares available for tapping, or about 40–47 square
 metre-years of shared forest per kilogram of resin. This is a physical
 benchmark before allocation between timber and resin. It gives no
-allocation for the Deqing turpentine supply. The two CLIC flotation
-exchanges still need a UVEK-linked inventory covering both the tapped
-resin and the finishing stage, with a consistent product and utility
-basis.
+allocation for the Deqing turpentine supply. A tapped-resin pine oil
+helper would need to cover both the resin supply and the finishing
+stage on a consistent product and utility basis.
 `Deqing Shangpin emergency plan, sections 2.2.1–2.2.3, materials table and VOC diagram <https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30>`__,
 `Ji'an Tianzhuo assessment, Table 2.6.1.4-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48>`__,
 `China's flotation pine oil standard YS/T 32-2011 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1ED12BB19E05397BE0A0AB44A>`__,
@@ -26863,6 +26863,36 @@ They do not change any quantity, remove any input, or change the shared
 mapping for the archived supplier labels.
 `Cantung source inventory, Tables S2 and S3 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8>`_,
 `RAWCLIC tungsten workbook, PR2_WC_US rows 10, 13–15 and 20 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The Cantung mine lists potassium amyl xanthate for sulfide flotation.
+Its 2014 reagent register records pellets and includes the Univar
+safety sheet, which gives a broad composition range. Liaoning
+Chihong reports a design balance for potassium isoamyl xanthate.
+That balance provides a material check. It gives no attributable
+utility use or emissions for the finished pellets. UVEK has carbon
+disulfide and potassium hydroxide supplies. Its pentanol reference
+is the straight-chain isomer, so the isoamyl alcohol supply still
+needs a review.
+
+The register lists Dowfroth 250 or Polyfroth W31 and also lists
+methyl isobutyl carbinol. The technical report describes adding a
+frother to scheelite flotation without naming it. The published
+study separately models pine oil for sulfide flotation. The
+stock list alone cannot assign a specified reagent to either
+archived dose. The register also names dry quebracho extract,
+including Tupasol ATO in the spill response table. That points
+to a finished quebracho supply for the tannin row. For example,
+Indunor uses residues to supply energy across its integrated
+quebracho and furfural operations. The published site capacity
+does not give the energy per kilogram of extract.
+
+BrightPath now applies the four exact supplier holds using the
+published activity code as well as the archive audit code.
+`Cantung 2003 site assessment, reagent list <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Renewal%20-%20Technical%20Session%20-%20Commitments%20-%20%20Phase%201%20ESA%20Report%20-%20Feb03.pdf#page=17>`_,
+`Cantung 2014 spill plan, chemical stock list, Table 35 and Univar sheet LA1352 <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf>`_,
+`Cantung 2014 technical report, mill flowsheet <https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=112>`_,
+`Liaoning Chihong assessment, Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`_,
+`Indunor production and cogeneration <https://www.silvateam.com/en/who-we-are/glance/indunor.html>`_.
 
 The cited spruce-bark study reports per kilogram of tannin equivalents,
 not per kilogram of commercial extract. Its single-step dry-extract

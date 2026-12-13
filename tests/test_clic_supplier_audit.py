@@ -5309,7 +5309,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "no petroleum refining",
             ],
         ),
-        (4986, 7187, [1, 4, 6, 11], ["amyl xanthate", "flotation frother", "pine oil dose", "streams overlap"]),
+        (4986, 7187, [1, 4, 6, 11], ["potassium salt", "flotation frother", "pine oil dose", "quebracho powder"]),
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
@@ -5393,7 +5393,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4052, 4058, 4194, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
+    if consumer_id in {4052, 4058, 4194, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 4986, 5003}:
         alias = {
             4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
             4058: "clic-1b570f25042446a0b4ed513bd374ebee",
@@ -5409,6 +5409,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
             4678: "clic-60304d89605e4c3990184d16472c48fc",
             4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
+            4986: "clic-e911af6b6a0b4ac893178848a969ba6d",
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]
         runtime = {**data[0], "code": alias}

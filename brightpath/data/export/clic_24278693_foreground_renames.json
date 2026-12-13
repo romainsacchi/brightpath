@@ -19115,12 +19115,13 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.002252873563218389,
-      "basis": "The original Cantung sulfide flotation inventory specifies amyl xanthate, not sodium ethyl xanthate. The dose follows the same concentrate scaling as the other flotation reagents. Do not reuse the South African sodium ethyl xanthate recipe. Confirm the counterion and commercial grade before selecting an amyl xanthate supply model.",
+      "basis": "The Cantung sulfide flotation inventory specifies amyl xanthate. The mine's reagent list identifies the potassium salt, and its 2014 inventory records solid pellets. The attached Univar safety sheet LA1352 gives a broad composition range, not a batch assay. The Liaoning Chihong design publishes a separate material balance for potassium isoamyl xanthate. UVEK supplies carbon disulfide and potassium hydroxide, but has no exact isoamyl alcohol supply. A finished pellet model also needs attributable utilities and releases. Keep the archived mass and leave this exact supplier unresolved.",
       "links": [
         {
           "consumer_id": 4986,
           "consumer_publication": 7187,
           "exchange_index": 1,
+          "runtime_code_aliases": ["clic-e911af6b6a0b4ac893178848a969ba6d"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "source_version": "3.10",
@@ -19135,6 +19136,8 @@
         }
       ],
       "evidence": [
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf#page=153 (2014 Cantung reagent register and Univar LA1352)",
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium isoamyl xanthate design balance)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 10)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
       ]
@@ -19148,12 +19151,13 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.002445977011494251,
-      "basis": "The amount of this first generic organic purchase matches the separately listed scheelite flotation frother in the source study. The study does not specify its chemistry or include production in the impact assessment. Do not apply the commodity organic basket merely because the item is an organic auxiliary. Confirm the frother type and mass basis.",
+      "basis": "This generic organic purchase matches the study's scheelite flotation frother, which has a separate dose from the sulfide flotation pine oil. Cantung's 2014 stock list names Dowfroth 250 or Polyfroth W31 and separately lists MIBC. The technical report confirms frother addition in scheelite flotation without identifying the formulation. Establish the formulation and mass basis for this row before linking.",
       "links": [
         {
           "consumer_id": 4986,
           "consumer_publication": 7187,
           "exchange_index": 4,
+          "runtime_code_aliases": ["clic-e911af6b6a0b4ac893178848a969ba6d"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "source_version": "3.10",
@@ -19168,6 +19172,8 @@
         }
       ],
       "evidence": [
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf (2014 Cantung process chemical stock list)",
+        "https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=112 (2014 mill flowsheet, scheelite flotation)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 13)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
       ]
@@ -19181,7 +19187,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0004570114942528732,
-      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. Huayi gives a separate joint finishing balance with 80 tonnes of pine oil and 1,000 tonnes of terpineol among 1,982 tonnes of listed products. It confirms that the two products are distinct and leaves the pine-oil assay, line utility use and allocated forestry burdens unresolved.",
+      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation in Table S3. The separate oleic acid entry and scheelite frother have their own quantities. The 2014 Cantung register lists several named frothers but does not identify this modelled pine oil dose. Check whether the source models a representative pine oil or uses it as a proxy for one of the site's reagents. A pine-oil supplier approved for another record would not settle that question.",
       "links": [
         {
           "consumer_id": 4986,
@@ -19202,6 +19208,7 @@
         }
       ],
       "evidence": [
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf (2014 Cantung process chemical stock list)",
         "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202449152635384.pdf#page=40 (Huayi safety acceptance report, Table 2-12 and following flow diagram)",
         "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 (Deqing Shangpin emergency plan, finishing line, annual materials and VOC balance)",
         "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679 (Fujian Jinsen forestry prospectus, p. 1-1-96, tapped resin context)",
@@ -19220,12 +19227,13 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.01673563218390803,
-      "basis": "The amount of this second generic organic purchase matches the separately listed tannin used in scheelite flotation. The study drew on separate reported tannin impacts and did not model it as a commodity organic mixture. Its cited spruce-bark study reports impacts per kilogram of tannin equivalents and does not establish the commercial grade of the mine's reagent. Its dry-extract scenario lists about 221 kg of water drawn, but the reported evaporation and drying duties imply about 156 kg of water removed, in addition to 160 kg reported as wastewater. Confirm whether these streams overlap or an input is missing before constructing a helper. Preserve the recorded tannin demand and do not infer a concentration or a wastewater correction.",
+      "basis": "This generic organic purchase matches tannin in the scheelite flotation inventory. The 2014 Cantung register lists dry Quebracho T-5, and its spill response table names Tupasol ATO quebracho powder. The study's spruce-bark tannin assessment uses a tannin-equivalent basis, and its spray drying and wastewater streams overlap or leave part of the water balance unaccounted for. Use a verified commercial quebracho extract inventory with a consistent product, forest, heat and water basis before approving the archived mass.",
       "links": [
         {
           "consumer_id": 4986,
           "consumer_publication": 7187,
           "exchange_index": 11,
+          "runtime_code_aliases": ["clic-e911af6b6a0b4ac893178848a969ba6d"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "source_version": "3.10",
@@ -19240,6 +19248,7 @@
         }
       ],
       "evidence": [
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf (2014 Cantung reagent stock list and Table 35, commercial quebracho powder)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 20)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
         "https://iforest.sisef.org/pdf/?id=ifor2342-010#page=5 (functional unit and Tables 2 and 5, E1/P1 evaporation, spray drying and wastewater on the published tannin basis)"
