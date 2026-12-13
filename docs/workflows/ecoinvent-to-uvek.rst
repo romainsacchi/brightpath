@@ -18654,6 +18654,30 @@ still use the delivered supply at their recorded 0.000014525 kg per kWh.
 `USITC, sodium thiosulfate manufacturing process <https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38>`_,
 `European inorganic chemicals reference, section 7.16.3 and Tables 7.88–89 <https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610>`_.
 
+The separate bulk lead–zinc concentrate purchase in the same pack
+(4276) traces to the workbook's germanium process. The pack uses
+43.736 kg of modelled germanium and the process lists 56.818 kg of
+concentrate per kilogram of germanium, which reproduces the archived
+2,485 kg. The workbook does not state whether this amount is a
+physical feed or an allocated proxy. If it is physical feed, it
+implies at least 1.76% germanium even at complete recovery.
+
+A published industrial zinc-leaching line gives a feed assay of
+about 0.068% germanium, inferred from its residue grade and enrichment
+factor. At its reported 95.59% recovery, that line needs about
+1,540 kg of zinc concentrate per kilogram of germanium in the
+intermediate, before refining to metal. This is a comparison of
+mass bases. It does not establish the grades, recovery or allocation
+used in the aircraft study. The native UVEK zinc concentrate is
+the separated output of joint lead–zinc beneficiation. Matching
+it by mass would neither supply the combined concentrate nor
+resolve the allocation question. Keep this purchase open and retain
+the quantity and separately recorded refining inputs until the
+concentrate basis can be established.
+`GENESIS Battery Li-S workbook, germanium purchase and process, rows 60 and 71–74 <https://zenodo.org/records/8250228>`_,
+`Hydrometallurgy of China, industrial germanium recovery balance <https://sfyje.cbpt.cnki.net/portal/journal/portal/client/paper/ca9643e7f11bf6b2132d8a75d2ac7b5d>`_,
+`Published CLIC battery pack, concentrate exchange <https://clic.psi.ch/datasets/battery-pack-production-lithium-sulfur-for-regional-aircraft/versions/1.0.0/>`_.
+
 The GENESIS operative equipment inventory also buys finished printed
 paper for manuals and specifies HFC-152a as its modelled fire-extinguisher
 halocarbon. A two-input helper combines one kilogram of native European
