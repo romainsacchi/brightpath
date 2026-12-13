@@ -7805,6 +7805,149 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for hazardous waste, for underground deposit",
+        "hazardous waste, for underground deposit",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The same other-dangerous-waste row is carried into six R\u00f6nnsk\u00e4r metal foregrounds. The original study leaves this residual category unspecified and uses an average European hazardous-waste proxy in one model and an underground-deposit market in the other. The RAWCLIC workbooks retain a regional underground-deposit market with inbound collection and no stated receiving facility. The metal and location fields identify the producing processes, not the composition or destination of this waste. Keep the signed quantities and the six exact exchanges open for a defensible treatment and collection boundary. These rows do not describe the separately reported R\u00f6nnsk\u00e4r lime precipitate or establish that the waste went to the site's underground repository.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4505, 4632, 4923, 4944, 4959 and 5032, exchange index 52)",
+        "https://zenodo.org/records/15075067 (RAWCLIC Cu, Pb, Se, Ag, Te and Zn workbooks, row 112 of each R\u00f6nnsk\u00e4r sheet)",
+        "https://doi.org/10.1007/s11367-021-02018-5 (Sanjuan-Delm\u00e1s et al., Supplementary Inventory SM-B row 41)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 52,
+          "archived_amount": -5.437005420913828e-09,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ]
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 52,
+          "archived_amount": -1.631188930884694e-09,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ]
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 52,
+          "archived_amount": -2.125797908036269e-08,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ]
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 52,
+          "archived_amount": -5.315522871757504e-07,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ]
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 52,
+          "archived_amount": -1.533927686914861e-08,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ]
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 52,
+          "archived_amount": -2.100016281621841e-09,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, unpolluted",
         "wastewater, unpolluted",
         "RoW",
