@@ -28481,6 +28481,27 @@ this approval.
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 46 and 90 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `China NDRC, Shandong municipal-waste treatment capacity in 2014 <https://www.ndrc.gov.cn/xxgk/zcfb/tz/201609/W020190905517260185475.pdf#page=18>`_.
 
+The separate Shandong hazardous-waste rows match 4.40 g per 760 kg
+of iron and 2.89 g per 610 kg of steel in Ma et al., or 5.79 and 4.74 mg
+per kilogram of product. The source tables give no waste description or
+receiving facility. The archived workbook uses the underground-deposit
+market for both. Hong et al., cited in the study's supporting
+information, report different incineration, solidification and landfill
+ratios at four Chinese sites. Those ratios describe the sampled sites
+and cannot determine where these two steelmaking wastes went.
+
+Screening the archived quantities with native UVEK treatment models
+shows why the route matters. The generic hazardous-waste incineration
+score for freshwater ecotoxicity is about 84 times the salt-mine
+disposal score for either exchange. Residual-material landfill scores
+for blast-furnace sludge and converter waste also differ sharply. These
+comparisons cover the waste exchanges alone. The existing salt-mine
+mapping stays out of scope for both until the material and treatment
+route are confirmed.
+`Ma et al., supporting information, Tables S1–S2 and section S.4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`Hong et al., supporting information, Table S1 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-016-1228-0/MediaObjects/11367_2016_1228_MOESM1_ESM.docx>`_,
+`Shandong hazardous-waste landfill project and local treatment routes <https://www.cebenvironment.com/1966303953559908353.html>`_.
+
 For the exact magnesia exchange, a two-input helper represents a dry
 plant-gate supply. It presses one kilogram of native magnesium oxide
 into one kilogram of pellets, assuming clean undersize is recirculated.
@@ -31673,11 +31694,17 @@ uses the separate recycling handoff described above.
 
 The hazardous waste exchange in European clean-scrap remelting (4382)
 matches the 1.3 kg per tonne sent to landfill in the 2015 column of
-Table 8-2. The table gives separate quantities for recycling and
-non-hazardous landfill. It gives no deposit type or waste composition.
-The existing UVEK underground-deposit treatment is for dry waste
-at the deposit gate. This record needs evidence of the landfill type
-and any pretreatment before a UVEK supplier can be approved.
+Table 8-2. The table excludes dross, aluminium scrap and demolition
+waste from that total. It lists 2.4 kg per tonne of hazardous waste
+for recycling or further processing separately. A North American
+remelting inventory distinguishes filter dust, spent refractories and
+unspecified hazardous waste as different streams. Those examples help
+identify what to ask for, but the European survey gives no breakdown
+of its landfilled waste. Its composition, landfill type and any
+pretreatment need confirmation before BrightPath can select a UVEK
+supplier.
+`European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
+`Sphera, North American aluminium can inventory, Figure 3-2 <https://sphera.com/wp-content/uploads/2024/06/2021-Alumium-Can-Full-LCA-Report.pdf#page=32>`_.
 
 The African anode-paste inventory (4359) uses the same underground
 deposit market for 2.880 kg per tonne. That mass is the hazardous
@@ -31697,7 +31724,6 @@ filter dust and separate residues from flue gas treatment. Their fate
 depends on the treatment configuration. The workbook does not identify
 which of those streams accounts for the 7.243 g. Keep this exchange
 open until the residue and its destination are identified.
-`European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
 `IAI 2019 inventory, Africa sheet, anode-paste rows 92, 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR7 row 22 and PR12 row 31 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC zinc workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
