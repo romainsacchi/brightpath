@@ -24771,6 +24771,7 @@
           "consumer_id": 1549,
           "consumer_publication": 4605,
           "exchange_index": 13,
+          "runtime_code_aliases": ["clic-d17f414c300e4fce876cf472391f5970"],
           "runtime_owner": {
             "code": "c3d302262fcdedeba1d7b297c1438590",
             "identity": [
