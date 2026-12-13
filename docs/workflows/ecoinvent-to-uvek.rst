@@ -41338,21 +41338,26 @@ excludes direct foreground emissions.
 `Water Research Foundation, treatment water losses, section 3.3 <https://www.waterrf.org/serve-file/resource/DRPT-4962.pdf#page=50>`_,
 `Zhang et al., sodium-ion battery inventory <https://doi.org/10.1016/j.resconrec.2023.107362>`_.
 
-The pig-iron workbook (1414) gives 0.121643 m³ of wastewater output per
-tonne of hot metal and records cooling and process water withdrawals
-separately. The source gives no receiving treatment. The cited European
-reference distinguishes water circulated through a gas scrubber from
-the much smaller purge sent for further treatment. The Bremen example
-reports 0.23 m³ of wastewater per tonne of iron and measured pollutant
-concentrations after treatment. Its chromium measurement does not
-distinguish chemical forms. Pangang's risk assessment describes dry
-gas cleaning for its newer furnace and recirculation of equipment
-cooling water. These cases cannot identify the treatment or the share
-sent directly to water in the generic archived market. The archived
-wastewater exchange still needs a compatible treatment and water return.
-`Zhang et al., inventory_chemical rows 162–167 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+The pig-iron workbook (1414) sends 0.121643 m³ of blast-furnace
+wastewater per tonne of hot metal to a waste market. It separately
+accounts for all the recorded water withdrawals as releases to water
+and air. BrightPath keeps those figures and routes the wastewater
+volume to the native Swiss class 3 pig-iron effluent service, which the
+published UVEK blast-furnace inventory also uses. A second bulk return
+would overlap with the workbook's water accounting. This proxy uses
+Swiss sewer, treatment and sludge assumptions. The workbook does not
+identify the actual receiving works or its share of untreated discharge.
+
+The converter inventory (1406) also uses the pig-iron wastewater
+market. Its output follows steelmaking, where wet gas cleaning and
+casting can have different effluent and reuse routes. The published
+UVEK converter model describes treating and typically reusing wet
+scrubber water. Neither source identifies which stream the converter's
+recorded volume represents. That exchange stays open.
+`Zhang et al., inventory_chemical rows 128–136, 162–167 and 183–184 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`Swiss iron and steel inventory, sections 5.4.3 and 5.5.2 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=26>`_,
 `European iron and steel reference, section 6.3.6 and Table 6.23 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
-`Pangang ironworks risk assessment, section 3 on gas cleaning and cooling water <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf>`_.
+`Pangang's 2014 environmental acceptance, gas cleaning and water treatment <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201412/t20141224_293442.htm>`_.
 
 The Shandong blast-furnace and steelmaking records (4582 and 4583)
 use the native Swiss class 2 service for the wastewater that Ma et al.

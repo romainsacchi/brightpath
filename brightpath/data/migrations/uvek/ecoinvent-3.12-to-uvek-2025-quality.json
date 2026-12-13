@@ -361286,6 +361286,8 @@
       }
     },
     "bp-7e371cf8a52dd86c": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 63},"identity": ["sewer grid construction, rural","sewer grid, rural","GLO","cubic meter"],"inventory_sha256": "90d5b728f213743835ef970ac2532282f3dae747c8e4bab3cdb8df71aa29241f","metadata_sha256": "d885dfe52651235a9aa66109083460a5864cfe8de58065c65a352aed9882d25e","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -361296,10 +361298,13 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "wastewater market treated fraction",
       "fingerprint": "c40dcfa6ef199c4e6a46aff59af7a63913ad53b6a5fe7d8ad624c6fc0b92db17",
-      "reason": "Ecoinvent sends at most four fifths of the market volume to wastewater treatment and records direct releases from the market. The UVEK reference describes one cubic metre treated with its own sewer infrastructure. The substitution would change the fraction treated and its release profile.",
+      "native_alternative": [
+        {"evidence":["https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 162–167 and 183–184)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=28 (section 5.4.3 and Table 8, use of native class 3 pig-iron effluent treatment for the blast furnace)","https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201412/t20141224_293442.htm (2014 Pangang approval, wet and dry gas cleaning history and distinct treatment systems)","https://zenodo.org/records/24278693 (CLIC 1414, publication 4479, exchange 28 and separate biosphere exchanges 12–15)"],"exchange_match":{"amount":-0.000121643,"comment":"geometric mean of Remus et al. (2013) data range"},"foregrounds":[{"code":"c386527019c626050984a9ea37a9bcab","identity":["vanadium bearing magnetite production","vanadium bearing magnetite","CN","kilogram"]}],"reason":"Zhang et al. explicitly link this blast-furnace wastewater row to disposal. The published UVEK blast-furnace inventory uses this specialized native class 3 service for its wastewater. Use the original 0.121643 cubic metres per tonne and convert the waste sign once. Do not add a bulk return at treatment because separately recorded water-to-water and water-to-air flows already sum to the workbook’s intake. The native proxy uses its own sewer, pollutant and sludge models. It does not recreate the generic market’s untreated share or establish the actual Chinese plant’s discharge, reuse or treatment technology. The separate converter wastewater is outside this approval.","runtime_foreground_codes":{"clic-ab5a7b6e4ee24603a5664d4bc51b7980":"c386527019c626050984a9ea37a9bcab"},"target_witness":{"exchange_counts":{"biosphere":36,"production":1,"technosphere":23},"identity":["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256":"03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256":"3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs":[[1.0,true]]}}
+      ],
+      "reason": "Approve only the exact blast-furnace wastewater volume in CLIC record 1414. The UVEK service does not reproduce the generic market’s mixed treated and direct-discharge routes. The unrestricted mapping and the vanadium-steel converter exchange remain blocked.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 3},"identity": ["market for wastewater from pig iron production","wastewater from pig iron production","RoW","cubic meter"],"inventory_sha256": "0563be0ea508f1719050a4865b61077d18bbcf28162610bf547f5e8ffe3027ca","metadata_sha256": "9d1f6936f4b1311fcfcb338d27a8953abdfea16aee4a4a3f8b216c782cd75f6c","reference_outputs": [[-1.0,true]]
         },
