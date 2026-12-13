@@ -20624,9 +20624,18 @@ rail. The medium-confidence approval covers that exact purchase.
 The overall iron balance remains open. Reading both archived iron
 chloride quantities as pure salts gives about 0.270 kg of iron per
 kilogram of cathode material, compared with about 0.356 kg for the
-anhydrous formula in the study supplement.
+anhydrous formula in the study supplement. Reading the ferrous amount
+as gross tetrahydrate or gross 20% solution mass would reduce the
+recorded iron input to 0.196 or 0.106 kg, respectively. The deficit
+persists in all three cases. The balance cannot establish the ferrous
+purchase grade or justify changing its archived amount. For comparison,
+a commercial water-treatment solution contains 18–28% ferrous chloride
+and up to 5% hydrochloric acid. Its specification does not establish
+suitability for the cathode inventory.
 `Zhang et al., supplementary materials 1 and 2 <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
+`Peters et al., section 2.1, nominal cathode formula <https://doi.org/10.1039/D1SE01292D>`_,
 `Peters et al., published NaPBA active material inventory <https://zenodo.org/records/4742246>`_,
+`Kemira ferrous chloride safety data sheet, section 2 <https://ocsan.gov/wp-content/uploads/2024/06/Collection-System-Improvem.pdf#page=313>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
 The Chinese wafer-packaging inventory (336) maps both migrated

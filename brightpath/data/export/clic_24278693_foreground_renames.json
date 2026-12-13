@@ -9562,7 +9562,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The predecessor inventory confirms a separate iron(II) chloride purchase at the same mass as the CLIC version. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. Preserve the demand while establishing the required ferrous grade and finding a comparable supply route.",
+      "basis": "The predecessor inventory confirms a separate iron(II) chloride purchase at the same mass as the CLIC version. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. The two recorded chloride purchases provide at most 0.270 kg of iron per kg of cathode material, versus 0.356 kg in the study's nominal dry formula. Treating the ferrous purchase as gross tetrahydrate or 20% solution mass would lower that to 0.196 or 0.106 kg. The published inventory therefore cannot confirm the ferrous grade or substantiate a conversion from gross solution mass. Preserve the amount and keep the exact purchase open pending clarification of the mass basis and evidence for a comparable supply route.",
       "links": [
         {
           "consumer_id": 1328,
@@ -9587,7 +9587,9 @@
       ],
       "evidence": [
         "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (published version 1328)",
-        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)"
+        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)",
+        "https://doi.org/10.1039/D1SE01292D (Peters et al., section 2.1, nominal cathode formula)",
+        "https://doi.org/10.1016/j.resconrec.2023.107362 (Zhang et al., Supplementary Material 1, nominal cathode formula)"
       ]
     },
     {
