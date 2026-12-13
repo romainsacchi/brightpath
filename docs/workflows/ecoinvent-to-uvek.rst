@@ -27320,6 +27320,24 @@ unchanged.
 `Ji'an Tianzhuo assessment, section 2.6.1.1.2 and Table 2.6.1.1-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34>`_,
 `Chihong assessment, section 2.4.1 and Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`_.
 
+The Chinese tungsten concentrate inventory (4982) reuses the existing
+sodium ethyl xanthate helper for the 15.18 g of collector recorded per
+kilogram of concentrate. Furberg et al. identify the collector only as
+xanthate. A Chinese copper–tungsten example uses ethyl xanthate to float
+sulfides before tungsten recovery, while the Dajishan mine uses butyl
+xanthate for that step. The conversion preserves the workbook's ethyl
+proxy at medium confidence. The helper represents delivery of active
+reagent with South African production and freight. At this dose, the
+difference between the existing ethyl-liquid and butyl-powder helpers
+is at most 4.36% of the contribution from the recorded electricity
+purchase across the 16 EF 3.1 scores. The study gives no measured
+collector grade, assay or delivery route. The separate frother and other
+tungsten exchanges retain their own reviews.
+`RAWCLIC tungsten workbook, PR1_WC_CN row 16 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
+`Furberg et al., Chinese tungsten collector in Table S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`Chinese copper–tungsten separation, CN114570516A example 1 <https://patents.google.com/patent/CN114570516A/zh>`_,
+`Dajishan tungsten mine, Table 3.1-5 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=129>`_.
+
 For Cantung (4986), comparing the workbook with the original concentrate
 inventory identifies four specific exchanges that remain blocked. The
 sodium ethyl xanthate label stands in for amyl xanthate. The two generic
