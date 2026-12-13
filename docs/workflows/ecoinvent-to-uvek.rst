@@ -24625,6 +24625,33 @@ using the generic UVEK logic wafer already approved for older components.
 `NVIDIA Ampere architecture <https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/>`_,
 `TSMC N7+ production announcement <https://pr.tsmc.com/english/news/2010>`_.
 
+The archived wafer entries are 826 mm² for the die and 972 mm²
+for losses. The two rows total 1,798 mm², of which 54.1% is recorded
+as lost die area. The native logic wafer already takes 1.33 m² of bare
+wafer per square metre of fabricated output. The published UVEK
+report applies a 75% fabrication yield, and the NégaOctet method
+accounts for die losses separately. The exact yields already
+embedded in the A100 workbook's wafer module still need confirmation.
+
+At a 300 mm equivalent area of fabricated output, the native wafer
+uses about 1,237 kWh of electricity and draws about 12.8 m³ of tap
+water, including the tap water used to supply its ultrapure water.
+Its electricity is about 930 kWh per 300 mm equivalent area of bare
+wafer input. The REEL 7 nm Taiwan model gives about 1,150 kWh per
+wafer, including facility support, and reports a 90% line yield.
+TSMC's 2020 fleet averages, scaled to the workbook's 75 masks,
+give about 2,000 kWh of total energy and 9.63 m³ of water per
+300 mm-equivalent wafer. These are benchmarks with different
+yield and utility boundaries. The TSMC figures cover multiple
+technologies, and REEL's detailed quantities require licensed access.
+Keep the two mapping approvals open while checking the original yield
+and the node-specific fluorinated-gas releases and abatement.
+`UVEK ICT inventory, Table 8.1-1, logic wafer inputs <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=66>`_,
+`NégaOctet final report, die and loss areas in a 75-mask example <https://codde.fr/wp-content/uploads/2022/09/APR-PERFECTO-2019-Rapport-final-NegaOctet_vfinal_public.pdf#page=35>`_,
+`REEL 7 nm Taiwan wafer, installation and yield assumptions <https://reellci.com/d/node-7nm-baseline/>`_,
+`REEL methodology, section 2.6.4.9 <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=33>`_,
+`TSMC 2021 TCFD report, 2020 fleet performance <https://esg.tsmc.com/en-US/file/public/2021-TCFDReport-e.pdf#page=22>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
