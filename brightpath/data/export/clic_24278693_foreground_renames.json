@@ -19034,7 +19034,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0001915588862582423,
-      "basis": "The original Aitik inventory measures salt solution separately from solid road salt and gives no NaCl concentration or convention for the reported solution mass. The archived ecoinvent market and native UVEK reference both measure contained NaCl. Keep the reported amount unchanged and require the concentration or confirmation that the quantity already measures NaCl. Do not use a generic concentration or change the separate road salt.",
+      "basis": "The original Aitik inventory lists salt solution separately from solid road salt and gives no NaCl concentration, salt composition or active-mass convention. Aitik haul-road operations confirm that operators mixed brine into sprinkler water for dust control. The archived ecoinvent market and native UVEK reference both measure contained NaCl. Verify the salt type and concentration or confirm that the quantity already measures NaCl. Keep both recorded quantities during this review.",
       "links": [
         {
           "consumer_id": 4504,
@@ -19056,6 +19056,8 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A rows 52–53)",
+        "https://www.entreprenad.com/article/view/391933/grov_plog_drog_till_aitik (2013 Aitik haul-road dust control)",
+        "https://gallivare.se/download/18.3110520718f77507d3426b48/1745824669920/Bilaga%205.%20Renn%C3%A4ringsutredning.pdf#page=51 (Aitik brine use in snow-free season)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro)",
         "https://zenodo.org/records/24278693 (CLIC 4504, publication 6705)"
       ]
