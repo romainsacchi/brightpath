@@ -15943,6 +15943,18 @@ not cover flotation wastewater, which remains open.
 `Engels et al., supplementary tables 5–7 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 38 and 77 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
+China's graphite-sector guide distinguishes fully recycled wastewater
+in northern plants from discharge after settling in southern plants
+with partial recycling. Its large-plant discharge factor is 38.84 L
+per kg of concentrate, above the published inventory's stated intake
+of 22.027 L. Applying the guide's oil load could also overlap
+with the distinct collector and frother residues recorded in RAWCLIC.
+The guide supports a settling-and-reuse model for comparison, while
+the actual water routing and net releases still need verification.
+The published RAWCLIC activity code now carries the same exact
+wastewater review as the archive audit.
+`China Ministry of Ecology and Environment, graphite flotation discharge and recycling factors <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf#page=138>`_.
+
 The two purification inventories do not have the same sludge boundary.
 RAWCLIC record 4556 sends the published calcium-sludge mass to landfill,
 but calls it refinery sludge. Its exact exchange is blocked because the

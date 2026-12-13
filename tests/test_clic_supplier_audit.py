@@ -5252,6 +5252,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
+        (4554, 6755, [4, 9], ["same dose as pine oil", "38.84 litres per kilogram"]),
         (
             4576,
             6777,
@@ -5405,6 +5406,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
         4535: "clic-46fdb4c1893e4f2ca38dcadd33f591e5",
         4537: "clic-1db805fcd1be4336a0b3bf918858255d",
+        4554: "clic-f74cb09be8374823beca05ca19bf7616",
         4576: "clic-73356017615d45a59bc0be371d7312d4",
         4591: "clic-bd10a48da9344c8980f5d669b72b9411",
         4597: "clic-d5daeb8663774702a594340aaf9d306a",

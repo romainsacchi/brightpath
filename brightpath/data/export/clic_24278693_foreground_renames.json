@@ -17910,7 +17910,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "Engels et al. Table 5 reports flotation wastewater under emissions to water. Its volume matches the reported input less drying steam, with tailings recorded separately. Table 5 says 90% of the diesel collector is disposed of with the tailings. RAWCLIC 4554 additionally records an oils emission and a separate tailings exchange at the published collector-residue mass. Do not count them again through a wastewater proxy. An operating graphite concentrator at Luobei reuses clarified tailings water, but this report does not establish which part of the archived volume was recycled, discharged or sent to further treatment. Verify that split before selecting a supplier.",
+      "basis": "Engels et al. Table 5 reports flotation wastewater under emissions to water. The recorded 21.707 litres per kilogram of concentrate reconcile with the intake less drying water, with solid tailings reported separately. The table places 90% of both reagent doses in tailings. RAWCLIC 4554 puts the 1.047 g of pine oil on an oils emission and the 1.396 g of diesel collector on a separate tailings exchange per kilogram of concentrate. Account for these fractions once. China's sector guide assigns zero releases for full recycling in northern plants and gives settling factors for southern plants with incomplete recycling. Its large-plant discharge of 38.84 litres per kilogram is greater than the source inventory's stated intake. The Luobei operating report confirms reuse at a separate site. Verify the recycled, discharged or treated shares before selecting a supplier.",
       "links": [
         {
           "consumer_id": 2005,
@@ -17933,6 +17933,7 @@
           "consumer_id": 4554,
           "consumer_publication": 6755,
           "exchange_index": 9,
+          "runtime_code_aliases": ["clic-f74cb09be8374823beca05ca19bf7616"],
           "runtime_owner": {
             "code": "rawclic-reviewed-0230",
             "identity": [
@@ -17944,13 +17945,14 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.021707
+          "archived_amount": -0.021707,
+          "archived_comment": null
         }
       ],
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5)",
         "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 37–42)",
-        "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf (graphite beneficiation water and tailings)",
+        "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf#page=138 (graphite flotation, discharge factors after settling and regional recycling note)",
         "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0718/10346199/sehk22062001352.pdf (SRK technical report, Luobei tailings decant and reuse)"
       ]
     },
