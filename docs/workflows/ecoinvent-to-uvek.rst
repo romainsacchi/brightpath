@@ -7828,6 +7828,39 @@ burden to them.
 `Wenzhou upgrade assessment, Table 4.5-1 and section 6.4.3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=134>`_,
 `Francini et al., equipment Table A8 and leaching and recovery Table A24 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_.
 
+The Italian SICAV site has a dedicated kiln for spent activated carbon
+from solvent and other air-emission controls and from wastewater.
+It uses an afterburner, wet scrubbing and dust collection. Its 2022–2024
+industrial line recovered 0.72–0.74 kg of carbon product per kg received.
+The stack measurements and reported operating hours give about
+0.42–0.50 g of nitrogen oxides per kg received. The other kiln treats
+wetter drinking-water and food-grade carbon and also makes virgin
+carbon. The industrial line's yield therefore provides a closer
+reference for the filter than either the mixed-site or food-grade yield.
+
+Sharing the billed gas and electricity by spent-feed mass gives
+3.1–3.3 MJ of gas and 0.060–0.063 kWh per kg received. Sharing them by
+kiln operating hours gives 4.2–4.6 MJ and 0.078–0.085 kWh per kg for
+the industrial line. These are allocation scenarios. The gas conversion
+uses the volumes in Figure 24 and an assumed 36 MJ per normal cubic
+metre. Table 17 uses 1.65 MJ per cubic metre, which is inconsistent
+with the heating value of methane. Neither allocation identifies the
+actual utility draw or separates the industrial yield loss into moisture,
+adsorbates and fossil carbon. Repur's separate reactivation figures
+give 0.384–0.428 standard cubic metres of gas and 0.20–0.22 kWh per kg
+of recovered carbon. Its gas and electricity intensities are higher
+than SICAV's site totals on the same output basis. Repur attributes its 2024 gas
+increase to a greater share of wet water-treatment carbon. Do not use
+its mixed-feed gas intensity for dry air-filter media. The UK Immingham
+site reports 11,624 tonnes of CO₂ in 2024 across its permit, which
+also covers briquetting. That total cannot close the dry carbon
+balance for reactivation. The exact spent-medium exchange remains
+open, along with the six distinct captured-material exchanges.
+`SICAV environmental declaration, Tables 7, 17 and 31 and Figures 13 and 24 <https://sicavsrl.com/img/DA_2021.pdf#page=19>`_,
+`Repur annual operating report, Tables 13–16 <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=15>`_,
+`Environment Agency, Immingham permit and covered operations <https://www.gov.uk/government/publications/dn40-2qr-immingham-briquetting-works-environmental-permit-issued-eprdp3134lkv008>`_,
+`Environment Agency Pollution Inventory, 2024 dataset, permit DP3134LK <https://www.data.gov.uk/dataset/cfd94301-a2f2-48a2-9915-e477ca6d8b7e/pollution-inventory>`_.
+
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
 existing lorry approval for the gloves and goggles. The native regional
