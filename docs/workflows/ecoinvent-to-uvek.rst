@@ -15176,6 +15176,28 @@ and processing balances remain open.
 `Linjiang Changbaishan, patent CN108905958A, examples 1–4 <https://patents.google.com/patent/CN108905958A/zh>`_,
 `Linjiang Imerys, environmental disclosure, air emissions and solid waste <https://www.eiacloud.com/gs/detail/10?id=61127CHZQ3>`_.
 
+The Ganguzi reclamation plan describes a proposed underground
+diatomite mine in the same province. Its design has 0.703 hectares
+of surface works and storage, plus 51.15 hectares of predicted
+subsidence and fissures. The two areas represent different land
+disturbances and cannot be treated as one area of active mine
+occupation. The plan projects 6.5 tonnes of mine water per normal
+operating day, reused for road dust control, with unspecified river
+water added as needed. The mine had yet to open when surveyed,
+its design output is redacted in the plan, and the 2026 safety
+register lists construction as suspended long term. These figures
+cannot supply measured land or water use per kilogram of ore.
+The Czech wet-cleaning declaration reports 1.93 litres of net
+freshwater use per kilogram of finished product, including
+1.21 litres for the core stage. Those are life-cycle totals, so
+they cannot be entered as direct process water in a helper recipe.
+A usable regional recipe still needs an operating mine's
+land and water data tied to ore throughput and the processing
+grade's ore-to-product yield.
+`Jilin Natural Resources Department, Ganguzi reclamation plan, pp. 10, 46–48 and 114 <https://zrzy.jl.gov.cn/zwgk/tzgg/202404/P020240415505543758891.pdf#page=52>`_,
+`Jilin Emergency Management Department, 2026 underground mine register, entry 164 <https://yjt.jl.gov.cn/gwtg/yjtwj/202602/t20260210_9419096.html>`_,
+`LB Minerals filter diatomaceous earth declaration, p. 9 <https://www.environdec.com/library/epd24843>`_.
+
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as
 30% peroxide, but does not give an independent measurement of the
