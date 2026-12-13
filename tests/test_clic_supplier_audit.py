@@ -5631,6 +5631,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
     biosphere_catalog = provider.load_biosphere(audit.TARGET.biosphere).identities
 
     for recipe_id in (
+        "clic-spanish-dry-cooled-20mw-solar-tower",
         "clic-shift-asian-liquid-epoxy",
         "clic-dimethylamine-public-methylamines",
         "clic-anhydrous-trisodium-phosphate",
@@ -5683,6 +5684,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-capacitor-barium-carbonate",
         "clic-delivered-european-polycarboxylates-40",
         "clic-chilean-mined-sodium-nitrate",
+        "clic-spanish-dry-cooled-20mw-solar-tower",
         "clic-temco-ferromanganese-slag-stock-handoff",
         "clic-iai-africa-aluminium-medium-voltage",
         "clic-iai-gcc-aluminium-medium-voltage",

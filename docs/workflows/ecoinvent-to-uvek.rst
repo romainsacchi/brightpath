@@ -29651,9 +29651,8 @@ supplier, auxiliary natural-gas heat accounted for about 64% of the EF v3.1
 climate score and 73% of the fossil-resource score. CLIC 1837 instead models
 grid electricity for auxiliary operation and uses a different storage design.
 Its public score also needs reconciliation with the retirement chain before
-it can be used for a like-for-like comparison. Leave 2056 blocked until there
-is a reviewed solar supply that retains the auxiliary-energy and cooling-water
-boundary. A Spanish grid mix does not supply the specified generation service.
+it can be used for a like-for-like comparison. The scoped 20 MW supply below
+retains dedicated generation, auxiliary energy and dry cooling.
 `CLIC 110 MW tower inventory <https://clic.psi.ch/datasets/electricity-production-at-110-mw-concentrating-solar-power-plant-with-thermal-energy-storage/>`_,
 `Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`__.
 
@@ -29665,9 +29664,8 @@ grid, including 10.81 kg CO₂-equivalent and 7.74 m³ world equivalent
 of water use. The exchange comment refers to offshore wind in Denmark.
 The dataset description and supplier identity specify solar-tower
 power, and the separate CLIC offshore-wind scenario has the same
-comment. The current Premise preparation stops at the solar-tower
-exchange during the ecoinvent 3.12 to UVEK 2025 step. Keep the
-electricity quantity and preserve the solar-tower scenario.
+comment. The scoped mapping uses the dedicated generation specified
+by the dataset and keeps the recorded electricity quantity.
 `CLIC solar-tower hydrogen, version 1.0.1, electricity exchange and UVEK score details <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-concentrated-solar-electricity/versions/1.0.1/>`_,
 `CLIC offshore-wind hydrogen, electricity exchange <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-offshore-wind-electricity/>`_.
 
@@ -29778,12 +29776,22 @@ for the original. Correcting just the fabrication unit leaves about
 0.096 m³ world equivalent per kWh. Thus a fabrication-only change
 would still leave the anomalous salt supply as the main water-use
 driver. These diagnostics did not edit either database.
-Keep the reported CLIC electricity demand unchanged and the mapping
-blocked until the fabrication, backup and salt supply assumptions
-have been reviewed.
 `Steiner and Frischknecht, metal processing, Tables 2.6–2.7 <https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner>`_,
 `Flury and Frischknecht, hydropower inventories, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_,
 `Semertzidis et al., Brazilian reservoir water consumption, Table 4 <https://sdewes.org/jsdewes/pid6.0229>`_.
+
+The scoped 20 MW helper now supplies the recorded 54 kWh to CLIC 2056.
+It uses the independent dry-cooled design and scaled construction and
+replacement bill. It represents backup with Spanish natural gas at
+0.99 MJ per kWh, using the published reference design's backup-energy
+requirement. The model follows the public Solar Two precedent for
+removing salt for recovery, with no displacement credit. It corrects
+the two inherited UVEK water quantities only for this helper.
+The model gives about 0.095 kg CO₂e and 0.014 m³ world equivalent
+of water use per kWh. Backup energy, annual generation and equipment
+masses are design assumptions. The approval applies to a dedicated
+plant-gate supply for this one exchange.
+`Solar Two decommissioning, section 4.4.6 <https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=4554&tn=202771#page=63>`_.
 
 The existing transoceanic freight ship covers the generic construction
 input in nine alternative-fuel ship records (2688–2696). The records retain
