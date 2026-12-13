@@ -5035,6 +5035,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 2,
@@ -5078,6 +5079,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 52,
@@ -5113,6 +5115,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "runtime_owner": {
@@ -5159,6 +5162,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "runtime_owner": {
@@ -5204,6 +5208,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "runtime_owner": {
@@ -5256,6 +5261,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 22,
@@ -5298,6 +5304,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 34,
@@ -5342,6 +5349,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 45,
@@ -5386,6 +5394,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 28,
@@ -5433,6 +5442,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 23,
@@ -5481,6 +5491,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 24,
@@ -5524,6 +5535,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 25,
@@ -5565,6 +5577,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 40,
@@ -5606,6 +5619,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 41,
@@ -5647,6 +5661,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 42,
@@ -5688,6 +5703,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 43,
@@ -5729,6 +5745,7 @@
       ],
       "links": [
         {
+          "runtime_code_aliases": ["clic-fa6db6a4da1d4aa394ff05a8c4101025"],
           "consumer_id": 4539,
           "consumer_publication": 6740,
           "exchange_index": 44,
@@ -7612,6 +7629,47 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "GLO",
+        "hour"
+      ],
+      "archived_amount": 0.5283316978509914,
+      "archived_amount_sign": 1,
+      "basis": "The archived hours match the diamond exploration drill in Ingwersen Table B-2. The same table gives the fuel separately, and the next workbook row retains that amount. The 2005 filing identifies drilling as subcontracted. Published comparable surface drill configurations weigh about 5.7 to 11.8 tonnes. Neither their model nor their service life is verified for the mine. An illustrative 10,000 to 20,000 hour lifetime gives about 0.15 to 0.62 kg of manufactured equipment per kilogram of gold. Confirm fleet composition and lifetime before using an equipment-only supplier. Keep the separate fuel, hours and extraction drill scope.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Tables B-2 and B-20)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit, rows 30–31)",
+        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000022/bvn20fammend.htm (Buenaventura, 2005 exploration expenditure and subcontracted drilling)",
+        "https://diateam.no/wp-content/uploads/2017/05/Rig_Catalog_English_Feb_28_2014.pdf#page=17 (Boart Longyear LF90C mass)",
+        "https://d3qsvy4hh6w8p5.cloudfront.net/Public%20Image%20Library/Catalogs/LF90D%20Tech%20Data.pdf#page=7 (Boart Longyear LF90D optional crawler mass)",
+        "https://sswm.info/sites/default/files/reference_attachments/DANERT%20et%20al%202010%20Costing%20and%20Pricing.pdf#page=5 (Box 4, water-well drill lifetime sensitivity only)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 30.",
+          "runtime_code_aliases": [
+            "clic-fa6db6a4da1d4aa394ff05a8c4101025"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "electrorefining of copper, anode",
