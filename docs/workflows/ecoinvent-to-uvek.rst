@@ -8139,6 +8139,55 @@ yet support approving a complete finishing helper.
 `Momentive, example of a 30% active cotton textile softener <https://www.momentive.com/content/dam/momentive/en-us/products/tds/magnasoft/Magnasoft-SRS.pdf#page=2>`_,
 `OECD, fabric finishing emission scenario, Release 8 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/emission-scenario-document-on-chemicals-used-in-fabric-finishing-or-fabric-coating_2c23db49/53392feb-en.pdf#page=58>`_.
 
+An independent US survey gives 4 g of land-destined cloth waste per
+kilogram of knit fabric from chemical finishing. It reports mechanical
+finishing waste separately. At the archived finishing exchange,
+the chemical-finishing rate gives about 2.1 g of offcuts per coat.
+If those offcuts go to a shallow or deep unmanaged site, the same
+IPCC screening method used for the discarded coat gives about
+2–4 g CO₂ equivalent per coat from methane before any oxidation.
+This is a sensitivity case. The survey does not establish the
+factory's offcut rate or destination.
+
+With the 30% softener scenario, about 383 mg of active material per
+coat reaches wastewater treatment. Applying published 94–97%
+removal for linear polydimethylsiloxane as a sensitivity case gives
+about 11–23 mg per coat in treated water. At 70% removal, the
+treated-water load is about 115 mg. Most of the modeled removal
+transfers the polymer to sludge. The mill's actual softener and the
+sludge route are unknown. The catalog used for conversion has no
+matching elementary flow for that polymer, so the mass balance
+cannot be read as an ecotoxicity score.
+
+Two Indian textile treatment plants report 4.30–5.34 kWh per cubic
+metre for the full chain of pretreatment, reverse osmosis and
+evaporation. Applying those figures to the entire 0.8 litres of
+padding water per kilogram in the finishing example gives at most
+0.0023 kWh per coat for treating that water, before counting any
+additional cleaning. Treating the independently measured dye-bath
+and rinse volume at those intensities would take about 0.18–0.22 kWh
+per coat. These scenarios describe electricity only. They neither
+assert zero discharge at the CLIC plant nor cover treatment chemicals
+and residues.
+`US EPA, knit fabric waste, section 3.4.5.2 and Figure 3-5 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101LXA9.TXT>`_,
+`Published silicone removal estimates, Table 2 <https://pmc.ncbi.nlm.nih.gov/articles/PMC11816303/>`_,
+`European risk review, lower UK removal observations <https://webgate.ec.europa.eu/circabc-ewpp/rest/download/cf9c5639-4210-40f3-bbaf-6c603d443715#page=68>`_,
+`Rajakumari and Kanmani, Tirupur treatment electricity, Table 4 <https://nopr.niscpr.res.in/handle/123456789/1378>`_.
+
+For comparison with these independent measurements, the archived
+dyeing and finishing suppliers' combined waste and wastewater
+treatment branches each account for less than 3% of their
+respective scores across the 16 screened EF 3.1 indicators.
+In the finishing supplier, heat accounts for about 56% of the
+climate score and generic organic chemicals contribute about 55%
+of the freshwater ecotoxicity score. The distinct finishing screen
+above gives 0.071–0.101 kg CO₂ equivalent per coat. The archived
+supplier gives about 0.89 kg, of which heat accounts for 0.50 kg.
+This points to the heat supply and treatment design as material
+differences to explain before approving the substitution. The
+comparison uses the source inventory only to diagnose differences.
+Its quantities do not enter the proposed helpers.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram
