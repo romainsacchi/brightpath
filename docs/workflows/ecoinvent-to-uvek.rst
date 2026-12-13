@@ -27572,6 +27572,21 @@ unchanged.
 `Ji'an Tianzhuo assessment, section 2.6.1.1.2 and Table 2.6.1.1-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34>`_,
 `Chihong assessment, section 2.4.1 and Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`_.
 
+The Chinese titanium sponge inventory (4974) also uses the existing
+delivered sodium ethyl xanthate helper. Its workbook records 34.4 g
+per kilogram of final sponge for ilmenite concentration. A Chinese
+flotation example uses the same collector in sulfide removal ahead
+of ilmenite recovery. The helper keeps the recorded mass on the
+active-equivalent basis and uses South African liquid production and
+transport as a proxy. The actual supplier, assay and shipped form are
+unspecified. At the recorded dose, replacing that scenario with the
+reviewed butyl-powder supply changes the EF 3.1 scores by up to 12.16%
+of the contribution from the recorded grid electricity alone. The two
+collectors have different formulations, and the score comparison
+excludes the mine's releases.
+`RAWCLIC titanium workbook, PR3_TiSponge_CN rows 6 and 10 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Chinese ilmenite flotation, patent CN101564710B, first example <https://patents.google.com/patent/CN101564710B/en>`_.
+
 The Chinese tungsten concentrate inventory (4982) reuses the existing
 sodium ethyl xanthate helper for the 15.18 g of collector recorded per
 kilogram of concentrate. Furberg et al. identify the collector only as

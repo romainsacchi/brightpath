@@ -6914,7 +6914,11 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
 
 @pytest.mark.parametrize(
     "code,amount",
-    [("rawclic-reviewed-0294", 0.01 / 1500), ("rawclic-reviewed-0187", 0.0006183787969285395)],
+    [
+        ("rawclic-reviewed-0294", 0.01 / 1500),
+        ("rawclic-reviewed-0187", 0.0006183787969285395),
+        ("rawclic-reviewed-0650", 0.0344),
+    ],
 )
 def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(code, amount):
     rule_id = "bp-6046387e041ea5c2"
