@@ -29208,6 +29208,43 @@ boundary and those burdens are resolved.
 `Henan Haixing assessment, Tables 3.2.2-1/8/13/14, 3.2.6-7, 3.2.7-1, 3.2.8-6, 3.4-2, 5.2.1-1 and Section 7.1.2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
 `IPCC, stationary combustion, coke-oven gas factor <https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18>`_.
 
+Eight regional RAWCLIC ingot-casting inventories label one purchase
+as a generic inorganic chemical. Each recorded mass matches the
+alloy-additives row in the International Aluminium Institute's casting
+survey. Record 4357, for example, reports 20.32 g of additives per
+kilogram of Gulf ingot. The survey does not give a recipe for that
+mass, and it reports casting gases, liquid metal and waste separately.
+
+The UAE producer EGA reports that silicon and magnesium make up
+88% of its 2022 additives by mass. Splitting that share using its
+published shipment quantities gives 14.60 g of silicon and 3.29 g
+of magnesium per kilogram of ingot when applied to the CLIC Gulf
+amount. A screen with native Chinese metallurgical silicon, European
+average magnesium and the published ocean freight gives 0.44 kg
+CO₂ equivalent per kilogram of ingot for those two metals. The
+native generic chemical gives 0.034 kg for the entire recorded
+amount. These are comparisons of the additive purchases alone.
+The published magnesium originates mainly in China and the UVEK
+candidate uses a European average, so the screen does not establish
+the actual magnesium burden. About 2.44 g of the regional additive
+mass also remains outside the two-metal screen.
+
+For North America, a separate extrusion-industry survey gives about
+8.0 kg of alloy additions per tonne of billet. Magnesium, silicon
+and copper make up about 73% of that mass. A three-metal screen
+at the CLIC amount gives 0.32 kg CO₂ equivalent per kilogram of
+ingot. The native generic inorganic chemical gives 0.017 kg for
+the same recorded amount. The survey describes a billet mix with
+substantial scrap content, while the CLIC reference is primary
+ingot. This establishes a different plausible composition and
+shows why the Gulf mix cannot be assigned to North America or
+the other regions. Leave the eight purchases open until the
+regional blend, including the smaller additions, can be mapped
+on the reported additive mass basis.
+`International Aluminium Institute, 2019 casting survey, row 30 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`EGA, alloy-additive composition and shipping, section 3.2.7.2 and Tables 4–5 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=31>`_,
+`Aluminum Extruders Council, North American billet casting inventory, Table 3-6 <https://aec.org/sites/default/files/2022-11/AEC_EPDs_Background_Report_20221107_signed.pdf#page=25>`_.
+
 Eight regional RAWCLIC ingot-casting inventories originally sent dross
 to a landfill market. Their published masses match the International
 Aluminium Institute's row for external recycling. The conversion now
