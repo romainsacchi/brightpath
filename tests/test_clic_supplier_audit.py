@@ -5397,12 +5397,14 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
     published_codes = {
+        57: "clic-76edcb2e11304935901320b8e59dff8a",
         3993: "clic-8fdc77c71f8440999e12a398b8b9b536",
         4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
         4058: "clic-1b570f25042446a0b4ed513bd374ebee",
         4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
         4276: "clic-72bd1a0a41b948b59455ca512779a11b",
         4504: "rawclic-reviewed-0180",
+        4507: "clic-c02e87dfd96045ee9c412cf992b79ec0",
         4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
         4535: "clic-46fdb4c1893e4f2ca38dcadd33f591e5",
         4537: "clic-1db805fcd1be4336a0b3bf918858255d",
@@ -5425,7 +5427,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             for exchange, (_, _, link) in zip(exchanges, rows, strict=True)
             if alias in link.get("runtime_code_aliases", ())
         ]
-        assert len(alias_exchanges) == (1 if consumer_id == 4537 else len(rows))
+        assert len(alias_exchanges) == len(rows)
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(alias_exchanges)
         for exchange, link in alias_exchanges:
             changed_amount = {**exchange, "amount": exchange["amount"] / 2}
@@ -5450,15 +5452,6 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         # A positive calcium chloride purchase coexists with the mislabelled
         # negative calcium fluoride credit and must not inherit its block.
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
-    if consumer_id == 4507:
-        runtime = {**data[0], "code": "clic-c02e87dfd96045ee9c412cf992b79ec0"}
-        (liquor,) = reviewed_clic_exchange_blockers([runtime], source)
-        assert liquor.path == "datasets[0].exchanges[2]"
-        changed = {**exchanges[1], "amount": exchanges[1]["amount"] * 0.5}
-        assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed]}], source)
-        assert not reviewed_clic_exchange_blockers(
-            [{**runtime, "exchanges": [{**exchanges[1], "comment": "Different assay basis"}]}], source
-        )
     if consumer_id == 4428:
         runtime = {**data[0], "code": "clic-58a61ab7b83a4b5bafecdeaac9f9a715"}
         (residue,) = reviewed_clic_exchange_blockers([runtime], source)
