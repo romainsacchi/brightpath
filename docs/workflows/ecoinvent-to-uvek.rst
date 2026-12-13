@@ -31565,6 +31565,30 @@ They emit about 0.861–1.140 kg on the foreground basis, so the implied
 capture fraction would range from about 74% to 98%. None represents
 the documented regional oil supply. Picking a country to get close
 to 95% would leave the meaning of the leakage entry unresolved.
+
+Eurostat's 35% efficiency benchmark for residual fuel oil in
+electricity-only plants and the IPCC combustion factor give 0.876 kg
+of direct fossil CO₂ per net kWh at the recorded electricity demand.
+At 95% capture, that would send 0.832 kg to the capture service and
+leave 0.044 kg at the stack. The IPCC fuel-carbon range gives
+0.812–0.847 kg captured at the same efficiency. This confirms the
+order of magnitude of the archived capture amount. The benchmark
+covers a class of plants and leaves the generating fleet unspecified.
+
+A sensitivity weighting the 19 present-day countries with native
+UVEK oil plants by public 2013 oil generation gives 0.887 kg of
+direct fossil CO₂ per net kWh and 0.843 kg captured at 95%. These
+countries produced 114 TWh, about 9.5% of reported world oil
+generation in that year. The calculation represents a European
+scenario. The archived supply also includes generation outside Europe.
+Japan and Saudi Arabia together accounted for about 27% of reported
+world oil generation. The UN profiles show how different their
+fuel inputs were. Fuel oil supplied about 55% of Japan's reported
+crude oil, fuel oil and refinery gas input energy and 11% of Saudi
+Arabia's reported crude oil, gas-diesel and fuel oil input energy.
+A global helper based solely on residual fuel oil would miss these
+differences.
+
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation
@@ -31582,10 +31606,19 @@ coefficient consistent with 7.9 million tonnes per year for 30 years.
 The storage activity applies a separate project-to-dataset throughput
 ratio when calling that pipeline. Restoring the full tonne-kilometres
 without reviewing infrastructure and drilling on that basis would also
-change the allocated construction burdens. Resolve the oil host's
-carbon balance and the storage basis together before selecting a
-UVEK supplier or building a helper.
+change the allocated construction burdens. The archived storage record
+uses 0.155 tonne-kilometres per kilogram. Changing that to 0.200 with
+the existing pipeline inventory would increase both its operating
+leakage and its assigned pipeline construction by 29%. The same
+capture module also serves the lignite electricity record (48).
+A replacement must reconcile the oil host's carbon balance and the
+shared storage basis.
 `CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Eurostat, residual fuel oil efficiency and emissions factor, Annex 5 <https://ec.europa.eu/eurostat/documents/d/environment/methodological_note_quarterly_ghg#page=18>`_,
+`IPCC, residual fuel oil combustion factors, Table 2.2 <https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16>`_,
+`Our World in Data, oil generation by country <https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=generation&source=oil>`_,
+`UN Electricity Profiles 2013, Japan <https://unstats.un.org/unsd/energystats/pubs/Eprofiles/documents/2013profiles.pdf#page=119>`_,
+`UN Electricity Profiles 2013, Saudi Arabia <https://unstats.un.org/unsd/energystats/pubs/Eprofiles/documents/2013profiles.pdf#page=187>`_,
 `Wildbolz, transport assumptions and leakage, sections 4.1.2 and 4.4.1.2 <https://www.doka.ch/CCSDiplomaWildbolz07.pdf#page=44>`_,
 `CLIC oil-generation proxy, archived purchases and capture annotation <https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_,
 `CLIC capture module, energy allocation and storage notes <https://clic.psi.ch/datasets/carbon-dioxide-captured-from-lignite-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_.
