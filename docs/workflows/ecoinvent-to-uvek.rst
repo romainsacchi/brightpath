@@ -22479,6 +22479,20 @@ this evidence.
 `Tronox Namakwa atmospheric impact report, sections 2.2.2.3–2.2.2.4 <https://minedocs.com/20/Tronox-AtmosphericImpactReport-May2019.pdf#page=25>`_,
 `Gediga et al., surveyed sites and system boundary <https://link.springer.com/article/10.1007/s11367-019-01619-5>`_.
 
+The Australian radiation protection agency describes drying dams for fines
+removed from secondary separation water. It describes treatment and
+discharge of liquid effluent separately, under downstream chemical
+processing. US EPA records also distinguish settling, recycling and
+neutralisation across titanium separation plants. UVEK's off-site
+non-sulfidic tailings dataset counts land occupation and transformation
+per kilogram. It can only account for that part of a solids disposal
+model, once the mass of solids is known. The UVEK coal slurry impoundment
+includes emissions specific to coal milling rejects. The CLIC discharge
+volume alone supplies neither the solids mass nor a basis for those
+emissions.
+`ARPANSA Technical Report 165, sections 2.3.2–2.3.3 <https://www.arpansa.gov.au/sites/default/files/legacy/pubs/technicalreports/tr165.pdf#page=19>`_,
+`US EPA ore mining and dressing development document, section IX, titanium ores <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101NALC.TXT>`_.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
