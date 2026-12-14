@@ -21971,6 +21971,22 @@ production. These are different boundaries, not two interchangeable
 emission factors. A helper needs an explicit treatment boundary and
 an allocation basis for the recovered products.
 
+Two independent propylene oxidation models agree on feedstock
+demand, at 0.98–0.99 kg per kilogram of acrolein, and differ
+in utility demand and in how they account for emissions.
+Environmental Genome models 0.57 kWh of electricity and 21 MJ
+of heating steam per kilogram, before heat recovery. Its
+process balance lists waste gas and liquid flows without
+specifying the amount released after treatment. Cespi et al.
+report 1.6 kWh of electricity, 7 MJ of natural gas and 0.78 kg of
+fossil CO₂ per kilogram, with separate energy recovery credits.
+Use the two models to bracket feedstock demand. Do not combine
+their utilities and emissions. The Cespi supplement separately
+identifies infrastructure and freight quantities taken from
+ecoinvent, which are ineligible for the helper.
+`Environmental Genome, process and inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
+`Cespi et al., supporting information, Table S4 <https://www.rsc.org/suppdata/gc/c4/c4gc01497a/c4gc01497a1.pdf#page=4>`_.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
@@ -21981,10 +21997,18 @@ yield. The report gives a shared stack measurement, not emissions
 per product, and UVEK also lacks the specified nitrophenol
 precursor. Keep both links open pending a consistent production,
 purity and treatment basis.
+The Pingdingshan environmental authority also documented missing
+internal ortho-nitrophenol recovery, sodium sulfate recovery and
+assessment of ortho-aminophenol in wastewater in a separate
+8-hydroxyquinoline plant report. That report cannot fill the gaps
+in the Ningxia production balance. The next usable source needs to
+distinguish fresh precursor supply, internal recycling and
+treated waste.
 `SHIFT6m original LP:8-hydroquinoline process <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
 `Environmental Genome, acrolein inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
 `U.S. EPA, historic acrolein production releases, Table 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`_,
 `Ningxia Huayu, production capacity and stack monitoring, pages 93, 95, 102, 126 and 175 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=93>`_.
+`Pingdingshan environmental enforcement notice <https://sthjj.pds.gov.cn/contents/22459/578835.html>`_.
 
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
