@@ -8424,6 +8424,31 @@ scenario with a supported nitrogen fate.
 `Wenzhou assessment, Table 3.2-5, ammonia monitoring and distinct exhaust controls <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=90>`_,
 `European Commission, waste incineration reference, section 4.5.4.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=435>`_.
 
+The two Italian plants have different wet-scrubber discharge routes.
+SICAV's industrial furnace uses an afterburner followed by two wet
+washes. It sends the spent wash liquid off site as hazardous
+scrubber waste. Repur sends a combined scrubber and plant effluent
+to sewer. Its 2024 samples report ammoniacal nitrogen below
+0.05 mg/L. One 2023 sample reports 5.53 mg/L. If each year's
+stated concentration applied throughout the reported annual
+discharge, that would give less than 0.21 mg and about 25 mg of
+ammoniacal nitrogen per kilogram of recovered carbon, respectively.
+These are sensitivity calculations. The samples do not give
+annual average concentrations or show how much ammonia in the
+feed went to air, wastewater or another product.
+
+The Westates performance tests report total feed nitrogen below
+0.5% across three runs. They test organic destruction and selected
+stack emissions, without measuring ammonia or nitrogen oxides in
+the stack. An acid wash could bind all 2.57 mg of captured ammonia
+with a theoretical 7.4 mg of sulfuric acid and form about 10.0 mg
+of ammonium sulfate. Neither plant documents that balance for the
+lab waste. Keep the measured discharge examples separate from
+that scenario and from the carbon medium's own treatment.
+`SICAV environmental declaration, pp. 19–20 and 34 <https://sicavsrl.com/img/DA_2021.pdf#page=20>`__,
+`Repur operating report, Tables 10, 14 and 19 <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=21>`__ and
+`Westates reactivation performance tests, sections 1 and 4 and Table 3-4 <https://www.epa.gov/sites/default/files/2016-09/documents/westatespdtreportrev0.pdf>`__.
+
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
 existing lorry approval for the gloves and goggles. The native regional

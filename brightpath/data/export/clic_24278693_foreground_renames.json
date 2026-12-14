@@ -16728,7 +16728,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 8.6e-06,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The paired vapour rows assign about 6.03 mg of water and 2.57 mg of ammonia to the archived 8.6 mg. If the retained ammonia escaped unchanged it would be about 99 times the separate 0.026 mg foreground ammonia emission. Complete conversion of its nitrogen to NOx as NO2 would account for 6.94 mg, against 55–66 mg from applying the SICAV industrial furnace intensity to the separate 130.6 g media allocation. The Wenzhou operating report monitors ammonia in the handling exhaust and uses urea NOx control in the distinct furnace line. It cannot establish the fate of ammonia desorbed from this filter. Preserve the archived mass and require a supported nitrogen-treatment scenario before approving the link.",
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The paired vapour rows assign about 6.03 mg of water and 2.57 mg of ammonia to the archived 8.6 mg. If the retained ammonia escaped unchanged it would be about 99 times the separate 0.026 mg foreground ammonia emission. Complete conversion of its nitrogen to NOx as NO2 would account for 6.94 mg, against 55–66 mg from applying the SICAV industrial furnace intensity to the separate 130.6 g media allocation. The Wenzhou operating report monitors ammonia in the handling exhaust and uses urea NOx control in the distinct furnace line. It cannot establish the fate of ammonia desorbed from this filter. Repur measures ammoniacal nitrogen in the combined scrubber and process discharge to sewer. Using the reported samples as separate annual concentration scenarios gives less than 0.21 mg per kg of recovered carbon for 2024 and about 25 mg per kg for the higher 2023 sample. SICAV sends spent scrubber liquid to licensed hazardous waste treatment. These examples do not isolate nitrogen captured by the lab filter or establish its ultimate fate. Preserve the archived mass and require a supported nitrogen-treatment scenario before approving the link.",
       "links": [
         {
           "consumer_id": 4010,
@@ -16751,6 +16751,9 @@
       "evidence": [
         "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, rows 83 and 90–92, filter allocation and vapour partition)",
         "https://sicavsrl.com/img/DA_2021.pdf#page=19 (industrial furnace stack and media benchmark)",
+        "https://sicavsrl.com/img/DA_2021.pdf#page=34 (industrial furnace wash-water disposal)",
+        "https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=21 (Repur Tables 10, 14 and 19, combined effluent discharge, output and ammonia checks)",
+        "https://www.epa.gov/sites/default/files/2016-09/documents/westatespdtreportrev0.pdf (Westates feed nitrogen and limits of the stack test)",
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=90 (Wenzhou, Table 3.2-5, separate handling and furnace controls)",
         "https://zenodo.org/records/24278693 (CLIC 4010, publication 6211)",
         "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
