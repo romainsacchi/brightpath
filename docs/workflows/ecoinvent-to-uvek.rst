@@ -25042,76 +25042,36 @@ pending a suitable representation of separation and quarry placement.
 `Italian parliamentary record, Mater Gratiae slag recovery and leaching <https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=8>`_,
 `APAT, laboratory leaching test EN 12457-2, liquid-to-solid ratio <https://www.isprambiente.gov.it/contentfiles/00003700/3764-r43-2004.pdf#page=140>`_.
 
-The Taranto steel-refining inventory (4599) also sends used mineral oil
-to a generic waste market. The operator's environmental report lists
-1,362 tonnes of spent oil in 2010 under waste sent off-site for recovery.
-The Italian consortium separately reports that 88.5% of incoming oil
-in 2010 was suitable for regeneration, 11.4% for combustion, and 0.1%
-for thermal destruction. These national percentages describe incoming
-oil quality, not each plant's destination. The report nevertheless
-provides a basis to screen an Italian collection and recovery helper.
-Its 2010 collection used 15.3 litres of diesel per tonne across both
-collection stages. Regeneration used 182.1 kWh of electricity and
-170.6 m³ of natural gas per tonne processed. Figure 5 in the original
-study confirms the archived oil mass of 2 grams per tonne of
-steel, separate from the other solid wastes.
+The Taranto steel-refining inventory (4599) uses a medium-confidence
+helper for the exact used-oil exchange. It preserves the converter
+study's outgoing mass of 2 grams per tonne of steel. The operator
+reported off-site oil recovery and the 2010 consortium directory lists
+a local collector. The records do not identify the converter's receiver.
+The helper models collection and storage, then uses the national
+quantities treated in 2010. Roughly 86.1% was re-refined, 13.5% went
+to cement kilns, 0.35% went to alternative uses and 0.09% was
+destroyed. Alternative use ends at handover to downstream bituminous
+products. The modeled collection and treatment burdens are assigned
+to the outgoing oil without credits for the recovered products.
 
-A first independent screen uses the national quantities sent to
-regeneration, energy recovery and destruction, normalized over the
-oil routed that year. The 2010 proportions are 86.4%, 13.5% and
-0.1%, respectively. The tested whole-chain options give roughly
-0.44–1.21 kg CO₂e per kilogram of used oil without avoided-product
-credits, compared with 2.85 for the native Swiss waste-oil
-incinerator alone. At the archived oil mass the modeled options
-contribute at most about 0.0101% of any screened EF 3.1 score from
-the converter's Italian grid electricity alone. These are screening
-scenarios, not verified scores for the historical receiver.
-
-The 2010 consortium report records both sales of sorted oil to
-regenerators and statutory payments to those plants for treatment.
-It does not say where the converter's particular oil became a
-recyclable feedstock. That distinction determines whether the
-generator's inventory includes regeneration or stops at handover.
-The prototype also does not establish the composition or disposal
-of regeneration residues or the full releases from cement-kiln
-recovery. The audit and runtime hold this exact exchange open at the
-original signed mass until the recovery boundary is established.
-The 2010 consortium directory lists a collection concessionaire in
-Taranto. The same year's report distinguishes pickup from waste
-holders, storage at the collector and transfer to consortium
-depots. Puglia's later waste plan lists the Taranto operator for
-preparation and storage before recovery. These records establish a
-local collection option during the study period. They give no
-shipment of the converter's oil or its receiving refinery. Even
-scaling the study's oil rate to the mill's 12-million-tonne annual
-capacity gives 24 tonnes per year, under 2% of the mill's 1,362
-tonnes of used oil sent for recovery in 2010. The mill total is
-too broad to assign the converter's own destination.
+The re-refining share uses Ceccano's 2013 plant figures for electricity,
+gas, water, sewer discharge, stack emissions and solid waste. Its gas
+supply and reported CO₂ include on-site hydrogen production. The recipe
+uses native wastewater and residue treatment as proxies where receiving
+plants are unknown. The cement-kiln share includes the oil-specific
+emissions reported by ifeu and excludes general clinker production and
+emissions without an oil-specific basis. The destruction share uses
+native Swiss hazardous incineration. The mix represents a period
+scenario for this exchange, with refinery chemical inputs and the
+converter's actual treatment split still unknown.
 `COOU, 2010 collection concessionaires <https://www.conou.it/app/uploads/2015/12/EL_11_ecomondo_2010.pdf#page=2>`_,
-`COOU 2010 report, primary and secondary collection <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=19>`_ and
-`Puglia regional waste plan, Taranto waste preparation and storage <https://pugliacon.regione.puglia.it/documents/455951/545205/DEL_1908_2021.pdf/c4363c4b-5171-9d53-4800-f2ab689e2610>`_.
-
-Viscolube's Ceccano plant provides a measured Italian regeneration
-example close to the Taranto study period. For 2011–2013 it reported
-0.216–0.237 standard cubic metres of natural gas, 0.210–0.216 kWh of
-electricity and 0.465–0.504 kg of direct CO₂ per kilogram of used oil
-received. This includes on-site hydrogen production. A reconstruction
-using those site totals uses a gas supply and the reported CO₂, which
-already includes gas combustion, and has no separate purchased
-hydrogen demand. The same plant sent 5.06–7.21 litres of pretreated
-effluent to the sewer per kilogram of oil. That is a wastewater
-treatment volume, distinct from water consumption. This supports a
-representative Italian regeneration stage. It leaves the historical
-Taranto receiver and the share of refinery burdens to assign to the
-steel inventory open. The five process inventories in the IFEU report
-are anonymous, so their technology numbers cannot supply a plant label.
+`COOU 2010 report, treatment destinations <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=45>`_,
 `ILVA Environment and Safety Report, used oil sent to third parties, p. 119 <https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119>`_,
 `Renzulli et al., converter inputs and outputs, Figure 5 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g005.png>`_,
 `COOU 2011 Sustainability Report, Tables 1 and 6–8 <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf>`_,
 `COOU 2010 Sustainability Report, pricing and remuneration <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=71>`_,
-`Viscolube 2013 Sustainability Report, Ceccano operating figures <https://www.itelyum-regeneration.com/wp-content/uploads/2019/04/Viscolube_RP13_x.pdf#page=46>`_,
-`IFEU, anonymised plant inventories, section 5.6 <https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=32>`_,
-`JRC waste oil management, Annex 1 treatment and residue ranges <https://publications.jrc.ec.europa.eu/repository/handle/JRC133752>`_.
+`Viscolube 2013 Sustainability Report, Ceccano operating figures and releases, pp. 43–50 <https://www.itelyum-regeneration.com/wp-content/uploads/2019/04/Viscolube_RP13_x.pdf#page=43>`_,
+`ifeu, oil-specific cement-kiln emissions, Table 6-12 <https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=46>`_.
 
 Three generic slag-market defaults are retired, along with four already
 blocked grinding recipes that depended on them. The blast-furnace
