@@ -8304,6 +8304,27 @@ and residues.
 `European risk review, lower UK removal observations <https://webgate.ec.europa.eu/circabc-ewpp/rest/download/cf9c5639-4210-40f3-bbaf-6c603d443715#page=68>`_,
 `Rajakumari and Kanmani, Tirupur treatment electricity, Table 4 <https://nopr.niscpr.res.in/handle/123456789/1378>`_.
 
+The OECD's cotton padding defaults put 0.9–1.3 kg of bath liquid on
+each kilogram of dry fabric. At 90% bath transfer and the coat's
+recorded finishing amount, this implies 53–77 g of residual bath
+liquid per coat before equipment cleaning or dilution. This is a
+separate estimate from the total treatment intake. An experiment
+on already dyed cotton knit measured 120% pickup, within this range.
+Its 30 g/L bath corresponds to about 36 g of commercial softener
+product applied per kilogram of fabric at water-like bath density.
+The active content of that product cannot be transferred to the
+Indian mill's reported 24 g/kg softener input.
+
+Australia's assessment of an amido polyether modified silicone
+expects transfer to treatment sludge through adsorption. It reports
+no measured mill-specific removal rate or typical discharge load.
+This supports including a sludge route for that type of softener
+in a candidate helper. The finish, residue fate and heat source
+for the coat are still unverified.
+`OECD, fabric finishing emission scenario, Tables 3.4 and 3.5 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/emission-scenario-document-on-chemicals-used-in-fabric-finishing-or-fabric-coating_2c23db49/53392feb-en.pdf#page=35>`_,
+`Cotton knit softener trial, section 2.3 <https://pmc.ncbi.nlm.nih.gov/articles/PMC9103069/>`_,
+`Australian Industrial Chemicals Introduction Scheme, assessment NA/57, pp. 7 and 11 <https://www.industrialchemicals.gov.au/sites/default/files/NA57%20Public%20Report%20PDF.pdf#page=7>`_.
+
 For comparison with these independent measurements, the archived
 dyeing and finishing suppliers' combined waste and wastewater
 treatment branches each account for less than 3% of their
