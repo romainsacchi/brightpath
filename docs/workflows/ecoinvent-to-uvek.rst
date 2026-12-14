@@ -25349,9 +25349,13 @@ The archived wafer entries are 826 mm² for the die and 972 mm²
 for losses. The two rows total 1,798 mm², of which 54.1% is recorded
 as lost die area. The native logic wafer already takes 1.33 m² of bare
 wafer per square metre of fabricated output. The published UVEK
-report applies a 75% fabrication yield, and the NégaOctet method
-accounts for die losses separately. The exact yields already
-embedded in the A100 workbook's wafer module still need confirmation.
+report applies a 75% yield to wafer processing. It includes layering,
+patterning, doping and heat treatment. The published NégaOctet die
+model separately accounts for area lost at the wafer edge, material
+lost when the wafer is cut, and dies rejected during testing. Keep
+both workbook amounts and avoid applying a second die-loss factor to
+them. The public method identifies the stages, but the exact yield
+assumptions of the wafer module named in the workbook are still open.
 
 At a 300 mm equivalent area of fabricated output, the native wafer
 uses about 1,237 kWh of electricity and draws about 12.8 m³ of tap
@@ -25367,6 +25371,7 @@ technologies, and REEL's detailed quantities require licensed access.
 Keep the two mapping approvals open while checking the original yield
 and the node-specific fluorinated-gas releases and abatement.
 `UVEK ICT inventory, Table 8.1-1, logic wafer inputs <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=66>`_,
+`NégaOctet final report, section 6.1.2.3.2 and Figure 10, die losses <https://codde.fr/wp-content/uploads/2022/09/APR-PERFECTO-2019-Rapport-final-NegaOctet_vfinal_public.pdf#page=33>`_,
 `NégaOctet final report, die and loss areas in a 75-mask example <https://codde.fr/wp-content/uploads/2022/09/APR-PERFECTO-2019-Rapport-final-NegaOctet_vfinal_public.pdf#page=35>`_,
 `REEL 7 nm Taiwan wafer, installation and yield assumptions <https://reellci.com/d/node-7nm-baseline/>`_,
 `REEL methodology, section 2.6.4.9 <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=33>`_,
@@ -25385,6 +25390,18 @@ shows that similar electricity demand can coexist with different
 process emissions. A helper still needs gas-specific releases and a
 yield basis that accounts for the workbook's explicit loss row once.
 `imec, environmental footprint of logic technologies, slides 22–23 <https://www.semi.org/sites/semi.org/files/2022-11/07%20Cedric%20Rolin.pdf#page=22>`_.
+
+TSMC's 2024 sustainability report gives the 2020 product carbon
+footprint for its N7–N10 group as 3,148 kg CO₂ equivalent per wafer,
+versus 731 kg for its N16–N90 group. The totals reflect each group's
+full reported footprint and cannot identify the quantities of gases
+released by the A100 process. They are a check on using a generic
+logic wafer as a technology proxy. The gas declaration describes
+how TSMC measures the effectiveness of its abatement equipment,
+but reports the results at fab level. Neither disclosure supplies
+the gas-by-gas quantities needed to adjust the UVEK candidate.
+`TSMC 2024 sustainability report, product carbon footprint, p. 116 <https://esg.tsmc.com/en-US/file/public/2024-TSMC-Sustainability-Report-e.pdf#page=116>`_,
+`TSMC fluorinated greenhouse gas declaration <https://esg.tsmc.com/file/public/TSMC_F-GHGs_Emissions_Reduction_Declaration_e.pdf>`_.
 
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
