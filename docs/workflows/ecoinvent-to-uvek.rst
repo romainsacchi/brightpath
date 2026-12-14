@@ -9667,11 +9667,38 @@ on a pure VPO₄ basis, about 2.55 g of vanadium entering the batch
 is outside the product. The second step (1323) records 9.92 g of
 solid waste, about 5% of the combined coated phosphate and sodium
 fluoride charges. Neither calculation provides an assay or specifies
-where the residual vanadium and fluoride go. The audit and Premise
-now report the two exact treatment gaps and retain the recorded masses.
+where the residual vanadium and fluoride go. BrightPath flags the
+two treatment gaps and retains the recorded masses.
 `Zhang et al., inventory_chemical rows 63–95 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `CLIC carbon-coated vanadium phosphate inventory <https://clic.psi.ch/datasets/vanadium-phospate-production-vpo4-carbon-coated/versions/1.0.0/>`_,
 `CLIC NVPF inventory <https://clic.psi.ch/datasets/nvpf-active-material-production-for-sib-battery/versions/1.0.0/>`_.
+
+On an ideal uncoated formula basis, the NVPF batch takes 48.39 g
+of vanadium in its VPO₄ input and 27.07 g of fluorine in its
+sodium fluoride input. It retains 45.98 g of vanadium and
+25.72 g of fluorine in the stated Na₃V₂(PO₄)₂F₃ output.
+Assigning both differences to the single 9.92 g waste row would
+give about 24% vanadium and 14% fluorine by mass. These are
+conditional mass fractions. The workbook gives no coating fraction
+or separate fluorine balance for the exhaust. For the earlier
+VPO₄ step, assigning the 2.55 g of unretained vanadium to the
+23.74 g waste would give about 11% vanadium by mass.
+
+In an aqueous electrode experiment, the finished NVPF showed
+negligible vanadium dissolution after 120 hours in sodium sulfate
+solution, while a different finished sodium vanadium phosphate
+released about 30% of its vanadium. The experiment did not test
+the VPO₄ intermediate or either waste powder. A separate synthesis
+study washed soluble impurities, including sodium vanadate, from
+an oxygen-substituted fluorophosphate. These results show that
+the finished cathode's stability cannot establish the waste's
+leachability. The native dry hazardous deposit covers disposal of an
+accepted solid. It does not establish conditioning or acceptance
+for these powders. Keep both exchanges open until the residue's
+composition and handling support a treatment choice.
+`Tediashvili et al., immersion experiments and Figure 4 <https://epublications.vu.lt/object/elaba%3A184650211/184650211.pdf#page=5>`__,
+`Nguyen et al., section 2.2, tests on washing finished fluorophosphate <https://doi.org/10.1016/j.ensm.2019.04.010>`__ and
+`Doka, underground deposit model, section 10.2 <https://www.doka.ch/13_III_Landfills.pdf#page=85>`__.
 
 A Chinese crystallization process demonstrates that purified wet-process
 acid and ammonia can yield diammonium hydrogen phosphate with a reported

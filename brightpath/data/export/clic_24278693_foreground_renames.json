@@ -10731,7 +10731,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The source labels this balance residual inert waste. Its mass equals the difference between the three solid feed masses and the reported coated phosphate, water vapour, ammonia and carbon monoxide. Under the stated 95% yield and a pure vanadium phosphate basis, about 2.55 grams of vanadium per recorded batch are outside the product. The worksheet gives no residue assay, leachability or disposal route. Preserve the recorded mass and verify the vanadium-bearing residue and its treatment before selecting a landfill.",
+      "basis": "The source labels this balance residual inert waste. Its mass equals the difference between the three solid feed masses and the reported coated phosphate, water vapour, ammonia and carbon monoxide. Under the stated 95% yield and a pure vanadium phosphate basis, about 2.55 grams of vanadium per recorded batch are outside the product. Putting all 2.55 g of vanadium outside the product in the recorded solid waste would give about 11% vanadium by mass on the pure VPO4 basis. The worksheet gives no residue assay, leachability or disposal route. The published immersion tests for finished sodium cathode materials do not describe this VPO4 precursor waste. Preserve the recorded mass and verify the vanadium-bearing residue and its treatment before selecting a landfill.",
       "links": [
         {
           "consumer_id": 1410,
@@ -10755,6 +10755,7 @@
         }
       ],
       "evidence": [
+        "https://epublications.vu.lt/object/elaba%3A184650211/184650211.pdf#page=5 (Tediashvili et al., Figure 4, finished electrode materials only)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 63–80)",
         "https://clic.psi.ch/datasets/vanadium-phospate-production-vpo4-carbon-coated/versions/1.0.0/ (exact publication 1410)"
       ]
@@ -10767,7 +10768,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The source calls this solid waste. Its amount is exactly the combined coated phosphate and sodium fluoride feed minus the cathode output, corresponding to the assumed 5% yield loss. This mass balance does not identify a residue assay. The retained solids can contain vanadium or fluoride, and the separate cooling-water input and discharge do not explain their fate. Preserve the recorded waste mass and establish the residue and receiving treatment before applying a municipal waste proxy.",
+      "basis": "The source calls this solid waste. Its amount is exactly the combined coated phosphate and sodium fluoride feed minus the cathode output, corresponding to the assumed 5% yield loss. With ideal uncoated formulas, the recorded input and output leave 2.42 g of vanadium and 1.35 g of fluorine outside the product per batch. Assigning them to the 9.92 g solid gives about 24% vanadium and 14% fluorine. This mass balance does not identify a residue assay or any transfer to the exhaust. The finished cathode has low vanadium dissolution in one electrode test, while a related synthesis study washes out soluble sodium vanadate impurity. Neither result establishes waste leachability. The retained solids can contain vanadium or fluoride, and the separate cooling-water input and discharge do not explain their fate. Preserve the recorded waste mass and establish the residue and receiving treatment before applying a municipal waste proxy.",
       "links": [
         {
           "consumer_id": 1323,
@@ -10791,6 +10792,7 @@
         }
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.ensm.2019.04.010 (Nguyen et al., section 2.2, impurity removed during water washing)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 84–95)",
         "https://clic.psi.ch/datasets/nvpf-active-material-production-for-sib-battery/versions/1.0.0/ (exact publication 1323)"
       ]
