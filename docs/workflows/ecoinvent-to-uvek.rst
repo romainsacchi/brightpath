@@ -31364,6 +31364,31 @@ of the shared source or production step.
 `South African government, 2007 inspection findings by site <https://www.gov.za/news/environmental-affairs-and-tourism-highveld-steel-environmental-compliance-inspection-04-oct>`_,
 `Blume et al., supporting workbook, Table S2-3 rows 34 and 39 <https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx>`_.
 
+The 2011–2013 Highveld reports allow a separate check on the
+off-site route. The works produced 620,000–660,000 tonnes of hot
+metal per year and sent 299–570 tonnes per year of all hazardous
+industrial solids to external landfill. Applying the CLIC cast-iron
+dust rate to total hot-metal output would imply about 4,500–4,800
+tonnes of dust per year. Even if the entire reported external stream
+were this dust, it would cover only 7–12% of that scenario. This
+assumes the CLIC rate applies to all hot metal in those years. It
+does not establish the actual dust quantity or exclude off-site
+landfill for a smaller batch. The annual reports also document
+on-site disposal and recovery without identifying the receiving
+facility for this dust.
+
+The South African regulator links captured dust from charging the
+shaking ladle and basic oxygen furnaces to a shared bag filter, based
+on Highveld's response to the 2007 inspection. This establishes a
+possible collection point for the ladle dust. It does not show the
+disposal route or whether the two CLIC amounts represent distinct
+streams. A combined approval for both links would need that
+distinction and a compatible receiving inventory.
+`Highveld 2011 report, production and steelworks waste tables <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20And%20Vanadium%202011%20Integrated%20Annual%20Report%202012-04-16.pdf#page=166>`_,
+`Highveld 2012 report, production and steelworks waste tables <https://www.evrazhighveld.co.za/annual_reports/EHSV%20Annual%20Report%202012.pdf#page=96>`_,
+`Highveld 2013 report, production and steelworks waste tables <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_,
+`South African compliance report 2008–2009, section 7.1.2 <https://cer.org.za/wp-content/uploads/2010/05/NECER-2008-9.pdf#page=25>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
