@@ -25017,6 +25017,22 @@ network intake displaces useful heat from heavy fuel oil at the
 same delivery point. The native inventory uses a 1 MW furnace.
 Actual steam dispatch, boiler scale and performance still need
 review before that scenario can be used as a mapping.
+
+The 2018 operating charts put peak district heat at about 15 MW
+and peak oil-boiler output at about 60–63 tonnes of steam per hour.
+Against the 80-tonne combined rating, operating at the plotted
+oil peak leaves about 17–20 tonnes per hour of nominal steam
+capacity. At the reported 40 bar and 400 °C, with an illustrative
+100 °C condensate return, that corresponds to roughly 13–16 MW
+before heat exchanger losses. The available margin is of the same
+order as the peak district demand. Reading the duration curve at
+its plotted resolution, less than 0.1 GWh of 2018 district demand
+exceeds even a 12 MW heat threshold. That helps bound a scenario
+with both boilers available. The charts do not align steam duties
+with the district demand hour by hour or establish unit availability,
+so the check does not validate annual oil displacement.
+`Luleå heat storage assessment, Figures 9 and 14 <https://www.diva-portal.org/smash/get/diva2%3A1441324/FULLTEXT01.pdf#page=18>`_,
+`IAPWS steam table, 40 bar <https://simupipe.com/tools/steam-tables/40-bar>`_,
 `Johansson, Rönnskär operating study, sections 2.3.5–2.5 <https://www.diva-portal.org/smash/get/diva2%3A550486/FULLTEXT01.pdf#page=19>`_,
 `Swedish district-heating survey, historic residual heat supply <https://www.energiforetagen.se/globalassets/medlemsportalen-oppet/tpa-dokument-varmemarknad-fjarrvarme-sakomraden/ekonomiska-konsekvenser-av-tpa-utredningens-forslag.pdf#page=69>`_,
 `Sanjuan-Delmás et al., smelter allocation, SM-C rows 25–27 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
