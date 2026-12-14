@@ -16266,6 +16266,37 @@ The ready-made treatment datasets therefore leave a material process
 gap for the cassava share. The archive check still finds the exact
 1.17 g starch purchase per kilogram of iron concentrate unresolved.
 
+Ferreira's mine data cover July 2009 to June 2010. A 2003 survey found
+open lagoons at 63 of 73 Brazilian cassava-processing plants. The
+survey supports a historical open-lagoon scenario, without weighting
+the results by plant output or identifying Samarco's supplier. In a
+read-only EF 3.1 check, the UVEK supplies for field diesel, two
+fertilizers, root delivery, Brazilian grid power and drying heat
+contribute 0.23 kg CO₂-equivalent per kilogram of cassava starch.
+The estimated lagoon methane adds 0.71–1.16 kg. Adding native maize
+starch in the recorded blend gives a partial score of 1.27–1.45 g
+CO₂-equivalent per kilogram of iron concentrate. This check excludes
+field releases, other treatment flows, the starch plant and packaging,
+and delivery of the finished starch. It uses the Swiss wood-chip
+furnace as a proxy for useful drying heat.
+
+The product form also affects the treatment boundary. Samarco's 2007
+trial distinguished whole cassava flour from a laboratory blend
+containing bran from starch extraction. The company tested pure flour
+in production, with starch gelatinization at the mine. A 2021 safety
+sheet from Lótus addressed to Samarco identifies a mining-grade
+cassava flour. The Lótus site also makes extracted starch and sends
+treated process water to the Jacú stream. The sampled mill wastewater
+was taken upstream of treatment and cannot establish the site's final
+releases. The newer records do not identify which form was purchased
+in 2009–2010. A wet-extraction helper should not be assigned to the
+historical purchase solely on the basis of data for extracted starch.
+`Ferreira thesis, study period and inventory Table 4.7 <https://drive.google.com/file/d/0B3uu1pbDiPLpb0Fmc2VYZmM4N3M/view>`_,
+`Global Methane Initiative, historical plant survey <https://globalmethane.org/documents/ag_brazil_res_assessment.pdf#page=40>`_,
+`Mapa et al., Samarco flotation trials, section 2 <https://abmproceedings.com.br/ptbr/article/download-pdf/utilizao-do-amido-de-mandioca-na-flotao-da-samarco-minerao-sa#page=5>`_,
+`Lótus mining-grade flour safety sheet, sections 1–2 <https://pt.scribd.com/document/945156879/AMIDO-FISPQ-LOTUS-04nov21>`_,
+`Botelho, Lótus sampling and discharge point, sections 3.2 and 4.1 <https://repositorio.utfpr.edu.br/jspui/bitstream/1/4077/1/LD_PPGEA_M_Botelho%2C%20Andr%C3%A9%20Campos%20Colares_2019.pdf#page=49>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
