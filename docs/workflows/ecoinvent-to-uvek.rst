@@ -32621,6 +32621,41 @@ balance and the corresponding graphitization energy.
 `Vénissieux inspection, findings 2–4 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=6>`_,
 `Vénissieux environmental assessment opinion, pp. 7 and 17 <https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250526-ap1866-icpe-extensionindustriegraphite-venissieux-delibere.pdf#page=17>`_.
 
+The Oceania electrolysis inventory (4337) buys 2.634 g of new cathode
+carbon per kilogram of liquid aluminium. The Australian market offers
+blocks with a blend of 70% electrically calcined anthracite and 30%
+graphite in the aggregate, alongside other grades. Tomago's operating
+history documents the introduction of graphitized blocks from 1996.
+Its AP22 lining uses graphitized blocks, and the later AP24 upgrade
+builds on AP22. A historical New Zealand customs notice lists pre-baked
+carbon and semi-graphitic cathode blocks in separate tariff entries
+for the Tiwai Point operator. These sources establish more than one
+possible route for the region.
+They leave the survey year's regional purchase shares unknown.
+`Graphite Australia, cathode block grades <https://graphite-australia.com/cathode-blocks/>`_,
+`Tomago conversion study, Figure 2 and section 3.1 <https://books-library.net/files/books-library.net-12172200Ju4D1.pdf#page=2>`_,
+`Rio Tinto AP Technology, Tomago upgrades <https://www.ap-technology.com/wp-content/uploads/2019/03/AP_newsletter_2016.pdf#page=4>`_,
+`New Zealand customs gazette, 24 November 1987, p. 5305 <https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1987/1987%20ISSUE%20207.pdf#page=5>`_.
+
+Elkem's Shizuishan plant provides a screening estimate for the electrical
+calcination stage of the semi-graphitic route. Treating the 30,000 tonnes
+of capacity as gross calcined output gives 1.19 kg of raw anthracite per
+kilogram of calcined material, consistent with the 84% industry yield
+benchmark. Counting the 23,940 tonnes used internally for paste on top
+of the stated capacity would exceed the reported fresh feed. Assigning
+all reported electricity for both lines to calcining gives 1.33 kWh per
+kilogram at design output. Use that as a screening upper estimate on
+the stated basis. The four furnace dust outlets and two treated exhaust
+outlets together give 0.61 g of particulates per kilogram on that same
+basis. The two exhaust outlets give 0.32 g of sulfur dioxide and 0.46 g
+of nitrogen oxides. These estimates cover the calciner outlets and use
+the report's annualized releases. The calciner figures do not cover the
+finished block's mixing, baking, machining or graphitization. The
+Oceania purchase stays open until the finished-block model covers the
+grades that matter for the survey supply.
+`Elkem acceptance report, Tables 3-2 to 3-5 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_,
+`China aluminium cleaner production indicators, Table 10 <https://shj.chengde.gov.cn/module/download/downfile.jsp?classid=0&filename=1a2053a38d644768b6c0914a91f3429b.pdf#page=26>`_.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
