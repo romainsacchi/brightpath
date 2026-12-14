@@ -25136,12 +25136,10 @@ The industrial bone-glue process described by China's environment
 ministry extracts bone oil, recovers the collagen and dries the glue.
 Its bone residue can go to a separate bone-meal line. The process
 diagram distinguishes the wastewater from washing and extraction and
-the condensate from evaporation. A permitted commercial site also
-handles bone char, but its published operating summary does not pair
-actual glue output with utilities. Neither the bone-char quantity nor
-a food-grade gelatin energy figure is a defensible substitute for that
-balance. A shared helper needs an industrial-grade glue yield and
-utility and waste data with a consistent basis for the coproducts.
+the condensate from evaporation. The Feicheng plant stopped producing
+glue in 2014. Its inspection reports bone-char production after the
+glue line was abandoned. A shared helper needs utility and waste data
+on the same basis as the glue yield and coproducts.
 
 An industrial bone-glue disclosure gives a conventional yield of
 15–18% from fresh bones, with a similar mass of recovered fat and a
@@ -25161,12 +25159,20 @@ of glue. The same table gives 0.11 for bovine Category 3 slaughter
 by-products. That ratio gives 0.61–0.73 kg of live-weight burden per
 kilogram of glue at the same yield. The Rönnskär study does not
 identify the species or feed category.
-China's animal-glue manual estimates other glue effluent from the
-acid-treated hide gelatin process. Its default gives 520 kg
-of wastewater and 0.872 kg of chemical oxygen demand before treatment
-per kilogram of glue. Those figures support a generic comparison.
-They cannot establish the load from washing and extracting fresh bones.
+China's industry survey reports 200 litres of wastewater per kilogram
+of industrial bone glue at a Yunnan plant. Its measured concentrations
+correspond to 0.60–0.80 kg of chemical oxygen demand (COD) before
+treatment and 0.012–0.020 kg discharged to the river per kilogram of
+glue. The treatment uses settling, biological treatment, coagulation and
+filtration. At the same volume the native UVEK class 3 sewage model
+starts with 0.031 kg of COD and releases 0.0060 kg to surface water.
+Use the industrial measurements to check a candidate treatment model.
+The survey also reports final ammonia nitrogen of 2–6 g per kilogram
+of glue, but gives no plant-level power, chemicals or sludge balance
+for the treatment. The separate 520-litre benchmark based on acid-treated
+hide gelatin covers a different production route.
 `European Commission, Product Environmental Footprint method, Annex I Table 17 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230#page=96>`_,
+`China Ministry of Ecology and Environment, wastewater survey, Table 5 plant 5 <https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=18>`_,
 `China Ministry of Ecology and Environment, animal glue industry factor manual 2667, pp. 17 and 19 <https://www.mee.gov.cn/uplodfile/2667%E5%8A%A8%E7%89%A9%E8%83%B6%E5%88%B6%E9%80%A0%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=19>`_.
 
 European plant data give a process comparison. The Rousselot plant at
@@ -25189,12 +25195,25 @@ moisture basis. BrightPath flags each of the six bone-glue purchases
 on its original allocated mass.
 `Sanjuan-Delmás et al., Rönnskär original inventory, SM-B row 64 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `China Ministry of Ecology and Environment, industrial bone glue, Figures 9 and 11 <https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11>`_,
-`Tai'an Ecology and Environment Bureau, Feicheng bone-glue plant, record 15 <https://sthjj.taian.gov.cn/art/2021/2/4/art_168358_10285775.html>`_,
+`Tai'an Ecology and Environment Bureau, Feicheng plant inspection, p. 11 <https://www.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=0d6d641735714404bc60fd5372e11414.pdf#page=11>`_,
 `Armour, industrial bone-glue yields and coproducts, US2881158 <https://patentimages.storage.googleapis.com/86/52/db/4a1600680581b9/US2881158.pdf#page=1>`_,
 `Statistics Canada, bones purchased by adhesive manufacturers, Table 125 <https://publications.gc.ca/collections/collection_2018/statcan/46-D-25/CS46-D-25-1938-eng.pdf#page=97>`_,
 `European Commission, gelatine plant data, Figures 4.59, 4.61 and 4.63 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=429>`_,
 `Rousselot plant inspection, bone reception and acid treatment <https://georisques.gouv.fr/webappReport/ws/installations/inspection/dHAb64ewxWvn8zmv0sy3jwpNJ0n4t03J#page=7>`_,
 `Gelita, Memmingen ossein plant description <https://www.gelita.com/index.php/de/karriere/standorte/werk-memmingen>`_.
+
+The Sonac Vuren case identifies copper electrolysis as a technical use
+for proteins from food-grade pig bones. The process separates collagen
+extraction from the earlier degreasing line, which also sells fat,
+meal and concentrated cooking liquor. A European proxy can therefore
+consider a pig-bone route. The EU default for food-grade pig bones is
+0.04 kg of live-weight burden per kilogram of bones, compared with
+0.12 for cattle. This changes the upstream burden before applying the
+different farm inventories. The Sonac documents give no glue-grade
+output, species mix for Rönnskär or allocation among the plant's
+co-products. The cooking liquor is identified separately as animal feed.
+`EFPRA case study, Sonac Vuren, Figures 1 and 2 <https://efpra.eu/wp-content/uploads/2025/05/CASE_STUDY_15_25.pdf#page=2>`_,
+`European Commission, allocation defaults for cattle and pigs, Tables 17–18 <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=77>`_.
 
 The UVEK 2025 catalog also lacks a bovine live-weight supplier that
 could carry the upstream bone burden. A Swedish beef climate benchmark

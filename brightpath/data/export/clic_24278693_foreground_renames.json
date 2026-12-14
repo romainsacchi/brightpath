@@ -8774,7 +8774,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The Rönnskär source inventory identifies bone glue, while the published inventory uses a generic organic chemical. Keep the recorded adhesive mass. A collagen-based adhesive requires a consistent inventory for bone sourcing, glue extraction, coproduct allocation and wastewater treatment. The existing generic chemical basket does not represent it.",
+      "basis": "The Rönnskär source inventory identifies bone glue, while the published inventory uses a generic organic chemical. Keep the recorded adhesive mass. The Chinese industry survey reports 200 litres of wastewater per kilogram of industrial bone glue at a Yunnan plant. Its measurements imply 0.60–0.80 kg of chemical oxygen demand before treatment and 0.012–0.020 kg discharged to river water per kilogram of glue. The UVEK class 3 municipal treatment assumes a much lower influent load. The survey does not give the industrial treatment's power, chemicals or sludge balance. The conversion still requires compatible bone sourcing, glue extraction, coproduct allocation and wastewater treatment.",
       "links": [
         {
           "consumer_id": 4505,
@@ -8907,6 +8907,7 @@
         "https://doi.org/10.1007/s11367-021-02018-5 (original Rönnskär inventory, SM-B row 64)",
         "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 79)",
         "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11 (industrial bone glue process)",
+        "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=18 (Table 5, industrial bone glue plant 5, wastewater volume and treatment measurements)",
         "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)"
       ]
     },
