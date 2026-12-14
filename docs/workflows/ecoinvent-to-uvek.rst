@@ -41991,6 +41991,23 @@ foreground indicator. These comparisons used the native landfill before
 the helper correction and omit direct foreground emissions. The EAF
 dust treatment remains a separate blocker.
 
+The Mapochs balance places that dust in the oxygen-converter step,
+where it lists electric-arc-furnace dust as the proxy. The public
+landfill documentation also uses EAF dust as a proxy for converter
+dust because of incomplete composition data. Two European samples
+of collected converter dust contain 100–200 mg of total chromium
+per kilogram dry. If the 0.232 g Mapochs demand had either sample's
+composition, it would contain about 0.023–0.046 mg of total
+chromium. At the same waste demand the native EAF landfill assigns
+about 0.23 mg to chromium VI releases alone. This illustrates the
+importance of the waste composition for that proxy. The European
+samples cannot establish the Highveld dust composition or its
+release rates. The possible treatment still needs evidence for the
+converter dust collected at Highveld and where it went.
+`Blume et al., Table S2-3 rows 17 and 34–39 <https://link.springer.com/article/10.1111/jiec.13328>`_,
+`Doka, treatment of converter dust, section 4.20.3 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=55>`_,
+`Steelmaking dust characterisation, Table 1, samples 2 and 8 <https://www.academia.edu/130398902/Characterisation_and_Pre_Treatment_of_Steelmaking_Dusts_in_Order_to_Recover_Valuable_Products>`_.
+
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
 release change report renames it to light soda ash without an amount
