@@ -27576,6 +27576,24 @@ evidence that the 52.6-litre CLIC quantity represents either the
 treatment inlet or the residual volume.
 `China Shenhua, 2020 ESG report, wastewater and mine-water reuse <https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0328/2021032800237.pdf#page=68>`_.
 
+All ten fuel, wastewater and emission amounts in the workbook's coal
+block reduce to rounded values over the same denominator, 59,471. The
+wastewater numerator is 3.127 in that reconstruction. This identifies a
+pattern to look for in the source table. The workbook gives neither the
+original units of those totals nor a description of the wastewater.
+
+Gu et al. distinguish shaft-water inflow, shaft-water reuse, and
+discharge from washing and gangue flushing. Adding shaft water left
+after reuse to the latter discharge gives 588–2,088 litres per tonne
+across the five regional groups in Table 1. The study's national
+estimate is 880 litres per tonne, about 17 times the archived quantity.
+This comparison concerns combined discharge. The CLIC quantity could
+cover a narrower flow or a different production basis. A treatment
+mapping needs the water stream, the point where it was measured, and
+the receiving operation. The archived quantity stays at 52.6 litres
+per tonne.
+`Gu et al., section 3.1 and Table 1 <https://www.sciencedirect.com/science/article/pii/S187661021735912X/pdf#page=4>`_.
+
 The workbook's fossil carbon dioxide emission is about 15.6 g per
 kg of coal produced. Burning the recorded coal purchase alone as
 typical bituminous coal would release about 30.7 g per kg of output,
