@@ -35648,6 +35648,28 @@ and receiving operations can be reconciled.
 `Brazil Steel Institute, 2020 sustainability report, coproduct and residue tables <https://www.acobrasil.org.br/site/wp-content/uploads/2021/09/2020_relatorio-de-sustentabilidade.pdf#page=37>`_,
 `POSCO, 2017 environmental performance and recycling of byproducts <https://www.posco.co.kr/homepage/docs/eng6/jsp/dn/irinfo/posco_report_2017.pdf#page=73>`_.
 
+A Korean construction-sector study gives a national comparison for
+2015. It reports 16.11 million tonnes of ironmaking slag and 10.95
+million tonnes of steelmaking slag. Against Worldsteel's 68.7 million
+tonnes of crude steel, these are about 235 and 159 kg per tonne,
+respectively. The steelmaking figure covers converter and electric
+furnaces together. The two totals also leave the workbook's 261 kg
+per tonne unidentified.
+
+The Korea Iron and Steel Association reports high recovery of steel
+and iron slags in 2019, with different handling for each. Steelmaking
+slag normally passes through crushing, magnetic separation, grading
+and ageing. Granulated ironmaking slag follows a cooling and
+dewatering route. The association gives use shares for recovered
+material. Those shares cannot identify the furnace or the share of
+outgoing waste in the CLIC exchange. Using the existing converter
+slag helper would also carry over its global stockpile and landfill
+shares. Both archived exchanges need a confirmed slag type and
+receiving boundary before that approval can be extended.
+`Korean aggregate supply study, Table 3.16 <https://www.codil.or.kr/filebank/original/RK/OTKCRK230620/OTKCRK230620.pdf#page=88>`_,
+`Worldsteel, crude steel output, 2015–2017 <https://worldsteel.org/wp-content/uploads/2018-World-Steel-in-Figures.pdf#page=6>`_,
+`Korea Iron and Steel Association, slag processing and 2019 end uses <https://steelpr.kosa.or.kr/promote/future/future01_02.jsp>`_.
+
 The joint vanadium and steel inventory (1406) reports 104.9 g of
 outgoing converter slag per reference unit and explicitly allows for
 14% internal process recovery. The cited Worldsteel survey reports
