@@ -27642,6 +27642,41 @@ the assumptions for thermal versus plasma gas treatment.
 `CODDE Microelectronics, configuration and etching example <https://codde.fr/en/our-brands/codde-microelectronics>`_,
 `REEL methodology, Table 6.1, wafer fabrication inventory gaps <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=92>`_.
 
+The labelled species in imec's 2023 Figure 6 can be converted from
+CO₂-equivalent to physical flows using its stated IPCC AR6 factors.
+For a 300 mm 7 nm EUV wafer, six labels account for 63.7 of the
+65.7 kg CO₂-equivalent from direct greenhouse-gas releases. They
+imply about 3.36 g of CF₄, 0.54 g of C₂F₆, 0.43 g of SF₆, 0.39 g of
+NF₃, 17.95 g of N₂O and 10 kg of CO₂. These are estimates from a
+model with combustion abatement and 56 masks, including 10 EUV masks.
+The CLIC workbook uses a 75-mask scenario without that split.
+The two smaller contributions,
+CHF₃ and C₄F₈, account for the remaining 2.0 kg CO₂-equivalent within
+chart rounding. The chart leaves their individual quantities unlabeled.
+
+BrightPath's target biosphere has identities for all six reconstructed
+flows. Recharacterising those flows with EF 3.1 and scaling to the
+two archived areas gives 1.63 kg CO₂-equivalent per GPU. The labelled
+species for the modelled conventional N7 route give 2.20 kg, and
+the native logic wafer's direct flows give 2.67 kg over the same area.
+These comparisons cover direct emissions before any additional yield
+adjustment. They do not include the grid, gas production, other
+chemicals or treatment.
+
+The same EUV model gives 4.91 m³ of tap water per wafer for making
+about 3.07 m³ of ultrapure water at its stated recovery. The native
+logic inventory sends about 6.82 m³ of effluent and 29 kg of inorganic
+residue to treatment per wafer-equivalent. Its effluent covers more than
+the advanced model's ultrapure-water demand. The Fab 15 audit describes
+on-site treatment followed by treatment at the science park, and gives
+inlet limits for fluoride, ammonia and other pollutants. Those limits
+do not give per-wafer wastewater volumes or emissions to the river.
+The two A100 rows still require a supported chemical supply and a
+consistent water and residue balance before a helper can be approved.
+`Garcia Bardon et al., Figures 4 and 6 <https://iedm23.mapyourshow.com/mys_shared/iedm23/handouts/28-1_Wed_13242.pdf#page=3>`_,
+`IPCC AR6 WGI, supplementary greenhouse gas factors <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_,
+`Alliance for Water Stewardship, Fab 15 audit, sections 1.1 and 1.3 <https://a4ws.org/wp-content/uploads/2024/09/AWS-G-000005-TSMC-Taichung-Certification-Report-2024.pdf#page=8>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
