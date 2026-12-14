@@ -13750,7 +13750,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment.",
       "links": [
         {
           "consumer_id": 3862,
@@ -13786,7 +13786,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment.",
       "links": [
         {
           "consumer_id": 3863,

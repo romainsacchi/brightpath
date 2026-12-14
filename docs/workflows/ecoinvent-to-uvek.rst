@@ -14337,6 +14337,30 @@ recovered product can be modeled together.
 `Kuipers et al., Supplement S2, sections S2.5, S2.6 and S2.9 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
 `BAT4EVER original copper workbook, 0.Cu <https://zenodo.org/records/12724733>`_.
 
+The two labels cannot both describe pure compounds if the published
+acid-plant table is taken as a closed sulfur balance. Treating its
+0.324 kg first inlet as pure H₂SO₄ and its 0.676 kg second inlet as
+pure SO₂ gives about 444 g of sulfur per kilogram of acid output.
+One kilogram of 98–100% acid and the reported stack release account
+for only 335–342 g. With pure acid at the first inlet and no other
+sulfur outlet, the second inlet would have to be about 68–70% SO₂
+by mass. That is a sensitivity to the assumed inlet basis, rather
+than a measured gas concentration. The missing balance could also
+include other sulfur outlets. Neither exchange establishes the
+inlet composition by itself.
+
+Chilean government data give smelter-wide sulfur capture of
+83.5–95.7% for seven facilities in 2010. A later Caletones report
+gives 96.33% capture for the complete smelter and separately checks
+hourly SO₂ concentrations at its acid plant stacks. Those values use
+different boundaries from the Kuipers acid plant balance. They do
+not give the sulfur content of either archived gas inlet. A shared
+treatment model needs an inlet sulfur basis and the fate of sulfur
+outside the saleable acid and reported stack flow.
+`Kuipers et al., Supplement S2, rows 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`__,
+`Chilean environment ministry, historical smelter capture table <https://planesynormas.mma.gob.cl/archivos/2014/proyectos/Folio_N__537-561.pdf#page=1>`_,
+`Caletones regulatory monitoring report, summary table <https://snifa.sma.gob.cl/General/Descargar/1104383475#page=3>`_.
+
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
 conversion preserves the combined nitrogen mass across the five regional
