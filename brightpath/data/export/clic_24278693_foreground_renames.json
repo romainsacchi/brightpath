@@ -8022,6 +8022,65 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Bai et al. Table S1 records this mining input as a count of non-electric detonators. The nickel workbooks represent the same quantity as generic inorganic chemical in kilograms using an unsupported one-gram-per-item conversion. The separate bulk explosive and initiation-tube rows already represent other supplies. Verify the original unit and use a supplier for the counted item before converting this exchange. Keep each published amount for review and keep the later aggregate refining chemicals on their separate approved mapping.",
+      "links": [
+        {
+          "consumer_id": 4721,
+          "consumer_publication": 6922,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0001327229390027748,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 1; previous merged Inventory row 9664. Contribution per 1 kg nickel, class 1: original amount 5.797e-05 x existing route multiplier 2.289510764236239 = 0.00013272293900277478. Source pedigree retained.\nB06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 11; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 114. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 11; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 114. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-6552d3ca2e71484eb32f6ba40fa67bb0"
+          ]
+        },
+        {
+          "consumer_id": 4722,
+          "consumer_publication": 6923,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.000101187871635911,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 1; previous merged Inventory row 9829. Contribution per 1 kg nickel, class 1: original amount 5.797e-05 x existing route multiplier 1.745521332342781 = 0.00010118787163591101. Source pedigree retained.\nB06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 11; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 113. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 11; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 113. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Bai et al., Table S1, mining and beneficiation inputs)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, row 11)",
+        "https://zenodo.org/records/24278693 (CLIC records 4721 and 4722, activity row 1)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfuric acid",
         "sulfuric acid",
         "RoW",

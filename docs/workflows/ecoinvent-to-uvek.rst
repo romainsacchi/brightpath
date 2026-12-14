@@ -14308,10 +14308,11 @@ is not a combined reagent purchase. Its position and numerical
 scaling in both workbooks trace to the 57.97 non-electric detonators
 per tonne of matte in Bai et al. Table S1. The workbook records
 0.00005797 kg per kg of matte, which implies 1 gram per detonator;
-the study reports a count and provides no mass conversion. Keep
-the two mining exchanges blocked as a foreground unit and material
-question. The later generic inorganic inputs belong to refining
-and are not identified by this comparison.
+the study reports a count and provides no mass conversion. BrightPath
+flags the two exact mining exchanges in the audit and during conversion
+under either activity code. A correction needs the count basis and a
+supplier for the counted item. The separate bulk explosive and
+initiation-tube rows already account for other mining supplies.
 `Bai et al., supporting information, Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6 and PR7, row 11 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
