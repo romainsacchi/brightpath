@@ -30482,6 +30482,29 @@ a recovery or disposal service to the full 30.4 kg.
 `Hyundai Steel 2021 Factbook, by-product totals and sulfur oxide intensities <https://esg.hyundai-steel.com/pdf_file/2021_HyundaiSteel_eng_Factbook.pdf#page=22>`_,
 `POSCO 2009 Sustainability Report, resource usage and plant-specific recovery <https://www.posco.com/homepage/docs/eng6/jsp/dn/irinfo/2009_SR_eng.pdf#page=35>`_.
 
+A survey of the Pohang steel industrial complex reports separate
+destinations for wastewater-treatment sludge and process sludge.
+It records 98.3% recycling for inorganic wastewater sludge and
+97.6% for inorganic process sludge. The remaining quantities in
+those categories went to landfill. All 67.5 tonnes per day of
+organic wastewater sludge in the same survey went to incineration.
+These are industrial-park totals. They show why a high overall
+recycling rate cannot establish the destination of a single
+unidentified sludge.
+
+The Korean mass of 30.4 kg per tonne of steel is also near the
+upper end of a published 3.7–31 kg range for solids from converter
+gas cleaning. The range includes dry dust and wet sludge from
+different plants. The German exchange of 8.81 kg per tonne also
+falls within that range. Neither amount identifies the residue,
+the moisture basis or the destination. The approved Shandong
+helper represents receipt inside a specific integrated site and
+cannot supply dewatering, recovery or final disposal for either
+of these exchanges.
+`Park et al., Pohang industrial by-products survey, Table 5 <https://koreascience.or.kr/article/JAKO201512053817267.pdf#page=6>`_,
+`Ma, converter gas-cleaning residue rates <https://doi.org/10.1016/j.jclepro.2015.07.009>`_,
+`European Commission iron and steel inventory, Tables 7.8 and 7.15 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf#page=406>`_.
+
 Rizhao Steel reports changing how it handled
 zinc-bearing dusts and sludges as their composition changed from
 2010 to 2018. The regional examples include direct recycling through
