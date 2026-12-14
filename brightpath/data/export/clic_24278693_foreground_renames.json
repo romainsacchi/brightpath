@@ -16531,7 +16531,7 @@
       ],
       "archived_amount": -0.00511120780116068,
       "archived_amount_sign": -1,
-      "basis": "The 2019 North American survey records this scrubber sludge separately as solid waste for landfilling. The archived hazardous incineration link does not represent that service. EPA reports 80% calcium fluoride for historic scrubber solids sent to the Columbia Falls pond. That is about 0.389 kg of contained fluorine per kilogram on the reported composition basis. The public composition behind the native silicon wafer residual-landfill proxy has about 0.041 kg of fluorine per kilogram of its mixed waste. That native inventory also assigns cement, collection transport and release of nearly the entire fluoride content to water over its modeled timescales. The historical US pond cannot establish either the regional survey's cake moisture or a release factor for a contemporary lined recipient. A Canadian contractor documents a separate case of lagoon-sludge dewatering with water returned to the plant, but does not identify where the solids are disposed. Retain the archived sludge mass and the separate spent lining and waste alumina. Confirm the receiving landfill, moisture and fluorine basis and the fate of leachate before reusing landfill infrastructure.",
+      "basis": "The 2019 North American survey records this scrubber sludge separately as solid waste for landfilling. The archived hazardous incineration link does not represent that service. EPA reports 80% calcium fluoride for historic scrubber solids sent to the Columbia Falls pond. That is about 0.389 kg of contained fluorine per kilogram on the reported composition basis. The public composition behind the native silicon wafer residual-landfill proxy has about 0.041 kg of fluorine per kilogram of its mixed waste. That native inventory also assigns cement, collection transport and release of nearly the entire fluoride content to water over its modeled timescales. The historical US pond cannot establish either the regional survey's cake moisture or a release factor for a contemporary lined recipient. A Canadian contractor documents a separate case of lagoon-sludge dewatering with water returned to the plant, but does not identify where the solids are disposed. Retain the archived sludge mass and the separate spent lining and waste alumina. Confirm the receiving landfill, moisture and fluorine basis and the fate of leachate before reusing landfill infrastructure. The historical 80% calcium fluoride figure is on a dry basis. At that composition, about 89% water would be required to match the fluorine concentration of the wafer residue on an as-received basis.",
       "links": [
         {
           "consumer_id": 4342,
@@ -16558,7 +16558,8 @@
         "https://www.epa.gov/system/files/documents/2025-06/columbia-falls-aluminum-company-site.pdf#page=3 (historic scrubber sludge composition and disposal pond, separate from spent pot lining)",
         "https://www.altragroup.com/wp-content/uploads/2025/01/Business-Rio-Tinto_Jan15_EN.pdf#page=1 (Laterri\u00e8re lagoon-sludge dewatering and return of treated water)",
         "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf (section 4.13.1 and Table 4.7, composition of the silicon wafer landfill mixture)",
-        "Exact UVEK 2025 silicon wafer residual-landfill reference and its direct fluoride flows."
+        "Exact UVEK 2025 silicon wafer residual-landfill reference and its direct fluoride flows.",
+        "https://www.supremecourt.gov/DocketPDF/22/22-1207/268837/20230612111628133_2023-06-12%20-%20CFAC%20v.%20ARCO%20-%20Petition%20For%20Certiorari%20and%20appendix.pdf#page=101 (paragraph 98, dry mass basis)"
       ]
     },
     {
@@ -16640,7 +16641,7 @@
       ],
       "archived_amount": -4.10665372796966e-06,
       "archived_amount_sign": -1,
-      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed. The Qatalum example separates fluoride in dry alumina scrubbing from the wet seawater sulphur dioxide circuit. Its effluent pathway does not identify the source of the reported landfilled sludge.",
       "links": [
         {
           "consumer_id": 4356,
@@ -16663,7 +16664,8 @@
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC (product), I92, solid waste for landfilling)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, row 51)",
-        "https://zenodo.org/records/24278693 (CLIC 4356, publication 6557, exchange 14)"
+        "https://zenodo.org/records/24278693 (CLIC 4356, publication 6557, exchange 14)",
+        "https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/214993/5982-2010_72dpi.pdf?sequence=2#page=12 (Qatalum process and marine discharge)"
       ]
     },
     {

@@ -13678,6 +13678,35 @@ other hazardous waste. The archive instead links it to incineration or
 to a mixed fly-ash and sludge market. Six exchanges still lack an
 appropriate landfill supplier.
 
+The North American sludge needs a moisture basis. The historical
+Columbia Falls pond sample contained about 80% calcium fluoride
+on a dry basis, equivalent to 0.389 kg of fluorine per kilogram
+of dry solids. The public waste composition for the UVEK silicon
+wafer residue contains about 0.041 kg of fluorine per kilogram.
+If the historical composition applied, its wet sludge would need
+about 89% water for the two fluorine contents to match on an
+as-received basis. This compares waste composition. It gives no
+landfill release rate or moisture for the archived 5.111 g of
+sludge per kilogram of liquid aluminium.
+
+The Gulf examples document different scrubber operations. Qatalum
+uses dry alumina scrubbing for fluoride and dust, with a separate
+wet seawater scrubber for sulphur dioxide. Its published design
+aerates and discharges the diluted seawater effluent. EGA also
+reports dry fluoride scrubbing. Neither identifies the origin of
+the small mass reported for landfill in the regional survey. The
+anode-paste rows need separate evidence. An EPA study describes
+tar and oil in precipitated solids from anode-baking scrubbers,
+which can change how the solids are treated. That example does
+not establish whether the two paste-stage CLIC exchanges contain
+baking residues. These cases stay separate from the Russian
+pond model.
+`Columbia Falls court findings, paragraph 98 <https://www.supremecourt.gov/DocketPDF/22/22-1207/268837/20230612111628133_2023-06-12%20-%20CFAC%20v.%20ARCO%20-%20Petition%20For%20Certiorari%20and%20appendix.pdf#page=101>`_,
+`Doka waste composition appendix, Table A.9 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
+`Norwegian Institute for Water Research, Qatalum study, section 1 <https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/214993/5982-2010_72dpi.pdf?sequence=2#page=12>`_,
+`EGA 2022 sustainability report, fluoride scrubbing <https://www.ega.ae/media/ewvh4qin/ega-2022-sustainability-report.pdf#page=24>`_,
+`US EPA primary aluminium study, anode bake plant scrubber water <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100NY16.TXT>`_.
+
 The Russia and Other Europe electrolysis inventory (4352) sends
 5.536 g of scrubber sludge per kilogram of liquid aluminium to disposal.
 A medium-confidence helper represents the lined sludge pond documented
