@@ -41036,6 +41036,34 @@ helps test a proposed model, and the extract limits cannot be
 used as environmental releases.
 `Illinois Pollution Control Board, Peoria decision, pp. 21–22 and 25–29 <https://pcb.illinois.gov/documents/dsweb/Get/Version-55452/AS%2008-010%20opinion%20and%20order%20010809.pdf#page=21>`_.
 
+Four monthly dust samples from carbon-steel production contain
+1.7–4.2 g of total chromium per kilogram of dust. The paired test
+liquids contain 0.01–1.48 mg/L of chromium VI, which accounts for
+4.5%, 89%, 89% and 98% of the total dissolved chromium in those
+samples. The fractions refer to the test liquid. They do not
+describe the solid dust or what reaches groundwater after burial.
+Applying those four fractions to the 2023 Swiss model's fixed
+short-term chromium release gives 0.026–0.213 CTUe per kilogram
+of waste for the direct surface-water chromium contribution,
+compared with 0.218 CTUe when the model assigns it all to chromium VI.
+This range shows why transferring a fixed low chromium VI fraction
+from a solid dust assay could materially understate that contribution.
+
+Monitoring at German class III landfills gives site-mean chromium VI
+concentrations of 0–1.347 mg/L and arsenic of 0.008–4.695 mg/L in
+collected leachate. The surveyed sites accept several kinds of waste.
+The Nordrhein-Westfalen survey documents external chemical-physical
+treatment or pretreatment before transfer to sewer. Neither set of
+figures isolates the dust or gives its discharge to rivers. A European
+helper using those treatment boundaries would need the leachate volume
+attributable to the dust, outlet loads after treatment and the fate of
+captured metal residues. The source provides more detail for zinc
+coating than for the Highveld links, whose actual collection and
+disposal routes also remain uncertain.
+`Carbon-steel dust and leachate tests, US5278111A, Tables I and III <https://patents.google.com/patent/US5278111A/en>`_,
+`German Environment Agency, class III leachate, Table 40 <https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147>`_,
+`North Rhine-Westphalia leachate survey, section 3 <https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed

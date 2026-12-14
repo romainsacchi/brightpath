@@ -10837,7 +10837,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. A zinc-recovery kiln changes that treatment. The native Swiss process and its landfill operations contain no cement input despite the steel report's assumption. The 2023 FOEN workbook also disables cement for this waste and retains a 10.54% input water fraction under a 15.4% label. The native surface-water arsenic term is nearly equal to the entire arsenic content of the modelled waste. Preserve the archived dust mass and verify the conditioning, moisture basis, release model and collection before accepting a landfill.",
+      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. The native Swiss process has no cement input and its surface-water arsenic term nearly equals the entire arsenic content of the modeled dust. The 2023 FOEN workbook disables cement and retains 10.54% input water under a 15.4% label. Four carbon-steel dust leachates give chromium VI fractions of dissolved chromium from 4.5% to 98%. The German class III landfill survey reports mixed-waste leachate collected before treatment. Those results constrain sensitivity tests but cannot specify final dust-derived releases. Preserve the archived dust mass. A treatment decision still needs a supported conditioning and moisture basis and an inventory for the destination of the leachate and treatment residues.",
       "links": [
         {
           "consumer_id": 2041,
@@ -10866,7 +10866,10 @@
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
         "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, section 6.2 and Table 42)",
         "https://www.doka.ch/WasteTools2023.zip (FOEN waste tools, Central Repository 2023, waste input CD20, CD33, CD66 and row 151, DS info row 603)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)"
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)",
+        "https://patents.google.com/patent/US5278111A/en (Tables I and III, carbon-steel dust and dissolved chromium speciation)",
+        "https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147 (Table 40, concentrations in collected class III leachate)",
+        "https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39 (section 3, treatment and release boundaries)"
       ]
     },
     {
