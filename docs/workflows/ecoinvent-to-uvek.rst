@@ -15943,6 +15943,32 @@ still requires a reviewed cassava supply.
 `Taiatele Junior, Paraná plant survey, Table 6 and section 4.1 <https://repositorio.uel.br/items/77e5f36d-04cb-49fb-8e94-6930934978f0>`_,
 `IPCC, industrial wastewater methane potential, section 6.2.3.2 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21>`_.
 
+A survey at Fecularia Horizonte in Paraná documents a separate route
+through seven lagoons to a river. The final samples contain roughly
+300 mg/L chemical oxygen demand, 150 mg/L biochemical oxygen demand,
+60 mg/L ammonium nitrogen and 1.1 mg/L total phosphorus. At the
+separate Brazilian mill model's 24.4 litres per kilogram of starch,
+these concentrations would give about 7.3 g chemical oxygen demand,
+3.7 g biochemical oxygen demand, 1.5 g ammonium nitrogen and 0.027 g
+phosphorus per kilogram. The study measured concentrations during
+five months. It provides neither a flow per kilogram of starch nor
+measured methane releases, so these figures are a river-discharge
+scenario and cannot be added to the pasture-irrigation inventory.
+`Campos et al., Fecularia Horizonte treatment train and Figures 2–4 <https://doi.org/10.1590/S0100-69162006000100026>`_.
+
+A Thai starch factory reports gas flow and organic load for the same
+covered lagoon. Its 41,000 m³ of daily biogas at 55% methane equates
+to 22,550 m³ of methane before any correction for gas temperature or
+pressure. The reported wastewater flow and change in chemical oxygen
+demand imply a maximum of about 25,600 normal cubic metres per day.
+Interpreting the measured gas as normal cubic metres gives 88% of
+that maximum, which leaves room for other fates of the organic load.
+This gives a useful example of a coherent balance. The factory uses
+different water recycling and disposal arrangements, so the figures
+do not establish methane losses or the water destination for the
+Brazilian supply.
+`Lerdlattaporn et al., measured lagoon flow, gas and COD <https://doi.org/10.1186/s42834-021-00093-9>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
