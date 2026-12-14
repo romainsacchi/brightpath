@@ -35987,10 +35987,12 @@ archived amount or treating it as a confirmed cooling-water loop.
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native
 network steps down Korean national power and uses its own generation
-proxies, injection points and losses. Preserve the recorded kilowatt
-hours. The separate slag and refinery sludge links still require their
-own treatment decisions.
+proxies, injection points and losses. The same approval covers the
+workbook and published activity codes and preserves the 0.493 kWh
+purchase per kg of steel. The separate slag and refinery sludge links
+still require their own treatment decisions.
 `RAWCLIC iron workbook, PR9_CrudeSteel_KR rows 10 and 12–13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`CLIC record 4606, South Korean steel refining <https://clic.psi.ch/datasets/steel-production-and-refining-2/>`__,
 `FOEN electricity mix update <https://www.bafu.admin.ch/dam/en/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf>`_.
 
 The Brazilian steel (4576) and South Korean refining (4606)

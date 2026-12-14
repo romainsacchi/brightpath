@@ -152192,6 +152192,7 @@
         "Exact UVEK 2025 Korean low-voltage delivery, medium- and high-voltage transmission, and national mix"
       ],
       "foregrounds": [
+        {"code":"clic-47aa3f9c3cb94e8f9662d1371d0767f3","identity":["steel production and refining","steel","KR","kilogram"]},
         {"code": "rawclic-reviewed-0282","identity": ["steel production and refining","steel","KR","kilogram"]
         }
       ],

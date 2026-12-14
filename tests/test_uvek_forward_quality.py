@@ -19086,7 +19086,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         ("bp-c0dbb27c3e0f6dce", 1, 6),
         ("bp-d1a5414553397565", 1, 9),
         ("bp-3e5f6625beee2bab", 1, 2),
-        ("bp-33120325c5f49bb0", 1, 1),
+        ("bp-33120325c5f49bb0", 1, 2),
         ("bp-562e18e3a3a7fd55", 1 / 43, 1),
         ("bp-1f834d1b8505de21", 1, 1),
         ("bp-756beb60d3355e3a", 1, 1),
