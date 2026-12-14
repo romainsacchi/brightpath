@@ -40867,22 +40867,45 @@ The Ningxia report assigns 37.18 tonnes of hydrogen bromide to
 1,798.22 tonnes of wastewater annually. At approximately one
 kilogram per litre, the dissolved bromide alone would be about
 20.4 g/L. The proposed treatment tables report 0.7–0.8 g/L of total
-dissolved solids for the same incoming stream. The factory also reports
-steam and electricity for the entire site. A helper needs a reconciled
-account of the wastewater, a justified share of the site utilities
-and a representative finished-product delivery. The archived purchase
-remains blocked.
+dissolved solids for the same incoming stream. Even dividing this
+bromide load by all 42.87 m³/day of site wastewater over 300 operating
+days gives about 2.85 g/L before treatment. The bromopropane line does
+have a separate steam estimate in Table 2.3-5, at 0.633 kg steam per kg
+of product. Electricity is reported for the site.
 
-In a partial UVEK comparison, the identified inputs alone give
+In the initial partial UVEK comparison, the identified inputs alone give
 5.2 kg CO₂-equivalent per kilogram of bromopropane. Allocating site-wide
 steam and electricity by saleable mass gives 5.7 kg. Charging all
 site utilities to this product gives 11.0 kg as an upper sensitivity
 case. The comparison omits direct emissions, treatment and delivery.
-It does not establish the utility demand of the bromopropane line.
+The comparison used site-wide utility totals before the line-specific
+steam balance was identified.
 `Simonetti et al., ionic liquid synthesis, Experimental Section <https://doi.org/10.1002/cssc.201902054>`_,
 `Ningxia Haitai assessment, Tables 3.2.2-1 and 3.2.2-4 and annual water balance <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=110>`_,
 `Ningxia Haitai assessment, Table 3.7.2-3, incoming water quality <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=368>`_,
 `Neogen Chemicals, hydrobromic acid from bromine, section 10.1 <https://environmentclearance.nic.in/writereaddata/Online/TOR/28_Apr_2016_145410670TEQXOY18Additionalattachment.pdf#page=115>`_.
+
+The Solaris Chemtech assessment in Gujarat describes a separate
+commercial route using n-propanol, elemental bromine and sulfur.
+Per kg of finished n-propyl bromide, Table 2.4 specifies 0.525 kg
+n-propanol, 0.725 kg bromine, 0.050 kg sulfur, 0.600 kg water and
+0.500 kg steam. The process diagram reports about 2.30 kg of gross
+reaction and purification water and 0.057 kg of caustic lye per kg.
+The report does not reconcile the difference in water on a
+product-line basis. It gives about 0.35 kg of acidic residue and
+2.28 kg of aqueous purification residue per kg of product. The
+plant routes organic-process effluent through neutralization and
+biological treatment and into a solar evaporation pond. The stack
+model also gives separate estimates of bromine, chlorine and
+hydrogen bromide emissions for this line.
+
+This route provides a better documented basis for a helper. Its
+remaining gaps include line-specific electricity, fresh versus
+recycled wash water, and the treatment burden and fate of residues
+from this product line. Those gaps matter when choosing UVEK
+suppliers for water and waste treatment. The archived purchase
+remains open.
+`Solaris Chemtech environmental impact assessment, sections 2.6, 2.8 and 2.10, under Copy of EIA/EMP <https://environmentclearance.nic.in/auth/ECGeneral_Report.aspx?pid=42273>`_.
 
 The former Xiangzhong line in Hunan reports 0.864 kg of boiler
 coal and 2.205 kg of process wastewater per kilogram of packaged
