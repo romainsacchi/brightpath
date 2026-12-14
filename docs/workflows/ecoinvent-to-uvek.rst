@@ -47110,6 +47110,32 @@ representative production balance.
 `Ji'an Tianzhuo project assessment, Table 2.6.1.2-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41>`_,
 `Refinery recovery project, Appendix A <https://www.ohioattorneygeneral.gov/Files/About/Departments-and-Offices/Environmental-Enforcement-Section/Consent-Orders/BP-Exploration-Oil-Co-Fifth-Amend-to-Consent-Decre#page=11>`_.
 
+Commercial specifications can express the assay as diammonium sulfide
+equivalent or as elemental sulfur. The source's 17% figure does not
+spell out the convention. As diammonium sulfide equivalent, the recorded
+60.41 g of solution contains about 4.83 g of sulfur. A theoretical feed
+balance for that dose gives about 5.13 g each of ammonia and hydrogen
+sulfide and 50.14 g of water. The tungsten carbide study separately
+records liquid ammonia in the production stage itself. That distinct
+foreground purchase remains separate from the upstream reagent balance.
+
+Using only native UVEK European ammonia and hydrogen sulfide and Swiss
+deionised water, the 17% diammonium sulfide case gives about 0.20 kg
+CO₂-equivalent per kilogram of solution. A 17% ammonium hydrosulfide
+case gives about 0.15, with less ammonia and more hydrogen sulfide.
+Interpreting 17% as elemental sulfur and retaining two ammonia
+equivalents gives about 0.42. These are feedstock sensitivity cases in
+EF 3.1. They omit the absorber utilities, fugitive emissions, handling
+and delivery. A commercial refinery permit describes shared sulfur
+recovery equipment and reports plant-wide hydrogen sulfide losses.
+It gives no product-specific rate for the ammonium sulfide. The
+screen anchors the feed quantities for a separate-supply helper.
+The assay convention and production inventory still need support.
+`Furberg et al., Table S18, hydrometallurgy reagent and separate ammonia purchase <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`__,
+`Merck, ammonium sulfide equivalent assay <https://www.sigmaaldrich.com/SG/en/product/mm/105442>`_,
+`Junsei, elemental sulfur assay for ammonium sulfide solution <https://www.junsei.co.jp/product_search/standard/82225-1530e.pdf?2026312135333=#page=1>`_,
+`Oklahoma DEQ, Jupiter draft permit, sections II and V <https://applications.deq.ok.gov/permitspublic/storedpermits/8843.pdf#page=2>`_.
+
 The same tungsten carbide inventory uses the existing European
 factory-gate supply for the separate peroxide purchase. The RAWCLIC
 workbook explicitly selects the active-mass basis in 50% solution.

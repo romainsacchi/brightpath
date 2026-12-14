@@ -20529,7 +20529,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and Furberg et al. Table S18 identify the corresponding reagent as ammonium sulfide, with a 17% solution specified in Table S18. The follow-up Table S11 explicitly uses an ammonium sulfate dataset as the background proxy for ammonium sulfide. Keep the exchange open until the actual reagent and solution mass can be represented with an evidenced sulfide supply. The sulfate proxy represents a different chemical production route.",
+      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and Furberg et al. Table S18 identify the corresponding reagent as ammonium sulfide, with a 17% solution specified in Table S18. The follow-up Table S11 explicitly uses an ammonium sulfate dataset as the background proxy for ammonium sulfide. The 60.41 g is solution mass. If the assay is 17% diammonium sulfide equivalent, the dose contains about 4.83 g of sulfur; the same percentage on an elemental sulfur assay would imply about 10.27 g. Commercial specifications use both conventions. The feedstock comparison also leaves absorber utilities and fugitive emissions unquantified. Keep the exchange open pending a supported sulfide supply and retain the separate foreground ammonia.",
       "links": [
         {
           "consumer_id": 4983,
@@ -20555,7 +20555,10 @@
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, row 53)",
         "https://doi.org/10.1021/acssuschemeng.1c01286 (Figure 8)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S18, ammonium sulphide, 17%)",
-        "https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12 (Table S11, sulfide named separately from sulfate proxy)"
+        "https://research.chalmers.se/publication/520417/file/520417_AdditionalFile_2fdc94c1.pdf#page=12 (Table S11, sulfide named separately from sulfate proxy)",
+        "https://www.sigmaaldrich.com/SG/en/product/mm/105442 (assay expressed as diammonium sulfide equivalent)",
+        "https://www.junsei.co.jp/product_search/standard/82225-1530e.pdf?2026312135333=#page=1 (assay expressed as elemental sulfur)",
+        "https://applications.deq.ok.gov/permitspublic/storedpermits/8843.pdf#page=2 (Oklahoma DEQ draft permit, joint sulfur processing and common emissions boundary)"
       ]
     },
     {
