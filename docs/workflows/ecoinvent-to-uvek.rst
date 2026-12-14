@@ -45217,6 +45217,28 @@ still stop on both disposal exchanges in the BrightPath audit and
 in Premise preparation.
 `Lombardo et al., thermal pretreatment of spent lithium-ion cells <https://research.chalmers.se/en/publication/516396>`_.
 
+The BAT4EVER cell summary gives about 16.0 g of lithium per kilogram
+of cells. At the three recorded shares, that puts 1.02–1.86 g into
+landfill and 0.70–1.54 g into incineration per kilogram of spent
+cells. The listed PVDF binder alone contributes 0.92–1.67 g of fluorine
+to landfill and 0.63–1.38 g to incineration on the same basis. These
+are incoming masses. The fluorine estimate covers the binder only
+because the electrolyte balance above is unresolved.
+
+In simulated landfill leachate, cobalt release from lithium-ion
+batteries varied with cell damage and the surrounding waste. The
+test using mixed waste used dismantled laptop cells, and its element
+measurements did not include lithium. A separate field study detected
+lithium in actual municipal landfill leachate. Its samples combine
+waste sources and give no battery mass for deriving a release per
+kilogram of cells. These studies support modelling metals in leachate
+and following their fate through collection and treatment. The CLIC
+amounts alone cannot determine releases. The six disposal exchanges
+still need a model that accounts for these pathways.
+`BAT4EVER workbook, 9.Cell EU B13 and B16 and 11.EoL rows 42–43, 58–59 and 74–75 <https://zenodo.org/records/12724732>`_,
+`Kilgo et al., sections 2.4–2.5, 3.4–3.5 and Figure 4 <https://www.osti.gov/servlets/purl/1976925#page=9>`_,
+`Field measurements from six municipal landfills, sections 3.1 and 3.3–3.4 <https://pmc.ncbi.nlm.nih.gov/articles/PMC13492471/>`_.
+
 The BAT4EVER spodumene routes to lithium hydroxide and lithium carbonate
 (CLIC 3871 and 3875) use a shared high-purity ground limestone helper.
 The workbook links to synthetic precipitated calcium carbonate, but the
