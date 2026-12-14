@@ -18391,6 +18391,20 @@ for Rönnskär does not represent production of precipitated powder.
 `Nanguo phase-two assessment, section 3.1.1 and Table 3.1-3(1) <https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/npzxm/P020230721334000014021.pdf#page=126>`_,
 `Guixi casting plant, sections 1.1 and 1.2 <https://www.fx361.com/page/2021/1222/14511564.shtml>`_.
 
+An industrial casting trial reports about 1.5 kg of dry compound per
+tonne of anode copper, including material applied dry and as a slurry.
+The spray batch contains 540 kg of dry compound in 1,500 L at a
+reported density of about 1.25 kg/L, or about 29% dry compound by
+mass. If the archived 60.3 kg were slurry at that concentration, it
+would still contain about 17 kg of dry compound per tonne of
+refined copper. The dry compound includes other ingredients, so
+this does not establish the barium sulfate dose. A separate Guizhou
+design reports 2.69 kg of barium sulfate per tonne of anodes.
+These figures support checking the original purchase basis before
+changing either the quantity or the supplier.
+`Chinese casting patent CN108356215B, Example 1 <https://patents.google.com/patent/CN108356215B/zh>`_,
+`Yuneng environmental assessment, smelter materials table <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202505/P020250526405487457519.pdf#page=122>`_.
+
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
 UVEK's current ENTSO-E grid at the same delivered voltage. It includes the

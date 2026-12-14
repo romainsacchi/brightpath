@@ -16604,7 +16604,7 @@
       ]
     },
     {
-      "basis": "The exact 0.0603 kg dose per kilogram of refined copper is barium sulfate in the matching TianGong NGL copper inventory, not barium sulfide. Use the direction and bulk chemical identity from the source, not its elementary-flow classification. Powdered sulfate serves as a casting mould release agent. Published facilities use natural barite or precipitated sulfate to meet specified purity and particle size. The native ground-barite proxy used for Rönnskär does not represent precipitated powder production. Yimen and Nanguo designs give 1.67 kg per tonne of anodes and 5.00 kg per tonne of cathode capacity, respectively. These benchmarks are well below the archived amount and do not identify its purchase basis. Verify the reported material form and quantity before selecting a supplier.",
+      "basis": "The matching TianGong NGL copper inventory identifies the 0.0603 kg purchase per kilogram of refined copper as barium sulfate. Powdered sulfate is used as a casting mould release agent. Published facilities use natural barite or precipitated sulfate. The native ground-barite proxy used for Rönnskär covers the mined powder route. For comparison, Yimen specifies 1.67 kg of sulfate per tonne of anodes and Nanguo specifies 5.00 kg per tonne of cathode capacity. An industrial precipitated-sulfate trial consumes 1.5 kg of dry compound per tonne of anodes. Applying its spray solids fraction to the archived 60.3 kg per tonne would still give about 17 kg of dry compound. The trial does not determine the archived barium sulfate mass. Verify the original material form and quantity before selecting a supplier.",
       "evidence": [
         "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges (NGL secondary copper inventory, per tonne of refined copper)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR3_Cu_CN_Recycling_Scrap, rows 20–38)",
@@ -16613,7 +16613,8 @@
         "https://www.collectionscanada.gc.ca/obj/s4/f2/dsk3/ftp04/nq20567.pdf#page=26 (natural barite as anode mould coating)",
         "https://www.fx361.com/page/2021/1222/14511564.shtml (precipitated sulfate in copper anode casting)",
         "https://www.ym.gov.cn/u/cms/ymxzfxxgk/202406/13112101ev0w.pdf#page=111 (Yimen, Tables 3.1-1 and 3.4-4)",
-        "https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/npzxm/P020230721334000014021.pdf#page=126 (Nanguo phase two, section 3.1.1 and Table 3.1-3(1))"
+        "https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/npzxm/P020230721334000014021.pdf#page=126 (Nanguo phase two, section 3.1.1 and Table 3.1-3(1))",
+        "https://patents.google.com/patent/CN108356215B/zh (Example 1, trial consumption and slurry solids)"
       ],
       "archived_identity": [
         "market for barium sulfide",
