@@ -8246,12 +8246,14 @@ reports wastewater from complete knit finishing lines and separately
 from individual dye baths. The complete-line data include the dyeing
 stage and would overlap with a separate dyeing inventory.
 The workbook also records 0.585 kg for fibre dyeing, the same quantity
-as the incoming lint. Its own loss factor implies about 0.531 kg of
-dyed output. The 0.532 kg finishing row likewise corresponds closely
-to fabric entering finishing, given the finished coat mass of
-0.52674 kg and the workbook's 1% allowance. Confirm whether the two
-processing rows were entered on an input or output basis before
-changing either quantity.
+as the incoming lint. Its own loss factor gives 0.5314 kg of dyed
+output and about 54 g of fibre loss. The 58.516 kg-km of cotton transport
+at the stated 100 km gives 0.58516 kg of delivered lint. Dividing
+the 0.532 kg finishing demand by the workbook's finishing factor
+of 1.01 gives 0.52673 kg, within 0.01 g of the recorded coat mass.
+These independent checks support reading both processing rows as
+input masses. Future helpers should use that reference basis and
+account for the fibre losses that the workbook assigns to each stage.
 The inspected UVEK refinement uses 138 kg of tap water, 1.109 kWh of
 electricity and 35.94 MJ of heat per kilogram of textile. These are
 combined-stage demands, not separable fibre-dyeing coefficients. The
@@ -8328,6 +8330,24 @@ boundary. The choice of dye and its production inventory, the final
 salt discharge and the dyeing-stage fibre losses still need evidence
 for the published coat before approving a helper.
 `Wuhu Fuchun feasibility study, sections 4.1 and 8.1 and Table 5-1 <https://static.cninfo.com.cn/finalpage/2021-11-17/1211602946.PDF#page=41>`_.
+
+The Wuhu design lists separate black, white and other-colour vats.
+Its annual purchase of 826.2 tonnes of dye for 31,978.8 tonnes of fibre
+is 25.8 g per kilogram of incoming fibre for the full production mix.
+That is below the 30–60 g quoted for the reactive dye step. The full
+line also reports about 1.066 kg of fibre input per kilogram of
+finished fibre. It plans to sell short fibres removed by dust
+filtration and off-specification product, with separate handling of
+wastewater sludge. It does not give the mass of each solid stream.
+So neither the full-line input-to-output difference nor the reactive
+dye dose can establish the coat's dyeing recipe or the fate of the
+coat inventory's fibre losses. The company reports that its fibre
+line entered trial production in 2024. Its later disclosure confirms
+partial commissioning without giving a metered material balance by
+shade.
+`Wuhu Fuchun feasibility study, Tables 4-1 and 5-1 and section 8.1 <https://static.cninfo.com.cn/finalpage/2021-11-17/1211602946.PDF#page=47>`__,
+`Wuhu Fuchun 2024 operating update <https://static.cninfo.com.cn/finalpage/2024-09-26/1221289579.PDF#page=3>`__,
+`2026 project status report <https://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20260429/9970fba6368d41cb97290dfbfc37517a.PDF#page=12>`__.
 
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
