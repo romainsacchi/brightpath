@@ -2733,13 +2733,7 @@ def test_dross_landfill_helper_applies_to_the_actual_landfill_amount_only(rid, l
 def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 
-    expected = {
-        (4348, 12): "external recycling",
-        (4348, 14): "solid waste for landfilling",
-        (4357, 8): "external recycling",
-        (4366, 10): "external recycling",
-        (4366, 12): "solid waste for landfilling",
-    }
+    expected_landfill = {(4348, 14), (4366, 12)}
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     cases = {
         (link["consumer_id"], link["exchange_index"]): (review, link)
@@ -2748,8 +2742,8 @@ def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
         if review["archived_identity"][0] == "market for filter dust from Al electrolysis"
         and link["consumer_id"] in {4348, 4357, 4366}
     }
-    assert cases.keys() == expected.keys()
-    for key, (review, link) in cases.items():
+    assert cases.keys() == expected_landfill
+    for review, link in cases.values():
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
         exchange = {
@@ -2763,9 +2757,48 @@ def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
         for code in (owner["code"], *link.get("runtime_code_aliases", ())):
             dataset = {**dict(zip(audit.FIELDS, owner["identity"], strict=True)), "code": code}
             (issue,) = reviewed_clic_exchange_blockers([{**dataset, "exchanges": [exchange]}], source)
-            assert expected[key] in issue.message
+            assert "solid waste for landfilling" in issue.message
             changed = {**exchange, "amount": exchange["amount"] * 2}
             assert not reviewed_clic_exchange_blockers([{**dataset, "exchanges": [changed]}], source)
+
+    rule_id = "bp-cb7ad7a00d051142"
+    resource = audit.load_uvek_technosphere_resource()
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    alternatives = decision["recipe_alternative"]
+    assert len(alternatives) == 3
+    assert {item["recipe_id"] for item in alternatives} == {"clic-cast-house-filter-dust-recovery-handoff"}
+    assert {item["foregrounds"][0]["code"]: item["exchange_match"]["amount"] for item in alternatives} == {
+        "rawclic-reviewed-0024": -0.0002789354321095542,
+        "rawclic-reviewed-0033": -0.001014288756588817,
+        "rawclic-reviewed-0042": -0.000133537492374825,
+    }
+    identity = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities={identity})[identity]
+    for alternative in alternatives:
+        (scope,) = alternative["foregrounds"]
+        owner = dict(zip(audit.FIELDS, scope["identity"], strict=True))
+        exchange = {
+            **dict(zip(audit.FIELDS, identity, strict=True)),
+            **alternative["exchange_match"],
+            "type": "technosphere",
+        }
+        for code in (scope["code"], *alternative["runtime_foreground_codes"]):
+            foreground = {**owner, "code": code, "exchanges": [exchange]}
+            outcome = audit.screen_uvek_supplier(
+                resource, candidates, {rule_id: decision}, set(), foreground=foreground, exchange=exchange
+            )
+            assert outcome == ("keep", rule_id)
+            changed = {**exchange, "amount": exchange["amount"] * 2}
+            outcome = audit.screen_uvek_supplier(
+                resource,
+                candidates,
+                {rule_id: decision},
+                set(),
+                foreground={**foreground, "exchanges": [changed]},
+                exchange=changed,
+            )
+            assert outcome == ("outside_foreground_scope", rule_id)
 
 
 def test_iai_industrial_waste_keeps_the_hazardous_treatment_question():

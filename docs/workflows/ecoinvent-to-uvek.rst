@@ -31465,15 +31465,20 @@ keeps its own supplier.
 
 The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
 use one electrolysis filter-dust market for distinct casting waste
-streams. The survey assigns three exact exchanges to external
-recycling. Two further exchanges in Europe and other Asia match
-the separate landfill row. Neither route simply takes the native
-electrolysis dust as a substitute. For recycling, identify the
-receiving recovery process and the material handoff. For landfill,
-identify the casting dust and any stabilisation required. The audit
-and runtime keep the scopes separate and leave all five amounts fixed.
+streams. The industry survey assigns three exact exchanges to external
+recycling. Those three use one medium-confidence helper that records
+the mass leaving the casting gate. The survey accounts for on-site
+operations. The EGA casting assessment also distinguishes these
+routes and excludes filter dust recycling from its inventory.
+The helper retains about 0.279, 1.014 and 0.134 g per kilogram of
+ingot, respectively. Haul, downstream recycling and any recovered
+material credit are outside this gate-to-gate handoff. Two further
+exchanges in Europe and other Asia match the separate landfill row.
+Their treatment remains open pending evidence on the casting dust
+and any stabilisation required.
 `IAI 2019 regional product sheets, casting column K, rows 82 and 95 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
 `RAWCLIC aluminium workbook, PR4, PR6 and PR8 casting rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`EGA casting scope and exclusions <https://www.ega.ae/media/nx3hs0oi/1-iso-14040-life-cycle-assessment.pdf#page=32>`_,
 `Doka, native filter dust and landfill scope, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
 
 Fourteen RAWCLIC anode-paste and liquid-aluminium inventories use German

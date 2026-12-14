@@ -567428,6 +567428,8 @@
       }
     },
     "bp-cb7ad7a00d051142": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for cement, unspecified","cement, unspecified","BR","kilogram"],"inventory_sha256": "14afcaa93fd98471f0ae06d1e9db69043e0765fd492792c7901eeeaf5f191711","metadata_sha256": "5b6666b9071047da3f7c470fe266fbf2dc8597a376a5da80216e979b9e7c642d","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -567474,14 +567476,104 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "stabilized residual-waste market loses collection haul",
-      "fingerprint": "d25a1350e6dac24787219652d5699ab81a8b5d44ffa59351ea256c665039d35b",
-      "reason": "The market explicitly hauls the waste to treatment. Native freight comments identify delivery of cement for solidification. That freight is part of the treatment and cannot cover collection of the waste.",
+      "disposition": "keep",
+      "family": "Cast-house filter dust leaving for external recycling",
+      "fingerprint": "6df95dda61c31d0bd13abbfbffc540bcf24a07a4083fbd22b3e07ecbb07c0fcd",
+      "recipe_alternative": [
+        {
+          "recipe_id": "clic-cast-house-filter-dust-recovery-handoff",
+          "fingerprint": "6df95dda61c31d0bd13abbfbffc540bcf24a07a4083fbd22b3e07ecbb07c0fcd",
+          "evidence": [
+            "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (casting column K, row 82 external recycling; row 95 landfill)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (cradle to ingot gate, on-site solid waste treatment and input-material freight)",
+            "https://www.ega.ae/media/nx3hs0oi/1-iso-14040-life-cycle-assessment.pdf (scope limitations and section 3.2.7, casting filter dust routes and exclusion of external recycling process)",
+            "https://www.aluminum.org/sites/default/files/2021-09/GAG_001_Terms_and_Definitions_3rd_Edition_2011_01_August_21_2011_JW.pdf#page=26 (section 3.13.8 defines cast-house filter dust)",
+            "https://zenodo.org/records/24278693 (exact CLIC 4348, 4357 and 4366 casting filter dust exchanges)"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0024",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "runtime_foreground_codes": {
+            "clic-1b67396500164022b7d95cfbaa01fbaf": "rawclic-reviewed-0024"
+          },
+          "exchange_match": {
+            "amount": -0.0002789354321095542,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 141."
+          },
+          "reason": "Medium confidence. The IAI casting survey identifies this exact mass as filter dust for external recycling. Preserve the kilograms at the casting gate. The separate dust landfilled remains outside the approval."
+        },
+        {
+          "recipe_id": "clic-cast-house-filter-dust-recovery-handoff",
+          "fingerprint": "6df95dda61c31d0bd13abbfbffc540bcf24a07a4083fbd22b3e07ecbb07c0fcd",
+          "evidence": [
+            "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (casting column K, row 82 external recycling; row 95 landfill)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (cradle to ingot gate, on-site solid waste treatment and input-material freight)",
+            "https://www.ega.ae/media/nx3hs0oi/1-iso-14040-life-cycle-assessment.pdf (scope limitations and section 3.2.7, casting filter dust routes and exclusion of external recycling process)",
+            "https://www.aluminum.org/sites/default/files/2021-09/GAG_001_Terms_and_Definitions_3rd_Edition_2011_01_August_21_2011_JW.pdf#page=26 (section 3.13.8 defines cast-house filter dust)",
+            "https://zenodo.org/records/24278693 (exact CLIC 4348, 4357 and 4366 casting filter dust exchanges)"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0033",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "runtime_foreground_codes": {
+            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3": "rawclic-reviewed-0033"
+          },
+          "exchange_match": {
+            "amount": -0.001014288756588817,
+            "comment": null
+          },
+          "reason": "Medium confidence. The IAI casting survey identifies this exact mass as filter dust for external recycling. Preserve the kilograms at the casting gate. The separate dust landfilled remains outside the approval."
+        },
+        {
+          "recipe_id": "clic-cast-house-filter-dust-recovery-handoff",
+          "fingerprint": "6df95dda61c31d0bd13abbfbffc540bcf24a07a4083fbd22b3e07ecbb07c0fcd",
+          "evidence": [
+            "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (casting column K, row 82 external recycling; row 95 landfill)",
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (cradle to ingot gate, on-site solid waste treatment and input-material freight)",
+            "https://www.ega.ae/media/nx3hs0oi/1-iso-14040-life-cycle-assessment.pdf (scope limitations and section 3.2.7, casting filter dust routes and exclusion of external recycling process)",
+            "https://www.aluminum.org/sites/default/files/2021-09/GAG_001_Terms_and_Definitions_3rd_Edition_2011_01_August_21_2011_JW.pdf#page=26 (section 3.13.8 defines cast-house filter dust)",
+            "https://zenodo.org/records/24278693 (exact CLIC 4348, 4357 and 4366 casting filter dust exchanges)"
+          ],
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0042",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Asia, without China and GCC",
+                "kilogram"
+              ]
+            }
+          ],
+          "runtime_foreground_codes": {
+            "clic-079bbd1425eb4b748e18a2b245a581ea": "rawclic-reviewed-0042"
+          },
+          "exchange_match": {
+            "amount": -0.000133537492374825,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 112."
+          },
+          "reason": "Medium confidence. The IAI casting survey identifies this exact mass as filter dust for external recycling. Preserve the kilograms at the casting gate. The separate dust landfilled remains outside the approval."
+        }
+      ],
+      "reason": "The electrolysis filter-dust market routes to landfill. The supplier decision recognises only the three exact IAI cast-house dust exchanges that exit at the casting gate for external recycling.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for filter dust from Al electrolysis","filter dust from Al electrolysis","RoW","kilogram"],"inventory_sha256": "107c273cc1af7555928ccccfb2f66565f5db7fd3e4f9f986ac491f32a9fcabca","metadata_sha256": "c66a2c96d2dce59084a08f92540713adf4414c99a64b4ed9537498dac78e27e6","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 6},"identity": ["Disposal, filter dust Al electrolysis, 0% water, to residual material landfill","Disposal, filter dust Al electrolysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "38ac3a19f947a391b3efec180039e0b70684ab2c6bf2c04facaf169496265f43","metadata_sha256": "db57a3960a5658d751950cb17dedfb54b0ec6dd6a4fa9cebc31adbca22aede9f","reference_outputs": [[1.0,true]]
         }
       }
     },
