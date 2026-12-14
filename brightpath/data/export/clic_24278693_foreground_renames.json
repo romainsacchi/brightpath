@@ -8012,6 +8012,190 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The Rönnskär source inventory identifies bone glue, while the published inventory uses a generic organic chemical. Keep the recorded adhesive mass. A collagen-based adhesive requires a consistent inventory for bone sourcing, glue extraction, coproduct allocation and wastewater treatment. The existing generic chemical basket does not represent it.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 8.809492488236382e-05,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR13_Cu_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ]
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 2.642989204728034e-05,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Pb_LCIs_BW_Final_v2.xlsx / PR7_Pb_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ]
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0003444396179985147,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Se_LCIs_BW_Final_v2.xlsx / PR2_Se_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ]
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.008612656266567771,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Ag_LCIs_BW_Final_v2.xlsx / PR3_Ag_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ]
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0002485398374516068,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Te_LCIs_BW_Final_v2.xlsx / PR2_Te_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ]
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 3.40262262512372e-05,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Zn_LCIs_BW_Final_v2.xlsx / PR5_ZnO2_SE_Pyro / row 79.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-021-02018-5 (original Rönnskär inventory, SM-B row 64)",
+        "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 79)",
+        "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11 (industrial bone glue process)",
+        "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The tungsten study identifies Alamine 336 as the extraction reagent and reports decanol and kerosene separately. The manufacturer's specification identifies a mixed C8–C10 tertiary amine. Public production examples do not establish the commercial product's feedstock or plant utilities. Keep the reagent mass and the separate solvent purchases. The generic organic basket is not a substitute for the amine.",
+      "links": [
+        {
+          "consumer_id": 4987,
+          "consumer_publication": 7188,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.1014370245139476,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): W_LCIs_BW_Final_v2.xlsx / PR2_WC_US / row 38.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0663",
+            "identity": [
+              "ammonium paratungstate production",
+              "ammonium paratungstate",
+              "US",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-d54fafd27fac4513a384d12e401e0a61"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (tungsten solvent-extraction inventory)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US row 38)",
+        "https://repository.nwu.ac.za/server/api/core/bitstreams/195138da-cfd7-4958-9553-512d4b9586f7/content#page=134 (Cognis commercial product specification)",
+        "https://patents.google.com/patent/EP0111861B1 (example 1, public tertiary amine production balance)",
+        "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for mill scale",
         "mill scale",
         "RoW",

@@ -5311,9 +5311,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 20, 27, 46, 49, 52, 56],
+                [16, 19, 20, 27, 46, 49, 52, 56],
                 [
                     "green liquor separately",
+                    "identifies bone glue",
                     "lead oxide flux",
                     "metallic copper powder",
                     "mixed discarded batteries including lead batteries",
@@ -5473,8 +5474,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4987,
             7188,
-            [10, 16, 21],
+            [1, 10, 16, 21],
             [
+                "Alamine 336 as the extraction reagent",
                 "molybdenum precipitation on a stoichiometric basis",
                 "Confirm the mass-to-volume conversion",
                 "ten times the volume",

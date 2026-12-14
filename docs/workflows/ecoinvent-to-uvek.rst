@@ -22403,6 +22403,17 @@ balanced production inventory and a defensible alcohol feedstock.
 `Vahidi and Zhao, supporting Table S4 <https://doi.org/10.1016/j.jenvman.2017.07.076>`_,
 `BASF trialkylamine patent, Example 3 <https://patents.google.com/patent/US4851578A/en>`_.
 
+Cognis specifies a mixed C8–C10 tertiary amine and lists commercial
+supply from Kankakee, Illinois. A separate BASF production example
+reports a C8 batch with catalyst recovery and make-up and an ammonia
+loss to off-gas. It gives a basis for checking feed quantities and
+the treatment boundary. It does not identify the commercial alcohol
+source or give total plant energy or wastewater per kilogram of the
+C8–C10 blend. BrightPath flags only the exact Alamine purchase. The
+separate decanol and kerosene exchanges retain their own reviews.
+`Cognis, Alamine 336 product bulletin <https://repository.nwu.ac.za/server/api/core/bitstreams/195138da-cfd7-4958-9553-512d4b9586f7/content#page=134>`_,
+`BASF, EP0111861B1, example 1 <https://patents.google.com/patent/EP0111861B1>`_.
+
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
@@ -23229,14 +23240,16 @@ allocation ratio of 0.12 per kilogram of food-grade bovine bones
 relative to a kilogram of live weight. Applied to the fresh-bone
 yield above, this represents the farm-through-slaughter burden
 associated with about 0.67–0.80 kg of bovine live weight per kilogram
-of glue. This is a comparison for a specified feed category.
-The Rönnskär study does not identify the species or feed category.
+of glue. The same table gives 0.11 for bovine Category 3 slaughter
+by-products. That ratio gives 0.61–0.73 kg of live-weight burden per
+kilogram of glue at the same yield. The Rönnskär study does not
+identify the species or feed category.
 China's animal-glue manual estimates other glue effluent from the
 acid-treated hide gelatin process. Its default gives 520 kg
 of wastewater and 0.872 kg of chemical oxygen demand before treatment
 per kilogram of glue. Those figures support a generic comparison.
 They cannot establish the load from washing and extracting fresh bones.
-`European Commission, Environmental Footprint method, Annex I Table 17 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230#page=344>`_,
+`European Commission, Product Environmental Footprint method, Annex I Table 17 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230#page=96>`_,
 `China Ministry of Ecology and Environment, animal glue industry factor manual 2667, pp. 17 and 19 <https://www.mee.gov.cn/uplodfile/2667%E5%8A%A8%E7%89%A9%E8%83%B6%E5%88%B6%E9%80%A0%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=19>`_.
 
 European plant data give a process comparison. The Rousselot plant at
@@ -23255,7 +23268,8 @@ grid and natural gas heat, European process water and Swiss sewage
 treatment. It excludes the bone feedstock, production chemicals,
 product delivery and allocation to the coproducts. The French plant
 figures do not establish the industrial glue yield or the raw bone's
-moisture basis. The six purchases remain open.
+moisture basis. BrightPath flags each of the six bone-glue purchases
+on its original allocated mass.
 `Sanjuan-Delmás et al., Rönnskär original inventory, SM-B row 64 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `China Ministry of Ecology and Environment, industrial bone glue, Figures 9 and 11 <https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11>`_,
 `Tai'an Ecology and Environment Bureau, Feicheng bone-glue plant, record 15 <https://sthjj.taian.gov.cn/art/2021/2/4/art_168358_10285775.html>`_,
