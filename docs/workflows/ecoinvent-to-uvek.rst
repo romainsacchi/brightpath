@@ -16156,6 +16156,32 @@ do not establish methane losses or the water destination for the
 Brazilian supply.
 `Lerdlattaporn et al., measured lagoon flow, gas and COD <https://doi.org/10.1186/s42834-021-00093-9>`_.
 
+The first three Horizonte ponds are anaerobic and five metres deep.
+Their measured chemical oxygen demand falls from about 9.6 to 0.65
+g/L before later treatment. Two independent flow scenarios use a
+Brazilian survey average of 3.68 cubic metres per tonne of fresh roots
+and Paraná's higher permitting reference of 6.0. At four kilograms of
+roots per kilogram of starch, these give 14.7 and 24.0 litres per
+kilogram of starch. Applying the IPCC deep-lagoon factor to the
+observed concentration difference, as a screening approximation
+without gas capture or a separate correction for removed sludge,
+gives 26–43 g of methane per kilogram of cassava starch.
+
+The estimated methane alone adds 0.29–0.47 g CO₂-equivalent per
+kilogram of iron concentrate at the recorded cassava share. That is
+about one third to one half of the 0.89 g CO₂-equivalent from supplying
+the entire maize share with native UVEK maize starch. At Três Fronteiras
+in Paraná, covered lagoons supply gas for heat and power, and the
+digestate goes to nearby farmland. The UNIDO evaluation found that
+the installed monitoring had not produced reliable gas measurements.
+The two sites provide distinct treatment scenarios. The published
+mine inventory does not identify which applies to its starch purchase.
+`Campos et al., Figures 1 and 2 <https://doi.org/10.1590/S0100-69162006000100026>`__,
+`Global Methane Initiative, Brazilian starch wastewater volumes <https://globalmethane.org/documents/ag_brazil_res_assessment.pdf#page=40>`__,
+`Paraná permitting flow reference <https://www.fiepr.org.br/central-de-informacoes/relacoes-governamentais/uploadAddress/INSTRUCAO-NORMATIVA-N-65%2C-DE-01-DE-DEZEMBRO-DE-2025%5B116394%5D.pdf#page=47>`__,
+`IPCC 2019 Refinement, Table 6.8 <https://www.ipcc-tfi.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=34>`__,
+`UNIDO, Três Fronteiras evaluation visit, pp. 66–67 <https://downloads.unido.org/ot/41/04/41040341/EvalRep_150014_Final%20Report%20Terminal%20Evaluation_Biogas%20Brazil.pdf#page=66>`__.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately

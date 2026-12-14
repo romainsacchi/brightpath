@@ -15707,7 +15707,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.00117,
-      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Potato starch is not the documented supply. A Paraná factory survey gives a useful electricity and wastewater range, but its two plants with a receiving-water outlet report more methane than their reported influent organic loads can supply on the same operating basis. Verify coincident wastewater and gas measurements, external digester feeds if any, and the final effluent before using those balances for the cassava share. Preserve the archive total and the two separate crop origins.",
+      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Potato starch is not the documented supply. The Paraná Horizonte site measured the decline in chemical oxygen demand through three deep anaerobic ponds before further treatment and river discharge. Combining those concentrations with independently reported flow scenarios gives 26 to 43 grams of methane per kg of cassava starch before capture or adjustment for removed sludge. These scenarios are not measured releases or evidence of the mill that supplied the mine. The Três Fronteiras site confirms that covered digestion, heat and power recovery, and digestate irrigation are also used in Paraná, but its evaluation found unreliable gas monitoring. The treatment route materially changes the cassava inventory. Keep the blend open and preserve the reported mass and crop shares.",
       "links": [
         {
           "consumer_id": 4575,
@@ -15733,7 +15733,12 @@
         "https://zenodo.org/records/24278693 (record 4575, publication 6776, exchange 12)",
         "https://www.samarco.com/wp-content/uploads/2020/12/2012-Relatorio-Anual-de-Sustentabilidade.pdf#page=57 (documented use of both crops)",
         "https://repositorio.uel.br/items/77e5f36d-04cb-49fb-8e94-6930934978f0 (Taiatele Junior, Table 6, plant output, utilities, wastewater and biogas)",
-        "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21 (IPCC, section 6.2.3.2, maximum methane production from chemical oxygen demand)"
+        "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21 (IPCC, section 6.2.3.2, maximum methane production from chemical oxygen demand)",
+        "https://doi.org/10.1590/S0100-69162006000100026 (Horizonte ponds and stage-specific chemical oxygen demand, Figures 1 and 2)",
+        "https://globalmethane.org/documents/ag_brazil_res_assessment.pdf#page=40 (surveyed wastewater volume)",
+        "https://www.fiepr.org.br/central-de-informacoes/relacoes-governamentais/uploadAddress/INSTRUCAO-NORMATIVA-N-65%2C-DE-01-DE-DEZEMBRO-DE-2025%5B116394%5D.pdf#page=47 (Paraná permitting reference flow)",
+        "https://www.ipcc-tfi.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=34 (Table 6.8, deep anaerobic pond factor)",
+        "https://downloads.unido.org/ot/41/04/41040341/EvalRep_150014_Final%20Report%20Terminal%20Evaluation_Biogas%20Brazil.pdf#page=66 (Paraná demonstration mill, site visit and monitoring limitations)"
       ]
     },
     {
