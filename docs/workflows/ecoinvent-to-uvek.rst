@@ -25361,6 +25361,25 @@ verified feed and production route.
 `Handbook of Non-Ferrous Metal Powders, chapter 16, water atomization <https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/TEKNOLOGI%20REKAYASA%20MATERIAL%20PERTAHANAN/Handbook_of_non-ferrous_metal_powders.pdf#page=334>`_,
 `Pometon technical report, sections 2.5.2–2.5.4 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=28>`_.
 
+The Haoteng commissioning tests give a separate check on air releases
+from atomized powder production. The report extrapolates about 134 kg
+of particulate matter per year from the shared melting stack. Spread
+over the three powder lines' 3,500 tonnes per year, this gives 38 mg
+per kg of finished powder. Assigning all of that stack's load to the
+1,500-tonne pure copper line gives 89 mg/kg. These scenarios cover the
+controlled melting stack only. They leave the pure line's share, dust
+composition and uncollected releases unknown. The oxide roasting and
+gas combustion stacks serve separate product lines.
+
+Pometon's report also gives about 15 kWh per kilogram for melting and
+processing copper-based powders on its separate gas-atomization line.
+At the six archived powder doses this equals about 0.36% of the
+positive smelter electricity recorded in each inventory. This is a
+high-energy comparison across powder-making routes. It leaves the
+feedstock and direct releases unresolved for the six CLIC purchases.
+`Haoteng commissioning report, Tables 9.1-2 and 9.2-12 and section 4.1.2 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=63>`_,
+`Pometon technical report, section 2.7.9 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=33>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
