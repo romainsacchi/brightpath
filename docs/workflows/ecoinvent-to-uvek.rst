@@ -26119,6 +26119,21 @@ process emissions. A helper still needs gas-specific releases and a
 yield basis that accounts for the workbook's explicit loss row once.
 `imec, environmental footprint of logic technologies, slides 22–23 <https://www.semi.org/sites/semi.org/files/2022-11/07%20Cedric%20Rolin.pdf#page=22>`_.
 
+The updated imec comparison gives 1,216 kWh per 300 mm wafer for
+conventional N7 and 1,193 kWh for N7 with EUV, a difference of
+about 2%. It models 5,507 and 4,911 litres of tap water supplied
+to make ultrapure water, respectively. Under the study's abatement
+assumptions, direct process-gas climate impacts are 86.7 and
+65.7 kg CO₂-equivalent per wafer. The conventional route therefore
+has about 32% higher direct climate impacts in this model, even
+though its electricity demand is similar. The results are generic
+fab estimates. The authors' figure per square centimetre uses
+functional die area for a much smaller chip and embeds yield
+assumptions. Use the per-wafer figures for screening before applying
+the A100 inventory's own loss accounting. The study excludes fab
+waste treatment and does not establish a complete UVEK helper.
+`Garcia Bardon et al., 2023 logic technology assessment, Figures 2–6 and section III <https://iedm23.mapyourshow.com/mys_shared/iedm23/handouts/28-1_Wed_13242.pdf#page=3>`_.
+
 TSMC's 2024 sustainability report gives the 2020 product carbon
 footprint for its N7–N10 group as 3,148 kg CO₂ equivalent per wafer,
 versus 731 kg for its N16–N90 group. The totals reflect each group's
