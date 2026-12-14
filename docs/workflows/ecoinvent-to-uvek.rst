@@ -21070,6 +21070,24 @@ review.
 `Roffeis et al., section 2.2.1, German manufacturing and waste context <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC contact-formation inventory <https://clic.psi.ch/datasets/perovskite-cell-contact-formation/versions/1.0.0/>`_.
 
+The same contact-formation inventory records a separate negative
+5.728 mg per cell against a market that supplies stocked copper
+anode slime. The contact step prints silver paste. The workbook
+normalises 4,001 kg of silver, tin and organic paste inputs and a
+200 kg negative stockpiling row to the same count of metallized
+cells. The row is therefore about 5% of the combined paste input.
+The primary paper specifies 95% silver in the paste and lists mixed
+metal waste for the module as a whole. Neither the ratio nor the
+module total identifies the form, silver content or route of the
+negative exchange. A commercial refiner accepts silver-bearing
+production pastes, but the archived exchange gives no evidence of
+that route. BrightPath flags this exact exchange until its material
+and the intended treatment demand or substitution credit are
+confirmed. The archived amount, silver purchase and separate
+aluminium waste are unchanged.
+`Roffeis et al., section 2.2.1 and Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8>`_,
+`Heraeus, production pastes accepted for precious metal refining <https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7>`_.
+
 Module assembly records 5.17 g of a positive copper intermediate and
 5.17 g of negative raw electronics scrap per square metre. The
 positive link now uses the native Swedish blister-copper converter for

@@ -9589,6 +9589,45 @@
     },
     {
       "archived_identity": [
+        "market for stockpiling of anode slime from electrorefining of copper, anode",
+        "stockpiling of anode slime from electrorefining of copper, anode",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -5.7279827870239765e-06,
+      "basis": "Contact formation prints silver paste and has a separate 5.728 mg negative exchange against a market for stocked copper anode slime. Its mass is about 5% of the combined silver, tin and organic paste inputs. The paper lists mixed metal waste at the module level, so that ratio does not establish the material, silver content or receiving operation for this exchange. A native silver producer would make the negative exchange an avoided supply, while a waste service would model treatment. Confirm the original material and whether this is a treatment demand or a substitution credit before mapping it.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 347, contact formation, exchange 17 and separate paste inputs)",
+        "https://clic.psi.ch/datasets/perovskite-cell-contact-formation/versions/1.0.0/ (B10 archived flow and negative sign)",
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8 (Roffeis et al., Table 2 and section 2.2.1, paste and aggregate waste)",
+        "https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7 (commercial recycling accepts precious-metal-bearing production pastes)"
+      ],
+      "links": [
+        {
+          "consumer_id": 347,
+          "consumer_publication": 347,
+          "exchange_index": 17,
+          "archived_database": null,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "9bf81eddc40aa84768af419b1dece320",
+            "identity": [
+              "perovskite cell contact formation",
+              "metallized perovskite cell",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-8939a893c13a4974b5bec56c5ff4eda7"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "chemical production, inorganic",
         "chemical, inorganic",
         "GLO",
