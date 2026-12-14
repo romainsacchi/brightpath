@@ -413,10 +413,12 @@ def validate_migration_resource(resource: dict) -> None:
         if rule["target"].get("recipe_ref") in zero_recipes and not profiles:
             raise MigrationError("Zero-burden recipes require exact signed cut-off profile approvals.")
         for entry in profiles:
-            recipe_id = entry.get("target", rule["target"]).get("recipe_ref")
-            if recipe_id not in zero_recipes:
-                continue
             review = entry["review"]
+            handoff = review.get("scoped_waste_handoff")
+            direct_recipe = entry.get("target", rule["target"]).get("recipe_ref")
+            recipe_id = handoff["recipe_ref"] if handoff else direct_recipe
+            if not handoff and recipe_id not in zero_recipes:
+                continue
             shared_review = rule_review(resource, rule)
             if (
                 axis != "technosphere"
@@ -432,6 +434,15 @@ def validate_migration_resource(resource: dict) -> None:
                 or not shared_review.get("evidence")
             ):
                 raise MigrationError("Zero-burden recipes require exact signed cut-off profile approvals.")
+            if handoff and (
+                recipe_id not in zero_recipes
+                or direct_recipe in zero_recipes
+                or resource["target_profile"].get("system_model") != "cutoff"
+                or review["source_sign"] != -1
+                or review.get("role_conversion")
+                or resource["recipes"][recipe_id]["unit"] != rule["source"]["unit"]
+            ):
+                raise MigrationError("Scoped waste handoffs require a signed, unit-compatible cut-off recipe.")
             approved_zero_recipes.add(recipe_id)
             # A signed waste handoff is a direct endpoint, not a stock that another recipe can consume.
             if review["source_sign"] == 1:

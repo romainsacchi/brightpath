@@ -451,6 +451,7 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     outputs = decision["witnesses"]["source"].get("reference_outputs")
     source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
     factor = rule.get("conversion_factor")
+    sign_review = rule.get("reference_flow_sign_review", {})
     # A scoped recipe measured in source units supplies its own unit conversion through its inputs.
     unit_change = "recipe_ref" not in rule["target"] and _identity(rule["target"])[3] != _identity(rule["source"])[3]
     exact_native_unit_change = (
@@ -463,15 +464,21 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     if (
         source_reference is None
         or (factor != source_reference and not exact_native_unit_change)
-        or rule.get("reference_flow_sign_review", {}).get("status") != "verified"
+        or sign_review.get("status") != "verified"
         or recipe is None
-        # An exact exchange can narrow an existing signed handoff approval.
+        # Empty recipes require both a signed handoff and an exact exchange.
         or (
             recipe.get("zero_burden")
             and not (
-                rule["target"] == approved_target
-                and decision.get("alternatives_only")
-                and "exchange_match" in alternative
+                "exchange_match" in alternative
+                and (
+                    (rule["target"] == approved_target and decision.get("alternatives_only"))
+                    or (
+                        sign_review.get("scoped_waste_handoff") == approved_target
+                        and decision["confidence"] in {"medium", "high"}
+                        and alternative["exchange_match"]["amount"] < 0
+                    )
+                )
             )
         )
         or _canonical_unit(recipe["unit"]) != _identity(rule["source"])[3]

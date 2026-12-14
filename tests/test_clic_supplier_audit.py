@@ -1211,6 +1211,51 @@ def test_european_remelter_scrap_uses_native_recycling_handoff():
     )
 
 
+def test_other_aluminium_waste_handoff_requires_the_exact_exchange():
+    recipe_id = "clic-primary-aluminium-other-recycling-handoff"
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-0930282b4ba7e381"]
+    scope = next(item for item in decision["recipe_alternative"] if item["recipe_id"] == recipe_id)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    waste = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    activity = {
+        **identity,
+        "code": next(iter(scope["runtime_foreground_codes"])),
+        "exchanges": [production, waste],
+    }
+    other_activity = {**activity, "code": "unreviewed-landfill"}
+    provider = audit.PackageCatalogProvider()
+    source = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document([activity, other_activity], source), audit.TARGET, provider, audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    recovered, disposed, *helpers = result.value.data
+    recipe_ids = {helper["brightpath_conversion"]["recipe_id"]: helper for helper in helpers}
+    handoff = recipe_ids[recipe_id]
+    landfill = recipe_ids["clic-inert-mineral-waste-collection-and-landfill"]
+    assert [(edge["type"], edge["amount"]) for edge in handoff["exchanges"]] == [("production", 1)]
+    assert recovered["exchanges"][1]["name"] == handoff["name"]
+    assert disposed["exchanges"][1]["name"] == landfill["name"]
+    assert recovered["exchanges"][1]["amount"] == disposed["exchanges"][1]["amount"] == -waste["amount"]
+
+    changed = {**activity, "exchanges": [production, {**waste, "amount": waste["amount"] * 2}]}
+    result = audit.execute_background_migration(
+        audit.document([changed], source), audit.TARGET, provider, audit.POLICY
+    )
+    assert not result.succeeded
+    assert any(
+        issue.code == "migration.uvek_supplier_quality_blocked"
+        and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in result.report.issues
+    )
+
+
 def test_ronnskar_scrap_uses_native_handoff_only_for_reviewed_amounts():
     rule_id = "bp-d070e1c44bc20c4a"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]

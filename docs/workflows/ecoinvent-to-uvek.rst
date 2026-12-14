@@ -24247,13 +24247,12 @@ recycler's gate.
 `International Aluminium Institute, bauxite residue in cement, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/technology_roadmap_-_br_use_in_cement_2020.pdf#page=10>`_,
 `European Aluminium, commercial bauxite residue shipments <https://www.coralis-h2020.eu/wp-content/uploads/2021/10/industry-insights-of-industrial-symbiosis-in-practice.pdf#page=14>`_.
 
-The Russia and Other Europe alumina record (4350) also mislabels a
-different recycled by-product as inert waste for final disposal. Its
-mass matches the survey's “Other” recycling row, not a landfill
-row. BrightPath refuses that exact exchange at runtime even though the
-general inert-waste landfill supplier is approved. The survey's
-separate solid industrial landfill total includes a hazardous
-subtotal. Both figures cover 81.20% of surveyed production. Subtracting
+The Russia and Other Europe alumina record (4350) also labels a
+recycled by-product as inert waste for final disposal. Its mass
+matches the survey's “Other” recycling row and uses the plant-gate
+handoff described below. The survey's separate solid industrial
+landfill total includes a hazardous subtotal. Both figures cover
+81.20% of surveyed production. Subtracting
 the hazardous subtotal leaves 4.775 g of non-hazardous solids per kg of
 alumina. A 2018 register entry for the Ural refinery identifies an
 industrial landfill that accepts clean refractory brick and boiler
@@ -24268,27 +24267,20 @@ The landfill class cannot be established from the reported mass.
 `RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Ural industrial landfill, entry 66-00117 in the 2018 register amendment <https://base.garant.ru/72010984/f7ee959fd36b5699076b35abf4f52c5c/>`_.
 
-Four more exchanges carry the same inert-landfill label even though
-the survey records them under other by-products for external
-recycling. They are the global alumina exchange (4326), at 12.385 g
-per kilogram, and the North American, European and African anode
-paste exchanges (4341, 4346 and 4359), at 2.002, 3.737 and 0.714 g
-per kilogram, respectively. BrightPath flags each exact exchange
-in the published archive and its source workbook. The separate
-landfill exchanges keep their own reviews. Identifying a recycling
-supplier still requires the material and the receiving operation.
-`International Aluminium Institute, global, North American, European and African product sheets, row 83 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
-`RAWCLIC aluminium workbook, Al_Mining_GLO row 53, PR3 row 53, PR4 row 52 and PR7 row 18 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
-
-The IAI report includes on-site waste handling and inbound freight
-and refers to separate inventories for recycling. Its boundary
-supports recording the outgoing mass of those six exchanges at the
-plant gate. The same report gives no receiving facility or material
-composition. BrightPath requires a signed direct mapping for a
-helper that records only a transfer. These six exchanges share a
-source supplier with genuine landfill uses, so a single direct
-replacement would change the treatment of other exchanges. Their
-existing holds remain in place.
+Six exchanges carry an inert-landfill label even though the survey
+records them as other by-products for external recycling. They are the
+global, Oceanian and Russia and Other Europe alumina exchanges (4326,
+4335 and 4350) and the North American, European and African anode paste
+exchanges (4341, 4346 and 4359). They use one medium-confidence helper
+that records the outgoing mass at the plant gate. The IAI study
+includes on-site waste handling and inbound freight and refers to
+separate inventories for recycling. The helper records only the
+transfer. Material composition and receiving plants are unspecified.
+Downstream freight, treatment and credits are outside the handoff.
+The approval applies to the exact exchanges, including their recorded
+amounts and activity identifiers. The regular UVEK landfill supplier
+remains available for other reviewed uses.
+`International Aluminium Institute, regional product sheets, row 83 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `IAI 2019 LCI report, sections 3.3 and 4.2 <https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx>`_.
 
 The global and European alumina inventories (4326 and 4345) also
@@ -24297,7 +24289,11 @@ to an incineration supplier. Both quantities match the hazardous
 subtotal in the survey's landfill section. The exact exchanges
 require review before conversion. The survey gives no waste
 composition, pretreatment or landfill class for either subtotal.
-`IAI global and European product sheets, cell E97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+In the global inventory, the total and hazardous subtotal cover
+30.00% and 29.82% of surveyed alumina production, respectively.
+The two reported averages need a common coverage basis before
+calculating the non-hazardous mass.
+`IAI global and European product sheets, cells E96–F97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, Al_Mining_GLO row 56 and PR4 row 21 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
 The same survey identifies 14 steel by-product exchanges sent for
