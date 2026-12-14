@@ -36177,6 +36177,21 @@ the type or receiving operation for the legacy workbook row.
 `Worldsteel co-products survey summary, p. 2 <https://worldsteel.org/wp-content/uploads/Co-Products-2020.pdf#page=2>`_,
 `Korean industry statistics reproduced in the 2025 slag assessment, Figure 3 <https://www.jsge.or.kr/articles/xml/dObe/>`_.
 
+The source workbook records both entries as single negative exchanges
+on a one-kilogram steel basis, at row 68 in the Brazilian sheet and
+row 12 in the South Korean sheet. Neither has a separate blast-furnace
+slag line or a linked treatment operation. The Chinese crude-steel
+sheet in the same workbook records 330 g of blast-furnace slag and a
+separate 181 g of converter slag per kilogram of steel. The Korean
+quantity alone cannot identify the furnace. For example, a separate
+Iranian industrial inventory reports 261 g per kilogram of slab for
+an electric arc furnace fed by direct reduced iron. That study
+describes a different plant and provides no treatment split for
+either CLIC record. The primary slag entries need to confirm the
+original material, unit and fate before either exchange can be linked.
+`RAWCLIC iron workbook, PR1, PR4 and PR9 crude-steel sheets <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Ramirez et al., Appendix D, Table D1, Hormozgan steelworks <https://pure.tudelft.nl/ws/portalfiles/portal/85628675/1_s2.0_S0959652620348095_main.pdf#page=15>`_.
+
 The Brazil Steel Institute's 2017 survey reports 607 g of all direct
 coproducts and residues per kilogram of crude steel. The reported
 shares yield about 164 g of steelmaking aggregate and 255 g of blast
