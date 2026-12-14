@@ -18761,11 +18761,17 @@ One kilogram of native UVEK bulk silicon carbide scores about 5.1 kg
 in the same EF 3.1 climate indicator. These are partial checks, without
 a score for continuous fibre production. The GENESIS engine table
 already includes about 9,484, 3,443 and 5,554 kWh per engine for records
-4268, 4275 and 4291, respectively. That electricity covers the engine
-as a whole. Its description does not show whether it includes any
-laminate processing.
+4268, 4275 and 4291, respectively. All three workbook notes derive
+the electricity from Airbus's 2021 company figures, scaling them by
+operating empty weight and then by component mass. Airbus reports
+energy at its own operations. The figures do not provide electricity
+for the suppliers that make the fibre and composite stock. A stock
+helper can account for those upstream stages while retaining the
+foreground manufacturing total. A helper that also includes machining
+or finishing the engine part would need a separate boundary check.
 `Karadimas et al., laminate inventory, Table 1 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`_,
-`GENESIS engineering workbooks, turboprop manufacturing energy, Table A1.1 <https://doi.org/10.5281/zenodo.8155003>`__.
+`GENESIS engineering workbooks, turboprop manufacturing energy, Table A1.1 and reference 28 <https://doi.org/10.5281/zenodo.8155003>`_,
+`Airbus 2021 Board Report, environmental metrics and site scope <https://www.airbus.com/sites/default/files/2022-02/Report%20of%20the%20Board%20of%20Directors%202021.pdf#page=78>`_.
 
 Continuous aerospace fibre requires more than the matrix powder. It
 can be made by spinning a polycarbosilane precursor, curing the fibre
@@ -18801,6 +18807,22 @@ patent scenarios. These are quantities for testing a future helper.
 The workbooks do not specify the actual fibre fraction, grade or
 manufacturing route.
 `European patent EP 4527875 A1, Tables 2 and 5 and paragraphs 83–85 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4527875NWA1/document.pdf#page=13>`_.
+
+The Daishan pilot design gives a utility benchmark for solid precursors
+intended for fibre and composite development. At its combined design
+output of one tonne per year of two precursor grades, the shared estimate
+is 200 kWh of electricity and about 100 kg of steam per kilogram of
+precursor. The design gives neither separately metered utilities for
+the two grades nor a commercial fibre-line inventory. Using that shared
+electricity estimate with the 40% fibre scenario and the published firing
+yields gives 106–111 kWh per kilogram of the combined archived composite
+purchase for precursor electricity alone. This assumes one kilogram
+of solid precursor per kilogram of unfired fibre and excludes spinning
+losses, curing, firing and laminate production. In all three inventories
+the pilot scenario adds about twice the electricity already recorded
+for making both engines. A representative commercial fibre supply is
+still needed to approve a common helper.
+`Daishan pilot environmental assessment, Tables 4.5-1 and 4.5-6 <https://www.daishan.gov.cn/module/download/downfile.jsp?classid=0&filename=08f704e74fb24562a5e775a62a7f9b95.pdf#page=101>`_.
 
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
