@@ -25905,6 +25905,28 @@ along with a tailings-only estimate of releases over time.
 `Canada NPRI, Raglan 2023, on-site disposals and nickel discharge <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=4105&npriId=5448&reportYear=2023>`_,
 `Doka, UVEK sulfidic tailings model, section 4.1 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_.
 
+Raglan's permit traces runoff from the tailings stack to the
+Katinniq treatment plant, where it mixes with other site water
+before lime treatment and filtration. The operator reports
+860,000 m³ of water treated at Katinniq in 2023. That is about
+0.70 litres per kilogram of that year's estimated tailings if the
+entire mixed flow is charged to the current deposit. The other
+plants treated 1.36 million m³ of water that year, including
+901,000 m³ in the nickel recovery plants. A tailings helper should
+use the separate stack runoff flow and its own treatment burden.
+The full site total includes water from other sources and routes.
+
+A field trial at the same stack found about 83% lower oxygen uptake
+under a partial rock cover than on uncovered test areas. The covered
+and uncovered tests ran at different temperatures and did not measure
+saturation. The result supports including cover and closure as separate
+stages. It does not give a scaling factor for nickel releases in
+water. Neither field result establishes the disposal route or moisture
+basis for the CLIC beneficiation exchange.
+`Raglan operating permit, Table II-2 and Annex 2-A <https://www.environnement.gouv.qc.ca/programmes/prri/documents/modification-attestation-assainissement-mine-Raglan.pdf#page=11>`_,
+`BQE Water, Raglan annual treatment volumes <https://www.bqewater.com/wp-content/uploads/2024/04/BQE-Water-2023-Annual-Report.pdf.pdf#page=62>`_ and
+`Raglan stack oxygen consumption tests, uncovered and partial-cover results <https://central.bac-lac.gc.ca/.item?app=Library&id=TC-BRC-516&oclc_number=1032984755&op=pdf#page=49>`_.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
