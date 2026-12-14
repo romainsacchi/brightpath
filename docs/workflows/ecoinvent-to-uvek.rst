@@ -18582,16 +18582,49 @@ camera. That input still has unresolved mine waste and resource links.
 `U.S. beryllium metal inventory <https://clic.psi.ch/datasets/beryllium-metal-production-in-the-united-states/versions/1.0.0/>`_,
 `Published CLIC archive, records 4063, 4064 and 4391–4394 <https://zenodo.org/records/24278693>`__.
 
-The scandium oxide amounts show a similar pattern. The archived amount
-is twice the oxide equivalent of the two quantified concentrations,
-using the same camera mass. The other measurements are below the
-quantification limit. The quantity and supply remain open. The public
-bauxite-residue pilot gives a separate oxide-gate model, but its acid
-leaching, confidential reagents and residue treatment are not the
-same as production from rare-earth tailings. The available TianGong
-record is labelled scandium oxide but declares arsenic trioxide as its
-reference flow, so it cannot be used as supplied.
+For the scandium oxide in SHIFT6m records 4063 and 4064, the mean
+of the two quantified Table E7 values gives 2.913 micrograms of
+elemental scandium per 1.711 g camera. That corresponds to 4.467
+micrograms of scandium oxide. Both author files report 8.935
+micrograms. Dividing by the mass of a single scandium atom
+reproduces that amount, and Sc₂O₃ has two scandium atoms. Four
+measurements were detected without quantification and two were
+below detection. The calculation reproduces the authors' apparent
+use of the quantified results and leaves the true average across
+all eight samples uncertain. The supplier and amount remain open
+in the conversion.
 `Tantawi and Hua, back-camera concentrations in Table E7 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx>`_,
+`SHIFT6m original LCI deposit, author exchange 50 <https://doi.org/10.17632/w3gyzc4x5s.1>`__.
+
+The original supply models oxide made from rare-earth tailings at
+Bayan Obo. Recovery from titanium dioxide residues is relevant to
+generic supply because it dominates reported world production.
+The Yunnan Dongkang draft gives a route to finished oxide from two
+chloride waste streams. Its product table gives 28 tonnes of oxide
+and 30 tonnes of fluoride per year, while its technical summary gives
+40 tonnes of oxide per year. The reagent table combines the oxide,
+fluoride and niobium lines. For example, it assigns 416 tonnes per
+year of extractant, solvent oil and tributyl phosphate to their
+shared first extraction. An oxide-only estimate needs an internally
+consistent output figure and the oxide line's share of the common
+reagents, utilities and waste treatment. No named UVEK supply was
+found for the oxide, oxalic acid or the specified extractants.
+The Henan expansion also
+reports several scandium compounds on an oxide-equivalent basis.
+The European titanium dioxide pilot demonstrates recovery as a
+fluoride salt and leaves the oxide finishing step outside its
+inventory.
+`Wang et al., Bayan Obo production <https://doi.org/10.1016/j.jclepro.2020.122464>`_,
+`Global scandium material flow study <https://www.sciencedirect.com/science/article/abs/pii/S0921344926002107>`_,
+`Yunnan Dongkang draft, tables 2.2-1, 2.4-1 and 2.9-1 <https://qxb-img-osscache.qixin.com/qianlima/%E4%BA%91%E5%8D%97%E4%B8%9C%E9%92%AA%E6%96%B0%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%B0%AF%E5%8C%96%E9%92%9B%E7%99%BD%E5%BA%9F%E6%B6%B2%E5%BA%9F%E6%B8%A3%E7%BB%BC%E5%90%88%E5%9B%9E%E6%94%B6%E9%92%AA%E9%92%92%E9%94%B0%E6%9C%89%E4%BB%B7%E9%87%91%E5%B1%9E%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E5%85%AC%E4%BC%97%E5%8F%82%E4%B8%8E%E4%BF%A1%E6%81%AF%E5%85%AC%E7%A4%BA-%E6%B0%AF%E5%8C%96%E9%92%9B%E7%99%BD%E5%BA%9F%E6%B6%B2%E5%BA%9F%E6%B8%A3%E7%BB%BC%E5%90%88%E5%9B%9E%E6%94%B6%E9%92%AA%E9%92%92%E9%94%B0%E6%9C%89%E4%BB%B7%E9%87%91%E5%B1%9E%E9%A1%B9%E7%9B%AE-%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF.pdf#page=40>`_,
+`Henan Rongjia expansion approval <https://sthjj.jiaozuo.gov.cn/2025/01-24/128220.html>`_,
+`Hedwig et al., titanium dioxide waste pilot <https://doi.org/10.1021/acssuschemeng.2c06979>`_.
+
+The bauxite-residue pilot gives a separate oxide-gate model with a
+different feed, acid leaching and confidential reagents. The
+TianGong record is labelled scandium oxide and declares arsenic
+trioxide as its reference flow. The two camera links still lack
+a medium-confidence UVEK supplier.
 `Hengevoss et al., bauxite-residue pilot and its supporting inventory <https://doi.org/10.1016/j.clwas.2024.100129>`_,
 `TianGong dataset reference flow <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=1ae3e767-7646-4fc3-9763-93bb95c8a87b&version=00.01.005>`_.
 
