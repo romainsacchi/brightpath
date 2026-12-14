@@ -30065,19 +30065,27 @@ For the Gulf electrolysis inventory (4356), the two external recycling
 exchanges reproduce the survey's separate carbon and refractory cuts.
 The UAE operator confirms that it treated spent lining for use in
 cement in 2019, while a Bahrain operator reports landfilling the
-carbon and refractory fractions in the same year. This supports a
-recycling model for the explicitly recycled mass, not for the
-separate landfill mass or separately reported waste carbon. The
-UAE route uses crushing before kiln co-processing. Preparation
-alone does not represent the kiln's treatment. A published plant
-example in India gives a nominal 2.69 kWh per tonne of refractory
-throughput for the crusher and screen. This is rated equipment power
-divided by rated throughput, not metered Gulf electricity or total
-pre-treatment energy. A conversion still needs evidence for the
-kiln treatment and an explicit rule for assigning its burdens.
+carbon and refractory fractions in the same year.
+
+The Gulf refractory exchange now uses a medium-confidence helper
+for the exact 5.264 g per kilogram of liquid aluminium sent to
+recycling. Qatar's operator reports sending the refractory cut
+to cement producers. The UAE operator commissioned a crusher with
+baghouse dust control in 2019 and documented the use of processed
+lining in a cement kiln in Ras Al Khaimah. The helper covers
+preparation and the handoff of accepted raw feed to the cement
+plant. It assumes 4 Wh of UAE grid electricity per kilogram for
+handling, crushing, screening and dust collection. The 2.69 Wh
+benchmark comes from Indian equipment ratings at design throughput.
+The 150 km bulk delivery uses a European lorry as a proxy. The
+actual processor, route, packaging and dust releases are unknown.
+Shared clinker production stays with the cement system. There is
+no substitution credit. Mixed landfill and other waste streams
+remain separate.
 `EGA 2019 spent lining recycling figures <https://media.ega.ae/ega-marks-global-recycling-day-after-reaching-highest-ever-levels-of-recycling-last-year/>`_,
 `Alba 2019 sustainability report, spent pot lining <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
-`Mahan refractory processing, Table 4 <https://www.researchgate.net/publication/400075034_Sustainable_Utilization_of_Spent_Pot_Lining_SPL_Non-Carbon_Portion_by_Co-Processing_in_Cement_Industries>`_.
+`IAI case study, 2019 UAE preparation plant, p. 47 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=47>`_ and
+`Mahan refractory processing, Table 4 <https://icsoba.org/assets/files/publications/2025/Papers/AL73%20-%20Sustainable%20Utilization%20of%20Spent%20Pot%20Lining%20%28SPL%29%20Non-Carbon%20Portion%20by%20Co-Processing%20in%20Cement%20Industries.pdf#page=8>`_.
 
 The Gulf survey reports 7.55 kg of carbon lining and 5.26 kg of
 refractory lining for recycling per tonne of liquid aluminium. It lists
@@ -30103,7 +30111,7 @@ survey's first cut would produce 11–21 kg of gross CO₂ per tonne of
 aluminium. The corresponding range for the refractory cut is 0–3.9 kg.
 These bounds use the published ranges for carbon content. They give
 neither measured emissions nor the net change from replacing fuel.
-The audit and Premise preparation still flag both recycling exchanges.
+The carbon-rich recycling exchange still needs a supplier decision.
 `Al Jawi et al., Ras Al Khaimah kiln study <https://doi.org/10.1007/978-3-030-36408-3_172>`_,
 `IAI composition ranges for the two cuts, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=16>`_.
 

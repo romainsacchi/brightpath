@@ -2936,9 +2936,10 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 8
+    assert sum(len(row["links"]) for row in groups) == 7
     assert {link["consumer_id"] for row in groups for link in row["links"]} == {4331, 4342, 4347, 4356}
-    must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4356]
+    assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4356} == {8}
+    must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4331]
     assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
     owner = must_flag[0][1]["runtime_owner"]
     exchanges = [
@@ -2954,7 +2955,7 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
     ds = {
         **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
         "code": owner["code"],
-        "exchanges": [*exchanges, {**refractory, "amount": -0.00665}],
+        "exchanges": [*exchanges, {**refractory, "amount": -0.02}],
     }
     source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
     assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {
