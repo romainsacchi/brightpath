@@ -23,6 +23,114 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "corrected_amount": 0.021707,
+      "basis": "Engels et al. Table 5 reports this water under emissions to water and separately lists drying steam and solid tailings. The reported wastewater matches the water intake less drying steam to the printed precision. Restore the modelled 0.021707 cubic metres of water leaving the process to the unspecified receiving-water compartment. This is the water volume only. Keep the separate tailings, drying and pollutant exchanges. The table does not specify settling, recycling, a treatment plant or a water body.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5, flotation water input and emissions)",
+        "https://doi.org/10.1016/j.jclepro.2022.130474 (primary graphite flotation inventory)",
+        "https://zenodo.org/records/24278693 (CLIC records 2005 and 4554)"
+      ],
+      "links": [
+        {
+          "consumer_id": 2005,
+          "consumer_publication": 5942,
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "clic-0604ef8138af5fbe8429a16048ec8db7",
+            "identity": [
+              "natural graphite concentration",
+              "graphite ore, concentrated",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.021707,
+          "elementary_flow": [
+            "Water",
+            [
+              "water"
+            ],
+            "cubic meter"
+          ]
+        }
+      ],
+      "required_companion": {
+        "archived_identity": [
+          "treatment of non-sulfidic tailing, off-site",
+          "non-sulfidic tailing, off-site",
+          "GLO",
+          "kilogram"
+        ],
+        "archived_amount": -8.596,
+        "archived_database": null
+      }
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "corrected_amount": 0.021707,
+      "basis": "Engels et al. Table 5 reports this water under emissions to water and separately lists drying steam and solid tailings. The reported wastewater matches the water intake less drying steam to the printed precision. Restore the modelled 0.021707 cubic metres of water leaving the process to the unspecified receiving-water compartment. This is the water volume only. Keep the separate tailings, drying and pollutant exchanges. The table does not specify settling, recycling, a treatment plant or a water body.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5, flotation water input and emissions)",
+        "https://doi.org/10.1016/j.jclepro.2022.130474 (primary graphite flotation inventory)",
+        "https://zenodo.org/records/24278693 (CLIC records 2005 and 4554)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4554,
+          "consumer_publication": 6755,
+          "exchange_index": 9,
+          "runtime_code_aliases": [
+            "clic-f74cb09be8374823beca05ca19bf7616"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0230",
+            "identity": [
+              "concentration of graphite concentrate, flotation",
+              "graphite concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.021707,
+          "archived_comment": null,
+          "elementary_flow": [
+            "Water",
+            [
+              "water"
+            ],
+            "cubic meter"
+          ]
+        }
+      ],
+      "required_companion": {
+        "archived_identity": [
+          "market for non-sulfidic tailing, off-site",
+          "non-sulfidic tailing, off-site",
+          "GLO",
+          "kilogram"
+        ],
+        "archived_amount": -8.596,
+        "archived_database": "ecoinvent-3.10-cutoff"
+      }
+    },
+    {
+      "archived_identity": [
         "market for iron pellet",
         "iron pellet",
         "GLO",
@@ -20546,12 +20654,13 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "Engels et al. Table 5 reports flotation wastewater under emissions to water. The recorded 21.707 litres per kilogram of concentrate reconcile with the intake less drying water, with solid tailings reported separately. The table places 90% of both reagent doses in tailings. RAWCLIC 4554 puts the 1.047 g of pine oil on an oils emission and the 1.396 g of diesel collector on a separate tailings exchange per kilogram of concentrate. Account for these fractions once. China's sector guide assigns zero releases for full recycling in northern plants and gives settling factors for southern plants with incomplete recycling. Its large-plant discharge of 38.84 litres per kilogram is greater than the source inventory's stated intake. The Luobei operating report confirms reuse at a separate site. Verify the recycled, discharged or treated shares before selecting a supplier.",
+      "basis": "Table 5 reports this flotation water as an emission to water, separate from the drying steam and non-sulfidic solid tailings. The reviewed water-output correction requires the unchanged solid-tailings exchange. If that exchange or the water inventory was edited, verify the water balance and receiving route before assigning a supplier.",
       "links": [
         {
           "consumer_id": 2005,
           "consumer_publication": 5942,
           "exchange_index": 9,
+          "allow_reviewed_elementary_correction": true,
           "runtime_owner": {
             "code": "clic-0604ef8138af5fbe8429a16048ec8db7",
             "identity": [
@@ -20569,6 +20678,7 @@
           "consumer_id": 4554,
           "consumer_publication": 6755,
           "exchange_index": 9,
+          "allow_reviewed_elementary_correction": true,
           "runtime_code_aliases": ["clic-f74cb09be8374823beca05ca19bf7616"],
           "runtime_owner": {
             "code": "rawclic-reviewed-0230",

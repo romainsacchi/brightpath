@@ -17670,11 +17670,15 @@ discharged per tonne of concentrate, with about 2.22 kilograms of chemical
 oxygen demand and 11.3 grams of petroleum hydrocarbons per cubic
 metre discharged, assuming a water density of one tonne per cubic
 metre. These are ratios of sector factors, not measured concentrations
-or data for the CLIC plant. The archived 21.707 cubic metres per tonne
-comes from water intake minus drying steam. It is neither the national
-generation factor nor the discharge factor. Do not load the full
-archive volume onto a municipal or high-salt treatment service, or
-count its separately reported collector residue again.
+or data for the CLIC plant. In the source inventory, 21.707 cubic
+metres per tonne is the difference between water intake and drying
+steam. Table 5 places this volume under emissions to water. BrightPath
+restores it as a direct water output to the unspecified receiving-water
+compartment for these two records. The correction requires the
+original solid-tailings exchange and preserves the separate steam,
+tailings and any separately reported reagent residues. The wastewater
+release is a modelled volume. The study does not specify the actual
+receiving water or whether settling or recirculation occurred.
 
 A separate published reconstruction of the same recipe uses a generic
 wastewater service. Its table gives the 0.021707 value in kilograms
@@ -17682,10 +17686,9 @@ and labels the drying loss of 0.320145 as cubic metres per kilogram.
 Those printed units do not match the original study. The original
 loss is 0.320145 kilograms of steam and the remainder is 0.021707
 cubic metres of water per kilogram of concentrate. This reconstruction
-therefore does not validate the destination of the wastewater. A
-replacement should model the selected plant's settling and recycle or
-receiving water explicitly, without changing the two archived amounts
-on the strength of the sector scenario alone.
+therefore does not validate the destination of the wastewater. Use
+site evidence for any future estimate of settling, water reuse or
+pollutant loads beyond those in the published inventory.
 `Chinese Ministry of Ecology and Environment, industry 1092, pp. 130–132 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf#page=138>`_,
 `Jansens, Table A.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=187>`_.
 

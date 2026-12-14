@@ -8614,3 +8614,59 @@ def test_genesis_reuses_unspecified_release_agent_only_for_exact_biofibre_purcha
             assert not audit.execute_background_migration(
                 audit.document([changed], context), audit.TARGET, provider, audit.POLICY
             ).succeeded
+
+
+@pytest.mark.parametrize("record", [2005, 4554])
+def test_graphite_flotation_preserves_water_vapour_when_restoring_water_output(record):
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        row
+        for row in proof["background_supplier_corrections"]
+        if row["links"][0]["consumer_id"] == record and "elementary_flow" in row["links"][0]
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    profile = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    wastewater = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "amount": link["archived_amount"],
+    }
+    tailings = review["required_companion"]
+    solids = {
+        **dict(zip(audit.FIELDS, tailings["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "database": tailings["archived_database"],
+        "amount": tailings["archived_amount"],
+    }
+    vapour = {
+        "type": "biosphere",
+        "name": "Water",
+        "categories": ("air",),
+        "unit": "cubic meter",
+        "amount": 0.000320145,
+    }
+    dataset = {
+        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+        "code": owner["code"],
+        "exchanges": [wastewater, solids, vapour],
+    }
+    working = deepcopy(dataset)
+    assert not reviewed_clic_exchange_blockers([working], profile)
+    (change,) = prepare_clic_foregrounds([working], profile)
+    water, remaining_solids, remaining_vapour = working["exchanges"]
+    assert change.code == "migration.clic_reviewed_exchange"
+    assert audit._biosphere_identity(water) == ("Water", ("water",), "cubic meter")
+    assert water["type"] == "biosphere" and water["amount"] == 0.021707
+    assert remaining_solids == solids and remaining_vapour == vapour
+    assert not prepare_clic_foregrounds([working], profile)
+
+    duplicate = {**dataset, "exchanges": [*dataset["exchanges"], deepcopy(water)]}
+    assert reviewed_clic_exchange_blockers([duplicate], profile)
+    assert not prepare_clic_foregrounds([duplicate], profile)
+    changed_context = {**dataset, "exchanges": [wastewater, vapour]}
+    assert reviewed_clic_exchange_blockers([changed_context], profile)
+    assert not prepare_clic_foregrounds([changed_context], profile)

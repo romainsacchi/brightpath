@@ -225,6 +225,7 @@ def reviewed_clic_exchange_blockers(data, source):
 def _reviewed_elementary_flow(dataset, exchange, review, link):
     """Restore a documented release or land transformation from its archived supplier proxy."""
     name, categories, unit = link["elementary_flow"]
+    identity = name, tuple(categories), unit
     amount = review["corrected_amount"]
     if (
         exchange.get("formula")
@@ -232,7 +233,7 @@ def _reviewed_elementary_flow(dataset, exchange, review, link):
         or type(amount) not in (int, float)
         or not isfinite(amount)
         or amount <= 0
-        or any(e.get("type") == "biosphere" and e.get("name") == name for e in dataset["exchanges"])
+        or any(e.get("type") == "biosphere" and _biosphere_identity(e) == identity for e in dataset["exchanges"])
     ):
         return None
     if review.get("restore_land_transformation") is True:
