@@ -20412,6 +20412,22 @@ sent separate portions to acid recovery and the site wastewater plant.
 This is one documented way purchased water, internal treatment and
 eventual discharge can have different boundaries.
 
+The CLIC workbook also records a separate direct water release of
+11.1 litres per kilogram of pigment. It gives no connection to the
+73.4 litres sent to treatment. A full-scale sulfate plant reported
+about 6 kg of 20% waste acid per kilogram of pigment. It rerouted
+about 70% of this stream to internal recovery and used some other
+process water for scrubbing. Treating all 73.4 litres as 20% acid,
+even at a conservative density of one kilogram per litre, would
+imply at least 14.7 kg of acid per kilogram of pigment. The CLIC
+inventory buys 3.22 kg. This rules out using that acid recovery
+recipe for the entire volume on the recorded inputs. BrightPath
+asks for the wastewater split and treatment boundary on the exact
+sulfate-route exchange. The separately reported water release and
+disposal flows retain their original amounts.
+`RAWCLIC titanium workbook, PR1 rows 16, 32–33 and 46–51 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Luo et al., sulfate plant retrofit, section 3.4 and Table 6 <https://doi.org/10.3390/su182211518>`_.
+
 Applying the surveyed sulfate removal range at the archived volume
 would capture 1.31–2.04 kg of sulfate per kilogram of pigment. If all
 the captured sulfate precipitated as gypsum, it would yield 2.34–3.66

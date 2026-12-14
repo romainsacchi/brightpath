@@ -9550,6 +9550,45 @@
     },
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.0734,
+      "basis": "The sulfate-route inventory requests treatment of 73.4 litres per kilogram of pigment. The workbook records a separate 11.1-litre direct water release, dissolved sulfate and 3.27 kg of digestion residue, with no link from those rows to the treatment volume. The full-scale sulfate-process benchmark sends only about 6 kg of concentrated waste acid per kilogram of pigment to recovery or neutralisation, and distinguishes reused cooling and process water. Its acid concentration cannot apply to the whole archived volume on the recorded acid input. Identify the volumes by stream and confirm any treatment and residue handling already included before selecting a UVEK treatment.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4967, publication 7168, exchange index 24)",
+        "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR1_TiO2_CN_SulfateRoute, rows 16, 32, 33, 46 and 51)",
+        "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=15 (surveyed sulfate wastewater concentrations)",
+        "https://doi.org/10.3390/su182211518 (Luo et al., Section 3.4 and Table 6, water reuse, acid routing and gypsum)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4967,
+          "consumer_publication": 7168,
+          "exchange_index": 24,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0643",
+            "identity": [
+              "mining, concentration and production of titanium dioxide pigment through sulfate route in china",
+              "titanium dioxide, pigment",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-a53991ac5549419e89023fd89e5ced63"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "chemical production, inorganic",
         "chemical, inorganic",
         "GLO",
