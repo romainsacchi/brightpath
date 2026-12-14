@@ -33155,6 +33155,19 @@ exact exchange and preserves the reported amount.
 `Dajishan tungsten mine, crushing flowsheet and section 3.3.4 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=131>`_,
 `RAWCLIC tungsten inventory, PR1 row 27 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
+The Changfeng processing project gives a separate scale check. Its
+design lists 120 tonnes per year of discarded grinding balls, sold
+for recycling, and 226 tonnes per year of tungsten concentrate.
+Charging all the grinding-ball scrap at this multi-metal site to
+tungsten would give about 0.53 kg per kilogram of concentrate. That
+is roughly one sixty-fourth of the archived waste-iron quantity.
+This is a conservative comparison across different operations, not
+a replacement amount or evidence of a unit error. The existing steel
+recycling handoff would fit verified metal scrap only after checking
+the archived material and quantity.
+`Changfeng project assessment, product balance and solid waste tables <https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=90>`_,
+`Changfeng project assessment, annual waste breakdown <https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=116>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The
