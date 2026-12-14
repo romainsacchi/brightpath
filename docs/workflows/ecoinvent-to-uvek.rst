@@ -32318,6 +32318,32 @@ own treatment decisions.
 `Brazilian Aluminium Association, waste classification and Alumar brick reuse <https://static.portaldaindustria.com.br/media/filer_public/9c/7c/9c7c8655-4ede-4cfa-88e5-e0d7b9f67a50/visao_da_industria_residuos_solidos_baixa.pdf#page=54>`__,
 `UNIDO aluminium industry guidance, Table 7 <https://www.unido.org/publications/ot/9660040/pdf#page=19>`__.
 
+The North American electrolysis inventory (4342) reports 0.595 g of
+landfilled refractory per kilogram of liquid aluminium. The source
+survey excludes spent pot lining and covers 74.3% of regional
+production for this row. The Alma design separately lists 325 tonnes
+of electrolysis ladle refractory per year, or about 0.88 g per
+kilogram of design output. An older Saguenay waste review identifies
+hazardous disposal at Laidlaw in Sarnia for ladle bricks from both
+Laterrière and Grande-Baie. The latter plant's 2024 permit also lists
+some spent refractory bricks in non-hazardous storage, without
+identifying those as the same ladle stream or giving its destination.
+
+The Sarnia facility's 2019 inventory separates debris accepted for
+encapsulation and high-metal solids requiring stabilisation. It
+reports 10,946.5 and 39.6 tonnes, respectively, from Canadian provinces
+outside Ontario. The public tables group multiple generators and
+materials in those classes. They do not identify the refractory's
+receiving cell, conditioning materials or treated leachate releases.
+Keep this exchange open and use the shipment class or a measured
+material description to choose the landfill and pretreatment together.
+`IAI North American product sheet, cells I93 and J93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`Québec environmental review of the Alma smelter, project summary and Table 3.4 <https://archives.bape.gouv.qc.ca/sections/rapports/publications/bape120.pdf#page=94>`__,
+`Saguenay environmental review, pp. 35–36 <https://sdeir.uqac.ca/id/eprint/94/3/13827365T3.pdf#page=39>`_,
+`Grande-Baie operating permit, Table IV-2 <https://www.environnement.gouv.qc.ca/programmes/prri/documents/modification-attestation-assainissement-Rio-Tinto-Alcan-Grande-Baie.pdf#page=56>`_,
+`Lambton 2019 landfill report, Table 5 <https://www.cleanharbors.com/sites/g/files/bdczcs356/files/2021-01/2019%20Executive%20Summary.pdf#page=17>`_ and
+`Lambton waste classification, Appendix C <https://www.cleanharbors.com/sites/g/files/bdczcs356/files/2021-01/Appendix%20C%20-%20Waste%20Material%20Codes%20and%20Descriptions_1.pdf#page=2>`_.
+
 The European electrolysis and casting inventories (4347 and 4348)
 report 0.466 and 0.389 g of landfilled refractory per kilogram of
 their products. The survey row excludes spent pot lining and has 44%
