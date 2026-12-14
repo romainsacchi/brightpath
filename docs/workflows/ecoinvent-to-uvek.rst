@@ -19105,6 +19105,29 @@ for making both engines. A representative commercial fibre supply is
 still needed to approve a common helper.
 `Daishan pilot environmental assessment, Tables 4.5-1 and 4.5-6 <https://www.daishan.gov.cn/module/download/downfile.jsp?classid=0&filename=08f704e74fb24562a5e775a62a7f9b95.pdf#page=101>`_.
 
+The commercial Toyama fibre site provides independent checks on this
+boundary. Japan's greenhouse gas register lists 4,102 and 4,016
+tonnes of energy-related CO₂ for NGS Advanced Fibers in fiscal 2019
+and 2020. The group report shows approximately 420,000 tonnes of
+water entering and leaving the NGS site in 2020. The gross inflow
+does not establish how much water the site consumed. The pollutant
+register records 9.7 tonnes of ethylbenzene and 8.0 tonnes of xylene
+sent off site in waste oil for oil-water separation in each of the
+2020, 2023 and 2024 reports. Those entries report no direct releases of
+these substances. The annual transfer masses do not give solvent
+makeup, treatment releases or quantities per kilogram of fibre.
+
+The producer gives a nominal capacity of 10 tonnes per year for
+the high-performance fibre expansion. The site has more than one
+line, and the reports do not pair actual saleable output by grade
+with energy and water use. A commercial fibre inventory needs that
+matched output, an electricity and fuel split, and the fate of the
+off-site solvent waste. The three GENESIS links remain open.
+`Japan greenhouse gas register, fiscal 2019 and 2020, operator 92008824 <https://policies.env.go.jp/earth/ghg-santeikohyo/result.html>`_,
+`Nippon Carbon environmental report, water input and discharge by site <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`_,
+`Japan PRTR site records, NGS Advanced Fibers, Toyama <https://www.env.go.jp/chemi/prtr/kaiji/index.html>`_,
+`NGS Advanced Fibers, Toyama expansion and product grades <https://www.ngs-advanced-fibers.com/jpn/news/20140904.pdf>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
