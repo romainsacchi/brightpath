@@ -2936,10 +2936,10 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 10
+    assert sum(len(row["links"]) for row in groups) == 9
     assert {link["consumer_id"] for row in groups for link in row["links"]} == {4331, 4342, 4347, 4356, 4365}
     must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4365]
-    assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
+    assert {link["exchange_index"] for _, link in must_flag} == {9}
     owner = must_flag[0][1]["runtime_owner"]
     exchanges = [
         {
@@ -2950,15 +2950,20 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         }
         for row, link in must_flag
     ]
-    landfill = next(e for e in exchanges if e["name"].startswith("market for refractory"))
+    refractory, = exchanges
+    carbon = {
+        **refractory,
+        "name": "market for spent pot liner from Al electrolysis, carbon fraction",
+        "reference product": "spent pot liner from Al electrolysis, carbon fraction",
+        "amount": -0.007913591387352719,
+    }
     ds = {
         **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
         "code": owner["code"],
-        "exchanges": [*exchanges, {**landfill, "amount": -0.0950749211180346}],
+        "exchanges": [carbon, refractory, {**refractory, "amount": -0.0950749211180346}],
     }
     source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
     assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {
-        "datasets[0].exchanges[0]",
         "datasets[0].exchanges[1]",
     }
 

@@ -30015,14 +30015,34 @@ dries the mineral concentrate. The fluoride solution goes to a separate
 recovery line. Both model a 25 km haul to the processor. The helpers
 use UVEK suppliers and public trial data. Haul distance, heating and
 some electrical demands are estimates, and direct releases remain
-unquantified. The other ten external-recycling exchanges still need
-evidence for their own routes.
+unquantified.
 `Krasnoyarsk carbon-lining trial, chapter 4 and Annex E <https://www.istu.edu/upload/iblock/224/Dissertatsiya.pdf#page=119>`_,
 `Krasnoyarsk refractory-lining trial, example 1 <https://poleznayamodel.ru/patent/268/2683400.html>`_.
 
 `NSW planning assessment, Appendix B and Table 36 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149>`__,
 `IAI regional product sheets, rows 75, 77 and 78 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+The Other Asia electrolysis inventory (4365) sends 7.914 g of
+carbon-rich lining per kilogram of liquid aluminium to external
+recycling. The medium-confidence helper uses the Indian route
+documented by two operators in 2019–20. It covers delivery, crushing,
+screening, kiln treatment and lime and water use up to the handoff
+of carbon mineral fuel. The first published design example gives
+100 g of lime and 100 g of water per kilogram of feed. The helper
+assumes 50 km of road delivery, 12 Wh of Indian electricity per
+kilogram for equipment, and 0.9 MJ of oil burned per kilogram based
+on a simple kiln heat balance. Lime, oil combustion and freight
+use native UVEK proxies. The survey gives no receiving site or
+mix of treatments. Waste-derived air releases, filter residues
+and packing are unquantified. The separate refractory recycling
+exchange remains open. The existing mixed landfill mapping stays
+with the distinct survey quantity.
+`IAI Other Asia product sheet, cells I77–J78 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`NALCO 2019–20 operating report, p. 60 <https://www.nalcoindia.com/wp-content/uploads/2021/05/NALCO-SD-Report-2019_20-Final-High-Res-Digitally-Signed.pdf#page=60>`_,
+`BALCO shipments to authorized processors, Annexure 7 <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_11_Mar_2022_0012097601ResponsetoPublicRepresentation.pdf#page=38>`_,
+`Indian pollution-control board process specification <https://demo.nalcoindia.com/wp-content/uploads/2018/12/EOI-SPL-DETOXIFICATION-PLANT.pdf#page=20>`_ and
+`Treatment design, Examples 1–2 <https://www.quickcompany.in/patents/a-novel-method-for-detoxification-of-spent-potlining-spl-by-controlled-heat-treatment>`_.
 
 For the Gulf electrolysis inventory (4356), the two external recycling
 exchanges reproduce the survey's separate carbon and refractory cuts.
