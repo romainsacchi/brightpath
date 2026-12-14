@@ -567430,16 +567430,21 @@
       }
     },
     "bp-cbc02361502c58a5": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["basic oxygen furnace sludge to market for basic oxygen furnace sludge, for recovery","basic oxygen furnace sludge","RoW","kilogram"],"inventory_sha256": "ccb0f45330b31a18cd7cfe958bb3992eaca76c93b37286a8e72668b52a40b616","metadata_sha256": "431c76829374f51028e5dfc430cc9e28a61f595ffbc888121aa629b714fd604c","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["basic oxygen furnace sludge, for recovery, Recycled Content cut-off","basic oxygen furnace sludge, for recovery","GLO","kilogram"],"inventory_sha256": "0fd469aeaf07b76fa661ae5de6e8a8a84fb92580d3894ed3928b896b5209cdee","metadata_sha256": "e257f1534e90a1ccab2117b006228f827eeab105e0344a612e5701534e5ed869","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
+      "disposition": "keep",
+      "family": "Converter sludge receipt in the joint steel and vanadium inventory",
       "fingerprint": "be3c0363b3ed28eba201bad552691140b00fbc2212de24c557fd614316299b07",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "recipe_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (separate dust and sludge rows, worldwide-average dust figures, and 22% internal recovery)","https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=103 (Table 35, global BOF dust and sludge destinations and storage included in the landfill heading)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, native landfill proxy for BOF gas-cleaning residue)","https://www.bafu.admin.ch/dam/it/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=35 (section 5.5, assessment of fine dust or sludge from wet converter gas scrubbing)","https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910183FS.TXT (section 2.1.3, dewatered basic oxygen furnace filter cake delivered to landfill)","https://patents.google.com/patent/CA2278495C/en (industrial example, about 30 percent water in BOF filter cake)","https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-01-eng.pdf#page=26 (Table 5, 37.3 percent water in an independent BOF sludge sample)","https://www.mdpi.com/2075-4701/8/10/760 (Table 1, observed range of metal and carbon content in converter sludge)","https://www.mdpi.com/2071-1050/13/8/4540 (Tables 1 and 2, haul scenario and loader fuel proxy)"],"exchange_match":{"amount":-0.0003008,"comment":"Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 22% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."},"fingerprint":"031259231ee3892092284cda2adbd9c23663cbe0ae6840ec8e5fcf7bf302f74d","foregrounds":[{"code":"debeef010e9940d31f52d931a7ecb6b2","identity":["vanadium pentoxide and unalloyed steel production","vanadium pentoxide and unalloyed steel","CN","unit"]}],"reason":"Medium confidence. The declared converter sludge is represented as received, dewatered filter cake. Preserve the recorded wet mass and its separate recovery, storage and landfill shares.","recipe_id":"clic-converter-sludge-receipt-and-routing","runtime_foreground_codes":{"clic-60e336f0a2ef4f5290d60a4d2c75afb6":"debeef010e9940d31f52d931a7ecb6b2"}}
+      ],
+      "reason": "Use the public scenario only for the exact reviewed outgoing sludge exchange. The former candidate remains unapproved for other uses.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace sludge","basic oxygen furnace sludge","RoW","kilogram"],"inventory_sha256": "7cbccb32b0a1732729f18ed898d43695ffac84a1b1d67be7dede567521fbfe2a","metadata_sha256": "444d0f9a98b102752e777f69538a32e215f3f7add280c603722ddc6f09a496bb","reference_outputs": [[-1.0,true]]
         }

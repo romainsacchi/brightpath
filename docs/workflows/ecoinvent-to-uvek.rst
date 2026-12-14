@@ -35112,15 +35112,23 @@ and release assumptions. Haul and temporary storage use scenarios.
 The survey combines dust and sludge and does not give separate
 destination shares for the two archived dust suppliers.
 
-The separate sludge exchange stays open. Published converter-sludge
-examples include a 12.2% moisture filter residue and a concentrated
-sludge at 35–40% moisture. They describe different preparation stages.
-The archived sludge row does not establish the moisture or receiving
-condition. The dry-dust approval does not apply to that row.
+The separate converter sludge exchange uses a medium-confidence
+filter-cake receiving scenario. The US EPA describes dewatering
+BOF scrubber sludge before trucking its cake to landfill. FOEN's
+technical description includes fine dust or sludge from gas treatment
+in the reported disposal route. The helper preserves all 0.3008 g
+as received. It uses the same survey shares with a distinct
+sludge recovery handoff, temporary storage of filter cake and the
+native gas-cleaning-dust landfill proxy for the disposal share.
+Published cake moisture varies. The native proxy retains its own
+15.4% water and modeled releases, with no drying or dry-mass
+rescaling added. The haul, storage and cake density are scenarios.
+The dry-dust approval remains limited to the two separate dust rows.
 `Worldsteel By-Products Report, Table 35, dust and sludge destinations <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=103>`_,
 `FOEN converter dust landfill proxy, Table 12 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_,
-`Steelmaking residue characterisation, Table 2 <https://www.academia.edu/128146365/Materials_recovery_from_residues_of_integrated_steel_making_process_experimental_investigation_on_briquettes_production>`_,
-`China Steel Corporation, scrubbing-water sludge, Figure 1 <https://www.csc.com.tw/csc/ts/ena/pdf/no31/pages/4--The%20effect%20of%20flocculant%20used%20for%20basic%20oxygen%20furnace.pdf#page=1>`_.
+`US EPA, converter gas treatment and filter cake disposal <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910183FS.TXT>`_,
+`FOEN description of dust and sludge from converter gas treatment <https://www.bafu.admin.ch/dam/it/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=35>`_,
+`Environment Canada, raw converter sludge, Table 5 <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-01-eng.pdf#page=26>`_.
 
 The joint steel and vanadium inventory also sends 66.3 mg of mill scale
 out of the modeled process per reference unit, after assuming 89%
