@@ -37161,6 +37161,32 @@ A climate-equivalent CO₂ exchange would misstate the inventory.
 `Rust et al., Dordrecht tracer estimates, Table 1 <https://doi.org/10.1038/s41586-024-07833-y>`_,
 `IPCC AR6, 100-year factors, Table 7.SM.7 <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_.
 
+The same Dordrecht tracer study estimates 36–55 tonnes of HFC-23
+per year during normal operation across the integrated site. Charging
+that entire amount to the earlier estimate of 13,000–17,000 tonnes
+of combined monomer gives 30–60 kg CO₂-equivalent per kilogram.
+For comparison, the earlier estimate for the monomer still alone
+gives 1.5–2.4 kg on the same output basis. Both checks use the
+corrected IPCC 100-year factor of 14,100. The first check combines
+different reporting periods and covers the upstream HCFC-22 process
+as well as conversion to TFE and HFP. Adding that full release on
+top of the native HCFC-22 supply would count upstream emissions in
+both parts of the helper. A model based on the site measurements
+needs a shared boundary from HCFC-22 production through monomer
+separation and a supported split between the saleable products.
+`Rust et al., site measurement boundary and Table 1 <https://doi.org/10.1038/s41586-024-07833-y>`_,
+`IPCC AR6 errata, corrected Table 7.SM.7 <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Errata.pdf#page=6>`_.
+
+The UK Hillhouse permit gives a separate check on what industrial
+records can establish. It specifies an HFC-23 limit of 0.5 kg per
+hour at one stack during stable operation. Its two polymer capacities
+and its reporting requirement for total plant production give no
+monomer output paired with measured HFC-23 releases. The site also
+treats scrubber water before discharge. The permit supports the
+process boundary and the treatment stages. It leaves the per-kilogram
+inventory unresolved.
+`Environment Agency, Hillhouse permit, Tables S3.1 and S4.2–S4.3 <https://assets.publishing.service.gov.uk/media/5a82c67ae5274a2e87dc2eb8/Application_Variation_-_Notice_of_Variation_and_Consolidation_Issued__pdf_.pdf#page=22>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
