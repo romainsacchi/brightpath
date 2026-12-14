@@ -23485,6 +23485,37 @@ and give no basis to rescale the recorded masses.
 `Rönnskär permit history, section 2.1.3 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=73>`_,
 `EU non-ferrous metals reference, precious-metal refining flow <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=785>`_.
 
+The six Rönnskär inventories identify metallic copper powder as a
+cementation reagent. Hangzhou Haoteng's plant report confirms that
+water atomization can recirculate process water without discharging
+it. The three powder lines share 90 tonnes of annual atomizer
+makeup. Dividing by their combined design output gives about
+0.026 litres per kilogram before cooling. The separate site cooling
+loop requires 5,760 tonnes of makeup annually. The report gives
+97.5 tonnes of ammonia for the pure-powder line but does not
+reconcile that line's copper feed with its saleable powder and
+internal transfers. These figures describe a commercial route in
+China. They do not establish the Rönnskär source.
+
+A partial UVEK EF 3.1 calculation varied the feed between European
+primary and secondary copper and tested 0.43 and 2.0 kWh of Swedish
+electricity per kilogram. The lower figure sums theoretical iron
+melting, atomization and drying stages before heat treatment. The
+upper figure is a published copper gas-atomization benchmark. These
+are sensitivity points, not measured water-atomization demands.
+The calculation uses 0.75 litres of makeup water per kilogram, with
+shared cooling divided by the whole site's design output, and about
+45 g of ammonia per kilogram based on Haoteng's reported line feed.
+It gives 1.62–1.81 kg CO₂ equivalent per kilogram of powder before
+direct emissions, residue treatment and transport. At fixed electricity,
+primary copper gives about four times the freshwater ecotoxicity
+score and more than twice the water-use score of secondary copper.
+The feed and whether it was purchased or recycled within the smelter
+remain material to a supplier decision for all six exchanges.
+`Haoteng commissioning report, Tables 3.2-1 and 3.3-1, Figure 3.4-1 and Section 4.1.1 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=18>`_,
+`Water atomization energy comparison, Section 2 <https://www.researchgate.net/publication/389841657_Environmental_Impact_of_Powder_Production_for_Additive_Manufacturing_Carbon_Footprint_and_Cumulative_Energy_Demand_of_Gas_Atomization>`_,
+`Copper powder electricity comparison, Section 3.2 <https://www.mdpi.com/2071-1050/18/3/1356>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
