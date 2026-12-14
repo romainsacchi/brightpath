@@ -9788,6 +9788,22 @@ It gives no composition or operating inventory for these foil wastes.
 `FOEN, waste from chemical surface treatment of metals <https://www.bafu.admin.ch/de/klassierung-von-abfaellen-aus-der-chemischen-oberflaechenbearbeitung-von-metallen>`_,
 `Published CLIC archive, records 1221, 1222, 1258 and 1259 <https://zenodo.org/records/24278693>`_.
 
+The Lingbao rolled copper foil assessment separates recirculating
+acid from the rinse after pickling. It reuses part of the spent
+acid bath in copper dissolution and sends the copper-bearing rinse
+to pH adjustment, filtration and reverse osmosis. It reports a
+design flow of 15.56 m³/day for this rinse. At 300 operating days
+and 1,750 tonnes of surface-treated foil per year, this is about
+2.67 litres per kilogram of treated foil. The denominator excludes
+foil sold without surface treatment. This is a check on the scale
+of the missing rinse water. The Lingbao circuit does not establish
+how the CLIC copper line disposes of its acid or how the aluminium
+line handles spent caustic. The existing archived reagent masses
+cannot serve as physical wastewater volumes. A shared helper would
+need evidence of a common receiving process for these different
+liquids. Keep the twelve waste exchanges open.
+`Lingbao rolled copper foil assessment, section 3.2.3, expansion utilities and Figure 3.3-4 <https://www.lingbao.gov.cn/group1/M00/04/E1/CqDIKWbyZQuAJh-NAMVfS2wpJr4573.pdf#page=142>`_.
+
 The CLIC dry algae cultivation and corn-starch ethanol inventories
 buy urea by mass. The existing European UVEK urea supply uses nitrogen
 mass, so represent each kilogram of urea as 0.466 kg of nitrogen in
