@@ -37971,6 +37971,17 @@ process boundary and the treatment stages. It leaves the per-kilogram
 inventory unresolved.
 `Environment Agency, Hillhouse permit, Tables S3.1 and S4.2–S4.3 <https://assets.publishing.service.gov.uk/media/5a82c67ae5274a2e87dc2eb8/Application_Variation_-_Notice_of_Variation_and_Consolidation_Issued__pdf_.pdf#page=22>`_.
 
+The US EPA's 2024 HFC data give reported release totals
+at facility level. The EPA assesses the HFC-23 loss limit against
+the quantity made on each production line and withholds those
+line-level quantities and rates in the public table. The reporting
+guidance also distinguishes HCFC-22 production from other fluorinated
+gas production and transformation. A facility total or a compliance
+limit cannot supply the monomer's release per kilogram. Use a report
+that pairs output and releases for the same process and time period.
+`US EPA, 2024 HFC-23 emissions data <https://www.epa.gov/hfcs/hfc-data-hub-1>`_,
+`US EPA, fluorinated gas production reporting, Subpart L <https://www.epa.gov/system/files/documents/2024-12/l_fluorinatedgas_infosheet_2024.pdf#page=1>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
@@ -44743,13 +44754,14 @@ recorded kilograms and does not change the previously approved
 generic cable links. The two inventories also reuse the existing PA66
 resin supplier, with forming left separate.
 
-The archived 2050 compressor share corresponds to 20 kg, matching two
-assemblies with 10 kg each. It uses the existing equipment proxy,
-without modelling compressor work or aircraft performance. The 2040
-record books a share of the same reference compressor corresponding
-to 1,600 kg. The workbook gives 10 kg per air system, so that link
-remains blocked until the amount is reconciled. Neither archived
-record is edited.
+Both aircraft inventories use the native 4 kW screw compressor for
+their reviewed equipment proxy. The 2050 share corresponds to 20 kg,
+matching two assemblies at 10 kg each. The 2040 workbook uses 11.43
+units of the reference compressor, which corresponds to about 1,600 kg
+of modelled equipment. The approval preserves that published proxy
+quantity. The discrepancy with the physical equipment description
+remains a question for the source inventory. Operating electricity is
+recorded separately.
 `GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
 `CLIC archive, records 4283 and 4301 <https://zenodo.org/records/24278693>`_.
 
