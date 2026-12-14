@@ -35470,6 +35470,28 @@ the return of recycled metal and the residue treatment are checked.
 `Befesa Valladolid, 2024 statement, sections 5.2, 5.3, 6.1, 6.2 and 6.4 <https://images.befesa.com/media/2025/10/DA_EMAS_2024_V3_FIRMADA_en-GB-68f2826023f0b.pdf>`_,
 `Vallejo Olivares et al., section 2.2, recovered salts <https://doi.org/10.1016/j.wasman.2024.04.023>`__.
 
+The Aluminum Association reports a separate North American recycling
+inventory with 0.372 kg of recovered metal per kilogram of concentrated
+dross and saltcake. At the CLIC dose, the same yield would recover about
+19 g of metal per kilogram of ingot, within the 22.4 g of metal in the
+European remelter's dross. Its matched fuel, electricity, argon, salts
+and lime contribute 10.4 g CO₂-equivalent per kilogram of ingot using
+UVEK supplies. The screen excludes direct releases, residual treatment,
+freight and recovered-product allocation. The North American inventory
+reports spent saltcake for disposal even though its process description
+includes salt extraction. Its spent output cannot also be charged in
+full to a European salt-recovery model.
+
+The European refining profile keeps flux recovery inside the process
+boundary and adds any credit for recovered aluminium oxide in a separate
+scenario. The CLIC parent inventory already represents Table 8-2's
+21.5 g of remelting flux per kilogram of ingot as a generic chemical
+input. A dross helper needs a separate net flux balance after the
+recycler's salt return, a destination for the residual solids and a
+basis for any metal returned to the remelter.
+`Aluminum Association, section 5.2.1.3 and Table 25 <https://facadespecialtiesinc.com/wp-content/uploads/2022/03/LCA_Report_Aluminum_Association_12_13.pdf#page=70>`_,
+`European Aluminium refining profile, scope and Figure 3 <https://european-aluminium.eu/wp-content/uploads/2022/08/2021-11-16_european-aluminium_environmental-profile-report-for-the-aluminium-refining-industry-1.pdf#page=5>`_.
+
 The South and North American primary casting inventories (4332 and 4343)
 and the European scrap remelting inventory (4382) now reuse the native
 membrane-cell gaseous chlorine plant. Their doses match the published
