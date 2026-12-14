@@ -8286,6 +8286,26 @@ activity code.
 `US EPA, as-discarded methane potential, Table 1-6 and Section 1.6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012UYK.TXT>`_,
 `Published lab-coat inventory, landfill exchange <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
 
+In a separate simulated-landfill study, dyed, bleached and
+silicone-softened cotton produced 215–220 litres of methane per
+kilogram of dry fabric by day 223. Durable-press cotton produced
+139 litres per kilogram. Using the measured moisture of each
+sample, dyed, bleached and softened cotton would generate 104–107
+litres at the coat's mass under the same reactor conditions.
+The study maintained 37 °C, adjusted pH and added nutrients, so
+these yields describe experimental conditions. It recirculated
+the leachate and gives no discharge volume for unmanaged burial.
+Its separate 24-hour fabric soak yielded 2.5, 3 and 26 g of
+chemical oxygen demand per kilogram of dyed, bleached and
+softened fabric. Those amounts can screen the effect of finishing
+on soluble organic matter, but cannot serve as landfill releases.
+Another study measured about 80 mg of total iron per kilogram of
+dry cotton fibre by acid digestion and reported zinc below
+detection in its samples. The measurements give no release
+fraction for either element under landfill conditions.
+`Charania, simulated landfill, Chapter II, Tables II-5 and II-6 <https://repository.lib.ncsu.edu/server/api/core/bitstreams/c6371e39-e3c0-4d0d-abd3-907a2065da18/content#page=33>`_,
+`Sungur and Gülmez, metal content of textile fibres, Table 3 <https://doi.org/10.1155/2015/640271>`_.
+
 The second leaching stage uses the existing European ammonium sulfate
 stock. The workbook specifies dry salt by mass. Each kilogram supplies
 0.212 kg of nitrogen on the native reference basis. The photovoltaic

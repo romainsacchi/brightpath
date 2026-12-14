@@ -10078,7 +10078,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.52674,
-      "basis": "The lab-coat workbook sends this 0.52674 kg garment to unmanaged landfill and records laundry and wastewater separately. Independent IPCC and EPA evidence supports a methane sensitivity for unmanaged textile burial. Published mixed-textile and dry-cotton tests give different methane potentials, and the workbook does not identify site depth or drainage. A conversion needs an unmanaged landfill service that accounts for leachate and operating burdens. Keep the recorded garment mass. The native UVEK oily-textile incinerator provides a different service.",
+      "basis": "The lab-coat workbook sends this 0.52674 kg garment to unmanaged landfill and records laundry and wastewater separately. Independent IPCC and EPA evidence supports a methane sensitivity for unmanaged textile burial. A controlled 223-day reactor study measured about 215–220 litres of methane per dry kilogram for dyed, bleached and softened cotton, compared with 139 for durable-press cotton. The experiment recirculated leachate, so its soluble organic matter measurements give no discharge quantity for unmanaged burial. Acid digestion of cotton gives total metal content, with no landfill release fractions. The workbook does not identify site depth, drainage or the finish needed to select a test case. A conversion needs an unmanaged landfill service that accounts for leachate and operating burdens. Keep the recorded garment mass. The native UVEK oily-textile incinerator provides a different service.",
       "links": [
         {
           "consumer_id": 3993,
@@ -10105,7 +10105,9 @@
         "https://zenodo.org/records/17348137 (Francini et al., LCI_equipment Table A4, coat mass and specified disposal)",
         "https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/ (published treatment exchange)",
         "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12 (IPCC unmanaged landfill methane model)",
-        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012UYK.TXT (EPA, Table 1-6 and Section 1.6, discarded textiles and cotton methane potential)"
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012UYK.TXT (EPA, Table 1-6 and Section 1.6, discarded textiles and cotton methane potential)",
+        "https://repository.lib.ncsu.edu/server/api/core/bitstreams/c6371e39-e3c0-4d0d-abd3-907a2065da18/content#page=33 (Charania, Tables II-5 and II-6, fabric moisture, soluble organic matter and cumulative methane yield)",
+        "https://doi.org/10.1155/2015/640271 (Sungur and Gülmez, Table 3, total metal content of cotton fibre)"
       ]
     },
     {
