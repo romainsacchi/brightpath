@@ -7771,9 +7771,9 @@ excludes direct releases, credits and unmatched exchanges.
 `Premise workbook, rows 827, 837, 839 and 843 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`_,
 `European supplier, anhydrous trimethylamine <https://www.eastman.com/en/products/product-detail/71104073/trimethylamine-anhydrous-tma-eu>`_.
 
-The same quaternization inventory's 8.2329 kg dimethylformamide
-purchase remains open. The candidate's marine eutrophication score
-is about 85 times the original market score per kilogram. Nearly
+The direct UVEK candidate for the quaternization inventory's 8.2329 kg
+dimethylformamide purchase has a marine eutrophication score about
+85 times the original market score per kilogram. Nearly
 all of the native result comes through its dimethylamine input.
 The dimethylamine inventory reports 0.397 kg of ammonium released to
 surface water per kilogram of product. The nitrogen in its recorded
@@ -7889,10 +7889,32 @@ per kg of solvent remains after accounting for the finished product.
 This covers all other nitrogen-bearing outputs, including the heavy cut,
 vent and wastewater, assuming stable operation and no unreported nitrogen
 inputs. It is a material-balance check, not an effluent estimate. The
-example narrows the production recipe, but approval of the CLIC purchase
-still needs support for the treatment and delivery assumptions.
+example narrows the production recipe. It leaves some treatment and
+delivery assumptions open for a new inventory based on that process.
 `Nitto Chemical, integrated process example and conventional comparison <https://patents.google.com/patent/US4251460A/en#description>`_,
 `BASF, commercial sodium methoxide catalyst solution <https://download.basf.com/p1/000000000030036699_SDS_GEN_CA/en/Na-Methylate_sol._30__Safety_Data_Sheet_English.pdf>`_.
+
+For this exact CLIC purchase, a medium-confidence helper keeps the
+UVEK European carbonylation model and replaces its dimethylamine input
+with the reviewed public methylamines helper. The native 0.649 kg of
+dimethylamine and 0.404 kg of carbon monoxide per kilogram of solvent
+are close to the commercial design's 0.63 kg and 0.41 kg. Keep the
+native estimates for plant utilities, cooling water, infrastructure,
+direct releases and incoming freight. Add an illustrative 300 km road
+delivery of finished solvent to cover the market's delivery step.
+European production and distribution are documented. The actual
+supplier, transport distance and market shares for the CLIC purchase
+are unknown. The helper represents a regional supply scenario and
+keeps the archived 8.2329 kg.
+
+Per kilogram of solvent, the EF 3.1 climate score rises from 1.79 to
+3.55 kg CO₂-equivalent and the marine eutrophication score falls from
+201 to 1.75 g N-equivalent. This comparison covers solvent supply only.
+It uses modelled treatment and emissions, with no independent
+measurements of the CLIC supplier's releases.
+`CLIC quaternization inventory <https://clic.psi.ch/datasets/quaternization-of-cmps-for-rfb/>`_,
+`OECD dimethylformamide assessment, section 2 <https://hpvchemicals.oecd.org/UI/handler.axd?id=558b5269-b0ef-46a7-b240-b07c066ad62f#page=9>`_ and
+`Stockmeier DMF distribution agreement <https://www.stockmeier.com/en/company/news/detail/news/stockmeier-signs-distribution-agreement-with-eastman-for-dmf-dmac-and-nmp/>`_.
 
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane

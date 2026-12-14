@@ -267940,6 +267940,8 @@
       }
     },
     "bp-5d16cd6aa16e031e": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 7},"identity": ["N,N-dimethylformamide production, direct synthesis","N,N-dimethylformamide","RER","kilogram"],"inventory_sha256": "458ddf1f54785427dc4910cbf0e0c6c2de260c5ec2b6e0452734c3bc58913cc7","metadata_sha256": "2eaf14d92a22b782ab5e5fdce8de0621a4e48fa6224c21dbdce39358526bb600","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -267962,10 +267964,13 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "chemical supply and customer delivery",
-      "fingerprint": "7fa5e27ab06305c5ab4db0ec4961fe433f17a49ba845b8d63abb3218e001d1ee",
-      "reason": "The ecoinvent market includes an explicit leg delivering the supplied product to customers. The native road and rail freight quantities follow the documented standard distances for the mass of manufacturing inputs. They cover input deliveries to the plant, leaving product distribution outside the target.",
+      "disposition": "keep",
+      "family": "Dimethylformamide supply for the CLIC membrane precursor",
+      "fingerprint": "4f34e78df1a068e9d0a9ed335a736af5d250c0f67929fa12d0de26c33b163ca7",
+      "recipe_alternative": [
+        {"evidence":["https://api.data-platform.cloud.bafu.admin.ch/en/dataproduct-economy-consumption-lca (UVEK 2025 European N,N-dimethylformamide, exact native reference bafu-427060; estimated plant emissions, infrastructure and inbound freight)","https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=41 (Kvaerner commercial carbonylation and same reactants)","https://atlas.cheme-as-code.org/lci/methylamines-1/methylamines-from-methanol-and-ammonia-8-t-h-mma-dma-tma/product/dmap/ (reviewed dimethylamine feed recipe)","https://hpvchemicals.oecd.org/UI/handler.axd?id=558b5269-b0ef-46a7-b240-b07c066ad62f#page=9 (European regional supply, historical German and Belgian producers)","https://www.stockmeier.com/en/company/news/detail/news/stockmeier-signs-distribution-agreement-with-eastman-for-dmf-dmac-and-nmp/ (documented regional distribution)","https://clic.psi.ch/datasets/quaternization-of-cmps-for-rfb/ (exact solvent use and amount, no identified solvent vendor)"],"exchange_match":{"amount":8.2329,"comment":null},"fingerprint":"91546253ab9546fc3cac14724255b5101754bca9834937b0fd83f54e2f47780a","foregrounds":[{"code":"b2c30eb38a19685e407d7a9dedda5acd","identity":["quaternization of CMPS, for RFB","quaternary ammonium polysulfone (QAPS), chloride form","GLO","kilogram"]}],"reason":"Medium confidence. The regional delivered recipe preserves the purchased solvent and the production boundary while replacing the problematic upstream amine estimate. The regional delivery distance is illustrative.","recipe_id":"clic-dimethylformamide-european-delivery","runtime_foreground_codes":{"clic-64be3428042b4bfcb9f07d00645efae1":"b2c30eb38a19685e407d7a9dedda5acd"}}
+      ],
+      "reason": "The general native mapping does not cover product delivery and its upstream amine inventory has an inconsistent nitrogen balance.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for N,N-dimethylformamide","N,N-dimethylformamide","GLO","kilogram"],"inventory_sha256": "384ca1c6ea8d6bcb61de7a2632c8d4e68b5c874f84be85737d7c42a7b11888ed","metadata_sha256": "ab44cc68e8b40890fdf090c2ff6fb39dfacee6cb958b9379939d101482b72d89","reference_outputs": [[1.0,true]]
         },
