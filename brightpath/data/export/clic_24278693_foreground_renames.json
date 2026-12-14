@@ -15899,9 +15899,10 @@
       ],
       "archived_amount": 1.1,
       "archived_amount_sign": 1,
-      "basis": "The Brazilian crude-steel workbook records one 1.1 kg hard-coal purchase per kg of steel. Brazilian mill data distinguish coal for coking from coal for direct injection, while the source row gives neither a grade nor a split. National import shares provide procurement scenarios but cannot establish the original fuel mix. Confirm what the 1.1 kg covers before selecting a delivered coal supply. Preserve the purchase amount and the separate foreground releases.",
+      "basis": "The Brazilian crude-steel workbook records one 1.1 kg hard-coal purchase per kg of steel. Brazilian mill data distinguish coal for coking from coal for direct injection, while the source row gives neither a grade nor a split. The reported fossil CO2, CO and methane contain about 0.99 kg of carbon per kg of steel. After allowing for recorded gas, fuel oil, limestone and dolomite, the balance requires about 81% carbon in the coal unless there are other carbon inputs or a wider reporting boundary for emissions. The default coking-coal factors imply about 73%. National import shares cannot establish the original fuel mix. Confirm the coal's role and the emission boundary before selecting a delivered supply. Preserve the purchase mass and the separate foreground releases.",
       "evidence": [
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR row 56)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR rows 55–61, 72–73 and 78, carbon inputs and releases)",
+        "https://www.legislation.gov.uk/eur/2018/2066/annex/VI/division/1/data.xht (Table 1, IPCC default coking-coal factors)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx (ProductionRoutes_Details row 55)",
         "https://doi.org/10.1016/j.jclepro.2020.122239 (cited steel production study)",
         "https://www.acobrasil.org.br/site/wp-content/uploads/2019/08/Anuario_AcoBrasil_2018.pdf#page=75 (Table 28, coke and direct injection national rates)",

@@ -2448,6 +2448,19 @@ assigning the full purchase to steam coal. Confirm whether the original
 quantity covers coking coal, injection coal or additional operations.
 The three markets created by the version upgrade come from that one row.
 
+The reported fossil CO₂, carbon monoxide and methane contain about
+0.99 kg of carbon per kilogram of steel. Even treating the gas as pure
+methane at normal conditions, the fuel oil as all carbon, and the pure
+limestone and dolomite as fully decomposed, those four inputs could
+supply only about 0.09 kg. On that basis, and without carbon from other
+feeds, the recorded coal would need to contain about 81% carbon by mass
+just to account for these three releases. The IPCC default coking-coal
+factors imply about 73% and would leave a gap of about 0.096 kg of carbon.
+This is a check across the recorded inputs and releases, not a measured
+coal assay. It calls for checking any missing carbon inputs and whether
+the reported emissions share the same boundary as the coal purchase.
+`IPCC default coking-coal factors, Table 1 <https://www.legislation.gov.uk/eur/2018/2066/annex/VI/division/1/data.xht>`_.
+
 A read-only check used native hard-coal mines, one-way ocean distances
 to Sepetiba, export rail and a storage and inland-delivery sensitivity.
 The industry estimate for 2017 gives approximately 45% US and 40%
