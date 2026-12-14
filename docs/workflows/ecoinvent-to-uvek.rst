@@ -28685,6 +28685,49 @@ It does not establish the mass basis of the archived purchases.
 `Guang'an project assessment, Tables 3.1-5 and 3.3-3 <https://www.scls.gov.cn/zfxxgk/xzxk/2048589761699573760/hSqveE8Z.pdf#page=69>`_,
 `Sanmenxia Zhongda plant, Table 4.2-3 and shared wastewater treatment <https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30>`_.
 
+Shuguang's reported annual gas volumes give 1.13–1.18 normal
+cubic metres per kilogram of octanol. Applying the same-year average
+inputs of its shared gas plant gives 0.779–0.815 kg of coal feed and
+0.442–0.465 normal cubic metres of oxygen per kilogram of octanol
+as a volume-allocation scenario. This carries over a plant average
+that combines synthesis gas and pure hydrogen. It does not identify
+actual coal and oxygen consumption for the gas streams that feed
+the octanol line. The new Process Atlas concept model allows an
+independent volume check. Its gross synthesis gas and separate
+hydrogen feeds correspond to 0.79 and 0.38 normal cubic metres
+per kilogram, or 1.17 in total at 0 °C and one atmosphere. That
+agrees with the plant's reported total. The concept design assumes
+gas composition and purge rates. It cannot establish the plant's
+individual gas volumes or replace a coal gasification inventory.
+`Shuguang stock exchange disclosure, pp. 160–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=161>`_,
+`Process Atlas, concept design for the oxo-alcohol route, snapshot cea8fb8 <https://atlas.cheme-as-code.org/processes/2-ethylhexanol-1/>`_.
+
+In the new Luoyang design, P507 accounts for about 57.5% of the
+raw wastewater sent to shared evaporation. Allocating the
+documented downstream treatment volume by that share gives
+1.25 litres of condensate and 9.2 g of chemical oxygen demand
+sent to the site treatment plant per kilogram of saleable P507,
+assuming a water density of 1 kg/litre. These are allocated treatment
+inputs. The reported condensate destinations add up to 7,922 more
+tonnes per year than the raw wastewater minus evaporation losses,
+before accounting for other inputs and outputs. The flowsheet also
+adds treatment reagents and removes salt, sludge and waste oil.
+The public totals do not close a water balance for P507 or establish
+its freshwater demand.
+
+The existing Sannuo plant sends its saline P507 wash stream through
+evaporation and returns that condensate to production. Its other
+P507 washes go to the site treatment plant. The 2024 annual report
+gives treated chemical oxygen demand and ammonia loads for the site's
+combined discharge to sewer. It gives no split by chemical product.
+These sources confirm that a single generic wastewater exchange
+for the gross P507 flow would miss pretreatment and reuse. A common
+P507 helper still needs a defensible gas supply, treatment inputs
+and a basis for allocating the shared releases.
+`New Luoyang design, Figure 3-28 and Tables 3-30, 3-31 and 3-34 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=209>`_,
+`Existing Sannuo site monitoring plan, Table 3-2 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436858457261807632138.pdf#page=28>`_,
+`Longhua 2024 annual report, environmental disclosures for Sannuo <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10928418&stockid=300263>`_.
+
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
 Its high-pressure gas uses the native Chinese supply, with the reviewed
