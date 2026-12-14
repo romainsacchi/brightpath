@@ -24807,6 +24807,20 @@ solution output, below the specified minimum of 32%. Neither annual
 balance establishes a reliable product denominator for a recovered-gas
 helper.
 
+The Shandong Qingyuan refinery reports 1,611 tonnes per year of
+sodium hydrosulfide solution in its operating material balance, below
+the line's 4,000-tonne annual design capacity. Its 1,283 tonnes of
+30% caustic would support at most about 540 tonnes of active NaHS if
+that is the only sodium supply. The sulfur balance instead assigns
+388 tonnes of sulfur to the product, equivalent to about 679 tonnes
+of active NaHS if all that sulfur is in NaHS. The two balances leave
+about 80 tonnes of sulfur per year unexplained on that basis. The
+report sends the line's tail gas to a shared refinery heater and
+reports stripper wastewater separately. The operating report gives
+useful treatment boundaries, but it cannot supply a single per-kilogram
+inventory without reconciling the product assay and the two balances.
+`Shandong Qingyuan refinery assessment, section 2.2.5 and Table 2.2-2 <https://epb.zibo.gov.cn/uploads/soft/160914/22-1609141359113b.pdf#page=52>`_.
+
 The Leuna producer documents both liquid grades and 70–72% flakes. Its
 water permit lists a separate steam-condensate stream limited to 2 m³ per
 hour and 48 m³ per day. The limit does not establish actual discharge,
