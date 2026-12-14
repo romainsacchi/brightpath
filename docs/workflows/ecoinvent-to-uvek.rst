@@ -42026,9 +42026,16 @@ foreground indicator. These comparisons used the native landfill before
 the helper correction and omit direct foreground emissions. The EAF
 dust treatment remains a separate blocker.
 
-The Mapochs balance places that dust in the oxygen-converter step,
-where it lists electric-arc-furnace dust as the proxy. The public
-landfill documentation also uses EAF dust as a proxy for converter
+The Mapochs workbook lists electric-arc-furnace dust in its soft-blowing
+balance. The Highveld operator describes soft blowing in a shaking ladle
+before the separate basic oxygen furnace. Historical plant records describe
+dry collection and wet scrubbing for ladle fumes. A later inspection
+records a bag filter serving charging dust from both stages. In 2013,
+Highveld reported sending roughly 734,000 tonnes of hazardous process
+waste to dedicated on-site disposal and recovering or reusing roughly
+278,000 tonnes. The company totals cover the steelworks. The published
+waste row gives no split between the dust streams and no destination.
+The public landfill documentation uses EAF dust as a proxy for converter
 dust because of incomplete composition data. Two European samples
 of collected converter dust contain 100–200 mg of total chromium
 per kilogram dry. If the 0.232 g Mapochs demand had either sample's
@@ -42037,9 +42044,13 @@ chromium. At the same waste demand the native EAF landfill assigns
 about 0.23 mg to chromium VI releases alone. This illustrates the
 importance of the waste composition for that proxy. The European
 samples cannot establish the Highveld dust composition or its
-release rates. The possible treatment still needs evidence for the
-converter dust collected at Highveld and where it went.
+release rates. A treatment match needs evidence identifying which captured
+fraction the archived waste represents and where it went.
 `Blume et al., Table S2-3 rows 17 and 34–39 <https://link.springer.com/article/10.1111/jiec.13328>`_,
+`Highveld operator, soft-blowing and steelmaking stages <https://www.saimm.org.za/Journal/v111n10p705.pdf#page=2>`_,
+`Highveld plant description, shaking-ladle and converter extraction <https://www.saimm.org.za/Journal/v080n09p323.pdf#page=4>`_,
+`South African compliance report, Highveld inspection and company response <https://www.gov.za/sites/default/files/gcis_document/201409/national-environmental-compliance.pdf#page=25>`_,
+`Highveld 2013 annual report, steelworks waste tables <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_,
 `Doka, treatment of converter dust, section 4.20.3 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=55>`_,
 `Steelmaking dust characterisation, Table 1, samples 2 and 8 <https://www.academia.edu/130398902/Characterisation_and_Pre_Treatment_of_Steelmaking_Dusts_in_Order_to_Recover_Valuable_Products>`_.
 
