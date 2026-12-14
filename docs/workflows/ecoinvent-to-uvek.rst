@@ -25820,6 +25820,23 @@ verified feed and production route.
 `Handbook of Non-Ferrous Metal Powders, chapter 16, water atomization <https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/TEKNOLOGI%20REKAYASA%20MATERIAL%20PERTAHANAN/Handbook_of_non-ferrous_metal_powders.pdf#page=334>`_,
 `Pometon technical report, sections 2.5.2–2.5.4 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=28>`_.
 
+The original Rönnskär workbook lists 0.2648 kg of copper powder per
+tonne of Aitik cathode. It records a generic inorganic chemical proxy
+in one model and no supplier in the other. The Beidouxing draft provides
+a separate design for electrolytic powder. Per kilogram of powder at
+planned capacity, it specifies 1.02 kg of purchased cathode, 24.5 g of
+active sulfuric acid and 2.1 g of active sodium hydroxide. The design
+returns filtered washwater and recovered copper fines to the line and
+sends spent anode plates to alloy powder production. Those transfers
+matter for the net copper and waste balance. The revised phase-one
+report omits the electrolytic powder line from its product and process
+lists, so the draft gives no basis for assuming operating quantities.
+The six CLIC purchases still need an operating inventory for finished
+powder and evidence on the source of fresh copper.
+`Sanjuan-Delmás et al., supplementary workbook SM-B row 72 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Beidouxing draft, materials table and electrolytic powder process diagram <https://www.jiangmen.gov.cn/attachment/0/164/164592/2282245.pdf#page=85>`_,
+`Beidouxing revised phase-one assessment, Table 2.1.2-1b and section 2.2.3.3.1 <https://www.jiangmen.gov.cn/attachment/0/200/200159/2421377.pdf#page=52>`_.
+
 The Haoteng commissioning tests give a separate check on air releases
 from atomized powder production. The report extrapolates about 134 kg
 of particulate matter per year from the shared melting stack. Spread
