@@ -28168,6 +28168,22 @@ changing the mass.
 `RAWCLIC Qinghai gold, PR1_Au_CN_Qinghai rows 6, 13 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_.
 
+The Dachaidan operator's flow diagram confirms that a comparable
+Qinghai operation makes saleable acid from roasting gas. It shows
+acid neutralisation, treatment of cyanide in tailings and production
+water recovery as separate steps. The operator's 2016 table reports
+gold production but gives no matching acid output. The CLIC credit
+of 45.9 kg of acid per tonne of ore would require at least about
+15 kg of recovered sulfur per tonne on a pure-acid basis. Neither
+source gives a sulfur balance for the archived process that would
+verify that amount. The 28.9 litres of wastewater treatment per
+tonne of ore in Chen et al. also has no named receiving process. The
+documented on-site steps help distinguish candidate treatment routes.
+The paper does not identify the operator, so the flow diagram cannot
+assign those steps to the two CLIC exchanges.
+`Yintai acquisition filing, Dachaidan process diagram and 2016 production table <https://qccdata.qichacha.com/Disclosure/bd0cc8b449455811e524c04105886b68.pdf#page=150>`_,
+`Chen et al., 2016 inventory and gold balance, Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`__.
+
 The same Qinghai gold inventory (4521) buys copper sulfate. The study
 reports 0.26 kg per tonne of ore and 1.73 g of refined gold from that ore,
 which reproduces the archived 150.289 kg per kilogram of gold. A separate
