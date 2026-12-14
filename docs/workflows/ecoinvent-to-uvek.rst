@@ -19480,6 +19480,25 @@ the fibre and prepreg plants. Keep the three composite purchases open.
 `GE, fibre grade and prepreg made at Huntsville <https://careers.geaerospace.com/global/en/huntsville/1000>`_,
 `US EPA, 2024 Alabama TRI records for facility 3575WGNRLL25235 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_.
 
+The Huntsville engineering design identifies separate compressed-air
+systems for the two plants. The fibre plant has two 100 hp compressors
+and the tape plant has two 350 hp compressors. Their ratings give
+the fibre plant about 22% of installed compressor power. Operating
+hours, load and other equipment power are needed to estimate the
+electricity share.
+
+The US EPA's 2024 monitoring records for outfalls 002 and 003 give
+daily maximum water flows for the two reporting periods, ranging from
+0.159 to 0.759 million US gallons per day. Both outfalls reported
+xylene below detection in both periods. These measurements provide
+neither the annual water volume nor the portion attributable to fibre
+production. A stock helper needs metered operating inputs and actual
+output for fibre and tape, or another independently quantified source
+with the same manufacturing boundary. All three CLIC exchanges remain
+open.
+`Huntsville project engineer, design of the two compressed-air systems <https://www.icthomasson.com/markets/projects/mfg-ge-aviation-project-badge>`_,
+`US EPA effluent monitoring, permit AL0083321, 2024 reports <https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?p_id=AL0083321&output=JSON>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
