@@ -12883,6 +12883,27 @@ it directly to the Guizhou sulfate route. The Guizhou cake contains 30%
 water, not the roughly 50% in the Yueyang dryer feed. The two routes
 also make different salts in their mother liquor.
 
+The Yueyang design also gives a balance around the chloride route up to
+the dried carbonate. Per kilogram of dry carbonate before calcination,
+it uses 2.01 kg of cobalt chloride hexahydrate and 1.60 kg of ammonium
+bicarbonate. Liquor neutralisation adds 0.129 kg of pure hydrochloric
+acid. Together, dissolution, precipitation, washing and liquor
+neutralisation generate about 0.520 kg of process CO₂. The subsequent
+oxide kiln releases a separate 0.370 kg of CO₂, outside this boundary.
+
+The design recovers 1.08 kg of dry ammonium chloride per kilogram of
+carbonate. Its process-water table gives 25.58 kg supplied to dissolution,
+precipitation and washing and 25.20 kg returned by treatment. These are
+design flow rates. Fresh withdrawal depends on where that returned water
+is used. The cobalt balance assigns about 2.02 g of cobalt per kilogram
+of carbonate to treatment solids and about 5 mg to the dryer exhaust
+after dust removal. These quantities distinguish internal treatment,
+solid waste and air emissions for the chloride route. They do not
+establish the sulfate route's releases. The chloride route still needs
+a verified cobalt chloride supply and energy for liquor treatment
+before it can serve as a representative helper.
+`Yueyang assessment, Figure 3-3 and Tables 3-16 to 3-18 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=83>`_.
+
 An independent finishing sensitivity applies the typical flash-dryer
 range to the Guizhou cake and adds a sulfate crystallisation scenario.
 The latter uses the published 13% liquor example from cobalt–nickel
