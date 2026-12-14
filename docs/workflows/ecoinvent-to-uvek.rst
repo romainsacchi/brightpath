@@ -25856,6 +25856,31 @@ and the boundary of the on-site lime kilns.
 `ILVA steelmaking flux specifications, GEN-1 p. 8 <https://va.mite.gov.it/File/Documento/260544#page=8>`_,
 `Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_.
 
+The 2006 and 2007 assays also give 97.2–103.0 kg of calcium oxide and
+17.85–18.40 kg of magnesium oxide per tonne of finished sinter. For a
+stoichiometric check, the archived separate limestone and hydrated lime
+would supply 92.1 kg of calcium oxide per tonne at pure grade. Adding the
+combined charge as pure dolomite would raise this to 105.0 kg and add
+9.31 kg of magnesium oxide. Supplying that charge as pure quicklime would
+raise calcium oxide to 134.7 kg. This check assumes complete retention of
+the supplied oxides. It combines historical assays with the archived
+recipe and excludes impurities, other feeds, returns and losses. It shows
+why the assays alone cannot establish the composition of the combined row.
+
+In the site's four-hour TOSICO trial, the operators recorded lime and
+limestone as separate inputs to sintering. The trial varied the feeding
+controls while holding their dosages steady. Its chart does not identify
+the components of the separately summed flux charge in the published
+inventory. The 2025 permit confirms that the site crushes and screens
+quarried limestone and uses on-site gas-fired kilns to make quicklime. It
+sends most quicklime to steelmaking and slakes some for sintering. A helper
+for either combined charge needs the corresponding split between raw
+carbonate and kiln products, with on-site calcination counted once.
+`ILVA 2006 sinter assay <https://va.mite.gov.it/File/Documento/260518#page=1>`_,
+`ILVA 2007 sinter assay <https://va.mite.gov.it/File/Documento/260519#page=1>`_,
+`TOSICO final report, short-duration Taranto trial, Figure 116 <https://publications.europa.eu/resource/cellar/c62b3c67-89c6-4367-a555-db6b565bdaa8.0001.01/DOC_1#page=131>`_,
+`Taranto permit renewal, section 5.6.2 <https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=237>`_.
+
 The operator's 2006 and 2007 steelworks slag assays give 44.16–45.51%
 calcium oxide and 9.11–9.97% magnesium oxide. Applying each year's
 composition to the study's 146.672 kg of slag per tonne of steel
