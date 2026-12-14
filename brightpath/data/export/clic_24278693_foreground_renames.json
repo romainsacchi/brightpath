@@ -8593,43 +8593,6 @@
         "RoW",
         "kilogram"
       ],
-      "archived_amount_sign": 1,
-      "basis": "The source confirms an 11.4 kg sulfuric acid purchase per kilogram of cathode, but gives no concentration or acid delivery route. The Kerman tender is a plant-gate offer and does not identify the Siasteragi supply. Keep the recorded purchase and confirm its concentration basis and delivered supply before assigning a UVEK supplier.",
-      "links": [
-        {
-          "consumer_id": 4496,
-          "consumer_publication": 6697,
-          "exchange_index": 6,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 11.4,
-          "archived_comment": null,
-          "runtime_owner": {
-            "source_version": "3.10",
-            "code": "rawclic-reviewed-0172",
-            "identity": [
-              "mining, concentration, production and refining of copper cathode, hydrometallurgical",
-              "copper, cathode",
-              "IR",
-              "kilogram"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-dbb8355ad64f46c0bf3de65d56a37068"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://doi.org/10.1002/ieam.4857 (Shahraki et al., Table 1 and system boundary)",
-        "https://www.trend.az/iran/business/2778687.html (Kerman acid strength and collection points)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sulfuric acid",
-        "sulfuric acid",
-        "RoW",
-        "kilogram"
-      ],
       "archived_amount_sign": -1,
       "basis": "These nickel matte workbooks report the same sulfuric acid substitution credit. The Nickel Institute's 2021 public summary gives no displaced acid production route or concentration basis for this credit. The 2023 VDA study also uses system expansion for a separate Canadian route, but cannot establish the market displaced in these two workbooks. Confirm the displaced supply and amount basis before assigning a UVEK supplier.",
       "links": [

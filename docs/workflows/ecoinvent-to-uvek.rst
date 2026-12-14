@@ -10012,21 +10012,30 @@ purchased concentration, supplier or delivery route. Removing finished
 freight from the ecoinvent market would remove up to 41% of its score
 in the 16 EF 3.1 indicators screened. Replacing that market with native
 European plant-gate acid changes the sum of matched positive inputs
-by up to 138%, before direct emissions and waste treatment. BrightPath
-flags the exact 11.4 kg purchase until its concentration basis and
-delivered supply can be confirmed. The screen does not establish site
-impacts.
+by up to 138%, before direct emissions and waste treatment. Those
+screens show why the conversion needs a delivery stage.
 The Kerman smelters offered acid above 98.5% by mass for sale at their
-plants. This gives a plausible regional supply scenario. If the
-study's 11.4 tonnes were purchased at that strength, they would
-contain at least 11.229 tonnes of active acid. The study inventory
-reports water and acid separately but gives no concentration for the
-purchased acid or delivery route. The tender applies to Kerman
-production and does not tie the Siasteragi purchase to those plants.
+plants. The source's on-site dilution and separate water purchase
+support approximating the purchased reagent as concentrated acid.
+The scoped medium-confidence helper keeps the 11.4 kg of active
+acid in the archive. It uses native European plant-gate acid as the
+production proxy and models a regional delivery scenario. The
+mapped road route from the Sarcheshmeh smelter to the nearest mapped
+road to Siasteragi is about 715 km. Using a rounded 720 km for the
+full mass of a 98.5% solution gives about 8.33 tonne-kilometres
+per kg of cathode. Native European heavy diesel freight represents the
+tanker. Production mix, allocation and vehicle assumptions follow
+UVEK. The actual supplier, route, acid strength and basis of the
+original study's reported mass are unverified.
+Including this freight raises the EF 3.1 climate result for the acid
+purchase from about 1.75 to 2.93 kg CO₂-equivalent per kilogram of
+cathode. The comparison covers the acid purchase only.
 `RAWCLIC copper workbook, PR8_Cu_IR_Hydro row 15 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Shahraki et al., Siasteragi copper cathode inventory <https://doi.org/10.1002/ieam.4857>`_,
 `Outotec, Kerman copper-smelter acid plants <https://www.globenewswire.com/news-release/2017/01/18/906658/0/en/Outotec-to-deliver-two-sulfuric-acid-plants-to-Iran.html>`_,
-`NICICO Kerman tender, reported concentration and pickup locations <https://www.trend.az/iran/business/2778687.html>`_.
+`NICICO Kerman tender, reported concentration and pickup locations <https://www.trend.az/iran/business/2778687.html>`_,
+`Siasteragi mine contractor and location <https://tfde-co.com/projects/siasteragi-mine/>`_,
+`OpenStreetMap road routing scenario <https://routing.openstreetmap.de/routed-car/route/v1/driving/55.89139,29.96667;60.45741,30.5854?overview=false>`_.
 
 The published 190 tonnes of ore put the acid demand at 60 kg per tonne
 of ore. For comparison, bottle-roll tests on a different Iranian oxide ore
