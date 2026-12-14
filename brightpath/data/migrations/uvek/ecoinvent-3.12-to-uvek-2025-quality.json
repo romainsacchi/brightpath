@@ -658535,8 +658535,41 @@
       ],
       "disposition": "keep",
       "family": "same generic metal-electrolysis anode from the legacy model",
-      "fingerprint": "c2923236fd53b7bf6804f5a83f395a2df92ff48a985c8e2fe5082ca905ae6776",
+      "fingerprint": "ff073df0bcc26902e1244b09cb638d65c01fae985b54e0a8f2d513fc7c989205",
+      "preserve_base_for_other_foregrounds": true,
       "reason": "Both supply the corresponding carbon anode, with matching coke and binder inputs and the same manufacturing and waste stages. The source market groups the same anode supply without final freight. The native model uses refinery bitumen as its pitch proxy and itemizes freight for inputs. Regional utility supply and waste links also vary.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+          "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 74)",
+          "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 13)",
+          "https://www.usitc.gov/publications/701_731/pub5657.pdf#page=47 (small-diameter graphite electrodes for ladle furnaces and typical mass rate)",
+          "https://static.cnfeol.com/chart/news/26/0325/202603251035374090.pdf#page=143 (Jinxi Steel 100-ton ladle furnace assessment, Tables 3.3-5 and 3.3-6, purchased graphite electrodes at 0.35 kg per tonne of molten steel)",
+          "https://en.sdmecl.com/achievement.php?cid=46 (Laiwu plant converter and ladle-furnace projects, Shandong regional corroboration)",
+          "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (previously reviewed graphite furnace electrode manufacture)"
+        ],
+        "exchange_match": {
+          "amount": 0.0002295081967213115,
+          "comment": null
+        },
+        "fingerprint": "a791db7b14d8eba4391faa674ca9f3fbec5252b64a332d8148ab324af38ddd9f",
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "Ma et al. report 0.14 kg of electrode per 0.61 t of billet in an oxygen-converter steelmaking inventory that separately reports refining lime, deoxidizer, argon and casting flux. The implied 0.230 kg per tonne fits the documented range for graphite electrodes in ladle refining. An operating Chinese ladle furnace reports purchased graphite electrodes at 0.35 kg per tonne of molten steel. Reuse the finished graphite furnace electrode helper for this exact purchase at the archived mass. The Indian factory-gate model is a manufacturing proxy. The historical electrode grade, supplier and final delivery are unspecified.",
+        "recipe_id": "clic-araxa-furnace-graphite-electrode",
+        "runtime_foreground_codes": {
+          "clic-9a25a6a1b1a14d1d859885e54ddf60b8": "rawclic-reviewed-0259"
+        }
+      },
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for anode, for metal electrolysis","anode, for metal electrolysis","GLO","kilogram"],"inventory_sha256": "ccf2cfc9eaabf8625a0233be550ef3e2fc7f59641cc4237efd53f49bf16ef2b5","metadata_sha256": "508c5c14bfcde1f90f74ef45bf855a2b9e3e9fff4009bfa06783d3effda611eb","reference_outputs": [[1.0,true]]
         },

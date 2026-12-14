@@ -32694,11 +32694,21 @@ approvals for those two exact rows no longer apply. Keep the two
 separately specified ferromanganese inputs. The 2.50 kg of light-burned
 magnesia balls, 0.14 kg of electrode and 0.22 kg of protective slag also
 match archived amounts, but the workbook labels them magnesium metal,
-metal-electrolysis anode and blast-furnace slag. The electrode grade
-and whether the dust balls are an internal return remain unresolved.
+metal-electrolysis anode and blast-furnace slag. The source does not
+identify whether the dust balls are an internal return or a purchase.
 `Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
+The electrode quantity is 0.230 kg per tonne of billet. It falls within
+the reported range for graphite electrodes used in ladle refining.
+A comparable Chinese ladle furnace records purchased graphite electrodes
+at 0.35 kg per tonne of molten steel. BrightPath uses the existing
+factory-gate graphite electrode helper for this exact Shandong purchase
+at medium confidence. The helper represents manufacture in India.
+The historical electrode grade, supplier and delivery route are unknown.
+`US International Trade Commission, ladle-furnace electrode consumption, section I-28 <https://www.usitc.gov/publications/701_731/pub5657.pdf#page=47>`_,
+`Jinxi Steel ladle-furnace assessment, Tables 3.3-5 and 3.3-6 <https://static.cnfeol.com/chart/news/26/0325/202603251035374090.pdf#page=143>`_.
 
 The source lists 0.361 kg of protective slag per tonne of billet, a dose
 consistent with casting mould powder. BrightPath keeps this amount and

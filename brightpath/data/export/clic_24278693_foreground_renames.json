@@ -13386,41 +13386,6 @@
     },
     {
       "archived_identity": [
-        "market for anode, for metal electrolysis",
-        "anode, for metal electrolysis",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S2 gives 0.14 kg of electrode per 0.61 t billet but does not identify its material or type. An anode for metal electrolysis is not verified as the steelmaking electrode. Keep the mass and confirm grade and use before relinking.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 74)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 13)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4583,
-          "consumer_publication": 6784,
-          "exchange_index": 13,
-          "runtime_code_aliases": ["clic-9a25a6a1b1a14d1d859885e54ddf60b8"],
-          "archived_amount": 0.0002295081967213115,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0259",
-            "identity": [
-              "refining of steel in shandong, china",
-              "steel",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for sulfur dioxide, liquid",
         "sulfur dioxide, liquid",
         "RoW",
