@@ -20612,7 +20612,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The Polish shaft furnace buys wet spent sulphite liquor as a briquetting binder, not sodium cumenesulfonate or dried lignosulfonate. The source reports 110,000 tonnes of binder for 900,000 tonnes of concentrate. The operator describes dosing around 10–11% of the mixed charge, and the engineering reference describes the conventional binder as an approximately 50% aqueous product. Keep the exact recorded gross mass. Use a supplier for delivered wet sulphite liquor with documented coproduct treatment, concentration and freight. The available dried-product information cannot establish this supply, and the lead-refining exchange with the same supplier label is a separate case.",
+      "basis": "The Polish shaft furnace buys wet spent sulphite liquor as a briquetting binder, not sodium cumenesulfonate or dried lignosulfonate. The source reports 110,000 tonnes of binder for 900,000 tonnes of concentrate. The operator describes dosing around 10–11% of the mixed charge, and the engineering reference describes the conventional binder as an approximately 50% aqueous product. Keep the exact recorded gross mass. Use a supplier for delivered wet sulphite liquor with documented coproduct treatment, concentration and freight. The German declaration for liquid sodium lignosulfonate at 50% solids supplies an independent benchmark, but its reported scores and average transport do not establish a unit process or the Głogów supplier. The lead-refining exchange with the same supplier label is a separate case.",
       "links": [
         {
           "consumer_id": 4507,
@@ -20637,6 +20637,7 @@
         }
       ],
       "evidence": [
+        "https://www.epd-global.com/getfile.php/13225218-1742388863/EPDer/Kjemikalier/NEPD-9417-8909_BGD-Sodium-lignin-biopolymer-liquid-----.pdf#page=3 (50%-solids liquid product, dry-mass declaration and transport benchmark)",
         "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, annual binder and concentrate masses)",
         "https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127 (section 17.3.1, sulphite liquor briquetting)",
         "https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3 (shaft furnace mixed charge, binder dose)",

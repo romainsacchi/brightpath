@@ -4713,6 +4713,21 @@ disclosed. The KGHM procurement arm buys liquors and transports them in
 rail or road tankers. The exact supplier and mode split remain unknown.
 The link still needs a documented wet-liquor coproduct or recovery
 boundary and a representative delivery scenario.
+
+A German declaration covers commercial liquid sodium lignosulfonate
+at 50% solids. It uses dry-mass allocation where detailed process
+modelling cannot separate the products. The declared basis is one
+kilogram of dry matter. The recorded 0.4614 kg purchase would therefore
+contain about 0.2307 kg of dry matter at this grade. Scaling the
+declaration by that mass gives 0.121 kg CO₂ equivalent of fossil
+emissions through the factory gate and 0.058 kg for the declaration's
+customer transport, both excluding packaging. Its transport scenario
+is a company average across long-distance shipments. The declaration
+reports stored biogenic carbon separately. Use these figures to check a
+future reconstruction. The study supplies neither a reusable process
+inventory nor evidence that this product was delivered to Głogów.
+`Borregaard Germany, 50%-solids liquid sodium lignosulfonate declaration, pp. 3–4 and 7 <https://www.epd-global.com/getfile.php/13225218-1742388863/EPDer/Kjemikalier/NEPD-9417-8909_BGD-Sodium-lignin-biopolymer-liquid-----.pdf#page=3>`_,
+`NORSUS, Borregaard production model and limits of the public report, section 2.4 and Appendix 1 <https://norsus.no/wp-content/uploads/OR.14.21-Open-The-2019-LCA-of-products-from-Borregaard-Sarpsborg-.pdf>`_,
 `KGHM technical report, section 17.3.1 <https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127>`_,
 `Śmieszek et al., shaft furnace charge <https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3>`_,
 `PL249424B1, prior-art binder specification <https://patents.google.com/patent/PL249424B1/pl>`_,
@@ -22821,6 +22836,17 @@ electrowinning, but does not identify a pellet purchase.
 The historical Harties mine report independently records sulfuric
 acid recovery at a South African gold operation. It gives no basis to
 attribute the regional table's acid to Harties or identify a receiver.
+
+UVEK's acid coproduct from viscose manufacture also uses economic
+allocation, but carries part of the viscose plant's burdens. Its EF 3.1
+climate score is about 0.167 kg CO₂ equivalent per kilogram of acid.
+Using it as a negative purchase would subtract about 5.07 and 63.1 kg
+CO₂ equivalent per kilogram of Australian and South African gold,
+respectively, and 0.066 kg per kilogram of Australian silver. A
+zero-allocation handoff would give no avoided-production credit. The
+acid output masses can be traced to the source tables. Choosing which
+accounting treatment to use requires resolving the difference between
+the source's allocation and RAWCLIC's substitution.
 `Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
 `Giurco et al., Australian gold industry, Figure 5 <https://cfsites1.uts.edu.au/find/isf/publications/Giurcoetal2006sustainablemineralsdevelopment.pdf#page=6>`_,
 `South African Water Research Commission, gold-sector flowsheet, Appendix A <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf>`_,
