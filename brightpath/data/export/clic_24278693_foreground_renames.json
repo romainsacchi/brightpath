@@ -20289,7 +20289,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The source workbook records a negative calcium chloride exchange as a proxy for a calcium fluoride coproduct. Lee and Wen trace the coproduct to the 2007 Sichuan industry report. Separate later sources distinguish crude calcium fluoride cake from refined material. The Mianning Fangxing patent describes selling filtered cake and reports 85.44–86.33% calcium fluoride, below the native UVEK fluorspar grade of 97%. Its examples do not close the fluoride balance on the stated sodium fluoride feed alone. Confirm the grade, mass basis and displaced supplier for the historical coproduct. The separately purchased calcium chloride remains distinct.",
+      "basis": "The CLIC exchange note explicitly identifies a substitution credit for a calcium fluoride coproduct. Lee and Wen list it as a technosphere output and trace it to the 2007 Sichuan industry report. TianGong transcribes the same quantity as an elementary fluorspar output from the same study, so it supplies no independent grade or avoided-product evidence. The 2009 Chinese ministry account describes partial fluoride recovery and an aqueous fluoride stream at Mianning Fangxing but gives no commercial grade for this earlier route. The later Fangxing patent describes selling filtered cake and reports 85.44–86.33% calcium fluoride, below the native UVEK fluorspar grade of 97%. Its examples do not close the fluoride balance on the stated sodium fluoride feed alone. Confirm the grade, mass basis and displaced supplier for the historical coproduct. The separately purchased calcium chloride remains distinct.",
       "links": [
         {
           "consumer_id": 4781,
@@ -20313,6 +20313,9 @@
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 45)",
         "https://zenodo.org/records/24278693 (publication 6982)",
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7 (Table 2 reports a coproduct and cites Sichuan Rare Earth 2007, issue 3, pp. 24–27)",
+        "https://clic.psi.ch/datasets/separated-rare-earth-oxide-mix-100-production/versions/1.0.0/ (exchange note confirms substitution credit)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=zh&uuid=f364cf22-95b6-4285-8885-7fc444874442&version=00.01.005 (derived Lee and Wen inventory, fluorspar transcribed as elementary output)",
+        "https://www.mee.gov.cn/gkml/hbb/bgth/200910/W020221216830325503960.pdf#page=26 (Chinese ministry account of partial fluoride recovery at Fangxing and remaining fluoride in wastewater)",
         "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, different process and grades)",
         "https://patents.google.com/patent/CN119430081A/zh (Mianning Fangxing proposal and two examples of filtered cake)"
       ],

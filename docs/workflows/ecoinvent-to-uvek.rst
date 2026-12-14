@@ -29819,7 +29819,13 @@ mineral supply.
 `Taihua concentrator acceptance report, sections 3.3–3.4 <https://sthjj.xlgl.gov.cn/sthjj/hjgl/hpsp/xmslqk/88902c0d3e5a41a6af3781256a291fa4/P020220711431712346221.pdf#page=17>`_.
 
 Lee and Wen trace the 0.032 kg coproduct to the 2007 Sichuan industry
-report. A later Mianning Fangxing proposal describes selling
+report and place it among outputs to the technosphere. The published
+CLIC note specifies a substitution credit. TianGong transcribes the
+same amount from Lee and Wen as a fluorspar elementary flow. Its entry
+supplies no independent evidence for a grade or a displaced supplier.
+The 2009 Chinese ministry account describes partial fluoride recovery
+and remaining fluoride in wastewater at Fangxing. A later Mianning
+Fangxing proposal describes selling
 filter-pressed calcium fluoride cake. The two examples report 85.44%
 and 86.33% calcium fluoride. Based on the stated sodium fluoride feeds,
 the respective maximum pure calcium fluoride masses are 4.83 and
@@ -29836,6 +29842,9 @@ the individual exchange. Matching the active calcium fluoride mass
 alone would still require evidence that the cake displaces acid-grade
 fluorspar. BrightPath keeps the credit open.
 `Lee and Wen, Table 2 and bibliography <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
+`Published CLIC 4781, calcium fluoride exchange note <https://clic.psi.ch/datasets/separated-rare-earth-oxide-mix-100-production/versions/1.0.0/>`_,
+`TianGong, Sichuan inventory derived from Lee and Wen <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=zh&uuid=f364cf22-95b6-4285-8885-7fc444874442&version=00.01.005>`_,
+`Chinese Ministry of Environmental Protection, 2009 account of the Fangxing route <https://www.mee.gov.cn/gkml/hbb/bgth/200910/W020221216830325503960.pdf#page=26>`_,
 `Mianning Fangxing fluoride-recovery proposal, examples 1 and 2 <https://patents.google.com/patent/CN119430081A/zh>`_.
 
 The Sichuan separation inventory (4781) uses the native European Euro VI
