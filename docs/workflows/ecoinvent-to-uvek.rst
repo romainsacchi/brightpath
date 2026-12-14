@@ -27846,6 +27846,22 @@ the receiving operation. The archived quantity stays at 52.6 litres
 per tonne.
 `Gu et al., section 3.1 and Table 1 <https://www.sciencedirect.com/science/article/pii/S187661021735912X/pdf#page=4>`_.
 
+The Nalinhe No. 2 mine and washery design shows that two different
+flows can have nearly the same volume per tonne. At eight million
+tonnes of raw coal per year it plans for 50 litres of wash-water
+makeup and about 57 litres of domestic sewage generated per tonne.
+Both are close to the CLIC value of 52.6 litres per tonne of coal.
+The same design generates about 1,042 litres of mine drainage per
+tonne of raw coal. The washery recirculates its process water, while
+the domestic sewage and mine drainage use separate treatment and
+reuse systems. The similar numbers therefore cannot identify the
+flow in CLIC. This example uses designed raw-coal throughput. The
+CLIC record gives neither the stage nor whether its reference is raw
+or cleaned coal. The Swiss average sewage approval remains out of
+scope for this use.
+`Nalinhe No. 2 assessment, sections 2.4–2.5 and Table 2-3-8 <https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201806/W020180615565635092455.pdf#page=105>`_,
+`CLIC, Chinese coal production inventory <https://clic.psi.ch/datasets/coal-production/>`_.
+
 The workbook's fossil carbon dioxide emission is about 15.6 g per
 kg of coal produced. Burning the recorded coal purchase alone as
 typical bituminous coal would release about 30.7 g per kg of output,
