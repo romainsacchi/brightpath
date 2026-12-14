@@ -18521,6 +18521,19 @@ before using a UVEK oil supplier for this exchange.
 `Engels et al., supplementary Table 5 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 33–34 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
+The graphite flotation inventory uses 1.163 kg of pine oil for each
+tonne of concentrate, or about 121 g per tonne of ore at the reported
+ore throughput. Two tests on Chinese flake graphite use No. 2 pine oil
+at 70 and 80 g per tonne of ore in the first flotation stage. This
+supports screening No. 2 as the representative product class for this
+graphite exchange. The tests cover one stage, while the archived amount
+covers the whole flotation circuit. Keep that amount and the separate
+collector. A helper still needs an inventory for No. 2 production and
+its upstream supply.
+`Argonne, Table 3, graphite inputs by stage <https://publications.anl.gov/anlpubs/2022/10/178668.pdf#page=18>`_,
+`Liu et al., Luobei flake graphite flotation test <https://www.oalib.com/research/4820241>`_,
+`Long et al., Yunshan flake graphite flotation test, section 1 <https://doi.org/10.3969/j.issn.0253-6099.2024.02.013>`_.
+
 The two source inventories list pine oil for graphite flotation (4554)
 and tungsten flotation (4986). Cantung's reagent register identifies
 several possible frothers, so the two records need separate decisions
