@@ -6398,21 +6398,30 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
 
 
 def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
-    decision = audit.load_uvek_quality_review()["decisions"]["bp-656e502f8a1766b9"]
-    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    decisions = audit.load_uvek_quality_review()["decisions"]
     expected = {
         "clic-46fdb4c1893e4f2ca38dcadd33f591e5": [16.08926492755344],
         "clic-fa6db6a4da1d4aa394ff05a8c4101025": [9.61456282282866, 3.128382697232753],
+        "clic-1db805fcd1be4336a0b3bf918858255d": [0.145133612029917],
     }
     owners = {}
-    for scope in audit.reviewed_recipe_alternatives(decision):
-        for code in scope.get("runtime_foreground_codes", {}).keys() & expected.keys():
-            (owner,) = scope["foregrounds"]
-            identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
-            if code not in owners:
-                production = {**identity, "type": "production", "amount": 1}
-                owners[code] = {**identity, "code": code, "exchanges": [production]}
-            owners[code]["exchanges"].append({**source, "type": "technosphere", **scope["exchange_match"]})
+    sources = {
+        "bp-656e502f8a1766b9": decisions["bp-656e502f8a1766b9"]["witnesses"]["source"]["identity"],
+        "bp-cc620f28c2eab956": ("market for chemical, organic", "chemical, organic", "GLO", "kilogram"),
+    }
+    for decision_id, source_identity in sources.items():
+        source = dict(zip(audit.FIELDS, source_identity, strict=True))
+        decision = decisions[decision_id]
+        for scope in audit.reviewed_recipe_alternatives(decision):
+            for code in scope.get("runtime_foreground_codes", {}).keys() & expected.keys():
+                (owner,) = scope["foregrounds"]
+                identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+                if code not in owners:
+                    production = {**identity, "type": "production", "amount": 1}
+                    owners[code] = {**identity, "code": code, "exchanges": [production]}
+                owners[code]["exchanges"].append(
+                    {**source, "type": "technosphere", "database": "ecoinvent-3.10-cutoff", **scope["exchange_match"]}
+                )
     assert owners.keys() == expected.keys()
     context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
@@ -6435,10 +6444,25 @@ def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
     blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is unreviewed
 
+    alluvial = owners["clic-1db805fcd1be4336a0b3bf918858255d"]
+    powder = alluvial["exchanges"][1]
+    organic_load = {**powder, "amount": 2.354389706263096, "comment": powder["comment"].replace("row 18", "row 14")}
+    mixed = audit.document([{**alluvial, "exchanges": [*alluvial["exchanges"], organic_load]}], context)
+    blocked = audit.execute_background_migration(mixed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is mixed
+    assert any(
+        issue.path == "datasets[0].exchanges[2]" and issue.code == "migration.clic_supplier_intent_unresolved"
+        for issue in blocked.report.issues
+    )
+
 
 def test_samarco_flocculant_preserves_the_dry_blend_and_keeps_the_liquid_coagulant_open():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-cc620f28c2eab956"]
-    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (scope,) = [
+        item
+        for item in audit.reviewed_recipe_alternatives(decision)
+        if item["recipe_id"] == "clic-samarco-dry-flocculant-blend"
+    ]
     (owner,) = scope["foregrounds"]
     (code,) = scope["runtime_foreground_codes"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))

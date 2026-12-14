@@ -17422,42 +17422,6 @@
     },
     {
       "archived_identity": [
-        "market for chemical, organic",
-        "chemical, organic",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.145133612029917,
-      "basis": "Both publications report 0.45 tonnes per year of wastewater-treatment coagulant at the alluvial mine's tailings treatment plant. The same tables list the flotation reagents and organic load in domestic wastewater separately. Confirm the coagulant's chemical family and delivered form before choosing a UVEK supplier.",
-      "links": [
-        {
-          "consumer_id": 4537,
-          "consumer_publication": 6738,
-          "exchange_index": 9,
-          "runtime_code_aliases": ["clic-1db805fcd1be4336a0b3bf918858255d"],
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0213",
-            "identity": [
-              "mining, concentration, production and refining of gold, alluvial",
-              "gold, refined",
-              "CO",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
-        "https://www.mdpi.com/1996-1073/18/13/3247 (Table 1, tailings treatment plant coagulant)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
-        "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for capacitor, film type, for through-hole mounting",
         "capacitor, film type, for through-hole mounting",
         "GLO",

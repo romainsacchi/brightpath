@@ -25026,9 +25026,14 @@ organic chemical basket on the recorded positive kilogram basis. The
 study models these unspecified formulations as generic chemicals. The
 native mix has its own composition and ends at the plant gate. The largest
 row matches organic material carried in domestic wastewater. Its intended
-treatment and quantity basis need review. The fourth row matches the
-wastewater coagulant. Its chemistry and concentration are unspecified.
-The two approvals apply to the individual reagent exchanges.
+treatment and quantity basis need review. Table 3-6 of Cano-Londoño's
+thesis identifies the fourth row as Magnafloc 155. The 446 kg per year
+in the thesis rounds to the article's 0.45 tonnes of coagulant at the
+tailings treatment plant. The supplier describes dry anionic
+polyacrylamide powder. This individual purchase reuses the existing
+plant-gate powder helper and keeps the published 0.14513 kg per kg of
+gold. The helper uses a representative manufacturing plant and excludes
+finished delivery, site dilution and tailings treatment.
 The casting recipe calls for calcium carbonate alongside sodium borate.
 The workbook puts the calcium carbonate mass under soda ash. BrightPath
 corrects only the archived casting exchange and keeps its kilograms. The
@@ -25064,6 +25069,8 @@ and releases from residue handling unquantified. BrightPath keeps the
 exchange open pending a defensible model for refining and delivery.
 `RAWCLIC alluvial gold workbook, PR9 reagent and casting rows <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Cano-Londoño, thesis Table 3-6, alluvial Magnafloc 155 dose <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=190>`_,
+`BASF Magnafloc 155 supplier sheet, sections 3 and 9 <https://www.der.wa.gov.au/images/W6705_SDS.pdf#page=2>`_,
 `Cano, thesis section 1.3.3 and Table 1-2 <https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0>`_,
 `World Bank WITS, Colombia 2016 hydrated borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284019>`_,
 `World Bank WITS, Colombia 2016 anhydrous borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284011>`_,
