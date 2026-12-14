@@ -25405,6 +25405,24 @@ inventory result.
 `RAWCLIC Rönnskär workbooks, rows 104, 107, 110–111 <https://zenodo.org/records/15075067>`_,
 `Doka, Swiss waste incineration model <https://www.doka.ch/13_II_WasteIncineration.pdf>`_.
 
+The original Rönnskär study's ecoinvent model assigns the separate
+other-dangerous-waste row to underground disposal. All six RAWCLIC
+metal workbooks retain that treatment and reproduce the waste mass
+relative to the original iron sulfate input. BrightPath now uses
+the native German underground-disposal service for those six
+exchanges at medium confidence. It keeps the recorded kilograms
+and converts the negative exchange into a positive treatment demand.
+The native model includes packaging and mine operation at receipt.
+It leaves collection freight, waste composition and moisture
+unspecified for this flow. Boliden's own underground repository
+opened in 2021, after the 2015 inventory year. The German service
+represents the study's selected treatment, while the historical
+destination and mass basis remain uncertain.
+`Sanjuan-Delmás et al., SM-B rows 41 and 70 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`RAWCLIC Rönnskär workbooks, rows 85 and 112 <https://zenodo.org/records/15075067>`_,
+`Doka, underground storage model, section 10 <https://www.doka.ch/13_III_Landfills.pdf#page=82>`_,
+`Boliden, opening of Rönnskär's repository <https://investors.boliden.com/en/press/facilities-providing-increased-resource-efficiency-and-long-term-storage-inaugurated-1950327>`_.
+
 The six Rönnskär inventories also record metal scrap leaving the smelter
 for recycling. The original SimaPro model uses steel and iron recycling
 under ecoinvent's cut-off approach. The paper describes the recycling
