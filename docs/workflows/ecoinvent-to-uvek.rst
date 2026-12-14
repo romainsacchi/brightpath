@@ -3081,6 +3081,11 @@ model the distinct burdens of dysprosium extraction. The utility and
 material inputs screen at about 3.55 kg CO2-equivalent per kilogram
 of spent magnets on European power, 4.69 on US power and 6.37 on global
 power. These figures exclude the separately linked residue treatment.
+All four published aircraft retirement inventories pass conversion
+to UVEK 2025 with their required foreground suppliers. The same helper
+is approved for these four magnet exchanges only. The general battery
+residue treatment and the separate lithium-concentrate purchases have
+their own supplier decisions.
 `Published CLIC archive, records 4271, 4281, 4307 and 4312 <https://zenodo.org/records/24278693>`_,
 `Thonemann et al., GENESIS retirement workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `Doka, underground hazardous-waste disposal, section 10 <https://www.doka.ch/13_III_Landfills.pdf>`_,
