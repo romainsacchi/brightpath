@@ -5467,14 +5467,22 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4496,
             6697,
-            [4, 5, 8, 9, 10],
+            [4, 5, 6, 8, 9, 10],
             [
                 "instead name diesel",
                 "commercial mining blasting material",
+                "confirm its concentration basis and delivered supply",
                 "heap-leach tailings",
                 "inert-landfill leachate",
                 "no petroleum refining",
             ],
+        ),
+        (3881, 6082, [27], ["gives no displaced acid production route"]),
+        (
+            4735,
+            6936,
+            [23, 41],
+            ["dry wood pellets", "gives no displaced acid production route"],
         ),
         (4986, 7187, [1, 4, 6, 11], ["potassium salt", "flotation frother", "pine oil dose", "quebracho powder"]),
         (
@@ -5574,6 +5582,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     published_codes = {
         57: "clic-76edcb2e11304935901320b8e59dff8a",
         1406: "clic-60e336f0a2ef4f5290d60a4d2c75afb6",
+        3881: "clic-e23f43af50ee4ea28707dfc9df1f3505",
         3993: "clic-8fdc77c71f8440999e12a398b8b9b536",
         4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
         4058: "clic-1b570f25042446a0b4ed513bd374ebee",
@@ -5583,6 +5592,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4282: "clic-f22220bb45d84cc8b0bed62124b9d67b",
         4299: "clic-acbdfbeba98042f9b515bee8ae7c7a77",
         4313: "clic-39e54019c138400baf36afc169348d12",
+        4496: "clic-dbb8355ad64f46c0bf3de65d56a37068",
         4504: "rawclic-reviewed-0180",
         4507: "clic-c02e87dfd96045ee9c412cf992b79ec0",
         4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
@@ -5597,6 +5607,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
         4678: "clic-60304d89605e4c3990184d16472c48fc",
         4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
+        4735: "clic-e4a4ba5ce9ba42d2ab1fe8a7f8202ef9",
         4970: "clic-1f0302cd7c944818b9eef3228e2c3747",
         4982: "clic-484dd0215b47427b8fc03cd8fbdb9b28",
         4986: "clic-e911af6b6a0b4ac893178848a969ba6d",

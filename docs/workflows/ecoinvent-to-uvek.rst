@@ -9637,9 +9637,10 @@ purchased concentration, supplier or delivery route. Removing finished
 freight from the ecoinvent market would remove up to 41% of its score
 in the 16 EF 3.1 indicators screened. Replacing that market with native
 European plant-gate acid changes the sum of matched positive inputs
-by up to 138%, before direct emissions and waste treatment. Keep the
-acid purchase outside the existing approval until its mass and supply
-boundaries can be justified. The screen does not establish site impacts.
+by up to 138%, before direct emissions and waste treatment. BrightPath
+flags the exact 11.4 kg purchase until its concentration basis and
+delivered supply can be confirmed. The screen does not establish site
+impacts.
 The Kerman smelters offered acid above 98.5% by mass for sale at their
 plants. This gives a plausible regional supply scenario. If the
 study's 11.4 tonnes were purchased at that strength, they would
@@ -9930,10 +9931,19 @@ sulphate hexahydrate for this process. The institute's earlier 2016
 nickel study explicitly uses average European acid production for its
 substitution credit. This makes a European proxy plausible if the
 2021 study retained that convention. The workbook itself links the
-credit to a rest-of-world market. Its reference alone cannot establish
-which market or production boundary the 2021 study used.
+credit to a rest-of-world market. The 2021 Nickel Institute public
+summary gives results for nickel sulphate across production routes
+and does not identify the acid supply displaced by this credit. The
+2023 VDA study applies system expansion to a separate Canadian
+scenario and reports 1.9 kg of acid per kilogram of nickel contained
+in nickel sulphate hexahydrate. That basis differs from the CLIC
+workbooks' 0.78125 kg per kilogram of matte. BrightPath flags both
+reported credits and keeps their amounts pending confirmation of
+what production the acid replaces.
 `BAT4EVER workbook, 0.Ni rows 206 and 247 <https://zenodo.org/records/12724732>`_,
-`Mistry et al., treatment of by-products, section 2.4 <https://doi.org/10.1007/s11367-016-1085-x>`_.
+`Mistry et al., treatment of by-products, section 2.4 <https://doi.org/10.1007/s11367-016-1085-x>`_,
+`Nickel Institute 2021 public nickel sulphate summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
+`VDA Canadian nickel sulphate scenario, section 3.4 <https://www.vda.de/dam/jcr%3Ae508b237-ecfc-49ed-b9f5-c52e2a9fa658/VDA_Nickel_Sulfate_Hexahydrate_LCA_Report_2023.pdf#page=35>`_.
 
 A public North American sulfur-burning inventory offers an independent
 plant-gate comparison. It records 0.33 kg of sulfur per kilogram of
