@@ -5282,7 +5282,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             1328,
             1328,
             [6, 14, 15],
-            ["cannot confirm the ferrous grade", "approximately half the archived mass", "no corresponding stream"],
+            ["5.90 moles of cyanide", "approximately half the archived mass", "no corresponding stream"],
         ),
         (
             3649,

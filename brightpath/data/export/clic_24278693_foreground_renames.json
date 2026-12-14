@@ -10874,7 +10874,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The predecessor inventory confirms a separate iron(II) chloride purchase at the same mass as the CLIC version. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. The two recorded chloride purchases provide at most 0.270 kg of iron per kg of cathode material, versus 0.356 kg in the study's nominal dry formula. Treating the ferrous purchase as gross tetrahydrate or 20% solution mass would lower that to 0.196 or 0.106 kg. The published inventory therefore cannot confirm the ferrous grade or substantiate a conversion from gross solution mass. Preserve the amount and keep the exact purchase open pending clarification of the mass basis and evidence for a comparable supply route.",
+      "basis": "The predecessor inventory confirms the same iron(II) chloride purchase. Its cited ferrocyanide patent specifies iron(II), although the accompanying study prose says iron(III). The published doses imply about 5.90 moles of cyanide per mole of iron(II) chloride on an active-salt basis, within the cited patent's 5.7–6.1 range. Gross tetrahydrate or 20% solution mass would imply ratios of 9.26 or 29.5. Preserve the amount provisionally on an active basis. It supplies at most 0.270 kg of iron together with the recorded iron(III) chloride, below either the nominal dry cathode or the cited hydrated sample. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. The exact purchase stays open for a comparable ferrous chloride supply and confirmation of the overall iron balance.",
       "links": [
         {
           "consumer_id": 1328,
@@ -10899,7 +10899,9 @@
       ],
       "evidence": [
         "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (published version 1328)",
-        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)",
+        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2 and ESI-1, Prussian Blue synthesis)",
+        "https://patents.google.com/patent/US3695833A/en (Wiedeman et al., claim 6, precursor identity and molar range)",
+        "https://doi.org/10.1016/j.electacta.2019.135533 (Yan et al., measured hydrated cathode composition)",
         "https://doi.org/10.1039/D1SE01292D (Peters et al., section 2.1, nominal cathode formula)",
         "https://doi.org/10.1016/j.resconrec.2023.107362 (Zhang et al., Supplementary Material 1, nominal cathode formula)"
       ]

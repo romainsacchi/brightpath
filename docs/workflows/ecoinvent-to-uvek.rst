@@ -22305,21 +22305,37 @@ approval keeps the archived amount and uses the existing delivered
 European ferric chloride helper. It supplies 40% solution from the
 native Swiss plant and carries the full solution mass by road and
 rail. The medium-confidence approval covers that exact purchase.
+The predecessor's written supplement names ferric chloride for both
+steps, while its inventory distinguishes the two salts. The patent
+cited for the ferrocyanide precursor specifies ferrous chloride in
+solution. On an active-salt basis, the published doses imply 5.90
+moles of cyanide per mole of ferrous chloride, within the patent's
+5.7–6.1 range. Treating the archived kilograms as gross tetrahydrate or
+20% solution gives ratios of 9.26 and 29.5, respectively. This supports
+keeping the recorded mass on an active basis, with the water in the
+delivered reagent counted separately when the supplier grade is known.
+
 The overall iron balance remains open. Reading both archived iron
 chloride quantities as pure salts gives about 0.270 kg of iron per
 kilogram of cathode material, compared with about 0.356 kg for the
-anhydrous formula in the study supplement. Reading the ferrous amount
-as gross tetrahydrate or gross 20% solution mass would reduce the
-recorded iron input to 0.196 or 0.106 kg, respectively. The deficit
-persists in all three cases. The balance cannot establish the ferrous
-purchase grade or justify changing its archived amount. For comparison,
-a commercial water-treatment solution contains 18–28% ferrous chloride
-and up to 5% hydrochloric acid. Its specification does not establish
-suitability for the cathode inventory.
+anhydrous formula in the study supplement and about 0.330 kg for the
+hydrated cathode composition measured by Yan et al. The measured
+hydration therefore still leaves about 0.060 kg of iron unaccounted for
+per kilogram of material. A patent for electronic-grade ferrous chloride
+from recovered pickling liquor documents a solution at 15.85% iron.
+That corresponds to about 36% active ferrous chloride, or 1.29 kg of
+solution for the exact archived dose. Its example gives 0.762 tonnes
+of iron entering the final separation stage, assuming pure ferrous
+sulfide, and 0.745 tonnes in the solution. It omits a complete utilities
+and residue-treatment inventory and covers a different battery use.
+The exchange stays open for a comparable supplier and confirmation of
+the cathode's overall iron balance.
 `Zhang et al., supplementary materials 1 and 2 <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
 `Peters et al., section 2.1, nominal cathode formula <https://doi.org/10.1039/D1SE01292D>`_,
-`Peters et al., published NaPBA active material inventory <https://zenodo.org/records/4742246>`_,
-`Kemira ferrous chloride safety data sheet, section 2 <https://ocsan.gov/wp-content/uploads/2024/06/Collection-System-Improvem.pdf#page=313>`_,
+`Peters et al., published NaPBA inventory and ESI-1 <https://zenodo.org/records/4742246>`_,
+`Wiedeman et al., ferrocyanide precursor, claim 6 <https://patents.google.com/patent/US3695833A/en>`_,
+`Yan et al., measured hydrated cathode composition <https://doi.org/10.1016/j.electacta.2019.135533>`_,
+`Electronic-grade ferrous chloride patent, example 1 <https://patents.google.com/patent/CN121202199B/en>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
 The Chinese wafer-packaging inventory (336) maps both migrated
