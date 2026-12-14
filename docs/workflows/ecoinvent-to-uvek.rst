@@ -15090,6 +15090,41 @@ The twelve archived fuel exchanges remain open.
 `Shenmu design, Tables 2.2-6, 2.2-8, 2.2-15 and section 3.4 <https://www.smsmny.com/uploadfiles/file/20210616/1623837119820142.pdf#page=74>`_,
 `Published semi-coke heating-value benchmark, Appendix D <https://www.cciac.org.cn/files/2026/202601/2026010911030745745.pdf#page=31>`_.
 
+An independent operating report from Derun in the same region records
+2.05 billion normal cubic metres of semi-coke gas delivered to its
+power boilers over 1,186 days. It measures the transfer. Its
+550 normal cubic metres per tonne of semi-coke is a manufacturer
+estimate, without matched coke output during the monitoring period.
+It cannot establish an operating gas yield for the Shenmu design
+or the surveyed magnesium plants.
+
+The earlier magnesium study estimates 0.30 kg of coal to make one
+cubic metre of producer gas. The draft mixed route therefore needs
+about 0.88 kg of coal for producer gas, in addition to the coal
+counted for the other routes. The UVEK screen adds the native
+unburned coke-oven gas and delivered Chinese high-pressure natural gas.
+Together the identified fuel supply inputs score 1.23–1.28 kg
+CO₂-equivalent per kg of magnesium, before missing gas-plant
+utilities and direct releases.
+
+The Chinese reporting defaults give a separate 4.31 kg of direct
+CO₂ from burning the weighted fuel mix and 4.92 kg from calcination,
+using the companion record's 10.5 kg dolomite and the default 98%
+carbonate purity. The generic NOx factors imply 4.26 g of NOx per kg
+of magnesium before abatement. The archived refining and combined
+production records contain no direct releases. The Shenmu design gas
+composition implies 0.58–0.67 kg CO₂ per normal cubic metre if all
+reported fuel carbon leaves as CO₂. The guideline semi-coke gas
+default gives about 0.35 kg at 8.14 MJ per normal cubic metre. The
+design's composition ranges bound individual constituents and do
+not represent a measured mix at the magnesium furnace. The size of
+this difference calls for a matched fuel analysis and combustion
+boundary before approving the helper.
+`Derun gas transfer monitoring, sections D and E <https://cdm.unfccc.int/UserManagement/FileStorage/TYKG7XSLVOF6JNCM3W2ZB40UPHIQ89>`_,
+`Ehrenberger et al., producer gas coal requirement, section 3.2.2 <https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf#page=30>`_,
+`China magnesium greenhouse gas guidance, equation 7 and Table 2.1 <https://www.ndrc.gov.cn/xxgk/zcfb/tz/201311/W020190905508186169308.pdf#page=14>`_,
+`China magnesium smelting permit guidance HJ 933–2017, Appendix F <https://permit.mee.gov.cn/permitExt/images/20180228184215716.pdf#page=57>`_.
+
 The generic global coke-oven gas mapping also stays blocked for a separate
 reason. Chinese wet- and dry-quench coke ovens dominate the source market.
 The old helper only passed the same megajoules to one legacy UVEK supplier,
