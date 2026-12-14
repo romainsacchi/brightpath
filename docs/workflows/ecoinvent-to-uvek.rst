@@ -29368,18 +29368,17 @@ The four copper anode slime inventories also use native sodium chlorate
 powder at the factory gate. The conversion keeps the dry reagent mass
 in each workbook. UVEK uses European electricity, its own treatment
 and upstream inputs, and omits delivery of the finished powder.
-The copper slag row remains open. Each workbook records it as a signed
-waste output. The previously proposed treatment represents lead smelter
-slag, with different composition and leaching.
+Each workbook records a separate signed slag output. The shared
+recovery service below preserves the four masses.
 `RAWCLIC gold, selenium, silver and tellurium workbooks, rows 16 and 19 of the copper anode slime sheets <https://zenodo.org/records/15075067>`_,
 `Nouryon sodium chlorate environmental product declaration, p. 4 <https://www.nouryon.com/globalassets/inriver/resources/epd-sodium-chlorate-2023-2028.pdf>`_.
 
 RAWCLIC source-selection tables trace all four inventories to Zhang
 et al.'s anode-slime recycling case. The paper studies smelting-slag
 recycling as a separate case. Doka's documented copper-slag composition
-represents copper-smelter slag. A treatment link still needs the
-composition or leaching profile of the residue from anode-slime
-refining and its receiving treatment, including any stabilisation. A
+represents copper-smelter slag. A landfill model for the residue from
+anode-slime refining would need its own composition, leaching profile
+and stabilisation data. A
 Guangxi operating-site assessment distinguishes three residues from
 anode-slime processing. Smelting slag returns to copper recovery,
 converter slag returns to silver recovery, and refining slag goes to
@@ -29397,10 +29396,7 @@ reproduces the slag mass in row 19, the three reagent masses in rows
 10–12 and the fossil carbon dioxide mass in row 21. This ties all four
 rows to the same anode-slime refining inventory and confirms the
 allocated residue basis. TianGong identifies the output as Kaldo furnace
-slag and leaves its destination unspecified. The CLIC exchanges demand
-the ecoinvent market for landfill treatment and collection. One shared
-foreground review now asks whether landfill was an intentional assumption
-for these four uses or whether they should represent a recovery handoff.
+slag and leaves its destination unspecified.
 `TianGong LCA Data Working Group, anode-slime recovery inventory, version 01.01.001 <https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001/exchanges>`_,
 `RAWCLIC gold, selenium, silver and tellurium workbooks <https://zenodo.org/records/15075067>`_.
 
@@ -29418,10 +29414,18 @@ gold recovery project for crude lead made from Kaldo smelting slag.
 Jinguan's expansion notice reports reuse of slag-beneficiation tailings,
 not disposal of raw Kaldo slag. Operating data from another Kaldo
 line distinguish first-stage reduction slag, converter slag, refining
-slag and the tail slag that remains after metal recovery. Treatment
-described for one stream does not establish the fate of another.
-The four archived masses still need an exact stream and a receiving
-operation before BrightPath can link a treatment.
+slag and the tail slag that remains after metal recovery. A separate
+industrial assessment documents reuse routes for raw slag from each
+of the furnace stages. Another technical source describes two routes
+for recovering the metals remaining in Kaldo smelting slag. This
+supports interpreting the raw furnace residue as material handed over
+for recovery, with the receiving furnace still uncertain.
+
+The four exact CLIC records use one medium-confidence helper for that
+handoff. It models one local movement using a measured bulk-loader
+fuel proxy. The service ends before downstream grinding, smelting or
+metal recovery. It gives no credit for recovered metals. The original
+plant, handling equipment and exact receiver remain unknown.
 `Tongling Nonferrous 2021 annual report, cathode copper production <https://static.cninfo.com.cn/finalpage/2022-04-20/1212973590.PDF>`_,
 `Tongling industry bureau, national ranking <https://gxj.tl.gov.cn/tlsjjhxxhj/bmxx11/pc/content/content_1718903075789471744.html>`_,
 `Jinlong operating report, slag return <https://www.cnmn.com.cn/ShowNews1.aspx?id=387864>`_,
@@ -29429,7 +29433,10 @@ operation before BrightPath can link a treatment.
 `Tongling public notice, Jinguan anode slime line expansion <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/pc/content/content_1926072148369924096.html>`_,
 `Zong et al., Figure 1 and section 2.1, Kaldo slag stages <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230205#page=2>`_,
 `Chinese Ministry of Ecology and Environment, Jinguang project 32 <https://www.mee.gov.cn/home/ztbd/2020/wfcsjssdgz/sdjz/ldms/202110/P020211012371618615643.pdf>`_,
-`Jinlong Kaldo slag recovery patent CN111549233B <https://patents.google.com/patent/CN111549233B/zh>`_.
+`Jinlong Kaldo slag recovery patent CN111549233B <https://patents.google.com/patent/CN111549233B/zh>`_,
+`Chinese Kaldo slag recovery routes, CN111020206A <https://patents.google.com/patent/CN111020206A/zh>`_,
+`Baiyin copper production assessment, Kaldo residue handling, pp. 86–87 <https://sthj.gansu.gov.cn/__local/8/A8/9D/038BE5E78014AC7707524D27D20_C2A25D3F_78AE0F.pdf?e=.pdf#page=86>`_,
+`Caterpillar operating test, tonnes moved per litre of diesel, p. 4 <https://s7d2.scene7.com/is/content/Caterpillar/CM20230313-b9b23-9518a#page=4>`_.
 
 Five downstream inventories (4542, 4926, 4941, 4957 and 4958) use the
 same global raw anode-slime supply. Their workbook comments confirm that

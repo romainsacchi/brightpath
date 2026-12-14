@@ -1307,6 +1307,54 @@ def test_ronnskar_lamp_waste_shares_one_scoped_treatment():
     assert original.data == activities
 
 
+def test_kaldo_slag_outputs_share_one_scoped_receiving_service():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_id = "bp-106b9cc9c9a18c7a"
+    decision = decisions[rule_id]
+    scopes = audit.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and len(scopes) == 4
+    source_identity = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source_identity])[
+        source_identity
+    ]
+    activities = []
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        waste = {
+            **dict(zip(audit.FIELDS, source_identity, strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        activity = {
+            **identity,
+            "code": next(iter(scope["runtime_foreground_codes"])),
+            "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+        }
+        wrong_amount = {**waste, "amount": waste["amount"] / 2}
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=activity, exchange=wrong_amount
+        ) == ("outside_foreground_scope", rule_id)
+        activities.append(activity)
+
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    original = audit.document(activities, context)
+    result = audit.execute_background_migration(original, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (helper,) = [activity for activity in result.value.data if activity.get("brightpath_conversion")]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-kaldo-slag-recovery-receipt"
+    (fuel,) = [exchange for exchange in helper["exchanges"] if exchange["type"] == "technosphere"]
+    assert fuel["name"] == "Diesel, burned in building machine, with particle filter"
+    assert fuel["amount"] == 35.8 / 16200
+    converted = {activity["code"]: activity for activity in result.value.data}
+    for activity in activities:
+        waste = converted[activity["code"]]["exchanges"][1]
+        assert waste["amount"] == -activity["exchanges"][1]["amount"]
+        assert waste["input"][1] == helper["code"]
+    assert original.data == activities
+
+
 def test_ronnskar_waste_routes_restore_incineration_before_the_version_split():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 
@@ -5375,10 +5423,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "98.7% water content",
             ],
         ),
-        (4541, 6742, [10], ["Confirm the exact stage"]),
-        (4925, 7126, [10], ["Confirm the exact stage"]),
-        (4940, 7141, [10], ["Confirm the exact stage"]),
-        (4956, 7157, [10], ["Confirm the exact stage"]),
         (4542, 6743, [2], ["Confirm the native supplier grade"]),
         (4926, 7127, [2], ["Confirm the native supplier grade"]),
         (4941, 7142, [2], ["Confirm the native supplier grade"]),
