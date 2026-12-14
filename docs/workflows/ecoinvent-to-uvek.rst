@@ -33885,6 +33885,32 @@ releases have not been established for the IAI waste-carbon mixtures.
 `BALCO environmental review, items 10 and 11 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/0911202144977951FinalMOMof47EAC.pdf#page=21>`_,
 `US EPA assessment, sections 4.2.2 and 4.3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT>`_ and
 `Doka residual landfill inventory, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
+
+The Oceania and Gulf anode-paste inventories (4336 and 4355) send
+16.012 and 4.778 kg of waste carbon or mix to landfill per tonne of
+paste. Tomago reported 1,130 tonnes of general and restricted waste
+sent to landfill in 2019 across its whole smelter. Even counting
+that entire mass as carbon waste could support the Oceania rate
+only up to about 70,600 tonnes of paste output. Its later operations
+plan describes about 259,000 tonnes of green anodes per year and
+sends around 900 tonnes of iron- and fluoride-contaminated anode
+cleaning dust for recovery. The output estimate is from the later
+plan, so the comparison screens Tomago as a proxy and cannot
+identify the survey respondents or their waste mix. At Bell Bay,
+2019 samples from a bore within a clay-lined industrial landfill
+contained 48–49 mg/L soluble fluoride. Those site-wide concentrations
+cannot give a release per kilogram of anode waste. In the Gulf,
+Alba's 2,655 tonnes of carbon dust generated in 2019 includes
+material sent for recovery. EGA's more recent anode model uses
+thermal treatment with energy recovery for carbon and other
+industrial waste. Both survey exchanges still need evidence
+linking the landfilled carbon fraction to a representative receiving
+site before they can share a treatment model.
+`Tomago annual environment report, Table 9.2 <https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=79>`__,
+`Tomago waste management programme, pp. 3–4 and Table 1 <https://www.tomago.com.au/wp-content/uploads/2024/12/Waste-Management-Program-V23.pdf#page=10>`__,
+`Bell Bay annual environment report, Table 10 <https://bellbayaluminium.com.au/volumes/documents/Health%20Safety%20and%20Environment/Bell-Bay-Aluminium-Annual-Environment-Report-2024.pdf#page=25>`__,
+`Alba 2019 sustainability report, p. 29 <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`__ and
+`EGA anode production model, section 3.2.6.1 and Figure 8 <https://www.ega.ae/media/lgknmg5d/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production-0425.pdf#page=29>`__.
 `IAI regional workbook, row 91 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `Alba, 2019 sustainability report, p. 29 <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
 `Alba environmental assessment, sections 4.3.2.3, 4.3.2.5 and 5.5.2 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=45>`_,
