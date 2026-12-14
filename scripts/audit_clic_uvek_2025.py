@@ -94,6 +94,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-spent-carbon-copper-recovery-acid-moisture": "d68dfd824c26bedb604a236a13e8ff7328eb3277e644d4046ec70108ce545b4b",
     "clic-samarco-dry-flocculant-blend": "e9bbba1c1bde665f6aecfa6e70db161dbaaa63ef59165a38b9a9490a41eac9ae",
     "clic-spent-carbon-adsorbed-water-evaporation": "089886af49b12558a8f97780b25a2b513384f588ea8fdbaa361d9b2a8752b825",
     "clic-australian-copper-concentrate-conversion": "91b2c141a8f76824d2b0818f3ac216410d718f1dd1ff181b6ca59f1586fdd735",

@@ -5293,7 +5293,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3854, 6055, [9], ["saline mother liquor"]),
         (3857, 6058, [9], ["saline mother liquor"]),
         (4010, 6211, [21], ["spent carbon reactivation service"]),
-        (4013, 6214, [19], ["spent carbon reactivation service"]),
         (
             4277,
             6478,
@@ -8619,22 +8618,27 @@ def test_workbook_emission_helper_keeps_native_engine_and_one_public_air_flow():
         audit.workbook_emission_helper(companion.replace(b";0.025", b";-0.025"), source, identity, correction)
 
 
-def test_spent_carbon_helper_evaporates_only_the_four_reviewed_water_streams():
+def test_spent_carbon_helpers_keep_the_reviewed_water_and_acid_streams_separate():
     rule_id = "bp-d45f6d5a9aebbea2"
-    recipe_id = "clic-spent-carbon-adsorbed-water-evaporation"
+    water_recipe_id = "clic-spent-carbon-adsorbed-water-evaporation"
+    acid_recipe_id = "clic-spent-carbon-copper-recovery-acid-moisture"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
     scopes = audit.reviewed_recipe_alternatives(decision)
     assert decision["confidence"] == "medium"
-    assert [scope["exchange_match"]["amount"] for scope in scopes] == [
-        0.00693, 8.000000000000001e-7, 8.000000000000001e-7, 1.8e-6
+    assert [scope["exchange_match"]["amount"] for scope in scopes if scope["recipe_id"] == water_recipe_id] == [
+        0.00693,
+        8.000000000000001e-7,
+        8.000000000000001e-7,
+        1.8e-6,
     ]
+    (acid_scope,) = [scope for scope in scopes if scope["recipe_id"] == acid_recipe_id]
+    assert acid_scope["exchange_match"]["amount"] == 0.00297
     resource = audit.load_uvek_technosphere_resource()
     source = tuple(decision["witnesses"]["source"]["identity"])
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities={source})[source]
     data = []
     for scope in scopes:
-        assert scope["recipe_id"] == recipe_id
         for owner in scope["foregrounds"]:
             identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
             exchange = {
@@ -8664,16 +8668,25 @@ def test_spent_carbon_helper_evaporates_only_the_four_reviewed_water_streams():
     document = audit.document(data, source_context)
     result = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
     assert result.succeeded, result.report.to_json()
-    *converted, helper = result.value.data
-    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
-    for old, new in zip(data, converted, strict=True):
+    converted = result.value.data[: len(data)]
+    helpers = {row["brightpath_conversion"]["recipe_id"]: row for row in result.value.data[len(data) :]}
+    assert set(helpers) == {water_recipe_id, acid_recipe_id}
+    for old, new, scope in zip(data, converted, scopes, strict=True):
+        helper = helpers[scope["recipe_id"]]
         assert new["exchanges"][1]["input"][1] == helper["code"]
         assert new["exchanges"][1]["amount"] == old["exchanges"][1]["amount"]
-    assert [(row["type"], row["amount"]) for row in helper["exchanges"]] == [
+    assert [(row["type"], row["amount"]) for row in helpers[water_recipe_id]["exchanges"]] == [
         ("production", 1),
         ("technosphere", 2.571),
         ("biosphere", 0.001),
     ]
+    _, heat, caustic, vapor, stack, effluent = helpers[acid_recipe_id]["exchanges"]
+    acid_fraction = 3.65e-5 / (0.03 + 3.65e-5)
+    assert heat["amount"] == pytest.approx(2.571 * (1 - acid_fraction))
+    assert caustic["amount"] == pytest.approx(0.99 * acid_fraction * 39.997 / 36.461)
+    assert (vapor["name"], vapor["amount"]) == ("Water", pytest.approx(0.001 * (1 - acid_fraction)))
+    assert (stack["name"], stack["amount"]) == ("Hydrochloric acid", pytest.approx(0.01 * acid_fraction))
+    assert (effluent["name"], effluent["amount"]) == ("Chloride", pytest.approx(0.99 * acid_fraction * 35.453 / 36.461))
 
 
 def test_ronnskar_sulfite_releases_only_the_six_reviewed_positive_purchases():

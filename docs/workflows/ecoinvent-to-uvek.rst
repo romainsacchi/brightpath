@@ -8279,6 +8279,24 @@ capture rates and separate filter exchanges in place.
 `NIST water and steam saturation tables <https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906704#page=5>`_,
 `SICAV industrial furnace moisture and condensate handling <https://sicavsrl.com/img/DA_2021.pdf#page=20>`__.
 
+Copper recovery (4013) reports captured water and hydrochloric acid.
+Both reported air releases use the same filter retention. Their ratio
+implies about 3.6 mg of captured acid in the archived 2.97 g mixture.
+The scoped helper keeps that amount of mixture and uses the same
+water evaporation estimate. A documented industrial reactivation
+route uses caustic to remove acid from the exhaust. The helper uses
+a 99% wet-scrubber removal scenario, sends the corresponding chloride
+to surface water with the blowdown and reports the remaining HCl to
+stack air. The caustic is counted by active mass. The model covers
+the extra moisture and acid from this exact foreground. Operation of
+the shared scrubber and treatment of the filter itself are separate.
+The acid removal rate is a benchmark and the receiving facility for
+the experiment is unspecified.
+`Francini et al., LCI_leaching_recovery, rows 153–155 <https://doi.org/10.5281/zenodo.17348137>`_,
+`Westates carbon reactivation, caustic scrubbing and blowdown <https://19january2017snapshot.epa.gov/sites/production/files/2016-09/documents/perfdemotestplan-rev0-complete.pdf#page=57>`_,
+`Repur reactivation report, scrubber and chloride in SF1 effluent <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report-Repur-2023.pdf>`_,
+`Wet-scrubber HCl removal benchmark, Table 8.2-1 <https://www.law.cornell.edu/regulations/california/22-CCR-4.5-Chapter-16-app-IX>`_.
+
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
 existing lorry approval for the gloves and goggles. The native regional
@@ -37626,12 +37644,12 @@ does not provide the reactivation service, so reversing the sign alone
 cannot repair the link. The workbook also specifies an allocated steel
 recycling service, while the archive uses primary converter steel as a
 proxy for that row. BrightPath already routes the reviewed steel
-exchange to its scoped recycling helper. That decision does not cover
-the spent-carbon treatment. Six pretreatment, leaching and recovery
-records model the material retained by the filter as a separate
-end-of-life input to the same reactivation service. The same archive
-substitution affects those records. BrightPath now flags and blocks
-all seven exact exchanges in both the audit and conversion. The UVEK
+exchange to its scoped recycling helper. Six pretreatment, leaching and
+recovery records model the material retained by the filter as a separate
+end-of-life input to the same reactivation service. Five of those
+exchanges have scoped approvals for the retained material, as described
+above. The whole spent filter and the ammonia-bearing stream still
+require review. The UVEK
 catalogue has a spent-carbon disposal entry for mercury-bearing
 waste, but that is not a proxy for reactivation. The PORTABLECRAC
 report describes thermal reactivation of bulk filter media on a dry

@@ -16847,41 +16847,6 @@
     },
     {
       "archived_identity": [
-        "market for spent activated carbon, granular",
-        "spent activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.00297,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
-      "links": [
-        {
-          "consumer_id": 4013,
-          "consumer_publication": 6214,
-          "exchange_index": 19,
-          "runtime_code_aliases": ["clic-75751ac986c347cca2817321c9e3ede0"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "4e737beeaa365cc4a62f01687c09da81",
-            "identity": [
-              "recovery of copper from leachate",
-              "recovered copper",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 155)",
-        "https://zenodo.org/records/24278693 (CLIC 4013, publication 6214)",
-        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
-      ]
-    },
-    {
-      "archived_identity": [
         "market for polyurethane, flexible foam, flame retardant",
         "polyurethane, flexible foam, flame retardant",
         "GLO",

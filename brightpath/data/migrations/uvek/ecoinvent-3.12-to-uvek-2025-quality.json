@@ -590415,13 +590415,35 @@
             ]
           ],
           "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 13,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d",
+          "metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
-      "family": "scoped marginal evaporation of water captured on activated carbon",
+      "family": "scoped treatment of water and acid captured on activated carbon",
       "fingerprint": "44291d2d6473961635292f38d97d1852dab06e51d21486e6b518285dbf32ec40",
       "historical_rejection": "The archived multi-input helper uses the licensed source market's exact supplier mix, freight amounts or other operating coefficients. Changing the supplier names to UVEK names does not provide an independent basis for those amounts. A plant-gate link or equal-weight mix would not preserve the market boundary and is not approved. Earlier physical review: This market delivers the exact same allocated stock per positive reference unit. One market recipe and one independently verified stock recipe preserve the full original market inventory, including every delivery mode and tonne-kilometre coefficient. The native barge model includes the vessel, operation, port and canal. Its Rhine-based loading and inland network approximate the original. The proxy uses Swiss 2020 diesel fleet weights across European lorry classes, while the original geography, load, EURO classes and duty cycles can differ. The native ocean container service includes heavy fuel oil, vessel and port burdens, with different loads, routes and vintage. The complete European rail proxy uses electricity and diesel, with different traction shares and infrastructure from the source fleet.",
-      "reason": "Only the four individually reviewed water-only exchanges qualify for the moisture evaporation helper. The background market supplies recycled spent carbon instead of treating it. Whole carbon reactivation, ammonia-bearing and acid-bearing streams require separate treatment evidence.",
+      "reason": "The reviewed water-only exchanges use the evaporation helper. The exact copper recovery exchange additionally includes acid gas scrubbing. The background market supplies recycled stock. The whole carbon treatment and the ammonia-bearing stream require a separate treatment review.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -590566,6 +590588,43 @@
           ],
           "reason": "Francini workbook row 191 assigns this mass of captured water to disposal with the filter. Keep the recorded mass and account for evaporation of this water with the reviewed UVEK helper. The foreground carries the filter separately.",
           "recipe_id": "clic-spent-carbon-adsorbed-water-evaporation"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery Table A24, rows 153–155: water, hydrogen chloride and reported captured mass).",
+            "https://zenodo.org/records/24278693 (CLIC 4013, publication 6214, exchange 19).",
+            "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906704#page=5 (water enthalpy basis).",
+            "https://19january2017snapshot.epa.gov/sites/production/files/2016-09/documents/perfdemotestplan-rev0-complete.pdf#page=57 (Westates reactivation furnace, caustic scrubbing and chloride in blowdown).",
+            "https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report-Repur-2023.pdf (Italian reactivation, caustic scrubber, chloride monitoring of SF1 effluent).",
+            "https://www.law.cornell.edu/regulations/california/22-CCR-4.5-Chapter-16-app-IX (Table 8.2-1, 99% HCl retention for combined wet scrubber and ionising wet scrubber as a scenario)."
+          ],
+          "exchange_match": {
+            "amount": 0.00297,
+            "comment": "Mapping disposition: proxy. 2.97 g × 0.001 = 0.00297 kilogram. System-model/version proxy: source ecoinvent 3.8 APOS provider 'treatment of spent activated carbon, granular from hard coal, reactivation', product 'Spent activated carbon, granular', location 'RoW'; target ecoinvent 3.12 cut-off provider 'market for spent activated carbon, granular', product 'spent activated carbon, granular', location 'GLO'."
+          },
+          "fingerprint": "744ff957ad19954da272fb1de3005a64ebb0383bcef16779a50700eee6875a8b",
+          "foregrounds": [
+            {
+              "code": "4e737beeaa365cc4a62f01687c09da81",
+              "identity": [
+                "recovery of copper from leachate",
+                "recovered copper",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-75751ac986c347cca2817321c9e3ede0",
+              "identity": [
+                "recovery of copper from leachate",
+                "recovered copper",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The copper recovery workbook assigns the captured water and hydrochloric acid to handling with the filter. Preserve that mass and account for evaporation and acid gas scrubbing with the reviewed UVEK helper. The filter and spent wash are separate.",
+          "recipe_id": "clic-spent-carbon-copper-recovery-acid-moisture"
         }
       ],
       "witnesses": {
