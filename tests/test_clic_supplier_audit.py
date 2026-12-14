@@ -2936,33 +2936,30 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 5
-    assert {link["consumer_id"] for row in groups for link in row["links"]} == {4331, 4342, 4347, 4356}
-    assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4356} == {8}
-    assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4331} == {8}
-    assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4347} == {9}
-    must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4342]
-    assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
-    owner = must_flag[0][1]["runtime_owner"]
-    exchanges = [
-        {
-            **dict(zip(audit.FIELDS, row["archived_identity"], strict=True)),
-            "type": "technosphere",
-            "database": link["archived_database"],
-            "amount": link["archived_amount"],
-        }
-        for row, link in must_flag
-    ]
-    refractory = next(exchange for exchange in exchanges if exchange["reference product"].startswith("refractory"))
+    (review,) = groups
+    assert "carbon fraction" in review["basis"]
+    assert {(link["consumer_id"], link["exchange_index"]) for link in review["links"]} == {
+        (4331, 8),
+        (4342, 8),
+        (4347, 9),
+        (4356, 8),
+    }
+    (link,) = (link for link in review["links"] if link["consumer_id"] == 4342)
+    owner = link["runtime_owner"]
+    exchange = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "amount": link["archived_amount"],
+    }
     ds = {
         **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
         "code": owner["code"],
-        "exchanges": [*exchanges, {**refractory, "amount": -0.02}],
+        "exchanges": [exchange, {**exchange, "amount": -0.02}],
     }
     source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
     assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {
         "datasets[0].exchanges[0]",
-        "datasets[0].exchanges[1]",
     }
 
 
@@ -5222,11 +5219,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4342,
             6543,
-            [5, 8, 9, 14, 15, 16],
+            [5, 8, 14, 15, 16],
             [
                 "cathode carbon",
                 "carbon fraction",
-                "refractory fraction",
                 "carbon or mix in row 91",
                 "scrubber sludge",
                 "IAI row 93",

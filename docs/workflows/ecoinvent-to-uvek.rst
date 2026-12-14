@@ -30159,6 +30159,28 @@ that excludes spent pot lining retain their own treatment decisions.
 `Dunkerque 2020 waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_ and
 `Dunkerque 2023 sustainability report, p. 46 <https://www.aluminiumdunkerque.fr/wp-content/uploads/2024/10/RDD_AD23_V2-1.pdf#page=24>`_.
 
+The North American electrolysis inventory (4342) sends 3.853 g
+of the refractory cut for external recycling per kilogram of
+liquid aluminium. The medium-confidence helper models the
+Jonquière plant's grinding, leaching, filtration and fluoride
+recovery up to the processor gate. The refractory residue is
+documented as a cement raw material. The federal design specifies
+1.625 kg of steam per kilogram of lining. Applying the operator's
+reported 40% steam saving gives 0.975 kg for the updated model.
+This is an estimate for the refractory cut, based on the original
+plant-wide design and subsequent retrofit. The federal design
+reports caustic circulated from the liming loop, which is an
+internal stream in the helper. The model uses the design acid
+rate and a stoichiometric quicklime estimate from assumed fluoride
+content and recovery. Grinding power and the 25 km haul are
+scenario assumptions. Net caustic makeup, wastewater, direct
+releases and residues for the updated cut remain unquantified.
+The recovered materials receive no credit. The carbon recycling
+and mixed landfill quantities have separate treatment decisions.
+`Federal assessment, Table 3.1.1 and Figure 3.2.1 <https://iaac-aeic.gc.ca/archives/evaluations/9911/documents/15671/15671F.pdf#page=44>`_,
+`Rio Tinto 2019 process factsheet, p. 2 <https://www.ap-technology.com/wp-content/uploads/2019/09/LCLL-fact-sheet_August.pdf#page=2>`_ and
+`ÉTS Montréal, use of treated refractory residue in cement <https://www.etsmtl.ca/en/news/reducing-carbon-impact-concrete-aluminum-sector>`_.
+
 The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
 use one electrolysis filter-dust market for distinct casting waste
 streams. The survey assigns three exact exchanges to external
