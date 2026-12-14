@@ -673670,16 +673670,21 @@
       }
     },
     "bp-f11d628220405bcd": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 48},"identity": ["treatment of mill scale, residual material landfill","mill scale","GLO","kilogram"],"inventory_sha256": "05f39d79f230dc45916c525d55a22e205a7b2ff15d3ae7c65e3502131e95d4eb","metadata_sha256": "3db9a69d93df1e84eff4130694ac71008a4ff81a21bf8a30ebdbda141caafc46","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 40,"production": 1,"technosphere": 2},"identity": ["Disposal, lead smelter slag, 0% water, to residual material landfill","Disposal, lead smelter slag, 0% water, to residual material landfill","GLO","kilogram"],"inventory_sha256": "934de13c06d9e7a112ef3ba86af71127568533b101421c9ae11405874511c6af","metadata_sha256": "9efeb6ce4e0cd9a6b2a5ffb9fa7b652f5aec1afe6e21d4685d94cfdbcb8ddc68","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "different waste feed in helper",
+      "disposition": "keep",
+      "family": "Casting scale recovery in the joint steel and vanadium inventory",
       "fingerprint": "46bca9be2aa354c8733aa7645a3040f6ac596d8fc5ce88e2581d3649a8148f4c",
-      "reason": "The helper replaces landfill treatment of mill scale with a native entry specified for 100% lead smelter slag. The landfill class alone does not establish the same residue composition or releases.",
+      "recipe_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (caster exit, separate outgoing mill scale and 89% internal recycling)","https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=116 (Table 56, separate continuous-casting scale and sludge; p. 109 in the report)","https://www.bafu.admin.ch/dam/it/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=35 (section 5.5, separate scale from continuous casting and return to sintering)","https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32012D0135 (BAT 86, collection of continuous casting scale for steelmaking recovery)","https://www.mdpi.com/2071-1050/13/8/4540 (Tables 1 and 2, illustrative 100 km haul and aggregate-loader fuel proxy)"],"exchange_match":{"amount":-6.63e-05,"comment":"Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 89% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."},"fingerprint":"8eea65911f2aa5ba75b40c656707c22066b9f47c1ece0972a434e5fdb9505b7c","foregrounds":[{"code":"debeef010e9940d31f52d931a7ecb6b2","identity":["vanadium pentoxide and unalloyed steel production","vanadium pentoxide and unalloyed steel","CN","unit"]}],"reason":"Medium confidence. Casting scale and wastewater sludge are distinct survey categories. The cited casting-scale respondents routed the outgoing fraction to recovery, supporting the exact collection and handoff scenario while keeping the archived mass.","recipe_id":"clic-casting-scale-external-recovery","runtime_foreground_codes":{"clic-60e336f0a2ef4f5290d60a4d2c75afb6":"debeef010e9940d31f52d931a7ecb6b2"}}
+      ],
+      "reason": "The rejected landfill proxy remains unavailable outside the exact casting-scale exchange reviewed for collection and recovery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for mill scale","mill scale","RoW","kilogram"],"inventory_sha256": "1419338a1e7f4aa21d0ff73e85152e5805ac37984839e8dfb72f0b16270f022c","metadata_sha256": "f84ed6dcb411edda8527447dbfa7ad1021185497ac05cc73e665198dbf71f6b6","reference_outputs": [[-1.0,true]]
         }

@@ -8478,45 +8478,6 @@
     },
     {
       "archived_identity": [
-        "market for mill scale",
-        "mill scale",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The archived mill-scale exchange is the outgoing fraction after the assumed 89% internal recovery. The background market treats it all by residual landfill, while public hot-rolling surveys show both off-site recovery and disposal. The CLIC row identifies neither whether the scale is oily nor a receiving route. A lead slag or converter slag landfill has a different feed. Keep the recorded 66.3 mg and require a compatible mill-scale treatment or recovery boundary.",
-      "links": [
-        {
-          "consumer_id": 1406,
-          "consumer_publication": 4475,
-          "exchange_index": 26,
-          "archived_database": null,
-          "archived_amount": -6.63e-05,
-          "archived_comment": "Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 89% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium.",
-          "runtime_owner": {
-            "source_version": "3.9",
-            "code": "debeef010e9940d31f52d931a7ecb6b2",
-            "identity": [
-              "vanadium pentoxide and unalloyed steel production",
-              "vanadium pentoxide and unalloyed steel",
-              "CN",
-              "unit"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-60e336f0a2ef4f5290d60a4d2c75afb6"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (CLIC 1406, publication 4475, exchange 26)",
-        "https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=116 (separate scale and sludge destinations)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf#page=110 (separate oil-free and oily scale treatment)",
-        "Read-only comparison of the original residual landfill market and the native steelmaking residue model."
-      ]
-    },
-    {
-      "archived_identity": [
         "treatment of used Li-ion battery, hydrometallurgical treatment",
         "used Li-ion battery",
         "GLO",
