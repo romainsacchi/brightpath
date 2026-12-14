@@ -4337,7 +4337,11 @@ def test_lis_module_plastic_delivers_only_the_reviewed_waste_to_incineration():
 
 
 def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
-    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
+    from brightpath.background.clic_preparation import (
+        prepare_clic_foregrounds,
+        reviewed_clic_exchange_blockers,
+        reviewed_exchange_edits,
+    )
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     reviews = [
@@ -4371,6 +4375,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1411,
         1412,
         1414,
+        1530,
         1549,
         1568,
         1569,
@@ -4465,7 +4470,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 272
+    assert len(reviews) == 275
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4491,6 +4496,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
                 "amount": required["archived_amount"],
                 "comment": required["archived_comment"],
                 "database": required["archived_database"],
+                **({"input": tuple(required["archived_input"])} if required.get("archived_input") else {}),
             }
             for changed_purchase in (
                 {**exchange, "amount": -exchange["amount"]},
@@ -4510,6 +4516,9 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
                 assert linked["exchanges"] == [linked_storage]
             required_exchanges = [storage]
             dataset["exchanges"] = [exchange, *required_exchanges]
+            if link["consumer_id"] == 1530:
+                assert not reviewed_clic_exchange_blockers([dataset], source)
+                assert reviewed_clic_exchange_blockers([{**dataset, "exchanges": [exchange]}], source)
         other = {**dataset, "code": "another-dataset"}
         changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}, *required_exchanges]}
         ambiguous = {**dataset, "exchanges": [exchange, exchange.copy(), *required_exchanges]}

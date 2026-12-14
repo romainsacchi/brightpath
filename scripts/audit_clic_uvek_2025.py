@@ -1168,7 +1168,9 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
             ):
                 raise ValueError(error)
             if key == "open_supplier_intent_reviews" and (
-                link.get("allow_reviewed_subtotal_correction") or link.get("allow_reviewed_elementary_correction")
+                link.get("allow_reviewed_subtotal_correction")
+                or link.get("allow_reviewed_elementary_correction")
+                or link.get("allow_reviewed_supplier_removal")
             ):
                 edits = reviewed_exchange_edits(
                     migration_snapshot(consumer), source_context(consumer).technosphere, proof=proof

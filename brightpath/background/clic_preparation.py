@@ -185,6 +185,8 @@ def reviewed_edit_satisfies_supplier_intent(edit, link):
         return edit[2].get("companion", {}).get("subtract_subtotal") is True
     if link.get("allow_reviewed_elementary_correction") is True:
         return isinstance(edit[0], dict) and edit[0].get("type") == "biosphere"
+    if link.get("allow_reviewed_supplier_removal") is True:
+        return edit[0] is None and bool(edit[2].get("remove_spurious_purchase_when_present"))
     return False
 
 
@@ -200,7 +202,11 @@ def reviewed_clic_exchange_blockers(data, source):
         edits = None
         for review, link in blockers.get(owner, ()):
             for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
-                if link.get("allow_reviewed_subtotal_correction") or link.get("allow_reviewed_elementary_correction"):
+                if (
+                    link.get("allow_reviewed_subtotal_correction")
+                    or link.get("allow_reviewed_elementary_correction")
+                    or link.get("allow_reviewed_supplier_removal")
+                ):
                     if edits is None:
                         edits = reviewed_exchange_edits(dataset, source)
                     if reviewed_edit_satisfies_supplier_intent(edits.get(position), link):

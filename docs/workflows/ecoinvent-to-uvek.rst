@@ -37161,23 +37161,23 @@ activity comments. The archive-pinned correction keeps each credit's
 negative sign and uses the existing medium-confidence UVEK grid mapping.
 Willow, forest-residue, corn-stover and sugarcane fermentation and their
 four fuel-station inventories pass with all identified dependencies. The
-switchgrass, poplar and miscanthus inventories still need cellulase. The
-sweet-sorghum inventory still needs review of both fertiliser credits.
+switchgrass, poplar and miscanthus inventories still need cellulase.
 `Premise source workbook, GREET exchanges and Parameters cells B4, B12, C23:H23, C42 and E58 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
 `Published CLIC archive, records 1454, 1468, 1475, 1483, 1490, 1503, 1510 and 1530 <https://zenodo.org/records/24278693>`_.
 
-The sweet-sorghum fertiliser formulas also multiply by ethanol density
-after dividing by litres per gallon. A unit correction alone leaves
-two questions. The workbook implies more than twenty times the
-nitrogen per litre of ethanol in Cai et al.'s vinasse scenario. The
-phosphorus composition is labelled P, while the credited fertiliser
-uses P₂O₅. Even before correcting for density, the phosphate credit
-exceeds the linked farm's phosphate purchase by more than fourfold.
-These credits need a verified nutrient basis and a receiving use that
-displaces the recorded quantities. The audit records both questions for
-the published inventory and its linked fuel station.
-`Premise workbook, GREET rows 1998–2018 and 2109–2110 and Parameters E61 and C68:D68 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
-`Cai et al., additional file 1, section 2 <https://doi.org/10.1186/1754-6834-6-141>`_.
+The sweet-sorghum farm already accounts for the nutrients in vinasse,
+the fermentation residue returned to the field. The public CA-GREET4.0
+model uses the same ethanol yield, electricity export and vinasse
+volume. With vinasse returned, it calculates purchases of 1.1455 kg of
+nitrogen and 0.5131 kg of P₂O₅ per wet tonne of crop, with zero potash.
+The linked CLIC farm records 1.146 kg of nitrogen and 0.513 kg of P₂O₅
+on the same basis, with no potash purchase. BrightPath removes the two
+extra fertiliser credits only from CLIC 1530 with the exact archived
+farm input. The farm retains its recorded purchases and approved UVEK
+suppliers. The fermentation keeps its separate electricity credit and
+omits the fixed zero potash credit.
+`CA-GREET4.0 model, EtOH cells D234:D235, G262:I262, H274, H284:H285 and GN465:GP465 <https://ww2.arb.ca.gov/sites/default/files/classic/fuels/lcfs/ca-greet/cagreet4_calculator_07012025_2.xlsm>`_,
+`CLIC archive, linked records 1527 and 1530 <https://zenodo.org/records/24278693>`_.
 
 The European wheat grain, maize, sugar beet and rapeseed inventories use
 the same three nutrient bases. The conversion uses native regional mineral

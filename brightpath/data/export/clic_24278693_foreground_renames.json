@@ -20772,6 +20772,7 @@
           "consumer_id": 1530,
           "consumer_publication": 4586,
           "exchange_index": 6,
+          "allow_reviewed_supplier_removal": true,
           "runtime_code_aliases": ["clic-64a4d27152f044ca94a5284bb699bc16"],
           "runtime_owner": {
             "code": "4fb37d9fd9839a8062246b956798eae3",
@@ -20787,7 +20788,7 @@
           "archived_amount": -0.010295355614266841
         }
       ],
-      "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The workbook implies more than twenty times the nitrogen per litre of ethanol stated in Cai et al.'s vinasse scenario. Confirm the composition and whether the farm purchases already include the effect of fertigation.",
+      "basis": "The CA-GREET4.0 sweet-sorghum scenario already deducts the vinasse nitrogen from the linked farm purchase. The exact archived farm input is required to clear this extra credit. If that input changes, verify the receiving farm, nutrient basis and mineral fertiliser displaced.",
       "evidence": [
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2109; Parameters B4, B12, E61 and C68)",
         "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
@@ -20807,6 +20808,7 @@
           "consumer_id": 1530,
           "consumer_publication": 4586,
           "exchange_index": 7,
+          "allow_reviewed_supplier_removal": true,
           "runtime_code_aliases": ["clic-64a4d27152f044ca94a5284bb699bc16"],
           "runtime_owner": {
             "code": "4fb37d9fd9839a8062246b956798eae3",
@@ -20822,7 +20824,7 @@
           "archived_amount": -0.025585487714663145
         }
       ],
-      "basis": "The workbook reproduces the archived credit by dividing by litres per gallon and multiplying by density. Correcting the unit conversion alone leaves the substitution quantity unresolved. The composition column says P and the exchange says P2O5. Before the density correction the credited quantity is already more than four times the corresponding fertiliser purchase in the linked farm inventory. Confirm phosphate basis, destination and actual mineral fertiliser displaced.",
+      "basis": "The CA-GREET4.0 sweet-sorghum scenario already deducts the vinasse phosphate from the linked farm purchase. The exact archived farm input is required to clear this extra credit. If that input changes, verify the receiving farm, nutrient basis and mineral fertiliser displaced.",
       "evidence": [
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2110; Parameters B4, B12, E61 and D68)",
         "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
@@ -25860,6 +25862,149 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for inorganic potassium fertiliser, as K2O",
+        "inorganic potassium fertiliser, as K2O",
+        "US",
+        "kilogram"
+      ],
+      "basis": "The published sweet-sorghum fermentation records a fixed zero potassium credit with no formula or active uncertainty. Omit the inactive demand. The linked farm already records zero potash purchases after the return of vinasse.",
+      "evidence": [
+        "https://ww2.arb.ca.gov/sites/default/files/classic/fuels/lcfs/ca-greet/cagreet4_calculator_07012025_2.xlsm (EtOH D234:D235, G262:I262, H274, H284:H285, and GN465:GP465)",
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (GREET row 2111)",
+        "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 8,
+          "runtime_code_aliases": [
+            "clic-64a4d27152f044ca94a5284bb699bc16"
+          ],
+          "runtime_owner": {
+            "code": "4fb37d9fd9839a8062246b956798eae3",
+            "identity": [
+              "ethanol production, via fermentation, from sweet sorghum, system expansion",
+              "ethanol, from sweet sorghum",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_comment": "Co-production of vinasse. For now, assumes a substitution ratio of 1:1 based on the vinasse composition."
+        }
+      ],
+      "archived_amount": 0
+    },
+    {
+      "archived_identity": [
+        "market for inorganic nitrogen fertiliser, as N",
+        "inorganic nitrogen fertiliser, as N",
+        "US",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The linked CLIC 1527 farm already includes the return of vinasse nutrients in its mineral nitrogen purchase. The public CA-GREET4.0 sweet-sorghum case uses the same ethanol yield, surplus electricity and vinasse volume. With fertigation on, the model reports 1.1455 kg N, 0.5131 kg P2O5 and zero K2O per wet tonne. CLIC reports 1.146 kg N, 0.513 kg P2O5 and no potassium purchase. Remove the additional nitrogen credit only when the exact archived farm demand is present.",
+      "evidence": [
+        "https://ww2.arb.ca.gov/sites/default/files/classic/fuels/lcfs/ca-greet/cagreet4_calculator_07012025_2.xlsm (EtOH D234:D235, G262:I262, H274, H284:H285, and GN465:GP465)",
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998\u20132018 and 2109; Parameters B4, B12, E61 and C68)",
+        "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 6,
+          "runtime_code_aliases": [
+            "clic-64a4d27152f044ca94a5284bb699bc16"
+          ],
+          "runtime_owner": {
+            "code": "4fb37d9fd9839a8062246b956798eae3",
+            "identity": [
+              "ethanol production, via fermentation, from sweet sorghum, system expansion",
+              "ethanol, from sweet sorghum",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": -0.010295355614266841,
+          "archived_comment": "Co-production of vinasse. For now, assumes a substitution ratio of 1:1 based on the vinasse composition.",
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "farming and supply of sweet sorghum",
+              "sweet sorghum, harvested, at ethanol plant",
+              "US",
+              "kilogram"
+            ],
+            "archived_database": null,
+            "archived_amount": 10.801794716935351,
+            "archived_comment": null,
+            "archived_input": [
+              "biofuels",
+              "736f31ebb9f810c62c2f977873280fbd"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inorganic phosphorus fertiliser, as P2O5",
+        "inorganic phosphorus fertiliser, as P2O5",
+        "US",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The linked CLIC 1527 farm already includes the return of vinasse nutrients in its mineral phosphate purchase. The public CA-GREET4.0 sweet-sorghum case uses the same ethanol yield, surplus electricity and vinasse volume. With fertigation on, the model reports 1.1455 kg N, 0.5131 kg P2O5 and zero K2O per wet tonne. CLIC reports 1.146 kg N, 0.513 kg P2O5 and no potassium purchase. Remove the additional phosphate credit only when the exact archived farm demand is present.",
+      "evidence": [
+        "https://ww2.arb.ca.gov/sites/default/files/classic/fuels/lcfs/ca-greet/cagreet4_calculator_07012025_2.xlsm (EtOH D234:D235, G262:I262, H274, H284:H285, and GN465:GP465)",
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998\u20132018 and 2110; Parameters B4, B12, E61 and D68)",
+        "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1530,
+          "consumer_publication": 4586,
+          "exchange_index": 7,
+          "runtime_code_aliases": [
+            "clic-64a4d27152f044ca94a5284bb699bc16"
+          ],
+          "runtime_owner": {
+            "code": "4fb37d9fd9839a8062246b956798eae3",
+            "identity": [
+              "ethanol production, via fermentation, from sweet sorghum, system expansion",
+              "ethanol, from sweet sorghum",
+              "US",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": -0.025585487714663145,
+          "archived_comment": "Co-production of vinasse. For now, assumes a substitution ratio of 1:1 based on the vinasse composition.",
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "farming and supply of sweet sorghum",
+              "sweet sorghum, harvested, at ethanol plant",
+              "US",
+              "kilogram"
+            ],
+            "archived_database": null,
+            "archived_amount": 10.801794716935351,
+            "archived_comment": null,
+            "archived_input": [
+              "biofuels",
+              "736f31ebb9f810c62c2f977873280fbd"
+            ]
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for wastewater, average",
