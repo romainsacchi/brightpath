@@ -4680,6 +4680,34 @@ returned to production and slag sent to treatment.
 `Finardi, calcium recovery and Table II, pp. 35–36 <https://www.pyrometallurgy.co.za/InfaconV/034-Finardi.pdf#page=3>`_,
 `Lin, layered charging, section III.D <https://www.atlantis-press.com/article/25871320.pdf#page=2>`_.
 
+The reported Chinese limestone route gives about 11.5 kWh of furnace
+electricity per kg of alloy and describes 65% calcium and 70% silicon
+utilisation. On a 30% calcium and 60% silicon product basis, those
+recoveries require at least 1.15 kg of pure calcium carbonate and 1.83 kg
+of pure silica per kg of alloy. The same report describes returning all
+separated furnace slag to the furnace in this operating practice. Its
+return flow belongs inside the plant inventory. The EU investigation
+independently identifies limestone, quartzite, coal, coke and electrode paste as
+inputs reported by exporters. Its table lists unit prices. The
+plant-specific consumption rates were verified separately and are
+absent from the public table.
+
+Shenghua's earlier energy assessment projects 99.36 GWh per year of
+net recovered power from three 6 MW generators. Its later operating
+paper describes one 7.5 MW generator feeding the furnaces, equivalent
+to at most 65.7 GWh per year of gross generation at full output.
+The two configurations give different recovery potential. The later
+paper leaves the actual annual generation and grid purchases per
+kilogram unknown. At the archived 2 g alloy purchase, 11.5 kWh per kg
+supplied entirely by the native Chinese grid corresponds to 0.023 kWh
+and about 16 g CO₂e per kg of ferronickel. This is a power-only screen.
+The plant-gate model still needs a compatible paste inventory and
+the net dust and other residues leaving the site.
+`Jia et al., full-scale furnace operating summary <https://www.renrendoc.com/paper/104687163.html>`_,
+`EC calcium–silicon investigation, Table 1 and recital 157 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32021R1811>`_,
+`Shenghua energy assessment, proposed generation in the project summary <https://max.book118.com/html/2015/1107/28825701.shtm>`_,
+`Wei et al., installed waste heat generation <https://doi.org/10.13228/j.boyuan.issn1006-9356.20160291>`_.
+
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
