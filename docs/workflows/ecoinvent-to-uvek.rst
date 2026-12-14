@@ -25528,7 +25528,7 @@ emissions unchanged. A read-only EF 3.1 comparison gives 0.314 and
 0.437 kg CO₂-equivalent per kilogram of displaced product in ecoinvent
 and UVEK respectively.
 
-The heat credit remains blocked. Its archived heat-to-electricity
+The heat credit originally remained blocked. Its archived heat-to-electricity
 numbers reproduce the original MWh-to-MWh ratio, but the archive labels
 heat in MJ and electricity in kWh. If the original energy ratio was
 intended, the heat amount would need a factor of 3.6. The displaced
@@ -25598,6 +25598,23 @@ exceeds even a 12 MW heat threshold. That helps bound a scenario
 with both boilers available. The charts do not align steam duties
 with the district demand hour by hour or establish unit availability,
 so the check does not validate annual oil displacement.
+
+The utility's response to the January 2024 outage confirms that
+Boliden was contracted to use its standby boilers if recovered
+heat failed, while the network was still separate. The site permit
+already identifies these reserve boilers for steam and hot water.
+BrightPath uses native European heavy-fuel-oil useful heat as a
+medium-confidence proxy for short-run replacement in the six exact
+Rönnskär credits. It restores the common energy basis by converting
+the recorded heat from kWh to MJ once, keeping the sign and the
+separate electricity credit. The conversion uses the archived
+substitution model's gross heat basis. The 2015 network intake
+was about 88% of that gross quantity. The native furnace does not
+represent the site's boiler size, steam duties, distribution, or
+long-run replacement supply.
+`Skellefteå council minutes, section 9 <https://www.centerpartiet.se/download/18.433a2aa3195d2d994a41198/1744272281960/Kf%20protokoll%20240226.pdf#page=17>`_,
+`Rönnskär permit, section 4.2.4.2 <https://www.naturvardsverket.se/4ac355/contentassets/c6e81fe520994da58e9833e40dcca4ba/m-7429-13.pdf#page=86>`_.
+
 `Luleå heat storage assessment, Figures 9 and 14 <https://www.diva-portal.org/smash/get/diva2%3A1441324/FULLTEXT01.pdf#page=18>`_,
 `IAPWS steam table, 40 bar <https://simupipe.com/tools/steam-tables/40-bar>`_,
 `Johansson, Rönnskär operating study, sections 2.3.5–2.5 <https://www.diva-portal.org/smash/get/diva2%3A550486/FULLTEXT01.pdf#page=19>`_,
