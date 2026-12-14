@@ -12779,6 +12779,31 @@ remain open.
 `FPX Nickel, Awaruite refinery study, Table 2-2, sections 2.6.7 and 4.2.2 and Table 8-1 <https://fpxnickel.com/wp-content/uploads/263522_0000_BA00_RPT_0001_RA.pdf#page=29>`_,
 `Tongxiang assessment, Table 3.1-2 and section 3.1 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf#page=78>`_.
 
+Experiments converting cobalt sulfate with soda ash produced solids
+containing 48.1–49.3% cobalt in two near-pure carbonate cases.
+On the CLIC dry-equivalent basis, the reported solution charges give
+1.17–1.24 kg of soda ash and 15.3–16.1 kg of water in the prepared
+solutions per kilogram of carbonate equivalent. The calculated
+water includes water in the dissolved sulfate hydrate and excludes
+the two rinses. At the reported recoveries, about 0.5 and 27 g of
+cobalt per kilogram of product equivalent, respectively, are
+outside the recovered solids. These are balances around the
+experiment, including any solids lost during handling. They give
+no direct discharge factor or commercial water withdrawal.
+
+Vale reports roughly 99% precipitation and 1.49 kg of soda ash on
+the same dry-equivalent basis. Its 47.8%-cobalt precipitate goes
+straight to acid leaching for metal production. Boss Mining's Luita
+flowsheet shows commercial carbonate precipitation and filtration,
+with mine-site water recycling and effluent neutralisation in the
+wider plant. Its annual report gives copper output, but no separate
+carbonate tonnage or carbonate-line water balance. Use these sources
+to check the precipitation inputs and the boundary before assigning
+dry finishing, cobalt recovery and residual liquor treatment.
+`Zhang et al., experimental method and Table 1 <https://doi.org/10.1016/j.hydromet.2023.106232>`_,
+`Vale, carbonate precipitation and Table 13 <https://patentimages.storage.googleapis.com/1c/d6/74/dca45ce4a14680/CA2666229C.pdf#page=19>`_,
+`Boss Mining, 2023 operating report, exports and Figure 2 <https://www.ergafrica.com/wp-content/uploads/Synthese%20des%20activites%202023%20-%20Boss%20Mining%20SAS.pdf#page=26>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
