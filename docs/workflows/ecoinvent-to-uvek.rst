@@ -19603,6 +19603,23 @@ open.
 `Huntsville project engineer, design of the two compressed-air systems <https://www.icthomasson.com/markets/projects/mfg-ge-aviation-project-badge>`_,
 `US EPA effluent monitoring, permit AL0083321, 2024 reports <https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?p_id=AL0083321&output=JSON>`_.
 
+The Bhabha Atomic Research Centre studied a solid-polycarbosilane
+route, with separate polymer synthesis, fractionation and conversion
+to fibre. A lab heating test on one solid fraction retained about
+75% of its mass as ceramic powder. If the same retention applied to
+the fibre route, the 40% fibre scenario would need about 0.43 kg of
+solid precursor per kilogram of the combined GENESIS purchase,
+before spinning losses. The dry-spinning patent's fired-fibre
+yields give about 0.53–0.56 kg of unfired fibre on the same purchase
+basis. These checks start at different stages. The 75% result does
+not measure a complete fibre-line yield, and the bench synthesis
+does not report how much of the polymer ends up in its spinnable
+fraction or how much solvent is recovered. UVEK also lacks an
+identified polycarbosilane precursor supply. A production helper
+still needs that supply and measured line utilities.
+`BARC, solid precursor fractions and fibre trial, printed pp. 68–70 <https://www.barc.gov.in/barc_nl/2022/20220910.pdf#page=68>`_,
+`European patent EP 4527875 A1, Table 5 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4527875NWA1/document.pdf#page=13>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
