@@ -24969,6 +24969,23 @@ needs confirmation before applying a supplier to these three records.
 `South African Department of Minerals and Energy, 2001 recovered grade <https://www.sec.gov/Archives/edgar/data/932419/000102140802015281/dex99d.htm>`_,
 `Blyvoor Gold Mine technical report, Table 32 <https://www.sec.gov/Archives/edgar/data/2025049/000182912624004947/projectblazerigel_ex96-1.htm>`_.
 
+Two checks narrow the likely form of the iron in those inventories.
+An Australian gold process model uses 0.25 kg of steel wool per kg
+of gold for electrowinning. This is under 0.3% of the reported
+Australian iron mass and about 0.1% of the South African iron mass.
+Even on the Australian model's 3.5 g/t ore basis with full recovery,
+the reported Australian iron implies at most 0.30 kg per tonne of
+ore. South Kalgoorlie reports 0.56–0.89 kg of grinding balls per tonne
+of ore in two operating periods. The figures support investigating
+grinding media and show why one site's rate cannot replace the
+regional total. The Australian manufacturing investigation also
+identifies separate steelmaking, bar rolling, forging and heat
+treatment stages. The form and sourcing of the original iron still
+need confirmation before using a steel or grinding-media supplier.
+`Australian gold process model and inventory summary <https://gauthierroussilhe.com/media/pages/ressources/l-or-ultra-pur/80d21a4e34-1750233676/gold-production.pdf>`_,
+`South Kalgoorlie technical report, plant history <https://minedocs.com/21/South_Kalgoorlie_Operations-TR-04032012.pdf#page=131>`_,
+`Australian Anti-Dumping Commission, grinding-ball manufacturing verification, section 3.5 <https://www.industry.gov.au/sites/default/files/adc/public-record/014_-_verification_report_-_aust_industry_-_moly-cop.pdf#page=10>`_.
+
 Two other inventories use the same pellet market. The follow-up study
 of Chinese tungsten concentrate uses pig iron for the separate iron
 input. The conversion restores that proxy for the purchase. The same
