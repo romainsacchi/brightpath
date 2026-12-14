@@ -29682,6 +29682,23 @@ review, without subtracting amounts or assigning a receiving plant.
 `IAI industry questionnaire and 2019 regional product sheets, rows 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+Three more landfill pairs have matching coverage for the total and
+hazardous subtotal. European anode paste (4346) has a non-hazardous
+remainder of 0.745 g per kg of paste, at 45.70% survey coverage.
+The African anode paste (4359) and ingot casting (4361) remainders are
+0.578 g and 0.152 g per kg of product, at 76.52% and 36.23% coverage.
+BrightPath subtracts each exact hazardous subtotal and uses the Swiss
+sanitary landfill for inert material as a medium-confidence proxy for
+the remainder. The European sector report lists landfill as one route
+for anode-plant carbon dust. The Mozal audit documents municipal landfill
+for general waste and distinct handling of hazardous waste. It also
+describes differences in landfill operation and monitoring. Neither
+source identifies the surveyed residues' composition, haul or receiving
+site. The separate refractory and hazardous treatment questions stay open.
+`IAI Europe and Africa product sheets, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`European non-ferrous metals reference, Table 4.18 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_,
+`European Investment Bank, Mozal waste-management audit, section 5.4.2 <https://aconsole-static.s3.amazonaws.com/media/public/cases/2014-07-31-from-eib-cm-mozal-sg-e-2010-16-follow-up-report.pdf#page=56>`_.
+
 Eight RAWCLIC electrolysis inventories buy fresh cathode carbon. The
 recorded amounts match the IAI cathode carbon row, not the mass of
 a complete pot lining. Both the source market and the native UVEK

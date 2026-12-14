@@ -4594,7 +4594,7 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
     assert not prepare_clic_foregrounds([owner], source)
 
 
-@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343))
+@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343, 4346, 4359, 4361))
 def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_id):
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
@@ -5241,13 +5241,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4346,
             6547,
-            [13, 14, 16, 17],
-            [
-                "carbon or mix in row 91",
-                "scrubber sludge",
-                "hazardous waste as a subset",
-                "hazardous waste as a subset",
-            ],
+            [13, 14, 17],
+            ["carbon or mix in row 91", "scrubber sludge", "hazardous waste as a subset"],
         ),
         (
             4347,
@@ -5289,8 +5284,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4359,
             6560,
-            [10, 11, 12, 13],
-            ["carbon or mix in row 91", "scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [10, 11, 13],
+            ["carbon or mix in row 91", "scrubber sludge", "hazardous waste as a subset"],
         ),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11], ["dross recycling"]),
