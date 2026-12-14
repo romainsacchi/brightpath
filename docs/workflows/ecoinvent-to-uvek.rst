@@ -32228,14 +32228,31 @@ furnaces went to an on-site inert landfill before the company moved
 to recovery. That route supports using the existing inert mineral waste
 collection and landfill proxy at medium confidence for this exact mass.
 The Swiss landfill and 40 km haul are scenario assumptions. The survey
-gives no facility, haul or waste assay. The separate anode-paste exchange
-(4330) still needs its own landfill evidence. Aluar's older procedure
+gives no facility, haul or waste assay. Aluar's older procedure
 also lists refractory among special wastes accepted at its secure
 landfill, without identifying the originating furnace.
 `IAI South America product sheet, cell K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
 `RAWCLIC aluminium workbook, PR1 row 143 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
 `CBA annual report 2021, p. 93 <https://relatorioanual2021.cba.com.br/storage/CBA_RA_2021.pdf#page=93>`_ and
 `Aluar solid-waste management procedure, p. 2 <https://argentinambiental.com/wp-content/uploads/pdf/AA63-60-Aluar_Gestion_Efluentes_Y_Residuos_Planta.pdf#page=2>`_.
+
+The South American anode-paste inventory (4330) reports 0.579 g of
+refractory sent to landfill per kilogram of paste, excluding spent
+pot lining. The Brazilian industry report identifies anode-baking
+bricks and concrete as a separate residue and documents the reuse
+of Alumar's bake-furnace bricks in paving. UNIDO describes
+bake-furnace bricks as generally low in contaminants and identifies
+landfill as a route for chemically stable refractories. BrightPath
+reuses the existing mineral waste collection and landfill helper
+at medium confidence and preserves the exact mass. The Swiss
+landfill, 5% water assumption and 40 km haul are proxies. The
+regional survey supplies no waste assay or actual receiver. The
+separate recycling and hazardous waste exchanges retain their
+own treatment decisions.
+`IAI South American product sheet, cell G93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC aluminium workbook, PR1_Al_SAM row 78 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`Brazilian Aluminium Association, waste classification and Alumar brick reuse <https://static.portaldaindustria.com.br/media/filer_public/9c/7c/9c7c8655-4ede-4cfa-88e5-e0d7b9f67a50/visao_da_industria_residuos_solidos_baixa.pdf#page=54>`__,
+`UNIDO aluminium industry guidance, Table 7 <https://www.unido.org/publications/ot/9660040/pdf#page=19>`__.
 
 The European electrolysis and casting inventories (4347 and 4348)
 report 0.466 and 0.389 g of landfilled refractory per kilogram of

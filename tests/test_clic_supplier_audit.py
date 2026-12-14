@@ -5266,8 +5266,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4330,
             6531,
-            [10, 11, 13],
-            ["carbon or mix in row 91", "IAI row 93", "hazardous waste as a subset"],
+            [10, 13],
+            ["carbon or mix in row 91", "hazardous waste as a subset"],
         ),
         (
             4331,

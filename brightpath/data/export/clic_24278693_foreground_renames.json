@@ -12284,27 +12284,6 @@
       "basis": "The reported mass uniquely matches IAI row 93 for landfilled refractory excluding spent pot lining. The survey reports landfilled pot lining separately in row 89. The regional totals do not identify contaminant concentrations, conditioning or landfill class for this exact refractory. Keep the mass separate from the recycling row and do not use a spent pot lining service.",
       "links": [
         {
-          "consumer_id": 4330,
-          "consumer_publication": 6531,
-          "exchange_index": 11,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0005790478699042379,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 78.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0006",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-c06baff24f1649af8fae005cfb4d7713"
-          ]
-        },
-        {
           "consumer_id": 4342,
           "consumer_publication": 6543,
           "exchange_index": 16,
