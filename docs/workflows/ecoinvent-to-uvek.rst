@@ -26919,6 +26919,39 @@ precursor and treatment for residues from chemical manufacture.
 `US EPA, potassium dichromate production, pp. 123–124 and 322 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004I3C.TXT>`__,
 `US EPA pretreatment supplement, pp. 115–116 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT>`__.
 
+A full exchange comparison isolates the precursor correction. The 2025
+and 2026 sodium dichromate plants match on the reference output, all 12
+technosphere inputs and the other four elementary exchanges, allowing
+for floating-point rounding. The only remaining change is one
+surface-water chromium label. The 2026 waste treatment preserves the
+chromium releases of the 2025 landfill. The FOEN landfill report
+identifies its feed as residue from processing chromium ore for sodium
+dichromate. That is a valid treatment boundary for the precursor model.
+The potassium plant's separate waste is chloride salt contaminated with
+chromate, plus spent filter aid. The sodium precursor's landfill cannot
+be transferred to these two wastes on the basis of their chromium
+content alone. The EPA diagram confirms the material balance and shows
+steam duty for both salt concentration and product drying, without
+quantifying either duty.
+`UVEK 2026 release <https://www.openlca.org/bafu2026-version-1-is-now-available-on-nexus/>`_,
+`FOEN residual landfill report, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_,
+`NIOSH waste survey, figure 14 <https://stacks.cdc.gov/view/cdc/235414/cdc_235414_DS1.pdf#page=42>`_,
+`US EPA inorganic chemicals survey, p. 47 <https://archive.epa.gov/epawaste/hazard/web/pdf/inorsurv.pdf#page=49>`_.
+
+A demonstration plant in Henan documents a different route starting
+from chromite ore, with internal potassium recovery and a use for the
+chromium-bearing residue. The published comparison gives partial
+material and residue data, without a complete utility inventory or
+evidence that the CLIC purchase came from that route. It cannot supply
+the missing coefficients for a sodium-to-potassium finishing step.
+The reported 12.5% total chromium in filter waste from another EPA
+survey is also specific to a different process, starting with chromium
+trioxide. The CLIC exchange remains open pending evidence for the
+finishing utilities and treatment of its additional wastes.
+`Zhang et al., Henan demonstration <https://doi.org/10.1002/ep.10033>`_,
+`Zhang et al., technical comparison, table 1 <https://skoge.folk.ntnu.no/prost/proceedings/aiche-2008/data/papers/P130102.pdf#page=6>`_,
+`US EPA listing background document, section 3.1 <https://archive.epa.gov/epawaste/hazard/web/pdf/pot-dich.pdf#page=5>`_.
+
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
 landfills put less chromium VI into surface water and more into long-term
