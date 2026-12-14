@@ -35099,6 +35099,29 @@ ladle slag stock as a high-confidence production-only correspondence.
 `FOEN landfill model for ladle slag, Table 12 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_,
 `Ladle slag bulk density, section 2.1 <https://doi.org/10.1016/j.cscm.2024.e02876>`_.
 
+The two outgoing converter dust exchanges in record 1406 report
+8.14 and 11.25 g and both cite the same global survey. One
+medium-confidence helper carries both quantities through separately.
+The survey includes stockpiling in its landfill total. Counting it
+once and excluding internal recycling gives about 70.5% external
+recovery, 15.5% stockpiling and 14.0% permanent landfill for the
+outgoing dust scenario. The helper reuses the existing dust recovery
+handoff and the unalloyed electric-arc-furnace dust landfill that FOEN
+uses as a proxy for converter dust. The landfill keeps its own moisture
+and release assumptions. Haul and temporary storage use scenarios.
+The survey combines dust and sludge and does not give separate
+destination shares for the two archived dust suppliers.
+
+The separate sludge exchange stays open. Published converter-sludge
+examples include a 12.2% moisture filter residue and a concentrated
+sludge at 35–40% moisture. They describe different preparation stages.
+The archived sludge row does not establish the moisture or receiving
+condition. The dry-dust approval does not apply to that row.
+`Worldsteel By-Products Report, Table 35, dust and sludge destinations <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=103>`_,
+`FOEN converter dust landfill proxy, Table 12 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_,
+`Steelmaking residue characterisation, Table 2 <https://www.academia.edu/128146365/Materials_recovery_from_residues_of_integrated_steel_making_process_experimental_investigation_on_briquettes_production>`_,
+`China Steel Corporation, scrubbing-water sludge, Figure 1 <https://www.csc.com.tw/csc/ts/ena/pdf/no31/pages/4--The%20effect%20of%20flocculant%20used%20for%20basic%20oxygen%20furnace.pdf#page=1>`_.
+
 The joint steel and vanadium inventory also sends 66.3 mg of mill scale
 out of the modeled process per reference unit, after assuming 89%
 internal recovery. The source supplier models the outgoing scale as

@@ -46252,6 +46252,8 @@
       }
     },
     "bp-0e778ddbfe9b7a0c": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -46312,10 +46314,13 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "waste helper requires independently sourced release inventory",
+      "disposition": "keep",
+      "family": "Converter dust receipt in the joint steel and vanadium inventory",
       "fingerprint": "0a53fccc921375e9b94a8f996e9d46de602698169735a2583ca4d0b3db7db925",
-      "reason": "The archived helper either retains waste-specific direct releases from the licensed ecoinvent inventory or depends on a treatment helper that does. No independently documented UVEK or public model was established for the same waste, treatment boundary and receiving compartments. A generic waste service or a recipe with the source releases removed does not preserve the reviewed treatment. Earlier physical review: The helper retains the source’s material reference, treatment or stock shares and delivery. The nested recipes and native suppliers use the independently reviewed quantities and models.",
+      "recipe_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (separate dust and sludge rows, worldwide-average dust figures, and 22% internal recovery)","https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=103 (Table 35, global BOF dust and sludge destinations and storage included in the landfill heading)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, unalloyed EAF dust landfill as a documented BOF gas-treatment dust proxy)","https://www.m.nanocon.eu/metal/2018/read/1003-properties-of-steelmaking-dusts-from-dry-dust-separators.pdf#page=5 (Table 2, bulk density for converter dust from primary dry separators)","https://www.mdpi.com/2071-1050/13/8/4540 (Tables 1 and 2, haul scenario and loader fuel proxy)"],"exchange_match":{"amount":-0.00814182999736589,"comment":"Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 22% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."},"fingerprint":"1e6eb51a07164cf242c12ea4fe9a347326d5514aa3ebad05f837b34e63654a7d","foregrounds":[{"code":"debeef010e9940d31f52d931a7ecb6b2","identity":["vanadium pentoxide and unalloyed steel production","vanadium pentoxide and unalloyed steel","CN","unit"]}],"reason":"Medium confidence. Both recorded converter dust exchanges cite the same global survey. Use the independent dust receipt helper and retain each signed quantity through the reviewed treatment reference conversion.","recipe_id":"clic-converter-dust-receipt-and-routing","runtime_foreground_codes":{"clic-60e336f0a2ef4f5290d60a4d2c75afb6":"debeef010e9940d31f52d931a7ecb6b2"}}
+      ],
+      "reason": "Use the public scenario only for the exact reviewed outgoing dust exchange. The former candidate remains unapproved for other uses.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for basic oxygen furnace dust","basic oxygen furnace dust","IN","kilogram"],"inventory_sha256": "494ac26c0a6fb7659a28076291456de2c36bc36f662732e51a4f9ff346e103a9","metadata_sha256": "062bd6bdaf1868824199b8ec6b8b7a584744c34281e83b7ea0a3de471ebaef9d","reference_outputs": [[-1.0,true]]
         }
@@ -205561,16 +205566,21 @@
       }
     },
     "bp-4628371ce4d1d61f": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["basic oxygen furnace dust to market for basic oxygen furnace dust, for recovery","basic oxygen furnace dust","RoW","kilogram"],"inventory_sha256": "2e2966fcead86f36a6b5a234fa7a216c6e5018c455df330b4fbb1e93848fe8fa","metadata_sha256": "aa5aeaea4b5a2c72759a8c655aa0d49728ea4236bae7ca754e2276b0f5f5b130","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["basic oxygen furnace dust, for recovery, Recycled Content cut-off","basic oxygen furnace dust, for recovery","GLO","kilogram"],"inventory_sha256": "44a95593341cdc4012f7a9fb82ed0bcf804bd2518a1974ecf217e88d98f92de7","metadata_sha256": "a10d09abc85beb61f1a4b7468e1f685108e7e580bc85f6a31d113a00e3162e17","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
+      "disposition": "keep",
+      "family": "Converter dust receipt in the joint steel and vanadium inventory",
       "fingerprint": "fbdec5b943016152488438407eabf2eede412652f141dcd5341bda03f5420ad1",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "recipe_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (separate dust and sludge rows, worldwide-average dust figures, and 22% internal recovery)","https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=103 (Table 35, global BOF dust and sludge destinations and storage included in the landfill heading)","https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, unalloyed EAF dust landfill as a documented BOF gas-treatment dust proxy)","https://www.m.nanocon.eu/metal/2018/read/1003-properties-of-steelmaking-dusts-from-dry-dust-separators.pdf#page=5 (Table 2, bulk density for converter dust from primary dry separators)","https://www.mdpi.com/2071-1050/13/8/4540 (Tables 1 and 2, haul scenario and loader fuel proxy)"],"exchange_match":{"amount":-0.0112541700026341,"comment":"Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 22% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."},"fingerprint":"30b6857187fd05066829514f9200591cac5309c7e42375cb1c1b41e3ba6d8161","foregrounds":[{"code":"debeef010e9940d31f52d931a7ecb6b2","identity":["vanadium pentoxide and unalloyed steel production","vanadium pentoxide and unalloyed steel","CN","unit"]}],"reason":"Medium confidence. Both recorded converter dust exchanges cite the same global survey. Use the independent dust receipt helper and retain each signed quantity through the reviewed treatment reference conversion.","recipe_id":"clic-converter-dust-receipt-and-routing","runtime_foreground_codes":{"clic-60e336f0a2ef4f5290d60a4d2c75afb6":"debeef010e9940d31f52d931a7ecb6b2"}}
+      ],
+      "reason": "Use the public scenario only for the exact reviewed outgoing dust exchange. The former candidate remains unapproved for other uses.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace dust","basic oxygen furnace dust","RoW","kilogram"],"inventory_sha256": "05ddbf885dc1fc31dc6987a79b540e83a7084c63503a62df9559f5dd5c598e27","metadata_sha256": "8f512523817163fe7f960edfb8bd642ace610122ce5dbbcf1c019e937228deb7","reference_outputs": [[-1.0,true]]
         }
