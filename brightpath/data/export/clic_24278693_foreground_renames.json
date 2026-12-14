@@ -13552,13 +13552,14 @@
           }
         }
       ],
-      "basis": "The published manganese inventory reports 0.0011 kg of selenium dioxide. The archived elemental selenium link omits the preparation of that compound. China's electrolytic manganese benchmark confirms this order of magnitude on the compound basis. The Yongren design documents an industrial oxidation route from crude selenium with condensation, shared off-gas treatment and separate solid residues. Its stated 98% product grade implies 38.36 tonnes of selenium per 55 tonnes of product, while its element balance assigns 37.205 tonnes. Most oxygen comes from air and the stated plant electricity covers multiple products. Resolve the product assay, assigned utilities and final selenium releases before approving a helper for the recorded compound dose.",
+      "basis": "The published manganese inventory reports 0.0011 kg of selenium dioxide. The archived elemental selenium link omits the preparation of that compound and overstates its selenium content by about 41% on a pure-oxide basis. Tianyuan's operating description confirms electric oxidation, condensation and separate furnace residue. The Yongren design has an inconsistent product assay and reports electricity for multiple lines. Its 40 kg of selenium per year sent to off-gas treatment corresponds to 0.80 mg per kilogram of manganese at the recorded oxide dose before treatment. The design also sends 7.95 tonnes of oxidized slag per year to a contractor. The waste treatment, final selenium releases and utilities for a compatible product remain unresolved.",
       "evidence": [
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
         "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202302/P020230217326570309290.pdf#page=9 (Electrolytic manganese cleaner production indicators, consumption on a selenium dioxide basis)",
         "https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=69 (Yongren assessment, Table 2.7-4, plant-wide electricity)",
         "https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=91 (Yongren assessment, Tables 3.2.3-1 and 3.2.3-2, selenium dioxide mass and element balances)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 18)",
+        "https://www.nxtymy.com/uploads/soft/250115/2-2501150S356.pdf#page=4 (Tianyuan monitoring plan, electric oxidation, condensation and residue)",
         "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
       ]
     },
