@@ -24719,8 +24719,8 @@ with 37 m² of active area gives about 16,000 m² per train. If each
 system in the original inventory meant one train, that would imply
 about 0.285 m² of membrane per kilogram of gold, around 20,000 times
 the archived area. This estimate covers the membrane elements. The
-complete system also includes stainless-steel pressure vessels,
-pumps, frames and controls. The installed element model, the scope
+complete system also includes pressure vessels, pumps, frames and
+controls. The installed element model, the scope
 of the original system count and the replacement schedule still
 need confirmation. The separate electricity and reagent exchanges
 stay as recorded.
@@ -24740,13 +24740,18 @@ reference throughput in Ingwersen's reverse-osmosis table. This
 connects the throughput to the historical expansion. It still
 leaves the 1.71 system equivalents undefined. Treating each as an
 entire four-train plant would multiply the membrane area estimate
-by four. Separate the steel housings and other fixed equipment
-from replacement elements before using either interpretation.
+by four. A 2009 plant study independently confirms five identical
+trains at Yanacocha Norte. Each has 432 elements and a 600 hp
+variable-speed high-pressure pump. The study also documents bag
+prefiltration, a cleaning system and a later intervention on one train after
+the feed changed. Separate fixed equipment from membrane
+replacement when estimating either scenario.
 An installation report for the later Pampa Larga plant estimates
 three to four years for membrane life. This is a replacement
 scenario for that later design, without a verified 2005 schedule.
 `Yanacocha Oeste assessment, section 4.5.2 and Table 4.12 <https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf>`__,
 `Universidad de Piura, Yanacocha Norte expansion date, section 1.3 <https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13>`__,
+`Palomino Escobar, Yanacocha Norte installed equipment and membrane intervention, pp. 30–32 and 122–123 <https://repositorio.uncp.edu.pe/server/api/core/bitstreams/9951a9ee-1db8-4c65-8136-7e7bc6397133/content>`__,
 `Torres Ruiz, Pampa Larga installation report, sections 4.4 and VI <https://hdl.handle.net/20.500.12952/4265>`__.
 
 The operator's 2004 paper describes a typical conventional train
