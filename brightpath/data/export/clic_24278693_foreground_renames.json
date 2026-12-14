@@ -14172,47 +14172,6 @@
     },
     {
       "archived_identity": [
-        "market for refractory spent pot liner from Al electrolysis",
-        "refractory spent pot liner from Al electrolysis",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The IAI survey lists this exact refractory fraction of spent pot lining for external recycling in the electrolysis inventory. The archived landfill link does not represent external recycling. The survey reports total spent lining sent to landfill separately. Leave the archive quantity and the separate landfill demand unchanged. Confirm the recycling handoff and any pretreatment before selecting a recycling supply; do not substitute landfill, omit the stream, or assume an avoided product credit.",
-      "evidence": [
-        "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf (sections 1.2, 7 and 8 distinguish separated fractions, recycling and landfill)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, electrolysis row 78)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 106, CLIC publication 6532)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, electrolysis row 78)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 106, CLIC publication 6538)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, electrolysis row 78)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 46, CLIC publication 6557)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, electrolysis row 78)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 76, CLIC publication 6566)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4331,
-          "consumer_publication": 6532,
-          "exchange_index": 9,
-          "runtime_code_aliases": ["clic-49a1f6ed40bf46de9146951626826054"],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.01355013921764877,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0007",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "treatment of refractory spent pot liner from Al electrolysis, residual material landfill",
         "refractory spent pot liner from Al electrolysis",
         "RoW",

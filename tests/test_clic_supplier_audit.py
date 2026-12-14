@@ -2936,10 +2936,11 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 7
+    assert sum(len(row["links"]) for row in groups) == 6
     assert {link["consumer_id"] for row in groups for link in row["links"]} == {4331, 4342, 4347, 4356}
     assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4356} == {8}
-    must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4331]
+    assert {link["exchange_index"] for row in groups for link in row["links"] if link["consumer_id"] == 4331} == {8}
+    must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4342]
     assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
     owner = must_flag[0][1]["runtime_owner"]
     exchanges = [
@@ -2951,7 +2952,7 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         }
         for row, link in must_flag
     ]
-    refractory = next(exchange for exchange in exchanges if exchange["name"].startswith("market for refractory"))
+    refractory = next(exchange for exchange in exchanges if exchange["reference product"].startswith("refractory"))
     ds = {
         **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
         "code": owner["code"],
@@ -5207,8 +5208,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4331,
             6532,
-            [5, 8, 9, 14, 15],
-            ["cathode carbon", "carbon fraction", "refractory fraction", "carbon or mix in row 91", "scrubber sludge"],
+            [5, 8, 14, 15],
+            ["cathode carbon", "carbon fraction", "carbon or mix in row 91", "scrubber sludge"],
         ),
         (
             4332,

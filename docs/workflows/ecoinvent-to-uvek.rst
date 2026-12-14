@@ -30115,6 +30115,29 @@ The carbon-rich recycling exchange still needs a supplier decision.
 `Al Jawi et al., Ras Al Khaimah kiln study <https://doi.org/10.1007/978-3-030-36408-3_172>`_,
 `IAI composition ranges for the two cuts, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=16>`_.
 
+The South American electrolysis inventory (4331) sends 13.550 g of
+refractory pot lining per kilogram of aluminium for external recycling.
+Albras reported 18,896 tonnes of pot lining co-processed in the
+Brazilian cement industry in 2019 across both cuts. Its accounts
+also record a reduction in stock. A federal decision documents
+crushing and delivery to cement plants in several states. The
+medium-confidence helper models preparation and receipt as cement
+feed. It uses 4 Wh of Brazilian grid electricity per kilogram
+and a 2,580 km road scenario from Barcarena to a historically
+licensed plant in Arcos, Minas Gerais. The licence names Albras
+as a supplier. It gives no shipment mix or confirmation that the
+recorded 2019 waste went to that plant. The freight uses a
+European vehicle proxy. The survey's existing transport rows cover
+incoming materials and stay in the foreground. Transport mode,
+packaging, dust releases and rejection rates are unspecified.
+Shared kiln operation stays
+with cement and the helper takes no substitution credit.
+`Albras 2019 operating report, official gazette p. 60 <https://www.ioepa.com.br/pages/2020/2020.04.30.DOE.pdf#page=60>`_,
+`Federal decision on crushing and transport, p. 21 <https://acordaos.economia.gov.br/acordaos2/pdfs/processados/10280722252200994_6375159.pdf#page=21>`_,
+`Minas Gerais environmental licence opinion, sections 2.1.2–2.1.3 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/-E2EX7Y6j8RSSDIAlD-EH-4GW-3UpNS8.pdf#page=4>`_,
+`Barcarena to Arcos road distance <https://br.distanciaskm.com/barcarena-arcos/>`_ and
+`IAI 2019 inventory report, transport boundary <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
+
 The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
 use one electrolysis filter-dust market for distinct casting waste
 streams. The survey assigns three exact exchanges to external
