@@ -25020,6 +25020,34 @@ efficiency, and the release pathway over the modelled period.
 `Raglan laboratory study, section 3.2.2 and Table 6 <https://www.mdpi.com/2075-163X/11/3/280>`_,
 `Raglan project assessment, tailings storage <https://minedocs.com/19/RAGLAN-SIVUMUT-PROJECT-DECISION-OF-THE-Kativik%20Environmental%20Quality%20Commission-July-2017.pdf#page=8>`_.
 
+The Raglan restoration plan gives 83–87% solids after filtration and
+places the dry stack about 2 km from the concentrator. On that
+approximate distance, moving the filtered waste would require
+2.30–2.41 tonne-kilometres per dry tonne, before any adjustment for
+actual road length or the truck's duty cycle. The plan also calls for
+a polyethylene cover and continued treatment of collected runoff
+until it meets discharge criteria.
+
+The 2023 Canadian pollutant inventory gives enough information to
+estimate 1.23 million tonnes of tailings on the reported assay basis.
+Dividing the deposited nickel mass by its concentration gives this
+estimate. The cobalt, copper and manganese rows reproduce it to
+within 0.02%. The mine reports 561 kg of nickel discharged to the
+Déception River in the same year, equivalent to 0.46 mg per kg of
+tailings if the entire site's discharge is divided by that year's
+estimated deposit. This is a site-wide comparison. It includes
+drainage from other operations and earlier deposits. The UVEK
+impoundment instead models about 0.015 mg of nickel per wet kg to
+groundwater in the first 100 years and 8.93 mg in the long term.
+The river measurement cannot replace either model coefficient.
+The public records constrain haulage and waste moisture for a
+Raglan-style scenario. Assigning a treatment to the CLIC beneficiation
+exchange still requires the intended disposal route and mass basis,
+along with a tailings-only estimate of releases over time.
+`Raglan restoration plan, sections 3.4.3 and 4.5.1.2 <https://gestim.mines.gouv.qc.ca/documents/001_Plan_restauration_Raglan_2018-05-15_0000046333.pdf>`_,
+`Canada NPRI, Raglan 2023, on-site disposals and nickel discharge <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=4105&npriId=5448&reportYear=2023>`_,
+`Doka, UVEK sulfidic tailings model, section 4.1 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
