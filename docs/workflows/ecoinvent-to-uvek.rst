@@ -28497,6 +28497,24 @@ the fab's per-wafer effluent and material balance.
 `Taichung science park, September 2021 outlet measurements, pp. 8–9 <https://www.ctsp.gov.tw/files/e6c66a67-d026-4782-b9ba-efa309573fbd.pdf#page=8>`_,
 `TSMC 2023 SDG action report, Fab 15B organic wastewater treatment, p. 13 <https://esg.tsmc.com/en-US/file/public/2023-SDGReport-e.pdf#page=13>`_.
 
+Fab 15B's two 2021 regulatory returns report 1.64 million incoming
+wafers of 12 inches or larger. Dividing the metered volumes by that count
+gives 7.96 m³ of incoming freshwater and 5.53 m³ sent to the park sewer
+per incoming wafer. The two halves of the year give 5.50 and 5.56 m³
+of sewer flow per wafer. The eight on-site treatment systems report
+11.51 and 9.53 kWh of electricity per incoming wafer, respectively.
+They also report hauling 11.78 and 11.36 kg of wet sludge per incoming
+wafer, equivalent to 6.21 and 5.88 kg of dry solids using the monthly
+moisture measurements. The filings list the fabrication chemicals
+separately from treatment reagents. The two sewer samples contain 287
+and 310 mg/L of chemical oxygen demand before the park's treatment.
+These data support a site-average water and pretreatment balance. The
+reported wafer count is a raw-material count across the fab. Finished
+yield, the share specific to the 7 nm route, and the final treatment
+and sludge destinations still need evidence before approval.
+`Taiwan Ministry of Environment, Fab 15B January–June 2021 return, pp. 6, 13–15 and treatment systems T01–T08 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000343744&file=B000343744_0_1.PDF&type=Link&type2=Regular>`_,
+`Taiwan Ministry of Environment, Fab 15B July–December 2021 return, pp. 9, 13–15 and treatment systems T01–T08 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000287658&file=A000331943.PDF&type=Link&type2=Regular>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
