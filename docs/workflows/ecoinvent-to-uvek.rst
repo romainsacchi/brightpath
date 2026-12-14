@@ -7933,6 +7933,31 @@ and cannot serve as an independently sourced helper.
 `Premise workbook, rows 857 and 860–866 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`__,
 `CLIC lithium-sulfur battery reagent inventory provenance <https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/>`_.
 
+The Xinjiang Shengdinglong assessment describes a separate purified
+trimethylchlorosilane output. Its design lists 1,000 tonnes per year
+out of 19,100 tonnes of five purified silanes. Allocating the two
+shared stages by purified product mass gives 0.266 kg of metallurgical
+silicon and 0.919 kg of methyl chloride per kilogram of each product.
+The acid recycled to the on-site methyl chloride unit comes from two
+downstream stages. A standalone silane model that uses a UVEK
+methyl chloride supplier should keep this recycler outside its own
+production boundary.
+
+The two UVEK feedstocks give a partial EF 3.1 climate score of
+6.26 kg CO₂-equivalent per kilogram of purified silane. Adding the
+published improved and conventional steam scenarios and charging
+the site's full electricity estimate to the purified silanes gives
+6.63–7.02 kg. This screen excludes site transport, reagents for
+abatement, waste treatment and direct releases. The assessment
+separately reports raw vents, a concentrated waste stream and
+hazardous residues. It gives the mass of material carried in the
+wastewater, which cannot be used as a wastewater treatment volume.
+The silane exchange stays open pending a consistent utility and
+treatment balance at the purified product gate.
+`Shengdinglong environmental assessment, sections 3.2.1–3.2.2 and Table 3.2-2 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202012/e1fc7abdbde8487f8285ef6162a56b95/files/2500%E5%90%A8%E5%B9%B4%E9%AB%98%E6%95%88%E5%81%B6%E8%81%94%E5%89%825000%E5%90%A8%E5%B9%B4%E7%94%B2%E5%9F%BA%E8%8B%AF%E5%9F%BA%E7%A1%85%E6%B2%B9%E5%8F%8A3%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A1%85%E9%85%AE%E8%83%B6%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=82>`_,
+`Methylchlorosilane separation, conventional and improved steam examples <https://patents.google.com/patent/CN109897057B/en>`_,
+`European Commission, silicones utilities and abatement, sections 6.3.3.1–6.3.3.4 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=242>`_.
+
 The alkalization inventory's 20.1 litres match the input mass left
 after subtracting the finished membrane (20.1061 kg). The dry
 chloride-to-hydroxide mass change accounts for about 0.177 kg of the
