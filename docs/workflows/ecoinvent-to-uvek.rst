@@ -4565,6 +4565,30 @@ a consistent dust and slag balance, power supply and paste finishing.
 `Earlier Chinese industrial pollution census, ferroalloy factors, p. 1219 <https://shanghai.chinatax.gov.cn/zcfw/zcfgk/hbs/202105/P020210531357499266035.pdf#page=1226>`_,
 `Ningxia Jiamingyuan assessment, finishing process and Table 3.2-2 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202501/P020250124620554441781.pdf#page=91>`_.
 
+Finardi's historical smelter survey gives a separate check on the
+calcium balance. If the 0.90 kg of limestone in the European table
+is the sole calcium feed and is pure calcium carbonate, a standard
+alloy containing 30–33% calcium would require 83–92% recovery into
+the metal. Finardi reports 55–73% in earlier operations. Lin gives
+60–66% for layered charging. These are different furnaces. The
+comparison shows that a helper should not combine the European
+limestone charge with the observed losses of the other routes.
+
+One of Finardi's examples uses 0.71 kg of burnt lime and 1.83 kg
+of quartz per kilogram of alloy, plus charcoal, coal, coke and
+electrode paste. Its 0.86 kg of gross tapped slag contains calcium
+and silicon as oxides and carbides. Treating the lime and quartz
+as pure for screening gives 0.51 kg of incoming calcium and
+0.86 kg of incoming silicon. The reported slag composition
+accounts for approximately 0.15–0.22 kg of calcium and
+0.23–0.26 kg of silicon. This makes the tapped material balance
+testable for a mixed-reductant case. The published ranges are
+not paired results for the same heat. The example does not give
+its own electricity consumption or the split between slag
+returned to production and slag sent to treatment.
+`Finardi, calcium recovery and Table II, pp. 35–36 <https://www.pyrometallurgy.co.za/InfaconV/034-Finardi.pdf#page=3>`_,
+`Lin, layered charging, section III.D <https://www.atlantis-press.com/article/25871320.pdf#page=2>`_.
+
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
