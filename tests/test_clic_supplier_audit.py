@@ -4364,13 +4364,14 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4959,
         4970,
         4982,
+        4987,
         5006,
         5016,
         5018,
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 269
+    assert len(reviews) == 272
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -5491,11 +5492,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4987,
             7188,
-            [1, 10, 16, 21],
+            [1, 10, 21],
             [
                 "Alamine 336 as the extraction reagent",
                 "molybdenum precipitation on a stoichiometric basis",
-                "Confirm the mass-to-volume conversion",
                 "ten times the volume",
             ],
         ),
@@ -5511,13 +5511,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4583,
             6784,
-            [4, 10, 13, 16, 27],
+            [4, 10, 13, 16],
             [
                 "precipitator dust ball",
                 "silicomanganese",
                 "steelmaking electrode",
                 "protective slag",
-                "turbid circulating water",
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),

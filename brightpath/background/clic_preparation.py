@@ -336,14 +336,15 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         if target is None and elementary is None and split is None:
             if required := link.get("remove_spurious_purchase_when_present"):
                 required_matches = _matching_archived_exchanges(dataset, required, required)
-                if len(required_matches) != 1:
+                archived_sign = review.get("archived_amount_sign", 1)
+                if len(required_matches) != 1 or archived_sign not in (-1, 1):
                     continue
                 ((required_position, _),) = required_matches
                 matches = [
                     (position, exchange)
                     for position, exchange in matches
                     if position != required_position
-                    and exchange["amount"] > 0
+                    and exchange["amount"] * archived_sign > 0
                     and inactive_zero_demand({**exchange, "amount": 0})
                 ]
             else:

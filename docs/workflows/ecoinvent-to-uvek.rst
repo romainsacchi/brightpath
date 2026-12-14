@@ -44978,12 +44978,13 @@ The steelmaking table also gives 2.81 tonnes of turbid circulating
 water per 610 kg of billet. At the same density this is 4.607 litres
 per kilogram, about 703 times the separate wastewater volume.
 The workbook assigns both to the same wastewater market. Figure S1
-routes the 4.00 kg wastewater stream to the central treatment plant.
-Figure S2 shows the steel workshop returning water to its own
-reservoir. It has no workshop arrow at the exact circulation quantity
-in Table S2. The circulation row remains open pending confirmation
-of the conditioning steps and whether they are already included
-in the steelmaking inventory.
+draws the 4.24-tonne circulating-water input as a loop within the billet
+workshop and routes the separate 4.00 kg wastewater stream to central
+treatment. Figure S2 independently shows water returning to the steel
+workshop reservoir. BrightPath removes the spurious treatment demand
+for the internal flow only when the separate 4.00 kg treatment demand
+is present. The conversion keeps the reported workshop inputs. The
+study gives no separate inventory for conditioning water in the loop.
 `Ma et al., supplementary Tables S1 and S2 and Figures S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 47 and 87–88 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Chinese steel wastewater treatment and reuse standard, HJ 2019-2012 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/t20121023_240243.htm>`_.

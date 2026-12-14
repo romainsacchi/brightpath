@@ -12108,45 +12108,6 @@
         "https://patents.google.com/patent/WO2014035464A1/en (paragraphs 44\u201345, separate direct and alternative routes)"
       ]
     },
-    {
-      "archived_identity": [
-        "market for wastewater, average",
-        "wastewater, average",
-        "RoW",
-        "cubic meter"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -0.004606557377049181,
-      "basis": "Ma et al. Table S2 lists 2.81 tonnes of turbid circulating water per 0.61 tonne of billet, separate from 4.00 kg of wastewater for treatment. At 1,000 kg per cubic metre these reproduce 4.607 and 0.00656 litres per kg of billet. Figure S2 shows the steel workshop returning water to its own reservoir, and Figure S1 routes the separate 4.00 kg stream to the central treatment plant. Figure S2 gives no workshop arrow at the exact Table S2 circulation quantity. Confirm the conditioning steps and whether they are included in the steelmaking inventory before changing the circulation row.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2 and Figures S1–S2, separate reservoir return and wastewater treatment)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 88)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 27)",
-        "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/W020121023553859878208.pdf (HJ 2019-2012, separate treatment and recirculation at steel plants)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4583,
-          "consumer_publication": 6784,
-          "exchange_index": 27,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 88.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0259",
-            "identity": [
-              "refining of steel in shandong, china",
-              "steel",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-9a25a6a1b1a14d1d859885e54ddf60b8"
-          ]
-        }
-      ]
-    },
     {"archived_identity": ["market for sodium silver thiosulfate", "sodium silver thiosulfate", "GLO", "kilogram"], "archived_amount_sign": 1, "archived_amount": 0.7919602321508293, "basis": "The exact archived supplier makes pure sodium silver thiosulfate, a horticultural chemical. Gao et al. Figure 1 identifies lead concentrate and other lead-bearing raw material entering the smelter. Figure 2 locates purchased crude lead later, at refining. The workbook also records purchased lead separately in that later stage and buys Jiangxi concentrate at the final lead inventory. Confirm which lead-bearing feed the smelting row represents and its mass and grade before selecting a substitute. Preserve the recorded mass.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr1.jpg (Gao et al. Figure 1, furnace feeds and sulfuric acid recovery)", "https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr2.jpg (Figure 2, lead-bearing raw materials and later purchased lead)", "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR2_Pb_CN_South rows 10 and 69–73)", "https://zenodo.org/records/24278693 (CLIC 4621, publication 6822, exchange 1)", "Exact local ecoinvent 3.12 cut-off chemical identity, CAS 53819-72-0."], "links": [{"consumer_id": 4621, "consumer_publication": 6822, "exchange_index": 1, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": null, "runtime_owner": {"code": "rawclic-reviewed-0297", "identity": ["crude pb production and refining, lead", "lead, crude", "CN", "kilogram"], "source_version": "3.10"}, "runtime_code_aliases": ["clic-9e72de2ad9594676acb841dd66eb279c"]}]},
     {"archived_identity": ["market for sulfuric acid", "sulfuric acid", "RoW", "kilogram"], "archived_amount_sign": -1, "archived_amount": -2.72536831621965, "basis": "The workbook declares substitution for recovered sulfuric acid. Gao et al. Figure 1 confirms acid production from the smelter off-gas. The archived credit would contain about 0.891 kg of sulfur per kg of crude lead on the active-acid basis. That exceeds the entire 0.792 kg archived mass of the unresolved first feed row. The source figure does not establish the full sulfur balance or whether the credit uses solution or active mass. Confirm the recovered grade, output denominator and displaced acid before assigning the credit. Keep the separate positive acid purchase.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr1.jpg (Gao et al. Figure 1, furnace feeds and sulfuric acid recovery)", "https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr2.jpg (Figure 2, lead-bearing raw materials and later purchased lead)", "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR2_Pb_CN_South row 18)", "https://zenodo.org/records/24278693 (CLIC 4621, publication 6822, exchange 9)"], "links": [{"consumer_id": 4621, "consumer_publication": 6822, "exchange_index": 9, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Pb_LCIs_BW_Final_v2.xlsx / PR2_Pb_CN_South / row 18.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Pb_LCIs_BW_Final_v2.xlsx / PR2_Pb_CN_South / row 18.", "runtime_owner": {"code": "rawclic-reviewed-0297", "identity": ["crude pb production and refining, lead", "lead, crude", "CN", "kilogram"], "source_version": "3.10"}, "runtime_code_aliases": ["clic-9e72de2ad9594676acb841dd66eb279c"]}]},
     {
@@ -26716,6 +26677,56 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.004606557377049181,
+      "basis": "Table S2 keeps 2.81 tonnes of turbid circulating water separate from 4.00 kg of wastewater for central treatment per 610 kg of billet. Figure S1 shows the 4.24-tonne circulating input returning into the same workshop and routes only the separately reported 4.00 kg to central treatment. Figure S2 confirms an internal return to the steel reservoir. Remove the archived treatment demand for the internal flow only when the separate wastewater demand is present. The paper shows the circulation inside the workshop boundary but supplies no separate conditioning inventory.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2 and Figures S1–S2, separate reservoir return and wastewater treatment)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 88)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 27)",
+        "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/W020121023553859878208.pdf (HJ 2019-2012, separate treatment and recirculation at steel plants)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 27,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 88.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-9a25a6a1b1a14d1d859885e54ddf60b8"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for wastewater, average",
+              "wastewater, average",
+              "RoW",
+              "cubic meter"
+            ],
+            "archived_database": "ecoinvent-3.10-cutoff",
+            "archived_amount": -6.557377049180328e-06,
+            "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 87."
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for liquefied petroleum gas",
