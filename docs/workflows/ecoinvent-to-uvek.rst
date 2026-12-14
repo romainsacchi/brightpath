@@ -18488,6 +18488,27 @@ part of this review.
 `Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_,
 `Liu et al., Figure 1(b) <https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png>`_.
 
+Zhuzhou also reported selling copper slag, mixed copper scrap and
+cobalt-nickel slag to Minmetals Copper in Hunan in a single 2020
+transaction category. The receiving smelter describes recovering
+copper-bearing intermediates from group smelters. This identifies a
+plausible outside recovery route. The disclosure gives a combined
+sales value without separate masses or waste codes, so it cannot tie
+the study's 235.32 tonnes to that route. Hunan's later recycling
+project covers waste from Minmetals' own copper smelter. It cannot
+provide the missing treatment inventory for a shipment from Zhuzhou.
+`Zhuzhou 2020 annual report, related-party sales, p. 175 <https://static.cninfo.com.cn/finalpage/2021-03-17/1209392813.PDF#page=175>`__,
+`Minmetals Copper (Hunan), feedstocks and recovery <https://wkty.minmetals.com.cn/gywm_7337/gsjj/>`__,
+`Hunan environmental authority, 2026 scope of the copper waste recovery project <https://sthjt.hunan.gov.cn/sthjt/xxgk/xzgs/jsxm/hpgs/spyjgk_2/202611/t20261119_34105834.html>`__.
+
+The paired lead-waste inventory (4429) matches the 12,833.73 tonnes
+of solid waste in Table S3. The same table accounts for 16,853.44
+tonnes of secondary zinc oxide returned to the kiln separately.
+The 2020 report lists lead slag and other products sold to Shuikoushan
+without a separate slag quantity. Landfill remains unverified for
+this exchange, and the combined sales entry cannot assign recovery
+to it either.
+
 The EPR pressure-vessel and switchgear inventories name the native nickel
 stock in their published SimaPro exchange metadata. The linked UVEK inventory
 models refined nickel using a historical Class I supply mix. Its grade,
