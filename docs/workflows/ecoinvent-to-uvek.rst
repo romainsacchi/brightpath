@@ -29693,10 +29693,22 @@ The published North American alumina table (4340) groups the 0.120 g
 other industrial waste total and its equal hazardous subtotal under
 solid waste for landfilling. Both entries have 61.94% coverage.
 BrightPath clears the duplicate inert-disposal demand and retains the
-hazardous landfill question. The South American alumina figures have
-different coverage, so their difference cannot establish the split.
+hazardous landfill question. In South American alumina (4329), the
+total covers 40.77% of production and the hazardous figure covers
+46.80%. Their difference cannot establish the split.
 `IAI North and South American product sheets, rows 85 and 96–97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC North American alumina, PR3_Al_NAM rows 19–20 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+The same coverage check leaves the North American anode paste
+(4341) and European ingot casting (4348) pairs open. The total and
+hazardous figures cover 89.03% and 70.45% of North American paste
+production, and 45.99% and 39.45% of European ingot production.
+Subtracting the published averages would mix figures based on
+different amounts of production. A defensible split needs totals
+for the same reporting facilities or another independently
+documented waste breakdown. The exchange masses are preserved.
+`IAI North America and Europe product sheets, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR3 rows 56–57 and PR4 rows 144–145 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
 Three more landfill pairs have matching coverage for the total and
 hazardous subtotal. European anode paste (4346) has a non-hazardous

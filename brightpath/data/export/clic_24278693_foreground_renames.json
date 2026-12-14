@@ -14495,7 +14495,7 @@
       "basis": "The IAI workbook reports other solid industrial waste and then an of-which hazardous quantity. The refinery questionnaire asks separately for the landfill and hazardous subsets of other industrial waste. The archived pair independently demands inert disposal of the full reported waste and hazardous treatment of the subset. Do not add those quantities or infer that the whole is inert. Confirm the overlap and receiving processes together; the survey does not specify incineration.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Refining fields 5.6, 5.6.1 and 5.6.2)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 96 and 97)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, cells E96–F97, alumina total 40.77%, hazardous 46.80%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 46 and 47, publication 6530)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA, paired rows 51 and 52, publication 6536)",
@@ -14605,7 +14605,7 @@
       "basis": "The IAI workbook reports other solid industrial waste and then an of-which hazardous quantity. The refinery questionnaire asks separately for the landfill and hazardous subsets of other industrial waste. The archived pair independently demands inert disposal of the full reported waste and hazardous treatment of the subset. Do not add those quantities or infer that the whole is inert. Confirm the overlap and receiving processes together; the survey does not specify incineration.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Refining fields 5.6, 5.6.1 and 5.6.2)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 96 and 97)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, cells E96–F97, alumina total 40.77%, hazardous 46.80%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 46 and 47, publication 6530)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA, paired rows 51 and 52, publication 6536)",
@@ -14679,17 +14679,18 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This double counts the hazardous mass and assumes an unsupported treatment route. Keep the reported total mass and distinguish the hazardous fraction from the remainder before choosing landfill treatment. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
+      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This can double count hazardous mass and assumes an unsupported treatment route. Compare survey coverage before subtracting the hazardous average from the total. Keep both archived amounts where the figures cover different amounts of production. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Anode Production fields 5.9 and 5.9.1)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 79 and 80, publication 6531)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 144 and 145, publication 6533)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 96 and 97)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, cells G96–H97, anode paste total 89.03%, hazardous 70.45%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, paired rows 56 and 57, publication 6542)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, paired rows 133 and 134, publication 6544)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, paired rows 56 and 57, publication 6547)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, cells K96–L97, ingot casting total 45.99%, hazardous 39.45%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, paired rows 144 and 145, publication 6549)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, paired rows 21 and 22, publication 6560)",
@@ -14883,13 +14884,13 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This double counts the hazardous mass and assumes an unsupported treatment route. Keep the reported total mass and distinguish the hazardous fraction from the remainder before choosing landfill treatment. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
+      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This can double count hazardous mass and assumes an unsupported treatment route. Compare survey coverage before subtracting the hazardous average from the total. Keep both archived amounts where the figures cover different amounts of production. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Anode Production fields 5.9 and 5.9.1)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, rows 96 and 97)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 79 and 80, publication 6531)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, paired rows 144 and 145, publication 6533)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, rows 96 and 97)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, cells G96–H97, anode paste total 89.03%, hazardous 70.45%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, paired rows 56 and 57, publication 6542)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM, paired rows 133 and 134, publication 6544)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 96 and 97)",
@@ -15019,10 +15020,10 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This double counts the hazardous mass and assumes an unsupported treatment route. Keep the reported total mass and distinguish the hazardous fraction from the remainder before choosing landfill treatment. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
+      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This can double count hazardous mass and assumes an unsupported treatment route. Compare survey coverage before subtracting the hazardous average from the total. Keep both archived amounts where the figures cover different amounts of production. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Ingot Casting fields 5.14 and 5.14.1)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 96 and 97)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, cells K96–L97, ingot casting total 45.99%, hazardous 39.45%)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, paired rows 144 and 145, publication 6549)"
       ],
       "links": [
@@ -15057,7 +15058,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This double counts the hazardous mass and assumes an unsupported treatment route. Keep the reported total mass and distinguish the hazardous fraction from the remainder before choosing landfill treatment. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
+      "basis": "The IAI workbook and survey report hazardous waste as a subset of the other landfilled waste. The archived pair independently demands inert disposal of the full total and hazardous treatment of its subset. This can double count hazardous mass and assumes an unsupported treatment route. Compare survey coverage before subtracting the hazardous average from the total. Keep both archived amounts where the figures cover different amounts of production. Do not assume the remainder is inert or replace the hazardous fraction by incineration or underground disposal.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Anode Production fields 5.9 and 5.9.1)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, rows 96 and 97)",
