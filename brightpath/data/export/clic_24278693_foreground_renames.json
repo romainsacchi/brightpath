@@ -20247,7 +20247,7 @@
         "megajoule"
       ],
       "archived_amount_sign": -1,
-      "basis": "The six Rönnskär records have the same numerical heat-to-power ratio as the original smelter outputs, which are both reported in MWh. RAWCLIC explicitly credits heat by substitution, but labels the unchanged heat numbers megajoules and the electricity numbers kilowatt-hours. Multiplying by 3.6 restores the energy ratio, not a verified export quantity. The historical permit distinguishes external district-heat deliveries from internal energy use, and the local 2017–2018 study identifies oil boilers as top-up equipment for the standalone district network. The 2015 local return reports 34.977 GWh of Boliden heat entering the network and 27.040 GWh delivered to customers, distinct from 39.6 GWh of gross co-production in the source study. The 2025 Ecolink extension enables peat savings at the utility and separate oil savings at the smelter. Neither effect identifies the 2015 supplier displaced by the exported heat.",
+      "basis": "The six Rönnskär records have the same numerical heat-to-power ratio as the original smelter outputs, which are both reported in MWh. RAWCLIC credits heat by substitution and labels the unchanged heat numbers megajoules and the electricity numbers kilowatt-hours. Multiplying by 3.6 restores the energy ratio reported by the original study. The 2015 local return reports 34.977 GWh entering the network and 27.040 GWh delivered to customers, distinct from the source study's 39.6 GWh gross co-production. The 2009 and 2017–2018 operating studies identify two heavy-fuel-oil steam boilers as backup for the smelter and the standalone district network. They do not establish the share of annual export that the boilers could replace alongside internal steam duties. The later Ecolink project has a different network boundary. Keep the heat credit open pending a documented replacement supply and quantity on the same basis.",
       "links": [
         {
           "consumer_id": 4505,
@@ -20363,6 +20363,7 @@
         "https://www.boliden.com/news/waste-heat-from-boliden-ronnskar-to-heat-over-5000-more-homes/ (existing local district heat outlet)",
         "https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf (2013 permit, section 4.2.7)",
         "https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1441324 (standalone district network and measured top-up boiler operation in 2017–2018)",
+        "https://www.diva-portal.org/smash/get/diva2%3A550486/FULLTEXT01.pdf#page=19 (sections 2.3.5–2.5, grade 5 fuel oil, steam capacities, and heat network duties)",
         "https://zenodo.org/records/15075067 (six Rönnskär workbooks, row 57 specifies substitution and rows 115–116 preserve the unconverted ratio)",
         "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär metal output sheets)",
         "https://www.energiforetagen.se/statistik/fjarrvarmestatistik/miljovardering-av-fjarrvarme/miljovarden-fran-tidigare-ar/ (2015 local heat balance for Ursviken–Skelleftehamn)",

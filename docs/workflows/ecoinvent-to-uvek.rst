@@ -24997,6 +24997,28 @@ copper if the gross heat ratio is kept. At that quantity, the UVEK
 pellet and delivered oil sensitivities would give climate credits
 of about 2.7 and 35 g CO₂-equivalent respectively. This comparison
 is for the heat exchange alone and does not select a supplier.
+
+The smelter's 2009 operating study identifies two backup steam
+boilers burning grade 5 heavy fuel oil. It gives capacities of
+20 and 60 tonnes of steam per hour. Steam supplies industrial
+processes and heat exchangers for district heat. A contemporary
+district heating survey identifies Boliden as the only supplier
+to the standalone network. Together these sources support heavy
+fuel oil for a short-run backup scenario with the existing
+equipment. They leave the share of annual export the boilers
+could replace alongside their other steam duties uncertain.
+
+The native European heavy-fuel-oil furnace supplies useful heat
+at the plant gate. It gives about 0.102 kg CO₂-equivalent per MJ
+in a read-only EF 3.1 check. Applied to the 0.279 MJ at network
+intake per kilogram of copper, this gives a conditional credit
+of 28.6 g CO₂-equivalent. The scenario assumes that the full
+network intake displaces useful heat from heavy fuel oil at the
+same delivery point. The native inventory uses a 1 MW furnace.
+Actual steam dispatch, boiler scale and performance still need
+review before that scenario can be used as a mapping.
+`Johansson, Rönnskär operating study, sections 2.3.5–2.5 <https://www.diva-portal.org/smash/get/diva2%3A550486/FULLTEXT01.pdf#page=19>`_,
+`Swedish district-heating survey, historic residual heat supply <https://www.energiforetagen.se/globalassets/medlemsportalen-oppet/tpa-dokument-varmemarknad-fjarrvarme-sakomraden/ekonomiska-konsekvenser-av-tpa-utredningens-forslag.pdf#page=69>`_,
 `Sanjuan-Delmás et al., smelter allocation, SM-C rows 25–27 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `RAWCLIC workbooks, rows 57 and 114–115 <https://zenodo.org/records/15075067>`_,
 `Boliden liquid sulphur dioxide specification <https://www.boliden.com/globalassets/operations/products/sulphuric-acid/sulphur-product-sheet-2018.pdf#page=2>`_,
