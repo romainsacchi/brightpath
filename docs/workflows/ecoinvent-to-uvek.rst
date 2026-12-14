@@ -37627,6 +37627,31 @@ and keep this link open.
 `FOEN waste tools, Central Repository 2023, waste input cells CD20, CD33, CD66 and row 151 <https://www.doka.ch/WasteTools2023.zip>`_,
 `FOEN residual landfill model, sections 4.1.1 and 4.4 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`_.
 
+Table 42 in the 2021 report prints 0.00039769 kg of arsenic
+to river water per kilogram of waste, which matches UVEK:2025.
+The 2023 Swiss scenario gives a different release profile. Applying
+its published transfer equations to the same dust composition and
+Swiss residual-landfill climate gives 3.30 mg of arsenic to surface
+water in the first 100 years and a further 392 mg to long-term
+groundwater over the rest of the 60,000-year model horizon, per
+kilogram of waste as received. The workbook's South African test
+climate gives 1.20 mg and 332 mg, respectively. That test climate
+is a sensitivity case and does not identify the Mapochs disposal
+site or its operating conditions.
+
+Changing only the two arsenic releases to the 2023 Swiss scenario
+reduces the treatment-only EF 3.1 non-carcinogenic toxicity score
+by about 99%. The local method applies a surface-water factor and
+has no factor for the long-term groundwater exchange. The model
+still releases most of the arsenic over its full horizon.
+This screen isolates the effect of the receiving compartment.
+A replacement needs the complete landfill inventory on one
+consistent basis, including other metals, moisture, conditioning
+and collection where applicable.
+`FOEN steel inventory, printed Table 42 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79>`_,
+`FOEN waste tools, site climates, dust composition and residual landfill transfer fractions <https://www.doka.ch/WasteTools2023.zip>`_,
+`FOEN residual landfill modelling and interpretation, sections 4 and 10 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
