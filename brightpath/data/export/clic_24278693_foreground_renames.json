@@ -17884,11 +17884,13 @@
           "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
-      "basis": "The workbook assigns 87.4 kg of granular activated carbon per tonne to its crude-steel step and gives no end use. The Nagarnar design uses activated carbon filtration in its coke-oven by-product water treatment. At the documented flow and steel capacity, assigning the workbook purchase to such a filter would imply about 299 kg of carbon per cubic metre of water. This is about 190 times the highest usage rate in a separate EPA groundwater treatment case series. The comparison tests the scale of the filtration hypothesis. The two plants and wastewater conditions differ. Confirm the material, stage and quantity basis in the source steel inventory before using the existing filtration supplier or substituting another carbon product.",
+      "basis": "The workbook assigns 87.4 kg of granular activated carbon per tonne to its crude-steel step and gives no end use. The Nagarnar design uses activated carbon filtration in its coke-oven by-product water treatment. At the documented flow and steel capacity, assigning the workbook purchase to such a filter would imply about 299 kg of carbon per cubic metre of water. This is about 190 times the highest usage rate in a separate EPA groundwater treatment case series. The comparison tests the scale of the filtration hypothesis. The two plants and wastewater conditions differ. At the Nagoya sinter plant, the published regenerative flue-gas treatment uses 150 kg of activated carbon per hour for 12000 tonnes per day of sinter capacity, equivalent to about 0.30 kg per tonne of sinter at full capacity. That rate also gives little support for an adsorbent purchase of this scale. SAIL reports 38–127 kg of injected coal dust per tonne of hot metal, but the file carries a separate pig iron supply and does not identify the carbon as furnace feed. Confirm the material, stage and quantity basis in the source steel inventory before using the existing filtration supplier or substituting another carbon product.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR7_CrudeSteel_IN, rows 1–17 and 26–36)",
         "https://environmentclearance.nic.in/writereaddata/modification/Amendment/Attach_file/18052018OR3MW29ZAnnexureEnvAppraisalReport.pdf (sections 2.1 and 2.10.2)",
         "https://semspub.epa.gov/work/09/88129430.pdf (Table 3 and analytical discussion, printed p. F-10)",
+        "https://prtr-es.miteco.gob.es/Data/images/IronandSteelBREFDEI.pdf#page=184 (Nagoya operating data for regenerative gas treatment)",
+        "https://saiindia.gov.in/webroot/uploads/download_audit_report/2025/Report-No.-38-of-2025_English-06944ecdf2526e1.52430491.pdf#page=38 (SAIL coke and injected coal use)",
         "https://zenodo.org/records/24278693 (published record 4602)"
       ]
     },

@@ -12070,6 +12070,28 @@ for a foreground review before selecting a UVEK supplier.
 `Nagarnar integrated steel plant assessment, sections 2.1 and 2.10.2 <https://environmentclearance.nic.in/writereaddata/modification/Amendment/Attach_file/18052018OR3MW29ZAnnexureEnvAppraisalReport.pdf>`_,
 `U.S. EPA groundwater filtration, Table 3 and p. F-10 <https://semspub.epa.gov/work/09/88129430.pdf#page=9>`_.
 
+Flue-gas treatment provides a second check. The European industry
+reference reports 150 kg per hour of activated carbon for
+regenerative treatment at Nippon Steel's Nagoya sinter plant,
+which has a capacity of 12,000 tonnes of sinter per day. At full
+capacity and with continuous operation, that gives about 0.30 kg
+of fresh carbon per tonne of sinter. Matching the archived
+87.4 kg per tonne of steel at that rate would require about 291
+tonnes of sinter per tonne of steel. This scale check gives little
+support for applying the existing adsorbent mapping.
+
+The Indian public audit reports 38–127 kg of coal dust injected
+per tonne of hot metal at SAIL plants. The number in the archive
+is of the same order of magnitude. Coal dust serves a different
+function and is measured on a hot-metal basis. The workbook puts
+the pig iron supply in a separate downstream activity. Reassigning
+the carbon to blast-furnace coal could duplicate the burden of
+that supply. The exact exchange remains open pending identification
+of the carbon and the operation that consumes it.
+`European iron and steel reference, section 3.3.2.7.3, Nagoya operating data <https://prtr-es.miteco.gob.es/Data/images/IronandSteelBREFDEI.pdf#page=184>`__,
+`Comptroller and Auditor General of India, SAIL coal and coke audit, report 38 of 2025 <https://saiindia.gov.in/webroot/uploads/download_audit_report/2025/Report-No.-38-of-2025_English-06944ecdf2526e1.52430491.pdf#page=38>`__ and
+`RAWCLIC iron workbook, PR7_CrudeSteel_IN, rows 13 and 26–36 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__.
+
 The LFP and NMC811 lifetime system variants reuse the cable and
 control-unit electronics approvals. Their original component table
 specifies the same purchases. The conversion preserves each variant's
