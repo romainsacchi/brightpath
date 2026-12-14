@@ -35113,6 +35113,20 @@ dry material by the time it reaches disposal.
 `Highveld 2005 annual report, water management, printed p. 36 <https://www.sec.gov/Archives/edgar/vprr/0601/06012449.pdf#page=127>`_,
 `Highveld 2013 annual report, steelworks waste table, printed p. 79 <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
 
+South Africa's 2015 inspection found that Highveld's on-site disposal
+sites and process-water dams were unlined. The finding supports screening
+soil and groundwater exposure for an on-site scenario. It does not
+identify the destination or release rates for the archived dust. At an
+Ohio landfill receiving predominantly stabilized electric furnace dust
+and sludge, the US EPA reported elevated arsenic, cadmium and zinc in
+collected leachate. Those measurements point to metals that a replacement
+should cover. They cannot be transferred as releases to the environment
+per kilogram of Highveld dust. For the separate Mapochs unalloyed EAF
+dust, use a treatment model that also accounts for arsenic in leachate
+and follows the water through collection, treatment or seepage.
+`South African environmental compliance report, Highveld inspection, printed p. 53 <https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65>`_,
+`US EPA, field observations at the Envirosafe landfill, printed p. 37945 <https://www.govinfo.gov/content/pkg/FR-2000-06-19/pdf/00-15392.pdf#page=14>`_.
+
 An independent South African steelworks study of samples collected in
 2012 reports different leaching classifications for ironmaking and
 steelmaking slimes. It does not identify a sample corresponding to
