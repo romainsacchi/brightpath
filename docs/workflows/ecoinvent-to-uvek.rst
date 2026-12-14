@@ -20306,6 +20306,41 @@ The electricity drawn by the equipment and the energy for spinning
 and firing still need to be linked to finished fibre output.
 `Hunan Department of Ecology and Environment, Zerui fibre curing assessment, section 1.1.4 and Tables 1-1 and 1-2 <https://sthjt.hunan.gov.cn/xxgk/xzgs/fsxm/hfshp/slqkgk_2/202411/33490403/files/202f9cc1c1fc48e98ff02af983fec5b4.pdf#page=7>`_.
 
+Torch Electron gives a commercial-scale benchmark for the precursor.
+Its 2024 and 2025 annual reports list 13.47 and 35.07 tonnes of ceramic
+precursor production. Its 2025 environmental report gives heat and
+natural gas separately for Liya Chemical, the precursor producer.
+Dividing these site totals by the reported precursor production gives
+about 1,143 and 505 MJ of heat and 2.88 and 1.76 standard cubic metres
+of natural gas per kilogram in 2024 and 2025, respectively. These are
+site-level ratios across the reported precursor products. The reports
+do not assign them to fibre-grade solid polymer. Electricity is
+reported for a group of sites. The 200-tonne capacity in the energy
+management certificate is a different denominator from actual output.
+
+The 2024 annual report gives 6,577 tonnes of wastewater sent to the
+industrial park treatment plant after on-site pretreatment, with
+about 1.26 tonnes of chemical oxygen demand in that stream. These
+are about 488 kg of sewer-bound wastewater and 94 g of chemical oxygen
+demand per kilogram on the same 2024 production basis. They describe
+the load sent for further treatment. A candidate would need to
+account for that treatment and its releases downstream.
+
+The reported Hunan material balance, available through a secondary
+source, gives three kilograms of polymer per kilogram of second-generation
+fibre. Applying that estimate to the 40% fibre scenario and the 80.7%
+ceramic-composite share would require about 0.97 kg of precursor per
+kilogram of the combined CLIC purchase. The two Liya heat ratios would
+then give about 489–1,106 MJ for that precursor alone, before fibre
+production or lamination. This is a sensitivity across different
+producers and grades. An approved helper still needs a grade-specific
+precursor balance, fibre-line energy and residues, and the
+stock-to-component boundary.
+`Torch Electron 2024 annual report, production and environmental disclosures <https://static.cninfo.com.cn/finalpage/2025-03-22/1222869828.PDF>`_,
+`Torch Electron 2025 annual report, production table <https://static.cninfo.com.cn/finalpage/2026-03-31/1225055912.PDF#page=21>`_,
+`Torch Electron 2025 environmental report, subsidiary energy figures <https://stockmc.xueqiu.com/202603/603678_20260331_33NI.pdf#page=51>`_,
+`AVIC Securities, quoted precursor-to-fibre ratio, p. 29 <https://pdf.dfcfw.com/pdf/H3_AP202501221642443149_1.pdf#page=29>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
