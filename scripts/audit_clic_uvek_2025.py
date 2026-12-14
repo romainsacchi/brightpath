@@ -279,6 +279,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-high-purity-ground-limestone-delivered-cn": "32d3bd062ead53b4b5b7187464ed16508f7c6d6efed88738045f3d3d08ae408c",
     "clic-spodumene-concentration-reagent-mix": "d98a6db70a3a16753335e189d8dbc2f83b839309e156fdac620b0efcb2e9b992",
     "clic-ronnskar-metallic-iron-powder": "464e398ff53d4a9e3f0758d57baeac44e7d7f9aa11c926c952bfb1597ecfaead",
+    "clic-ronnskar-litharge-flux": "7e134c69adabab7e03e30d80269fd208ee885e676c591a77703965b13c755612",
     "clic-ronnskar-pyrite-concentrate": "512eb10db306e8a67ef7bb7e427803a216739ba6b68434cff03050d78cfd374a",
     "landfarming-drilling-waste-doka": "56daad09367e5980a6ee7fb3195ec4ae9df79e7acb414ad85c987ec92366a291",
     "landfarming-pure-wood-ash-doka": "6143bedfc47e6fab3a60eb2360073fdb81c3c7ba5e2c46be58498a0080f79dd7",

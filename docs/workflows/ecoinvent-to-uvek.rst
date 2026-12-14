@@ -25159,47 +25159,29 @@ of emissions at the mine.
 `Tolppi, pyrite flotation, Appendix 13 <https://www.theseus.fi/bitstream/10024/87137/1/R.%2BTolppi_9.2.2015.Rikastus%2Bja%2Bvesien%2Bkasittely.pdf#page=166>`_,
 `Eurofins, 2017 water monitoring, Table 4-2 <https://www.neova-group.com/wp-content/uploads/2018/08/5538-Pyhajoki_kuormitus_2017_FINAL2Bliitteet.pdf#page=45>`_.
 
-The lead oxide flux row remains unresolved. The European industry
-reference provides an independent litharge production model from metallic
-lead, with fuel, electricity, filtered lead to air and treated lead to
-water. A screening estimate using native UVEK suppliers and the public
-ranges gives about 0.97–1.12 kg CO₂-equivalent per kilogram of oxide.
-At the archived copper dose, the estimate is at most 2.7% of the
-positive Swedish electricity input score in any of the 16 EF v3.1
-indicators, and below 0.28% for non-cancer human toxicity. This is a
-scale check, not a complete LCA. The estimate accounts for the lead
-leaving production in solid residues in the metal balance, but not
-residue treatment or recovery.
+The six Rönnskär lead oxide flux exchanges use one medium-confidence
+helper for commercial lead monoxide. The original workbook lists the
+lead oxide under primary copper, equivalent to about 1.32 tonnes per
+year before allocation. Its German lead-metal proxy and the positive
+archived purchases establish the modelled supply boundary. The actual
+supplier, grade and whether the smelter produced the oxide internally
+remain unknown. All six archived amounts are preserved.
 
-The 3806 CLIC power-module model is an ideal PbO production reference.
-Its source is a product material declaration, not measured production
-data. It assumes utilities and does not account for direct lead
-releases, so its successful conversion does not qualify it for the
-smelter. The historical Rönnskär permit allowed on-site lead oxide
-production and a precious-metal refining flowsheet can generate
-litharge as an internal stream. The permit is not proof that this
-particular flux was produced on-site. The original study lists lead
-oxide flux separately, but does not establish commercial litharge
-grade, mass purity, or whether the material was purchased or recovered
-on-site. Do not introduce external production into all six allocations
-until that boundary is established.
-
-The original workbook describes the flux as a primary-copper input and
-uses a German lead-metal proxy in its GaBi model. The ecoinvent model
-uses a generic inorganic chemical. Neither model identifies the original
-supply route. A same-site industrial trial confirms that the slag-fuming
-plant collects a mixed zinc and lead oxide. The trial does not trace
-that material to the flux input. All six RAWCLIC allocations give the
-flux-to-iron-sulfate ratio as 0.004132 kg/kg, while the source workbook
-lists these inputs under different allocation headings. These matches
-identify the archived rows. They leave the oxide supply boundary open
-and give no basis to rescale the recorded masses.
+The helper models a dry electric oxidation and finishing route.
+One kilogram of oxide uses about 0.9283 kg of refined lead, including
+filtered stack losses, and 0.376 kWh of electricity. The European
+industry reference supplies the energy and stack emission factors.
+A documented dry plant reuses collected dust and needs no solid
+waste disposal or process water treatment. Its low indirect cooling
+water use is represented as 6.5 mL per kilogram, with no water
+return credited. The helper omits unquantified packaging, equipment
+and delivery to the smelter. Approval applies only to the six flux
+rows. It does not apply to the separate mixed zinc and lead oxide
+stream reported at the smelter or other generic inorganic purchases.
 `Sanjuan-Delmás et al., SM-B row 65 <https://doi.org/10.1007/s11367-021-02018-5>`_,
-`Lotfian et al., industrial trial, section 2.2.1 and Figure 4 <https://doi.org/10.3390/app9204224>`_,
 `EU chemical sector reference, sections 7.6.3.1–7.6.3.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf#page=459>`_,
-`CLIC 3806, lead oxide production for power modules <https://clic.psi.ch/datasets/lead-oxide-production-for-power-modules/>`_,
-`Rönnskär permit history, section 2.1.3 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=73>`_,
-`EU non-ferrous metals reference, precious-metal refining flow <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=785>`_.
+`US EPA, Plant 341, pages 130–134 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000LVYW.TXT>`_,
+`Lotfian et al., industrial trial, section 2.2.1 and Figure 4 <https://doi.org/10.3390/app9204224>`_.
 
 The six Rönnskär inventories identify metallic copper powder as a
 cementation reagent. Hangzhou Haoteng's plant report confirms that

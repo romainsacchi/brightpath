@@ -21310,13 +21310,18 @@ def test_rawclic_matte_refined_base_oil_stays_separate_from_lubricant():
     [
         "clic-ronnskar-polyaluminium-chloride-solution",
         "clic-ronnskar-metallic-iron-powder",
+        "clic-ronnskar-litharge-flux",
         "clic-ronnskar-pyrite-concentrate",
     ],
 )
 def test_ronnskar_helpers_preserve_six_exact_purchases(recipe_id):
     rule_id = "bp-1d21220403ae07ee"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    approvals = [a for a in uvek_quality.reviewed_recipe_alternatives(decision) if a["recipe_id"] == recipe_id]
+    approvals = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decision)
+        if a["recipe_id"] == recipe_id and a["foregrounds"][0]["identity"][2] == "SE"
+    ]
     assert len(approvals) == 6
     recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
     fields = ("name", "reference product", "location", "unit")
@@ -21335,6 +21340,12 @@ def test_ronnskar_helpers_preserve_six_exact_purchases(recipe_id):
         assert inputs["Hard coal coke, at plant"]["amount"] == pytest.approx(0.5 * 28.2)
         assert inputs["Process-specific burdens, residual material landfill"]["amount"] > 0
         assert any(item.get("categories") == ["water", "ocean"] for item in recipe["inputs"])
+    elif recipe_id == "clic-ronnskar-litharge-flux":
+        inputs = {item["name"]: item for item in recipe["inputs"]}
+        lead = inputs["Lead, at regional storage"]["amount"]
+        assert lead - inputs["Lead II"]["amount"] == pytest.approx(207.2 / 223.199)
+        assert inputs["Electricity, medium voltage, at grid"]["amount"] == pytest.approx(0.405 * lead)
+        assert inputs["Tap water, at user"]["amount"] == pytest.approx(0.0065)
     else:
         inputs = {item["name"]: item for item in recipe["inputs"]}
         allocation = (16 / 143) / 692_124_000

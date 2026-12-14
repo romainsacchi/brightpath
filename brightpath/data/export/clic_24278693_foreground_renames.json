@@ -15915,132 +15915,6 @@
     },
     {
       "archived_identity": [
-        "market for chemical, inorganic",
-        "chemical, inorganic",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The original Rönnskär smelter inventory identifies lead oxide flux as a primary-copper input. Its GaBi model uses German lead metal and its ecoinvent model uses a generic chemical. Neither proxy establishes the oxide grade or supply route. An industrial trial at the same smelter documents recovery of mixed zinc and lead oxides from slag, but does not trace the flux to that stream. The RAWCLIC amounts follow a common allocation pattern across all six products. Keep the published amounts and confirm whether the flux was purchased or recovered onsite before selecting an oxide supplier.",
-      "links": [
-        {
-          "consumer_id": 4505,
-          "consumer_publication": 6706,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-ee44fcd5fc2047e8ae2b35007d079a2d"],
-          "archived_amount": 8.957660209669738e-06,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0181",
-            "identity": [
-              "copper cathode production and refining, pyrometallurgical",
-              "copper, cathode",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4632,
-          "consumer_publication": 6833,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-421f177bc1104e53961d6cbce49ac0f0"],
-          "archived_amount": 2.687441900358394e-06,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0308",
-            "identity": [
-              "lead production and refining, pyrometallurgical",
-              "lead, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4923,
-          "consumer_publication": 7124,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-feb0cfd8329a43b8b027e6cf499b93b6"],
-          "archived_amount": 3.502327818428978e-05,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0599",
-            "identity": [
-              "selenium production and refining, pyrometallurgical",
-              "selenium, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4944,
-          "consumer_publication": 7145,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-22928b9fd6a64d49ba76576d37bc98ac"],
-          "archived_amount": 0.0008757513380210822,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0620",
-            "identity": [
-              "silver production and refining, pyrometallurgical",
-              "silver, refined",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4959,
-          "consumer_publication": 7160,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-92fa96430eb9402fac3311c7ceba61b5"],
-          "archived_amount": 2.527200534458648e-05,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0635",
-            "identity": [
-              "copper telluride production and refining, pyrometallurgical",
-              "copper telluride",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 5032,
-          "consumer_publication": 7233,
-          "exchange_index": 20,
-          "runtime_code_aliases": ["clic-5447c0ea76ce4780be1d30d9bab51ed2"],
-          "archived_amount": 3.459851670035829e-06,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0708",
-            "identity": [
-              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
-              "zinc clinker",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 65)",
-        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, rows 80 and 85)",
-        "https://doi.org/10.3390/app9204224 (same-site industrial trial, section 2.2.1 and Figure 4, recovery of mixed zinc and lead oxides)",
-        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
@@ -21614,6 +21488,149 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original study identifies lead oxide flux and represents its external material burden with German lead metal. Represent the six modelled positive purchases by commercial lead monoxide from a European electric oxidation and finishing route, preserving the published doses. The model assumes oxide-grade PbO and dry recovery of captured production dust. The actual grade, supplier and whether the smelter made the flux internally are unknown. The helper approximates the published external-purchase boundary, excludes delivery to the smelter, and applies only to the six verified flux rows.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ],
+          "archived_amount": 8.957660209669738e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ],
+          "archived_amount": 2.687441900358394e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ],
+          "archived_amount": 3.502327818428978e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ],
+          "archived_amount": 0.0008757513380210822,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ],
+          "archived_amount": 2.527200534458648e-05,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 20,
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ],
+          "archived_amount": 3.459851670035829e-06,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 65)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, rows 80 and 85)",
+        "https://doi.org/10.3390/app9204224 (same-site industrial trial, section 2.2.1 and Figure 4, recovery of mixed zinc and lead oxides)",
+        "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)",
+        "https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 65, oxide flux with a metal proxy)",
+        "https://zenodo.org/records/24278693 (six exact archived CLIC flux exchanges)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf#page=459 (sections 7.6.3.1–7.6.3.2, oxidation, whole-plant electric energy and filtered air releases)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000LVYW.TXT (pages 130–134, Plant 341: indirect cooling, dry dust reuse and no solid waste requiring disposal)",
+        "https://doi.org/10.3390/app9204224 (section 2.2.1, separate mixed zinc and lead oxides at Rönnskär)"
+      ]
+    },
     {
       "archived_identity": [
         "treatment of metal scrap, mixed, for recycling, unsorted, sorting",
