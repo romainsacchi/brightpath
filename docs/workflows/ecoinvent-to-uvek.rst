@@ -30138,6 +30138,27 @@ with cement and the helper takes no substitution credit.
 `Barcarena to Arcos road distance <https://br.distanciaskm.com/barcarena-arcos/>`_ and
 `IAI 2019 inventory report, transport boundary <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
 
+The European electrolysis inventory (4347) sends 1.042 g of
+refractory pot lining per kilogram of liquid aluminium to external
+recycling. French industrial accounts document cement use for
+separately collected refractory lining. Dunkerque's 2020 register
+records about 850 tonnes of combined bath and refractory material
+sent to a cement company for material recycling. That combined
+entry gives no mass or route for the refractory cut alone. The
+operator's later report also describes tests for a separate
+refractory recycling stream. The medium-confidence helper uses a
+French cement raw-feed route as a regional proxy. It assumes
+4 Wh of French electricity per kilogram for preparation and a
+100 km road haul. The receiver, preparation details and dust
+releases are unknown. Clinker production stays with the cement
+system and the helper takes no substitution credit. Carbon lining
+recycling, mixed lining landfill and the separate refractory waste
+that excludes spent pot lining retain their own treatment decisions.
+`Personnet, industrial use of second-cut lining as cement raw feed <https://eurekamag.com/research/113/210/113210642.php>`_,
+`Auzat site history, separate refractory disposal routes, p. 13 <https://stm.cairn.info/article/CHA_055_0104/pdf?lang=fr#page=13>`_,
+`Dunkerque 2020 waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_ and
+`Dunkerque 2023 sustainability report, p. 46 <https://www.aluminiumdunkerque.fr/wp-content/uploads/2024/10/RDD_AD23_V2-1.pdf#page=24>`_.
+
 The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
 use one electrolysis filter-dust market for distinct casting waste
 streams. The survey assigns three exact exchanges to external
