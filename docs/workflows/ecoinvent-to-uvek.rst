@@ -42041,6 +42041,21 @@ is the sole observed blocker in both aircraft fuel-cell records
 well as the production and treatment inputs on the same output basis.
 `US EPA, Daikin 2023 Subpart L filing, TFE Manufacturing <https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005062>`_.
 
+Daikin's separate toxic-release filings quantify the monomer itself.
+The Decatur site reported 21.86 tonnes of tetrafluoroethylene to air
+in 2023 and 21.64 tonnes in 2024. Both years list 17.72 tonnes of
+fugitive releases. The remaining 4.14 and 3.92 tonnes are stack
+releases. The 2024 filing gives a production ratio of 1.38 over
+2023. The reporting rules allow the ratio to refer to intermediate
+or final products, and the public table gives no absolute output.
+These figures establish a separate air flow that a monomer helper
+would need to account for. The UVEK 2025 reference catalog has no
+identified air flow for tetrafluoroethylene (CAS 116-14-3). The
+similarly named tetrafluoroethane is a different compound.
+`US EPA TRI, Alabama Form R basic data, Daikin site 35601DKNMRSTATE, 2023 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2023_AL/csv>`_,
+`2024 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_,
+`US EPA, Form R reporting instructions, section 8.9 <https://www.epa.gov/system/files/documents/2026-04/ry_2025_rfi_final_3.24.26.pdf#page=110>`_.
+
 The later Huaxia Shenzhou operating assessment distinguishes the
 commissioned 8,000-tonne monomer line from the proposed expansion.
 At nameplate output, its 2023 waste records give 44 g of distillation
