@@ -20505,7 +20505,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "BAT4EVER rows 213 and 214 combine Li et al. Tables S9 and S10. They assign 6.25 kg of silica flour to making 5 kg of silicon powder before nanowire synthesis. At the 80% silica content stated after Table S9, that feed contains at most 2.34 kg of elemental silicon. Producing the stated 5 kg of 99.99% powder requires at least 13.37 kg of that feed before process losses. The study's cited process reference describes carbon reductants, collection of furnace fume and a separate chemical purification step. The archived silica proxy and its associated electricity represent an incomplete powder supply. Keep this link open pending a grade-matched powder inventory that can replace both terms while retaining the separate nanowire synthesis electricity.",
+      "basis": "BAT4EVER rows 213 and 214 combine Li et al. Tables S9 and S10. They assign 6.25 kg of silica flour to making 5 kg of silicon powder before nanowire synthesis. At the 80% silica content stated after Table S9, that feed contains at most 2.34 kg of elemental silicon. Producing the stated 5 kg of 99.99% powder requires at least 13.37 kg of that feed before process losses. The study's cited process reference describes carbon reductants, collection of furnace fume and a separate chemical purification step. The archived silica proxy and its associated electricity represent an incomplete powder supply. A silicon-lined ball-milling example reaches about 50 ppm of metal impurities and a 35 micrometre median, with a 100 micrometre screen. The pilot does not give a yield at the required 44 micrometre screen cut. Kaihua reports about 0.44 g of unsized dust per kg from classification and bagging at 325 mesh for industrial-grade powder. This does not cover the milling releases for the high-purity route. Keep this link open pending a grade-matched powder inventory that can replace both terms while retaining the separate nanowire synthesis electricity.",
       "links": [
         {
           "consumer_id": 3914,
@@ -20530,6 +20530,8 @@
         "https://zenodo.org/records/12724732 (BAT4EVER, 3.Anode materials, A213–A214)",
         "https://doi.org/10.1021/es4037786.s002 (Li et al., Tables S9 and S10 and stated 80% silica feed)",
         "https://www.saimm.co.za/Conferences/Pyro2011/083-Xakalashe.pdf#page=5 (Li et al.'s cited silicon process reference, furnace boundary in Figure 3)",
+        "https://patents.google.com/patent/JP7299579B2/en (high-purity ball-milling example, screen, median particle size and Table 1 impurities)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=47 (Kaihua Tables 2.3-4 and 2.3-6, industrial classification and high-purity feed preparation)",
         "https://zenodo.org/records/24278693 (CLIC record 3914)"
       ]
     },

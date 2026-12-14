@@ -1356,6 +1356,41 @@ establish the laboratory powder's actual upstream route. Neither
 candidate is approved for this foreground.
 `Flury and Frischknecht, hydropower inventories, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
 
+A Japanese ball-milling example processes 100 kg of purified silicon
+with silicon milling media in a 600 L mill for one hour. The 100 µm
+screen gives a powder with a median diameter of 35 µm and about 50 ppm
+of metal impurities. This supports the required purity and milling
+technology. The median does not establish how much powder passes the
+44 µm screen. Dry screening at that size is established, and a current
+commercial specification confirms crystalline powder finer than 325
+mesh at 99.999% on a metals basis. The supplier does not publish its
+milling yield or direct releases.
+
+An 11 kW mill with a comparable volume gives a nominal 0.11 kWh/kg for
+one pass. Doubling that allowance changes the screened climate result
+by about 0.18 kg CO₂-equivalent at the 5 kg powder dose. The same European
+UVEK screen gives about 100 kg CO₂-equivalent with fluidised-bed silicon
+and 149 kg with modified Siemens silicon. This uses a 1.016 kg/kg feed
+allowance as a sensitivity from Kaihua's finer line. It excludes
+direct air releases, losses specific to the 44 µm screen, and
+downstream nanowire production. The original study describes fluid-bed
+processing, distillation and chemical vapour deposition, without a
+verified production site or a separate milling electricity figure.
+
+Kaihua also gives a closer size comparison. Its industrial silicon
+classification and bagging line releases about 0.44 g of unspecified
+dust per kg of 325-mesh powder. This covers classification and bagging
+for the industrial grade. Combining that rate with the site's
+high-purity feed preparation and treating all known dust as PM₂.₅
+more than doubles the powder's particulate matter score in both
+European scenarios. This is a sensitivity to the size of the emitted
+dust. The central milling stage and its release profile remain open.
+`Japanese patent JP7299579B2, ball-milling example and Table 1 <https://patents.google.com/patent/JP7299579B2/en>`_,
+`US EPA, 44 µm dry screening, section 11.7.2 <https://www.epa.gov/system/files/documents/2025-06/c11s07_2025_final.pdf#page=3>`_,
+`Thermo Fisher, powder grade 035662 <https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?countryCode=kr&erp_type=KR_E1_LCD&rootSku=035662&sku=035662.18>`_,
+`Labmateryal, WQMG-600 rated power <https://www.labmateryal.com/light-type-roller-ball-mill--wqmg-series--50-600-l--en-lm-rbm-wqmg>`_,
+`Kaihua assessment, classification, packing and feed-preparation Tables 2.3-4 and 2.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=47>`_.
+
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
 and the BAT4EVER workbook carries the same mass into its supplier for
