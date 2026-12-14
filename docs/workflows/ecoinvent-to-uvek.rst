@@ -24856,6 +24856,22 @@ and published moisture range cannot by themselves account for the
 difference. The archived row may have a unit or scope issue, so keep
 its amount open for confirmation.
 
+Using the exact allocation factor gives 967 as the annual source
+number behind the sludge row. The same calculation gives 499 for
+demolition waste, 1,484 for metal scrap and 674 for wood waste.
+Taken literally as kilograms, all 13 waste rows together imply
+only 4.17 tonnes for the year. The Swedish EPA register reports
+2,065 tonnes of non-hazardous waste and 230 tonnes of hazardous
+waste sent for domestic recovery by the smelter in that year.
+The two sources cover different waste streams and destinations.
+The comparison supports checking for a shared tonne-to-kilogram
+error in the original waste table. It does not establish a
+correction factor or the wet or dry mass of the sludge. In particular,
+the earlier ecotoxicity bound of 0.79% would rise to 790% under a
+thousandfold increase in the sludge quantity. Keep the sludge links
+open and flag the other waste quantities for source confirmation.
+`Swedish EPA pollutant release and transfer register, Rönnskärsverken, 2015 waste transfers <https://utslappisiffror.naturvardsverket.se/sv/Sok/Anlaggningssida/?pid=4505>`_.
+
 The archive uses the same ecoinvent 3.10 sludge supplier in eight
 records. Row 109 of the published workbooks traces the exchange in CLIC records
 4505, 4632, 4923, 4944, 4959 and 5032 to the Rönnskär lime
