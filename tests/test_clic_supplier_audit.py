@@ -5490,7 +5490,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             4970,
             7171,
             [21, 27],
-            ["surplus is stored and returned to the same plant", "24.6 litres per kilogram of pigment"],
+            ["buyer in case of surplus", "24.6 litres per kilogram of pigment"],
         ),
         (
             4978,
@@ -5516,11 +5516,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4537,
             6738,
-            [5, 9, 10, 14],
+            [5, 10, 14],
             [
                 "organic load carried by domestic wastewater",
-                "wastewater-treatment coagulant",
-                "91% of site consumption",
+                "Boron refinery data for 2016–2018",
                 "98.7% water content",
             ],
         ),

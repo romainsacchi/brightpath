@@ -25082,6 +25082,42 @@ exchange open pending a defensible model for refining and delivery.
 `Eti Maden, Etibor-48 applications in nonferrous metallurgy <https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2>`_,
 `KFN, dry ground calcium carbonate technical data <https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf>`_.
 
+California is a second plausible supply route. The United States supplied
+about 46% of Colombia's hydrated borax imports by mass in 2016. The
+Boron refinery makes both pentahydrate and decahydrate from dissolved
+ore. Using 2016–2018 emissions, production and power records gives a
+site-level check of about 0.28–0.29 kg CO₂-equivalent per kg of
+pentahydrate, or 0.22 kg per kg of decahydrate. The calculation assigns
+the site-wide emissions by boric oxide content and removes the estimated
+combustion CO₂ of electricity sold to the grid using EIA's split between
+fuel for electricity and fuel for heat. These figures cover direct site
+emissions. A supply model also needs upstream inputs and delivery.
+`Rio Tinto, Boron ore reserves and refinery routes <https://www.sec.gov/Archives/edgar/data/887028/000156459018007479/rio-ex998_156.htm>`__,
+`Rio Tinto, 2018 annual report, production by site <https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2018/rt-annual-report-2018.pdf#page=272>`__,
+`California Air Resources Board, facility 100300, 2016–2018 <https://ww2.arb.ca.gov/mrr-data>`__,
+`U.S. Energy Information Administration, Form EIA-923, plant 50115 <https://www.eia.gov/electricity/data/eia923/>`__,
+`U.S. EPA, natural gas combustion factor, Table C-1 <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/pdf/CFR-2025-title40-vol23-part98.pdf#page=108>`__,
+`U.S. Borax pentahydrate <https://www.borax.com/products/neobor>`__ and
+`decahydrate <https://www.borax.com/products/borax-decahydrate>`__ specifications.
+
+The water board reports about 3 million US gallons per day of sodium
+borate refinery wastewater going to on-site ponds. The ponds also
+recover sodium borates. Water withdrawal and environmental releases
+require separate measurements. The same permit records a legacy
+groundwater leak at a former pond. In 2018 the local water authority
+recorded 1,169 acre-feet of pumping and 1,225 acre-feet of water delivered
+to U.S. Borax. Assigning both volumes to the year's Boron production
+gives about 2.76 litres per kg of pentahydrate or 2.11 per kg of
+decahydrate on the boric oxide basis. It is a supply estimate. The
+authority records a water accounting credit separately. A historical EPA
+survey gives 2.84 litres of fresh water and 0.80 kg of insoluble residues
+per kg of borax across grades. A finished supply model still needs to
+account for the site's residue handling and delivery.
+`Lahontan Water Board, order R6V-2015-0057, findings 8–10 and Table 1 <https://www.waterboards.ca.gov/lahontan/board_info/agenda/2018/nov/item_4_us_borax_amended.pdf#page=23>`__,
+`Antelope Valley Watermaster, groundwater production, 2018 Table B-2 <https://avwatermaster.net/wp-content/uploads/2019/07/190729-2018-Annual-Report-FINAL-Reduced.pdf#page=95>`__,
+`Antelope Valley Watermaster, delivered water, 2019 Appendix D <https://avwatermaster.net/wp-content/uploads/2020/07/20.07.29-FINAL-AVWM-2019-Annual-Rpt.pdf#page=112>`__,
+`U.S. EPA, borax water and residue survey, pp. 77–79 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94003Y0N.TXT>`__.
+
 The Kırka waste-pond assessment reports about 892,000 tonnes of
 pentahydrate per year and projects about one million cubic metres
 of process waste per year. Dividing the totals gives a site-level

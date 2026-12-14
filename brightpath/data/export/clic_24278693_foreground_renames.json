@@ -12570,7 +12570,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original inventory reports purchased borax as a casting flux. Colombian trade and Eti Maden's product specification support hydrated borax as a candidate. The native US sodium borates inventory covers mining and crushing. The native dry powder includes dehydration. The Kırka Penta-I audit reports 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Earlier semi-industrial tests imply 2.11 to 2.38 kg of ore and 21 to 38 g of unrecovered boron per kilogram of product. Unrecovered boron goes into process residues and cannot be counted as released to water. The 2016 audit distinguishes gas-fired steam and power from the separate Penta-V coal unit. Combined site generation covered 91% of site consumption. The audit also distinguishes well water from pond water returned to production. The operator reports water reuse at site level without giving Penta-I withdrawals or releases per kilogram. The audit documents bulk Etibor-48 transport to Bandırma by road and rail without identifying this purchase's route or hydrous grade. Preserve the archived dose while establishing a compatible delivered supply with water and residue handling.",
+      "basis": "The original inventory reports purchased borax as a casting flux. Colombian trade and Eti Maden's product specification support hydrated borax as a candidate. The native US sodium borates inventory covers mining and crushing. The native dry powder includes dehydration. The Kırka Penta-I audit reports 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Earlier semi-industrial tests imply 2.11 to 2.38 kg of ore and 21 to 38 g of unrecovered boron per kilogram of product. Unrecovered boron goes into process residues and cannot be counted as released to water. The 2016 audit distinguishes gas-fired steam and power from the separate Penta-V coal unit. Combined site generation covered 91% of site consumption. The audit also distinguishes well water from pond water returned to production. The operator reports water reuse at site level without giving Penta-I withdrawals or releases per kilogram. The audit documents bulk Etibor-48 transport to Bandırma by road and rail without identifying this purchase's route or hydrous grade. US imports account for about 46% of Colombia's 2016 hydrated borax imports by mass. Boron refinery data for 2016–2018 provide direct site climate checks of 0.28–0.29 kg CO2-equivalent per kilogram of pentahydrate and about 0.22 kg for decahydrate when allocated by boric oxide content after removing electricity exports. Current permitting documents on-site residue and water management. Watermaster records give about 2.76 litres of water supplied per kilogram of pentahydrate when the 2018 company total is assigned to the site output by boric oxide content. Net consumption and grade-specific residue handling still need a model. Preserve the archived dose while establishing a compatible delivered supply with upstream inputs, water and residue handling.",
       "links": [
         {
           "consumer_id": 4537,
@@ -12608,7 +12608,17 @@
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=141 (Court of Accounts, Table 29, Kırka electricity production and consumption)",
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142 (Court of Accounts, Kırka waste ponds and Penta process-water reuse)",
         "https://www.scribd.com/document/806170659/Eti-Maden-Yeni-Atik-Baraji-CED-Raporu-2 (Kırka No. 7 waste pond assessment, site waste volume and water circulation)",
-        "https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2 (Eti Maden, pentahydrate uses in nonferrous metallurgy)"
+        "https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2 (Eti Maden, pentahydrate uses in nonferrous metallurgy)",
+        "https://www.riotinto.com/-/media/content/documents/invest/reports/annual-reports/2018/rt-annual-report-2018.pdf#page=272 (2016–2018 Boron output as boric oxide)",
+        "https://ww2.arb.ca.gov/mrr-data (California facility 100300, reported direct GHG emissions for 2016–2018)",
+        "https://www.eia.gov/electricity/data/eia923/ (EIA-923 plant 50115, 2016–2018 fuel allocation and electricity disposition)",
+        "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/pdf/CFR-2025-title40-vol23-part98.pdf#page=108 (Table C-1 natural gas combustion factor)",
+        "https://www.borax.com/products/neobor (industrial pentahydrate oxide content)",
+        "https://www.borax.com/products/borax-decahydrate (industrial decahydrate oxide content)",
+        "https://www.waterboards.ca.gov/lahontan/board_info/agenda/2018/nov/item_4_us_borax_amended.pdf#page=23 (Boron refinery wastewater flow, on-site ponds and legacy release)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94003Y0N.TXT (pp. 77–79, historical borax freshwater and insolubles per unit of product)",
+        "https://avwatermaster.net/wp-content/uploads/2019/07/190729-2018-Annual-Report-FINAL-Reduced.pdf#page=95 (Table B-2, 2018 groundwater production)",
+        "https://avwatermaster.net/wp-content/uploads/2020/07/20.07.29-FINAL-AVWM-2019-Annual-Rpt.pdf#page=112 (Appendix D, 2018 imported water use)"
       ]
     },
     {
