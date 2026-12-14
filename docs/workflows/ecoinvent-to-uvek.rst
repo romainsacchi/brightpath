@@ -4537,9 +4537,34 @@ so the full gross slag flow is not a disposal demand.
 The existing Vizag calcined-coke helper and soft coal-tar binder
 provide separate candidates for the paste inputs. The Bell Bay paste
 uses calcined anthracite and a different binder share. Its complete
-recipe cannot stand in for the calcium–silicon paste. The archive
-exchange stays open pending a finished-alloy recipe with a supported
-power supply, paste finishing, water and residue handling.
+recipe cannot stand in for the calcium–silicon paste.
+
+The Chinese Ministry of Ecology and Environment gives alloy-specific
+factors for submerged-arc production from silica, coke and lime. Its
+2021 guide reports 60 normal cubic metres of exhaust, 9 g of nitrogen
+oxides, 6 g of sulfur dioxide and 1.2 kg of industrial wastewater per
+kg of alloy. Its pre-control particulate factor of 200 g and 99% bag
+filter removal imply 2 g of stack dust per kg while the filter operates.
+The same table lists 65 g of collected dust as solid waste. Subtracting
+stack dust from pre-control dust would instead give 198 g. The factors
+cannot be used together as a single mass balance without explaining
+that difference. The earlier census gives a similar 2.12 g of stack
+dust with a cyclone and filter, but gives 0.729 kg of smelting slag
+per kg, over 12 times the 0.060 kg in the 2021 guide. Both describe
+sector factors. Neither establishes which portion of the slag is recycled
+in the furnace or how much leaves the plant for treatment.
+
+The Ningxia Jiamingyuan project gives about 1.11 kg of purchased
+calcium–silicon granules and 0.108 kg of slag per kg of finished product.
+Its induction line remelts already produced alloy and can only
+inform a separate finishing scenario. Do not add it to the European
+furnace figures without evidence that this remelting step is needed.
+The archive exchange stays open pending a finished-alloy recipe with
+a consistent dust and slag balance, power supply and paste finishing.
+`Chinese Ministry of Ecology and Environment, 2021 ferroalloy factors, p. 11 <https://www.mee.gov.cn/uplodfile/3140%E9%93%81%E5%90%88%E9%87%91%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=12>`_,
+`Earlier Chinese industrial pollution census, ferroalloy factors, p. 1219 <https://shanghai.chinatax.gov.cn/zcfw/zcfgk/hbs/202105/P020210531357499266035.pdf#page=1226>`_,
+`Ningxia Jiamingyuan assessment, finishing process and Table 3.2-2 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202501/P020250124620554441781.pdf#page=91>`_.
+
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
