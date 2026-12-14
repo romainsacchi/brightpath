@@ -22702,6 +22702,33 @@ production. These are different boundaries, not two interchangeable
 emission factors. A helper needs an explicit treatment boundary and
 an allocation basis for the recovered products.
 
+The detailed Environmental Genome sheet labels the 19.9 g of acrolein
+per kilogram as fugitive loss. Its separate collected gas streams
+contain propylene, formaldehyde and acetaldehyde. Complete oxidation
+of those three gases would add about 0.219 kg of fossil CO₂ per
+kilogram of output, before burner fuel or heat recovery. The sheet's
+product entry and final stream table give 99.5% acrolein, while its
+process summary and one diagram give 98.6%. The calculated CO₂ applies
+to the reported gross output. This is a sensitivity, since the source
+does not close its material balance or identify final control equipment.
+
+The St Charles operator describes oxidation of collected process gas
+and separate pretreatment of process water. Its 2024 US EPA filing
+reports about 1,255 kg of fugitive acrolein to air, 390 kg from stacks
+and 5.9 kg released to water across the site. The Beaumont filings
+also distinguish leaks from exhaust routed to an oxidizer. Its 2026
+wastewater application sends process wastewater to a regional
+treatment plant. The reported releases cover whole facilities that
+use acrolein as an intermediate. They do not give matched saleable
+output, so they cannot supply an emission factor per kilogram of the
+commercial chemical. An exhaust-control efficiency does not correct
+the fugitive loss in the public process model.
+`Environmental Genome, detailed stream balances, pp. 9–12 and 18–19 <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=9>`_,
+`Union Carbide filing on St Charles vent and wastewater treatment <https://downloads.regulations.gov/EPA-HQ-OPPT-2009-0477-0065/attachment_1.pdf#page=4>`_,
+`US EPA, 2024 Louisiana TRI releases <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_LA/csv>`_,
+`Beaumont air-permit application, section 4.7 <https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&dID=1576046#page=93>`_,
+`Arkema Beaumont 2026 wastewater application, facility description <https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0001872000-arkemainc-arkemabeaumontplant-jefferson-tpdes-adminpackage.pdf#page=65>`_.
+
 Two independent propylene oxidation models agree on feedstock
 demand, at 0.98–0.99 kg per kilogram of acrolein, and differ
 in utility demand and in how they account for emissions.
