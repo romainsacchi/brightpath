@@ -31463,6 +31463,19 @@ identify the supplied grade before using the block recipe.
 `Pandey et al., graphite block balance and packing losses, Figure 2 and section 2.3 <https://www.osti.gov/servlets/purl/3008207#page=7>`_,
 `Carbone Savoie, cathode grades and graphitization energy, sections 2 and 3 <https://icsoba.org/assets/files/publications/2016/AL28.pdf#page=2>`_.
 
+The Polish cathode study also tests its own factory with French
+electricity. It reports 2.8 kg CO₂ equivalent per kilogram of
+cathode in that scenario and 5.5 with Polish electricity. The
+UVEK grid factors used in the crucible-block screen would reproduce
+that 2.7 kg difference at 4.12 kWh per kg of block. This estimate
+depends on the UVEK grid factors. Even at that lower electricity
+input, the crucible-block screen gives 3.40–3.74 kg with French power
+and 6.10–6.44 with Polish power. Its materials, fuel and direct
+emissions already account for 3.10–3.44 kg before electricity.
+The block recipe needs independent checks of its material inputs
+and emissions before it can represent the cathode.
+`Carrère et al., Polish cathode and electricity scenarios, conclusions <https://icsoba.org/assets/files/publications/2024/Shorts/AL31S%20-%20Towards%20Greener%20Aluminium%20Production%20-%20A%20Carbon%20Footprint%20Assessment%20of%20Graphitized%20Cathodes%20for%20Electrolysis%20Pots.pdf#page=3>`_.
+
 The Gulf electrolysis inventory (4356) uses 5.446 g of new cathode carbon
 per kilogram of liquid aluminium. The IAI survey confirms the amount
 and reports 85% regional production coverage for that row. Emirates
