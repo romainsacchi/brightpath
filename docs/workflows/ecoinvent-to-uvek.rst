@@ -31321,6 +31321,35 @@ the recorded purchase separately from installation and disposal.
 `Tokai COBEX cathode footprints, section 3 <https://icsoba.org/assets/files/publications/2024/Shorts/AL31S%20-%20Towards%20Greener%20Aluminium%20Production%20-%20A%20Carbon%20Footprint%20Assessment%20of%20Graphitized%20Cathodes%20for%20Electrolysis%20Pots.pdf#page=3>`_ and
 `China National Institute of Standardization, GB 25324–2022, Table 3 <https://www.cnis.ac.cn/ynbm/zhfy/kydt/202306/t20230606_55426.html>`_.
 
+For the EU27 and EFTA purchase (4347), a French Senate record identifies
+Carbone Savoie as a supplier to Dunkerque and Saint-Jean-de-Maurienne.
+Regulators document a two-site route. Vénissieux bakes blocks before
+they return to La Léchère for further processing and sale. The plant
+inspection identifies petroleum coke, anthracite and pitch as inputs
+and distinguishes graphitization and pitch impregnation by product.
+The survey does not identify how much of the region's cathode supply
+came from this route or which grades were bought.
+
+The Vénissieux inspection provides paired baking throughput and
+reported air releases. From 2021 to 2024, the four reported PAHs
+range from 1.09 to 6.55 mg per kilogram passing through the baking
+furnaces. Recorded groundwater withdrawals were about 1.56 and
+2.48 L per kilogram of baking throughput in 2022 and 2024, respectively.
+The inspector identifies leaks, and the authority distinguishes
+withdrawals from sewer releases. A separate assessment reports
+21,277 tonnes of CO₂ equivalent in 2023 for site gas use and baking
+emissions combined. That is about 0.535 kg CO₂ equivalent per kilogram
+of the same year's baking throughput, before the other site and upstream
+inputs. Use these figures to check a baking stage. Furnace throughput
+can include repeat passes and material later lost or rejected. It cannot
+serve as a denominator for finished blocks without an aligned output
+and material balance. The European purchase remains open pending that
+balance and the corresponding graphitization energy.
+`French Senate, Carbone Savoie customers <https://www.senat.fr/questions/base/2015/qSEQ15061181S.html>`_,
+`La Léchère inspection, November 2020, p. 2 <https://georisques.gouv.fr/webappReport/ws/installations/inspection/8ac510ca762944d001762952cb560004#page=2>`_,
+`Vénissieux inspection, findings 2–4 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=6>`_,
+`Vénissieux environmental assessment opinion, pp. 7 and 17 <https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250526-ap1866-icpe-extensionindustriegraphite-venissieux-delibere.pdf#page=17>`_.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory

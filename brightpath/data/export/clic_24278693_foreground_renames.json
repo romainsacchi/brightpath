@@ -14585,6 +14585,10 @@
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (eight IAI regional product sheets, electrolysis column I, row 27; survey Electrolysis item 5.2)",
         "https://doi.org/10.71659/icsoba2024-al031 (new carbon block product and factory-gate boundary; graphitized example only)",
+        "https://www.senat.fr/questions/base/2015/qSEQ15061181S.html (European inventory 4347, historical French supplier to Dunkerque and Saint-Jean-de-Maurienne)",
+        "https://georisques.gouv.fr/webappReport/ws/installations/inspection/8ac510ca762944d001762952cb560004#page=2 (French plant route and product-specific graphite and impregnation steps)",
+        "https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=8 (French baking throughput and reported PAHs, separate from saleable cathodes)",
+        "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250526-ap1866-icpe-extensionindustriegraphite-venissieux-delibere.pdf#page=17 (separate site gas and baking emissions, incomplete two-site inventory)",
         "Read-only review of exact ecoinvent 3.12 cathode producers and UVEK 2025 cathode contents and scopes.",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 102, CLIC publication 6532)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA, row 102, CLIC publication 6538)",
