@@ -14729,6 +14729,28 @@ published table does not specify geological salt-mine confinement.
 `Gansu government mine plan, water management measures <https://zrzy.gansu.gov.cn/zrzy/c116317/202101/1608151/files/bd5d8de4715f43768c737601df10b97b.pdf#page=216>`_,
 `Chinese environment ministry, Jinchuan nickel project acceptance <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
+Bai's refining inventory separates direct water emissions from the
+wastewater treatment bought from the Chinese process-based inventory
+database. Its reported treatment amounts convert to roughly 10.50
+and 8.89 litres per kilogram of nickel at water density. The two
+published CLIC refining rows report 13.74 and 11.01 litres per
+kilogram, respectively. The same route-specific multipliers, about
+1.31 and 1.24, reproduce the archived direct lead and cadmium
+emissions to water from the published values to their printed
+precision. The refining volumes therefore have a different basis
+from the thousandfold unit error in the matte rows.
+
+The refining-stage discussion attributes direct water emissions to
+heavy-metal wastewater treatment but does not identify the incoming
+stream or the process included in the separate background purchase.
+Any UVEK replacement needs that purchase's treatment boundary and
+must account for the direct emissions already in the foreground.
+The UVEK catalog has municipal and several named industrial
+effluent treatments, with no nickel-refining effluent treatment.
+Keep the two refining demands distinct from mine and matte water.
+`Bai et al., Table 2 and section 3.3 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Published Gansu GFEM and LEM inventories <https://zenodo.org/records/24278693>`_.
+
 The two Gansu routes reuse existing sodium ethyl xanthate and dry
 polyacrylamide helpers for their four exact reagent purchases. The
 Jinchuan flotation study identifies industrial sodium ethyl xanthate
