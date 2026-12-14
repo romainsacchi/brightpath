@@ -45487,6 +45487,31 @@ requirements can support a model for the actual mixture.
 `University of Cagliari, laboratory waste collection contract <https://web.unica.it/unica/protected/20875/0/def/ref/DOC20872/#page=1>`_,
 `European Commission, waste incineration reference, section 2.3.2.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=83>`_.
 
+The workbook calls this stream spent solvent mixture but models it with
+the same average wastewater service as the chiller. Its adjacent
+silicone oil row explicitly uses hazardous-waste incineration.
+This distinguishes how the authors modelled the two streams without
+identifying where the solvent wash was treated.
+
+A published single-column acetone–water model gives recovery scenarios
+for feeds containing 20% and 50% acetone by mass. The reported reboiler
+duty and batch times imply about 0.8 and 1.7 MJ of reboiler heat per kg
+of feed, respectively. At 20%, applying the modelled recovery to the
+archived dose leaves about 3.25 g of acetone in the residue. For the
+50% feed, the paper's text and table give different recoveries, which
+leave about 0.54–1.13 g at the same dose. If the residual acetone stays
+in the original wash water after distillation, its theoretical oxygen
+demand is about 47 g/L in the first scenario and 8–16 g/L in the
+second. For scale, a published industrial biological treatment of
+diluted acetone and isopropanol demonstrated performance at
+1.44 g/L chemical oxygen demand. This is one operating point, not a
+treatment limit. A recovery helper would need evidence for the
+collection route, the treatment of the residue and any recovered
+solvent leaving the system. The distillation model provides a heat
+estimate but cannot establish that boundary.
+`Nemeth et al., section 3.1, section 4.1 and Table 3 <https://real.mtak.hu/150440/1/Sep%20Pur%20Tech%202%20columns%20published%20version.pdf#page=5>`_,
+`Chang et al., industrial-scale treatment of acetone and isopropanol <https://hero.epa.gov/reference/1622155/>`_.
+
 The GENESIS pressure-vessel insulation (4314) cannot use the Swiss
 building glass wool as a same-material replacement. The original
 engineering workbook specifies alumina-silica insulation. Its mass

@@ -16738,7 +16738,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.00021134427,
-      "basis": "Francini Table A20 separately records spent wash containing 198 g of water and 76.83 g of acetone after its modeled air releases. The published 76.9 percent allocation is already applied to the archived exchange. At 28 percent acetone by mass, the wash cannot reuse the ordinary reflux-chiller wastewater approval. The reported wash quantity accounts for a theoretical oxygen demand of about 0.130 kg on the allocated basis. Specialist collection is plausible, but the public source does not establish a receiving treatment plant, solvent recovery or thermal disposal. Preserve the mass-equivalent archived volume and confirm the treatment boundary before using a UVEK supplier.",
+      "basis": "Francini Table A20 separately records spent wash containing 198 g of water and 76.83 g of acetone after its modeled air releases. The published 76.9 percent allocation is already applied to the archived exchange. The workbook uses average wastewater as the proxy for this 28 percent acetone wash and the separate chiller water, but only the latter fits the reviewed ordinary wastewater approval. The wash has about 0.130 kg of theoretical oxygen demand on the allocated basis. Published acetone–water recovery scenarios provide a reboiler heat estimate, but even after modeled recovery the residual acetone could account for about 8–47 g/L of theoretical oxygen demand in the remaining wash water. Neither specialist collection nor this estimate establishes a receiving treatment plant, solvent recovery or thermal disposal for the wash. Preserve the mass-equivalent archived volume and confirm the treatment route and fate of residues before using a UVEK supplier.",
       "links": [
         {
           "consumer_id": 4009,
@@ -16763,6 +16763,8 @@
         "https://zenodo.org/records/24278693 (CLIC 4009, publication 6210)",
         "https://web.unica.it/unica/protected/20875/0/def/ref/DOC20872/#page=1 (University of Cagliari contract, separate collection of laboratory waste)",
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=83 (industrial treatment of liquid hazardous waste)",
+        "https://real.mtak.hu/150440/1/Sep%20Pur%20Tech%202%20columns%20published%20version.pdf#page=5 (Nemeth et al., section 3.1 and Table 3, single-column acetone recovery and reboiler heat duty)",
+        "https://hero.epa.gov/reference/1622155/ (Chang et al., industrial treatment of diluted acetone and isopropanol wastewater)",
         "Read-only comparison of exact UVEK 2025 aqueous and solvent incineration inventories."
       ]
     },
