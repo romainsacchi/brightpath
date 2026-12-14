@@ -34572,6 +34572,37 @@ the dross and evidence for how the residual slag is handled.
 `Vallejo Olivares et al., European rotary furnace study <https://doi.org/10.1016/j.wasman.2024.04.023>`_,
 `Vallejo Olivares et al., MOLTEN 2024, Table 1 <https://www.researchgate.net/publication/384199829_Measuring_circular_economy_through_life_cycle_assessment_-_challenges_and_recommendations_based_on_a_study_on_recycling_of_Al_dross_bottom_ash_and_shavings>`_.
 
+EGA's external recycler gives a dross-only furnace balance. It
+uses about 0.545 MJ of oil heat, 0.0027 kWh of electricity and
+0.167 kg of sodium and potassium chlorides per kg of dross. Its
+49.5% metal output cannot be transferred to the European dross with
+44% metal. At an illustrative 95% recovery of the European dross's
+metal content, the model gives about 0.42 kg of recovered metal and
+0.75 kg of salt slag per kg of dross. This assumes the difference
+in recovered metal stays in the slag and the furnace uses the same
+flux dose. The EGA model ends before salt-slag treatment and assigns
+the furnace burdens to recovered ingot.
+
+Valladolid's salt-slag recycler reports 94.7 kWh of electricity,
+1,352 MJ of natural gas, 1.04 m³ of withdrawn water and 25.6 kg of
+sulfuric acid per tonne of salt slag. Process water is collected
+and reused. With UVEK inputs at the archived dross dose, the first
+stage contributes about 0.0042 kg CO₂ equivalent per kg of ingot
+and the second about 0.0047. These figures cover the listed inputs.
+The calculation leaves out plant-specific process releases, residual
+waste, freight and avoided products. It uses Spanish tap water
+as a proxy for the recycler's well water.
+
+Applying the European mixed-feed study's salt yield to this slag
+would give about 0.177 kg of recovered salts per kg of dross, more
+than the 0.167 kg charged to the dross-only furnace. The feed's
+original salt content and the recovered salt composition are needed
+before claiming a closed flux loop. The CLIC link stays open while
+the return of recycled metal and the residue treatment are checked.
+`EGA ingot assessment, section 3.2.7.1 and Figure 11 <https://www.ega.ae/media/lgknmg5d/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production-0425.pdf#page=33>`_,
+`Befesa Valladolid, 2024 statement, sections 5.2, 5.3, 6.1, 6.2 and 6.4 <https://images.befesa.com/media/2025/10/DA_EMAS_2024_V3_FIRMADA_en-GB-68f2826023f0b.pdf>`_,
+`Vallejo Olivares et al., section 2.2, recovered salts <https://doi.org/10.1016/j.wasman.2024.04.023>`__.
+
 The South and North American primary casting inventories (4332 and 4343)
 and the European scrap remelting inventory (4382) now reuse the native
 membrane-cell gaseous chlorine plant. Their doses match the published
