@@ -30658,6 +30658,24 @@ information, report different incineration, solidification and landfill
 ratios at four Chinese sites. Those ratios describe the sampled sites
 and cannot determine where these two steelmaking wastes went.
 
+Hong et al. also publish a separate inventory for the landfill route.
+For one tonne of waste received, Figure 1b models 50 km of collection,
+397 kg of cement and 70 kg of lime for solidification, 1.50 tonnes of
+stabilised material sent to a lined surface landfill and 0.78 tonnes
+of leachate sent to treatment. The treated water returns for reuse.
+The inventory establishes a treatment boundary and quantities for a
+candidate helper. It leaves the leachate chemistry, residual releases and
+the applicability of this stabilisation recipe to the two archived waste
+streams unverified.
+
+A screen using native UVEK inputs for cement, lime, electricity, water,
+diesel combustion and collection gives 0.53 kg CO₂-equivalent per kg of
+incoming waste. The native salt-mine inventory gives 0.26 kg on the same
+mass basis. This screen uses Swiss material and diesel proxies and
+European freight. Its subtotal excludes other reagents, cell materials,
+leachate treatment and waste-specific releases. The two exchanges stay
+blocked and keep their archived masses.
+
 Screening the archived quantities with native UVEK treatment models
 shows why the route matters. The generic hazardous-waste incineration
 score for freshwater ecotoxicity is about 84 times the salt-mine
@@ -30667,6 +30685,7 @@ comparisons cover the waste exchanges alone. The existing salt-mine
 mapping stays out of scope for both until the material and treatment
 route are confirmed.
 `Ma et al., supporting information, Tables S1–S2 and section S.4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`Hong et al., Figure 1b, industrial hazardous-waste landfill inventory <https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-016-1228-0/MediaObjects/11367_2016_1228_Fig1_HTML.gif>`_,
 `Hong et al., supporting information, Table S1 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-016-1228-0/MediaObjects/11367_2016_1228_MOESM1_ESM.docx>`_,
 `Shandong hazardous-waste landfill project and local treatment routes <https://www.cebenvironment.com/1966303953559908353.html>`_.
 

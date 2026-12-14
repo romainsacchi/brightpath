@@ -5508,15 +5508,17 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4622, 6823, [5], ["Confirm material identity, grade and mass basis"]),
         (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
         (4581, 6782, [1], ["two separate 0.22 t ferrous inputs"]),
+        (4582, 6783, [15], ["solidification and disposal in a lined surface landfill"]),
         (
             4583,
             6784,
-            [4, 10, 13, 16],
+            [4, 10, 13, 16, 28],
             [
                 "precipitator dust ball",
                 "silicomanganese",
                 "steelmaking electrode",
                 "protective slag",
+                "solidification and disposal in a lined surface landfill",
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),

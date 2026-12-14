@@ -8177,6 +8177,66 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for hazardous waste, for underground deposit",
+        "hazardous waste, for underground deposit",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Ma et al. explicitly send this waste to landfill and cite Hong et al. for industrial hazardous-waste disposal. Hong et al. Figure 1b models collection, solidification and disposal in a lined surface landfill, with leachate treatment and reclaimed water. Per tonne of waste received it reports 397.39 kg cement, 70.29 kg lime, 1.50 tonnes of solidified waste sent to landfill and 0.78 tonnes of leachate sent to treatment. The figure gives no residual discharge factors or leachate chemistry. This is evidence for the study's intended disposal boundary, but it does not identify this waste's class or actual receiver. Keep the mass and require a surface-landfill inventory with appropriate stabilisation and leachate treatment. The salt-mine model omits these operations, and the generic Swiss operating module alone does not represent them.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Figure S1 and section S.4)",
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-016-1228-0/MediaObjects/11367_2016_1228_Fig1_HTML.gif (Hong et al., Figure 1b, per tonne of incoming industrial hazardous waste)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, rows 45 and 89)",
+        "https://zenodo.org/records/24278693 (CLIC 4582 and 4583, publications 6783 and 6784, exchanges 15 and 28)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4582,
+          "consumer_publication": 6783,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0258",
+            "identity": [
+              "refining of iron through blast furnace in shandong, china",
+              "iron",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-7167416a365b4956bfbf458c7fea1fc6"
+          ],
+          "archived_amount": -5.789473684210527e-06
+        },
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 28,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-9a25a6a1b1a14d1d859885e54ddf60b8"
+          ],
+          "archived_amount": -4.737704918032788e-06
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "finishing, textile, knit cotton",
         "finishing, textile, knit cotton",
         "GLO",
