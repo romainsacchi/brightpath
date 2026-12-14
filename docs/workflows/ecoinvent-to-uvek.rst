@@ -39764,6 +39764,27 @@ It does not establish the utility demand of the bromopropane line.
 `Ningxia Haitai assessment, Table 3.7.2-3, incoming water quality <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=368>`_,
 `Neogen Chemicals, hydrobromic acid from bromine, section 10.1 <https://environmentclearance.nic.in/writereaddata/Online/TOR/28_Apr_2016_145410670TEQXOY18Additionalattachment.pdf#page=115>`_.
 
+The former Xiangzhong line in Hunan reports 0.864 kg of boiler
+coal and 2.205 kg of process wastewater per kilogram of packaged
+product. That product contains about 90% bromopropane in its
+material balance. The site uses a sodium bromide route with acid
+recovery and sale of sodium bisulfate. If the reported hydrobromic
+acid enters the reported wash wastewater, it contributes about
+27.5 g bromide per kg of wastewater before treatment. The report
+gives a combined site treatment outlet, so this is an incoming load
+estimate only. The utility and waste figures apply to a lower-grade
+product and a different route from Ningxia's 99.5% product.
+
+The Jay Overseas proposal for the same isomer gives 0.421 kg of
+aqueous residue and 0.010 kg of organic residue per kg of product.
+It reports about 0.678 kg of bromine input per kilogram, while
+its printed reaction requires about 1.30 kg and also produces
+hydrobromic acid. The table's aggregate mass closure does not
+reconcile that reaction with the reported fresh inputs and residues.
+Neither plant report closes the Ningxia treatment or power balance.
+`Xiangzhong production-line change assessment, Table 6 and wastewater and boiler sections <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201410/daofile/10162c3165771d65b4a4284424384667beec5.pdf#page=7>`_,
+`Jay Overseas expansion annexure, section B.2 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Apr_2017_115033967BUZ6F15JAnnexure-ProposedTORFile.pdf#page=38>`_.
+
 The Spiro-OMeTAD deposition record (342) specifies a separate,
 very small unpolluted wastewater stream. Use the native Swiss class
 3 unpolluted sewage service for that exact volume. It includes the
