@@ -5251,7 +5251,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
     [
         (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
         (4052, 6253, [9], ["one kilogram of passive earpiece and speaker electronics"]),
-        (4058, 6259, [2, 10], ["two separate one-kilogram purchases of film capacitors"] * 2),
+        (
+            4058,
+            6259,
+            [2, 10, 14],
+            ["two separate one-kilogram purchases of film capacitors"] * 2 + ["1.21 g of tin in solder"],
+        ),
         (1406, 4475, [26], ["outgoing fraction after the assumed 89% internal recovery"]),
         (3884, 6085, [24], ["independently recorded hydrogen sulfide input"]),
         (4275, 6476, [46], ["separated lithium–sulfur concentrate"]),

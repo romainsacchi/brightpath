@@ -18129,6 +18129,32 @@
       ]
     },
     {
+      "archived_identity": ["market for tin", "tin", "GLO", "kilogram"],
+      "archived_amount": 1.21,
+      "archived_amount_sign": 1,
+      "basis": "The aerial cable source enters 1,210 g of tin and cites Manhart et al. The cited table gives 1.21 g of tin in solder per complete smartphone. The published CLIC inventory correctly converts the source grams to 1.21 kg, preserving the source's thousandfold discrepancy. The estimate is for a whole phone, so dividing by 1,000 would still leave the share for one aerial cable unresolved. Confirm the component's tin dose and keep other tin purchases outside this review.",
+      "links": [
+        {
+          "consumer_id": 4058,
+          "consumer_publication": 6259,
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "05230d7090fe5358a78623f6f01a34b8",
+            "identity": ["aerial cable supply", "aerial cable", "GLO", "unit"],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": ["clic-1b570f25042446a0b4ed513bd374ebee"],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for tin | tin | GLO; target ecoinvent 3.12: market for tin | tin | GLO. Unit factor 0.001."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Aerial cable, process 284f2795-b818-443c-b2c3-f721a4615ce2; tin input and its cited source)",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2021/126767/pdf/20161109_oeko_resource_efficency_final_full_report.pdf#page=11 (Manhart et al., Table 3-1, whole-phone tin quantity)",
+        "https://zenodo.org/records/24278693 (CLIC record 4058, publication 6259, exchange 14)"
+      ]
+    },
+    {
       "archived_identity": [
         "market for residue from TiO2 production, chloride process",
         "residue from TiO2 production, chloride process",

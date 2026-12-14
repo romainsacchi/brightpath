@@ -22282,6 +22282,17 @@ its transport inventory open. The published amounts are retained.
 `SHIFT6m manufacturer specifications, dimensions and weight <https://shop.shift.eco/shift6m>`_,
 `Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
+The same cable inventory cites Manhart et al. for its tin input.
+Manhart reports 1.21 g of tin in solder per complete smartphone.
+The SHIFT6m file enters 1,210 g for one aerial cable. CLIC converts
+those grams to 1.21 kg, carrying the discrepancy forward. The
+whole-phone benchmark does not identify the cable's share. The
+archive check and runtime conversion flag that exact tin purchase
+for confirmation, preserving the amount and the general tin
+mapping used by other inventories.
+`Manhart et al., Table 3-1, indicative whole-phone composition <https://epub.sub.uni-hamburg.de/epub/volltexte/2021/126767/pdf/20161109_oeko_resource_efficency_final_full_report.pdf#page=11>`_,
+`SHIFT6m original aerial-cable inventory, tin input <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
 The SHIFT6m microphone inventory (4052) uses the Fairphone 1 speaker as
 a proxy for its copper-working input. The cited study gives 0.02793 g
 of copper per speaker. The archived exchange requests 27.93 kg. The
