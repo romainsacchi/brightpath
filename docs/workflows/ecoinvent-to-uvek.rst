@@ -28007,6 +28007,20 @@ wastewater numerator is 3.127 in that reconstruction. This identifies a
 pattern to look for in the source table. The workbook gives neither the
 original units of those totals nor a description of the wastewater.
 
+The RAWCLIC source-selection sheet names Li et al. for the Chinese
+blast-furnace and converter route. It has no separate source entry
+for the coal block. Li's companion study reports using GaBi for the
+steel comparison, without identifying the coal wastewater flow in
+its public abstract. The coal block is a standalone activity in the
+published iron workbook. A scan of the CLIC archive found no
+technosphere link with its published code or exact activity name.
+The unresolved wastewater therefore blocks this coal record itself.
+There is no evidence that assigning a receiver to it would resolve
+any of the steel records' separate wastewater exchanges.
+`RAWCLIC source selection, row 209 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Li et al., companion steel assessment <https://doi.org/10.13228/j.boyuan.issn1001-0963.20200060>`_,
+`CLIC archive, record 4590 <https://zenodo.org/records/24278693>`_.
+
 Gu et al. distinguish shaft-water inflow, shaft-water reuse, and
 discharge from washing and gangue flushing. Adding shaft water left
 after reuse to the latter discharge gives 588–2,088 litres per tonne
