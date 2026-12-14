@@ -24817,13 +24817,18 @@ The worldwide nickel matte record gives 0.007793 kg of iron pellets per
 kilogram. The BAT4EVER Canadian case cites the same Nickel Institute
 study and gives a dry wood-pellet input. The Canadian formula divides
 0.025 kg by 3.2. Multiplying that result by 0.9975 exactly reproduces
-the worldwide iron-pellet dose, a factor also found in twelve other
-inputs. For example, the same factor links an archived crushed gravel
-purchase to the Canadian sand row. Equal scaling supports shared data
-lineage and leaves the material identity to be verified. The Nickel
-Institute's public summary
-reports final nickel sulphate scores and omits the matte input
-breakdown. A comparison using native pellet suppliers changes the
+the worldwide iron-pellet dose. A comparison of all nonzero amounts
+in the matte block found the same factor on 37 RAWCLIC rows. In 36
+cases the amount matches only one Canadian row, including the pellet
+and the separately listed iron scrap. The factor also reproduces
+direct fossil CO₂, sulfur dioxide and multiple releases to water.
+This traces the dose to a shared inventory block. Some other inputs
+also change labels despite identical scaling, including Canadian sand
+versus worldwide crushed gravel and different reported ferric chloride
+solution bases. Use the original material description or a documented
+substitution to settle the pellet identity. The Nickel Institute's
+public summary reports final nickel sulphate scores and omits the
+matte input breakdown. A comparison using native pellet suppliers changes the
 matched positive background climate score by less than 0.01% and land
 use by 7.3% if wood replaces ore pellets. The nickel purchase stays open.
 `Furberg et al., supplemental comparison of tungsten inventories <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,

@@ -13850,7 +13850,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.007792968750000001,
-      "basis": "Both inventories cite the 2021 Nickel Institute study. The BAT4EVER row calculates dry wood pellets as 0.025 kg divided by 3.2. Multiplying this by 0.9975 reproduces the archived worldwide iron-pellet dose. The same factor relates the worldwide crushed gravel purchase to the Canadian sand row, so agreement in scaling alone cannot identify the material. Confirm the original pellet input before applying a UVEK supplier. Preserve the archived amount and the separate iron scrap purchase.",
+      "basis": "Both inventories cite the 2021 Nickel Institute study. The BAT4EVER row calculates dry wood pellets as 0.025 kg divided by 3.2. Multiplying this by 0.9975 reproduces the archived worldwide iron-pellet dose. The factor matches another 36 worldwide rows, including the separate iron scrap, direct fossil carbon dioxide and sulfur dioxide. This traces the pellet dose to a shared inventory block. Canadian sand versus worldwide crushed gravel and the different ferric chloride solution descriptions show why the common dose alone cannot determine whether the material label was deliberately changed. Confirm the original pellet description or a documented substitution before applying a UVEK supplier. Preserve the archived amount and the separate iron scrap purchase.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11_NiSO4_World row 114)",
         "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni rows 206, 220, 226, 230, 235, 238 and 242–244)",
