@@ -35223,6 +35223,29 @@ the type or receiving operation for the legacy workbook row.
 `Worldsteel co-products survey summary, p. 2 <https://worldsteel.org/wp-content/uploads/Co-Products-2020.pdf#page=2>`_,
 `Korean industry statistics reproduced in the 2025 slag assessment, Figure 3 <https://www.jsge.or.kr/articles/xml/dObe/>`_.
 
+The Brazil Steel Institute's 2017 survey reports 607 g of all direct
+coproducts and residues per kilogram of crude steel. The reported
+shares yield about 164 g of steelmaking aggregate and 255 g of blast
+furnace aggregate. Even the 607 g total is below the archived 871 g
+slag exchange. The 2017 destinations table reports steelmaking
+aggregate together with other residues, so its percentages cannot
+be used as a converter-slag split. The 2018 and 2019 surveys give
+similar checks, at 619 and 620 g of combined coproducts and residues.
+
+POSCO reports 6.43 million tonnes of steelmaking slag and 12.13
+million tonnes of blast furnace slag for 37.20 million tonnes of
+steel in its 2017 recycling account. Those figures give about 173
+and 326 g per kilogram of steel, respectively. The archived Korean
+mass of 261 g falls between them. POSCO describes crushing and
+magnetic separation of steelmaking slag before use in construction
+or cement. This supports a recovery route for that producer, with
+no documented link to the national inventory. The two exact CLIC
+exchanges stay open until the underlying slag types, quantities
+and receiving operations can be reconciled.
+`Brazil Steel Institute, 2018 sustainability report, section 6.6 <https://www.acobrasil.org.br/site/wp-content/uploads/2019/06/2018_relatorio-de-sustentabilidade.pdf#page=56>`_,
+`Brazil Steel Institute, 2020 sustainability report, coproduct and residue tables <https://www.acobrasil.org.br/site/wp-content/uploads/2021/09/2020_relatorio-de-sustentabilidade.pdf#page=37>`_,
+`POSCO, 2017 environmental performance and recycling of byproducts <https://www.posco.co.kr/homepage/docs/eng6/jsp/dn/irinfo/posco_report_2017.pdf#page=73>`_.
+
 The joint vanadium and steel inventory (1406) reports 104.9 g of
 outgoing converter slag per reference unit and explicitly allows for
 14% internal process recovery. The cited Worldsteel survey reports
