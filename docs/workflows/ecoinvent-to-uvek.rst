@@ -14541,18 +14541,28 @@ powder represents the solid reagent on the recorded mass basis.
 The plant-gate link omits finished-salt delivery and supplies salt
 without a Pangang-specific assay.
 
-Three slag exchanges need clarification. The allocated crude-steel
-inventory (5010) buys blast-furnace slag and sends out a separate
-basic oxygen furnace slag stream. The published flow diagram shows
-the vanadium slag transferred to extraction. It gives no receiving
-operation for the purchased blast-furnace slag or the additional waste
-stream. The extraction inventory (5011) uses the same generic waste
-market for a residue from the downstream vanadium plant. Confirm the
-material and its destination before choosing recovery or disposal.
-UVEK's native basic oxygen furnace slag is a steelmaking co-product.
+The three Pangang slag exchanges remain open. The allocated crude-steel
+inventory (5010) records an incoming blast-furnace slag exchange whose
+origin and use still need confirmation. Its separate outgoing converter
+steel slag has a documented rail route. Historical sources describe
+disposal at Baguanghe and estimate about 15% utilization for
+vanadium-bearing steel slag in Panzhihua. A later plant report describes
+metal and mineral recovery for all of its combined converter,
+desulfurization and refining slags. The source inventory gives no
+recovery share for its particular batch. Sampling around the yard
+found elevated vanadium and chromium but gives no release per kilogram
+of this slag. The extraction inventory (5011) uses the same generic
+market label for a separate downstream residue. Pangang's tailings
+studies show why this stream needs its own review. Sodium can restrict
+its return to ironmaking and the workbook gives no receiving route.
 `Pangang source workbook, rows 43, 49, 75 and 79 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`California Energy Commission report, Chen et al. process diagram and inventory, Figure and Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf>`_,
-`Pangang Research Institute, common salt and other sodium roasting reagents <https://www.gtft.cn/cn/article/pdf/preview/94edd941-10f9-4176-be9a-bc59eb3dc891.pdf>`_.
+`California Energy Commission report, Chen et al. process diagram, Figure B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110>`_,
+`Pangang steelworks, rail transport of slag <https://www.pzhsteel.com.cn/Uploads/Huanjing/2f5626d4191e455eb6c33e7e3f69055d.pdf#page=4>`_,
+`Baguanghe disposal history, section 4 <https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/8ab73f4d-8d6e-4470-9bdf-539a36134598.pdf#page=2>`_,
+`2016 Pangang steel-slag use estimate <https://m.fx361.com/news/2016/1218/20967282.html>`_,
+`Pangang steelworks, combined converter slag recovery, Table 2.9-3 <https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=22>`_,
+`Measurements around the Baguanghe slag yard <https://doi.org/10.19741/j.issn.1673-4831.2022.1063>`_,
+`Pangang Research Institute, removing sodium from vanadium tailings <https://www.gtft.cn/en/article/doi/10.7513/j.issn.1004-7638.2019.01.014>`_.
 
 The same Pangang crude-steel inventory (5010) lists 3.308 g of an
 unnamed inorganic chemical per kg of allocated vanadium slag. It

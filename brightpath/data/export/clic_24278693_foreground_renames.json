@@ -18929,7 +18929,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The workbook sends a basic oxygen furnace slag stream out of the allocated crude-steel stage. The same workbook provides a separate vanadium-slag reference output. Confirm the composition and receiving operation for this additional residue before selecting recovery or disposal.",
+      "basis": "The workbook sends converter steel slag out of the allocated crude-steel stage separately from its vanadium-slag reference product. Pangang reports rail haul for steel slag, and historical site studies document disposal at the Baguanghe slag yard. A 2016 study reports about 15% resource use for Panzhihua's vanadium-bearing steel slag, while a later plant report gives 100% utilization for the combined converter, desulfurization and refining slags and describes metal recovery followed by slag-powder production. The figures cover different periods and streams. Site monitoring finds elevated vanadium and chromium around the yard but provides no release per kilogram of this stream. Keep the archived amount and confirm the handling and treatment split for the source inventory before choosing a receiving service.",
       "links": [
         {
           "consumer_id": 5010,
@@ -18952,7 +18952,12 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 49)",
-        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Figure B-1 and Table B-1)",
+        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110 (Figure B-1, separate vanadium-slag transfer to extraction)",
+        "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/8ab73f4d-8d6e-4470-9bdf-539a36134598.pdf#page=2 (sections 4 and 5.2, historical steel-slag disposal and reuse)",
+        "https://m.fx361.com/news/2016/1218/20967282.html (section 0, contemporary estimate of vanadium-bearing steel-slag utilization in Panzhihua)",
+        "https://www.pzhsteel.com.cn/Uploads/Huanjing/2f5626d4191e455eb6c33e7e3f69055d.pdf#page=4 (slag by train and incomplete overall steel-slag recovery)",
+        "https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=22 (Table 2.9-3, more recent aggregate utilization and metal recovery route)",
+        "https://doi.org/10.19741/j.issn.1673-4831.2022.1063 (measured vanadium and chromium concentrations around the slag yard)",
         "https://zenodo.org/records/24278693"
       ]
     },
@@ -18964,7 +18969,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The workbook sends a basic oxygen furnace slag stream out of the vanadium extraction stage, downstream of the steel converter. Confirm whether the material is a post-extraction or leach residue and where it goes. The native slag product is a steelmaking co-product, and the generic waste market supplies both treatment and recovery routes.",
+      "basis": "The workbook sends a residue out after vanadium extraction and records separate salt, sulfuric acid, ammonium sulfate and hydroxide inputs. Pangang reports that extracted vanadium tailings contain residual iron and vanadium and that their sodium content constrains ironmaking reuse. The local process studies show several potential recovery routes, but do not give the destination or composition for this workbook row. Confirm its treatment, moisture and sodium content before replacing the generic slag label with a receiving service.",
       "links": [
         {
           "consumer_id": 5011,
@@ -18986,8 +18991,10 @@
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 79)",
-        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Figure B-1 and Table B-1)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, rows 73–79)",
+        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110 (Figure B-1, separate extraction plant)",
+        "https://www.gtft.cn/en/article/doi/10.7513/j.issn.1004-7638.2019.01.014 (Pangang research on sodium removal from vanadium leach tailings)",
+        "https://www.gtft.cn/cn/article/pdf/preview/10.7513/j.issn.1004-7638.2014.01.004.pdf#page=1 (Xichang Pangang mixed-roasting trials with a tailings feed)",
         "https://zenodo.org/records/24278693"
       ]
     },
