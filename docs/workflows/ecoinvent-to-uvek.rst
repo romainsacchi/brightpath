@@ -16813,6 +16813,19 @@ its own European deposit and finishing assumptions.
 `Lai et al., lithium workbook, PR6_Li2CO3_CN_Zha, row 32 <https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx>`_,
 `Tianqi Lithium Jiangsu emergency plan, sections 2.2.1 and 2.2.3 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
 
+The worksheet labels two Zhangjiagang solid residues as cubic metres of
+landfill leachate. The plant study reports 12.89 kg of leaching and
+purification solids and 0.15 kg of carbonation solids per kg of lithium
+carbonate. The site plan records their sale to a cement producer. One
+kilogram-based helper represents handoff at the plant gate and keeps the
+two masses separate. Freight and processing after sale are outside that
+boundary. The correction applies only to the two reviewed exchanges in
+CLIC 4654. The foreground's allocation and sodium sulfate credit remain
+as recorded.
+`Jiang et al., Zhangjiagang residue quantities and sale <https://n1info.rs/wp-content/uploads/2024/01/26/1706278376-23000.pdf#page=3>`_,
+`RAWCLIC lithium workbook, PR6_Li2CO3_CN_Zha, rows 30–32 <https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx>`_,
+`Tianqi Lithium Jiangsu emergency plan, table 2.2-3 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf#page=31>`_.
+
 The Zhangjiagang lithium carbonate, Chinese copper concentrate, Brazilian
 iron ore concentrate, Anhui recycled lead and BAT4EVER Cyanex 272
 inventories reuse the Swiss packed hydrated lime supply. The workbooks

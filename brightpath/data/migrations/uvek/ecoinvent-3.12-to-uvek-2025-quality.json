@@ -516375,11 +516375,77 @@
       }
     },
     "bp-b9601d1545a9d018": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [{"exchange_counts":{"biosphere":48,"production":1,"technosphere":75},"identity":["treatment of leachate, SLF, refinery sludge, wastewater treatment","leachate, SLF, refinery sludge","RoW","cubic meter"],"inventory_sha256":"3a0f36ea99ee65e8e3a68a73326c546d6ddea991e87b578c59c9b8f43310ce09","metadata_sha256":"f587e677803ecc1ca61cb7cec8c28633eed1fd4471833c3638ac769e8d92a50b","reference_outputs":[[-1.0,true]],"role":"source"}],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "landfill leachate market is not a product supply",
-      "fingerprint": "2d7ba187fb5ba69ac836253c239d6d279d0fc1083a0aa5d97a1fa91f5d130cc3",
-      "reason": "The exact negative cubic-metre reference handles leachate, SLF, refinery sludge from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Biogas, from sewage sludge, at storage, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "fingerprint": "1755b038f53f5f9c13ab484cfa180957bb2a1fabf784d89cc5c266a75f879ca8",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, refinery sludge from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Biogas, from sewage sludge, at storage, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition). Only CLIC 4654 has reviewed solid-residue handoffs. Actual landfill leachate remains unapproved.",
+      "recipe_alternative": [
+        {
+          "corrected_amount": 12.89,
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC record 4654, publication 6855, exchanges 21 and 22)",
+            "https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx (PR6_Li2CO3_CN_Zha, rows 30–32)",
+            "https://n1info.rs/wp-content/uploads/2024/01/26/1706278376-23000.pdf#page=3 (Jiang et al., Table 1 and sections 2.1–2.2, published masses and separate economic allocation)",
+            "https://doi.org/10.1016/j.jenvman.2020.110253 (Jiang et al., section 3.1, regular sale for building materials)",
+            "https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf#page=31 (Tianqi Lithium Jiangsu emergency plan, table 2.2-3, separate solid residues sold to Jiangyin Qixing Cement)"
+          ],
+          "exchange_match": {
+            "amount": -0.01289,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Li_LCIs_BW_Final_v1.xlsx / PR6_Li2CO3_CN_Zha / row 30."
+          },
+          "fingerprint": "61daae9d34a2be784157fdf793ee7e14e016d3c938a30c1c671d870e7ea3278e",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0330",
+              "identity": [
+                "lithium carbonate production, battery grade, zhangjiagang plant",
+                "lithium carbonate, battery grade",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Restore 12.89 kg of leaching and purification residue per kg of lithium carbonate. Jiang et al. report 12.89 kg of leaching and purification residue and 0.15 kg of carbonation residue per kg of battery-grade lithium carbonate. The RAWCLIC worksheet labels these as landfill leachate in cubic metres. The study reports regular sale to building-material producers and the plant plan records sale to a cement producer. Record each published solid mass at the plant-gate handoff. No transport, cement processing, avoided-production credit or change to the foreground allocation and separate sodium sulfate exchange is included.",
+          "recipe_id": "clic-zhangjiagang-lithium-residue-handoff",
+          "runtime_foreground_codes": {
+            "clic-5858fa75c37d447faf362e038c47508d": "rawclic-reviewed-0330"
+          }
+        },
+        {
+          "corrected_amount": 0.15,
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC record 4654, publication 6855, exchanges 21 and 22)",
+            "https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx (PR6_Li2CO3_CN_Zha, rows 30–32)",
+            "https://n1info.rs/wp-content/uploads/2024/01/26/1706278376-23000.pdf#page=3 (Jiang et al., Table 1 and sections 2.1–2.2, published masses and separate economic allocation)",
+            "https://doi.org/10.1016/j.jenvman.2020.110253 (Jiang et al., section 3.1, regular sale for building materials)",
+            "https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf#page=31 (Tianqi Lithium Jiangsu emergency plan, table 2.2-3, separate solid residues sold to Jiangyin Qixing Cement)"
+          ],
+          "exchange_match": {
+            "amount": -0.00015,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Li_LCIs_BW_Final_v1.xlsx / PR6_Li2CO3_CN_Zha / row 31."
+          },
+          "fingerprint": "53fccd31402ee97607ac385b8cc59b6ea51bbf5db3553c705a48a65cd0ced703",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0330",
+              "identity": [
+                "lithium carbonate production, battery grade, zhangjiagang plant",
+                "lithium carbonate, battery grade",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Restore 0.15 kg of carbonation residue per kg of lithium carbonate. Jiang et al. report 12.89 kg of leaching and purification residue and 0.15 kg of carbonation residue per kg of battery-grade lithium carbonate. The RAWCLIC worksheet labels these as landfill leachate in cubic metres. The study reports regular sale to building-material producers and the plant plan records sale to a cement producer. Record each published solid mass at the plant-gate handoff. No transport, cement processing, avoided-production credit or change to the foreground allocation and separate sodium sulfate exchange is included.",
+          "recipe_id": "clic-zhangjiagang-lithium-residue-handoff",
+          "runtime_foreground_codes": {
+            "clic-5858fa75c37d447faf362e038c47508d": "rawclic-reviewed-0330"
+          }
+        }
+      ],
       "witnesses": {"source":{"exchange_counts":{"biosphere":18,"production":1,"technosphere":3},"identity":["market for leachate, SLF, refinery sludge","leachate, SLF, refinery sludge","RoW","cubic meter"],"inventory_sha256":"fa97b7e9152d392dcace839052d642eec90306d7c2f6794959d1b9c33bbc8c06","metadata_sha256":"f97893f0bb02bd1de097a36e92cd85057dd48547c526bdaf09878c8ba5510ffc","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":4},"identity":["Biogas, from sewage sludge, at storage","Biogas, from sewage sludge, at storage","CH","cubic meter"],"inventory_sha256":"cddcd40cf6efa345658df9e2bffe5edf01f76f6906d2eff124fef261c180927f","metadata_sha256":"fc7a865924e29551d38388d0d5f0877bf9fe35bcaea4dba94a922ef826fa1446","reference_outputs":[[1.0,true]]}}
     },
     "bp-b9634a4918c8525b": {

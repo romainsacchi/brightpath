@@ -5524,7 +5524,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4584, 6785, [2, 3], ["0.3204 cubic metres per kilogram", "liquid water density"]),
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
-        (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4678, 6879, [7, 8], ["does not assign this mass to a landfill", "mixed in slag or sludge"]),
         (
@@ -8161,6 +8160,62 @@ def test_clic_aluminium_resolves_the_exact_exchange(rule_id, recipe_id, discard_
     assert converted["exchanges"][1]["amount"] == abs(demand["amount"])
     assert converted["exchanges"][1]["input"][1] == helper["code"]
     assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert source_document.data == [activity]
+
+
+def test_zhangjiagang_residue_restores_the_two_published_masses():
+    rule_id = "bp-b9601d1545a9d018"
+    recipe_id = "clic-zhangjiagang-lithium-residue-handoff"
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    resource = audit.load_uvek_technosphere_resource()
+    decision = decisions[rule_id]
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    first, second = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = first["foregrounds"]
+    (alias,) = first["runtime_foreground_codes"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    demands = [
+        {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **scope["exchange_match"]}
+        for scope in (first, second)
+    ]
+    assert [demand["amount"] for demand in demands] == [-0.01289, -0.00015]
+    production = {**identity, "type": "production", "amount": 1}
+    activity = {**identity, "code": alias, "exchanges": [production, *demands]}
+    for modified_demand in (
+        {**demands[0], "amount": -0.0128},
+        {**demands[0], "comment": "Unreviewed row"},
+        {**demands[0], "formula": "residue"},
+        {**demands[0], "uncertainty type": 2},
+    ):
+        altered = {**activity, "exchanges": [production, modified_demand, demands[1]]}
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=altered, exchange=modified_demand
+        ) == ("outside_foreground_scope", rule_id)
+    for altered in (
+        {**activity, "code": "other-owner"},
+        {**activity, "exchanges": [production, demands[0], *demands]},
+    ):
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=altered, exchange=demands[0]
+        ) == ("outside_foreground_scope", rule_id)
+
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    source_document = audit.document([activity], context)
+    result = audit.execute_background_migration(
+        source_document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert helper["brightpath_conversion"]["zero_burden"]
+    assert len(helper["exchanges"]) == 1
+    assert [exchange["amount"] for exchange in converted["exchanges"][1:]] == [12.89, 0.15]
+    assert all(
+        exchange["unit"] == "kilogram" and exchange["input"][1] == helper["code"]
+        for exchange in converted["exchanges"][1:]
+    )
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "input_free_cutoff_stock"
     assert source_document.data == [activity]
 
 

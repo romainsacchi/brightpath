@@ -295,7 +295,11 @@ def apply_uvek_import_recipes(
     resource = select_profile_sign_rules(load_uvek_technosphere_resource(), source_profile)
     native_alternatives = native_alternatives or {}
     approved_recipes = approved_recipes or {}
-    rules = {identity(r["source"]): r for r in resource["replace"] if "recipe_ref" in r["target"]}
+    rules = {
+        identity(r["source"]): r
+        for r in resource["replace"]
+        if "recipe_ref" in r["target"] and not r.get("reference_flow_sign_review", {}).get("scoped_quantity_correction")
+    }
     foreground = set(foreground_targets) | {identity(d) for d in data}
     codes = {d.get("code") for d in data if d.get("code")}
     helpers, issues, changes, losses = {}, [], [], []
@@ -637,7 +641,12 @@ def apply_uvek_import_recipes(
                     continue
             try:
                 target = helper(rule["target"]["recipe_ref"])
-                scale_exchange(exchange, rule["conversion_factor"])
+                if "corrected_amount" in rule:
+                    exchange["amount"] = rule["corrected_amount"]
+                    if "negative" in exchange:
+                        exchange["negative"] = False
+                else:
+                    scale_exchange(exchange, rule["conversion_factor"])
             except (ValueError, TypeError, KeyError, OverflowError) as error:
                 issues.append(Issue(Severity.ERROR, "migration.recipe_transform_invalid", str(error), STAGE, path=path))
                 continue
@@ -655,6 +664,9 @@ def apply_uvek_import_recipes(
                 "source_exchange": before,
                 "review": review,
             }
+            if "corrected_amount" in rule:
+                details.pop("factor")
+                details["corrected_amount"] = rule["corrected_amount"]
             recipe = resource["recipes"][rule["target"]["recipe_ref"]]
             if recipe.get("zero_burden"):
                 target["brightpath_conversion"].update(

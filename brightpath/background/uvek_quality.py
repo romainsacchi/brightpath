@@ -401,6 +401,14 @@ def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
             for item in reviewed_recipe_alternatives(decision)
             if _alternative_owns(item, owner)
             and ("exchange_match" not in item or _matches_unique_exchange(exchange, item["exchange_match"], exchanges))
+            and (
+                "corrected_amount" not in item
+                or (
+                    not exchange.get("formula")
+                    and exchange.get("uncertainty type", 0) in (0, 1)
+                    and not ({"loc", "minimum", "maximum", "scale", "shape"} & exchange.keys())
+                )
+            )
         ),
         None,
     )
@@ -427,9 +435,18 @@ def _valid_recipe_alternative(decision):
 def _valid_recipe_alternative_entry(alternative):
     return (
         isinstance(alternative, dict)
-        and alternative.keys() - {"exchange_match", "runtime_foreground_codes"}
+        and alternative.keys() - {"exchange_match", "runtime_foreground_codes", "corrected_amount"}
         == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
         and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
+        and (
+            "corrected_amount" not in alternative
+            or (
+                "exchange_match" in alternative
+                and alternative["exchange_match"]["amount"] < 0
+                and type(alternative["corrected_amount"]) in (int, float)
+                and 0 < alternative["corrected_amount"] < float("inf")
+            )
+        )
         and all(isinstance(alternative[key], str) and alternative[key].strip() for key in ("recipe_id", "reason"))
         and isinstance(alternative["fingerprint"], str)
         and len(alternative["fingerprint"]) == 64
@@ -452,6 +469,16 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
     factor = rule.get("conversion_factor")
     sign_review = rule.get("reference_flow_sign_review", {})
+    quantity_correction = sign_review.get("scoped_quantity_correction", False)
+    if quantity_correction != ("corrected_amount" in alternative) or (
+        quantity_correction
+        and not (
+            rule["target"] == approved_target
+            and decision.get("alternatives_only")
+            and decision["confidence"] in {"medium", "high"}
+        )
+    ):
+        return False
     # A scoped recipe measured in source units supplies its own unit conversion through its inputs.
     unit_change = "recipe_ref" not in rule["target"] and _identity(rule["target"])[3] != _identity(rule["source"])[3]
     exact_native_unit_change = (
@@ -481,12 +508,14 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
                 )
             )
         )
-        or _canonical_unit(recipe["unit"]) != _identity(rule["source"])[3]
+        or (not quantity_correction and _canonical_unit(recipe["unit"]) != _identity(rule["source"])[3])
     ):
         return False
     alternate_rule = {**rule, "target": approved_target}
     if factor != source_reference:
         alternate_rule["conversion_factor"] = source_reference
+    if quantity_correction:
+        alternate_rule["corrected_amount"] = alternative["corrected_amount"]
     return alternative["fingerprint"] == compatibility_rule_fingerprint(
         resource, operation, alternate_rule, source, target
     )
@@ -597,6 +626,10 @@ def supplier_review(
     scope = decision.get("foregrounds")
     alternatives = reviewed_native_alternatives(decision)
     recipe_alternatives = reviewed_recipe_alternatives(decision)
+    if sign_review.get("scoped_quantity_correction") and not (
+        decision.get("alternatives_only") and recipe_alternatives and not alternatives
+    ):
+        return "stale", rule_id, "The quantity correction requires an exact foreground recipe approval."
     scoped_alternatives = (*alternatives, *recipe_alternatives)
     exchange_only = (
         not scope and scoped_alternatives and all("exchange_match" in entry for entry in scoped_alternatives)
@@ -699,6 +732,8 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                             "conversion_factor": decision["witnesses"]["source"]["reference_outputs"][0][0],
                         }
                         selected.pop("technosphere_information_loss", None)
+                        if "corrected_amount" in recipe_alternate:
+                            selected["corrected_amount"] = recipe_alternate["corrected_amount"]
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):
                         selected = rule

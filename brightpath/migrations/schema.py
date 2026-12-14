@@ -286,6 +286,8 @@ def validate_migration_resource(resource: dict) -> None:
             sign_review = rule.get("reference_flow_sign_review", {})
             if sign_review and axis != "technosphere":
                 raise MigrationError("Reference-flow sign reviews apply only to technosphere replacements.")
+            if sign_review.get("scoped_quantity_correction"):
+                raise MigrationError("Scoped quantity corrections require an exact profile.")
             reviewed_profiles = set()
             for entry in sign_review.get("profiles", []):
                 profile = entry["source_profile"]
@@ -297,12 +299,24 @@ def validate_migration_resource(resource: dict) -> None:
                 omission = entry.get("operation") == "delete"
                 credit = decision.get("role_conversion") == "recovery_credit"
                 target = entry.get("target")
+                quantity_correction = decision.get("scoped_quantity_correction")
+                recipe = resource["recipes"].get((target or {}).get("recipe_ref"))
+                if quantity_correction and not (
+                    sign_review["status"] == "unresolved"
+                    and profile == {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"}
+                    and resource["target_profile"] == {"family": "uvek", "version": "2025", "system_model": "cutoff"}
+                    and decision.get("source_sign") == -1
+                    and not decision.get("scoped_waste_handoff")
+                    and recipe
+                    and recipe.get("zero_burden")
+                    and recipe["unit"] != rule["source"]["unit"]
+                ):
+                    raise MigrationError("A scoped quantity correction requires an exact signed cut-off handoff.")
                 if target is not None:
                     if operation != "replace" or decision["status"] != "verified" or omission or credit:
                         raise MigrationError("Profile target overrides require a verified replacement.")
                     if "recipe_ref" in target:
-                        recipe = resource["recipes"].get(target["recipe_ref"])
-                        if recipe is None or recipe["unit"] != rule["source"]["unit"]:
+                        if recipe is None or (recipe["unit"] != rule["source"]["unit"] and not quantity_correction):
                             raise MigrationError("Profile recipe targets require a unit-compatible recipe.")
                     else:
                         _identity(target, axis)
