@@ -21066,13 +21066,14 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 21.44444444444444,
-      "basis": "The original coking inventory reports 7.72 cubic metres of steam per 0.36 tonnes of coke. The archived mass is reproduced exactly by applying liquid water density, 1000 kilograms per cubic metre. A separate Qingdao coking project specifies utility steam at 0.4 to 0.6 MPa. Its winter and summer mass rates are about 0.31 to 0.36 kg of steam per kg of dry coke at design throughput, excluding the separate start-up steam. This checks the order of magnitude but does not establish whether the original volume measures actual vapour or a liquid-water equivalent. Confirm the reporting basis before applying a steam supply.",
+      "basis": "The original coking inventory reports 7.72 cubic metres of steam per 0.36 tonnes of coke. The archived mass is reproduced exactly by applying liquid water density, 1000 kilograms per cubic metre. If the reported volume instead refers to saturated vapour at 0.4 to 0.6 MPa absolute, the NIST densities imply 0.046 to 0.068 kg of steam per kg of coke. A separate Qingdao coking project reports seasonal utility rates of about 0.31 to 0.36 kg per kg of dry coke at design throughput, excluding start-up steam. The study's supplement lists steam among inventories taken from CPLCID, so it models the utility with a separate background supply. The plant's actual supplier and the volume basis remain unknown. Confirm the volume basis before choosing the amount or supplier.",
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., supplementary Table S1, Coking column)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., supplementary Table S1, Coking column, and section S.4, data sources)",
         "https://clic.psi.ch/datasets/coke-production-in-shandong-china/versions/1.0.0/ (CLIC record 4584, publication 6785)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, workbook row 109)",
         "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=93 (Qingdao coking project, Table 3.2-1, steam mass rates by season)",
-        "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106 (Qingdao coking project, section 3.3.2, hourly dry coke output)"
+        "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106 (Qingdao coking project, section 3.3.2, hourly dry coke output)",
+        "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2 (saturated vapour densities at 0.4 and 0.6 MPa absolute)"
       ],
       "links": [
         {

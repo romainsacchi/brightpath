@@ -29970,13 +29970,20 @@ Both sources give the steam input as 7.72 m³ per 360 kg of coke.
 The archive assumes liquid-water density and records 21.44 kg
 of steam per kg of coke. At design throughput, the separate
 Qingdao project uses about 0.31–0.36 kg of utility steam per kg
-of dry coke at 0.4–0.6 MPa, excluding start-up steam. That
-comparison shows the scale of the original unit ambiguity.
+of dry coke at 0.4–0.6 MPa, excluding start-up steam. If Ma et al.
+meant actual saturated vapour volume within that range of absolute
+pressures, the NIST densities imply 0.046–0.068 kg of steam per
+kg of coke. Condensing that quantity at saturation would deliver
+0.099–0.142 MJ per kg of coke before any condensate cooling. The
+supplement lists steam among the inventories taken from CPLCID.
+The study therefore models a separate background supply, while
+the original steam state and actual plant supplier remain uncertain.
 Both utility exchanges remain open.
 `Ma et al., supplementary Figure S1 and Table S1, coking workshop <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Qingdao coking project, annual utilities and pressures <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=93>`_,
-`Qingdao coking project, design coke output <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106>`_.
+`Qingdao coking project, design coke output <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106>`_,
+`NIST saturation table, 0.4 and 0.6 MPa absolute <https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2>`_.
 
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
 unburned coal per kilogram of molten iron. This reproduces
