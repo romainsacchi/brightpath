@@ -26932,6 +26932,21 @@ exchanges still need an evidence-based estimate for the 7 nm route.
 `TSMC, Fab 15A abatement application, common-practice step 1 and Tables 11–12 <https://www.uberty.com.tw/upload/doc/2020-%E5%8F%B0%E7%81%A3%E7%A9%8D%E9%AB%94%E9%9B%BB%E8%B7%AF%E8%A3%BD%E9%80%A0%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E5%BB%A0-%E5%90%AB%E6%B0%9F%E5%8F%8AN2O%E6%8E%92%E6%94%BE%E6%B8%9B%E9%87%8F%E5%B0%88%E6%A1%88%E8%A8%88%E7%95%AB%E6%9B%B8.pdf?v=20260316140340#page=25>`_,
 `Taiwan emissions register, Fab 15B, 2019 <https://ghgregistry.moenv.gov.tw/epa_ghg/GhgDownload/%E6%BA%AB%E5%AE%A4%E6%B0%A3%E9%AB%94%E6%8E%92%E6%94%BE%E9%87%8F%E7%9B%A4%E6%9F%A5%E7%99%BB%E9%8C%84%E5%BB%A0%E5%AE%B6%E5%90%8D%E5%96%AE/108%E5%B9%B4%E5%BB%A0%E5%AE%B6%E5%90%8D%E5%96%AE.pdf#page=1>`_.
 
+CODDE documents a matching 75-mask, 7 nm configuration. In its
+example for a packaged component, the climate result rises from
+2.24 to 8.23 kg CO₂-equivalent when the configuration changes from
+20 to 75 masks. That ratio includes stages outside the wafer
+fabrication purchase and cannot be applied to the UVEK wafer. For
+a comparison on the original area basis, obtain the unpackaged wafer
+inventory, including its line yield and a clear statement of whether
+it includes die rejects. The public REEL documentation also leaves
+about 0.7–1.0 kg of captured process by-products per advanced wafer
+without a water or waste destination. Even with licensed input
+quantities, that model would still need a review of residue fate and
+the assumptions for thermal versus plasma gas treatment.
+`CODDE Microelectronics, configuration and etching example <https://codde.fr/en/our-brands/codde-microelectronics>`_,
+`REEL methodology, Table 6.1, wafer fabrication inventory gaps <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=92>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
