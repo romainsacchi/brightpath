@@ -15062,6 +15062,34 @@ dependent inventory (4676) until the full fuel balance is resolved.
 `Ehrenberger et al., Pidgeon process, section 3.2.2 and Table 4, fuel heating values <https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf#page=30>`_,
 `RAWCLIC magnesium workbook, PR1_Mg_CN_Dolomite_Pidgeon <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_.
 
+Using the reported production volumes and the fuel-specific heating
+values gives a candidate balance of 39.3 MJ for calcination,
+49.5 MJ for reduction and 6.7 MJ for refining per kg of magnesium.
+The total, 95.6 MJ, agrees with the study's appendix after removing
+electricity. The archived auxiliary electricity already sums to the
+study's 1.23 kWh/kg. Semi-coke oven gas supplies about 69 MJ/kg,
+or 72% of the combined fuel energy. This calculation uses the study's
+production-weighted mix as a candidate interpretation of the archive.
+
+The Shenmu assessment provides a design balance for cleaned semi-coke
+gas. It sends 40% of the cleaned volume back to the carbonisation
+furnaces and 60% to an adjoining power plant. The latter is the export
+quantity for an unburned-gas supply model. Its reported gas heating
+value is 7.5–8.4 MJ per normal cubic metre. Allocating common inputs
+by product energy, including semi-coke, tar and screened coal fines,
+assigns about 11–13% to the exported gas over the two screening cases.
+Using UVEK Chinese coal supply, electricity and water, that share
+adds 0.75–0.80 kg CO₂-equivalent per kg of magnesium before the
+gas plant's direct releases, waste treatment or combustion at the
+magnesium plant. The assessment is a design for a power-plant
+supplier. A magnesium route still needs a consistent allocation,
+gas production and combustion inventories for the other fuel
+scenarios, and the site's own emissions including calcination.
+The twelve archived fuel exchanges remain open.
+`Ehrenberger 2020, production volumes and process energy, Tables 1, 2 and 4 <https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf#page=16>`_,
+`Shenmu design, Tables 2.2-6, 2.2-8, 2.2-15 and section 3.4 <https://www.smsmny.com/uploadfiles/file/20210616/1623837119820142.pdf#page=74>`_,
+`Published semi-coke heating-value benchmark, Appendix D <https://www.cciac.org.cn/files/2026/202601/2026010911030745745.pdf#page=31>`_.
+
 The generic global coke-oven gas mapping also stays blocked for a separate
 reason. Chinese wet- and dry-quench coke ovens dominate the source market.
 The old helper only passed the same megajoules to one legacy UVEK supplier,
