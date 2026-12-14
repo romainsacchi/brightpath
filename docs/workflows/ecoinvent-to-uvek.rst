@@ -12169,6 +12169,30 @@ give usable concentrator benchmarks, while a complete supplier
 still needs those stages and a compatible grade and moisture basis.
 `Sibanye-Stillwater, Rustenburg technical report, sections 14.1 and 14.5 and Tables 57, 61–63 <https://www.sec.gov/Archives/edgar/data/1786909/000162828026026991/ssw_rustenburgxoperation.htm>`_.
 
+The Waterberg design also gives flotation reagent and grinding-media
+rates. At its nominal 2.9% dry yield, the tabulated doses amount to
+about 4.0 g of sodium isobutyl xanthate, 14.3 g of carboxymethyl
+cellulose depressant, 6.0 g of frother and 36.9 g of high-chrome
+grinding media per kg of concentrate. The report distinguishes
+dosing strength from delivered strength. Keep these as design-dose
+benchmarks until the delivered formulation and mass basis are matched
+to suppliers. The previously reviewed UVEK cellulose powder is a
+candidate for the active depressant. The sodium ethyl xanthate
+helper cannot supply the specified isobutyl compound.
+`Waterberg feasibility study, section 17.2.1.16 and Tables 17-19 to 17-24 <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=483>`_.
+
+The South African plant water study reports 76 and 110 m³ of
+blue-water footprint per kg of contained platinum-group metals
+for its two concentrators. The larger total of 743 m³ also covers
+the smelter and tailings and includes 542 m³ of estimated dilution
+water for contamination from tailings seepage. Dilution water is a
+pollution indicator. Using the total as a physical water input
+would overstate water demand and add a downstream operation.
+The concentrator figures use contained metals as the denominator.
+They require a comparable assay before they can be related to
+the credited kg of concentrate.
+`Haggard et al., South African platinum plant water balance, Figures 2–5 <https://scielo.org.za/scielo.php?pid=S1816-79502015000200015&script=sci_arttext>`_.
+
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for
 their recorded dichloromethane purchases in perovskite coating,
