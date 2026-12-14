@@ -39301,6 +39301,21 @@ that pairs output and releases for the same process and time period.
 `US EPA, 2024 HFC-23 emissions data <https://www.epa.gov/hfcs/hfc-data-hub-1>`_,
 `US EPA, fluorinated gas production reporting, Subpart L <https://www.epa.gov/system/files/documents/2024-12/l_fluorinatedgas_infosheet_2024.pdf#page=1>`_.
 
+Daikin's 2023 Decatur filing separates the TFE reaction and distillation
+from HFP production. Its TFE unit reports at least 99% effective
+destruction efficiency and 16.4 tonnes of CO₂-equivalent from process
+vents. Equipment leaks contribute about 38,489 tonnes of CO₂-equivalent
+in the fully fluorinated gas group alone. The filing gives the mass of
+individual gases at facility level, including 52.8 tonnes of PFC-318,
+but does not give the TFE unit's gas-by-gas leaks or monomer output.
+This confirms that a vent-only model can miss the largest reported
+source of direct climate impacts even when the plant has strong
+abatement. The current BrightPath checks find this monomer purchase
+is the sole observed blocker in both aircraft fuel-cell records
+(4283 and 4301). A common helper needs the equipment leak balance as
+well as the production and treatment inputs on the same output basis.
+`US EPA, Daikin 2023 Subpart L filing, TFE Manufacturing <https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005062>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
