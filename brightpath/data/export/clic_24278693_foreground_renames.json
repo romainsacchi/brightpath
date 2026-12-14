@@ -21049,7 +21049,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. Confirm the dose basis and formulation of the organophosphorus solvent and identify an appropriate UVEK representation. An approval for industrial phosphoric acid as a chemical reagent does not establish that representation.",
+      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. The Guang'an design specifies at least 95% active product and separates phosphorus trichloride from the isooctanol input. UVEK has a phosphorus trichloride producer. Confirm the archived dose basis and a UVEK representation for finished P507, including the alcohol supply and treatment of the concentrated salt streams.",
       "links": [
         {
           "consumer_id": 4781,
@@ -21071,7 +21071,9 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 50)",
-        "https://zenodo.org/records/24278693 (publication 6982)"
+        "https://zenodo.org/records/24278693 (publication 6982)",
+        "https://www.scls.gov.cn/zfxxgk/xzxk/2048589761699573760/hSqveE8Z.pdf#page=69 (Tables 3.1-5 and 3.3-3, grade and product-specific material inputs)",
+        "https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30 (Table 4.2-3, P507 waste treatment)"
       ],
       "archived_amount": 0.002
     },

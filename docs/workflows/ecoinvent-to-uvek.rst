@@ -27995,10 +27995,12 @@ as a proxy for P507, rather than as a purchase of industrial phosphoric
 acid. The archived dose follows that table. P507 is an organic extractant,
 and the exact UVEK 2025 catalog has no matching supply. A public Luoyang
 plant design gives a production material balance. Its two main inputs,
-2-ethylhexanol and phosphorus trichloride, have no verified native
-suppliers. Nor does the design establish the grade bought by the Sichuan
-study. The ordinary 85% phosphoric acid approval therefore stays out of
-this record. The archived dose and separate kerosene stay unchanged.
+2-ethylhexanol and phosphorus trichloride, are distinct supplies. UVEK
+has a native phosphorus trichloride producer. A verified 2-ethylhexanol
+supply is still needed, and the design does not establish the grade
+bought by the Sichuan study. The ordinary 85% phosphoric acid approval
+stays out of this record. The archived dose and separate kerosene stay
+unchanged.
 `Lee and Wen, Sichuan inventory, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
 `Commercial rare-earth extractants, Table 1 <https://pubs.acs.org/doi/full/10.1021/acsomega.4c06990>`_,
 `Luoyang environmental assessment, material balance <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=113>`_.
@@ -28161,6 +28163,23 @@ and treatment allocation.
 `Anhui Shuguang stock exchange disclosure, oxo-alcohol inputs and internal gas supply, pp. 161–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=162>`_,
 `European Commission LVOC reference, section 2.1.2.1.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf#page=48>`_,
 `Luoyang design, Table 3-11 and Figure 3-1 and wastewater Tables 3-30 and 3-31 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=204>`_.
+
+The Guang'an design independently specifies at least 95% active P507.
+Its product-specific annual balance gives 0.936 kg of isooctanol,
+0.473 kg of phosphorus trichloride and 0.381 kg of solid sodium
+hydroxide per kilogram of packaged product. It lists 0.252 kg of
+20% hydrochloric acid made and circulated on site. Use this last
+quantity to trace the internal balance. The operating Sanmenxia plant
+reports separate 20–27% salt streams going to evaporation, with water
+reused and an industrial salt coproduct sold. Its treatment also
+separates acid-gas absorption, organic off-gas combustion and off-site
+hazardous residue handling. Its report gives no allocated energy or
+treatment inputs per kilogram of P507. The evidence supports one
+common model for the extractant in the Sichuan and the two cobalt
+inventories if its upstream alcohol and treatment can be quantified.
+It does not establish the mass basis of the archived purchases.
+`Guang'an project assessment, Tables 3.1-5 and 3.3-3 <https://www.scls.gov.cn/zfxxgk/xzxk/2048589761699573760/hSqveE8Z.pdf#page=69>`_,
+`Sanmenxia Zhongda plant, Table 4.2-3 and shared wastewater treatment <https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30>`_.
 
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
