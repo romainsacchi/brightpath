@@ -20474,6 +20474,31 @@ open.
 `Huntsville project engineer, design of the two compressed-air systems <https://www.icthomasson.com/markets/projects/mfg-ge-aviation-project-badge>`_,
 `US EPA effluent monitoring, permit AL0083321, 2024 reports <https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?p_id=AL0083321&output=JSON>`_.
 
+The Baoti Xi'an pilot assessment isolates the fibre line from
+precursor manufacture and laminate production. It starts with
+purchased fibre-grade polycarbosilane and uses electric heating.
+Both energy tables give 9.3 GWh per year for the planned two tonnes
+of finished fibre, or 4,650 kWh per kg at design output. At the
+illustrative 40% fibre share of the ceramic composite, applying
+that design would add about 1,500 kWh per kilogram of the combined
+GENESIS composite purchase before the precursor or laminate is made.
+This is a small pilot design without metered production or a split
+of electricity by operation. It cannot establish commercial demand.
+
+The pilot's water balance separates freshwater makeup, internal
+circulation, and discharge. Cooling and purified-water production
+would take 2,046 litres of fresh water per kg of fibre and send
+825 litres to sewer at design output, excluding domestic water.
+Equipment cleaning also gives 0.188 kg of solvent waste per kg
+for licensed treatment. The report lists different fugitive xylene
+values in its process description and air-emission table. The public
+version redacts the raw-material table. These data help define the
+fibre stage and its waste routes, but the electricity, water and
+emissions still need a consistent production basis for the intended
+commercial stock.
+`Baoti Xi'an pilot assessment, Tables 2.4-2, 2.10-1, 3.3-3 and 3.4-2, and section 3.1.4 <https://www.xixianxinqu.gov.cn/web_files/xixianxinqu/file/2026/11/18/202611181519022186017.pdf#page=55>`__,
+`Xixian authority, project approval No. 136 <https://www.xixianxinqu.gov.cn/zwgk/fdzdgknr/hjbh/2100793088267010050.html>`__.
+
 The Bhabha Atomic Research Centre studied a solid-polycarbosilane
 route, with separate polymer synthesis, fractionation and conversion
 to fibre. A lab heating test on one solid fraction retained about
