@@ -31656,6 +31656,32 @@ the dust to its sources or modeling emissions from the piles.
 `Bell Bay FY21 dust fallout, section 4.4 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=69>`_,
 `Tasman Geotechnics soil survey, section 5.2 <https://epa.tas.gov.au/Documents/Midway%20Tasmania%20Pty%20Ltd%2C%20New%20Woodchip%20Processing%20Facility%2C%20Bell%20Bay%20-%20Appendices%20E-L.PDF#page=68>`_.
 
+The regulator's September 2024 direction stopped slag and jigging
+tailings shipments outside the Bell Bay Heavy Industrial Area and
+requested destination and inspection records. The earlier 2021 reuse
+plan limited temporary storage after shipment to 90 days. That limit
+describes the receiving site. Bell Bay's 2019 survey put its own slag
+stockpile at about 900,000 cubic metres, excluding jigging tailings.
+The closure plan's approximately 65,000 cubic metres per year of
+production gives about 14 years of output held in stock at that rate.
+This is a stock-to-output ratio. It gives no residence time for the
+archived slag or historical shares of the various receiving routes.
+
+For a handling-only comparison, the US EPA material-transfer equation
+gives 0.59–46 grams of PM10 per tonne of alloy at the archived slag
+mass, for one transfer. The two scenarios assume winds of 2.2 and
+6.7 m/s and moisture of 2.0% and 0.25%, respectively. The moisture
+values come from US slag samples. Nearby Low Head morning and afternoon
+average wind speeds exceed the equation's 6.7 m/s tested upper value.
+The scenarios illustrate the need for conditions at the actual transfer
+point and omit haul-road dust, erosion between transfers and leachate.
+They cannot support a complete stockpiling inventory or a reuse credit.
+`EPA Tasmania, direction dated 30 September 2024, pp. 11–13 <https://epa.tas.gov.au/Documents/EPA%20RTI%20014%20-%202025-26.pdf#page=13>`_,
+`Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_,
+`Bell Bay slag reuse plan, agreed storage limit, Appendix A <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF#page=16>`_,
+`US EPA AP-42, section 13.2.4, Table 13.2.4-1 and equation 1 <https://www.epa.gov/sites/default/files/2020-10/documents/13.2.4_aggregate_handling_and_storage_piles.pdf#page=4>`_,
+`EPA Tasmania, Bell Bay climate and Low Head observations <https://epa.tas.gov.au/Documents/Timberlink%20Australia%20Pty%20Ltd%2C%20Wood%20and%20Plastics%20Composite%20Plant%2C%20Bell%20Bay%20-%20EAR.pdf#page=9>`_.
+
 The two Bell Bay furnace exchanges labelled as pitch buy unbaked
 Söderberg electrode paste. They use one helper at their recorded doses
 of 0.010 kg and 0.034 kg. It represents the 75% calcined anthracite and
