@@ -19742,6 +19742,16 @@ have different manufacturing boundaries from the two composite stocks.
 `GENESIS engineering workbooks, turboprop manufacture, Table A1.1 <https://doi.org/10.5281/zenodo.8155003>`_,
 `GENESIS assembled powerplant workbooks, turboprop engine purchases <https://doi.org/10.5281/zenodo.8250228>`_.
 
+The full archive check traces these three material purchases to 12
+foreground systems. Eight have this composite as their only observed
+blocker, including records 4268 and 4291 that buy it directly. This
+makes one shared supply model useful if its two material routes can
+be supported. The published laminate process diagrams include
+machining and finishing in their output boundary. Their total
+manufacturing inputs cannot all be added to a stock supplier when
+the engine inventory accounts for the same operations separately.
+`Karadimas et al., laminate production boundaries, Figures 2–4 <https://doi.org/10.1007/978-3-031-77429-4_25>`_.
+
 The aluminium composite is specified as Al7075–SiC or Al6082–SiC.
 Published test pieces use squeeze casting for 7075 and stir casting
 for 6082. The 7075 study tested 10–30% silicon carbide by mass. The
