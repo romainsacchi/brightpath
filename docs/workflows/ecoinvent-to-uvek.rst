@@ -23577,11 +23577,23 @@ The RAWCLIC workbook buys 3.65 kg of Australian concentrate and
 explicitly calls for smelting without the background concentrate
 input and electrorefining without the background anode input. The
 archived exchanges still name the two ordinary background producers.
-Mapping either to a full native primary copper supply would bring
-extra upstream copper into the model. Keep the two links blocked and
-retain the Australian concentrate. A single combined conversion
-service would have to include smelting, converting, anode casting
-and electrorefining once, with no purchase of concentrate or anodes.
+BrightPath combines these two exact exchanges into one kilogram
+of smelting and refining service. The helper uses the native European
+refinery module for imported concentrates, which leaves concentrate
+production and transport to separate exchanges. It retains the archived
+3.65 kg of Australian concentrate and the one-kilogram cathode output.
+The package applies this approval only when both original exchanges
+match.
+
+The native module uses the same auxiliary inputs as UVEK's full
+European primary copper refinery. Six of its direct air releases
+are lower, including all three particulate size fractions. The
+helper adds the difference for those six flows so that its processing
+inventory agrees with the paired native refinery after excluding
+the concentrate purchase. This is a medium-confidence processing
+proxy. The utilities, slag treatment and emissions represent the
+European model. The archived study gives no specific receiving plant,
+inter-stage anode transport or separate allocation for acid and slimes.
 
 Argonne's public combined smelting and refining energy table gives
 about 1.83 kWh of electricity and 1.34 MJ of listed liquid fuels
@@ -23596,6 +23608,7 @@ use either as a complete helper.
 `RAWCLIC copper workbook, PR11_Cu_AU rows 25–36 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Argonne critical materials inventory, Tables 14–15 <https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=41>`_,
 `Australian NPI copper process manual, sections 2.3–2.4 <https://www.dcceew.gov.au/sites/default/files/documents/fcopper.pdf#page=16>`_,
+`Zurich copper model, Table A.4.1, separate refinery service and copper feed <https://www.stadt-zuerich.ch/content/dam/stzh/hbd/Deutsch/Hochbau/Weitere%20Dokumente/Bauen-2000-Watt/Grundlagen-Studienergebnisse/NB/2021/2021-05-nb-Oekobilanz-klimaoptimierter-Baumaterialien.pdf#page=139>`_,
 `Olympic Dam refinery and slimes study <https://www.sciencedirect.com/science/article/pii/S0892687523005538>`_.
 
 The Australian BAT4EVER oxide-ore leaching inventory (3867) also
