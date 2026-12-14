@@ -36292,6 +36292,18 @@ poorly supported. The benchmark also cannot justify changing the
 archived amount or treating it as a confirmed cooling-water loop.
 `China Ministry of Ecology and Environment, steelmaking pollution factors, section 2 and carbon-steel converter tables <https://www.mee.gov.cn/uplodfile/3120%E7%82%BC%E9%92%A2%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=4>`_.
 
+The same volume per tonne can also describe a whole steelworks.
+Tong et al. report 0.82 cubic metres of direct wastewater per tonne
+of crude steel at their integrated plant. Their Table 3 lists other
+plant-level estimates of 0.85–1.37 cubic metres per tonne. That
+range includes the CLIC figure, which is recorded at the converter.
+The comparison gives another plausible explanation for the figure,
+but does not establish how the original study measured the flow.
+BrightPath records separate open reviews for the converter, standalone
+coal production, and mine, matte and refining wastewater in the two
+Gansu nickel routes. Only the existing matte unit correction applies.
+`Tong et al., integrated steelworks water assessment, Table 3 <https://doi.org/10.1016/j.jclepro.2019.118410>`_.
+
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native
 network steps down Korean national power and uses its own generation

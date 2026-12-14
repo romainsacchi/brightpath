@@ -8022,6 +8022,258 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "This basic oxygen furnace inventory reports 1.12 cubic metres of wastewater per tonne of steel. The workbook does not distinguish internal gas-cleaning circulation, its purge, or the works' combined discharge. A comparable Chinese converter design documents 1.20 cubic metres of circulation per tonne but no workshop discharge for external treatment. Confirm the measured boundary and receiving operation before using this volume as a demand for treatment.",
+      "links": [
+        {
+          "consumer_id": 4589,
+          "consumer_publication": 6790,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00112,
+          "archived_comment": null,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0265",
+            "identity": [
+              "refining of steel through basic oxygen furnace in china",
+              "steel",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-bc9c64023e5c40518c0c23fdc9dc55e2"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN row 86)",
+        "https://doi.org/10.1016/j.jclepro.2020.125075 (source steel inventory)",
+        "https://sthjt.shaanxi.gov.cn/sy/gs/202209/P020241011609224522203.pdf#page=157 (Longmen converter design water balance)",
+        "https://doi.org/10.1016/j.jclepro.2019.118410 (Table 3 distinguishes direct and life-cycle wastewater across a complete steelworks)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The standalone coal workbook records 52.6 litres per tonne of coal. The available source does not identify mine drainage, coal washing, or another flow, or distinguish treatment before reuse from the residual discharge. Confirm the stream and treatment boundary without using this coal volume to interpret the steelmaking wastewater.",
+      "links": [
+        {
+          "consumer_id": 4590,
+          "consumer_publication": 6791,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -5.258024919708765e-05,
+          "archived_comment": null,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0266",
+            "identity": [
+              "coal production",
+              "coal",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-b584d970db4547f1b36f59a4c42eb85a"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (standalone coal production block)",
+        "https://www.sciencedirect.com/science/article/pii/S187661021735912X/pdf#page=4 (Table 1, separate mine-water and coal-washing flows)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Bai et al. report aggregate mining and beneficiation wastewater. The common quantity does not distinguish mine drainage, beneficiation water sent to settling and reuse, tailings return water, and domestic sewage. The wastewater volume alone does not establish a single treatment purchase.",
+      "links": [
+        {
+          "consumer_id": 4721,
+          "consumer_publication": 6922,
+          "exchange_index": 20,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.5695158026037644,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 1; previous merged Inventory row 9682. Contribution per 1 kg nickel, class 1: original amount -0.24875 x existing route multiplier 2.289510764236239 = -0.5695158026037644. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 119. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-6552d3ca2e71484eb32f6ba40fa67bb0"
+          ]
+        },
+        {
+          "consumer_id": 4722,
+          "consumer_publication": 6923,
+          "exchange_index": 20,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.4341984314202668,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 1; previous merged Inventory row 9847. Contribution per 1 kg nickel, class 1: original amount -0.24875 x existing route multiplier 1.745521332342781 = -0.43419843142026676. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 116. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Table S1, mining and beneficiation)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, row 29)",
+        "https://zrzy.gansu.gov.cn/zrzy/c116317/202101/1608151/files/bd5d8de4715f43768c737601df10b97b.pdf#page=216 (mine water management)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The reviewed unit correction for this matte-stage wastewater still applies. The corrected volume is aggregate. The facility distinguishes flash-furnace water reused for slag quenching, centrally treated water for reuse, and acid-plant purification water sent to heavy-metal treatment. Establish which of those services the reported volume represents.",
+      "links": [
+        {
+          "consumer_id": 4721,
+          "consumer_publication": 6922,
+          "exchange_index": 35,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -8.562770258243535,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 50; previous merged Inventory row 9728. Contribution per 1 kg nickel, class 1: original amount -3.74 x existing route multiplier 2.289510764236239 = -8.562770258243535. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 119. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-6552d3ca2e71484eb32f6ba40fa67bb0"
+          ]
+        },
+        {
+          "consumer_id": 4722,
+          "consumer_publication": 6923,
+          "exchange_index": 35,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.528249782962001,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 50; previous merged Inventory row 9893. Contribution per 1 kg nickel, class 1: original amount -3.74 x existing route multiplier 1.745521332342781 = -6.528249782962001. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 116. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Table S1, tonnes of wastewater per tonne of matte)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, row 72)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76 (site water routes)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The refining model buys aggregated wastewater treatment and also reports direct releases to water. The separate purchase needs a treatment boundary that accounts for those foreground releases, including which water arrives at treatment and which releases that service already covers.",
+      "links": [
+        {
+          "consumer_id": 4721,
+          "consumer_publication": 6922,
+          "exchange_index": 51,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.01373706458541743,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 97; previous merged Inventory row 9778. Contribution per 1 kg nickel, class 1: original amount -0.01373706458541743 x existing route multiplier 1 = -0.01373706458541743. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 119.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-6552d3ca2e71484eb32f6ba40fa67bb0"
+          ]
+        },
+        {
+          "consumer_id": 4722,
+          "consumer_publication": 6923,
+          "exchange_index": 48,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.01100545010250165,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 97; previous merged Inventory row 9940. Contribution per 1 kg nickel, class 1: original amount -0.01100545010250165 x existing route multiplier 1 = -0.01100545010250165. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 116.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jenvman.2022.114949 (Bai et al., Table 2 and section 3.3)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, refining activity)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",
