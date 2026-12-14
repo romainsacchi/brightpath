@@ -40621,6 +40621,32 @@ is the sole observed blocker in both aircraft fuel-cell records
 well as the production and treatment inputs on the same output basis.
 `US EPA, Daikin 2023 Subpart L filing, TFE Manufacturing <https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005062>`_.
 
+The later Huaxia Shenzhou operating assessment distinguishes the
+commissioned 8,000-tonne monomer line from the proposed expansion.
+At nameplate output, its 2023 waste records give 44 g of distillation
+residue sent to incineration and 114 g of spent sulfuric acid sent
+to a licensed handler per kilogram of monomer. The purification
+column sends about 0.09 litres per kilogram through evaporation,
+wastewater treatment and partial reuse, using 300 operating days.
+The two steam superheaters together give 54 mg of nitrogen oxides,
+2.0 mg of sulfur dioxide and 2.9 mg of unsized particles per kilogram
+on the report's full-load basis. These stack quantities cover the
+superheaters only. A model that uses them must account for the
+superheater fuel and its stack emissions once.
+
+The site's 2023 leak survey separately reports 1.047 tonnes of
+tetrafluoroethylene, 0.531 tonnes of hexafluoropropylene and 1.332
+tonnes of chlorodifluoromethane. Assigning the whole site survey
+to the 8,000-tonne line would give 131, 66 and 167 mg per kg,
+respectively, as a sensitivity. The site also uses these chemicals
+in other units and the denominator is rated capacity. The UVEK
+2025 target's packaged elementary-flow list has a chlorodifluoromethane
+air flow but lacks exact flows for the two unsaturated compounds.
+A full helper still needs an allocation of the shared leaks and
+treated waste, and a way to represent those releases.
+`Huaxia Shenzhou assessment, Table 2.3-21, superheater stacks <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6616514acbc9b8d285715404_d875fe4e95d939e2d892d238cc0f9449.pdf#page=95>`__,
+`Huaxia Shenzhou assessment, Tables 2.3-24, 2.3-27 and 2.3-30, leaks, wastewater and residues <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6616514acbc9b8d285715404_d875fe4e95d939e2d892d238cc0f9449.pdf#page=104>`__.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
