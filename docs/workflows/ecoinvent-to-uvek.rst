@@ -38601,6 +38601,28 @@ scoped choice of representative feedstock.
 `Dongyue HCFC-22 upgrade assessment, Tables 2.5-2, 2.5-8 and 2.5-20 and section 2.5.7 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=9376148e53294e9facfb91169b5350c7.pdf>`_,
 `Dongyue 2015 HFC-23 destruction verification, Tables 23–25 <https://www.dongyuechem.com/UploadFiles/News/2017/11/59604c1b-224a-43d4-80ed-df219c4d575c.pdf#page=22>`_.
 
+Italy's national inventory reports a low-emission example at
+Spinetta Marengo. The operator estimated less than 100 kg of
+residual HFC-23 at 30,000 tonnes of HCFC-22 production. That is
+less than 3.3 mg per kg of feedstock on the stated production
+basis, compared with 1.93 g per kg in the native UVEK inventory.
+The Italian report separately cites a monitored annual release of
+about 10 kg, without giving the corresponding annual production.
+The same abatement system handles several lines and still emits
+tetrafluoromethane. The Italian figure supports the plausibility
+of a low-HFC-23 scenario. Applying it to Dongyue would require
+evidence of comparable capture across the facility.
+
+The German environment agency also publishes an aggregated European
+TFE profile. Its metadata identify ecoinvent as the source, so its
+quantities cannot supply independent inputs for this helper. The
+OECD's European compilation pools site-level permitted and reported
+amounts. It gives no matched monomer output for calculating a
+per-kilogram emission rate from those amounts.
+`Italy's national greenhouse gas inventory, section 4.10.1 <https://unfccc.int/sites/default/files/resource/NID2025_Italy_stampa.pdf#page=155>`_,
+`German Environment Agency, ProBas TFE profile and provenance <https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=3c69bb41-073e-5a82-914b-69a56f05029a>`_,
+`OECD fluoropolymer synthesis report, Table A H.3 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/synthesis-report-on-understanding-fluoropolymers-and-their-life-cycle_2ed189aa/35b035df-en.pdf#page=134>`_.
+
 HFC-23 can also be released during conversion of HCFC-22 to
 monomer. The UNEP range of 0.04–0.15% of feedstock describes
 generation before abatement. If all were released, it would add
