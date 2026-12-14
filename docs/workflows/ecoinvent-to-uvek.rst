@@ -24268,6 +24268,18 @@ The landfill class cannot be established from the reported mass.
 `RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Ural industrial landfill, entry 66-00117 in the 2018 register amendment <https://base.garant.ru/72010984/f7ee959fd36b5699076b35abf4f52c5c/>`_.
 
+Four more exchanges carry the same inert-landfill label even though
+the survey records them under other by-products for external
+recycling. They are the global alumina exchange (4326), at 12.385 g
+per kilogram, and the North American, European and African anode
+paste exchanges (4341, 4346 and 4359), at 2.002, 3.737 and 0.714 g
+per kilogram, respectively. BrightPath flags each exact exchange
+in the published archive and its source workbook. The separate
+landfill exchanges keep their own reviews. Identifying a recycling
+supplier still requires the material and the receiving operation.
+`International Aluminium Institute, global, North American, European and African product sheets, row 83 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, Al_Mining_GLO row 53, PR3 row 53, PR4 row 52 and PR7 row 18 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 The Gulf and African aluminium foregrounds (4355–4357 and 4359–4361)
 use two regional medium-voltage suppliers for anode paste, electrolysis
 and ingot casting. The archived kilowatt-hours stay unchanged. The
