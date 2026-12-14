@@ -19947,7 +19947,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The archived quantity matches the volatilization kiln slag in Liu et al. The source workbook uses a zinc slag market that sends waste to disposal. The smelter reports selling its kiln slag for recovery by licensed operators. Confirm the intended destination and whether the original study period used the same route.",
+      "basis": "Both archived masses match the volatilization kiln slag in Liu et al.'s solid waste synergism mode. Figure 1(b) sends this slag to disposal outside the study boundary. A Qing Shui Tang assessment names Hua Rui as a historical recovery outlet for Zhuzhou's kiln slag, and later smelter reports document sales for recovery after production moved to Shuikoushan. Neither record links the archived study flow to a specific receiver. Confirm whether the workbook's disposal market represents an intentional downstream treatment assumption or whether the link should end at a documented slag handoff.",
       "links": [
         {
           "consumer_id": 4427,
@@ -19988,6 +19988,9 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, volatile kiln slag)",
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png (Liu et al., Figure 1(b), kiln slag leaves the study system)",
+        "https://documents1.worldbank.org/curated/en/446751468243548072/pdf/SFG1259-EA-CHINESE-P147381-PUBLIC-Disclosed-2-24-2016.pdf#page=353 (Qing Shui Tang environmental assessment, southern-bank enterprise listing, no. 34)",
+        "https://epaper.cs.com.cn/zgzqb/html/2018-12/29/nw.D110000zgzqb_20181229_1-B108.htm (Zhuzhou Smelter Group, closure of Qing Shui Tang and start-up at Shuikoushan)",
         "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF (Zhuzhou Smelter Group, 2024 annual report, pp. 54–55, zinc plant solid waste)"
       ]
     },
@@ -19999,7 +20002,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The two zinc slag exchanges reproduce separate sulfide precipitation residue and neutralization residue masses in the primary wastewater study. Confirm a receiving treatment and the moisture basis for each stream.",
+      "basis": "Exchange 3 matches the sulfide precipitation residue that Figure 1(b) sends to disposal outside the study boundary. Confirm the actual receiving service and moisture basis. Exchange 5 matches the neutralization residue that Figure 1(b) returns to the volatilization kiln. Representing this flow requires a foreground link that accounts for the kiln inputs and emissions once. Verify how the recycling loop is represented before changing this exchange.",
       "links": [
         {
           "consumer_id": 4430,
@@ -20040,6 +20043,7 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, acidic wastewater treatment)",
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png (Liu et al., Figure 1(b), separate wastewater residue routes)",
         "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR2_Zn_CN_Yangtze_Hydro, rows 165–167)"
       ]
     },
@@ -20051,7 +20055,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The mass sent to underground disposal corresponds to the study's fluorine-, chlorine- and arsenic-bearing kiln dust. The study lists the residue but gives no receiving process or moisture basis. The operator reports contracting licensed hazardous waste handlers. Confirm whether the archived route is an intended disposal scenario or should represent a particular recovery or stabilization service.",
+      "basis": "The archived mass matches the study's fluorine-, chlorine- and arsenic-bearing dust from the multichamber furnace. Figure 1(b) sends the high-arsenic dust to disposal outside the study boundary without naming its destination. Confirm whether the workbook intentionally assumes underground disposal, or document the receiving treatment and the moisture basis.",
       "links": [
         {
           "consumer_id": 4427,
@@ -20092,6 +20096,7 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, volatile kiln solid wastes)",
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png (Liu et al., Figure 1(b), high-arsenic dust leaves the study system)",
         "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF (Zhuzhou Smelter Group, 2024 annual report, pp. 54–55, zinc plant solid waste)"
       ]
     },

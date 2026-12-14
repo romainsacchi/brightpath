@@ -22724,15 +22724,25 @@ displaced production. The buyer, solution concentration and transport are
 unspecified. The zinc, cadmium and indium refining inventories pass their
 own supplier checks and still depend on unresolved waste treatments.
 
-The Yangtze waste quantities identify five treatment questions. The
-smelter reports selling kiln slag for recovery. The archived links use
-the zinc slag disposal market and underground disposal for the separate
-kiln dust. The wastewater inventory carries two distinct precipitation
-residues under the same zinc slag label. The zinc-copper and zinc-lead
-treatment inventories each link their solid waste to a generic treatment
-market. The registry records the receiving route and material-basis
-questions for the affected exchanges.
+The Yangtze study sends the volatilization kiln slag and the
+multichamber furnace's arsenic-bearing dust outside its system.
+The archived zinc and indium workbooks assign the slag to a
+disposal market and the dust to underground disposal. The Qing Shui
+Tang environmental assessment documents a local recovery outlet for
+the smelter's kiln slag. Zhuzhou later moved production to Shuikoushan
+and still reported sales of kiln slag for recovery. The receiving
+routes assumed by the archived inventories need confirmation.
+
+In the wastewater inventory (4430), the two zinc slag links match
+different streams. Exchange 3 is sulfide precipitation residue sent
+outside the study system. Exchange 5 is neutralization residue fed
+back into the kiln. The first needs a documented receiving treatment.
+The second requires a foreground recycling link that accounts for
+kiln operation once. The zinc-copper and zinc-lead treatment
+inventories also have unresolved links for their own solid waste.
 `Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_,
+`Liu et al., Figure 1(b), solid waste transfer routes <https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png>`__,
+`Qing Shui Tang environmental assessment, southern-bank enterprise listing, no. 34 <https://documents1.worldbank.org/curated/en/446751468243548072/pdf/SFG1259-EA-CHINESE-P147381-PUBLIC-Disclosed-2-24-2016.pdf#page=353>`_,
 `Zhuzhou Smelter Group, 2024 annual report, pp. 54–55 <https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF>`_,
 `Zhuzhou Smelter Group, industrial sulfuric acid sales <https://www.torchcn.com/qywh17892/cpfw17912/>`_.
 
@@ -34680,17 +34690,16 @@ inert landfill still needs evidence. The separately reported
 The Yangtze refining intermediate appears in both the zinc and indium
 workbooks (4427 and 4565). Row 94 in each records 7.243 g of unspecified
 hazardous waste per kilogram of intermediate, separately from 708 g
-of zinc slag in row 93. Review the two copies together. A study of the
-same refinery technology reports water-quenched kiln slag, recycled
-filter dust and separate residues from flue gas treatment. Their fate
-depends on the treatment configuration. The workbook does not identify
-which of those streams accounts for the 7.243 g. Keep this exchange
-open until the residue and its destination are identified.
+of zinc slag in row 93. Both entries match the same primary balance
+normalized by its reported zinc output. Table S3 identifies the
+7.243 g as fluorine-, chlorine- and arsenic-bearing dust. The study
+shows it leaving the system, so the choice of underground disposal
+in both workbooks still needs confirmation.
 `IAI 2019 inventory, Africa sheet, anode-paste rows 92, 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR7 row 22 and PR12 row 31 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC zinc workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC indium workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/In_LCIs_BW_Final_v1.xlsx>`_,
-`NRDC zinc smelter study, sections 2.1 and 3.3.4.2 <https://www.nrdc.cn/Public/uploads/2019-07-18/5d302a273b47a.pdf>`_.
+`Liu et al., supplementary Table S3 and Figure 1(b) <https://link.springer.com/article/10.1007/s11367-022-02100-6>`__.
 
 The Swiss native 100 kW light-fuel-oil boiler supplies useful heat
 on the recorded megajoule basis. The distribution model uses an oil boiler
