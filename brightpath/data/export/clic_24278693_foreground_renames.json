@@ -15432,7 +15432,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 1.67e-06,
-      "basis": "Ferreira Table 4.7 identifies this exact dose as Magnafloc LT 7990. BASF specifies an aqueous aliphatic polyamine of about 45 to 55 percent active polymer, not a generic organic reagent, polyacrylamide or inorganic coagulant. Preserve the as-recorded solution mass and keep the separately recorded flocculants.",
+      "basis": "Ferreira Table 4.7 identifies this exact dose as Magnafloc LT 7990. BASF specifies an aqueous aliphatic polyamine of about 45 to 55 percent active polymer, not a generic organic reagent, polyacrylamide or inorganic coagulant. Preserve the as-recorded solution mass and keep the separately recorded flocculants. Jiangmen Aima reports the same polymer at 48 to 52 percent solids, but its listed monomers supply only 0.398 kg per kg of solution before losses. The published 50 percent formulation provides a separate monomer balance with native UVEK suppliers. Product-specific utility and shared vapour-treatment burdens remain unverified, and the Zhejiang Hailian air inventory includes a chlorinated diol without an exact match in the packaged target biosphere.",
       "links": [
         {
           "consumer_id": 4575,
@@ -15456,7 +15456,10 @@
         "https://www.repositorio.ufop.br/handle/123456789/3508 (Ferreira thesis, Table 4.7, printed page 74)",
         "https://doi.org/10.1016/j.jclepro.2015.05.140 (Ferreira and Leite, Tables 1 and 6)",
         "https://zenodo.org/records/24278693 (record 4575, publication 6776, exchange 11)",
-        "https://aniq.org.mx/pqta/pdf/Magnafloc_LT7990%28MSDS%29.pdf#page=2 (BASF composition for CAS 42751-79-1)"
+        "https://aniq.org.mx/pqta/pdf/Magnafloc_LT7990%28MSDS%29.pdf#page=2 (BASF composition for CAS 42751-79-1)",
+        "https://www.jiangmen.gov.cn/attachment/0/99/99471/1464513.pdf#page=65 (Jiangmen Aima product specification and Table 3.2-9 batch balance)",
+        "https://data.epo.org/publication-server/rest/v1.2/patents/EP0581002NWA2/document.pdf#page=3 (separate 50%-active polyamine formulation)",
+        "https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=2939a72d4aa8453e89dafcf6fa1df0d4.pdf#page=97 (Zhejiang Hailian design, Tables 4.2.4-5 through 4.2.4-7)"
       ]
     },
     {

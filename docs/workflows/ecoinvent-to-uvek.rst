@@ -16374,6 +16374,39 @@ or changing the liquid coagulant dose.
 `BASF Magnafloc 10 specification <https://files.dnr.state.mn.us/lands_minerals/northmet/dam-safety/references/npdes_sds_permit_app_vol5_v1.pdf#page=198>`_,
 `BASF Magnafloc 351 specification <https://s3.amazonaws.com/zcom-media/sites/a0i0h00000LMFEBAA5/media/mediamanager/Magnafloc_351_TI_EVH_0045.pdf#page=1>`_.
 
+The liquid coagulant's safety sheet names the ethylenediamine-branched
+polyamine. Jiangmen Aima's assessment identifies the same polymer
+(CAS 42751-79-1) at 48–52% solids. Its batch balance lists only
+0.398 kg of active monomers per kilogram of solution, before losses.
+That mass falls below the reported solids range even at complete
+conversion. The small sulfuric acid input cannot close the difference.
+Do not use those batch quantities as the material balance of a
+50%-active product.
+
+A published 50%-active formulation gives a separate calculation:
+about 0.335 kg of epichlorohydrin, 0.160 kg of dimethylamine and
+0.0044 kg of ethylenediamine per kg of solution at complete retention.
+All three have native UVEK suppliers. The materials give about
+1.17 kg CO₂-equivalent per kilogram of solution in an EF 3.1 screen.
+Allocating Jiangmen's total electricity and boiler fuel by wet product
+mass gives about 1.28 kg CO₂-equivalent in a separate sensitivity.
+That estimate converts diesel to useful heat at 80% efficiency
+and models it with UVEK industrial gas heat. The actual utility
+split across products is unverified.
+
+The Zhejiang Hailian design reports 45 mg of epichlorohydrin and
+8 mg of 3-chloro-1,2-propanediol released to air per kilogram of
+solution at design output. The UVEK 2025 target biosphere has an
+epichlorohydrin air flow, but no exact air flow was found for the
+chlorinated diol. The same design excludes process wastewater from
+the line and treats its vapours in shared plant equipment. Its
+line-level treatment inputs are not published. The archive's
+coagulant exchange stays open pending the operating balance and a
+way to represent the diol release.
+`Jiangmen Aima assessment, sections 3.2.1 and 3.2.5–3.2.6, product specifications and batch balance <https://www.jiangmen.gov.cn/attachment/0/99/99471/1464513.pdf#page=65>`_,
+`European patent EP0581002A2, polyamine formulation and solids range <https://data.epo.org/publication-server/rest/v1.2/patents/EP0581002NWA2/document.pdf#page=3>`_,
+`Zhejiang Hailian assessment, Tables 4.2.4-5 to 4.2.4-7, plant releases and treatment boundary <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=2939a72d4aa8453e89dafcf6fa1df0d4.pdf#page=97>`_.
+
 Both Jiangxi concentration inventories use native European zinc sulfate
 monohydrate. The source market and its two kinds of supplier declare
 the anhydrous zinc sulfate reference, CAS 7733-02-0. UVEK supplies
