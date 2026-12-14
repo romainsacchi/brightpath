@@ -5131,6 +5131,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
         (4052, 6253, [9], ["one kilogram of passive earpiece and speaker electronics"]),
         (4058, 6259, [2, 10], ["two separate one-kilogram purchases of film capacitors"] * 2),
+        (1406, 4475, [26], ["outgoing fraction after the assumed 89% internal recovery"]),
         (3884, 6085, [24], ["independently recorded hydrogen sulfide input"]),
         (4275, 6476, [46], ["separated lithium–sulfur concentrate"]),
         (4282, 6483, [36], ["separated lithium–sulfur concentrate"]),
@@ -5563,6 +5564,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
     published_codes = {
         57: "clic-76edcb2e11304935901320b8e59dff8a",
+        1406: "clic-60e336f0a2ef4f5290d60a4d2c75afb6",
         3993: "clic-8fdc77c71f8440999e12a398b8b9b536",
         4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
         4058: "clic-1b570f25042446a0b4ed513bd374ebee",

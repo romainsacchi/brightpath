@@ -34441,6 +34441,22 @@ the disposal and storage boundaries where supported.
 `CLIC joint steel and vanadium inventory, converter slag exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`_,
 `Worldsteel By-Products Report, Figure 20 and stockpiling discussion <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42>`_.
 
+The joint steel and vanadium inventory also sends 66.3 mg of mill scale
+out of the modeled process per reference unit, after assuming 89%
+internal recovery. The source supplier models the outgoing scale as
+residual landfill with collection. Hot-rolling surveys document both
+off-site recovery and disposal. In the European sample, 3.6% of all
+oil-free scale and 5.6% of all oily scale went to landfill. The CLIC
+record does not identify the oil content or receiving operation.
+UVEK's dry converter-waste landfill has a different feed. At the same
+mass it scores about 16 times higher for freshwater ecotoxicity and
+28 times higher for carcinogenic toxicity in the treatment-only EF 3.1
+screen. The lead-slag landfill also uses a different feed. BrightPath
+keeps this exact exchange open and preserves the recorded mass.
+`CLIC joint steel and vanadium inventory, mill-scale exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`__,
+`Worldsteel By-Products Report, hot strip mill scale <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=116>`_,
+`European Commission ferrous metals reference, Table A.3-6 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf#page=110>`_.
+
 The three Volkart biomass, hard-coal and lignite gasification construction
 inventories explicitly buy outdoor plywood by volume. The migration to
 ecoinvent 3.12 relabels that input as generic plywood. BrightPath restores
