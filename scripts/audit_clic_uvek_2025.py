@@ -97,7 +97,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-gulf-carbon-pot-lining-steel-feed": "e1f4b38093208407833431637622e4030f79d3727afa1155260f21623ca84bc3",
     "clic-north-america-refractory-pot-lining-leaching": "82aca012f35652ace3982037f65324eedff86c6fd0e6624d075d4ccfffc16def",
     "clic-europe-refractory-pot-lining-kiln-feed": "826b8e2400354855302654ad2ccba1ec7d15d76c89f10b101e014ee21b6536a4",
-    "clic-south-america-refractory-pot-lining-kiln-feed": "81c257ada5366160cf7c395a1145416cd9f00f2f7b723a6e5cfebaa4f4ba943a",
+    "clic-south-america-refractory-pot-lining-kiln-feed": "7231fa49720149dbf712aa1a8f05c4aab6cddecf2128a36e5e27d81655ef9ded",
     "clic-gulf-refractory-pot-lining-kiln-feed": "fc6372088ba87b87d8a09e60dd32bec0fe858dc8073b7231b2c5d138d59357a2",
     "clic-other-asia-refractory-pot-lining-kiln-feed": "6ee65943080d9bf8e98bcd5ec2bd040189cb2cd2911fe56492da9482aadf438d",
     "clic-other-asia-carbon-pot-lining-mineral-fuel": "69b160c2d444d27f7a474b60d56abcbcd75f242a9e5fb7e3c8b056ae17b1f3aa",

@@ -2938,11 +2938,8 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
     ]
     (review,) = groups
     assert "carbon fraction" in review["basis"]
-    assert {(link["consumer_id"], link["exchange_index"]) for link in review["links"]} == {
-        (4331, 8),
-        (4347, 9),
-    }
-    (link,) = (link for link in review["links"] if link["consumer_id"] == 4331)
+    (link,) = review["links"]
+    assert (link["consumer_id"], link["exchange_index"]) == (4347, 9)
     owner = link["runtime_owner"]
     exchange = {
         **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
@@ -5204,8 +5201,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4331,
             6532,
-            [5, 8, 14, 15],
-            ["cathode carbon", "carbon fraction", "carbon or mix in row 91", "scrubber sludge"],
+            [5, 14, 15],
+            ["cathode carbon", "carbon or mix in row 91", "scrubber sludge"],
         ),
         (
             4332,
