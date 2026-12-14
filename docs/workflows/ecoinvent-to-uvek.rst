@@ -29718,15 +29718,21 @@ collector quantity and its original proxy assumption stay as published.
 The audit verifies 15 distinct native suppliers, including the production
 and freight inputs used by the caustic soda and liquid nitrogen helpers.
 
-Eighteen other archived uses have the same sodium ethyl xanthate label,
-but that does not establish the actual collector. The Qinghai gold
-study (4521) gives an unspecified xanthate and the archived mass matches
-its dose. It describes European background data with Chinese transport.
-The sodium ethyl xanthate market was only added in ecoinvent 3.9, so the
-study's 2015 database citation cannot establish that specific choice.
-The exact exchange remains open for confirmation of the collector and
-its delivered form. The Colombian gold study (4535) names a potassium
-xanthate.
+The Qinghai gold workbook (4521) specifically models sodium ethyl
+xanthate. Its 109.83 kg per kilogram of gold comes from the study's
+0.19 kg of unspecified xanthate per tonne of ore and its 1.73 g gold
+yield. Chinese gold-flotation references document ethyl xanthate.
+A different Qinghai ore test uses butyl xanthate. BrightPath retains
+the modeled ethyl purchase at medium confidence and reuses the
+existing South African helper on its active-equivalent basis. The
+historical supplier, collector assay and delivered form are unknown.
+At the recorded dose, the two modeled supplies differ by up to 10.02%
+of the recorded electricity contribution across the 16 screened EF 3.1
+indicators, with acidification showing the largest difference.
+`Chinese gold-flotation practice <https://shandong-chorography.org/database/g0/section/17/article/29/>`_,
+`Qinghai Duolonglawa flotation test <https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2018.04.01.pdf>`_.
+
+The Colombian gold study (4535) names a potassium xanthate.
 The Canadian tungsten study (4986) lists an amyl collector distinct
 from the separately documented sodium cyanide. Do not extend the South
 African liquid approval to those exchanges. Where sodium ethyl xanthate

@@ -5570,8 +5570,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4521,
             6722,
-            [1, 14, 15],
-            ["no salt, alkyl group", "does not identify the treated stream", "does not identify that output"],
+            [14, 15],
+            ["does not identify the treated stream", "does not identify that output"],
         ),
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
@@ -7061,6 +7061,7 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
 @pytest.mark.parametrize(
     "code,amount",
     [
+        ("rawclic-reviewed-0197", 109.8265895953757),
         ("rawclic-reviewed-0294", 0.01 / 1500),
         ("rawclic-reviewed-0187", 0.0006183787969285395),
         ("rawclic-reviewed-0650", 0.0344),
