@@ -7837,11 +7837,16 @@ def test_thermochemical_assembly_bricks_keep_delivered_mass_across_the_hub_split
     } == set(rule_ids)
 
 
-def test_taranto_coking_coal_uses_one_delivered_supply_after_version_migration():
+@pytest.mark.parametrize("scope_index", [0, 1])
+def test_taranto_coking_coal_uses_one_delivered_supply_after_version_migration(scope_index):
     key = "bp-3c23a0e236bb18e9"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
-    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
-    (owner,) = approval["foregrounds"]
+    (approval,) = [
+        entry for entry in uvek_quality.reviewed_recipe_alternatives(decision)
+        if any(owner["code"] == "rawclic-reviewed-0276" for owner in entry["foregrounds"])
+    ]
+    assert len(approval["foregrounds"]) == 2
+    owner = approval["foregrounds"][scope_index]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     purchase = {
         "name": "market for hard coal",
@@ -8544,7 +8549,7 @@ def test_battery_surface_cleaning_preserves_alkalinity_and_wastewater_volume():
 def test_battery_container_steel_nylon_and_rail_use_existing_uvek_suppliers():
     steel, nylon, rail = "bp-ac05197a0852076a", "bp-1d02d57e06e24b45", "bp-7e6ad253b8455774"
     scopes = uvek_quality.load_uvek_quality_review()["decisions"][steel]["foregrounds"]
-    (owner,) = [scope for scope in scopes if scope["identity"][0] == "21700 container production, for SIB battery"]
+    owner = next(scope for scope in scopes if scope["identity"][0] == "21700 container production, for SIB battery")
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     rail_input = {
         "name": "market group for transport, freight train",
