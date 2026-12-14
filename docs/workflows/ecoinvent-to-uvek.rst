@@ -12870,6 +12870,29 @@ purchase.
 `Guizhou Shengtun original design, section 3.5.2.2.4 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202204/P020230109374797233619.pdf#page=126>`_,
 `Guizhou Shengtun revised assessment <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202506/P020250605338892769981.pdf#page=15>`_.
 
+The Jinchuan upgrade identifies drying and carbonate redissolution
+as separate additions to an existing carbonate line. Drying is
+relevant to the dry carbonate purchase. Redissolution belongs to
+further processing and needs a documented recycle before it is
+counted against the carbonate output. Hanrui reports achieving 24
+batches per day and over eight tonnes per day of flash-dryer
+capacity for a powder precursor. The target column specifies tonnes
+of contained cobalt and the achievement column says tonnes. At 49.5%
+cobalt the two readings differ by about a factor of two. The company
+does not give paired dryer energy, final moisture and saleable mass.
+
+The Chinese cobalt-salt carbon-footprint standard uses a declared
+unit of one tonne of contained cobalt and gives 49.5% cobalt for
+pure carbonate. Its annex gives a climate factor for crude cobalt
+hydroxide per tonne, without a grade in that row. The factor can be
+used to check an independently built climate result once the feed
+basis is matched. It provides no physical water, residue or release
+inventory for either the feed or the finished carbonate. This
+evidence does not support approving the CLIC 3827 supplier.
+`Jinchuan carbonate line upgrade, scope of works <https://www.jnmc.com/index.php/index/detail/index?id=4305>`_,
+`Hanrui 2025 annual report, carbonate development project <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12095569>`_,
+`GB/T 48437–2026, section 6.2 and Tables A.1 and B.1 <https://www.998pdf.com/84854.html>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
