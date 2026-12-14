@@ -16349,14 +16349,30 @@ flocculant products. Its component sum is 31.283 g per tonne, matching
 the archived 31.3 g after rounding. The smaller row is the liquid
 Magnafloc LT 7990 polyamine coagulant, not another flocculant or an
 unspecified organic chemical. Its safety data sheet lists 45–55%
-active polymer by mass. These five exact purchases stay blocked
-until suitable UVEK supplies are reviewed. The identified chemistry
-does not change the archived amount or authorize a broad mapping.
+active polymer by mass. One scoped helper covers the dry flocculants.
+The other four purchases still need their own supply models.
 `Ferreira thesis, Table 4.7, p. 74 <https://drive.google.com/file/d/0B3uu1pbDiPLpb0Fmc2VYZmM4N3M/view>`_,
 `BASF Magnafloc LT 7990 safety data sheet, section 3 <https://aniq.org.mx/pqta/pdf/Magnafloc_LT7990%28MSDS%29.pdf#page=2>`_.
 `Ferreira and Leite, iron ore treatment and starch, Tables 1 and 6 <https://doi.org/10.1016/j.jclepro.2015.05.140>`_,
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, row 21 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC source selection, LCI_Review&Analysis_Details, row 174 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_.
+
+The five dry products in the first concentrator give 72.6% anionic
+and 27.4% nonionic powder on the reported purchased-mass basis.
+BrightPath reuses the two existing powder models and keeps the
+archived total of 31.3 g per tonne of concentrate. It represents
+Flonex 954 VHM with the documented anionic 954 product family.
+The exact formulation, plant and route are unknown. The anionic
+proxy ends at the plant gate, and the nonionic proxy includes
+its default road delivery. The nonionic branch assumes 90% active
+polymer per kg of commercial powder. The conversion models the
+five purchases as a mix without adding a physical blending step
+or changing the liquid coagulant dose.
+`SNF FA 920 VHM, dry nonionic powder, Table 1 <https://patents.google.com/patent/US20240141181A1/en>`_,
+`SNF AN 934 VHM product certification <https://www.snf.com/wp-content/uploads/2025/04/Halal-certificate-Shandong-2025.1.3-2028.2.27.pdf#page=2>`_,
+`SNF distributor, AN 954 powder family <https://tegetkimya.com/products/polyacrylamides/anionic-polyacrylamide-flocculant-anionic-pam>`_,
+`BASF Magnafloc 10 specification <https://files.dnr.state.mn.us/lands_minerals/northmet/dam-safety/references/npdes_sds_permit_app_vol5_v1.pdf#page=198>`_,
+`BASF Magnafloc 351 specification <https://s3.amazonaws.com/zcom-media/sites/a0i0h00000LMFEBAA5/media/mediamanager/Magnafloc_351_TI_EVH_0045.pdf#page=1>`_.
 
 Both Jiangxi concentration inventories use native European zinc sulfate
 monohydrate. The source market and its two kinds of supplier declare

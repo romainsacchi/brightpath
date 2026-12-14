@@ -5496,8 +5496,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4575,
             6776,
-            [8, 9, 10, 11, 12],
-            ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
+                [8, 9, 11, 12],
+                ["PA-14 F 30%", "Bulab 7099", "Magnafloc LT 7990", "cassava starch"],
         ),
         (4504, 6705, [7, 17], ["no NaCl concentration", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
@@ -6373,6 +6373,51 @@ def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
     unreviewed = audit.document([{**owner, "code": "unreviewed"}], context)
     blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is unreviewed
+
+
+def test_samarco_flocculant_preserves_the_dry_blend_and_keeps_the_liquid_coagulant_open():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-cc620f28c2eab956"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    (code,) = scope["runtime_foreground_codes"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    supply = {
+        "name": "market for chemical, organic",
+        "reference product": "chemical, organic",
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    powder = {**supply, **scope["exchange_match"]}
+    production = {**identity, "type": "production", "amount": 1}
+    foreground = {**identity, "code": code, "exchanges": [production, powder]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    source = audit.document([foreground], context)
+    result = audit.execute_background_migration(source, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    recipe_by_code = {row["code"]: row["brightpath_conversion"]["recipe_id"] for row in helpers}
+    (blend,) = [row for row in helpers if recipe_by_code[row["code"]] == "clic-samarco-dry-flocculant-blend"]
+    assert converted["exchanges"][1]["input"][1] == blend["code"]
+    assert converted["exchanges"][1]["amount"] == powder["amount"] == 3.13e-5
+    recipe_by_identity = {audit._identity(row): recipe_by_code[row["code"]] for row in helpers}
+    assert {recipe_by_identity[audit._identity(row)]: row["amount"] for row in blend["exchanges"][1:]} == pytest.approx(
+        {
+            "clic-tailings-polyacrylamide-powder": 22.713 / 31.283,
+            "clic-bat4ever-dry-polyacrylamide-homopolymer": 0.9 * 8.57 / 31.283,
+        }
+    )
+    assert source.data == [foreground]
+    liquid = {**supply, "amount": 1.67e-6}
+    blocked = audit.document([{**foreground, "exchanges": [production, powder, liquid]}], context)
+    rejected = audit.execute_background_migration(blocked, audit.TARGET, provider, audit.POLICY)
+    assert not rejected.succeeded and rejected.value is blocked
+    assert any(
+        issue.path == "datasets[0].exchanges[2]" and issue.code == "migration.clic_supplier_intent_unresolved"
+        for issue in rejected.report.issues
+    )
 
 
 def test_australian_copper_restores_only_the_reviewed_purchases_and_dry_tailings():

@@ -15431,41 +15431,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "archived_amount": 3.13e-05,
-      "basis": "Ferreira Table 4.7 reports the same rounded dose for a five-product flocculant blend in the first concentration plant. The archived generic organic chemical does not represent the Flonex and Magnafloc polymer grades. Confirm their charge, form and composition before applying any existing polymer recipe. Do not combine this exchange with the separate liquid coagulant.",
-      "links": [
-        {
-          "consumer_id": 4575,
-          "consumer_publication": 6776,
-          "exchange_index": 10,
-          "runtime_code_aliases": ["clic-f8f3c11a58184d24b69e67e14aee6070"],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0251",
-            "identity": [
-              "mining and concentration of iron ore concentrate, in brazil",
-              "iron ore concentrate",
-              "BR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://www.repositorio.ufop.br/handle/123456789/3508 (Ferreira thesis, Table 4.7, printed page 74)",
-        "https://doi.org/10.1016/j.jclepro.2015.05.140 (Ferreira and Leite, Tables 1 and 6)",
-        "https://zenodo.org/records/24278693 (record 4575, publication 6776, exchange 10)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for chemical, organic",
-        "chemical, organic",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "archived_amount": 1.67e-06,
       "basis": "Ferreira Table 4.7 identifies this exact dose as Magnafloc LT 7990. BASF specifies an aqueous aliphatic polyamine of about 45 to 55 percent active polymer, not a generic organic reagent, polyacrylamide or inorganic coagulant. Preserve the as-recorded solution mass and keep the separately recorded flocculants.",
       "links": [
