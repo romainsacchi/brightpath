@@ -23899,6 +23899,28 @@ exchange open pending a defensible model for refining and delivery.
 `Eti Maden, Etibor-48 applications in nonferrous metallurgy <https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2>`_,
 `KFN, dry ground calcium carbonate technical data <https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf>`_.
 
+The Kırka waste-pond assessment reports about 892,000 tonnes of
+pentahydrate per year and projects about one million cubic metres
+of process waste per year. Dividing the totals gives a site-level
+check of about 1.1 litres of waste per kilogram of product. The
+assessment describes on-site settling, water recirculation and lined
+ponds. The waste volume is neither freshwater withdrawal nor the
+liquid volume released to the environment. It does not isolate the
+Penta-I residue or distinguish the archived wet sludge from dry
+mineral waste. The 2019 public audit confirms that the new pond was
+still under construction at the time, with the existing ponds in use.
+
+Adding water to UVEK's anhydrous borax would also retain the upstream
+burden of making dry powder. On a pure-product basis, 0.691 kg of
+anhydrous borax corresponds to 1 kg of pentahydrate. That amount of
+the native powder already consumes about 9.4 MJ of industrial furnace
+heat and 0.65 kWh of European electricity. The Kırka Penta-I figures
+give 0.091 kWh and 1.66 kg of process steam per kilogram of the hydrated
+product. The different utility basis and production stages rule out
+using a mass-only adjustment to cover the casting purchase.
+`Kırka No. 7 waste pond assessment, project overview and waste management <https://www.scribd.com/document/806170659/Eti-Maden-Yeni-Atik-Baraji-CED-Raporu-2>`_,
+`Turkish Court of Accounts, 2019 Eti Maden report, waste pond construction <https://siyasalparadigmalar.org/wp-content/uploads/2021/02/ETI%CC%87-MADEN-2019.pdf#page=54>`_.
+
 The study uses propane for drying and ferrous-mineral separation. Its
 annual fuel energy divided by its annual gold output agrees with the
 archived 5.16 MJ of fuel per kilogram of gold. The archived machine

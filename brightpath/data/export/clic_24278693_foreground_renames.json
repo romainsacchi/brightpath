@@ -12830,7 +12830,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing, and the separate native anhydrous powder represents a different grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. Eti Maden confirms its pentahydrate is sold as a nonferrous casting flux. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The 2016 Kırka Penta-I audit instead gives 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Kırka generated electricity equal to 91% of site consumption and pumped settled pond water back to the Penta plants. The plant figures leave fresh-water intake, the handling and releases of the boron-bearing residues, and delivered freight unresolved.",
+      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing. Rehydrating the native anhydrous powder would retain the burdens of producing the dry grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. Eti Maden confirms its pentahydrate is sold as a nonferrous casting flux. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The 2016 Kırka Penta-I audit instead gives 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Kırka generated electricity equal to 91% of site consumption and pumped settled pond water back to the Penta plants. The waste-pond assessment's projected site-level waste volume does not give Penta-I releases or freshwater intake. The residue basis and delivered freight remain unresolved.",
       "links": [
         {
           "consumer_id": 4537,
@@ -12863,6 +12863,7 @@
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122 (Court of Accounts, Table 24, Kırka Penta-I input and output measurements)",
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=141 (Court of Accounts, Table 29, Kırka electricity production and consumption)",
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142 (Court of Accounts, Kırka waste ponds and Penta process-water reuse)",
+        "https://www.scribd.com/document/806170659/Eti-Maden-Yeni-Atik-Baraji-CED-Raporu-2 (Kırka No. 7 waste pond assessment, site waste volume and water circulation)",
         "https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf#page=2 (Eti Maden, pentahydrate uses in nonferrous metallurgy)"
       ]
     },
