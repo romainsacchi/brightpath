@@ -26547,6 +26547,26 @@ purchased at Rönnskär remains unspecified.
 `Tongling environmental bureau, Guochuan commissioning decision <https://sthjj.tl.gov.cn/tlssthjj/c00025/pc/content/content_1683771327382220800.html>`_,
 `Haoteng commissioning report, Tables 3.2-1 and 3.3-1 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=18>`_.
 
+A separate UVEK screen applies each powder scenario at the exact
+archived amount in all six records. At 2 kWh of processing electricity
+per kg of powder, the European primary and secondary copper scenarios
+give 1.81 and 1.69 kg CO₂e per kg. The European storage mix gives
+1.79 kg CO₂e, while its freshwater ecotoxicity is about 46
+CTUe per kg, compared with 30 for primary and 7.5 for secondary
+copper in this screen. Moving from 2 to 15 kWh adds about 0.53 kg
+CO₂e per kg for each feed and leaves the ecotoxicity ranking the
+same. The screen allows for a high melting-stack copper release
+using the full upper particulate estimate as copper.
+
+The six records allocate powder and electricity in the same ratio.
+At those doses the regional storage powder scenario gives about
+1.1% of the score of the Swedish electricity purchase for climate
+change, 1.2% for water use and 17% for freshwater ecotoxicity.
+This comparison covers those two purchases. The ecotoxicity
+spread makes the choice of copper feed material to the shared
+powder helper. The regional storage dataset includes imported
+and recycled copper and its own freight.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
