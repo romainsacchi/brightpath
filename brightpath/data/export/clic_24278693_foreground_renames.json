@@ -17802,9 +17802,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.349,
-      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "basis": "The 0.349 kg is the assumed difference between raw ore input and saleable concentrate, not a weighed disposal stream. The site reports boron-bearing residues sent to tailings dams and partial recovery of Bigadiç slurry. The cited mass balance does not separate dry rejects from solids in water or identify the fraction sent to either destination.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite, row 21)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S1 note e)",
+        "https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43 (Bigadiç slurry recovery)",
         "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
         "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
         "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
@@ -17838,9 +17840,10 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.4171,
-      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "basis": "The 0.4171 kg is the difference between 0.9171 kg of modelled wet sludge and the 0.5 kg difference between concentrate input and acid product. Both are estimates, and the former comes from rescaling the Kırka pentahydrate sludge, not from the boric acid plant. The published boron-bearing residues do not establish a separate measured mineral output or its receiving treatment. Do not assign a landfill service or merge this amount with the separate sludge row.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite, row 41)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S1 note f)",
         "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
         "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
         "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
@@ -17874,9 +17877,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.4375,
-      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "basis": "The cited Kırka concentrator estimate gives 350,000 tonnes of mineral waste for 800,000 tonnes of concentrate, matching the archived 0.4375 kg per kg. Separately sampled boron-bearing residues from the concentrator include both clay and fine wastes from the dump. A distinct clay-rich slurry is documented at the concentrator, but the published mineral-waste total does not apportion it among solid deposition and slurry or give the moisture and release basis.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal, row 22)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 notes k and l)",
+        "https://www.sciencedirect.com/science/article/pii/S0360132305003069 (separate clay and fine waste samples from the Kırka concentrator dump)",
         "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
         "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
         "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
@@ -17910,9 +17915,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.7375,
-      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "basis": "The 0.7375 kg is an estimated remainder after subtracting the product and the solids in a separate sludge line from the concentrate input. The operator documents haulage of solid clay from the Penta factories to the onsite dump slope. This supports a route for boron-bearing residues, but does not verify that the full archived estimate is hauled there or quantify its water and boron releases. The native off-site non-sulfidic tailings inventory accounts for land only. Keep the solid-waste and sludge rows separate.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal, row 40)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 notes m and n)",
+        "https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3 (Penta plant solid clay haulage to the dump slope, sections 1.3 and 1.3.1)",
         "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
         "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
         "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"
@@ -17946,9 +17953,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.2844,
-      "basis": "The Turkish boron workbook uses a generic inert-waste treatment for this mass. The published mine and refining evidence describes boron-bearing residues and site waste ponds rather than construction debris. The archived row does not identify moisture, composition or the receiving treatment for this mass. Verify these before selecting a UVEK treatment.",
+      "basis": "The 0.2844 kg is the estimated concentrate-to-product difference minus sludge solids extrapolated from the pentahydrate process. The operator documents reuse of weak borax decahydrate solution from the waste pond. That liquid recovery does not establish the fate of the separate boron-bearing residues. No decahydrate-specific mass, destination and leaching inventory was found for the archived solids.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR3_BoraxDeca_TR_Tincal, row 13)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 note o)",
+        "https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43 (Kırka weak borax decahydrate solution recovery)",
         "https://doi.org/10.3390/su14031787 (sections 1.2 and 5, mineral concentration and estimated waste)",
         "https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23 (Kırka clay wastes and boron leaching)",
         "https://dergipark.org.tr/en/pub/ngumuh/article/1088309 (boron-bearing waste ponds at the Turkish boric acid operations)"

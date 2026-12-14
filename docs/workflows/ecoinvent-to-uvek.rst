@@ -26675,6 +26675,33 @@ exchanges with a mineral construction landfill.
 `Türkbay et al., process and estimated waste inventory <https://doi.org/10.3390/su14031787>`_,
 `OekoRess II, Kırka mine and clay wastes <https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/5-09_20200117_oekoressii_turkey_case_study_final_v2.pdf#page=23>`_.
 
+The source supplement gives a different basis for several of these
+amounts. The colemanite concentrator's 0.349 kg per kilogram is the
+assumed difference between ore input and concentrate output. The boric
+acid plant's 0.4171 kg comes from subtracting a concentrate-to-product
+mass difference from estimated wet sludge. The Kırka concentrator's
+0.4375 kg per kilogram also matches a published annual waste estimate.
+Samples from the concentrator dump identify two distinct solid wastes,
+clay and fines, without a split of the reported total.
+
+At the Kırka Penta plants, the operator documents a conveyor and
+truck route for solid clay to an onsite dump slope. The 0.7375 kg in
+the pentahydrate inventory is an estimated remainder, so the tender
+alone cannot assign that full mass to the dump. The decahydrate
+inventory extrapolates its solid waste from the pentahydrate process.
+The operator's recovery of a weak decahydrate solution covers a
+different stream. BrightPath's UVEK 2025 candidate for off-site
+non-sulfidic tailings includes only land use and land transformation.
+Field measurements show boron in water that contacts the Kırka
+tailings. They cannot assign a release per kilogram of any of these
+five streams. A helper would need separate quantities for the solids
+sent to the dump or recovered, along with the releases from disposal.
+`Türkbay et al., Tables S1 and S2, notes e, f, k and m–o <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`__,
+`Kavas, Kırka concentrator waste samples <https://www.sciencedirect.com/science/article/pii/S0360132305003069>`__,
+`Eti Maden, solid waste haulage specification <https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3>`__,
+`Eti Maden, decahydrate solution recovery <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43>`__,
+`Yuce and Ugurluoglu Yasin, Kırka water sampling <https://tao.tcgu.org.tw/index.php/articles/archive/hydrology/item/download/1104_83dc4237e6c620a347ff93dedfb1ed7b>`__.
+
 The colemanite and tincal concentrators (4401 and 4405) reuse the
 existing UVEK PVC market for their positive bulk-resin inputs.
 The source tables list PVC separately and the RAWCLIC workbook
