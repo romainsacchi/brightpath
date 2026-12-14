@@ -8012,6 +8012,157 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sodium hydrosulfide",
+        "sodium hydrosulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original BAT4EVER nickel-sensitivity workbook records this separate sodium hydrosulfide purchase. It gives no commercial grade or supplier. Keep its mass and the independently recorded hydrogen sulfide input. A comparable North American supply needs a documented production boundary and product form.",
+      "links": [
+        {
+          "consumer_id": 3884,
+          "consumer_publication": 6085,
+          "exchange_index": 24,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.00099,
+          "archived_comment": "Source 0.Ni!A405; published amount 0.00099 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "686148d0a840591eb650da866c08aa2f",
+            "identity": [
+              "nickel refining, class 1, supply sensitivity, low case",
+              "nickel, class 1",
+              "CA",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-8c8d6eca86ab40498da43f6b06f529c6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Ni row 405)",
+        "https://zenodo.org/records/24278693 (CLIC record 3884, publication 6085, exchange 24)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hydrosulfide",
+        "sodium hydrosulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. It does not state the hydrosulfide concentration or commercial form. Keep both masses and establish a matching supply before using this exchange.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.00735,
+          "archived_comment": null,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-a54b3e2fcfbb4046bf631ddf5361648d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (TianGong cobalt sulfate inventory, separate sulfide and hydrosulfide purchases)",
+        "https://zenodo.org/records/24278693 (CLIC record 4447, publication 6648, exchange 16)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hydrosulfide",
+        "sodium hydrosulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The source reports 100% sodium hydrosulfide on an active-mass basis for Yanacocha water treatment. Later permits list solution and a 70% product among allowed cargos on routes to Yanacocha, and a Peruvian operator documents both solution finishing and imported feed. These records establish plausible alternatives, but no particular supplier or grade for the historical purchase. Keep the active mass while establishing an appropriate upstream production and delivery route.",
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.3774915121327522,
+          "archived_comment": null,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-fa6db6a4da1d4aa394ff05a8c4101025"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen dissertation, Table B-10, active purchase)",
+        "https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7 (solution cargo and Yanacocha route)",
+        "https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21 (70% cargo authorized on route list that includes Yanacocha)",
+        "https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=6 (Peruvian finishing plant imports product feed)",
+        "https://zenodo.org/records/24278693 (CLIC record 4539, publication 6740, exchange 10)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hydrosulfide",
+        "sodium hydrosulfide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The source calculates sodium hydrosulfide for molybdenum precipitation on a stoichiometric basis and reports a separate hydrogen sulfide emission during use. The model does not identify the commercial grade. Keep the active demand and the separate use-stage release. A helper must represent the upstream supply and must not count the use-stage release again.",
+      "links": [
+        {
+          "consumer_id": 4987,
+          "consumer_publication": 7188,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.04987320371935756,
+          "archived_comment": null,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0663",
+            "identity": [
+              "ammonium paratungstate production",
+              "ammonium paratungstate",
+              "US",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-d54fafd27fac4513a384d12e401e0a61"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Furberg et al., Tables S1 and S18, stoichiometric sodium hydrosulfide demand and separate use-stage release)",
+        "https://zenodo.org/records/24278693 (CLIC record 4987, publication 7188, exchange 10)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for refinery sludge",
         "refinery sludge",
         "Europe without Switzerland",

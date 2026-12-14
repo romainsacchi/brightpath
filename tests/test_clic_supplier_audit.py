@@ -5131,6 +5131,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
         (4052, 6253, [9], ["one kilogram of passive earpiece and speaker electronics"]),
         (4058, 6259, [2, 10], ["two separate one-kilogram purchases of film capacitors"] * 2),
+        (3884, 6085, [24], ["independently recorded hydrogen sulfide input"]),
         (
             4194,
             6395,
@@ -5289,10 +5290,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [13, 14, 21, 22, 26, 28, 29],
+            [13, 14, 16, 21, 22, 26, 28, 29],
             [
                 "Equal amounts do not distinguish the two rows",
                 "Equal amounts do not distinguish the two rows",
+                "separately from 12.45 kg of sodium sulfide",
                 "butyl xanthate",
                 "butylamine aerofloat",
                 "N902 formulation",
@@ -5371,9 +5373,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4539,
             6740,
-            [7, 14, 18, 21],
+            [7, 10, 14, 18, 21],
             [
                 "fractions of a complete plant",
+                "100% sodium hydrosulfide on an active-mass basis",
                 "a factor of 50 lower",
                 "0.8 square metres per system",
                 "diamond exploration drill",
@@ -5462,7 +5465,16 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4986, 7187, [1, 4, 6, 11], ["potassium salt", "flotation frother", "pine oil dose", "quebracho powder"]),
-        (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
+        (
+            4987,
+            7188,
+            [10, 16, 21],
+            [
+                "molybdenum precipitation on a stoichiometric basis",
+                "Confirm the mass-to-volume conversion",
+                "ten times the volume",
+            ],
+        ),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
         (5006, 7207, [11], ["unnamed desalting agent"]),

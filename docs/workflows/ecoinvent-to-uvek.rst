@@ -22292,6 +22292,34 @@ local purchase. It does not resolve the four global-market links.
 `UNMSM plant engineering study, sections 6.10–6.11 and Table 52 <https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43>`_,
 `Gold Fields Peru, Reactivos Nacionales safety data sheet <https://www.goldfields.com.pe/wp-content/uploads/2022/04/GF-MP-1167A-Sulfhidrato-de-sodio-NaSH-de-Renasa.pdf#page=1>`_.
 
+Later Peruvian permits list liquid sodium hydrosulfide and a 70%
+product among authorized cargoes for routes that include Yanacocha.
+They give neither the mine's actual shipments nor its supplier for
+the study period. The 2023 Tacna permit documents an additional
+supply route. Corporación Química Solís imports sodium hydrosulfide
+from Shanghai Baijin and finishes a 42% solution in Peru. Shandong
+Jindian, a Baijin subsidiary, also documents exports to Peru from
+its joint carbon disulfide and sodium hydrosulfide plant. Assigning
+all production to Peru would omit the upstream manufacture. Per
+kilogram of active reagent, a 42% solution carries about 2.38 kg of
+product, while a 70% product carries 1.43 kg. The product form affects
+the freight burden, even when both deliver the same active mass.
+
+The original Canadian nickel workbook gives a separate sodium
+hydrosulfide purchase and hydrogen sulfide input. The Xinjiang cobalt
+source gives separate sodium hydrosulfide and sodium sulfide masses.
+The tungsten study derives its input on an active stoichiometric
+basis and reports a separate use-stage hydrogen sulfide emission.
+These records narrow the intended products and boundaries. They
+leave the supplier mix, finishing and delivery open for each use.
+`Peru transport authorization 650-2018, solution cargo and Yanacocha route <https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7>`_,
+`Peru transport report 1177-2024, 70% cargo and route list <https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21>`_,
+`Peru PRODUCE decision 416-2023, raw material sourcing and solution finishing <https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=20>`_,
+`Shandong Jindian exports to Peru and Chile <https://weifang.iqilu.com/wfminsheng/2024/0315/5617849.shtml>`_,
+`BAT4EVER workbook, 0.Ni rows 388 and 405 <https://zenodo.org/records/12724733>`_,
+`TianGong Xinjiang cobalt sulfate inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
 The US ammonium paratungstate inventory has two separate wastewater
 quantity issues. The first copies the deionized wash-water mass in
 kilograms into a treatment demand in cubic metres without changing the
