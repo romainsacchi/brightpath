@@ -14841,6 +14841,25 @@ outside the saleable acid and reported stack flow.
 `Chilean environment ministry, historical smelter capture table <https://planesynormas.mma.gob.cl/archivos/2014/proyectos/Folio_N__537-561.pdf#page=1>`_,
 `Caletones regulatory monitoring report, summary table <https://snifa.sma.gob.cl/General/Descargar/1104383475#page=3>`_.
 
+The Ministro Hales permit gives a design comparison for treating
+roasting gas separately. Its dry-gas capacity is 82,000 normal cubic
+metres per hour for 360 days a year, with 330,797 tonnes of acid sold
+at design output. That is about 2.14 normal cubic metres of inlet
+gas per kilogram of acid at the stated capacities. The project's
+779 tonnes of SO₂ emissions per year correspond to about 2.35 g per
+kilogram of acid if all of those emissions are assigned to the acid
+plant. This upper estimate uses the project-wide emission total.
+Kuipers reports 30 g per kilogram from the acid plant. The permit
+also sends arsenic-bearing effluent to a separate treatment plant.
+Chuquicamata's permit identifies a weak-acid effluent from gas
+cleaning, while Potrerillos tracks acid sludge separately. These
+reports identify outlets that the short Kuipers balance omits. The
+amounts and composition of those outlets remain open for the
+global-average plant in the Kuipers model.
+`Ministro Hales assessment, sections 1.6 and 3 <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=06%2Fa7%2Fa5b23abaf0d09dc1fe026d661d968d617721>`_,
+`Chuquicamata acid plant assessment, weak-acid effluent <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=d2%2F1e%2Fc4bbb3efff4c802554a6168d1ee69494fc75>`_,
+`Potrerillos sulfur and arsenic balance, cleaning wastes <https://snifa.sma.gob.cl/General/Descargar/1125397029#page=20>`_.
+
 The separate refinery air release in CLIC 3864 also needs a source
 check before building that treatment. If its 0.228 kg is pure acid,
 it contains about 74.5 g of sulfur per kilogram of refined copper.
