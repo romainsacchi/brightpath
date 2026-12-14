@@ -18458,7 +18458,7 @@
       ],
       "archived_amount": -0.150723959960653,
       "archived_amount_sign": -1,
-      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. On the reviewed solution basis, the acid and caustic are close to the neutralisation ratio. This sum gives no rinse-water volume or evidence that the baths are combined. The NMC111 copper workbook lists a thousandth of the NMC811 waste mass under the same unit. Confirm the intended liquid volume, contamination and whether the residue is collected, neutralised or recovered before replacing the signed waste exchanges.",
+      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. The copper recipe assigns the caustic purchase to neutralisation. The archived doses would yield about 0.296 kg of sodium sulfate per kg of foil in a simplified metal-free balance. The recorded water is too low to keep that salt in solution at 20 degrees Celsius. The NMC111 copper formula also reports one thousandth of the corresponding NMC811 waste mass. Verify the rinse and bath volumes, dissolved metals, and where the salt, water and sludge go before choosing a treatment.",
       "links": [
         {
           "consumer_id": 1221,
@@ -18532,6 +18532,8 @@
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 rows 157–160 and 185–188; NMC811 rows 158–161 and 186–189)",
         "https://doi.org/10.1021/es903729a (Notter et al., supporting Table S13, 50 percent caustic solution)",
+        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=198 (Tables B.34 and B.35, waste placeholder calculated from the two reagents)",
+        "https://pubs.usgs.gov/bul/0717/report.pdf#page=10 (Table 1, sodium sulfate solubility)",
         "https://zenodo.org/records/24278693 (CLIC records 1221, 1222, 1258 and 1259; archived foil recipes)"
       ]
     },
@@ -18544,7 +18546,7 @@
       ],
       "archived_amount": -0.00353122958085402,
       "archived_amount_sign": -1,
-      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. On the reviewed solution basis, the acid and caustic are close to the neutralisation ratio. This sum gives no rinse-water volume or evidence that the baths are combined. The NMC111 copper workbook lists a thousandth of the NMC811 waste mass under the same unit. Confirm the intended liquid volume, contamination and whether the residue is collected, neutralised or recovered before replacing the signed waste exchanges.",
+      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. The copper recipe assigns the caustic purchase to neutralisation. The archived doses would yield about 0.296 kg of sodium sulfate per kg of foil in a simplified metal-free balance. The recorded water is too low to keep that salt in solution at 20 degrees Celsius. The NMC111 copper formula also reports one thousandth of the corresponding NMC811 waste mass. Verify the rinse and bath volumes, dissolved metals, and where the salt, water and sludge go before choosing a treatment.",
       "links": [
         {
           "consumer_id": 1221,
@@ -18618,6 +18620,8 @@
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 rows 157–160 and 185–188; NMC811 rows 158–161 and 186–189)",
         "https://doi.org/10.1021/es903729a (Notter et al., supporting Table S13, 50 percent caustic solution)",
+        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=198 (Tables B.34 and B.35, waste placeholder calculated from the two reagents)",
+        "https://pubs.usgs.gov/bul/0717/report.pdf#page=10 (Table 1, sodium sulfate solubility)",
         "https://zenodo.org/records/24278693 (CLIC records 1221, 1222, 1258 and 1259; archived foil recipes)"
       ]
     },
@@ -18630,7 +18634,7 @@
       ],
       "archived_amount": -0.385744810458492,
       "archived_amount_sign": -1,
-      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. On the reviewed solution basis, the acid and caustic are close to the neutralisation ratio. This sum gives no rinse-water volume or evidence that the baths are combined. The NMC111 copper workbook lists a thousandth of the NMC811 waste mass under the same unit. Confirm the intended liquid volume, contamination and whether the residue is collected, neutralised or recovered before replacing the signed waste exchanges.",
+      "basis": "Crenna describes the spent-solvent rows as a mass-balance placeholder for sodium hydroxide and sulfuric acid used in foil pretreatment. The three waste rows sum to the commercial 50 percent caustic solution and active sulfuric acid masses. The copper recipe assigns the caustic purchase to neutralisation. The archived doses would yield about 0.296 kg of sodium sulfate per kg of foil in a simplified metal-free balance. The recorded water is too low to keep that salt in solution at 20 degrees Celsius. The NMC111 copper formula also reports one thousandth of the corresponding NMC811 waste mass. Verify the rinse and bath volumes, dissolved metals, and where the salt, water and sludge go before choosing a treatment.",
       "links": [
         {
           "consumer_id": 1221,
@@ -18704,6 +18708,8 @@
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 rows 157–160 and 185–188; NMC811 rows 158–161 and 186–189)",
         "https://doi.org/10.1021/es903729a (Notter et al., supporting Table S13, 50 percent caustic solution)",
+        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=198 (Tables B.34 and B.35, waste placeholder calculated from the two reagents)",
+        "https://pubs.usgs.gov/bul/0717/report.pdf#page=10 (Table 1, sodium sulfate solubility)",
         "https://zenodo.org/records/24278693 (CLIC records 1221, 1222, 1258 and 1259; archived foil recipes)"
       ]
     },

@@ -9619,8 +9619,31 @@ treatment in each inventory. Swiss guidance distinguishes spent acidic
 and alkaline baths from rinse water containing metals. The workbook
 gives no rinse-water quantity and leaves the decision to combine,
 separate or recover the liquid residues open.
+
+The Crenna workbook explicitly assigns the copper line's caustic to
+neutralising its spent acid. The inherited Notter recipe describes
+acid pretreatment for copper and caustic cleaning for aluminium.
+Baars uses Crenna's reagent sum for both foil types and retains the
+spent-solvent label. This confirms how the proxy was constructed.
+It does not identify a collection volume or a receiving facility.
+
+If the archived doses reacted together without rinses or dissolved
+metal, one kilogram of foil would produce about 0.296 kg of sodium
+sulfate with 0.242 kg of water. The water includes that in the caustic
+solution and that formed in the reaction. At 20 °C the pure-water
+solubility benchmark is 0.194 kg of salt per kilogram of water.
+Keeping all that salt dissolved would require about 1.28 kg of extra
+water on this simplified basis. This is a mass-balance check. It does
+not quantify the actual rinse water, salt crystals or final effluent.
+The salt and any dissolved metal need their own treatment evidence.
+A Swiss plant documents neutralisation, precipitation and filtration
+for this waste family, with water and sludge managed separately.
+It gives no composition or operating inventory for these foil wastes.
 `Notter et al., Supporting Information Table S13 <https://sources-acontresens.nousprod.ch/wp-content/uploads/2020/03/Notter_etal_Contribution_of_LiIon_Batteries_final_es903729a_si_001.pdf>`_,
 `Crenna et al., supplementary inventory, collector-foil pretreatment <https://doi.org/10.1016/j.resconrec.2021.105619>`_,
+`Baars, collector foil inventories, Tables B.34–B.35 <https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=198>`_,
+`USGS, sodium sulfate solubility, Table 1 <https://pubs.usgs.gov/bul/0717/report.pdf#page=10>`_,
+`Chiresa, physicochemical treatment of liquid waste <https://www.chiresa.ch/anlagen-sonderabfallbehandlung/>`_,
 `FOEN, waste from chemical surface treatment of metals <https://www.bafu.admin.ch/de/klassierung-von-abfaellen-aus-der-chemischen-oberflaechenbearbeitung-von-metallen>`_,
 `Published CLIC archive, records 1221, 1222, 1258 and 1259 <https://zenodo.org/records/24278693>`_.
 
