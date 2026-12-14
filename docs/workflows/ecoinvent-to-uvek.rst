@@ -8254,6 +8254,25 @@ route that accounts for the spent salt as well as the organic load.
 `European Commission, Textiles BREF (2023), Tables 2.6 and 2.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf#page=98>`_,
 `Danish Environmental Protection Agency, dye-bath salt recovery, section 2.2 <https://www2.mst.dk/udgiv/publications/2002/87-7972-009-0/html/kap02_eng.htm>`_.
 
+The Wuhu Fuchun loose-cotton project separates scouring, the dye bath
+and its rinses, fibre softening, and drying. Its planned bath uses
+6 litres per kilogram of fibre and 30–60 g of reactive dye per kilogram
+of fibre. On the CLIC loading basis this would be about 18–35 g of dye
+per coat. Table 5-1 gives 5,280 tonnes of anhydrous sodium sulfate for
+30,000 tonnes of dyed fibre at planned capacity, or 176 g per kilogram
+of finished fibre. UVEK has a native sodium sulfate supplier. The same
+table includes fresh soft water, reused water and steam condensate
+for the full line, so its total cannot be assigned to dyeing alone.
+The project sends wastewater through biological treatment, coagulation,
+decolouring and a membrane bioreactor, with reverse osmosis for partial
+reuse. Applying the native municipal treatment alone would omit these
+steps and leave the fate of the spent salt unresolved. This design
+provides a separate industrial check on the bath and the treatment
+boundary. The choice of dye and its production inventory, the final
+salt discharge and the dyeing-stage fibre losses still need evidence
+for the published coat before approving a helper.
+`Wuhu Fuchun feasibility study, sections 4.1 and 8.1 and Table 5-1 <https://static.cninfo.com.cn/finalpage/2021-11-17/1211602946.PDF#page=41>`_.
+
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
 39,000 tonnes of unformulated dry powder per year, its synthesis
