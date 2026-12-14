@@ -24705,10 +24705,25 @@ recorded hours already reproduce the original study. Use the native lorry
 or excavator manufacture as a mass-scaled proxy, with the reported
 machine life. The separately recorded exploration, extraction and pad
 diesel use the same combustion-only proxy without changing their energy
-amounts. The exploration diamond drill itself is still open. The study
-gives its hours and records bits and fuel separately, but does not identify
-it as the extraction drill or give its mass and service life. Do not
-reuse the extraction drill factor for that exchange.
+amounts.
+
+The exploration diamond drill uses the same native hydraulic digger
+manufacturing inventory at medium confidence with its own equipment
+factor. The 5.66-tonne LF90C is a representative surface coring rig.
+The operator lists Boart Longyear among historical Yanacocha contractors
+and gives no rig model for the archived year. A ten-year accounting
+life and a reported drilling fleet's 389 twelve-hour shifts per rig per
+year give a lifetime scenario of about 46,656 booked hours. At the
+archived 0.528 hours per kilogram of gold, this represents about 64 g
+of equipment manufacture. Using 14,000 hours, the life of a different
+drill in the same study, would give 213 g. Neither value measures
+the original rig's lifetime. The approved exchange covers manufacture
+at the factory gate and excludes separate tools, rebuilds, transport
+and the separately inventoried fuel.
+`Yanacocha historical contractor list <https://s24.q4cdn.com/382246808/files/doc_downloads/operations_projects/south_america/yanacocha/Balance-Social-1992-2001.pdf#page=20>`__,
+`Boart Longyear LF90C specifications <https://www.interempresas.net/FeriaVirtual/Catalogos_y_documentos/190497/Catalogo-de-ma--769-quinas-2014.pdf#page=17>`__,
+`Boart Longyear annual report, surface coring rig accounting life <https://media.corporate-ir.net/media_files/IROL/20/207760/2013%20Annual%20Report/assets/downloads/Boart_Longyear_AR_2013_Financial_Report.pdf#page=26>`__,
+`DDH1 prospectus, Table 8, FY17 rig counts and shifts <https://announcements.asx.com.au/asxpdf/20210308/pdf/44tfrplfb82mgb.pdf#page=75>`__.
 
 The original leaching model also confirms a separate purchase of loose
 calcium hydroxide. This uses native loose hydrated lime by kilogram. The

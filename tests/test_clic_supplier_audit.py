@@ -5468,13 +5468,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4539,
             6740,
-            [7, 10, 14, 18, 21],
+            [7, 10, 14, 18],
             [
                 "fractions of a complete plant",
                 "100% sodium hydrosulfide on an active-mass basis",
                 "a factor of 50 lower",
                 "0.8 square metres per system",
-                "diamond exploration drill",
             ],
         ),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
@@ -6586,7 +6585,21 @@ def test_yanacocha_extraction_reuses_equipment_supply_without_changing_fuel_ener
         "Fuel in building machine, hydraulic digger, average",
         fuel_exchange["amount"],
     )
-    unreviewed = {**machine_exchange, "amount": 0.5283316978509914, "comment": "exploration drill"}
+    (drill,) = [
+        alt
+        for alt in audit.reviewed_native_alternatives(review)
+        if alt["exchange_match"]["amount"] == 0.5283316978509914
+    ]
+    exploration = {**machine_exchange, **drill["exchange_match"]}
+    for code in ("rawclic-reviewed-0215", "clic-fa6db6a4da1d4aa394ff05a8c4101025"):
+        drilling = {**owner, "code": code, "exchanges": [production, exploration]}
+        document = audit.document([drilling], context)
+        result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded
+        _, equipment = result.value.data[0]["exchanges"]
+        assert (equipment["name"], equipment["unit"]) == ("Hydraulic digger", "unit")
+        assert equipment["amount"] == pytest.approx(0.5283316978509914 * 5656 / (21695 / 55.8 * 12 * 10) / 15000)
+    unreviewed = {**exploration, "comment": "unreviewed drilling exchange"}
     extra = audit.document([{**owner, "exchanges": [*owner["exchanges"], unreviewed]}], context)
     assert not audit.execute_background_migration(extra, audit.TARGET, provider, audit.POLICY).succeeded
 
