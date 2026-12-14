@@ -19875,7 +19875,7 @@ reviewed on the sponge basis.
 Framatome's Jarrie process description independently confirms that this
 is a sponge product, before alloying. Andra documents two distinct
 radioactive residue streams from chlorination and chloride purification.
-Its public inventory reports conditioned stock, including legacy waste,
+Its public inventory reports drummed stock, including legacy waste,
 and a feed change from zircon to fused zirconia in 2011. A stock volume
 cannot be divided by current plant output to obtain a waste quantity
 per kilogram of sponge. That still leaves product-specific utilities,
@@ -19899,6 +19899,27 @@ miss that boundary.
 `Jarrie annual waste-generation filing <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2024-08/2023_01_23_annexecourrier_livrable.pdf>`_,
 `Jarrie capacity permit, p. 16 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/lBTc7M31Db0Q2qge0b9GLVQqmMFlFsJg#page=16>`_,
 `Jarrie discharge inspection, pp. 4–5 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/WNWGURxDQiagyehNzhD8FE44OZdi0b4M>`_.
+
+Andra's annual Jarrie returns for waste family F6-8-03 give
+3,678.6, 3,711.6, 3,790.8 and 3,916.8 m³ at the end of 2021
+through 2024. The three net increases are 33.0, 79.2 and 126.0 m³.
+Their mean of 79.4 m³ per year is close to Framatome's estimate
+of 85 m³ per year. These are changes in reported stock. The 2022
+inventory and plant filing also differ by 48 drums, or 9.6 m³.
+The calculation supports the order of magnitude of recent drummed
+waste. It does not establish gross generation, the split between
+the two residues or same-year sponge output.
+
+Andra's disposal study considers about 17,400 m³ of final packages
+across the two residue streams for its 2050 scenario. Framatome's
+own projection gives about 6,100 m³ at the drummed storage stage.
+The two figures illustrate the importance of tracking volume at
+each stage. Neither report establishes a package conversion factor
+for current production. A UVEK waste service needs a clearly matched
+inlet before either quantity can be used.
+`Andra annual waste returns, Jarrie and family F6-8-03 <https://inventaire.andra.fr/les-donnees-annuelles/linventaire-national-en-open-data>`__,
+`Framatome on-site storage projection <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2024-08/2023_01_23_annexecourrier_livrable.pdf>`__ and
+`Andra disposal options, section 2.1.2 and the two Jarrie residue sheets <https://www.andra.fr/sites/default/files/2024-06/Sch%C3%A9ma%20industriel%20de%20gestion%20des%20d%C3%A9chets%20FA-VL%20-%20D%C3%A9finition%20des%20options%20de%20gestion.pdf#page=20>`__.
 
 The June 2026 inspection reports 126.97 tonnes of waste incinerated on
 site in 2025. The permitted feeds include reduction residues and cleaning
