@@ -41936,6 +41936,30 @@ suppliers for water and waste treatment. The archived purchase
 remains open.
 `Solaris Chemtech environmental impact assessment, sections 2.6, 2.8 and 2.10, under Copy of EIA/EMP <https://environmentclearance.nic.in/auth/ECGeneral_Report.aspx?pid=42273>`_.
 
+The 2024 compliance report distinguishes the operating n-propyl
+bromide line from the proposed expansion. Unit 2 reports 819 tonnes
+of n-propyl bromide from July to December and no n-butyl bromide
+in the same period. The report confirms segregation, treatment and
+internal reuse of the bromopropane effluent. The 14.68 m³/day
+figure appears in the permit condition and is repeated in the
+compliance response. There is no matching daily flow series for the
+line. The report also says dilute sulfuric acid from the bromopropane
+and hydrobromic acid lines is reused in bromine production. A model
+for this site needs to account for that internal reuse before assigning
+any acid to disposal or crediting a saleable coproduct.
+
+The monitored bromide scrubber outlet reports 11.61–16.85 mg/Nm³
+of HBr and 1.19–1.81 mg/Nm³ of elemental bromine. The outlet
+serves multiple processes, and the report gives no matched gas
+volume by product. Even November, when no n-propyl bromide was
+reported, has measurements at that outlet. The design bromine
+input also exceeds the amount in one kilogram of pure product by
+about 75 g. That gap includes all possible recovery and losses
+and cannot be assigned to air or water. Use the published operating
+route to narrow the helper's treatment boundary. It leaves the
+bromine balance, treatment inputs and product-specific releases open.
+`Solaris Chemtech regulatory compliance report, July–December 2024, stack monitoring, production, Water Act item 3.4 and waste minimisation measures <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_27_May_2025_1453260201ADSReply--Solaris_c.pdf#page=24>`_.
+
 The former Xiangzhong line in Hunan reports 0.864 kg of boiler
 coal and 2.205 kg of process wastewater per kilogram of packaged
 product. That product contains about 90% bromopropane in its
