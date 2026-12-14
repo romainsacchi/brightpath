@@ -8329,6 +8329,21 @@ yet support approving a complete finishing helper.
 `Momentive, example of a 30% active cotton textile softener <https://www.momentive.com/content/dam/momentive/en-us/products/tds/magnasoft/Magnasoft-SRS.pdf#page=2>`_,
 `OECD, fabric finishing emission scenario, Release 8 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/emission-scenario-document-on-chemicals-used-in-fabric-finishing-or-fabric-coating_2c23db49/53392feb-en.pdf#page=58>`_.
 
+The Haishu finishing plant treats most fabric by heat setting directly.
+It soaks and softens the heathered fabric separately. Its reported
+site totals imply about 0.42 g of softener product, 0.19 m³ of natural
+gas and 0.38 litres of process wastewater per kilogram of fabric.
+The measured inlet COD of 76 mg/L corresponds to about 29 mg of COD
+per kilogram on that whole-plant basis. The permit gives estimated
+outlet loads and specifies on-site treatment before sewer discharge.
+The report does not give the share of fabric that receives wet
+softening or assign water and energy separately to that share. Its
+whole-plant averages would understate the softener and wastewater
+per kilogram of the wet-finished fabric. Use the study to distinguish
+a predominantly dry finish from the wet finishing cases. It does not
+establish which route the lab-coat inventory uses.
+`Haishu finishing plant assessment, materials and process, Table 1-7 <https://www.haishu.gov.cn/attach/0/16753f35ab3c4c1e873ce11376aa4699.pdf#page=8>`_.
+
 The full Cotton Incorporated report also gives a finishing-only
 inventory based on surveys of six knit mills. Its T-shirt example
 lists 1,180 kg of finished fabric. Per kilogram of that output, the
