@@ -19456,6 +19456,21 @@ continuous silicon carbide fibre supply.
 `NASA, GE composite material and specimens <https://ntrs.nasa.gov/api/citations/20230015441/downloads/TM20230015441%20Final.pdf?attachment=true#page=6>`_,
 `Gennevilliers expansion application, sections 4.1–4.3 <https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/projet_cerfa_14734-04_etude_cas_par_cas_pac_2-signe.pdf#page=3>`_.
 
+The Huntsville campus reports making Hi-Nicalon Type S fibre and
+prepreg. Its 2024 US EPA filing records 7.71 kg of fugitive xylene
+releases and 15.24 tonnes of xylene sent for off-site recycling. It
+also records 4.54 kg of boron trichloride releases, split evenly
+between stack and fugitive air. GE announced a design output of up to
+20 tonnes of ceramic composite material per year across the campus.
+That figure covers a different product boundary from fibre alone.
+The EPA figures cover the facility without a split by operation.
+Modelling either production step still requires matched output,
+utilities and the split of emissions and solvent recycling between
+the fibre and prepreg plants. Keep the three composite purchases open.
+`GE, Huntsville production and design output <https://www.geaerospace.com/news/articles/manufacturing/ge-aviation-building-us-blueprint-industrialize-cmcs>`__,
+`GE, fibre grade and prepreg made at Huntsville <https://careers.geaerospace.com/global/en/huntsville/1000>`_,
+`US EPA, 2024 Alabama TRI records for facility 3575WGNRLL25235 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
