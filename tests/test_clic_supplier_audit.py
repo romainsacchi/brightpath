@@ -4594,12 +4594,13 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
     assert not prepare_clic_foregrounds([owner], source)
 
 
-def test_oceania_alumina_landfill_subtracts_only_the_exact_hazardous_subtotal():
+@pytest.mark.parametrize("record_id", (4335, 4343))
+def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_id):
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     ((review, link),) = [
-        (r, ln) for r in proof["background_supplier_combinations"] for ln in r["links"] if ln["consumer_id"] == 4335
+        (r, ln) for r in proof["background_supplier_combinations"] for ln in r["links"] if ln["consumer_id"] == record_id
     ]
     owner = link["runtime_owner"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -4615,25 +4616,33 @@ def test_oceania_alumina_landfill_subtracts_only_the_exact_hazardous_subtotal():
         }
         for item in ({**review, **link}, link["companion"])
     ]
-    recycling = {
-        **total,
-        "amount": -0.0004124659513078536,
-        "comment": total["comment"].replace("row 51.", "row 49."),
-    }
+    separate = []
+    if record_id == 4335:
+        separate.append(
+            {
+                **total,
+                "amount": -0.0004124659513078536,
+                "comment": total["comment"].replace("row 51.", "row 49."),
+            }
+        )
     production = {**identity, "type": "production", "amount": 1}
     for code in (owner["code"], *link["runtime_code_aliases"]):
-        dataset = {**identity, "code": code, "exchanges": [production, recycling, total, hazardous]}
+        dataset = {**identity, "code": code, "exchanges": [production, *separate, total, hazardous]}
         issues = reviewed_clic_exchange_blockers([dataset], source)
-        assert {issue.path for issue in issues} == {"datasets[0].exchanges[1]", "datasets[0].exchanges[3]"}
-        assert any("external recycling" in issue.message for issue in issues)
+        expected_paths = (
+            {"datasets[0].exchanges[1]", "datasets[0].exchanges[3]"} if separate else {"datasets[0].exchanges[2]"}
+        )
+        assert {issue.path for issue in issues} == expected_paths
+        if separate:
+            assert any("external recycling" in issue.message for issue in issues)
         assert prepare_clic_foregrounds([dataset], source)
-        _, retained_recycling, corrected, retained = dataset["exchanges"]
-        assert retained_recycling == recycling
+        _, *retained_separate, corrected, retained = dataset["exchanges"]
+        assert retained_separate == separate
         assert retained == hazardous
         assert corrected["amount"] + retained["amount"] == total["amount"]
         assert not prepare_clic_foregrounds([dataset], source)
 
-        # Replay the independently approved treatment while both unresolved rows remain blocked.
+        # Replay the approved treatment with the unresolved rows tested separately.
         dataset["exchanges"] = [production, corrected]
         result = audit.execute_background_migration(
             audit.document([dataset], context), audit.TARGET, audit.PackageCatalogProvider(), audit.SCREEN
@@ -5226,13 +5235,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4343,
             6544,
-            [1, 13, 14, 15],
-            [
-                "alloy additives",
-                "filter dust under solid waste for landfilling",
-                "hazardous waste entry is a subtotal",
-                "hazardous subtotal",
-            ],
+            [1, 13, 15],
+            ["alloy additives", "filter dust under solid waste for landfilling", "hazardous subtotal"],
         ),
         (
             4346,
@@ -5537,12 +5541,15 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     from brightpath.core.policies import MigrationPolicy
 
     reviews = json.loads(audit.FOREGROUND_RENAMES.read_bytes())["open_supplier_intent_reviews"]
+    # The dedicated landfill test exercises holds that depend on a companion exchange.
     rows = sorted(
         (
             (link["exchange_index"], review, link)
             for review in reviews
             for link in review["links"]
-            if link["consumer_id"] == consumer_id and "runtime_owner" in link
+            if link["consumer_id"] == consumer_id
+            and "runtime_owner" in link
+            and not link.get("allow_reviewed_subtotal_correction")
         ),
         key=lambda item: item[0],
     )

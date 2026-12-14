@@ -8007,7 +8007,8 @@
           }
         }
       ]
-    }
+    },
+    {"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"archived_amount":-0.002364844404324653,"archived_amount_sign":-1,"basis":"The IAI North American casting survey reports 2.365 g of other industrial solids for landfill per kg of ingot. Its 2.349 g hazardous subtotal uses the same 58.34% production coverage. Subtract the exact subtotal once. The approximately 15.37 mg non-hazardous remainder uses the existing Swiss inert-material sanitary landfill as a mineral-waste proxy. The Intalco waste plan documents acceptance of non-hazardous casting furnace brick at a North American industrial landfill, but does not establish the regional remainder's composition, moisture or haul. Keep the reported remainder on the received-mass basis without adding an assumed transport leg. The separate hazardous treatment remains open.","links":[{"consumer_id":4343,"consumer_publication":6544,"exchange_index":14,"archived_database":"ecoinvent-3.10-cutoff","runtime_owner":{"code":"rawclic-reviewed-0019","identity":["refining of aluminium","aluminium, ingot","IAI Area, North America","kilogram"],"source_version":"3.10"},"archived_comment":null,"runtime_code_aliases":["clic-3f98eeeee5cd4b9f9230ad189204b56f"],"archived_amount":-0.002364844404324653,"supplier_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"corrected_comment":"IAI NAM casting K96 less hazardous subtotal K97, both at 58.34% survey coverage.","companion":{"archived_identity":["market for hazardous waste, for incineration","hazardous waste, for incineration","RoW","kilogram"],"archived_amount":-0.0023494726985712,"archived_comment":null,"archived_database":"ecoinvent-3.10-cutoff","exchange_index":15,"subtract_subtotal":true}}],"evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (NAM product sheet K96–L97, matched coverage)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM rows 133–134, exact total and subtotal)","https://www.whatcomcounty.us/DocumentCenter/View/94077/sepa2024-00038---Intalco-Solid-Waste-Control-Plan-01092025#page=4 (Table 1, separate non-hazardous casthouse refractory waste destined to an industrial landfill)"],"corrected_amount":-1.5371705753452775e-05}
   ],
   "open_supplier_intent_reviews": [
     {
@@ -16208,6 +16209,7 @@
           "consumer_id": 4343,
           "consumer_publication": 6544,
           "exchange_index": 14,
+          "allow_reviewed_subtotal_correction": true,
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "code": "rawclic-reviewed-0019",

@@ -32713,13 +32713,27 @@ supplier. The remelting scrap and dross reviews remain separate.
 `IAI, 2019 regional life-cycle inventory, casting inputs <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `European Aluminium, Table 8-2, remelting inputs <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_.
 
-Thirteen other exchanges in 4332 and 4343 remain blocked for those records
+Twelve other exchanges in 4332 and 4343 remain blocked for those records
 only. The regional casting tables do not specify the alloy additives. They
 also distinguish materials sent for recycling from casting residues sent
 to landfill, while the foreground links use electrolysis labels for some
 of those residues. The hazardous waste subtotal is already part of the
 reported industrial waste total and cannot be modelled again as a separate
 treatment without adjusting that total.
+
+For North American casting (4343), the IAI reports 2.365 g of landfilled
+industrial solids and a 2.349 g hazardous subtotal per kg of ingot.
+Both figures cover the same 58.34% of production. BrightPath subtracts
+the exact subtotal and maps the 15.37 mg remainder to UVEK's Swiss
+sanitary landfill for inert material at medium confidence. An Intalco
+waste plan identifies casthouse furnace refractory brick as non-hazardous
+industrial waste accepted by a landfill. That is a regional example.
+The survey gives no exact composition, moisture, receiving site or
+haul for the remainder. The hazardous exchange stays separate and
+still needs a landfill treatment match.
+`IAI North American product sheet, cells K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR3_Al_NAM rows 133–134 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Intalco waste control plan, Table 1 <https://www.whatcomcounty.us/DocumentCenter/View/94077/sepa2024-00038---Intalco-Solid-Waste-Control-Plan-01092025#page=4>`_.
 
 For actual purchases of prepared ferrous scrap, the reviewed Swiss and
 European sorting plants do have a native match. The UVEK documentation
