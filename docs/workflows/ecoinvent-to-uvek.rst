@@ -27774,6 +27774,28 @@ consistent water and residue balance before a helper can be approved.
 `IPCC AR6 WGI, supplementary greenhouse gas factors <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_,
 `Alliance for Water Stewardship, Fab 15 audit, sections 1.1 and 1.3 <https://a4ws.org/wp-content/uploads/2024/09/AWS-G-000005-TSMC-Taichung-Certification-Report-2024.pdf#page=8>`_.
 
+The Taichung science park publishes measured concentrations at its final
+outlet, downstream of the fab's pretreatment. Four September 2021
+samples contain 30.4–36.4 g of chemical oxygen demand, 6.40–7.08 g of
+fluoride, 3.2–29.5 mg of arsenic and 48–110 mg of copper per cubic metre
+of treated discharge. The UVEK class 2 wafer-effluent treatment reports
+18.4 g of chemical oxygen demand, 591 mg of arsenic ion and 1,712 mg of
+copper ion to surface water per cubic metre treated. On a one-cubic-metre
+basis its arsenic and copper are at least 20 and 15 times the measured
+park concentrations, respectively. This comparison assumes equal
+treatment and discharge volumes and covers only direct surface-water
+releases. It cannot assign the mixed park discharge to Fab 15B or set
+effluent quantities per wafer.
+
+TSMC also reports that Fab 15B began stripping isopropanol from organic
+wastewater in June 2023 and reduced chemical oxygen demand by 267 tonnes
+that year. The change helps explain why newer plant reports should not
+be carried back to the 2021 treatment assumptions without checking the
+process configuration. The archived wafer purchase stays open pending
+the fab's per-wafer effluent and material balance.
+`Taichung science park, September 2021 outlet measurements, pp. 8–9 <https://www.ctsp.gov.tw/files/e6c66a67-d026-4782-b9ba-efa309573fbd.pdf#page=8>`_,
+`TSMC 2023 SDG action report, Fab 15B organic wastewater treatment, p. 13 <https://esg.tsmc.com/en-US/file/public/2023-SDGReport-e.pdf#page=13>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
