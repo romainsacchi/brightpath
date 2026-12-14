@@ -39629,6 +39629,21 @@ the surface-water share. The four reviewed dust links remain open.
 `Vereeniging waste-site audit, sections 1 and 4.2.3 <https://arcelormittalsa.com/Portals/0/External%20audit%20report%20in%20terms%20of%20Environmental%20Authorisation%20GAUT%2000204-050455.pdf#page=6>`_,
 `US EPA, Mansfield monitoring Tables 6a and 6b <https://archive.epa.gov/region5/waste/cars/web/pdf/ohd004157418_ca750.pdf#page=5>`_.
 
+Peoria's full-scale trials with dust from ten steel mills show
+what a stabilization step can add before landfill. The design
+estimates 1.50 kg of treated residue per kilogram of incoming
+dust, using water and chemical reagents. The published decision
+does not give their individual doses. Early trial batches
+sometimes exceeded the proposed cadmium and zinc limits in the
+laboratory extract. The approved route requires verification
+after curing or retreatment and sends batches that still fail
+to a hazardous-waste facility. A helper based on this route
+would need the additive inventory and evidence that the CLIC
+dust underwent comparable conditioning. The reported mass gain
+helps test a proposed model, and the extract limits cannot be
+used as environmental releases.
+`Illinois Pollution Control Board, Peoria decision, pp. 21–22 and 25–29 <https://pcb.illinois.gov/documents/dsweb/Get/Version-55452/AS%2008-010%20opinion%20and%20order%20010809.pdf#page=21>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
