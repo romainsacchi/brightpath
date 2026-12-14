@@ -41415,6 +41415,22 @@ only to the recorded 0.61 kg exchange in this publication.
 `BAT4EVER workbook, 6.Electrolyte rows 19–20 <https://zenodo.org/records/12724733>`_,
 `Hydrogenation patent, Example 1 <https://patents.google.com/patent/DE2813162B2/en>`_.
 
+Maiqi's pilot disclosure independently supports making the
+amine from N-methyl-2-pyrrolidone and hydrogen. It reports at
+least 99% precursor conversion and up to 95% amine yield.
+Using the reported yield gives a gross precursor charge of
+about 0.748 kg for the archived 0.61 kg of amine. The plant
+scheme reprocesses a light fraction reported at 7–9%, returns
+unreacted precursor and heavy material for further reaction,
+and sends the separated water to wastewater treatment. Gross
+reactor charge therefore cannot be used as the fresh purchase.
+The published pilot doesn't give fresh hydrogen make-up, net
+organic losses or heat and electricity for purification and
+recycle. The existing UVEK solvent mapping can cover the
+precursor in a future helper once those conversion inputs are
+supported. It cannot supply the final amine on its own.
+`Maiqi prospectus, pilot project 2, printed pp. 142–143 <https://qccdata.qichacha.com/ReportData/PDF/531aafa44f91c0e6ac29574f58ae7e53.pdf#page=142>`_.
+
 The same ionic liquid inventory buys 0.92 kg of bromopropane. A
 published synthesis of this type uses 99% 1-bromopropane. The Ningxia
 Haitai plant assessment specifies the same isomer at 99.5% purity
