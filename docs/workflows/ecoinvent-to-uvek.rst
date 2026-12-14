@@ -17416,6 +17416,32 @@ recovery burdens.
 `Ganesh Polychem assessment, dilute acid management plan, section 2.5.3 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=85>`_,
 `Indian Expert Appraisal Committee, amendment 19.4.3 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/010320173QJVQR6U19theEACMinutesofmeeting.pdf#page=61>`_.
 
+The Vapi tables separate 165 kg of scrubber acid from 3,195 kg
+of recovered process acid per batch. The scrubber's 150 kg acid
+input would need to be about 64.7% sulfuric acid to reach the
+reported 70% output after capturing 15 kg of sulfur trioxide.
+Keeping that scrubber balance and assigning all sulfur left from
+the identified fresh reagents to the process acid limits the latter
+to about 54.7%, before any wastewater or vent losses. The reported
+70% process acid would require another 160 kg of sulfur per batch.
+An operation report from Atul identifies a sulfur-free borate
+additive for a similar route. It does not identify Vapi's additive
+or resolve the 160 kg deficit.
+
+The Vertellus Vapi clearance review separately requires on-site
+wastewater treatment followed by common industrial treatment, with
+some water recycled for cooling. It sends specified solvent
+distillation residues and spent carbon to common incineration.
+These are treatment routes from another facility. Its 58.75 m³
+daily effluent limit and 900 tonne monthly monomer capacity are
+site limits on different time bases, with multiple production
+routes. Neither establishes the effluent of one kilogram of
+polymer-grade monomer. A helper still needs a matched plant
+balance through final purification.
+`Ganesh Polychem, stage balances, section 2.4.1 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=77>`_,
+`Atul plant training report, chapter 3 <https://www.studocu.com/in/document/dharmsinh-desai-university/chemical-engineering/report-word/97348772>`_,
+`Indian Expert Appraisal Committee, Vertellus clearance review, section 1.2.1 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/0_0_121112123312201FinalMinutesfor1stEACmeeting.pdf#page=2>`_.
+
 An eleven-day pilot for a different monomer route used an average of
 2.20 pounds of sulfur trioxide per hour and produced 7.71 pounds of
 mixed isomers per hour. At the reported 87–89% share of the desired
