@@ -31451,6 +31451,21 @@ emissions at the plant remain uncertain.
 `RUSAL cathode block supply contract, 2018–2022 <https://rusal.ru/en/press-center/press-releases/rusal_and_energoprom_entered_into_long_term_contract_for_supply_of_carbon_graphite_products/>`_,
 `EL 6 Novosibirsk cathode block grades <https://www.el6group.ru/en/assets/uploads/files/docs/2022/06/el6-group-eng.pdf#page=11>`_.
 
+The North American inventory (4342) records 5.98 g of fresh cathode
+carbon per kg of liquid aluminium. This is within the 3–7 g/kg range
+Alcoa reports for its facilities in 2019. Historical U.S. shipping
+records identify N2 and N3 blocks from the same Novosibirsk plant.
+N2 uses electrically calcined anthracite and N3 is all graphite.
+The approved Russia and Other Europe helper uses the N1 grade with
+gas-calcined anthracite. The Alouette smelter's 2019 case confirms
+use of fully graphitized blocks, with ramming paste and refractory
+separately reported. Its footprint study uses a baking proxy and
+omits graphitization. The North American purchase remains open
+pending a manufacturing inventory that covers the relevant grades.
+`Alcoa 2019 report, primary aluminium inputs <https://d18rn0p25nwr6d.cloudfront.net/CIK-0001675149/7a986f14-b400-4e99-8b45-6c18748f1787.pdf#page=16>`__,
+`Historical Novosibirsk shipments to U.S. smelters <https://www.importgenius.com/suppliers/cjsc-energoprom-novep>`__,
+`Edwards et al., 2019 Alouette case, other raw materials and modeling <https://link.springer.com/article/10.1007/s11837-022-05501-y>`__.
+
 The Polish Tokai COBEX study documents a plant-gate graphitized block.
 It reports 5.5 kg CO₂ equivalent per kilogram with average Polish
 electricity and 3.3 with procurement certificates. These are climate
