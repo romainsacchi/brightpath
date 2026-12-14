@@ -47557,8 +47557,15 @@ representative production balance.
 
 Commercial specifications can express the assay as diammonium sulfide
 equivalent or as elemental sulfur. The source's 17% figure does not
-spell out the convention. As diammonium sulfide equivalent, the recorded
-60.41 g of solution contains about 4.83 g of sulfur. A theoretical feed
+spell out the convention. A Chinese molybdenum-processing patent
+explicitly names diammonium sulfide at 17%. The Ji'an flotation-reagent
+design supports that interpretation. Its declared phosphorus pentasulfide
+input could supply at most 8.8% elemental sulfur in the recovered
+solution via the stated reaction, equivalent to 18.6% diammonium
+sulfide. These are theoretical upper bounds for that plant, whose
+relationship to the tungsten producer is unknown. As diammonium
+sulfide equivalent, the recorded 60.41 g of solution contains about
+4.83 g of sulfur. A theoretical feed
 balance for that dose gives about 5.13 g each of ammonia and hydrogen
 sulfide and 50.14 g of water. The tungsten carbide study separately
 records liquid ammonia in the production stage itself. That distinct
@@ -47575,10 +47582,17 @@ and delivery. A commercial refinery permit describes shared sulfur
 recovery equipment and reports plant-wide hydrogen sulfide losses.
 It gives no product-specific rate for the ammonium sulfide. The
 screen anchors the feed quantities for a separate-supply helper.
-The assay convention and production inventory still need support.
+The Billings permit independently gives a rated capacity of 112 metric
+tonnes of sulfur per day for its intermittent sulfide unit and documents
+a shared sulfur recovery system for its off-gas. It provides neither
+actual sulfide output nor final emissions attributable to that unit.
+The production inventory still needs plant-specific utilities and an
+off-gas balance for the chosen route.
 `Furberg et al., Table S18, hydrometallurgy reagent and separate ammonia purchase <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`__,
 `Merck, ammonium sulfide equivalent assay <https://www.sigmaaldrich.com/SG/en/product/mm/105442>`_,
 `Junsei, elemental sulfur assay for ammonium sulfide solution <https://www.junsei.co.jp/product_search/standard/82225-1530e.pdf?2026312135333=#page=1>`_,
+`Chinese molybdenum patent, example 2 <https://patentimages.storage.googleapis.com/4d/5a/ab/193ae2883fed0f/CN1631527A.pdf#page=8>`_,
+`Billings sulfur recovery permit, sulfide line capacity <https://archive.legmt.gov/content/publications/mepa/2015/deq0202_2015004.pdf#page=54>`_,
 `Oklahoma DEQ, Jupiter draft permit, sections II and V <https://applications.deq.ok.gov/permitspublic/storedpermits/8843.pdf#page=2>`_.
 
 The same tungsten carbide inventory uses the existing European

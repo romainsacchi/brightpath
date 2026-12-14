@@ -20474,7 +20474,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and Furberg et al. Table S18 identify the corresponding reagent as ammonium sulfide, with a 17% solution specified in Table S18. The follow-up Table S11 explicitly uses an ammonium sulfate dataset as the background proxy for ammonium sulfide. The 60.41 g is solution mass. If the assay is 17% diammonium sulfide equivalent, the dose contains about 4.83 g of sulfur; the same percentage on an elemental sulfur assay would imply about 10.27 g. Commercial specifications use both conventions. The feedstock comparison also leaves absorber utilities and fugitive emissions unquantified. Keep the exchange open pending a supported sulfide supply and retain the separate foreground ammonia.",
+      "basis": "The tungsten carbide inventory and RAWCLIC workbook name ammonium sulfate in the ammonium paratungstate stage. Figure 8 and Furberg et al. Table S18 identify the corresponding reagent as ammonium sulfide, with a 17% solution specified in Table S18. The follow-up Table S11 explicitly uses an ammonium sulfate dataset as the background proxy for ammonium sulfide. The 60.41 g is solution mass. If the assay is 17% diammonium sulfide equivalent, the dose contains about 4.83 g of sulfur; the same percentage on an elemental sulfur assay would imply about 10.27 g. Commercial specifications use both conventions. A Chinese molybdenum patent specifies 17% as diammonium sulfide. For the stated Ji'an coproduct route, the declared phosphorus pentasulfide limits the solution to 8.8% elemental sulfur (18.6% as diammonium sulfide), making 17% as the compound the better supported scenario. Neither source identifies the original supplier. The Billings permit gives only a rated sulfur throughput and shared off-gas treatment. Absorber utilities and final releases for the chosen route remain unquantified. Keep the exchange open pending a supported sulfide supply and retain the separate foreground ammonia.",
       "links": [
         {
           "consumer_id": 4983,
@@ -20496,6 +20496,9 @@
         }
       ],
       "evidence": [
+        "https://patentimages.storage.googleapis.com/4d/5a/ab/193ae2883fed0f/CN1631527A.pdf#page=8 (example 2, 17% expressed as diammonium sulfide)",
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41 (Ji'an, Table 2.6.1.2-2, shared design balance and basis for upper bound)",
+        "https://archive.legmt.gov/content/publications/mepa/2015/deq0202_2015004.pdf#page=54 (Billings, sulfide unit capacity and off-gas treatment)",
         "https://zenodo.org/records/24278693 (CLIC record 4983, publication 7184)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, row 53)",
         "https://doi.org/10.1021/acssuschemeng.1c01286 (Figure 8)",
