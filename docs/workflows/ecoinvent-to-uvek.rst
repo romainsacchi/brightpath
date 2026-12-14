@@ -2734,6 +2734,34 @@ unknown, so the board mapping stays open for both aircraft.
 `BINDER FD 260 technical data <https://www.binder-world.com/uk-en/products/drying-ovens/product/fd-260>`_,
 `Mekonnen and Hoekstra, crop and oil water footprints, Table 3 <https://doi.org/10.5194/hess-15-1577-2011>`_.
 
+The Ciba-Geigy recipe names Zeochem's PURMOL 3A paste. Zeochem
+specifies equal masses of potassium zeolite powder and castor oil.
+This confirms the carrier and the split for the candidate recipe.
+Each kilogram of board uses about 33.5 g of oil, or about 1.20
+tonnes per modelled airframe at the archived board demand. A
+commercial product declaration documents mechanical pressing in
+India and bulk shipping to the Netherlands. It does not identify
+Zeochem's actual source or publish a physical inventory for the
+oil supply.
+
+Using the published 35.5% screw-press yield, the 33.5 g of oil
+requires about 94 g of seed. In a Gujarat field trial, mean yields
+of 823–1,260 kg of seed per hectare imply 0.75–1.15 m² of cropped
+area per kilogram of board before allocating burdens to coproducts.
+The supplemental irrigation trials used harvested rainwater. They
+applied the equivalent of 24–75 litres per kilogram of board.
+The control used no supplemental irrigation. These are field
+scenarios for area and applied water, with crop duration and water
+consumption left open. India's oil-mill benchmark of 100–150 kWh
+per tonne of seed implies about 0.009–0.014 kWh per kilogram of
+board for that stage. The trial and benchmark give a basis for
+testing an Indian oil scenario. The two board purchases still need
+commercial curing, saleable yield and trimming evidence.
+`Zeochem, PURMOL 3A paste specification <https://zeochem.com/our-products/molecular-sieves/>`__,
+`Castor International, production and shipping description, p. 3 <https://www.mrpi.nl/epd-files/epd/1.1.00747.2025%20EPD%20FSG%20Castor_signed.pdf#page=3>`__,
+`ICAR dryland agriculture report, Table 64 <https://icar-crida.res.in/assets_c/img/Annualreports/AICRPDA/AICRPDA-NICRA-AR-2018-19.pdf#page=74>`__ and
+`Bureau of Energy Efficiency, oil-mill benchmark, section 6.19.3 <https://beeindia.gov.in/sites/default/files/Annexure%202.pdf#page=141>`__.
+
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
 ``1. processes`` sheet includes ten electric propeller assemblies. Their
