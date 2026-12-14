@@ -38355,6 +38355,22 @@ and collection where applicable.
 `FOEN waste tools, site climates, dust composition and residual landfill transfer fractions <https://www.doka.ch/WasteTools2023.zip>`_,
 `FOEN residual landfill modelling and interpretation, sections 4 and 10 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`_.
 
+FOEN's Swiss lead-flow study distinguishes two actual waste routes.
+Steelworks slag goes to domestic landfill, while filter dust goes
+abroad for zinc recovery. Its baseline estimates 13.5 kg of filter
+dust per tonne of steel, with 15 g of lead per kg of dust. These
+are estimates of waste generated and metal contained in it. They
+do not give emissions from a landfill or recovery plant. Stahl
+Gerlafingen also identifies lead and zinc recovery as its filter
+dust route. The Swiss landfill dataset is therefore a treatment
+scenario, rather than evidence of the usual Swiss destination.
+Replacing a documented landfill demand with that recovery route
+would change the service and introduce recovered metal. The
+affected CLIC links still need a landfill model with a supported
+dust composition, conditioning step and release pathway.
+`FOEN, lead in Switzerland, section 5.2.3 and Table 6 <https://www.bafu.admin.ch/dam/it/sd-web/FzV3OyjMgLRm/blei-in-der-schweiz.pdf#page=50>`_,
+`Stahl Gerlafingen, statement of waste recovery routes <https://gruppobeltrame.com/wp-content/uploads/2022/04/Gerla_LEED_DE.pdf#page=1>`_.
+
 Recalculating the 2023 workbook's full set of elemental transfer
 fractions reproduces its saved example and gives a check on the
 other metals. For the Swiss landfill climate and the workbook's
