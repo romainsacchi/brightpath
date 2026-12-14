@@ -37565,6 +37565,26 @@ basis for any metal returned to the remelter.
 `Aluminum Association, section 5.2.1.3 and Table 25 <https://facadespecialtiesinc.com/wp-content/uploads/2022/03/LCA_Report_Aluminum_Association_12_13.pdf#page=70>`_,
 `European Aluminium refining profile, scope and Figure 3 <https://european-aluminium.eu/wp-content/uploads/2022/08/2021-11-16_european-aluminium_environmental-profile-report-for-the-aluminium-refining-industry-1.pdf#page=5>`_.
 
+The earlier European Aluminium clean-scrap model reports a 1,041 kg
+scrap charge and 6.7 kg of net metal loss per tonne of ingot.
+On the report's simplified all-scrap basis, the difference implies
+34.3 kg of returned metal, close to the 35 kg of metallic content in
+the 2010 dross. The 2015 table gives a 1,019 kg charge and
+22.44 kg of dross metal. Applying the earlier implied 98% recovery
+would bring fresh scrap down to about 997 kg for 1,000 kg of ingot.
+This calculation assumes the stated charge is gross, all of the scrap
+mass is metal and no separate metal feeds enter. The 2015 survey
+replaces such feeds with scrap for reporting. In CLIC, the parent
+recycling inventory (4383) already draws the reported 1.019 kg from a
+burden-free scrap stock (4381). The remelting inventory (4382) records
+the dross treatment. A helper would add the recycling operation at
+that exchange, with the returned metal handled within the original
+system boundary. Confirm the gross-to-net convention before changing
+the scrap quantity or assigning a credit for recovered metal.
+`European Aluminium 2013 report, sections 7.6.1–7.6.2 and Table 7-2 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=57>`_,
+`European Aluminium 2018 report, section 8.8.1 and Table 8-2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_,
+`RAWCLIC recycling workbook, PR12_Al_EUR_Recycling rows 6 and 49–53 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 The South and North American primary casting inventories (4332 and 4343)
 and the European scrap remelting inventory (4382) now reuse the native
 membrane-cell gaseous chlorine plant. Their doses match the published
