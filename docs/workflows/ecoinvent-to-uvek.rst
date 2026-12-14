@@ -26122,6 +26122,25 @@ basis for the CLIC beneficiation exchange.
 `BQE Water, Raglan annual treatment volumes <https://www.bqewater.com/wp-content/uploads/2024/04/BQE-Water-2023-Annual-Report.pdf.pdf#page=62>`_ and
 `Raglan stack oxygen consumption tests, uncovered and partial-cover results <https://central.bac-lac.gc.ca/.item?app=Library&id=TC-BRC-516&oclc_number=1032984755&op=pdf#page=49>`_.
 
+Thompson gives a separate Canadian check on the treatment boundary.
+Its closure plan estimates that the first year of flooding Areas 1–3
+would send about 36 tonnes of dissolved nickel to the basin in the
+initial flush and 18 tonnes through diffusion. It estimates about
+100 tonnes per year carried by runoff from exposed tailings in the
+same areas. These are modeled loads inside the facility before
+treatment. The plan also accounts separately for mine and process
+water entering the basin. Its calculated loadings require a site
+water balance before they can be turned into a release per kilogram.
+
+Thompson's separate backfill proposal would dewater a selected fraction
+to about 15% moisture and transport the cake underground. It returns
+filtrate and other collected water to the tailings facility for
+treatment. This gives distinct boundaries for submerged disposal and
+underground backfill. The public sources do not identify which route
+the CLIC inventories represent or establish a common release factor.
+`Thompson closure study, Tables 4-7 and 5-1 <https://www.manitoba.ca/sd/eal/registries/557.1/Appendices/6.4/ecometrix_lime_demand_report.pdf#page=43>`_,
+`Thompson backfill and dewatering proposal, sections 2 and 3.3 <https://www.manitoba.ca/sd/eal/registries/557.1/20241217_noa.pdf>`_.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
