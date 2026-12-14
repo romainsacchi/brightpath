@@ -26271,6 +26271,27 @@ feedstock and direct releases unresolved for the six CLIC purchases.
 `Haoteng commissioning report, Tables 9.1-2 and 9.2-12 and section 4.1.2 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=63>`_,
 `Pometon technical report, section 2.7.9 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=33>`_.
 
+China's engineering academy reports about 2 kWh per kilogram for
+atomized low-density copper powder and 3.8–4.2 kWh per kilogram for
+a copper-alloy route based on electrolytic powder. At the six
+recorded powder doses, those figures equal about 0.05% and 0.09–0.10%
+of the archived smelter electricity, respectively. The routes make
+different grades. The comparisons cover electricity only.
+
+The Tongling plant's commissioning decision identifies electrolytic
+copper as the main feed for 5,000 tonnes per year of combined copper
+and copper-alloy powder capacity. Production water recirculates and
+captured copper powder from crushing and screening is collected
+on site. At Haoteng, the four copper feeds listed for the pure
+powder line total 2,169 tonnes per year, 669 tonnes above its listed
+output. The report does not close that balance, so the difference
+cannot be counted as a copper loss. These plants support testing
+both a refined-copper and a mixed-feed route. The share actually
+purchased at Rönnskär remains unspecified.
+`Chinese Academy of Engineering, copper and copper-alloy powder, section II <https://www.cae.cn/cae/html/files/2013-07/29/20130729160543585154441.pdf#page=156>`_,
+`Tongling environmental bureau, Guochuan commissioning decision <https://sthjj.tl.gov.cn/tlssthjj/c00025/pc/content/content_1683771327382220800.html>`_,
+`Haoteng commissioning report, Tables 3.2-1 and 3.3-1 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=18>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
