@@ -29838,6 +29838,29 @@ different study and is outside this approval.
 `Ma et al., supplementary Figure S1 and Tables S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 42, 85 and 93 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
+Two regional examples narrow the treatment choices for the remaining
+Shandong sludges. Rizhao Steel reports changing how it handled
+zinc-bearing dusts and sludges as their composition changed from
+2010 to 2018. The regional examples include direct recycling through
+sintering and thermal zinc removal. The latter produces separate
+zinc-rich and iron-rich streams. Ma et al. give no zinc assay, solids
+content or receiving operation for the blast-furnace sludge, so the
+existing internal steelmaking-sludge handoff does not cover it.
+
+The Laiwu coke works has a separate recovery route for sulfur-bearing
+desulfurisation waste. Its design treats 182,750 tonnes of spent liquor
+per year and produces 42,500 tonnes of 98% sulfuric acid for internal
+use. This corresponds to 0.228 kg of active acid per kg of incoming
+liquor at the design rates. The figure applies to the mixed liquor,
+whereas Ma et al. list gas sulfur cream as a separate residue.
+Applying the Laiwu yield to that mass or assuming it credits purchased
+acid would require the cream's sulfur and moisture content and a
+documented receiving process. The two exact exchanges stay outside
+the existing approval.
+`Yang and Ren, waste dust and sludge treatment at Rizhao Steel <https://doi.org/10.13228/j.boyuan.issn0449-749x.20180375>`_,
+`Shandong Rizhao steel base environmental assessment, solid waste routes <https://www.mee.gov.cn/ywdt/gsgg/gongshi/gsq/201210/W020121019511826041151.pdf#page=28>`_,
+`Jinan environmental authority, Laiwu acid recovery project design <https://jnepb.jinan.gov.cn/col10490/art/2021/art_10490_4763588.html>`_.
+
 Ma et al. distinguish domestic garbage from industrial and hazardous
 residues in both Shandong inventories (4582 and 4583). Their reported
 0.14 kg per 760 kg of iron and 0.12 kg per 610 kg of steel reproduce
