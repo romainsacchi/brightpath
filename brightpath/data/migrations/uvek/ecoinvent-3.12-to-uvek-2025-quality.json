@@ -129331,7 +129331,8 @@
       ],
       "foregrounds": [
         {"code": "89de81efc187558aa399ee146e444491","identity": ["lab coat production","lab coat","GLO","unit"]
-        }
+        },
+        {"code":"clic-8fdc77c71f8440999e12a398b8b9b536","identity":["lab coat production","lab coat","GLO","unit"]}
       ],
       "reason": "The lab coat workbook measures water delivered to the washing machine over its lifetime. The archived positive kilograms originally use a water production proxy. Native European tap water at the user includes treatment, pumping and distribution on the requested basis. The native waterworks use their own treatment and loss assumptions. Keep detergent and the coat's wastewater treatment separate.",
       "witnesses": {
@@ -431007,7 +431008,8 @@
       ],
       "foregrounds": [
         {"code": "89de81efc187558aa399ee146e444491","identity": ["lab coat production","lab coat","GLO","unit"]
-        }
+        },
+        {"code":"clic-8fdc77c71f8440999e12a398b8b9b536","identity":["lab coat production","lab coat","GLO","unit"]}
       ],
       "reason": "The Francini lab coat needs dry ginned cotton fibres. The source includes seed-cotton production through ginning, and the UVEK reference supplies dry lint after cultivation and ginning. The workbook does not specify the growing region. Use the native Chinese inventory as a procurement proxy with its own farming, electricity and coproduct allocation. Keep the recorded fibre mass and separate dyeing, finishing and freight.",
       "witnesses": {
@@ -670150,7 +670152,8 @@
         {"code": "f2a3606d17c652ae96c1ef67e50f6b41","identity": ["protective lab gloves production","protective lab gloves","GLO","unit"]
         },
         {"code":"clic-c0c4f54977344b5da778a68bd7249e5a","identity":["protective lab gloves production","protective lab gloves","GLO","unit"]},
-        {"code":"clic-05ca6268f7744c3cadbbf8a83b3f3a78","identity":["lab safety goggles production","lab safety goggles","GLO","unit"]}
+        {"code":"clic-05ca6268f7744c3cadbbf8a83b3f3a78","identity":["lab safety goggles production","lab safety goggles","GLO","unit"]},
+        {"code":"clic-8fdc77c71f8440999e12a398b8b9b536","identity":["lab coat production","lab coat","GLO","unit"]}
       ],
       "reason": "The reviewed lab coat, gloves and goggles inventories specify 100 km raw-material deliveries. The workbook specifies the 3.5 to 7.5 tonne Euro VI diesel class. The native European 7.5 tonne Euro VI regional lorry covers this distance and class. It uses its own load, vehicle, road and fuel assumptions. Keep the separately recorded tonne-kilometres and their allocations.",
       "witnesses": {

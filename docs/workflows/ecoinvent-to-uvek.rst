@@ -8076,7 +8076,9 @@ workbook gives no growing region. The native inventory uses its own
 cultivation and coproduct allocation. The laundry row uses European
 tap water delivered to the user, including distribution. It keeps the
 recorded lifetime water mass and the separate detergent and wastewater
-treatment. The coat still needs batch dyeing, knit finishing and
+treatment. The ginned cotton, tap water and regional freight approvals
+recognize both activity codes for this exact CLIC record.
+The coat still needs batch dyeing, knit finishing and
 unsanitary landfill treatment. The workbook accounts for all three
 separately. The native cotton refinement does not supply the cotton
 itself, but combines bleaching, washing, dyeing and drying for lint,
@@ -8140,6 +8142,21 @@ The Jiaxing measurements support a loose-fibre dyeing and rinsing
 model. They do not supply the upstream pretreatment, chemical and
 heat inputs or the solid fibre loss treatment.
 `Zhang et al., Jiaxing wastewater measurements and removal, Tables 4 and 5 <https://html.rhhz.net/hjkxxb/html/20200312002.htm>`_.
+
+A reactive-dyeing helper also needs to account for salt. The EU
+textile reference gives 4–12 litres of liquor per kilogram of loose
+fibre in a batch autoclave. At an illustrative 8 litres per kilogram,
+the coat's recorded fibre load gives a 4.68-litre bath. A light shade
+with a high-affinity dye would use about 47–140 g of sodium chloride
+at the reported 10–30 g/L. A deep shade with a low-affinity dye at
+80–100 g/L would use about 374–468 g. These are separate scenarios
+for the dye bath before rinsing or recovery. The workbook identifies
+neither the dye nor the shade. The UVEK:2025 catalog lists an
+unspecified paper-production pigment but no identifiable textile
+dye. A defensible helper would need a dye supply and a treatment
+route that accounts for the spent salt as well as the organic load.
+`European Commission, Textiles BREF (2023), Tables 2.6 and 2.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf#page=98>`_,
+`Danish Environmental Protection Agency, dye-bath salt recovery, section 2.2 <https://www2.mst.dk/udgiv/publications/2002/87-7972-009-0/html/kap02_eng.htm>`_.
 
 The separate knit finishing service uses already dyed fabric and
 finishes it with chemicals before drying. The original Cotton
@@ -8239,6 +8256,12 @@ the previously tested Indian mill and the archived supplier.
 The wood heat case also raises the land-use score to about three
 times the gas heat case. The candidate needs a defensible heat
 scenario and the remaining material balances before approval.
+For a tubular route, the same Turkish mill reports under 0.01 kWh
+per kilogram for shrink control (tubular sanforizing), with no
+steam or natural gas listed. This adds under 0.0054 kWh at the
+recorded coat quantity. The open-width shrink-control line is a
+different route and has a steam input. Adding both lines to one
+helper would overstate the process boundary.
 `Demirel et al., Table 5 and external steam supply <https://dergipark.org.tr/en/download/article-file/5456196#page=13>`_,
 `Singapore National Environment Agency, saturated steam properties, Table 1.4 <https://www.nea.gov.sg/docs/default-source/our-services/energy-efficiency/industrial-sector/scem/scas.pdf#page=20>`_.
 
