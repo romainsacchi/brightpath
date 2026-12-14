@@ -18302,6 +18302,22 @@ amount while the grade and supply boundary remain open.
 `Başer Mining, natural barite for copper anode mould release <https://basermining.com/products/casting-moulding-releasing>`_,
 `Shahrbabak copper anode casting study <https://www.sciencedirect.com/science/article/pii/S1044580325001111>`_.
 
+Two Chinese plant assessments give a second check on the order of
+magnitude. The Yimen design lists 250 tonnes of barium sulfate for
+150,000 tonnes of copper anodes, or 1.67 kg per tonne. The Nanguo
+phase-two design lists 2,000 tonnes of truck-delivered mould release
+for 400,000 tonnes of cathode capacity, or 5.00 kg per tonne.
+These are design figures at different outputs. They give rates about
+36 and 12 times below the CLIC exchange, respectively. Guixi's casting
+report separately identifies bagged precipitated powder and the
+slurry mixed on site. The NGL source still needs to distinguish
+as-purchased powder, prepared slurry and any other use before the
+amount or a supplier can be approved. The ground-barite proxy used
+for Rönnskär does not represent production of precipitated powder.
+`Yimen environmental assessment, Tables 3.1-1 and 3.4-4 <https://www.ym.gov.cn/u/cms/ymxzfxxgk/202406/13112101ev0w.pdf#page=111>`_,
+`Nanguo phase-two assessment, section 3.1.1 and Table 3.1-3(1) <https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/npzxm/P020230721334000014021.pdf#page=126>`_,
+`Guixi casting plant, sections 1.1 and 1.2 <https://www.fx361.com/page/2021/1222/14511564.shtml>`_.
+
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
 UVEK's current ENTSO-E grid at the same delivered voltage. It includes the
