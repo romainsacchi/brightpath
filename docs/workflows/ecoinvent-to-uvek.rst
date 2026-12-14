@@ -14880,6 +14880,22 @@ for the archived purchases still need evidence.
 `Jinchuan refinery assessment, Figure 9.2-5 and Table 9.2-2 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_,
 `Jinchuan station dosing system, CN205204889U <https://patents.google.com/patent/CN205204889U/en>`_.
 
+The electrowinning upgrade assessment identifies refinery wastewater
+that goes directly back into production. It reports 107.49 m³/day of
+acid wash, floor wash and cooling-system purge as make-up for leaching,
+and about 120 m³/day of electrode rinse water for alkali preparation.
+The report separately sends nickel-carbonate and acid-mist scrubber
+wastewater to heavy-metal treatment. Within the treatment station,
+the design sends 1,100 m³/day from the first line to the second,
+where it joins 6,721 m³/day of acid wastewater. Water transferred
+within the station accounts for about 14% of the second line's
+combined flow. Counting that transfer as a new intake would
+overstate the external treatment demand. These flows are for the
+assessed site and upgrade. They cannot establish which streams the
+original CLIC refining volumes count or whether treatment is
+already included in the recorded chemicals and energy.
+`Jinchuan electrowinning assessment, sections 9.2.2.1–9.2.2.2 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=343>`_.
+
 Two examples in Jinchuan's earlier treatment patent give reagent
 benchmarks for the same sequence of precipitation, flotation and
 filtration. Summing both additions in each example gives 0.25–0.45 kg
