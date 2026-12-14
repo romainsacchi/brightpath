@@ -43636,12 +43636,17 @@ sludge handling and the final water return are unspecified. All 16
 EF 3.1 scores change by less than 0.1% in the comparison with matched
 positive background inputs. Direct emissions are outside that comparison.
 
-The steelmaking table separately gives 2.81 tonnes of turbid circulating
-water per 610 kg of billet. The workbook selects the same wastewater
-market for both rows. The exact circulation row stays blocked pending
-confirmation of its on-site handling and how the inventory accounts
-for that flow. It does not receive the average treatment approval.
-`Ma et al., supplementary Tables S1 and S2 and section S.4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+The steelmaking table also gives 2.81 tonnes of turbid circulating
+water per 610 kg of billet. At the same density this is 4.607 litres
+per kilogram, about 703 times the separate wastewater volume.
+The workbook assigns both to the same wastewater market. Figure S1
+routes the 4.00 kg wastewater stream to the central treatment plant.
+Figure S2 shows the steel workshop returning water to its own
+reservoir. It has no workshop arrow at the exact circulation quantity
+in Table S2. The circulation row remains open pending confirmation
+of the conditioning steps and whether they are already included
+in the steelmaking inventory.
+`Ma et al., supplementary Tables S1 and S2 and Figures S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 47 and 87–88 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Chinese steel wastewater treatment and reuse standard, HJ 2019-2012 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/t20121023_240243.htm>`_.
 

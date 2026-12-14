@@ -11665,9 +11665,9 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.004606557377049181,
-      "basis": "Ma et al. Table S2 lists this quantity as turbid circulating water, separate from the 4.00 kg wastewater for treatment. The 2.81 tonnes per 0.61 tonne of billet reproduce the archived volume using 1,000 kg per cubic metre. The circulating water is an internal process flow. Confirm its on-site handling and how it is accounted for before changing this exchange.",
+      "basis": "Ma et al. Table S2 lists 2.81 tonnes of turbid circulating water per 0.61 tonne of billet, separate from 4.00 kg of wastewater for treatment. At 1,000 kg per cubic metre these reproduce 4.607 and 0.00656 litres per kg of billet. Figure S2 shows the steel workshop returning water to its own reservoir, and Figure S1 routes the separate 4.00 kg stream to the central treatment plant. Figure S2 gives no workshop arrow at the exact Table S2 circulation quantity. Confirm the conditioning steps and whether they are included in the steelmaking inventory before changing the circulation row.",
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2 and section S.4)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2 and Figures S1–S2, separate reservoir return and wastewater treatment)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, row 88)",
         "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 27)",
         "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/W020121023553859878208.pdf (HJ 2019-2012, separate treatment and recirculation at steel plants)"
