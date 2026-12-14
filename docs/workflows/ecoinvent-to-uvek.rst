@@ -12113,6 +12113,29 @@ applying the surface process to the underground backfill.
 `Sedibelo technical report, Table 13.1, monthly concentrate dispatches <https://www.sec.gov/Archives/edgar/data/1883037/000110465922084321/tm2127701d23_ex96-1.htm>`_,
 `Jones, South African concentrate analyses, Table 5 <https://www.pyrometallurgy.co.za/Mintek/Platinum/Platinum.htm>`_.
 
+The 2025 Rustenburg operating data provide a second plant-gate
+comparison. Dividing each plant's annual output of platinum, palladium,
+rhodium and gold by its reported concentrate tonnage gives 174 g/t at
+Waterval UG2, 249 g/t at K1 and 208 g/t at K2. Using the reported ore
+grades and recovery rates gives the same figures to within 1%.
+At 32 g of concentrate, these grades would represent 5.6–8.0 mg of
+the four metals, compared with 2.6 mg in the Waterberg design case.
+The archived credit does not establish which grade it replaces.
+
+The same plant tables give 2.50–3.73 kWh and 3.0–27.7 litres of
+reported water use per kg of concentrate. Return water and other
+sources are part of the plant water circuit. The reported volumes
+cannot be treated as freshwater consumption without a water balance.
+Using UVEK's South African grid, electricity alone contributes
+2.57–3.84 kg CO₂ equivalent per kg of concentrate. At the archived
+quantities, that part of the avoided burden is about 82–123 g CO₂
+equivalent for nickel sulfate and 2.1–3.1 g for refined nickel.
+The comparison excludes mining, flotation chemicals, tailings and
+allocation to the chromite recovered by K1 and K2. The operating data
+give usable concentrator benchmarks, while a complete supplier
+still needs those stages and a compatible grade and moisture basis.
+`Sibanye-Stillwater, Rustenburg technical report, sections 14.1 and 14.5 and Tables 57, 61–63 <https://www.sec.gov/Archives/edgar/data/1786909/000162828026026991/ssw_rustenburgxoperation.htm>`_.
+
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for
 their recorded dichloromethane purchases in perovskite coating,
