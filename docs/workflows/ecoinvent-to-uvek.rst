@@ -24280,6 +24280,26 @@ supplier still requires the material and the receiving operation.
 `International Aluminium Institute, global, North American, European and African product sheets, row 83 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, Al_Mining_GLO row 53, PR3 row 53, PR4 row 52 and PR7 row 18 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The IAI report includes on-site waste handling and inbound freight
+and refers to separate inventories for recycling. Its boundary
+supports recording the outgoing mass of those six exchanges at the
+plant gate. The same report gives no receiving facility or material
+composition. BrightPath requires a signed direct mapping for a
+helper that records only a transfer. These six exchanges share a
+source supplier with genuine landfill uses, so a single direct
+replacement would change the treatment of other exchanges. Their
+existing holds remain in place.
+`IAI 2019 LCI report, sections 3.3 and 4.2 <https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx>`_.
+
+The global and European alumina inventories (4326 and 4345) also
+send 7.852 and 4.982 g of hazardous waste per kilogram of alumina
+to an incineration supplier. Both quantities match the hazardous
+subtotal in the survey's landfill section. The exact exchanges
+require review before conversion. The survey gives no waste
+composition, pretreatment or landfill class for either subtotal.
+`IAI global and European product sheets, cell E97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, Al_Mining_GLO row 56 and PR4 row 21 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 The same survey identifies 14 steel by-product exchanges sent for
 external recycling in anode paste and aluminium electrolysis. The CLIC
 workbook links those quantities to inert landfill. BrightPath sends
