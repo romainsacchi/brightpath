@@ -37990,6 +37990,30 @@ receiving boundary before that approval can be extended.
 `Worldsteel, crude steel output, 2015–2017 <https://worldsteel.org/wp-content/uploads/2018-World-Steel-in-Figures.pdf#page=6>`_,
 `Korea Iron and Steel Association, slag processing and 2019 end uses <https://steelpr.kosa.or.kr/promote/future/future01_02.jsp>`_.
 
+Checking the full workbook boundary exposed a separate issue in the
+South Korean inventory. The parent links one kilogram of global iron
+ore concentrate per kilogram of steel output, alongside the refining
+process. The refining step lists electricity and compressed air as
+its only positive technosphere inputs. Even pure magnetite would
+supply only 0.724 kg of iron before steelmaking losses. The workbook
+does not identify another ferrous charge or a different reference
+basis. It also reports 69.6 kg of sulfur dioxide and 38.89 kg of
+particulate matter per tonne of steel. POSCO's 2017 figures give
+about 0.57 kg of sulfur oxides and 0.091 kg of total dust per tonne.
+These comparisons concern a different reporting scope. They flag
+a quantity or boundary question without giving correction factors.
+
+The Brazilian parent links 2.61 kg of concentrate per kilogram of
+steel. Each slag row needs its own check of the quantity basis.
+The Brazilian slag, South Korean slag and South Korean sludge have
+exact supplier-intent holds in BrightPath. Each hold preserves the
+reported amount and identifies what needs to be checked in the
+foreground. The sludge also needs its source process, composition,
+moisture and destination identified before selecting a treatment.
+`RAWCLIC iron workbook, Brazilian rows 68 and 93–95 and South Korean rows 9–17 and 27–29 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`South Australia Department for Energy and Mining, iron ore composition <https://energymining.sa.gov.au/industry/minerals-and-mining/mineral-commodities/iron-ore>`_,
+`POSCO 2017 indicators, p. 39, and waste streams, p. 73 <https://www.posco.com/homepage/docs/kor6/jsp/dn/sustain/customer/2017_POSCO_Report_EN.pdf#page=39>`_.
+
 The joint vanadium and steel inventory (1406) reports 104.9 g of
 outgoing converter slag per reference unit and explicitly allows for
 14% internal process recovery. The cited Worldsteel survey reports
