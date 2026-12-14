@@ -10850,7 +10850,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The predecessor inventory confirms the same iron(II) chloride purchase. Its cited ferrocyanide patent specifies iron(II), although the accompanying study prose says iron(III). The published doses imply about 5.90 moles of cyanide per mole of iron(II) chloride on an active-salt basis, within the cited patent's 5.7–6.1 range. Gross tetrahydrate or 20% solution mass would imply ratios of 9.26 or 29.5. Preserve the amount provisionally on an active basis. It supplies at most 0.270 kg of iron together with the recorded iron(III) chloride, below either the nominal dry cathode or the cited hydrated sample. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. The exact purchase stays open for a comparable ferrous chloride supply and confirmation of the overall iron balance.",
+      "basis": "The predecessor inventory confirms the same iron(II) chloride purchase. Its cited ferrocyanide patent specifies iron(II), although the accompanying study prose says iron(III). The published doses imply about 5.90 moles of cyanide per mole of iron(II) chloride on an active-salt basis, within the cited patent's 5.7–6.1 range. Gross tetrahydrate or 20% solution mass would imply ratios of 9.26 or 29.5. Preserve the amount provisionally on an active basis. It supplies at most 0.270 kg of iron together with the recorded iron(III) chloride, below either the nominal dry cathode or the cited hydrated sample. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. The Huaihua recovery design quantifies gas, electricity and water for a line producing 58 tonnes of saleable ferrous chloride tetrahydrate and 140 tonnes of reusable dilute acid per year. It gives no impurity specification or split of utilities between the two outputs. The exact purchase stays open pending a comparable grade and documented recovery burdens. The foreground iron balance also remains open.",
       "links": [
         {
           "consumer_id": 1328,
@@ -10879,7 +10879,8 @@
         "https://patents.google.com/patent/US3695833A/en (Wiedeman et al., claim 6, precursor identity and molar range)",
         "https://doi.org/10.1016/j.electacta.2019.135533 (Yan et al., measured hydrated cathode composition)",
         "https://doi.org/10.1039/D1SE01292D (Peters et al., section 2.1, nominal cathode formula)",
-        "https://doi.org/10.1016/j.resconrec.2023.107362 (Zhang et al., Supplementary Material 1, nominal cathode formula)"
+        "https://doi.org/10.1016/j.resconrec.2023.107362 (Zhang et al., Supplementary Material 1, nominal cathode formula)",
+        "https://www.huaihua.gov.cn/sthjj/c115426/201805/7921fbb37612461184266141b45f1ddd/files/da65d094f01e4f3cb582e2deef247ee7.pdf#page=34 (Huaihua Hengyu acid recovery design, Tables 3.2-2, 3.2-3 and 3.3-1)"
       ]
     },
     {

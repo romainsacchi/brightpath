@@ -22961,14 +22961,31 @@ solution for the exact archived dose. Its example gives 0.762 tonnes
 of iron entering the final separation stage, assuming pure ferrous
 sulfide, and 0.745 tonnes in the solution. It omits a complete utilities
 and residue-treatment inventory and covers a different battery use.
-The exchange stays open for a comparable supplier and confirmation of
-the cathode's overall iron balance.
+
+The Huaihua Hengyu recovery design provides a separate estimate of
+plant utilities. The line would turn 200 tonnes of spent pickling
+liquor per year into 58 tonnes of saleable ferrous chloride
+tetrahydrate and 140 tonnes of dilute hydrochloric acid for reuse at
+the steel plant. Its annual design inputs are 12,000 cubic metres of
+natural gas, 8,000 kWh of electricity and 252 tonnes of fresh water.
+The report lists 8% moisture for the bagged product. If that is free
+moisture and the rest is pure tetrahydrate, the line would produce
+about 34 tonnes of active ferrous chloride per year. Charging all
+line utilities to the crystals would give about 0.35 cubic metres of
+gas, 0.24 kWh of electricity and 7.4 kg of fresh water per active
+kilogram. This is an upper estimate for the crystals' share of line
+utilities at that assumed grade. The report gives no impurity
+specification or split of utilities between crystals and recovered
+acid. The exchange stays open for a comparable grade and documented
+recovery burdens. The cathode's overall iron balance also remains
+open.
 `Zhang et al., supplementary materials 1 and 2 <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
 `Peters et al., section 2.1, nominal cathode formula <https://doi.org/10.1039/D1SE01292D>`_,
 `Peters et al., published NaPBA inventory and ESI-1 <https://zenodo.org/records/4742246>`_,
 `Wiedeman et al., ferrocyanide precursor, claim 6 <https://patents.google.com/patent/US3695833A/en>`_,
 `Yan et al., measured hydrated cathode composition <https://doi.org/10.1016/j.electacta.2019.135533>`_,
 `Electronic-grade ferrous chloride patent, example 1 <https://patents.google.com/patent/CN121202199B/en>`_,
+`Huaihua Hengyu acid recovery design, Tables 3.2-2, 3.2-3 and 3.3-1 <https://www.huaihua.gov.cn/sthjj/c115426/201805/7921fbb37612461184266141b45f1ddd/files/da65d094f01e4f3cb582e2deef247ee7.pdf#page=34>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
 The Chinese wafer-packaging inventory (336) maps both migrated
