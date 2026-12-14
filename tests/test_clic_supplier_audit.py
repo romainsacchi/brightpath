@@ -2768,7 +2768,7 @@ def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
             assert not reviewed_clic_exchange_blockers([{**dataset, "exchanges": [changed]}], source)
 
 
-def test_iai_industrial_waste_total_and_hazardous_subtotal_are_both_flagged():
+def test_iai_industrial_waste_keeps_the_hazardous_treatment_question():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
@@ -2810,10 +2810,7 @@ def test_iai_industrial_waste_total_and_hazardous_subtotal_are_both_flagged():
     }
     source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
     assert [e["amount"] for e in ds["exchanges"]] == [-0.0001203116814681472] * 2
-    assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {
-        "datasets[0].exchanges[0]",
-        "datasets[0].exchanges[1]",
-    }
+    assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {"datasets[0].exchanges[1]"}
     assert not reviewed_clic_exchange_blockers([{**ds, "code": "other-refinery"}], source)
 
 
@@ -4594,7 +4591,7 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
     assert not prepare_clic_foregrounds([owner], source)
 
 
-@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343, 4346, 4359, 4361, 4364, 4366))
+@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4340, 4343, 4346, 4350, 4359, 4361, 4364, 4366))
 def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_id):
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
@@ -4636,7 +4633,7 @@ def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_i
         if separate:
             assert any("external recycling" in issue.message for issue in issues)
         (change,) = prepare_clic_foregrounds([dataset], source)
-        if record_id in (4330, 4332):
+        if review["corrected_amount"] == 0:
             assert dataset["exchanges"] == [production, hazardous]
             assert change.after is None and change.details["corrected_amount"] == 0
         else:
@@ -5261,12 +5258,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4350,
             6551,
-            [9, 11, 12],
-            [
-                "external recycling",
-                "other solid industrial waste",
-                "count the subtotal twice",
-            ],
+            [9, 12],
+            ["external recycling", "count the subtotal twice"],
         ),
         (
             4356,

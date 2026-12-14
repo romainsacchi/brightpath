@@ -22983,13 +22983,20 @@ mass matches the survey's “Other” recycling row, not a landfill
 row. BrightPath refuses that exact exchange at runtime even though the
 general inert-waste landfill supplier is approved. The survey's
 separate solid industrial landfill total includes a hazardous
-subtotal. The archive sends the full total to inert landfill and the
-subtotal to incineration. Both exchanges stay open until that split
-and the actual treatment are established. In record 4347, the survey
-instead identifies the material as waste alumina from electrolysis.
+subtotal. Both figures cover 81.20% of surveyed production. Subtracting
+the hazardous subtotal leaves 4.775 g of non-hazardous solids per kg of
+alumina. A 2018 register entry for the Ural refinery identifies an
+industrial landfill that accepts clean refractory brick and boiler
+scale, as well as other wastes. BrightPath represents the remainder
+with the existing Swiss inert-material landfill at medium confidence.
+The proxy retains the reported mass and uses Swiss release assumptions.
+The actual composition and receiving facility are unspecified. The
+hazardous treatment stays open. In record 4347, the survey instead
+identifies the material as waste alumina from electrolysis.
 The landfill class cannot be established from the reported mass.
 `International Aluminium Institute, 2019 LCI data v3, Russia and Other Euro E83/E96/E97 and Europe I90 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
-`RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Ural industrial landfill, entry 66-00117 in the 2018 register amendment <https://base.garant.ru/72010984/f7ee959fd36b5699076b35abf4f52c5c/>`_.
 
 The Gulf and African aluminium foregrounds (4355–4357 and 4359–4361)
 use two regional medium-voltage suppliers for anode paste, electrolysis
@@ -29681,6 +29688,15 @@ still need confirmation. Flag both archived exchanges for coordinated
 review, without subtracting amounts or assigning a receiving plant.
 `IAI industry questionnaire and 2019 regional product sheets, rows 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+The published North American alumina table (4340) groups the 0.120 g
+other industrial waste total and its equal hazardous subtotal under
+solid waste for landfilling. Both entries have 61.94% coverage.
+BrightPath clears the duplicate inert-disposal demand and retains the
+hazardous landfill question. The South American alumina figures have
+different coverage, so their difference cannot establish the split.
+`IAI North and South American product sheets, rows 85 and 96–97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC North American alumina, PR3_Al_NAM rows 19–20 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
 Three more landfill pairs have matching coverage for the total and
 hazardous subtotal. European anode paste (4346) has a non-hazardous
