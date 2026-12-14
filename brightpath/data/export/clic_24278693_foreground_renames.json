@@ -13803,11 +13803,14 @@
           }
         }
       ],
-      "basis": "The published manganese inventory reports 0.00057 kg of potassium dichromate, not sodium dichromate. The archived quantity is the same but refers to a different salt. An approved sodium dichromate producer would still not represent the potassium product without a reviewed conversion process. Do not change the dose or use the sodium plant directly.",
+      "basis": "The published manganese inventory reports 0.00057 kg of potassium dichromate. The archived exchange uses sodium dichromate at that same dose. ECHA identifies the industrial conversion of sodium dichromate with potassium chloride. The mass balance per kilogram of potassium product requires at least 0.8905 kg on an anhydrous sodium dichromate basis and 0.3202 kg of potassium chloride on the native UVEK K2O-equivalent basis. The EPA's plant case sends approximately 0.4 kg of salt waste per kilogram of product to landfill. A follow-up reports that switching to noncontact cooling removed contamination of the cooling discharge. The sources do not give a usable salt-waste assay or complete energy balance. The native sodium precursor also has an unresolved chromium-speciation issue. Keep the dose and leave the exchange open.",
       "evidence": [
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 20)",
-        "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
+        "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)",
+        "https://chem.echa.europa.eu/api-activity-list/v1/restrictionProcess/documents?name=061b8d0ab83a370d59346b8f9ad38de6_rest_chromium_vi_bd_final_appendix_en.pdf (ECHA, section A.1.5, industrial potassium dichromate route)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004I3C.TXT (US EPA, potassium dichromate plant 002, pp. 123–124 and 322)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT (US EPA pretreatment supplement, pp. 115–116, noncontact cooling and salt waste)"
       ]
     },
     {

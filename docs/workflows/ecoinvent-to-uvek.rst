@@ -26517,6 +26517,26 @@ the difference. The global market candidate and both former plant
 approvals are blocked. Correcting that plant would not by itself supply
 potassium dichromate.
 
+ECHA documents industrial conversion of sodium dichromate with
+potassium chloride. On a one-kilogram potassium dichromate basis the
+stoichiometric minimum is 0.8905 kg of anhydrous sodium dichromate and
+0.5068 kg of pure potassium chloride. The UVEK potassium chloride
+supplier reports mass as K₂O equivalent, so the potassium input
+would be 0.3202 kg on its reference basis. The calculated sodium
+chloride output is 0.3973 kg. A US EPA plant case reports 0.4 kg of
+salt sent to landfill per kilogram of product, plus a separate spent
+filter aid. The EPA follow-up reports that switching to noncontact
+cooling removed the contamination of the cooling discharge. It also
+distinguishes evaporated process water from cooling-water withdrawals
+returned to the environment. The reports do not establish a waste
+salt assay or complete utility balance. The UVEK potash-tailings
+landfill is for salts from mining.
+A helper for the CLIC potassium reagent still needs a defensible
+precursor and treatment for residues from chemical manufacture.
+`ECHA restriction report appendix, section A.1.5 <https://chem.echa.europa.eu/api-activity-list/v1/restrictionProcess/documents?name=061b8d0ab83a370d59346b8f9ad38de6_rest_chromium_vi_bd_final_appendix_en.pdf>`__,
+`US EPA, potassium dichromate production, pp. 123–124 and 322 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004I3C.TXT>`__,
+`US EPA pretreatment supplement, pp. 115–116 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT>`__.
+
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
 landfills put less chromium VI into surface water and more into long-term
