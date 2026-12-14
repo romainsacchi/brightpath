@@ -19881,6 +19881,30 @@ or finishing the engine part would need a separate boundary check.
 `GENESIS engineering workbooks, turboprop manufacturing energy, Table A1.1 and reference 28 <https://doi.org/10.5281/zenodo.8155003>`_,
 `Airbus 2021 Board Report, environmental metrics and site scope <https://www.airbus.com/sites/default/files/2022-02/Report%20of%20the%20Board%20of%20Directors%202021.pdf#page=78>`_.
 
+The melt-infiltration column in the laminate study lists 1.90 kg of
+named material inputs and 5.23 kg of composite waste. These numbers
+cannot close a balance for one kilogram of finished composite on a
+common basis. A full stock inventory needs clarification of which
+figures cover a component or batch and which apply per kilogram.
+The separately reported electricity is useful for sensitivity testing.
+
+The liquid resin in the updated Zhongshan assessment is a candidate for
+the ceramic matrix in a polymer-infiltration scenario. The assessment
+quotes about 249 MJ of purchased heat per kilogram of resin at the
+80-tonne design output. A commercial matrix-resin datasheet gives
+72–78% ceramic yield. Combining those separate benchmarks with the
+published 60% matrix scenario and the 80.7% ceramic-composite share
+gives 0.62–0.67 kg of resin and about 154–167 MJ of purchased heat per
+kilogram of the combined CLIC purchase. This assumes the whole matrix
+comes from the liquid precursor and excludes infiltration losses,
+laminate processing and fibre production. The design energy and
+published yield refer to different suppliers. Keep this as a
+sensitivity until the precursor grade, matrix route and
+continuous-fibre inventory are supported together.
+`Karadimas et al., Table 1 and section 2.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`_,
+`Zhongshan revised assessment, project capacity and Table 6.8-2 <https://zsepb.zs.gov.cn/attachment/0/556/556301/2576793.pdf#page=309>`_,
+`Starfire SMP-10 matrix precursor datasheet <https://starfiresystems.com/wp-content/uploads/2018/03/SMP-10.pdf>`_.
+
 Continuous aerospace fibre requires more than the matrix powder. It
 can be made by spinning a polycarbosilane precursor, curing the fibre
 and firing it. The Zhongshan permit describes an 80-tonne-per-year
