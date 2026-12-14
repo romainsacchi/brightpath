@@ -27,6 +27,32 @@ The case studies below describe the profiles originally inspected for each
 decision. During conversion, a case uses the mapping selected for its 3.12
 supplier after any ecoinvent release migration.
 
+CLIC archive verification
+-------------------------
+
+The 14 December 2026 BrightPath dry run covers all 4,731 inventories in
+CLIC archive 24278693. Of the 4,414 inventories originally linked to
+ecoinvent, 4,208 pass their own UVEK:2025 conversion and 3,586 also pass
+with all referenced foreground inventories. All 317 inventories already
+linked to UVEK:2025 pass both checks. The archive totals are therefore
+4,525 individual passes and 3,903 passes with dependencies.
+
+Compared with the previous check of the same archive, 21 inventories
+gained individual passes and 21 gained passes with dependencies. CLIC
+records 4326 and 4345 lost both passes when the audit began flagging their
+hazardous landfill waste, which the archive had linked to incineration.
+Record 4327 still passes individually and depends on 4326. The original
+landfill and incineration boundary is discussed in the alumina review
+below. The conversion from ecoinvent also remains incomplete for the
+other open supplier and foreground decisions.
+
+The largest groups with a single observed supplier blocker are
+nuclear-grade zirconium sponge (11 inventories), the aircraft
+metal-matrix and ceramic composite purchase (8), and cobalt carbonate
+(4). A confirmed mapping for each supplier would make those groups
+the next candidates for a full conversion check.
+`CLIC archive 24278693 <https://zenodo.org/records/24278693>`_.
+
 Accepting heuristic mappings
 ----------------------------
 
@@ -25314,9 +25340,15 @@ require review before conversion. The survey gives no waste
 composition, pretreatment or landfill class for either subtotal.
 In the global inventory, the total and hazardous subtotal cover
 30.00% and 29.82% of surveyed alumina production, respectively.
-The two reported averages need a common coverage basis before
-calculating the non-hazardous mass.
+The South American sheets illustrate why the global percentages
+cannot establish a common group of plants. South America's hazardous
+subtotal covers 46.80% of production and its landfill total covers
+40.77%. The survey excludes blank entries from each average and
+includes plants that report zero. Calculating the global
+non-hazardous mass therefore requires a breakdown based on the same
+plants or an explicit estimate for the unmatched reports.
 `IAI global and European product sheets, cells E96–F97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`IAI 2019 LCI report, section 3.10, production-weighted mean <https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx>`_,
 `RAWCLIC aluminium workbook, Al_Mining_GLO row 56 and PR4 row 21 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
 The same survey identifies 14 steel by-product exchanges sent for
