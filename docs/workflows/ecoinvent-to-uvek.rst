@@ -19254,6 +19254,22 @@ off-site solvent waste. The three GENESIS links remain open.
 `Japan PRTR site records, NGS Advanced Fibers, Toyama <https://www.env.go.jp/chemi/prtr/kaiji/index.html>`_,
 `NGS Advanced Fibers, Toyama expansion and product grades <https://www.ngs-advanced-fibers.com/jpn/news/20140904.pdf>`_.
 
+The Huntsville commercial site uses the Toyama fibre technology and
+has separate plants for continuous fibre and the tape made from it.
+NASA identifies Hi-Nicalon Type S fibre from Toyama in a GE
+prepreg and melt-infiltrated laminate. That identifies a commercial
+route for comparison with the GENESIS material, whose fibre grade
+is unspecified. The GE and NASA documents give no fibre-line
+utilities or saleable fibre output. The Gennevilliers application
+for about 50 tonnes of silicon carbide per year covers deposited
+semiconductor wafers. Its production and water figures are outside
+the continuous-fibre boundary. The UVEK:2025 reference catalog lists
+bulk silicon carbide and its recycling process. It has no identified
+continuous silicon carbide fibre supply.
+`GE Huntsville plant announcement <https://www.geaerospace.com/news/press-releases/other-news-information/ge-aviation-takes-occupancy-one-kind-huntsville-factory>`_,
+`NASA, GE composite material and specimens <https://ntrs.nasa.gov/api/citations/20230015441/downloads/TM20230015441%20Final.pdf?attachment=true#page=6>`_,
+`Gennevilliers expansion application, sections 4.1–4.3 <https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/projet_cerfa_14734-04_etude_cas_par_cas_pac_2-signe.pdf#page=3>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
