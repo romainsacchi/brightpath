@@ -35461,6 +35461,19 @@ model both a different service and a potentially different volume.
 `Longmen converter assessment, Table 2.2-2, Figure 3.2-3 and section 3.3.2 <https://sthjt.shaanxi.gov.cn/sy/gs/202209/P020241011609224522203.pdf#page=157>`_,
 `Rizhao works assessment, steelmaking wastewater streams <https://www.mee.gov.cn/ywdt/gsgg/gongshi/gsq/201210/W020121019511826041151.pdf#page=24>`_.
 
+China's steelmaking pollution accounting handbook gives 70–86 litres
+per tonne of carbon steel for the small continuous-casting purge sent
+to central site treatment at medium and large converters. These
+factors assume a 2% purge. The corresponding circulation volumes
+are 3.5–4.3 cubic metres per tonne. CLIC records about 1,120 litres per
+tonne, roughly 13–16 times the purge benchmarks. The handbook gives
+zero external wastewater for plants with full reuse and leaves
+recirculating converter gas-wash water outside these factors.
+This explains why a generic sewage link for the full exchange is
+poorly supported. The benchmark also cannot justify changing the
+archived amount or treating it as a confirmed cooling-water loop.
+`China Ministry of Ecology and Environment, steelmaking pollution factors, section 2 and carbon-steel converter tables <https://www.mee.gov.cn/uplodfile/3120%E7%82%BC%E9%92%A2%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=4>`_.
+
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native
 network steps down Korean national power and uses its own generation
