@@ -17305,6 +17305,26 @@ liquor. The prospectus does not tie its purchases to the patent batches.
 `Jinhai finishing example 3 <https://patents.google.com/patent/CN106588719A/zh>`_,
 `Jinhai acidic-liquor treatment <https://patentimages.storage.googleapis.com/d7/cc/29/28847e462597a1/CN106745602A.pdf>`_.
 
+Jinhai's 2021 clean-production notice publishes annual reagent use,
+3.20 GWh of electricity, 1.94 million m³ of boiler gas and 20,202 m³
+of wastewater for the site. It gives no saleable output for those
+totals. The two public capacity descriptions differ, at 1,500 tonnes
+per year in the customer's filing and 8,000 tonnes per year across
+two lines in an industry profile. The reported thionyl chloride could
+supply at most about 5,735 tonnes of pure dichlorodiphenyl sulfone if
+it were the sole sulfur feed and all of its sulfur reached that
+product. The capacity figures therefore cannot serve as the output
+for the reported input year. A separate Jiangsu design confirms
+recovery loops for solvents and wash water and identifies separate
+solid, liquid and gas waste streams. That plant had yet to enter
+trial production at the time of the report. The next usable
+monomer inventory needs actual output matched to reagent and utility
+use, including the shares of the shared waste streams.
+`Jinhai clean-production notice, Tables 1 and 2 <https://www.jxhbjl.com/nd.jsp?id=137>`_,
+`Youju response to exchange, monomer suppliers and capacities <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202312/RAS_202312_78FB446E931A48AB9B1DA86BC58C30E3.pdf#page=86>`_,
+`Jinhai industry profile, section 7 <https://www.abmed360.com/a/3882>`_ and
+`Niutaike environmental risk assessment, section 2.3.5 and Figure 2.3-5 <https://www.feidachem.com/Public/userfiles/files/jinjiyuan%281%29.pdf#page=39>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
