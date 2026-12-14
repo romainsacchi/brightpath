@@ -23298,6 +23298,29 @@ native fuel combustion service.
 `Environmental Genome, process and inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
 `Cespi et al., supporting information, Table S4 <https://www.rsc.org/suppdata/gc/c4/c4gc01497a/c4gc01497a1.pdf#page=4>`_.
 
+The Yantai Donghua design gives a separate balance for an acrolein
+unit that feeds another process on site. Per kilogram of the
+reported internal acrolein stream, it uses about 1.00 kg of
+propylene and recovers about 0.262 kg of acrylic acid as pure
+acid in the saleable coproduct. The balance records acrolein in the
+absorber exhaust and the separation tower's uncondensed gas at a
+combined 11.6 g/kg. Those two streams account for about 98% of
+the modeled acrolein difference across separation. The report
+routes collected gases to treatment, so those masses cannot be
+entered as fugitive emissions. The plant's estimated purchased
+electricity would be 0.90 kWh/kg if assigned entirely to the
+acrolein stream. That figure includes the downstream and acid
+recovery units and cannot serve as the acrolein unit's own demand.
+
+Zhejiang NHU confirms that an integrated propylene-route plant can
+also sell acrolein and identifies bulk shipment options. The Yantai
+balance covers an internal stream, while NHU's product information
+gives no matched production volumes or releases. A helper for the
+CLIC purchase still needs a split of utilities and post-treatment
+releases for the isolated product, plus a market delivery scenario.
+`Yantai Donghua environmental assessment, sections 2.3.6 and 2.3.8 and Tables 2.3-17 and 2.3-18 <https://www.yantai.gov.cn/cms_files/jcms1/web1/site/attach/0/f067a4baf35a4469a62122c87f725ef7.pdf#page=118>`__,
+`Zhejiang NHU, acrolein product and bulk transport <https://www.cnhu.com/productChemicalsInfo/163/zh-cn>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
