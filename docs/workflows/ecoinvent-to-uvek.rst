@@ -27601,6 +27601,19 @@ the CLIC inventories represent or establish a common release factor.
 `Thompson closure study, Tables 4-7 and 5-1 <https://www.manitoba.ca/sd/eal/registries/557.1/Appendices/6.4/ecometrix_lime_demand_report.pdf#page=43>`_,
 `Thompson backfill and dewatering proposal, sections 2 and 3.3 <https://www.manitoba.ca/sd/eal/registries/557.1/20241217_noa.pdf>`_.
 
+At Nickel Rim near Sudbury, investigators measured nickel in three
+different places. Tailings pore water contained up to 698 mg/L. In
+the aquifer approaching a downstream reactive barrier, monitoring
+found up to 10 mg/L. In and beyond the barrier, measurements were below
+0.1 mg/L. These figures represent different locations and sampling
+programmes. They show why a helper should follow drainage through the
+aquifer and any treatment before assigning a release. They do not
+establish the fraction of the CLIC tailings routed through treatment
+or the flow per kilogram deposited. Keep the recorded quantities and
+leave all three nickel-specific links open.
+`Johnson et al., Nickel Rim tailings pore-water study <https://doi.org/10.1016/S0169-7722(99)00068-6>`_,
+`US EPA, Nickel Rim reactive barrier, section 8.3.1 <https://nepis.epa.gov/Exe/ZyPDF.cgi/30003OIO.PDF?Dockey=30003OIO.PDF#page=55>`_.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
