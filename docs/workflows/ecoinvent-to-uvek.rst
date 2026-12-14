@@ -31239,6 +31239,32 @@ for the filter residue. Do not combine the published direct release
 and hazardous-waste treatment with the plant design's controls and
 residue outlet. A helper needs one internally consistent production
 case, including the fate of scrubbed sulfur and the filter solids.
+
+The Ningxia design specifies technical lime nitrogen at 60% calcium
+cyanamide and 27% calcium oxide. The photovoltaic model uses 1.11 kg
+of calcium cyanamide per kg of thiourea. On an active ingredient basis
+that is 1.85 kg of the Ningxia feed before allowing for differences in
+yield. If the 1.11 kg were taken as the gross mass of the Ningxia feed,
+it could make at most 0.63 kg of thiourea, even at complete conversion.
+The published photovoltaic recipe therefore cannot be transferred to
+that technical-grade feed on a kilogram-for-kilogram basis. The 27%
+calcium oxide also has to be carried through the solids balance.
+
+UVEK has an ammonium thiocyanate producer. Thermal conversion is a
+documented route to thiourea, but the two finished products have
+different production boundaries. At equilibrium only about 25% of
+the mixture is thiourea. Separation and recycling are needed to
+recover the product. The published coking by-product study and the
+later patent demonstrate the route without establishing the
+commercial heat, electricity or losses per kilogram. Both CLIC
+copper purchases (4477 and 4512) can share a technical thiourea
+supply once those inventories or a consistent technical-grade
+calcium cyanamide route are available. Their recorded doses remain
+separate.
+`Ningxia Xiangmei assessment, section 3.3.1.2 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202412/P020241231423621345404.pdf#page=121>`__,
+`Urakaev, coking by-product separation study <https://doi.org/10.1021/ie800880h>`__,
+`CN112409230A, thermal conversion and recycle example <https://patents.google.com/patent/CN112409230A/en>`__.
+
 For gelatin, the EU reference's published energy and wastewater ranges
 apply specifically to plants using pig skin and are expressed per tonne
 of raw feed. Those figures cannot be used directly per kilogram of dry
