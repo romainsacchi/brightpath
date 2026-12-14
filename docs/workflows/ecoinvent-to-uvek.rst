@@ -16961,6 +16961,29 @@ still need a monomer inventory.
 `China Ministry of Ecology and Environment, resin wastewater review, section 4.1.1 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202603/W020260324681862567284.pdf#page=10>`_,
 `Jinzhou Sanfeng safety acceptance summary <https://www.wysafety.com/index.php/article/8009.html>`_.
 
+A separate polymer-plant example uses dimethylacetamide and
+potassium carbonate. On the theoretical dry resin output from the
+reported bisphenol A charge, the batch uses about 0.658 kg of
+chlorinated sulfone monomer and 0.348 kg of potassium carbonate per
+kg of resin. Its solution before filtration contains about 3.65 kg
+of solvent and 0.35 kg of potassium chloride per kg of resin.
+UVEK has plant-gate supplies for the solvent and potassium carbonate.
+The example ends with a filtered solution for membrane production.
+Both CLIC records purchase resin by mass and model its later
+processing separately. A resin helper needs the solvent recovery
+and finishing steps. The 3.65 kg is the solvent carried in the
+solution and cannot be used as a net solvent purchase for dry resin.
+
+As a sensitivity check, assuming 95–99% recovery of the solvent
+carried in that solution gives 0.037–0.183 kg of replacement solvent
+per kg of resin. The native UVEK solvent adds about 0.08–0.41 kg
+CO₂-equivalent over that range. This covers the replacement solvent
+only. The example establishes neither the recovery rate nor the
+utilities and waste handling for that recovery. The separate
+chlorinated sulfone supplier is still required.
+`Polysulfone plant example, US20150048533A1, Example 13 and claim 17 <https://patents.google.com/patent/US20150048533A1/en>`_,
+`US EPA, historical resin production, Figure III-37 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000LJTI.TXT>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
