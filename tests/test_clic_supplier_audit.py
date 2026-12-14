@@ -5531,7 +5531,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [23, 41],
             ["dry wood pellets", "gives no displaced acid production route"],
         ),
-        (4986, 7187, [1, 4, 6, 11], ["potassium salt", "flotation frother", "pine oil dose", "quebracho powder"]),
+        (4986, 7187, [4, 6, 11], ["flotation frother", "pine oil dose", "quebracho powder"]),
         (
             4987,
             7188,
@@ -7061,6 +7061,7 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
     "code,amount,recipe_id",
     [
         ("rawclic-reviewed-0123", 0.15, "clic-fankou-delivered-sodium-butyl-xanthate-powder"),
+        ("rawclic-reviewed-0662", 0.002252873563218389, "clic-cantung-delivered-potassium-amyl-xanthate-pellets"),
         ("rawclic-reviewed-0197", 109.8265895953757, "clic-liquid-sodium-ethyl-xanthate-za"),
         ("rawclic-reviewed-0294", 0.01 / 1500, "clic-liquid-sodium-ethyl-xanthate-za"),
         ("rawclic-reviewed-0187", 0.0006183787969285395, "clic-liquid-sodium-ethyl-xanthate-za"),

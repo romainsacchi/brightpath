@@ -29879,7 +29879,7 @@ tungsten exchanges retain their own reviews.
 `Dajishan tungsten mine, Table 3.1-5 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=129>`_.
 
 For Cantung (4986), comparing the workbook with the original concentrate
-inventory identifies four specific exchanges that remain blocked. The
+inventory identifies four exchanges that need separate supplier reviews. The
 sodium ethyl xanthate label stands in for amyl xanthate. The two generic
 organic purchases match different doses for a frother and tannin. The
 refined vegetable oil row matches pine oil, not oleic acid, which already
@@ -29927,8 +29927,34 @@ Indunor uses residues to supply energy across its integrated
 quebracho and furfural operations. The published site capacity
 does not give the energy per kilogram of extract.
 
-BrightPath now applies the four exact supplier holds using the
-published activity code as well as the archive audit code.
+BrightPath now maps the collector itself at medium confidence to a
+representative Canadian supply of commercial potassium amyl xanthate
+pellets. It keeps the published 2.25 g per kilogram of concentrate.
+The helper includes the three chemical precursors, estimated finishing
+energy, sulfur releases, a steel drum and delivery by truck. The
+modeled grade is 90% active. The mine's Univar sheet gives a broad assay
+range and identifies free isoamyl alcohol, but gives no isomer breakdown.
+The helper uses a branched alcohol supply and tests the straight-chain
+alternative. The route uses the plant's published road access and a
+representative Alberta origin. The actual manufacturer, plant output,
+energy, exact formulation and drum reuse are uncertain.
+
+Prospec reports 11.11 tonnes of sulfur dioxide and 0.05 tonnes of
+carbon disulfide emitted across its site in 2014. The helper estimates
+emissions per kilogram at half the stated xanthate capacity. This is a
+scenario based on total site data. Changing the assumed assay, yield,
+isomer, energy, freight and emissions gives about 3.15–4.27 kg
+CO₂-equivalent per kilogram of delivered pellets. At the recorded
+Cantung dose, that is 7.1–9.6 g CO₂-equivalent per kilogram of
+concentrate. In the same screen, the largest difference across
+assumptions is about 6% of the contribution of the recorded electricity
+purchase, for acidification. These are checks on one part of the
+inventory. The corresponding Colombian gold purchase still needs a
+representative supply and grade. The three other Cantung reagent holds
+continue to apply to both activity codes.
+`Prospec KAX 51 pellet and drum specification <https://assets-global.website-files.com/63189b7b1e977045f46bca92/637675bb4e4d0ad3df9a65c2_KAX%2051_en%20TDS%202021.pdf>`_,
+`Canada National Pollutant Release Inventory, Prospec 2014 <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=en&npriId=1990&reportYear=2014>`_,
+`Cantung road access, 2014 technical report <https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=25>`_.
 `Cantung 2003 site assessment, reagent list <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Renewal%20-%20Technical%20Session%20-%20Commitments%20-%20%20Phase%201%20ESA%20Report%20-%20Feb03.pdf#page=17>`_,
 `Cantung 2014 spill plan, chemical stock list, Table 35 and Univar sheet LA1352 <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf>`_,
 `Cantung 2014 technical report, mill flowsheet <https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=112>`_,
