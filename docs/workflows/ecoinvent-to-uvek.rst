@@ -38181,6 +38181,25 @@ neither a landfill release rate nor a chromium VI fraction.
 `RIVM chromium speciation review, Table 4.1 <https://www.rivm.nl/bibliotheek/rapporten/2023-0441.pdf#page=87>`_,
 `Trifunović et al., furnace dust samples and extraction tests, Tables 2, 4 and 5 <https://doi.org/10.2298/HEMIND220609018T>`_.
 
+The Vaal audit confirms that Vereeniging historically buried furnace
+dust alongside slag, mill scale and other wastes. Its site had no
+leachate collection. After the 2007 directive, formal disposal moved
+off site to a licensed facility. The audit concerns Vereeniging,
+whereas the cast-iron, ladle and Mapochs records represent Highveld.
+Neither the historical dump nor the later off-site route has a
+documented connection to the Highveld dust.
+
+For a separate landfill in Mansfield, the US EPA reports maximum
+arsenic concentrations of 0.063 mg/L in shallow monitoring wells
+and 0.049 mg/L in the underlying aquifer. The report uses unfiltered
+samples without subtracting background concentrations. These are
+groundwater measurements after transport and dilution. Without
+water flux, a dust mass basis and attribution to the waste stream,
+they cannot replace the UVEK arsenic release factor or determine
+the surface-water share. The four reviewed dust links remain open.
+`Vereeniging waste-site audit, sections 1 and 4.2.3 <https://arcelormittalsa.com/Portals/0/External%20audit%20report%20in%20terms%20of%20Environmental%20Authorisation%20GAUT%2000204-050455.pdf#page=6>`_,
+`US EPA, Mansfield monitoring Tables 6a and 6b <https://archive.epa.gov/region5/waste/cars/web/pdf/ohd004157418_ca750.pdf#page=5>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
