@@ -17010,6 +17010,25 @@ chlorinated sulfone supplier is still required.
 `Polysulfone plant example, US20150048533A1, Example 13 and claim 17 <https://patents.google.com/patent/US20150048533A1/en>`_,
 `US EPA, historical resin production, Figure III-37 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000LJTI.TXT>`_.
 
+Jiangmen Youju names Jiangxi Jinhai as a commercial monomer supplier.
+Jinhai's published examples cover oxidation of the sulfoxide and high-purity
+finishing in separate batches. The oxidation example charges 0.98 kg of
+sulfoxide per kg of isolated monomer. The finishing example yields
+0.95 kg of purified monomer per kg of crude input and charges about
+2.20 litres of toluene and 64 g of activated carbon per kg of purified
+product. The toluene is a circulating charge. The examples leave the
+recovery loss and the grade and fate of the carbon unspecified.
+
+Jinhai also describes treatment of acidic liquor from sulfoxide production.
+An existing BrightPath thionyl chloride helper is available to assess for
+that upstream route. A complete monomer model still needs plant-scale
+fresh inputs, energy, and the treatment and allocation of the acidic
+liquor. The prospectus does not tie its purchases to the patent batches.
+`Youju prospectus, principal monomer suppliers <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202206/RAS_202206_00018189299E243FE44957CE5707433F.pdf#page=134>`_,
+`Jinhai oxidation example 4 <https://patents.google.com/patent/CN106349126B/zh>`_,
+`Jinhai finishing example 3 <https://patents.google.com/patent/CN106588719A/zh>`_,
+`Jinhai acidic-liquor treatment <https://patentimages.storage.googleapis.com/d7/cc/29/28847e462597a1/CN106745602A.pdf>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
