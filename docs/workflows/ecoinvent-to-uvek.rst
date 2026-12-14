@@ -22355,6 +22355,25 @@ kilogram of active reagent, a 42% solution carries about 2.38 kg of
 product, while a 70% product carries 1.43 kg. The product form affects
 the freight burden, even when both deliver the same active mass.
 
+The mine's early excess-water treatment study confirms NaHS but names
+no delivery grade. Its 2006 Gold Mill design names solid bulk bags
+for the separate SART circuit. That makes solids a site-specific
+comparison without identifying the purchase for water treatment.
+Using the archived dose of 0.3775 kg active NaHS per kg of gold, a
+43% solution would require 0.878 kg of shipped product and a 70%
+grade would require 0.539 kg. For a shared road scenario of about
+925 km from the Lima area, these give 0.812 and 0.499 tonne-kilometres
+per kg of gold. The native European 32–40 tonne truck gives about
+0.13 and 0.08 kg CO₂ equivalent for those road legs. The distance
+combines the official Lima–Cajamarca freight reference and a mapped
+mine access leg. The comparison omits any ocean shipment, packaging
+and upstream production. The actual water-treatment purchase stays
+open.
+`Yanacocha excess-water treatment study, Figure 5 <https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha>`_,
+`Yanacocha Gold Mill design, section 3.10.6 <https://www.scribd.com/document/92797354/2352-0000-25RP-001-Process-Description-Rev-0>`_,
+`Peru land freight reference table, Lima–Cajamarca <https://busquedas.elperuano.pe/api/visor_html/1962212-2>`_,
+`Vásquez, section 3.1.2, mine access leg <https://repositorio.unc.edu.pe/bitstream/handle/20.500.14074/4483/Tesis%20Profesional_Jhenifer%20V%C3%A1squez.pdf?isAllowed=y&sequence=1#page=60>`_.
+
 The original Canadian nickel workbook gives a separate sodium
 hydrosulfide purchase and hydrogen sulfide input. The Xinjiang cobalt
 source gives separate sodium hydrosulfide and sodium sulfide masses.
