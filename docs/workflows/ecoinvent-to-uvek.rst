@@ -30044,6 +30044,29 @@ Indunor uses residues to supply energy across its integrated
 quebracho and furfural operations. The published site capacity
 does not give the energy per kilogram of extract.
 
+The safety sheet attached to Cantung's plan identifies Indunor's La
+Escondida plant and specifies 90–95% sulfited quebracho extract and
+5–10% water by mass. The archived 16.74 g of powder therefore represents
+about 15.06–15.90 g of sulfited extract, which includes compounds other
+than tannins. For a finishing check, a spray-dryer feed at 50% solids
+would need to lose 0.80–0.90 kg of water per kilogram of powder. That
+corresponds to about 1.8–2.0 MJ of latent heat at 100°C before losses,
+initial extraction and concentration. The feed concentration is a
+published process analogue. Silvateam documents a biomass boiler at
+La Escondida from 2000 and says the site's wood largely came from
+permitted harvests on public land. A local 15-year-old plantation
+study gives 1.7 cubic metres of stem growth per hectare-year, a
+different forest supply from the operator's historical description.
+The site wastewater study samples the furfural process. The helper
+still needs the tannin line's actual wood yield, fresh bisulfite,
+share of heat and power, and wastewater treatment per unit of output.
+`Cantung, attached Tupasol ATO safety sheet, sections 1–2 <https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf#page=198>`__,
+`Silvateam extraction and concentration description, section 3.2.1 <https://digibug.ugr.es/bitstream/handle/10481/72470/74549%281%29.pdf?isAllowed=y&sequence=4#page=120>`__,
+`Silvateam, La Escondida cogeneration <https://www.silvateam.com/es/productos-y-servicios/energ-renovable/principales-plantas-realizadas/central-de-cogeneraci-n-biomasas.html>`__,
+`Silvateam, historical wood supply and residue use <https://www.silvateam.com/es/quienes-somos/desarrollo-sostenible/argentina/conservar-el-medio-ambiente.html>`__,
+`La Escondida plantation study, abstract and discussion <https://ri.conicet.gov.ar/server/api/core/bitstreams/678541ce-1348-42bc-938e-51f17cb3dc0d/content>`__,
+`La Escondida furfural wastewater study <https://www.ina.gob.ar/ifrh-2014/Eje2/2.29.pdf>`__.
+
 BrightPath now maps the collector itself at medium confidence to a
 representative Canadian supply of commercial potassium amyl xanthate
 pellets. It keeps the published 2.25 g per kilogram of concentrate.

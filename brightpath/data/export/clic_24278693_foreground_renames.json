@@ -21697,7 +21697,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.01673563218390803,
-      "basis": "This generic organic purchase matches tannin in the scheelite flotation inventory. The 2014 Cantung register lists dry Quebracho T-5, and its spill response table names Tupasol ATO quebracho powder. The study's spruce-bark tannin assessment uses a tannin-equivalent basis, and its spray drying and wastewater streams overlap or leave part of the water balance unaccounted for. Use a verified commercial quebracho extract inventory with a consistent product, forest, heat and water basis before approving the archived mass.",
+      "basis": "This generic organic purchase matches tannin in the scheelite flotation inventory. The 2014 Cantung register lists dry Quebracho T-5, and its spill response table names Tupasol ATO quebracho powder. The attached safety sheet identifies Indunor's La Escondida plant and specifies 90–95% sulfited quebracho extract and 5–10% water by mass. The archived dose is kept on the commercial powder basis. The plant's biomass boiler predates the inventory but supplies shared activities. The spruce-bark assessment uses a tannin-equivalent basis and does not establish the Indunor forest supply, fresh bisulfite demand, shared utilities or treated wastewater per kilogram of powder. Keep the exchange open pending those production quantities.",
       "links": [
         {
           "consumer_id": 4986,
@@ -21719,6 +21719,8 @@
       ],
       "evidence": [
         "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf (2014 Cantung reagent stock list and Table 35, commercial quebracho powder)",
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf#page=198 (attached Tupasol ATO safety sheet, production site and moisture basis)",
+        "https://www.silvateam.com/es/productos-y-servicios/energ-renovable/principales-plantas-realizadas/central-de-cogeneraci-n-biomasas.html (La Escondida boiler installed in 2000)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 20)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
         "https://iforest.sisef.org/pdf/?id=ifor2342-010#page=5 (functional unit and Tables 2 and 5, E1/P1 evaporation, spray drying and wastewater on the published tannin basis)"
