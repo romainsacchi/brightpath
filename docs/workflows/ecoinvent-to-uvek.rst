@@ -10529,13 +10529,19 @@ affect several of the 16 EF 3.1 midpoint results.
 `Dai et al., GREET cobalt update, sections 2.6–2.7 <https://greet.anl.gov/list.php>`_,
 `Jungbluth et al., refinery product allocation <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
 
-The two cobalt hydroxide inventories still need a sulfidic tailings
-treatment. The authors used a Zambian impoundment as a proxy for DRC
-refining and assumed equal masses of oxidic and sulfidic tailings.
-Their health assessment identifies arsenic and zinc leaching from the
-sulfidic treatment as a major influence. A replacement needs evidence
-for those releases from comparable copper-cobalt tailings and the
-receiving water compartments. Keep the two waste masses separate.
+The two cobalt hydroxide inventories use the native global off-site
+sulfidic tailings treatment at medium confidence. The authors used
+a Zambian impoundment as a proxy for DRC refining and assumed equal
+masses of oxidic and sulfidic tailings. The scoped mapping keeps the
+two waste masses separate and converts the sulfidic waste sign to a
+positive treatment demand. The native model includes land occupation
+and near- and long-term groundwater leaching. The authors identify
+arsenic and zinc leaching as a major influence on their health results.
+A site-specific assessment requires comparable copper-cobalt tailings
+and releases to the appropriate receiving waters. Both hydroxide
+inventories convert with the three artisanal and industrial CLIC
+mining inventories they reference. Each keeps 22 kg of sulfidic
+treatment demand per kilogram of crude hydroxide.
 `Arvidsson et al., sections 2.3 and 3.1 <https://doi.org/10.1007/s11367-022-02084-3>`_.
 
 At Werner's Dam in Chambishi, groundwater sampling shows zinc in the
@@ -10557,13 +10563,33 @@ into release loads per kilogram.
 `Zambia Environmental Management Agency, Chambishi incident report <https://www.zema.org.zm/wp-content/uploads/2026/01/ESIIA-Report-for-the-Tailings-Dam-failure-at-Sino-Metals_Rev-2_05.01.26.pdf>`_.
 `Kříbek et al., Chambishi-North sampling and Table 4 <https://doi.org/10.1007/s00244-010-9604-4>`_.
 
+The Tenke technical report gives a separate check on the mass basis.
+The original impoundment design assumed 46% solids in the delivered
+slurry, while a 2009 revision records about 35% in operation. If the
+22 kg sulfidic exchange were a dry-solids mass, those fractions would
+give about 48–63 kg of slurry delivered to the impoundment. If the
+22 kg were slurry instead, it would contain about 7.7–10.1 kg of
+solids. The two figures describe the inlet, before settling and water
+recovery. In the study's Table S5, the two 22 kg waste estimates
+sum to 44 kg against 46 kg of ore. That is consistent with a solids estimate, but the
+inventory gives neither measured slurry moisture nor a water balance
+for the two estimated fractions. Keep their reported amounts.
+
+Tenke collects underdrain seepage and pumps it back to the lined
+return-water pond. A separate Ruashi report describes pumping
+acidic groundwater back from interception wells for neutralisation.
+These are distinct examples of capture and reuse. Neither gives a
+tailings-specific arsenic or zinc load that reaches the receiving
+water. An untreated open impoundment cannot represent that water
+management solely by adjusting for the weight of slurry.
+`Tenke technical report, sections 10.3.2–10.3.3 and Figure 10-4 <https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0329/ltn20170329745.pdf#page=305>`_,
+`Ruashi technical report, groundwater interception and neutralisation <https://www.hkexnews.hk/listedco/listconews/sehk/2013/0830/02362_1712234/e120_part%201.pdf#page=83>`_.
+
 The same two cobalt inventories use native Swiss medium-voltage
 hydroelectricity for the documented mine power supply. The archive uses a
 global cobalt-industry market that also includes other generation
 technologies. The conversion keeps the purchased kilowatt-hours and uses
-the Swiss hydro plants, network and grid losses. The Zambia copper-tailings
-treatment remains open because the native generic impoundment gives
-substantially different groundwater releases for relevant metals.
+the Swiss hydro plants, network and grid losses.
 `Arvidsson et al., supporting Table S5 <https://doi.org/10.1007/s11367-022-02084-3>`_,
 `Dai et al., GREET cobalt update, section 2.5 <https://greet.anl.gov/list.php>`_,
 `Stolz and Frischknecht, Swiss grid and energy inventories <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2017-Energiesysteme_v1.0.pdf>`_.
