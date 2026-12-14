@@ -18058,12 +18058,15 @@
           "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
-      "basis": "The original Yanacocha acid-water treatment inventory measures the capital contribution in fractions of a complete plant, not kilograms of generic chemical equipment. The archived mass implies 93.12 tonnes of generic equipment per plant when back-calculated with the normalization verified on the neighboring reagent rows. The source does not establish that conversion or its coverage. Verify the installed equipment mass and infrastructure boundary before relinking. Do not apply the generic chemical-equipment approval or change the separate conventional treatment plant. The 2006 assessment gives four tanks and a 36 metre clarifier for each La Quinua acid-water train. The clarifier footprint is about 1,018 square metres per train. The report gives vessel volumes but no equipment masses or construction bill for the archived plant.",
+      "basis": "The original Yanacocha acid-water treatment inventory measures the capital contribution in fractions of a complete plant, not kilograms of generic chemical equipment. The archived mass implies 93.12 tonnes of generic equipment per plant when back-calculated with the normalization verified on the neighboring reagent rows. The source does not establish that conversion or its coverage. Verify the installed equipment mass and infrastructure boundary before relinking. Do not apply the generic chemical-equipment approval or change the separate conventional treatment plant. The 2006 assessment gives four tanks and a 36 metre clarifier for each La Quinua acid-water train. A contemporaneous site study distinguishes the two La Quinua trains from the separate Yanacocha Norte facility, each site with different infrastructure and capacity. The EPA design example and the built St. Michael facility quantify substantial concrete works separately from mechanical equipment. Their material quantities cannot be transferred to Yanacocha without confirming the original plant unit and local construction design.",
       "evidence": [
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12 and process infrastructure)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 16)",
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 7)",
-        "https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf (2006 site assessment, section 4.5.1, La Quinua acid-water train equipment)"
+        "https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf (2006 site assessment, section 4.5.1, La Quinua acid-water train equipment)",
+        "https://old.grufides.pe/sites/default/files/documentos/documentos/Identificaci%C3%B3n%20y%20Cuantificaci%C3%B3n%20de%20impactos%20medioambientales%20generados%20por%20MYSRL_Cristina%20Yacoub.pdf#page=44 (section 5.2.10, separate acid-water facilities at La Quinua and Yanacocha Norte)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20007H0I.TXT (section 13.3, design example II, clarifier concrete and mechanism)",
+        "https://www.merlo-inc.com/project-items/st-michael-amd-treatment-facility/ (built clarifier foundations and separate mechanical equipment)"
       ]
     },
     {

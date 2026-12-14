@@ -24288,6 +24288,21 @@ archived capital purchases.
 `Yanacocha operators, conventional treatment capacity and Figure 5 <https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha>`__,
 `Yanacocha Oeste assessment, La Quinua neutralisation trains, section 4.5.1 <https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf>`__.
 
+A contemporaneous site study distinguishes the two 1,300 m³/h La Quinua
+trains from a separate 540 m³/h plant at Yanacocha Norte. The study also
+lists separate retention, transfer pumping and return pipes. The original
+plant fraction still needs to be tied to a specific facility and set of
+assets. The US EPA design example for one 41.2 m clarifier lists
+2,200 m³ of concrete for its wall and base and lists the steel mechanism
+separately. At St. Michael, the contractor reports about 5,015 m³ of
+concrete and 266 steel piles for the foundations of two 64 m clarifiers,
+before the tank walls and equipment. These examples show why the concrete
+works need a separate quantity. The site evidence does not establish a
+concrete volume or equipment mass to use for the CLIC exchange.
+`Yacoub, Yanacocha site study, section 5.2.10 <https://old.grufides.pe/sites/default/files/documentos/documentos/Identificaci%C3%B3n%20y%20Cuantificaci%C3%B3n%20de%20impactos%20medioambientales%20generados%20por%20MYSRL_Cristina%20Yacoub.pdf#page=44>`__,
+`US EPA, Design Manual Neutralization of Acid Mine Drainage, section 13.3, design example II <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20007H0I.TXT>`__,
+`Merlo, St. Michael acid mine drainage treatment facility <https://www.merlo-inc.com/project-items/st-michael-amd-treatment-facility/>`__.
+
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the
