@@ -19987,8 +19987,8 @@ days measured total outflow to the industrial park of 22.4 and
 26.3 litres per kg of sponge. That outflow has a different boundary
 from the spent liquor. The Pangang composition and density illustrate
 what a helper would need to represent. The properties and treatment
-of Gao's stream remain unverified. Both archived wastewater links
-stay open.
+of Gao's stream remain unverified. The separate mine wastewater
+still needs a receiving-route decision.
 `RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 15, 18 and 62 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Gao et al., Table 2, mine wastewater, spent alkali liquor and acid coproduct <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
 `Haohong ilmenite flotation assessment, wastewater routes <https://30542777.s21i.faiusr.com/61/ABUIABA9GAAgie3SwwYo4O3AwwE.pdf#page=87>`_,
@@ -20011,13 +20011,21 @@ and sludge treatment per kg of spent liquor are unspecified. The
 contractor treats multiple streams, so its combined outputs cannot
 provide those factors directly.
 
-BrightPath now flags the exact spent-liquor exchange with this
-reason during conversion. The archived 4.60-litre entry still
-needs a recovery model on the original 4.60-kg basis. The separate
-mine wastewater retains its own review.
-`Pangang assessment, sections 2.3.4 and 2.7.2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=119>`_,
-`Yeanovo, Pangang salt and water recovery case <https://www.caopkun.com/xinwenzixun/jubanfangdongtai_fangdongtai/p-632bbf92771c8.html>`_,
-`Yeanovo treatment design, CN112028368B <https://patents.google.com/patent/CN112028368B/en>`_ and
+BrightPath now maps the spent-liquor exchange at medium confidence
+to a salt and water recovery helper. The neighboring Pangang pigment
+plant design reports the same liquor composition as the sponge plant
+design. It specifies peroxide treatment, acid neutralisation,
+evaporation and salt drying. The helper models 4.60 kg of liquor per
+kilogram of sponge using the original study's mass and the workbook's
+nominal volume. It assumes theoretical reagent demand, 45 kWh of
+electricity and 40 MJ of drying heat per tonne of liquor. The
+electricity estimate includes reagent water and auxiliary equipment.
+The helper includes carbon dioxide from neutralising carbonate.
+It takes no credit for recovered salt or water. The original supplier,
+reagent excess, plant utilities and trace residue treatment remain
+uncertain. The approval applies only to the studied sponge exchange.
+`Pangang sponge assessment, W8-2 composition <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=230>`_,
+`Pangang pigment design, W8-2 treatment <https://sthjt.sc.gov.cn/sthjt/c103939/2022/8/10/9419771c492f4f9c9a54a5541df0d0d7/files/a65595ed9b3d4fff94fc8d42d0de5f2e.pdf#page=401>`_ and
 `ENERGY STAR chlor-alkali energy guide, brine evaporation benchmark <https://www.energystar.gov/sites/default/files/2025-01/EPA_ES_Chlor-Alkali_Guide_20250114.pdf#page=122>`_.
 
 

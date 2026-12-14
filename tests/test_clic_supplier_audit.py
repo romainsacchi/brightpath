@@ -5503,8 +5503,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4974,
             7175,
-            [16, 24, 28],
-            ["raw residue or the treated filter cake", "4.60 kg of spent alkaline scrubber liquor", "vacuum process"],
+            [16, 28],
+            ["raw residue or the treated filter cake", "vacuum process"],
         ),
     ],
 )
