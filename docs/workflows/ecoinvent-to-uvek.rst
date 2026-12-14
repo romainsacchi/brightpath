@@ -30035,14 +30035,31 @@ kilogram for equipment, and 0.9 MJ of oil burned per kilogram based
 on a simple kiln heat balance. Lime, oil combustion and freight
 use native UVEK proxies. The survey gives no receiving site or
 mix of treatments. Waste-derived air releases, filter residues
-and packing are unquantified. The separate refractory recycling
-exchange remains open. The existing mixed landfill mapping stays
-with the distinct survey quantity.
+and packing are unquantified. The existing mixed landfill mapping
+stays with the distinct survey quantity.
 `IAI Other Asia product sheet, cells I77–J78 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `NALCO 2019–20 operating report, p. 60 <https://www.nalcoindia.com/wp-content/uploads/2021/05/NALCO-SD-Report-2019_20-Final-High-Res-Digitally-Signed.pdf#page=60>`_,
 `BALCO shipments to authorized processors, Annexure 7 <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_11_Mar_2022_0012097601ResponsetoPublicRepresentation.pdf#page=38>`_,
 `Indian pollution-control board process specification <https://demo.nalcoindia.com/wp-content/uploads/2018/12/EOI-SPL-DETOXIFICATION-PLANT.pdf#page=20>`_ and
 `Treatment design, Examples 1–2 <https://www.quickcompany.in/patents/a-novel-method-for-detoxification-of-spent-potlining-spl-by-controlled-heat-treatment>`_.
+
+The same inventory sends 5.373 g of refractory lining per kilogram
+of aluminium to external recycling. A separate medium-confidence
+helper models crushing, screening, bagging and delivery as raw kiln
+feed. A Malaysian operator reports supplying spent lining for
+cement use in 2019. Indian operators document the preparation and
+industrial co-processing of the separately collected refractory
+fraction. The helper uses 4 Wh per kilogram of Indian electricity,
+compared with about 2.69 Wh from crusher and screen nameplate
+ratings at design throughput. It assumes a 50 km haul and a
+2 kg lined bag per tonne. The industrial trials document that
+the prepared fraction entered clinker feed. The calculation stops
+at the cement plant and assigns shared clinker production to the
+cement system. It takes no substitution credit. The actual receiver,
+haul, residue rate and incremental kiln emissions are unspecified.
+`Press Metal 2019 annual report, waste management <https://www.insage.com.my/Upload/Docs/PMETAL/PMetal%20-%20AR%202019.pdf#page=64>`_,
+`Aluminium Stewardship Initiative audit, criterion 6.7 <https://aluminium-stewardship.org/wp-content/uploads/2022/11/ASI-Summary-Audit-Report-Press-Metal-Certificate-226-PS.pdf#page=11>`_ and
+`Mahan refractory preparation and kiln trials, Table 4 and sections 3.3–4 <https://icsoba.org/assets/files/publications/2025/Papers/AL73%20-%20Sustainable%20Utilization%20of%20Spent%20Pot%20Lining%20%28SPL%29%20Non-Carbon%20Portion%20by%20Co-Processing%20in%20Cement%20Industries.pdf#page=8>`_.
 
 For the Gulf electrolysis inventory (4356), the two external recycling
 exchanges reproduce the survey's separate carbon and refractory cuts.
