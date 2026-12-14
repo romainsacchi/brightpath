@@ -22781,6 +22781,43 @@ treated waste.
 `Ningxia Huayu, production capacity and stack monitoring, pages 93, 95, 102, 126 and 175 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=93>`_.
 `Pingdingshan environmental enforcement notice <https://sthjj.pds.gov.cn/contents/22459/578835.html>`_.
 
+Direct phenol nitration avoids the missing chlorinated precursor.
+UVEK has phenol and 50% aqueous nitric acid at the plant gate. In
+Example 1 of the Rhône-Poulenc patent, the continuous feed works
+out to 0.66 kg of pure nitric acid per kilogram of the two isomers
+in the crude output. Net phenol works out to 0.76 kg on the same
+combined basis, or 2.24 kg per kilogram of crude ortho isomer if
+all shared phenol goes to that isomer. The ortho isomer accounts
+for about 34% of the two isomers by mass. The test also discharged
+about 0.68 kg of acidic liquid and measured about 16 g of nitric
+oxide in the reactor exhaust per kilogram of combined isomers.
+These are reactor measurements, before product separation and any
+exhaust or wastewater treatment. The nitric acid figure covers
+continuous feed only and excludes the starting charge.
+
+The Corning trial confirms that steam distillation can separate the
+isomers, but its solvent-based laboratory process recovered 35%
+ortho and 12% para relative to the phenol fed. Those yields and
+solvent amounts cannot complete the balance for the aqueous patent
+route. Keep the ortho-nitrophenol link open until one route has a
+consistent balance for isolated product, coproducts, separation
+energy and waste treatment.
+`Rhône-Poulenc aqueous nitration trials, Example 1 <https://patents.google.com/patent/EP0368770A1/en>`_,
+`Corning phenol nitration trial, pages 2–3 <https://www.corning.com/media/worldwide/Innovation/documents/AFR/ApplicationNote8-Nitration-Web.pdf#page=2>`_.
+
+The Urmit Chemicals plant filing gives a separate balance for the
+integrated ortho-aminophenol route. Per kilogram of product it
+lists 1.48 kg of ortho-nitrochlorobenzene, 0.060 kg of hydrogen
+and 5.07 kg of wastewater. The diagram and raw-material table
+identify the ortho product. One sentence in the process description
+calls it para. The report treats ortho-nitrophenol as an intermediate
+and gives no separate output for it. Use the figures to check an
+integrated aminophenol estimate once there is an independent supply
+model for the chlorinated precursor. The figures do not cover
+finished ortho-nitrophenol or establish the alkali concentration,
+product purity, or a product-specific utility and effluent balance.
+`Urmit Chemicals environmental clearance filing, printed pages 14–15 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Dec_2018_16084517781BTGZSPAnnexure.pdf#page=15>`_.
+
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
 grade by kilogram and uses European tap water. Its electricity demand,
