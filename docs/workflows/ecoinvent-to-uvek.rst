@@ -37781,6 +37781,27 @@ the scrap quantity or assigning a credit for recovered metal.
 `European Aluminium 2018 report, section 8.8.1 and Table 8-2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_,
 `RAWCLIC recycling workbook, PR12_Al_EUR_Recycling rows 6 and 49–53 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The Dutch aluminium inventory describes an on-site dross press at
+Zalco and external recovery at E-MAX. Its assumed net loss of about
+20 kg per tonne of cast metal is close to the 19 kg difference
+between the 2015 survey's scrap charge and ingot output. That makes
+a net charge plausible. The Dutch figure cannot establish how the
+European survey counted returned metal.
+
+A published comparison of three furnace routes starts with dross
+containing 50% metal. It recovers 90.5–95% of that metal. Applying
+only those recovery fractions to the archived 44% metal content
+would return about 20–21 g per kg of ingot. At the archive's dross
+dose, the conventional rotary-furnace case uses 0.116 MJ of fuel
+energy per kg of ingot. The salt-free electric-arc case uses
+0.024 kWh. These estimates cover furnace energy. The routes produce
+different residues and the study does not identify the route used
+for the European survey. The UVEK 2025 catalog has no identified
+dross recycling or salt slag recovery process. The archived dross
+exchange still needs a supported recovery route and residue outlet.
+`PBL and TNO, Dutch aluminium industry, Figure 18 and accompanying text <https://www.pbl.nl/sites/default/files/downloads/pbl-2019-decarbonisation-options-for-the-Dutch-aluminium-industry_3479.pdf#page=40>`_,
+`Revue de l’Électricité et de l’Électronique, dross treatment comparison, Table 1 <https://studylibfr.com/doc/10119344/fours-rotatifs>`_.
+
 The South and North American primary casting inventories (4332 and 4343)
 and the European scrap remelting inventory (4382) now reuse the native
 membrane-cell gaseous chlorine plant. Their doses match the published
