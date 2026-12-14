@@ -34074,6 +34074,23 @@ inventories and evidence for how much of the purchase was graphitized.
 `European non-ferrous metals industrial reference, section 10.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=1020>`_,
 `RAWCLIC aluminium workbook, PR4_Al_EUR rows 89 and 92–100 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The Polish footprint study uses 2022 data from Tokai COBEX's Nowy Sącz
+plant. Its reference is a machined graphite block with slots for the
+collector bars and excludes the bars and installation. At the recorded
+European cathode purchase, applying the study's reported footprint and
+rounded shares gives about 39 g CO₂ equivalent for energy, 22 g for
+materials and 6 g for process emissions per kilogram of aluminium. These
+are checks on a future helper for the graphitized grade. The group also
+operates in Racibórz, where the wastewater permit describes a shared
+treatment plant receiving wastewater from Tokai COBEX and SGL. Its
+electricity and reagent figures describe that treatment plant. The
+group's power tender combines both Polish factories. Neither source
+gives physical inputs per kilogram of finished block at Nowy Sącz or
+the share of that grade bought by the European smelters in 2019.
+`Carrère et al., study boundary and contribution breakdown, pp. 2–3 <https://icsoba.org/assets/files/publications/2024/Shorts/AL31S%20-%20Towards%20Greener%20Aluminium%20Production%20-%20A%20Carbon%20Footprint%20Assessment%20of%20Graphitized%20Cathodes%20for%20Electrolysis%20Pots.pdf#page=2>`_,
+`Racibórz wastewater permit, sections 2, 4.1 and 4.2 <https://bip.powiatraciborski.pl/pliki/26-Ujednolicony-tekst-pozwolenia-zintegrowanego-dla-Tokai-COBEX-Polska-sp-z-o-o-z-26-01-2026-r-%2C22080.pdf#page=2>`_,
+`Tokai COBEX joint electricity tender for both Polish factories <https://tokaicobex.logintrade.net/portal%2CszczegolyZapytaniaOfertowe%2Cfd4c6646d37d974240b3616f0a166a00.html>`_.
+
 The Oceania electrolysis inventory (4337) buys 2.634 g of new cathode
 carbon per kilogram of liquid aluminium. The Australian market offers
 blocks with a blend of 70% electrically calcined anthracite and 30%
