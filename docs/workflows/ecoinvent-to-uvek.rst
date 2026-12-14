@@ -43464,6 +43464,43 @@ Salindres quantities.
 `DREAL Occitanie, industrial PFAS releases <https://www.occitanie.developpement-durable.gouv.fr/la-dreal-publie-les-resultats-de-mesures-de-pfas-a26684.html>`_ and
 `Zibo assessment, operating TFA line and proposed changes <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_67f787038940ec8b68717744_39bba5c96dc102b7fc7b594c74c18b3e.pdf#page=90>`_.
 
+The French regulator's 2023 water diagram distinguishes 3.6 kg/day
+of trifluoroacetic acid in the production wastewater leaving the
+Solvay treatment plant from 5.5 kg/day in drainage from legacy
+waste. Both enter shared basins. The production stream accounted
+for about 40% of those two incoming loads. The figure does not
+give emissions at the final outlet or matching acid output. Use
+the production stream to establish which source belongs in the
+factory inventory before converting any release to a per-kilogram
+amount. The regulator also reports that the plant made downstream
+derivatives from the same acid, so saleable acid alone would be
+an incomplete production denominator.
+`DREAL Occitanie, Salindres process and water diagrams, slides 13 and 18 <https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/presentation_dreal_css_salindres_.pdf#page=18>`_.
+
+The BrightPath catalog for UVEK 2025 lists four trifluoroacetic acid
+emission flows, all for air. A future helper would also need a
+supported flow for the discharge to water. Sending wastewater to a
+treatment service alone leaves this release unrepresented. The French
+regulator reports that the installed liquid treatment did not
+effectively remove PFAS.
+`DREAL Occitanie, Salindres effluent treatment, slide 13 <https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/presentation_dreal_css_salindres_.pdf#page=13>`_.
+
+The Ningxia assessment gives separate steam figures for the acid
+line and its upstream fluorinated precursor. On its design basis of
+3,000 tonnes per year of 99.5% acid, the figures are 13.2 kg of steam
+per kg of active acid for the acid line and 21.5 kg if all reported
+precursor-line steam is included. The latter is a gross sensitivity
+before assigning burdens to coproducts. The precursor's two wash
+streams together contribute 6.63 L of wastewater per kg of active
+acid on the same gross basis. This route has a non-methane
+hydrocarbon total after treatment but lacks a breakdown of the
+residual fluorinated gases. Electricity is reported for the whole
+site. These figures define a candidate route with explicit upstream
+energy and wastewater. They cannot fill in the French plant's
+inventory or support approving the acid supplier.
+`Ningxia assessment, product table 3.2.1-1 and steam table 3.6.3-1 <https://qxb-img-osscache.qixin.com/bid/b50cc7d352e64131c7b7787e1ccfab5b.pdf#page=138>`_,
+`Ningxia assessment, emissions table 4.10.1-24 and wastewater table 8.3.1-1 <https://qxb-img-osscache.qixin.com/bid/b50cc7d352e64131c7b7787e1ccfab5b.pdf#page=165>`_.
+
 The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
 chloride producer and the European palladium supply at regional
 storage. The ferric chloride exchange is measured as active FeCl3.
