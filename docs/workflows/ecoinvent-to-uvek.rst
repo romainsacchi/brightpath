@@ -15477,9 +15477,8 @@ impact results serve as a benchmark only. The partial UVEK model lacks
 data to represent quarry land use, processing water, residues and
 direct dust emissions. The US EPA lists dust sources but does not
 give emission factors, and the Mianchi assessment describes a different
-product made from different inputs. Keep this exchange open until the
-purchased grade and the relevant quarry and processing inputs and
-releases can be established.
+product made from different inputs. This comparison alone cannot
+establish the purchased grade or a full mine and processing inventory.
 `FAO and WHO, diatomaceous earth specifications <https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-151.pdf#page=1>`_,
 `Ediz et al., calcination and flux dosage <https://www.sciencedirect.com/science/article/pii/S0301751610000311>`_,
 `US EPA, AP-42 section 11.22, diatomite processing <https://www.epa.gov/sites/default/files/2020-10/documents/c11s22.pdf#page=3>`_.
@@ -15614,6 +15613,27 @@ filter-aid processing.
 `Tianqi Zhangjiagang plant plan, Tables 2.2-1 and 2.2-2 and process 4 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`__,
 `Chinese industrial diatomite filter-aid standard, scope and definitions <https://www.chinesestandard.net/PDF-EN/GBT24265-2014EN-P09P-H7528H-111428.pdf#page=5>`_ and
 `Kern County, Johe Ranch project assessment, sections 3.4.2 and 3.4.8 and Table 3-4 <https://files.ceqanet.lci.ca.gov/108216-2/attachment/w6LaKtIYOTM5C5-q7yJSMtacvnU2BzRVyYLO1cK8gj_vt8GOmMSD4lmKWOktdnyPKoiCRT91j7tuhGBQ0>`_.
+
+The scoped Zhangjiagang helper supplies 60 g of plain calcined
+diatomite per kilogram of lithium carbonate. The calcination route
+and processing energy come from the Chinese producer scenario above.
+The helper includes quarry fuel and power from the Bureau of Mines
+survey and uses its Chinese electricity. It uses the paired make-up
+water and reject quantities from EPA Plant 5505 on a common dry
+solids basis. Each kilogram of filter aid requires 1.047 kg of ore
+and 0.921 litres of make-up water. The solids loss includes the
+reported stack dust and the remaining mineral rejects, with inert
+landfill as the treatment proxy. The dust size is unspecified, so
+the helper uses PM2.5 as a conservative screening assumption.
+The quarry occupation represents exposed land at the open-pit
+benchmark. The Chinese factory area is assigned to the 60,000 tonne
+production scenario. The helper ends at the plant gate. It uses
+plain calcination as a representative filter-aid grade, with no
+reported supplier or grade for the original purchase. It omits
+equipment, fugitive dust, separate quarry water and longer-term
+land transformation. The approval applies to this one exchange.
+`US EPA mineral-processing survey, Plant 5505 <https://www.epa.gov/sites/default/files/2015-09/documents/mineral-mining_dd_1979.pdf>`__,
+`Linjiang Changbaishan calcination examples <https://patents.google.com/patent/CN108905958A/zh>`__.
 
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as

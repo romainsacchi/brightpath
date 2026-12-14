@@ -5802,6 +5802,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-nmc111-manganese-sulfate",
         "clic-rare-earth-oxalic-acid",
         "clic-rare-earth-dried-sludge",
+        "clic-calcined-diatomite-filter-aid",
         "clic-aluminium-investment-casting-cz",
         "clic-methanesulfonic-acid-direct-sulfonation",
         "clic-electric-scooter-dismantling-facility",
