@@ -18839,6 +18839,25 @@ a medium-confidence UVEK supplier.
 `Hengevoss et al., bauxite-residue pilot and its supporting inventory <https://doi.org/10.1016/j.clwas.2024.100129>`_,
 `TianGong dataset reference flow <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=1ae3e767-7646-4fc3-9763-93bb95c8a87b&version=00.01.005>`_.
 
+The Taojiang Ruilong assessment gives a separate finishing balance
+for 99.99% scandium oxide. The design was reduced from 20 to 5 tonnes
+per year. At the revised capacity, its 53.1 tonnes of wet crude
+feed imply about 90% recovery on the stated 80% moisture and
+52.31%-oxide dry basis. The balance starts with crude scandium
+concentrate from titanium dioxide waste acid. It excludes producing
+that concentrate from the dilute source stream.
+
+The revised design uses about 3.51 kg of commercial oxalic acid per
+kg of oxide. The reported purity does not establish whether the
+reagent mass includes crystal water. It separates about 135 litres
+of concentrated wastewater per kg of oxide for evaporation and
+salt recovery from 211 litres of other process wastewater for
+on-site treatment. Combining them into one ordinary sewage exchange
+would omit salt recovery. These figures support the refining stage
+of a candidate, while the incoming concentrate, extractant and
+treatment supplies still need compatible inventories.
+`Taojiang Ruilong revised assessment, sections 3.2–3.4, Table 3.8 and wastewater discussion <https://sthjt.hunan.gov.cn/uploadfiles/201502/20150202114705126.pdf#page=19>`_.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
