@@ -15981,6 +15981,21 @@ still requires a reviewed cassava supply.
 `Taiatele Junior, Paraná plant survey, Table 6 and section 4.1 <https://repositorio.uel.br/items/77e5f36d-04cb-49fb-8e94-6930934978f0>`_,
 `IPCC, industrial wastewater methane potential, section 6.2.3.2 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf#page=21>`_.
 
+A western Paraná plant separately reports about 45,000 tonnes of
+roots, 3.65 GWh of electricity and 6,170 tonnes of wood per year.
+At the separate mill's 25% starch yield, the whole-plant totals
+would give about 0.32 kWh and 0.55 kg of wood per kilogram of starch.
+The plant makes food and industrial starches without reporting their
+separate yields and utilities. Its wastewater table gives 160 m³/h
+over 21 hours per day and 161 days. That implies about 12 m³ per
+tonne of roots, or 48 litres per kilogram of starch at the same
+assumed yield. The text instead states 0.9 m³ per tonne of dry
+product. Resolve the reported flow basis before pairing it with the
+plant's measured inlet and outlet concentrations. The reported
+biogas production is a projection for a planned digester. It gives
+neither measured gas recovery nor methane losses from the lagoons.
+`Western Paraná cassava processing case, sections 4.1–4.3 and Table 2 <https://dspace.unila.edu.br/server/api/core/bitstreams/b7ae86b1-a176-4d8c-b690-508f73f15673/content#page=31>`_.
+
 A survey at Fecularia Horizonte in Paraná documents a separate route
 through seven lagoons to a river. The final samples contain roughly
 300 mg/L chemical oxygen demand, 150 mg/L biochemical oxygen demand,
