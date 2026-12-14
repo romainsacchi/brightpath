@@ -12603,6 +12603,38 @@ consistent cobalt feed, dry finishing and treated liquor can be linked.
 `Hanrui cobalt recovery patent, Tables 2 and 3 <https://patentimages.storage.googleapis.com/63/88/1f/45f7c491af8c96/CN109881010B.pdf#page=6>`_,
 `BAT4EVER cobalt chloride workbook <https://zenodo.org/records/12724732>`_.
 
+A separate chloride-route plant example distinguishes the spent
+precipitation liquor from the carbonate wash water. Tables 1 and 2
+report 275.5 and 200 m³/day respectively, with 84.07 and 1.03 kg/m³
+of dissolved solids. Tables 3 and 4 send 29.6 m³/day of concentrated
+wash water and 270 m³/day of clarified liquor to the crystallizer.
+The combined feed carries about 23.35 tonnes/day of dissolved solids.
+Subtracting the reported condensate load leaves about 22.92 tonnes/day
+outside the condensate, or 12.7 m³ of condensate per tonne of solids
+retained. This bounds the evaporation load. It does not measure dry
+salt output, composition, sale or avoided production.
+
+The same example reports 466 m³/day of recovered water for reuse and
+only 200 m³/day of incoming wash water. Those figures describe
+different points in a circuit with recycle. The difference cannot be
+counted as savings on the carbonate wash step. The example gives
+neither daily carbonate output nor cobalt in the filter residues. Use
+it to check a chloride-liquor treatment model, without transferring its
+water or salt ratios to the sulfate-to-carbonate route.
+`Cobalt carbonate wastewater recovery, CN118954838A, Tables 1–5 <https://patentimages.storage.googleapis.com/0e/35/f1/088f5f424ac71b/CN118954838A.pdf#page=11>`_.
+
+The GREET report gives a chloride feed benchmark, but derives it by
+scaling the sulfate inventory by cobalt content. Normalising both
+columns to the cobalt needed for one kilogram of dry carbonate gives
+the same feed quantities within rounding. With mass allocation the
+report implies 49.3 litres of fresh water, 3.15 g of PM2.5 and 3.59 g
+of sulfur dioxide from non-fuel-combustion processes for that feed.
+With economic allocation these rise to 120.4 litres, 10.35 g and
+15.71 g respectively. These benchmarks cover the upstream feed.
+They do not supply a separate chloride refinery or include carbonate
+precipitation, finishing or brine recovery.
+`Dai et al., GREET cobalt update, section 3 and Table 11 <https://greet.anl.gov/files/update_cobalt>`_.
+
 Arvidsson et al. give a process-level reconstruction for the same
 Congolese crude hydroxide feed. Their corrected sulfate inventory uses
 1.1 kg of crude hydroxide per kilogram of anhydrous sulfate equivalent.
