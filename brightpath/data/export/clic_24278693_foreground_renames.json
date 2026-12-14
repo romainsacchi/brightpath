@@ -20309,43 +20309,6 @@
     },
     {
       "archived_identity": [
-        "market for waste mineral oil",
-        "waste mineral oil",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The primary Aitik inventory distinguishes spent oil from oily water, contaminated soil and filters. Dividing its separate waste-oil mass by its concentrate output reproduces the archived dose. Boliden reports sending the site's separately collected waste oil for R9 oil recovery in 2022. This supports a recovery boundary, but does not establish the historical receiver, transport, or where recyclable oil left the mine's treatment boundary. Keep the archived mass. The Swiss hazardous-waste incinerator used for other foregrounds does not recover oil.",
-      "links": [
-        {
-          "consumer_id": 4504,
-          "consumer_publication": 6705,
-          "exchange_index": 16,
-          "runtime_code_aliases": ["rawclic-reviewed-0180"],
-          "runtime_owner": {
-            "code": "clic-e6793592efae4a06a27a9414828bad73",
-            "identity": [
-              "mining and concentration of copper concentrate",
-              "copper concentrate",
-              "SE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001754488948024079,
-          "archived_comment": null
-        }
-      ],
-      "evidence": [
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A rows 6 and 28–32, waste oil and concentrate output)",
-        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro row 25)",
-        "https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50 (Aitik environmental report, section 14.2, recovery operation R9)",
-        "https://www.ragnsells.com/about-us/press-media/articles/a-well-oiled-recycling-machine/ (Swedish collection and preparation followed by rail to Germany or ship to Finland; regional example rather than an Aitik shipment record)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for sewage sludge",
         "sewage sludge",
         "RoW",

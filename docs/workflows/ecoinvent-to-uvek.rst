@@ -24200,30 +24200,27 @@ specification or purchasing record is still needed.
 `Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
 
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
-kilogram of concentrate to external treatment. The primary inventory
-records oily water, filters and contaminated soil separately. Boliden
-reports sending 553 tonnes of oil for R9 recovery in 2022. Keep the
-archived dose and require an oil recovery service for this exchange.
-The Swiss incinerator used elsewhere does not recover oil. The site
-report does not identify the historical receiver or where the mine's
-treatment responsibility ended. A Scandinavian shipment approval
-identifies Kalundborg as one regional recovery option. It does not
-document an Aitik shipment. The refinery reports a base-oil yield of
-60–65%. The JRC solvent-extraction inventory gives ranges of 0.01–0.1 kWh
-of electricity and 0.1–1 kWh of purchased heat per kilogram of used oil.
-It also includes chemicals, wastewater and hazardous residues. These ranges
-can bound a recovery model. They do not establish the plant's mass balance
-or the portion of treatment to assign to the mine, so the link stays open.
-The runtime applies the existing used-oil and sludge holds to the published
-activity code as well as the code used in the archive audit.
+kilogram of concentrate to external treatment. It records oily water,
+filters and contaminated soil separately. Boliden reports sending
+553 tonnes of oil for R9 recovery in 2022. For this exact exchange,
+BrightPath uses a medium-confidence European collection and
+re-refining helper. It keeps the archived mass and models a natural-gas
+re-refining route from ifeu's plant data, including power, heat,
+hydrogen, alkali and water. The service ends at the re-refinery gate,
+where the recovered oil fractions leave without a substitution credit.
 
-A Swedish collector documents a separate stage for collection, cleaning
-and quality testing before the oil is sent by rail to Germany or in bulk
-by ship to Finland for regeneration. This gives a regional example of the
-handover before refining. The Aitik report identifies neither that
-collector nor the depot, destination or share sent by each route.
+The helper uses a published 200 km road scenario and a native Swiss
+hazardous treatment proxy for the re-refinery's separate aqueous
+residue. The 90%-water proxy is a conservative assumption for that
+residue. The actual historical receiver, transport distances and
+refinery effluent composition are unknown. The helper assigns the
+modeled collection and operating burdens to waste receipt. It omits
+site-specific process releases and refinery construction. The Aitik
+sludge exchange remains open.
 `Sanjuan-Delmás et al., SM-A rows 6 and 28–32 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Aitik environmental report, section 14.2 <https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50>`_,
+`ifeu, European re-refining operating inventory, Table 5-1 and transport sensitivity in section 8.3.2 <https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=32>`_,
+`Kalundborg oil re-refinery permit, separate collection of oily process water <https://dma.mst.dk/vis-sag/download/1a3f1667-c180-4540-991f-a8b28fb02a45#page=9>`_,
 `Ragn-Sells, collection, cleaning and shipments to regeneration <https://www.ragnsells.com/about-us/press-media/articles/a-well-oiled-recycling-machine/>`_,
 `Nordic waste shipment notification NO 502034 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=0&companyID=28092&documentID=865341&documentType=T&epslanguage=en#page=1>`_,
 `Danish Industry, Kalundborg regeneration case <https://www.danskindustri.dk/politik-og-analyser/di-mener/miljoenergi/cirkular-okonomi/cirkularitetcases/avista-genraffinering-af-spildolie-til-ny-smoreolie2/>`_,

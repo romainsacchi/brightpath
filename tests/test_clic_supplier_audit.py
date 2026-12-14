@@ -5418,7 +5418,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [8, 9, 10, 11, 12],
             ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
         ),
-        (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
+        (4504, 6705, [7, 17], ["no NaCl concentration", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4554, 6755, [4, 9], ["same dose as pine oil", "38.84 litres per kilogram"]),
         (
