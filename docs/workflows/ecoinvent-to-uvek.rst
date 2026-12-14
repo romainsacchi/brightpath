@@ -29373,6 +29373,28 @@ published RAWCLIC carbonate supplier still depends on an unresolved
 sodium sulfide substitution credit. BrightPath therefore leaves this
 exchange blocked rather than supply copper carbonate or omit the credit.
 
+A direct-conversion supplier would give the same carbonate through a
+different chemical route. Yuantai's environmental approval describes
+converting celestite with ammonium carbonate, followed by finishing
+lines for industrial and high-purity strontium carbonate. It lists
+ammonium sulfate and calcium chloride among the coproducts. Per kg of
+pure strontium carbonate, the main reaction needs at least 1.24 kg of
+pure strontium sulfate and 0.651 kg of ammonium carbonate and yields
+0.895 kg of ammonium sulfate before losses. UVEK has ammonium carbonate
+and calcium chloride, and its ammonium sulfate is expressed as nitrogen
+mass. The approval describes the proposed plant but gives no
+line-specific inventory of fresh reagents, utilities or releases.
+
+For the ore stage, Montevive's 2021 high-grade case reports about 0.349 L
+of diesel, 0.108 kWh of electricity, 13.6 L of water and 0.0548 kg of
+explosives per tonne of saleable celestite. These figures come from the
+mine's physical quantities in Table 3, before applying the study's
+background inventories. The mine-gate data could support the ore stage
+of a future helper. The chemical conversion, purification and
+coproduct treatment still need evidence on a common production basis.
+`Gowda et al., Montevive operations, Table 3 <https://www.tandfonline.com/doi/pdf/10.1080/08827508.2025.2529826#page=10>`__,
+`Chongqing environmental approval, Yuantai project, pp. 2–5 <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2>`__.
+
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
 the same dark red chromium trioxide represented by the native European
