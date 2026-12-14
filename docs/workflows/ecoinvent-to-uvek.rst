@@ -28333,9 +28333,10 @@ The two original charges in Table S2-2 reproduce the archived masses
 when divided by the 0.548 kg iron-vanadium output. The workbook labels
 the ore as crude 46% Fe, so the scoped mapping restores the specified
 beneficiated ore and preserves the separate crushing service, power,
-freight and emissions. The negative waste row remains blocked. The
-original table labels it “Hard Coal” and gives the same mass as the
-input, not a measured quantity of hard coal ash.
+freight and emissions. The original table labels a waste row “Hard
+Coal” and repeats the fuel mass. The treatment line covers the
+separately recorded kiln residue. The authors also report direct
+emissions from coal combustion.
 `Blume et al., Supporting Information S2, Table S2-2 rows 7, 13 and 30–32 <https://link.springer.com/article/10.1111/jiec.13328>`_,
 `RAWCLIC vanadium workbook, PR4_V2O5_ZA_Mapochs rows 12, 18 and 20 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
@@ -28349,11 +28350,12 @@ establish the actual composition or receiving site.
 
 The archived “85% titania slag” purchase reproduces the mass of outgoing
 discard slag. Blume and colleagues explicitly exclude that discard from
-their emissions calculation. BrightPath removes the exact purchase when
-the separate kiln-residue treatment is present, preserving the study's
-boundary. The original study did not model the impacts of stockpiling
-the discard. The separate coal row remains open until its physical waste
-and treatment can be verified.
+their emissions calculation. When the separate kiln-residue treatment
+is present, BrightPath removes the exact titania purchase and the
+additional disposal demand that treated the whole coal charge as ash.
+This medium-confidence correction preserves the fuel and direct
+emissions and keeps the separate kiln-residue treatment. The original
+study did not model the impacts of stockpiling the titanium discard.
 `Blume et al., supporting Table S2-2, rows 30–34 <https://link.springer.com/article/10.1111/jiec.13328>`_,
 `Blume et al., section 2.2.2, titanium slag exclusion <https://e-docs.geo-leo.de/bitstream/11858/10348/1/JIEC_JIEC13328.pdf#page=5>`_,
 `RAWCLIC vanadium workbook, PR4 rows 19–21 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,

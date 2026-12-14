@@ -4584,7 +4584,11 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         assert not prepare_clic_foregrounds([dataset], source)
 
 
-def test_mapochs_excluded_titanium_slag_preserves_separate_kiln_treatment():
+@pytest.mark.parametrize(
+    "removed_supplier",
+    ["market for titania slag, 85% titanium dioxide", "market for hard coal ash"],
+)
+def test_mapochs_supplier_removal_preserves_separate_kiln_treatment(removed_supplier):
     from brightpath.background.clic_preparation import (
         prepare_clic_foregrounds,
         reviewed_clic_exchange_blockers,
@@ -4594,13 +4598,13 @@ def test_mapochs_excluded_titanium_slag_preserves_separate_kiln_treatment():
     (review,) = [
         item
         for item in proof["inactive_background_supplier_reviews"]
-        if item["archived_identity"][0] == "market for titania slag, 85% titanium dioxide"
+        if item["archived_identity"][0] == removed_supplier
     ]
     (link,) = review["links"]
     owner = link["runtime_owner"]
     source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
     kiln = link["remove_spurious_purchase_when_present"]
-    purchase, treatment = [
+    removed, treatment = [
         {
             **dict(zip(audit.FIELDS, item["archived_identity"], strict=True)),
             "type": "technosphere",
@@ -4612,7 +4616,7 @@ def test_mapochs_excluded_titanium_slag_preserves_separate_kiln_treatment():
     ]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     for code in (owner["code"], *link["runtime_code_aliases"]):
-        dataset = {**identity, "code": code, "exchanges": [purchase, treatment]}
+        dataset = {**identity, "code": code, "exchanges": [removed, treatment]}
         assert not reviewed_clic_exchange_blockers([dataset], source)
         assert len(prepare_clic_foregrounds([dataset], source)) == 2
         (remaining,) = dataset["exchanges"]
@@ -4621,11 +4625,11 @@ def test_mapochs_excluded_titanium_slag_preserves_separate_kiln_treatment():
             "treatment of slag from metallurgical grade silicon production, inert material landfill"
         )
     for exchanges in (
-        [purchase],
-        [purchase, {**treatment, "amount": treatment["amount"] / 2}],
-        [purchase, treatment, treatment.copy()],
-        [{**purchase, "formula": "slag_mass"}, treatment],
-        [{**purchase, "amount": -purchase["amount"]}, treatment],
+        [removed],
+        [removed, {**treatment, "amount": treatment["amount"] / 2}],
+        [removed, treatment, treatment.copy()],
+        [{**removed, "formula": "waste_mass"}, treatment],
+        [{**removed, "amount": -removed["amount"]}, treatment],
     ):
         variant = {**identity, "code": owner["code"], "exchanges": exchanges}
         assert reviewed_clic_exchange_blockers([variant], source)

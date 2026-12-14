@@ -14003,6 +14003,7 @@
           "consumer_publication": 7217,
           "exchange_index": 11,
           "runtime_code_aliases": ["clic-59f5ece976bf447db3b0f16f3a532418"],
+          "allow_reviewed_supplier_removal": true,
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": null,
           "runtime_owner": {
@@ -14024,7 +14025,7 @@
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4 row 20)",
         "https://zenodo.org/records/24278693 (CLIC record 5016, publication 7217)"
       ],
-      "basis": "The original balance lists Hard Coal under waste at the same mass as the purchased coal charge. The study attributes direct emissions to burning coal in the pre-kiln and separately models the kiln residue treatment. Highveld's operating description shows coal carbon consumed in combustion and reduction, and kiln char carried forward to smelting. Its historical coal assay gives 13% dry ash but does not determine this study's ash yield or where it reports. The archive substitutes coal ash disposal at the whole coal mass. Confirm whether the row is inventory notation or a distinct physical waste, and if it is a waste, establish its mass and treatment."
+      "basis": "The original balance lists Hard Coal under waste at the same mass as the fuel charge and assigns a treatment process only to the separately listed kiln residue. The paper attributes direct emissions to burning the coal. Highveld's operating description shows coal carbon consumed in combustion and reduction, with kiln char carried forward to smelting. The full fuel mass cannot be a separate coal ash disposal demand. Omit that exact translation during conversion when the archived kiln residue treatment is present. Preserve the fuel, direct emissions and separate residue treatment. This restores the documented treatment boundary without estimating a new ash quantity or approving an ash supplier."
     },
     {
       "archived_identity": [
@@ -25862,6 +25863,44 @@
               "ZA",
               "kilogram"
             ],
+            "source_version": "3.10"
+          },
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "treatment of electric arc furnace slag, residual material landfill",
+              "electric arc furnace slag",
+              "RoW",
+              "kilogram"
+            ],
+            "archived_database": "ecoinvent-3.10-cutoff",
+            "archived_amount": -0.4361313868613138,
+            "archived_comment": null
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": ["market for hard coal ash", "hard coal ash", "RoW", "kilogram"],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.802919708029197,
+      "basis": "At medium confidence, omit the archived ash treatment for the whole purchased coal mass when the separate kiln residue treatment is present. Blume Table S2-2 models combustion emissions and assigns treatment only to the separately recorded kiln residue. The nominal coal waste mass repeats the fuel charge. Highveld operating records show that the coal is consumed in the kiln and remaining char goes to the furnace. Keep the original fuel, direct releases and kiln treatment. This correction covers one archived demand.",
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx (Blume Table S2-2 rows 7 and 30–36, fuel, waste labels, treatment and direct emissions)",
+        "https://link.springer.com/article/10.1111/jiec.13328 (Blume et al., section 3.2, pre-kiln coal combustion)",
+        "https://repository.up.ac.za/server/api/core/bitstreams/e880918f-9c37-4fd1-a489-4d1786a3b3cd/content#page=3 (Highveld furnace and kiln balance, Table 2)",
+        "https://zenodo.org/records/24278693 (CLIC record 5016, publication 7217, exchange 11)"
+      ],
+      "links": [
+        {
+          "consumer_id": 5016,
+          "consumer_publication": 7217,
+          "exchange_index": 11,
+          "runtime_code_aliases": ["clic-59f5ece976bf447db3b0f16f3a532418"],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0692",
+            "identity": ["mining, concentration and production of iron", "iron", "ZA", "kilogram"],
             "source_version": "3.10"
           },
           "remove_spurious_purchase_when_present": {
