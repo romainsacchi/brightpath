@@ -24864,6 +24864,38 @@ the site after recirculation and treatment.
 `Kırka 2026 tender decision, sections 2.2.3 and 2.5.5.2 <https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa>`_,
 `Acarkan et al., Kırka pond-water measurements <https://doi.org/10.5937/ror1801021A>`_.
 
+Earlier semi-industrial tests at Kırka imply 2.11–2.38 kg of ore per
+kilogram of pentahydrate from the paired feed grades and oxide
+recoveries. The 2016 Penta-I figure is 2.64 kg. The test balances
+imply that about 21–38 g of elemental boron per kilogram of product
+remains outside the finished product. This is a balance of boron
+retained in the process residue streams. Estimating an environmental
+release requires the fate and flow of those residues.
+
+The mining audit reports a site-wide grade of 25.36% boron oxide and
+0.226 litres of diesel per tonne of ore mined in 2016. The Penta-I
+ore demand gives about 0.60 mL of this reported diesel per kilogram of
+pentahydrate. The mining table and the separate 2.1 km ore-haul contract
+do not establish whether contracted haulage fuel is already counted.
+`Turkish Court of Accounts, 2016 mine production, Table 23 and the ore-haul contract <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=116>`_.
+
+The 2016 audit gives separate steam and electricity outputs for the
+Penta-V coal unit. Subtracting those outputs from the site totals and
+sharing the remaining gas by delivered energy gives a Penta-I scenario
+of 0.14–0.15 m³ of natural gas per kilogram of pentahydrate. The UVEK
+gas supply, direct fuel CO₂ and the remaining grid electricity give
+an energy-only subtotal of 0.35–0.40 kg CO₂-equivalent per kilogram.
+The audit also reports about 1.4 million m³ of site raw water, with
+57% used to make demineralized water at Penta-V. The rest is not a
+Penta-I measurement. The operator later reported reusing 65% of
+Kırka's tailings-pond water. The Penta-I intake and final release
+remain unquantified. The audit identifies Bandırma as one export route
+for bulk Etibor-48, with road and rail options. It does not identify
+the route taken by the archived purchase.
+`Çebi, Kırka test balances, Table 5.3.2.1 <https://avesis.deu.edu.tr/advisingtheses/showdocument/b69726ab-1aad-46de-b703-bd7284e3e75b>`_,
+`Turkish Court of Accounts, 2016 water and energy sections and Table 14 <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=139>`_,
+`Eti Maden, 2024 water management disclosures <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=42>`_.
+
 Adding water to UVEK's anhydrous borax would also retain the upstream
 burden of making dry powder. On a pure-product basis, 0.691 kg of
 anhydrous borax corresponds to 1 kg of pentahydrate. That amount of
