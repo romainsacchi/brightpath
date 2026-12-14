@@ -25672,10 +25672,25 @@ ammonium sulfate, water and steam. Between ammonium sulfate and water,
 Table S4 instead lists 0.03 kg of an unnamed desalting agent per
 kilogram of product. The workbook amount rounds to the waste gas
 quantity reported for the separate sodium and calcium roasting routes
-in Tables S2 and S3. That suggests a transcription error. Table S4
-supports the smaller dose, but does not identify the reagent or its
+in Tables S2 and S3. That suggests a transcription error. Table S4's
+cost of USD 27.10 per tonne of product divided by the reported price of
+USD 902 per tonne of reagent independently reproduces the smaller
+dose. The table does not identify the reagent or its
 formulation. BrightPath holds this exact exchange open in both the CLIC
 audit and runtime preparation until a supplier can be identified.
+
+The published HBIS demonstration process removes silica and sodium
+from the oxidized slag slurry using recycled wash streams. It separates
+the slag before crystallizing the vanadate and chromate. A separate
+HBIS tailings study uses lime to remove sodium from solid residue at
+6% of the residue mass. Applying that rate to the 11.9 kg tailings
+recovery quantity in Table S4 would give about 0.71 kg of lime if
+the recovered mass were equivalent to the study's solid feed.
+The 0.03 kg row belongs to the later product stage and cannot be
+identified as lime from that tailings study. The same inventory
+already accounts for two lime purchases and ammonium sulfate separately.
+`Wang et al., HBIS industrial demonstration, section 2.3.1 <https://jproeng.ipe.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=3453#page=2>`_,
+`HBIS tailings study, section 2.5 <https://jproeng.ipe.ac.cn/EN/article/downloadArticleFile.do?attachType=PDF&id=3264#page=4>`_,
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 19–22 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Zhang et al., economic inventory, supplementary Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
 
