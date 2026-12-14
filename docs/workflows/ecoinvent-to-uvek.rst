@@ -37394,6 +37394,29 @@ scenarios. At the GREET capture quantity, the report implies about
 0.070 kWh for nearby reuse and 0.126 kWh for pressurization for storage,
 per kilogram of ethanol. The reuse figure applies to a nearby user.
 
+The Red Trail study models food- and chemical-grade liquid CO₂ from
+corn fermentation separately. Its scenario assumes 90% recovery
+and 152.5 kWh per tonne of captured CO₂. At the GREET dry-mill
+fermentation rate of 0.720 kg/kg ethanol, this gives 0.648 kg of
+saleable CO₂, 0.072 kg vented and 0.099 kWh of additional electricity
+per kilogram of ethanol. Across its 85–95% recovery range, the
+saleable amount is 0.612–0.684 kg. The liquid product train includes
+purification, dehydration, refrigeration and tanker loading. The
+separate Phase III design's 153.6 kWh per tonne includes injection,
+and its make-up water and wastewater figures describe that design.
+Use those figures to check the utility scale only.
+
+This is a candidate for replacing the inconsistent reuse assumptions.
+Its saleable product can be compared with UVEK liquid CO₂ at the
+factory gate. The US merchant market includes fermentation,
+natural-gas processing, ammonia and hydrogen production. The displaced
+source and point of delivery affect the credit and have not been
+identified for record 1546. The same recovered gas cannot be credited
+for both sale and geological storage.
+`Red Trail study, Figure 5 and Appendix B, food- and chemical-grade scenario <https://undeerc.org/research/projects/_files/docs/final-integrated-cc-storage-for-ethanol-production.pdf>`_,
+`Trimeric Phase III design, Tables 2 and 4 and sections 5.3–5.7 <https://www.trimeric.com/assets/pages-from-1631156-red-trail-subtask-1.3-final-report.pdf#page=3>`_,
+`National Academies, US merchant supply sources <https://www.nationalacademies.org/read/26703/chapter/4>`_.
+
 In the storage case, ``GREET!B2663`` reads the mass of fodder yeast
 from ``B2455`` in place of the corn carbon uptake used by the adjacent
 storage formula. This reproduces the positive 1.864 kg CO₂ purchase
