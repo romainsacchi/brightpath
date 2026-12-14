@@ -8704,6 +8704,18 @@ are also unspecified. BrightPath flags this exact finishing exchange
 with those gaps and retains the published 0.532 kg demand.
 `Zibo Yuhua environmental assessment, Tables 3.6-3 and 3.8-1 and Figure 3.7-1 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=88adadacafd847a38fd34570b5a45828.pdf#page=81>`_.
 
+A Brazilian industrial stenter study gives a separate electricity
+benchmark for open-width cotton-knit finishing. Dividing the reported
+electricity costs by the mill tariff gives about 0.13–0.16 kWh/kg,
+or 0.070–0.085 kWh for the 0.532 kg coat exchange. The model uses
+installed motor power. The calculation supplies neither measured
+electricity nor process heat. The dry fabric drops from 315 to 288
+g per linear metre as its dimensions change. That 8.6% change
+cannot be used as a fabric waste rate. A helper still needs a
+coherent balance for the same finishing route, including heat,
+chemical grade and disposal or treatment of its wastes.
+`Cardim et al., Tables 2, 3, 8 and 9 <https://doi.org/10.1002/ceat.70223>`__.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram
@@ -8729,6 +8741,21 @@ Do not use it alone as the approved treatment mapping or substitute a
 managed site with gas or leachate collection.
 `IPCC 2006 Guidelines, Volume 5, Chapter 2, Table 2.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf#page=14>`_,
 `IPCC 2019 Refinement, Volume 5, Chapter 3, Equation 3.2 and Tables 3.0–3.1 <https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12>`_.
+
+A field-scale Sri Lankan open-dump experiment collected 1,510.1 L
+of leachate in its first two reported phases from 3,498.1 kg of
+fresh mixed municipal waste, about 0.432 L/kg. The cell diameter
+implies about 0.00038 m² of cell footprint per kilogram at that
+packing and depth. Those figures describe collected liquid and
+cell geometry for the mixed waste. They provide no cotton-specific
+release factor or land occupation time. At Laos's KM-32 open dump,
+field measurements distinguish fresh leachate from the receiving
+wetland. Rainy-season drainage reached the wetland and the wetland
+dried out in the dry season. A landfill helper needs a supported
+discharge route and an appropriate concentration at that point,
+in addition to the methane estimate.
+`Ariyawansha et al., field setup and Table 3 <https://tar.sljol.info/articles/3310/files/submission/proof/3310-1-11686-1-10-20110816.pdf>`__,
+`Heavy metal partitioning at KM-32, sections 2.1, 2.3 and 3.1.3 <https://doi.org/10.3390/environments5060065>`__.
 
 The same IPCC screen gives 0.46–0.91 kg CO₂-equivalent per coat
 from methane if there is no recovery or oxidation. Using the US EPA
