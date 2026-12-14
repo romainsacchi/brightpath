@@ -30259,10 +30259,15 @@ their products. The survey row excludes spent pot lining and has 44%
 and 50% production coverage, respectively. Aluminium Dunkerque's
 prefectural permit lists class-1 landfill for both electrolysis ladle
 refractory and contaminated cast-house refractory. It lists recovery
-for the separate non-hazardous cast-house refractory. The plant's
-2020 register also lists physicochemical treatment. The permit gives
-evidence of a secure-landfill route at one plant. The regional survey
-gives no mass split by landfill class, conditioning or waste assay.
+for the separate non-hazardous cast-house refractory. In 2020 the
+plant sent 321.60 of 477.90 tonnes of metal-contaminated cast-house
+refractory to engineered landfill (D5) and 156.30 tonnes to
+physicochemical treatment (D9). The register gives no treatment
+recipe or final disposal route for the D9 loads. The register lists
+119.30 tonnes of electrolysis ladle refractory separately as D9, so
+the cast-house split cannot be applied to electrolysis. The regional
+survey gives no mass split by landfill class, conditioning or waste
+assay.
 The two exchanges remain open. The UVEK refractory-specific landfill
 inventory models spent pot lining, which has a separate survey row.
 `IAI European product sheet, cells I93–L93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
@@ -30270,7 +30275,8 @@ inventory models spent pot lining, which has a separate survey row.
 `Intalco solid waste control plan, Table 2 <https://www.whatcomcounty.us/DocumentCenter/View/94077/sepa2024-00038---Intalco-Solid-Waste-Control-Plan-01092025#page=4>`_,
 `Québec environmental review of the Alma smelter, Table 3.4 <https://archives.bape.gouv.qc.ca/sections/rapports/publications/bape120.pdf#page=94>`_,
 `Aluminium Dunkerque prefectural permit, section 6.3, pp. 51–52 <https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51>`_ and
-`Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_.
+`Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_ and
+`EU Waste Framework Directive, Annex I <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32008L0098>`_.
 
 The ADEME–FNADE French landfill benchmark reports about 124 kg of
 CO₂ per tonne of hazardous mineral waste for the surveyed stabilisation
@@ -30281,6 +30287,18 @@ per kilogram of aluminium product. Excluding the contribution from
 stabilisation materials leaves about 6 and 5 mg. This subtraction
 isolates a contribution from the published inventory. Direct placement
 still has its own liner, placement and leachate requirements.
+
+The full French study reports 13 kg CO₂-equivalent per tonne for
+direct placement of stable waste and 232 kg per tonne for full
+stabilisation and disposal on its 100-year basis. Assuming all of
+the cast-house D9 fraction followed the latter route gives about
+85 kg CO₂-equivalent per tonne of refractory, or 33 mg per kilogram
+of CLIC cast aluminium. At the study's cement rate of 80 kg per
+526 kg of waste stabilised, the same scenario requires about 50 kg
+of cement per tonne of refractory received. These are sensitivity
+estimates using a generic French inventory. The register supplies
+no plant-specific cement or leachate quantities.
+`FNADE and BIO Intelligence Service, Table 32 and section 9.1 <https://destocamine.fr/wp-content/uploads/2023/12/61-FNADE-ACV-KI-Rapport-2002.pdf#page=44>`_.
 
 The Dièves design distinguishes direct placement from conditioning
 after admission testing. It specifies a lined cell and proposes reusing
