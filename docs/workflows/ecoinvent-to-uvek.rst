@@ -32833,6 +32833,29 @@ balance and the corresponding graphitization energy.
 `Vénissieux inspection, findings 2–4 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=6>`_,
 `Vénissieux environmental assessment opinion, pp. 7 and 17 <https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250526-ap1866-icpe-extensionindustriegraphite-venissieux-delibere.pdf#page=17>`_.
 
+The La Léchère permit separates the carbon and graphite production
+lines. It lists 30,000 tonnes per year of graphitization capacity
+across two workshops, within 45,000 tonnes per year of authorized
+carbon and graphite production. Those limits do not give actual
+throughput, utilization or electricity use. The permit requires
+separate annual estimates of graphitization emissions, including
+sulfur dioxide, dust and PAHs.
+
+On the recorded purchase of 12.36 g of fresh cathode carbon per kg of
+liquid aluminium, the whole native UVEK cathode would add 15.69 g of
+refractory-lining landfill. That landfill alone accounts for 4.73 g
+CO₂-equivalent per kg of liquid aluminium in an EF 3.1 screen.
+The workbook already reports its spent lining separately. Using the
+European industrial reference's 9–20 GJ of graphitization energy per
+tonne and modelling it as UVEK French grid electricity would add
+2.26–5.03 g CO₂-equivalent per kg of aluminium if the entire purchase
+were fully graphitized. This range covers the graphitization step
+only. A fresh-block helper needs compatible feedstock and baking
+inventories and evidence for how much of the purchase was graphitized.
+`La Léchère permit, articles 1.2.1, 1.2.3 and 10.2.1.2 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/AX9aD6Acc9LRavaB5HaHXGt4dHqRBXPb#page=5>`_,
+`European non-ferrous metals industrial reference, section 10.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=1020>`_,
+`RAWCLIC aluminium workbook, PR4_Al_EUR rows 89 and 92–100 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 The Oceania electrolysis inventory (4337) buys 2.634 g of new cathode
 carbon per kilogram of liquid aluminium. The Australian market offers
 blocks with a blend of 70% electrically calcined anthracite and 30%
