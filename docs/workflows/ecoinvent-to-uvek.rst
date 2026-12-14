@@ -2971,6 +2971,19 @@ in the published archive.
 `GENESIS 2040 GT-bat and PEMFC-bat assembled workbooks, battery end-of-life row 121 <https://doi.org/10.5281/zenodo.8250228>`_,
 `Published CLIC archive, four hybrid powerplants <https://zenodo.org/records/24278693>`_.
 
+Two other CLIC inventories offer starting points for reviewing the
+recovery steps. The lithium–sulfur recycling inventory (1203) treats
+ground cells, includes aluminium removal and has an open filter-cake
+treatment link. The lithium–oxygen model (1141) treats whole batteries
+and includes shredding and liquid nitrogen. Its authors adopted a
+lithium–sulfur treatment inventory. The aircraft worksheets already
+separate the active material before the four exchanges in question.
+Reusing either full cell treatment would carry over steps outside
+that boundary. BrightPath records separate holds for the two feed
+types, tied to the exact four archived quantities.
+`CLIC lithium–oxygen battery treatment <https://clic.psi.ch/datasets/treatment-of-lio2-battery-for-recycling/>`_,
+`Wickerts et al., corrected lithium–sulfur inventory, Table S38 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_.
+
 The published GENESIS revision withdraws 64 aluminium recycling demands
 and lithium credits across 24 inventories under its cut-off convention.
 The archive retains the rows at zero for traceability. During UVEK

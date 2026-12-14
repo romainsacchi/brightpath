@@ -8012,6 +8012,122 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "treatment of used Li-ion battery, hydrometallurgical treatment",
+        "used Li-ion battery",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The 2040 worksheets scale treatment for separated lithium–sulfur concentrate by economic allocation. The intact-cell service would repeat steps already in the foreground. Keep the archived amount until the separated feed, its sulfur-bearing residues and the downstream recovery burden can be matched.",
+      "links": [
+        {
+          "consumer_id": 4275,
+          "consumer_publication": 6476,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -1681.699799464466,
+          "archived_comment": "Waste treatment associated with active material and copper and aluminium fractions treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "c3387060ea8d7ff1915493c647fb3d98",
+            "identity": [
+              "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-75c46533c60b48358c9a7dade84558ba"
+          ]
+        },
+        {
+          "consumer_id": 4282,
+          "consumer_publication": 6483,
+          "exchange_index": 36,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -1664.882666247631,
+          "archived_comment": "Waste treatment associated with active material and copper and aluminium fractions treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "2c493b86f59674a7a47a56f64cdec20b",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-f22220bb45d84cc8b0bed62124b9d67b"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.5281/zenodo.8250228 (assembled 2040 battery end-of-life worksheets, row 121)",
+        "https://zenodo.org/records/24278693 (published CLIC powerplant exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of used Li-ion battery, hydrometallurgical treatment",
+        "used Li-ion battery",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The 2050 worksheets scale treatment for separated lithium–air concentrate by economic allocation. The intact-cell service would repeat steps already in the foreground. Keep the archived amount until the downstream recovery balance and treatment basis can be matched.",
+      "links": [
+        {
+          "consumer_id": 4299,
+          "consumer_publication": 6500,
+          "exchange_index": 35,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -1113.702662601862,
+          "archived_comment": "Waste treatment associated with active material and copper and aluminium fractions treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "5879b6247fe1e94183de4bcab44a8f91",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-acbdfbeba98042f9b515bee8ae7c7a77"
+          ]
+        },
+        {
+          "consumer_id": 4313,
+          "consumer_publication": 6514,
+          "exchange_index": 35,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -1128.552031436549,
+          "archived_comment": "Waste treatment associated with active material and copper and aluminium fractions treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "cb21c2fdd08391ac6add550098721756",
+            "identity": [
+              "powerplant production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-39e54019c138400baf36afc169348d12"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.5281/zenodo.8250228 (assembled 2050 battery end-of-life worksheets, row 105)",
+        "https://zenodo.org/records/24278693 (published CLIC powerplant exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sodium hydrosulfide",
         "sodium hydrosulfide",
         "GLO",
