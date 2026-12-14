@@ -9773,6 +9773,9 @@ matches neutralisation of the active half of that amount. BrightPath
 reuses the earlier wet-to-active conversion and the native European
 plant-gate supply originally selected by Notter. The regional branches
 retain their combined active mass and the separate acid purchases.
+Both the workbook and published codes convert one-third of a
+kilogram of 50% solution to one-sixth of a kilogram of active NaOH
+across the three supplier branches.
 The source assigns the acid and caustic residue to spent-solvent
 treatment. The three archived waste exchanges add up to the mass of
 the caustic solution and active sulfuric acid. The copper waste entry

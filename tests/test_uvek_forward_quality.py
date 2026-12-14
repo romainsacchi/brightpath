@@ -20754,6 +20754,41 @@ def test_clic_pellet_bentonite_stops_before_activation_and_preserves_the_purchas
     assert not rejected.succeeded and rejected.value is outside
 
 
+@pytest.mark.parametrize(
+    "version, metal, code",
+    [
+        ("3.8", "copper", "clic-30d96546f2ba4ddbbc83ede210e0d8bd"),
+        ("3.8", "aluminium", "clic-326b8452a73c46db9cb9163995336cf3"),
+        ("3.9", "copper", "clic-ee32adc9538c4d24b63feccd7b2956f6"),
+        ("3.9", "aluminium", "clic-d2312cbaa63a409aa5ca3d113312f827"),
+    ],
+)
+def test_published_collector_foil_converts_all_caustic_solution_branches(version, metal, code):
+    foil = f"{metal} collector foil, for Li-ion battery"
+    identity = {"name": foil, "reference product": foil, "location": "GLO", "unit": "kilogram"}
+    caustic = "sodium hydroxide, without water, in 50% solution state"
+    purchase = {
+        "name": f"market for {caustic}",
+        "reference product": caustic,
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "amount": 1 / 3,
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
+    dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    branches = converted["exchanges"][1:]
+    assert len(branches) == 3
+    assert {branch["name"] for branch in branches} == {"Sodium hydroxide, 50% in H2O, production mix, at plant"}
+    assert sum(branch["amount"] for branch in branches) == pytest.approx(1 / 6)
+    assert document.data == [dataset]
+
+
 def test_clic_pellet_caustic_converts_solution_mass_once_before_supplier_split():
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
     ((review, link),) = [
