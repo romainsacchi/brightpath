@@ -39632,6 +39632,32 @@ A climate-equivalent CO₂ exchange would misstate the inventory.
 `Rust et al., Dordrecht tracer estimates, Table 1 <https://doi.org/10.1038/s41586-024-07833-y>`_,
 `IPCC AR6, 100-year factors, Table 7.SM.7 <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_.
 
+Chinese atmospheric measurements give a separate check on the
+potential size of the missing release. Wang et al. estimate
+3.02 ± 0.50 g of PFC-318 per kg of HCFC-22 feedstock used in
+monomer production. Applying that range to the Dongyue design's
+1.801 kg of feedstock per kg of TFE yields 4.5–6.3 g of PFC-318,
+or about 46–65 kg CO₂-equivalent per kg of TFE at the IPCC
+100-year factor. This scenario assigns the whole estimated release to
+TFE before allocating any burden to the HFP coproduct. The Chinese
+study covers joint TFE and HFP production and uses national
+feedstock production to estimate its use. The range is a sensitivity
+check, not a plant release factor or a bound for all facilities. It
+shows why leaving this gas out can materially affect a Chinese
+monomer proxy.
+`Wang et al., Chinese atmospheric measurements and feedstock assumptions, section 3.3 <https://research-information.bris.ac.uk/ws/portalfiles/portal/404929409/Final_clean_EST-PFC-318.pdf#page=15>`_.
+
+Dongyue's affiliate also documents the delivery boundary. The two
+sites metered about 6,740 tonnes of TFE transferred by pipeline up
+to September 2024. In the first half of 2025 the affiliate used all
+1,248 tonnes made in its own unit, whose nominal annual capacity
+is 5,000 tonnes. These figures support modelling a colocated or
+nearby monomer supply without assuming a finished-product truck
+market. They identify actual output for the affiliate's line.
+They cannot be used as the denominator for releases from the
+separate 10,000 tonne/year project or the rest of the industrial park.
+`Dongyue Future Hydrogen Energy Materials, exchange filing, printed pp. 8-1-116 to 8-1-119 <https://static.sse.com.cn/stock/disclosure/announcement/c/202510/002090_20251021_8TWY.pdf#page=119>`_.
+
 The same Dordrecht tracer study estimates 36–55 tonnes of HFC-23
 per year during normal operation across the integrated site. Charging
 that entire amount to the earlier estimate of 13,000–17,000 tonnes
