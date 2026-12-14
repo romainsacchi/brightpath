@@ -505,6 +505,20 @@ add the separate foreground forming energy a second time.
 `Daikin, recovery of fluoropolymer cutting debris <https://www.daikinchemicals.com/sustainability/fluoropolymer-recycle.html>`_,
 `Jungbluth et al., sections 15.4.11–13 and Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=181>`_.
 
+A recent Chinese PTFE study separates suspension and emulsion when
+reviewing processing-aid use. It cites 7.5–1,100 ppm for suspension
+and 2,300–8,000 ppm for emulsion in historical production examples.
+Its national model then uses a combined rate and assumed release
+fractions. The study's measurements of PFAS in resin samples describe
+residue in the product. They do not give measured air or water
+releases per kilogram of granular resin from a plant. The exact
+biosphere catalog used by the UVEK 2025 route also lacks exact
+flows for perfluorooctanoic acid (PFOA) and its replacement HFPO-DA,
+reported in studies of fluoropolymer production. Keep the
+route-specific emissions question open when evaluating a dry-resin helper.
+`Chinese PTFE study, supporting information sections 1.5–1.6 <https://acs.figshare.com/articles/journal_contribution/Comprehensive_Assessment_of_Poly-_and_Perfluoroalkyl_Substances_in_China_Flows_Stocks_and_Emissions_from_Polytetrafluoroethylene/31144952>`_,
+`Measurements of HFPO-DA emissions in the Netherlands <https://pmc.ncbi.nlm.nih.gov/articles/PMC12060278/>`_.
+
 The PEM, alkaline and solid oxide balance-of-plant inventories send used
 cables, cast iron and reinforcing steel to three native UVEK treatment
 services. The cable service models mechanical separation. The two metal
