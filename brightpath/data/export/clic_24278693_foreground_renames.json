@@ -11488,7 +11488,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Wickerts et al. send the carbon-rich first filter cake to waste treatment, using municipal solid waste as a modelling proxy. Their corrected Table S38 keeps that proxy and switches to a per-cell basis. Tables S35 and S36 imply about 0.043 kg of ground material per cell in the recycling scenario. The corrected cake quantity is then about 0.30 kg per kg of ground material, versus 0.40 kg in CLIC. Sodium hydroxide and wastewater change by different proportions, so a common factor cannot update the archived recipe. The process recirculates the separate aluminium hydroxide precipitate. The sodium hydroxide experiment confirms lithium can remain in the first cake, while the full elemental assay is for a different leach. Confirm the cake quantity, moisture and receiving treatment before assigning a supplier. Preserve the archived quantities and the separate wastewater treatment.",
+      "basis": "Wickerts et al. send the carbon-rich first filter cake to waste treatment using the rest-of-world municipal solid waste market as a modelling proxy. The exact ecoinvent 3.9 cut-off market mainly models unsanitary landfill and open dumping, alongside open burning and a smaller municipal incineration route. The dominant rest-of-world branch after migration to 3.12 still uses that mix. The approved Swiss sanitary-landfill supplier for fuel-station wastes represents a separate, explicitly documented disposal route. The original and corrected Table S38 keep the municipal market proxy. The corrected table uses about 0.30 kg of cake per kg of ground material rather than the archive's 0.40 kg. Sodium hydroxide and wastewater change by different proportions. The process recirculates the separate aluminium hydroxide precipitate. Preserve the archived quantities and the separate wastewater treatment pending a supported cake mass basis and receiving service.",
       "links": [
         {
           "consumer_id": 1203,
@@ -11514,6 +11514,7 @@
       "evidence": [
         "https://doi.org/10.1021/acssuschemeng.3c00141.s001 (section S3.13.5 and Table S38, per-kilogram recycling scenario)",
         "https://doi.org/10.1021/acssuschemeng.4c01782.s001 (corrected Table S38, per-cell basis)",
+        "Read-only check of the exact ecoinvent 3.9 and 3.12 cut-off rest-of-world municipal solid waste markets and the UVEK 2025 treatment catalog",
         "https://doi.org/10.3390/met10111513 (Figure 7b and Tables 7 and 10, separate leaching experiments)",
         "https://zenodo.org/records/24278693 (record 1203, publication 4347, exchange 10)"
       ]

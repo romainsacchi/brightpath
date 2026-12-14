@@ -35623,6 +35623,19 @@ coverage list all arise from this one archived exchange. Resolve it
 once on the confirmed treatment basis, then check each migrated branch.
 `Schwich et al., follow-up study, sections 3.4 and 4 <https://doi.org/10.3390/met12071108>`_.
 
+Table S38 uses the rest-of-world market for the municipal waste proxy.
+The ecoinvent 3.9 cut-off market sends most of the modeled waste to
+unsanitary landfill and open dumps. Its other routes are open burning
+and municipal incineration. This mix remains on the dominant
+rest-of-world branch after migration to 3.12. The UVEK sanitary-landfill
+approval for fuel-station wastes applies where the source explicitly
+calls for a controlled landfill. The battery study does not identify
+such a destination. The seven regional branches keep the archived
+0.4 kg of residue, and assigning them all to one Swiss landfill would
+change the modeled treatment mix.
+`Wickerts et al., original Table S38 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
+`Wickerts et al., corrected Table S38 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_.
+
 The lithium-nitrate inventory still needs a wastewater treatment supplier.
 Deng et al. describe pH adjustment followed by evaporation. Their
 inventory table lists carbon dioxide as the only release. The CLIC
