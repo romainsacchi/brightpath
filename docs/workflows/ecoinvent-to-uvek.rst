@@ -34103,6 +34103,32 @@ step and receiving cell to be selected together.
 `Pingfu operating acceptance report, sections 3.4 and 3.6–4.1 <https://en.beur.net.cn/uploads/20210916/9ed81008a733d75853fe6c398b00e1bb.pdf#page=19>`_,
 `Shandong environmental assessment, direct placement and pretreatment, section 2.5.1 <https://www.sypip.cn/uploadfile/2026/0803/20260803084132147.pdf#page=82>`_.
 
+The Chinese landfill standard in force when Ma et al. published
+specifies a lined containment system and leachate collection.
+Its engineering guidance distinguishes waste eligible for direct
+placement from waste that first requires stabilisation or
+solidification. It gives different treatments for ash, metal-bearing
+waste and acid or alkaline sludge. It also excludes abandoned mining
+areas when siting these landfills. This supports checking a surface
+landfill service for the two Shandong rows. The waste label alone
+supplies no basis for assigning cement, another stabiliser or a
+leachate composition. Later rules distinguish flexible-lined
+landfill from concrete cells. Those requirements cannot identify
+the historic receiving facility.
+
+For European scrap remelting, the EU waste acceptance decision also
+distinguishes surface hazardous-waste landfill from underground
+storage, which has a site-specific safety assessment. The 2024
+European Aluminium public summary reports a waste trend for newer
+remelting data and does not identify the landfill class or the
+composition behind the 2015 survey total. Keep the three archived
+links open until evidence ties the waste to a suitable treatment.
+`China hazardous-waste landfill standard GB 18598-2001, sections 4–6 <https://www.mee.gov.cn/image20010518/1708.pdf#page=5>`_,
+`China hazardous-waste landfill engineering guidance, section 6.3 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/200405/t20040511_89858.shtml>`_,
+`China hazardous-waste landfill standard GB 18598-2019, sections 3 and 6 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/gthw/gtfwwrkzbz/201910/W020191012511561627894.pdf#page=11>`_,
+`EU waste acceptance decision, Annex sections 2.4–2.5 and Appendix A <https://eur-lex.europa.eu/eli/dec/2003/33(1)/oj/eng>`_,
+`European Aluminium 2024 profile, public summary <https://european-aluminium.eu/wp-content/uploads/2024/11/2024-11-07-European-Aluminium-EPR-2024-Executive-Summary.pdf#page=11>`_.
+
 The African anode-paste inventory (4359) uses the same underground
 deposit market for 2.880 kg per tonne. That mass is the hazardous
 portion of 3.458 kg per tonne of other industrial waste for landfill.
