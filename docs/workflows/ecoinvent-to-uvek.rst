@@ -19883,6 +19883,18 @@ still needs that supply and measured line utilities.
 `BARC, solid precursor fractions and fibre trial, printed pp. 68–70 <https://www.barc.gov.in/barc_nl/2022/20220910.pdf#page=68>`_,
 `European patent EP 4527875 A1, Table 5 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4527875NWA1/document.pdf#page=13>`_.
 
+The Zerui assessment separates electron-beam curing of
+polycarbosilane fibre from the subsequent firing step. The rated
+beam power is 99 kW, and the assessment assumes 4,800 beam-hours
+per year for the facility design. At full rated beam power that
+would deliver about 475 MWh of beam energy per year. The assessment
+gives no metered electricity, operating load or fibre mass treated
+at that power. It also describes recirculating equipment cooling
+water. The beam rating provides a check for the curing stage only.
+The electricity drawn by the equipment and the energy for spinning
+and firing still need to be linked to finished fibre output.
+`Hunan Department of Ecology and Environment, Zerui fibre curing assessment, section 1.1.4 and Tables 1-1 and 1-2 <https://sthjt.hunan.gov.cn/xxgk/xzgs/fsxm/hfshp/slqkgk_2/202411/33490403/files/202f9cc1c1fc48e98ff02af983fec5b4.pdf#page=7>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
