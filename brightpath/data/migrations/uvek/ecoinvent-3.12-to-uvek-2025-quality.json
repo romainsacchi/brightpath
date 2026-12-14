@@ -471998,24 +471998,30 @@
       }
     },
     "bp-a7f7ec1116e8a1ad": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 7},"identity": ["Transport, barge","Transport, barge","RER","ton kilometer"],"inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0","metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "cut-off stock versus active operation",
-      "fingerprint": "a851f65df81573b8feaabf6122f0ffc60e24ac82c8665ce47d1396e121f178bf",
-      "reason": "Ecoinvent supplies cut-off stock of basic oxygen furnace secondary metallurgy slag, for recovery without upstream burdens. The UVEK entry models an active operation and would introduce its exchanges in place of the stock reference.",
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only ladle slag recovery stock",
+      "fingerprint": "0c2c7879b85580f7fb87d38dd16737c0ae9cf54fd5e9635122c085a56195627f",
+      "reason": "The exact 3.12 cut-off reference is a production-only allocation stock for recovered ladle slag. The per-kilogram handoff preserves its identity. Recovery operations, transport and avoided virgin materials are outside the stock.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["basic oxygen furnace secondary metallurgy slag, for recovery, Recycled Content cut-off","basic oxygen furnace secondary metallurgy slag, for recovery","GLO","kilogram"],"inventory_sha256": "f71eddd94e42dfd295eacb895124c7857b7ad2bc2b8bf0f259d0837f234ea240","metadata_sha256": "93a41edd92f8447cacf963a062a68b18a38990036b382a71a5e91da3f84669d5","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 26},"identity": ["Basic oxygen furnace slag, at plant","Basic oxygen furnace slag, at plant","RER","kilogram"],"inventory_sha256": "fa55a30d156cdb537ac663f549604dad8bfe8b9d167595269a8e764491a233f7","metadata_sha256": "534785d749a214457e19675ee03b64db6f1b4a51ec499d7c4f04d43ba78752c9","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace secondary metallurgy slag, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace secondary metallurgy slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "f71eddd94e42dfd295eacb895124c7857b7ad2bc2b8bf0f259d0837f234ea240",
+          "metadata_sha256": "93a41edd92f8447cacf963a062a68b18a38990036b382a71a5e91da3f84669d5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -481457,18 +481463,108 @@
       }
     },
     "bp-ab9a0f5ef7a74145": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["basic oxygen furnace secondary metallurgy slag to market for basic oxygen furnace secondary metallurgy slag for recovery","basic oxygen furnace secondary metallurgy slag","RoW","kilogram"],"inventory_sha256": "090e99f4b2267bbecca7ac9c0b964a486143c9c6e10dc05dcb9cfeefaebee4eb","metadata_sha256": "0549135d99292f9fbd581f2f66f6a46d853648bc87af4ceeed84019146376de7","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "basic oxygen furnace secondary metallurgy slag to market for basic oxygen furnace secondary metallurgy slag for recovery",
+            "basic oxygen furnace secondary metallurgy slag",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "090e99f4b2267bbecca7ac9c0b964a486143c9c6e10dc05dcb9cfeefaebee4eb",
+          "metadata_sha256": "0549135d99292f9fbd581f2f66f6a46d853648bc87af4ceeed84019146376de7",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1},"identity": ["basic oxygen furnace secondary metallurgy slag, for recovery, Recycled Content cut-off","basic oxygen furnace secondary metallurgy slag, for recovery","GLO","kilogram"],"inventory_sha256": "f71eddd94e42dfd295eacb895124c7857b7ad2bc2b8bf0f259d0837f234ea240","metadata_sha256": "93a41edd92f8447cacf963a062a68b18a38990036b382a71a5e91da3f84669d5","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace secondary metallurgy slag, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace secondary metallurgy slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "f71eddd94e42dfd295eacb895124c7857b7ad2bc2b8bf0f259d0837f234ea240",
+          "metadata_sha256": "93a41edd92f8447cacf963a062a68b18a38990036b382a71a5e91da3f84669d5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
+      "disposition": "keep",
+      "family": "Ladle slag receipt in the joint steel and vanadium inventory",
       "fingerprint": "42fb8851ca5887e4ce50b4954edbcbf56f523d5f3febe8a6b92756b9e8dda84d",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "reason": "The former market reconstruction omitted a recovery branch. The independent routing helper applies only to the exact reviewed joint steel and vanadium exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (separate outgoing secondary metallurgy slag row and initial internal recycling)",
+            "https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=54 (Table 13 and Figure 33, separately routed ladle slag)",
+            "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, native disposal process applied explicitly to dry secondary metallurgy slag)",
+            "https://doi.org/10.1016/j.cscm.2024.e02876 (ladle slag physical properties; representative bulk density used only for stockpile occupation)",
+            "https://www.mdpi.com/2071-1050/13/8/4540 (Tables 1 and 2, illustrative slag haul distance and aggregate-loader fuel proxy)",
+            "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/97148/ssa2.cfm (stockpile residence benchmark, scenario only)"
+          ],
+          "exchange_match": {
+            "amount": -0.0003008,
+            "comment": "Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 14% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."
+          },
+          "fingerprint": "e071ccdc17855e628e6e41acdf66c4186227f113fe17b924c7d8178739a26592",
+          "foregrounds": [
+            {
+              "code": "debeef010e9940d31f52d931a7ecb6b2",
+              "identity": [
+                "vanadium pentoxide and unalloyed steel production",
+                "vanadium pentoxide and unalloyed steel",
+                "CN",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Medium confidence. Use the distinct Worldsteel secondary-metallurgy slag route mix, with the independent native landfill proxy and a separate recovered ladle slag stock.",
+          "recipe_id": "clic-ladle-slag-receipt-and-routing",
+          "runtime_foreground_codes": {
+            "clic-60e336f0a2ef4f5290d60a4d2c75afb6": "debeef010e9940d31f52d931a7ecb6b2"
+          }
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace secondary metallurgy slag","basic oxygen furnace secondary metallurgy slag","RoW","kilogram"],"inventory_sha256": "4840944d2eac22fe0e4c9051d042d48f01380dd4a4bcdc0bdcd240b5d0a433c0","metadata_sha256": "73c66da5a57580b90453b7821350e9be36a0d3b5b05e4e931e4eaa51283bd9b2","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for basic oxygen furnace secondary metallurgy slag",
+            "basic oxygen furnace secondary metallurgy slag",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "4840944d2eac22fe0e4c9051d042d48f01380dd4a4bcdc0bdcd240b5d0a433c0",
+          "metadata_sha256": "73c66da5a57580b90453b7821350e9be36a0d3b5b05e4e931e4eaa51283bd9b2",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

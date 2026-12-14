@@ -35072,13 +35072,32 @@ about 4.7 g CO₂e per reference unit before counting the other branches.
 The survey describes industry practice. The original steelworks'
 destinations, haul distance, stockpile runoff and ultimate storage
 fate are unknown. The helper ends at recovery handoff and gives no
-material substitution credit. The separate ladle slag and the Brazilian
-and South Korean slag exchanges still need their own reviews.
+material substitution credit. The Brazilian and South Korean slag
+exchanges still need their own reviews.
 `CLIC joint steel and vanadium inventory, converter slag exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`_,
 `Worldsteel By-Products Report, Figure 20 and stockpiling discussion <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42>`_,
 `BOF aggregate study, Tables 1 and 2, haul and loader scenarios <https://www.mdpi.com/2071-1050/13/8/4540>`_,
 `Australasian Slag Association, loose bulk density <https://www.asa-inc.org.au/uploads/default/files/asa_qrg_3_steel_furnace_slag_guide.pdf#page=1>`_,
 `US Federal Highway Administration, steel slag stockpile guidance <https://www.fhwa.dot.gov/publications/research/infrastructure/structures/97148/ssa2.cfm>`_.
+
+The same CLIC record separately sends 0.3008 g of ladle slag out of
+the steelworks. Worldsteel surveyed this slag separately. Excluding
+internal recovery gives about 40.0% external recovery, 6.4% temporary
+stockpiling and 53.7% landfill. The helper preserves the recorded
+mass and sends the recovery share to a separate production-only
+ladle slag stock. FOEN explicitly uses native dry converter-waste
+landfill as a proxy for secondary-metallurgy slag. The helper uses
+that treatment for the disposal share, with an illustrative 100 km
+haul for external recovery and external landfill only. It uses the
+same storage duration, effective depth and loader assumptions as
+the converter-slag scenario, with a density drawn from a ladle-slag
+study. Haul and stockpile conditions are scenario assumptions. The
+helper does not add downstream aggregate processing or a substitution
+credit. BrightPath also recognizes the exact ecoinvent 3.12 cut-off
+ladle slag stock as a high-confidence production-only correspondence.
+`Worldsteel By-Products Report, ladle slag, Table 13 and Figure 33 <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=54>`_,
+`FOEN landfill model for ladle slag, Table 12 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_,
+`Ladle slag bulk density, section 2.1 <https://doi.org/10.1016/j.cscm.2024.e02876>`_.
 
 The joint steel and vanadium inventory also sends 66.3 mg of mill scale
 out of the modeled process per reference unit, after assuming 89%
