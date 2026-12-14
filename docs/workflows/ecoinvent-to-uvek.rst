@@ -18967,6 +18967,27 @@ of a candidate, while the incoming concentrate, extractant and
 treatment supplies still need compatible inventories.
 `Taojiang Ruilong revised assessment, sections 3.2–3.4, Table 3.8 and wastewater discussion <https://sthjt.hunan.gov.cn/uploadfiles/201502/20150202114705126.pdf#page=19>`_.
 
+Two public studies give bounds for the upstream recovery stage.
+A simulated titanium dioxide waste acid matched to plant data
+contains 10 mg/L of elemental scandium. At complete recovery,
+about 65 m³ of that feed would be required per kilogram of pure
+scandium oxide. That is a throughput bound for the existing
+acid stream, before extraction or refining losses. It is not
+a requirement for fresh water or newly produced acid.
+
+In a separate experiment, 4 kg of actual spent chlorinator melt
+yielded 0.45 g of final oxide product. That corresponds to about
+8.9 tonnes of spent melt per kilogram of that product at the
+reported yield. The experiment reports 61.9% scandium recovery
+from the leach filtrate into the final product and also recovers
+a mixed chloride salt. This route starts with a solid residue and
+uses a different purification train from the waste-acid route.
+The reported yields help check feed quantities. The two routes
+still need their own solvent or resin replacement rates, utilities,
+residue treatment and basis for allocating any shared burdens.
+`Titanium white waste-acid study, section 2.2.1 and Table 1 <https://www.mdpi.com/2075-4701/16/10/1122>`_,
+`Spent chlorinator melt study, scaled-up test and final oxide recovery <https://www.mdpi.com/1996-1944/19/17/3652>`_.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
