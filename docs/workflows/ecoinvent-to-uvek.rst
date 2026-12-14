@@ -4837,6 +4837,32 @@ blocked pending that origin check.
 `KGHM 2012 report, smelter production <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139>`__,
 `KGHM 2025 operating disclosure, anode stock <https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10>`__.
 
+Poland's 2012 trade statistics give 22,847 tonnes of contained copper
+imported under CN 7402 00, a category that combines unrefined copper
+and anodes. The separate Głogów II blister charge contains about
+18,753 tonnes of copper. If all of that charge came from same-year
+imports, the national total would leave at most 4,094 tonnes of
+imported copper for both semi-finished rows. The rows would contain
+about 8,234 tonnes if both were 99.2% anodes. This conditional balance
+leaves room for domestic sources, internal transfers, stocks from
+earlier years or a different material composition. The national
+category cannot assign tonnage to an individual furnace.
+
+The study's process diagram places each site's anode furnace before
+electrorefining but does not show where the two semi-finished rows
+enter. A public European anode inventory ends at this intermediate
+stage. It aggregates everything from mine to anode at the factory
+gate. That boundary would fit an external anode supply and would
+double-count upstream production for a return already included in
+the smelter inventory. Its aggregated inventory also cannot give
+the incremental casting and refining exchanges to add to UVEK
+blister copper. The existing blister approval applies to the separate
+Głogów II charge.
+`Polish Geological Institute, Minerals Yearbook of Poland 2012, Table 8 <https://www.pgi.gov.pl/images/surowce/2012/Minerals_Yearbook_of_Poland_2012.pdf#page=174>`_,
+`Kulczycka et al., Figure 1, furnace and refining boundary <https://doi.org/10.1111/jiec.12369>`_,
+`KGHM 2013 management report, anode grade and production route <https://kghm.com/sites/default/files/document-attachments/report_s_2013.pdf#page=131>`_,
+`International Copper Association via Chalmers, European anode inventory <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=SM-1999-11-22-840>`_.
+
 The historical Legnica flowsheet shows a separate 52–56% copper matte
 from briquetted concentrate, coke and recycled converter slag. Its
 typical concentrate contains 18% copper and 12% sulfur. If that concentrate

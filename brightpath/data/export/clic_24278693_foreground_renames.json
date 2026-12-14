@@ -20238,7 +20238,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Table S3 lists separate inputs of semifinished copper products, 3,100 tonnes for shaft and 5,200 tonnes for flash production, alongside scrap and separately identified flash blister and matte. KGHM's 2012 report describes anode production and transfers within its integrated chain, and lists scrap, blister and concentrate as external feed categories. Later operator reports identify some semifinished stocks as anodes, but the 2012 disclosures do not assign these two masses to anode stock or distinguish transfers, returns and purchases. RAWCLIC uses a generic copper anode link. Preserve both amounts and require the copper form and supply boundary before selecting their supplier.",
+      "basis": "Table S3 lists separate inputs of semifinished copper products, 3,100 tonnes for shaft and 5,200 tonnes for flash production, alongside scrap and separately identified flash blister and matte. The 2012 national imports for unrefined copper and anodes total 22,847 tonnes of contained copper. If the separate 19,000-tonne blister charge came from same-year imports, at most 4,094 tonnes of contained copper from those imports would remain for the semifinished rows. Both rows would contain about 8,234 tonnes of copper if they were 99.2% anodes. This conditional national balance cannot determine the form or origin of either row. The published flowsheet does not identify where either row enters the process. Keep their amounts and verify whether the metal came from outside each reported production boundary before selecting a supplier. The separate flash blister approval remains specific to its own exchange.",
       "links": [
         {
           "consumer_id": 4507,
@@ -20282,7 +20282,10 @@
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (shaft furnace row 12 and flash furnace row 14)",
         "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=63 (business segment and integrated process)",
         "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139 (2012 external copper-bearing materials)",
-        "https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10 (separate, later anode stock example)"
+        "https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10 (separate, later anode stock example)",
+        "https://www.pgi.gov.pl/images/surowce/2012/Minerals_Yearbook_of_Poland_2012.pdf#page=174 (Table 8, 2012 trade in unrefined copper and anodes)",
+        "https://doi.org/10.1111/jiec.12369 (Figure 1, process boundary)",
+        "https://kghm.com/sites/default/files/document-attachments/report_s_2013.pdf#page=131 (reference grade for fire-refined anodes)"
       ]
     },
     {
