@@ -31270,6 +31270,25 @@ The fourteen exchanges remain open.
 `EGA, 2019 carbon-dust recycling <https://www.ega.ae/en/inside-ega/building-a-circular-economy/>`_,
 `Tomago Wallaroo landfill, section 6 <https://www.tomago.com.au/wp-content/uploads/2024/09/Wallaroo-pirmp.pdf#page=5>`_.
 
+Alba recorded 3,315 and 2,825 tonnes of non-hazardous carbon dust
+landfilled in 2017 and 2018 respectively. Its 2021 report identifies
+the contaminated shot-blast fraction as hazardous landfill material
+and records 1,243 tonnes of carbon dust shipped to India. Those
+reports show why a site-wide carbon-dust total cannot determine the
+landfill type or treatment amount for the 2019 Gulf survey.
+
+Two public analyses illustrate the composition gap. A historical
+anode shot-blast dust sample contained 2.8% fluorine. An electrolysis
+carbon dust sample from Henan contained 34.9%. Applied on the same
+dry mass basis to the reported Gulf rate, these samples would give
+roughly 20 and 254 mg of fluorine in the waste per kg of aluminium,
+respectively. These are illustrative material contents. Estimating
+releases would also require leachability and landfill information.
+`Alba 2018 waste table <https://bahrainbourse.com/ESGDocuments/21082023080250En/21082023080250En_File1.pdf#page=42>`_,
+`Alba 2021 carbon-dust description <https://bahrainbourse.com/ESGDocuments/21082023080527En/21082023080527En_File1.pdf#page=23>`_,
+`US EPA shot-blast dust analysis, p. 129 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101S0M4.TXT>`_ and
+`Electrolysis carbon dust, Table 2 <https://www.mdpi.com/2075-4701/11/1/145>`_.
+
 The public-input sensitivity for a 45–60% carbon fraction and 0–100 km
 road haul gives 0.30–0.32 kg CO₂ equivalent per kilogram treated,
 compared with 0.35 for the original refractory-only market.
