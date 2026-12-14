@@ -14845,6 +14845,24 @@ for the archived purchases still need evidence.
 `Jinchuan refinery assessment, Figure 9.2-5 and Table 9.2-2 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_,
 `Jinchuan station dosing system, CN205204889U <https://patents.google.com/patent/CN205204889U/en>`_.
 
+The Jinchuan cobalt works assessment documents a separate pretreatment
+step before wastewater goes to the shared 8,000 m³/day heavy-metal
+station. Its existing nickel-precipitation stream generates 445,500 m³
+of wastewater per year. The plant reports 1,453 tonnes per year of
+precipitation residue returned to its own feed preparation, about
+3.26 kg of reported residue per m³ of water generated at that step.
+The reported residue has no stated dry-mass basis. The assessment lists
+spent ion-exchange resin and activated carbon from the local treatment
+system separately, both sent to external waste handlers.
+
+These figures describe the cobalt works before shared treatment.
+They support distinguishing solids recovery from the later water
+treatment, but cannot supply a sludge coefficient for the nickel
+refining exchanges. The operating inputs, volume and fate of sludge
+from the shared station still need to be matched to those exchanges.
+`Jinchuan cobalt works assessment, existing water balance, Figure 2.1-3 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf#page=69>`_,
+`Jinchuan cobalt works assessment, existing solid wastes, Table 2.1-42 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf#page=106>`_.
+
 China's nickel and cobalt smelting handbook gives separate industrial
 wastewater generation benchmarks for flotation and electrolysis
 (9.33 litres per kilogram of nickel) and leaching and electrowinning
