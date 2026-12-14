@@ -13355,15 +13355,17 @@ liquid-nitrogen supply for the study's purchased nitrogen proxy.
 `NIST Chemistry WebBook, nitrogen <https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1>`_.
 
 The baseline BAT4EVER electrolyte uses native Chinese lithium
-hexafluorophosphate. Its three supply scenarios also use the native
-generic organic chemical production mix for the workbook's combined
-additive proxy. The conversion keeps the recorded kilograms. Each
-formulation lists about 1.50 kg of ingredients per kilogram of
-electrolyte, and its recorded solvent waste explains only part of that
-difference. The cited Chordia inventory contains the same five material
-quantities and the same waste factor per gram of electrolyte. Its separate
-background table also uses dimethyl carbonate as a proxy for ethyl methyl
-carbonate. There is no evidence for rescaling the archived formulation.
+hexafluorophosphate. The combined additive exchange stays open in
+all three supply scenarios. Chordia's inventory lists 1.5008 kg of
+ingredients and 0.0188 kg of waste per kilogram of electrolyte, leaving
+0.4820 kg unaccounted for. Northvolt's 2017 plant filing estimates daily
+purchases of 4, 4, 5, 2 and 1 tonnes for the five ingredient groups.
+Dividing each estimate by approximately 10.67 tonnes per day reproduces
+the five published quantities to rounding. The filing gives separate
+annual waste estimates for discarded ingredients and discarded electrolyte.
+These figures leave the net electrolyte output on the same daily basis
+unverified. Chordia's background table also uses dimethyl carbonate as a
+proxy for ethyl methyl carbonate.
 The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
 carbonate row in each variant reuses the reviewed plant-gate
@@ -13375,7 +13377,8 @@ as the explicitly labelled rows 69 and 128 in the other two scenarios.
 The product name and the four formulation quantities are the same.
 Do not count the unlabelled row as a second dimethyl carbonate purchase.
 The inherited formulation balance is still a separate question.
-`BAT4EVER electrolyte workbook, 6.Electrolyte rows 67–71, 126–130 and 176–180 <https://zenodo.org/records/12724733>`_,
+`BAT4EVER electrolyte workbook, 6.Electrolyte rows 67–74, 126–133 and 176–183 <https://zenodo.org/records/12724733>`_,
+`Northvolt Ett 2017 plant filing, Tables 1 and 6 <https://www.nexi.go.jp/environment/info/pdf/18-028_EIA_1.pdf#page=24>`_,
 `Chordia et al., supplementary Tables S2-5 and S7-5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_.
 
 The Fushun plant assessment provides a candidate route for battery-grade

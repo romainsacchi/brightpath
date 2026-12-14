@@ -20105,7 +20105,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The BAT4EVER workbook reproduces all five product-material entries and the one-kilogram electrolyte basis of Chordia et al. Table S2-5. They total 1.5008 kg per kilogram of electrolyte. The recorded 0.0188 kg spent solvent leaves 0.4820 kg unexplained. Nitrogen is listed separately as a process input. The mass imbalance is present in the cited source table. Confirm the reference output or the unlisted destinations before changing any doses.",
+      "basis": "The BAT4EVER workbook reproduces the five material entries in Chordia et al. Table S2-5. The 2017 Northvolt permit application lists estimated daily purchases of 4, 4, 5, 2 and 1 tonnes for the same ingredient groups. Dividing these estimates by about 10.67 tonnes per day reproduces all five published quantities to rounding. The filing separately lists 100 tonnes per year each of discarded input chemicals and discarded electrolyte. These annual waste estimates do not establish a net electrolyte output on the same daily basis as the purchases. The published recipe still leaves 0.4820 kg of material unexplained per kilogram of electrolyte after 0.0188 kg of recorded waste. Nitrogen is a separate process input. Confirm the matching net output and waste before approving the additive exchange at its recorded dose.",
       "links": [
         {
           "consumer_id": 3927,
@@ -20174,6 +20174,8 @@
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER, 6.Electrolyte, rows 67–74, 126–133 and 176–183)",
         "https://static-content.springer.com/esm/art:10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf#page=22 (Chordia et al., Table S2-5, exact recipe and product reference)",
+        "https://www.nexi.go.jp/environment/info/pdf/18-028_EIA_1.pdf#page=24 (Northvolt Ett 2017 permit application, Table 1, daily ingredient estimates)",
+        "https://www.nexi.go.jp/environment/info/pdf/18-028_EIA_1.pdf#page=41 (Northvolt Ett 2017 permit application, Table 6, annual discarded chemicals and electrolyte)",
         "https://zenodo.org/records/24278693 (CLIC records 3927, 3929 and 3931)"
       ]
     },
