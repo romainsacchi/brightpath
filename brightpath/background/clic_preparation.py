@@ -361,6 +361,7 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         if position in edits:
             continue
         subtract_subtotal = False
+        retained_companion = None
         if companion := link.get("companion"):
             other = _matching_archived_exchanges(dataset, companion, companion)
             if len(other) != 1:
@@ -368,6 +369,7 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
             ((companion_position, companion_exchange),) = other
             subtract_subtotal = companion.get("subtract_subtotal") is True
             amount, companion_amount = exchange["amount"], companion_exchange["amount"]
+            retained_amount = companion.get("retained_amount")
             if (
                 target is None
                 or split is not None
@@ -379,12 +381,24 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
                 or exchange.get("uncertainty type", 0) not in (0, 1)
                 or companion_exchange.get("uncertainty type", 0) not in (0, 1)
                 or target[3] != exchange["unit"]
-                or companion_exchange["unit"] != exchange["unit"]
+                or (retained_amount is None and companion_exchange["unit"] != exchange["unit"])
                 or "corrected_amount" not in review
                 or not isinstance(link.get("corrected_comment"), str)
                 or not link["corrected_comment"]
             ):
                 continue
+            if retained_amount is not None:
+                if (
+                    subtract_subtotal
+                    or type(retained_amount) not in (int, float)
+                    or not 0 < retained_amount < companion_amount < float("inf")
+                    or not isinstance(companion.get("corrected_comment"), str)
+                    or not companion["corrected_comment"]
+                ):
+                    continue
+                retained_companion = dict(companion_exchange)
+                scale_exchange(retained_companion, retained_amount / companion_amount)
+                retained_companion.update(amount=retained_amount, comment=companion["corrected_comment"])
             if subtract_subtotal:
                 if not (
                     isfinite(amount)
@@ -460,7 +474,7 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         if companion:
             replacement["comment"] = link["corrected_comment"]
             if not subtract_subtotal:
-                edits[companion_position] = (None, review, link)
+                edits[companion_position] = (retained_companion, review, link)
         edits[position] = (replacement, review, link)
     return edits
 

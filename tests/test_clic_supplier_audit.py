@@ -4688,6 +4688,59 @@ def test_silver_nitrate_combines_both_exact_proxy_purchases():
         assert altered["exchanges"] == [production, separate_acid, *links]
 
 
+def test_nanowire_powder_keeps_only_the_separate_synthesis_electricity():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        r for r in proof["background_supplier_combinations"] if r["archived_identity"][0] == "market for silica sand"
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    silica, electricity = [
+        {
+            **dict(zip(audit.FIELDS, item["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": item["archived_amount"],
+            "comment": item["archived_comment"],
+            "database": item["archived_database"],
+        }
+        for item in (link, link["companion"])
+    ]
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": link["runtime_code_aliases"][0], "exchanges": [production, electricity, silica]}
+    original = audit.document([dataset], context)
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.SCREEN)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = [item for item in result.value.data if item["code"] == dataset["code"]]
+    (helper,) = [item for item in result.value.data if item["reference product"] == "silicon powder, 99.99%, 325 mesh"]
+    retained_power, powder = converted["exchanges"][1:]
+    assert retained_power["amount"] == 75 / 3.6
+    assert retained_power["unit"] == "kilowatt hour"
+    assert powder["name"] == helper["name"]
+    assert powder["amount"] == 5
+    assert dataset["exchanges"] == [production, electricity, silica]
+
+    unmatched_pairs = (
+        [silica],
+        [electricity],
+        [{**electricity, "amount": 372}, silica],
+        [electricity, electricity, silica],
+    )
+    for supplied in unmatched_pairs:
+        altered = {**dataset, "exchanges": [production, *supplied]}
+        assert not reviewed_exchange_edits(altered, source)
+        if silica in supplied:
+            blocked = audit.execute_background_migration(
+                audit.document([altered], context), audit.TARGET, provider, audit.SCREEN
+            )
+            assert not blocked.succeeded
+
+
 def test_speaker_elemental_gadolinium_is_not_linked_to_the_foreground_oxide_market():
     from brightpath.background.clic_preparation import reviewed_clic_market_links
 
@@ -5542,7 +5595,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
-        (3914, 6115, [2], ["5 kg of silicon powder"]),
         (3971, 6172, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3972, 6173, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3973, 6174, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),

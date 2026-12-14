@@ -1272,8 +1272,8 @@ possible replacement for the upstream powder stage uses the UVEK
 modified-Siemens silicon plant and separate milling to the specified
 mesh. The plant provides chemically purified silicon, not the finished
 powder. Ordinary metallurgical-grade silicon and milled silica do not
-meet the reported specification. If a powder helper is approved, it
-must replace both the 6.25 kg of silica and the 350.2 kWh attributed to
+meet the reported specification. The powder helper
+replaces both the 6.25 kg of silica and the 350.2 kWh attributed to
 powder production, while retaining the separate 75 MJ of nanowire
 production electricity. Approving only the material would count the
 powder-production energy twice. In a partial UVEK-only comparison, the
@@ -1282,8 +1282,8 @@ European and Chinese modified-Siemens candidates scored about 146 and
 before milling. The original silica-and-electricity proxy scored about
 112 kg CO₂-equivalent. The comparison does not include the downstream
 nanowire process. The production route and location therefore need
-review even if the powder milling electricity is small. The exact powder
-finishing inventory and paired replacement have not been verified.
+review even if the powder milling electricity is small. The approved
+factory-gate scenario is described below.
 `Li et al., Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
 `Jungbluth et al., silicon purification, sections 5.2–5.4 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=43>`_.
 
@@ -1384,12 +1384,32 @@ for the industrial grade. Combining that rate with the site's
 high-purity feed preparation and treating all known dust as PM₂.₅
 more than doubles the powder's particulate matter score in both
 European scenarios. This is a sensitivity to the size of the emitted
-dust. The central milling stage and its release profile remain open.
+dust. The actual lab supplier's milling emissions remain unknown.
 `Japanese patent JP7299579B2, ball-milling example and Table 1 <https://patents.google.com/patent/JP7299579B2/en>`_,
 `US EPA, 44 µm dry screening, section 11.7.2 <https://www.epa.gov/system/files/documents/2025-06/c11s07_2025_final.pdf#page=3>`_,
 `Thermo Fisher, powder grade 035662 <https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?countryCode=kr&erp_type=KR_E1_LCD&rootSku=035662&sku=035662.18>`_,
 `Labmateryal, WQMG-600 rated power <https://www.labmateryal.com/light-type-roller-ball-mill--wqmg-series--50-600-l--en-lm-rbm-wqmg>`_,
 `Kaihua assessment, classification, packing and feed-preparation Tables 2.3-4 and 2.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=47>`_.
+
+BrightPath now uses a medium-confidence helper for the exact 5 kg
+powder purchase in CLIC 3914. It uses native European fluidised-bed
+silicon for purification and 0.25 kWh/kg for dry crushing, milling
+and screening. The feed allowance is 1.016 kg per kg of powder,
+based on Kaihua's finer-grade line. The helper includes dust from a
+fabric-filtered horizontal ball mill and from analogous silicon
+handling and classification. It estimates the size split of stack
+dust from EPA measurements and conservatively treats the fugitive
+dust as PM₂.₅. These are engineering estimates for a representative
+powder plant. Supplier location, actual yield and offsize handling
+remain uncertain. The helper ends at the powder plant gate.
+
+The silica and electricity rows are corrected together. BrightPath
+restores the powder demand and leaves 75 MJ (20.833 kWh) on the
+separate nanowire synthesis electricity exchange. Both original
+rows must match for the correction to run. The surrounding acid,
+solvent and water purchases keep their reviewed quantities.
+`Li et al., Tables S9–S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`US EPA, fabric-filtered horizontal ball mill and classifier, Tables 7, 9 and 11 <https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/b11s1902.pdf#page=33>`_.
 
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
@@ -37349,8 +37369,8 @@ by about 8% for the screened production inputs.
 The audit and Premise replace the exact pair together with 1.2275 kg
 of analytical-grade silver nitrate. The separate 3.7 kg active nitric
 acid purchase stays unchanged. A missing, changed or duplicated proxy
-cannot trigger the paired replacement. The unrelated silicon powder
-supply remains open.
+cannot trigger the paired replacement. The silicon powder supply uses
+the separate review described above.
 `Changde design, Tables 3.1-4 to 3.1-6 and 3.4-7 to 3.4-11 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf>`_,
 `Jiyuan silver balance, Table 3-26 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=68>`_,
 `Jiyuan filter solids and metal recovery, Table 3-59 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=107>`_,

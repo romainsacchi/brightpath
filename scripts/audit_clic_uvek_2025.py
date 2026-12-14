@@ -94,6 +94,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-nanowire-high-purity-silicon-powder": "a85480ed439dbbf1e9677ae3e8df54089289a55574d8344dc269b5450842fea0",
     "clic-yanacocha-sodium-hydrosulfide-delivered": "07951f76f258d110eaf78cd413b9f66dffb557efe6c0c6b926196d3bd426dcc1",
     "clic-spent-carbon-copper-recovery-acid-moisture": "d68dfd824c26bedb604a236a13e8ff7328eb3277e644d4046ec70108ce545b4b",
     "clic-samarco-dry-flocculant-blend": "e9bbba1c1bde665f6aecfa6e70db161dbaaa63ef59165a38b9a9490a41eac9ae",
@@ -1393,18 +1394,18 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                         f"Invalid supplier combination for CLIC publication {row['id']}, exchange {position}."
                     )
                 if companion.get("subtract_subtotal") is not True:
-                    if (
-                        companion_position not in runtime_edits
-                        or runtime_edits[companion_position][0] is not None
-                        or runtime_edits[companion_position][2] != runtime_edits[position][2]
-                    ):
+                    edit = runtime_edits.get(companion_position)
+                    if edit is None or edit[2] != runtime_edits[position][2]:
                         raise ValueError(
-                            f"Invalid removed companion for CLIC publication {row['id']}, exchange {position}."
+                            f"Invalid edited companion for CLIC publication {row['id']}, exchange {position}."
                         )
                     positions.add(companion_position)
-                    # Keep the archived position for the census and remove the zero demand before migration.
-                    exchanges[companion_position] = {**exchanges[companion_position], "amount": 0}
-                    if not inactive_zero_demand(exchanges[companion_position]):
+                    if edit[0] is not None:
+                        exchanges[companion_position] = edit[0]
+                    else:
+                        # Keep the archived position for the census. The dry run removes fixed zeros.
+                        exchanges[companion_position] = {**exchanges[companion_position], "amount": 0}
+                    if edit[0] is None and not inactive_zero_demand(exchanges[companion_position]):
                         raise ValueError(
                             f"Invalid inactive companion for CLIC publication {row['id']}, exchange {position}."
                         )
