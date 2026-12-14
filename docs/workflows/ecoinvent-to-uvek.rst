@@ -29699,6 +29699,21 @@ site. The separate refractory and hazardous treatment questions stay open.
 `European non-ferrous metals reference, Table 4.18 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_,
 `European Investment Bank, Mozal waste-management audit, section 5.4.2 <https://aconsole-static.s3.amazonaws.com/media/public/cases/2014-07-31-from-eib-cm-mozal-sg-e-2010-16-follow-up-report.pdf#page=56>`_.
 
+The Other Asia anode-paste and ingot-casting inventories (4364 and
+4366) use the same correction. The survey reports both quantities
+at 11.47% coverage for anode paste and 14.29% for casting. Their
+non-hazardous remainders are 1.209 g and 2.158 g per kg of product.
+Press Metal's 2019 report documents municipal landfill for
+non-hazardous waste, with dross recovery and scheduled waste
+handling separate. BrightPath uses the existing Swiss landfill
+as a medium-confidence proxy for the two remainders. The actual
+composition, receiving facilities and haul are unspecified. The
+hazardous subtotals and separately reported refractory exchanges
+still need their own treatment decisions.
+`IAI Other Asia product sheet, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC Other Asia, sheet PR8_Al_OAS rows 47–48 and 115–116 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Press Metal 2019 sustainability report, waste management <https://www.insage.com.my/Upload/Docs/PMETAL/PMetal%20-%20AR%202019.pdf#page=64>`_.
+
 Eight RAWCLIC electrolysis inventories buy fresh cathode carbon. The
 recorded amounts match the IAI cathode carbon row, not the mass of
 a complete pot lining. Both the source market and the native UVEK

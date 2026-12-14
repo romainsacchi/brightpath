@@ -4594,7 +4594,7 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
     assert not prepare_clic_foregrounds([owner], source)
 
 
-@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343, 4346, 4359, 4361))
+@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343, 4346, 4359, 4361, 4364, 4366))
 def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_id):
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
