@@ -32714,6 +32714,17 @@ is tied to the archived 0.4 kg cake exchange.
 `Wickerts et al., corrected Table S38 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_,
 `Schwich et al., Figure 7b and Tables 7 and 10 <https://doi.org/10.3390/met10111513>`_.
 
+In a follow-up experiment on lithium–sulfur cells, Schwich et al.
+used water and CO₂ for leaching and washed the first filter cake.
+They identified lithium aluminate as the main form of retained lithium
+in one trial and lithium fluoride in another. They propose further
+processing of the cake before battery reuse. The experiments establish
+neither the composition of the archived alkaline-leach cake nor its
+disposal route. The seven municipal-waste supplier identities in the
+coverage list all arise from this one archived exchange. Resolve it
+once on the confirmed treatment basis, then check each migrated branch.
+`Schwich et al., follow-up study, sections 3.4 and 4 <https://doi.org/10.3390/met12071108>`_.
+
 The lithium-nitrate inventory still needs a wastewater treatment supplier.
 Deng et al. describe pH adjustment followed by evaporation. Their
 inventory table lists carbon dioxide as the only release. The CLIC
