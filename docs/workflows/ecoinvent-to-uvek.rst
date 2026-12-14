@@ -14718,9 +14718,13 @@ implies 40–46 mg/L of chemical oxygen demand, 0.159–0.182 mg/L
 of nickel and 0.151–0.173 mg/L of copper. Jinchuan's April 2023
 heavy-metal treatment outlet sample reported 33, 0.12 and 0.04 mg/L,
 respectively. This is an internal treatment outlet for a later
-plant configuration. The study does not establish whether its
-recorded releases already include treatment or correspond to the
-same water that it sends for treatment.
+plant configuration. Bai et al. attribute direct refining emissions
+to heavy-metal wastewater treatment in both routes. The archive
+keeps those emissions separate from the treatment purchase.
+A helper should account for treatment operations without adding
+another copy of the reported discharge. The study gives no
+stream-level link between the recorded releases and the volume
+assigned to the background treatment service.
 
 The UVEK black-chrome treatment adds 0.182 mg/L of nickel and
 0.127 mg/L of copper as releases to surface water. Adding it to
@@ -14728,13 +14732,27 @@ these CLIC inventories would raise their recorded refining
 nickel loads by about 100–114% and copper loads by 73–84%.
 The generic class 2 service adds about 30 mg/L of chemical oxygen
 demand to the same receiving compartment. These are additional
-inventory flows, not estimates of actual river concentrations.
-A matching treatment helper needs its own operating inputs and
-sludge handling per cubic metre, with evidence on which releases
-are already counted. The two refining links stay open.
-`Bai et al., refining inventory in Table 1 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+inventory flows in the model. The two refining links stay open.
+`Bai et al., refining inventory in Table 1 and treatment releases in section 3.3 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
 `Jinchuan treatment outlet sample, Table 2.2-8 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=77>`_,
 `Published CLIC archive, publications 6922 and 6923 <https://zenodo.org/records/24278693>`_.
+
+The plant assessment and Jinchuan's dosing-system documentation
+identify two stages of settling with air flotation between them.
+The station uses polyaluminium chloride, polyferric sulfate,
+polyacrylamide, sodium hydroxide and sodium sulfide. It sends the
+treated water for reuse. The proposed refinery upgrade sends
+1,599 m³ per day of wastewater to the station. Table 9.2-2 gives
+0.67 mg/L of nickel and 0.007 mg/L of copper for that stream, or
+about 1.07 kg of nickel and 11 g of copper per day. The same table
+lists the station's acceptance limits of 150 and 54.14 mg/L.
+Using those limits as incoming concentrations would overstate
+the loads by factors of about 224 and 7,700. The proposal is also
+later than the Bai inventory. It identifies the operations a helper
+would need. The doses, power and amount of sludge per cubic metre
+for the archived purchases still need evidence.
+`Jinchuan refinery assessment, Figure 9.2-5 and Table 9.2-2 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_,
+`Jinchuan station dosing system, CN205204889U <https://patents.google.com/patent/CN205204889U/en>`_.
 
 China's nickel and cobalt smelting handbook gives separate industrial
 wastewater generation benchmarks for flotation and electrolysis
