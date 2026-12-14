@@ -8736,7 +8736,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The archived row specifies chlorine recovered from titanium sponge production. The Zunyi assessment says surplus is stored and returned to the same plant after maintenance. It does not document a supplier that sells this co-product. The pigment studies also describe chlorine from virgin production and hydrochloric-acid recovery, which have different upstream boundaries. Keep the 0.229 kg recorded demand and confirm the intended external supply before assigning a UVEK supplier.",
+      "basis": "The archived row specifies chlorine recovered from titanium sponge production. The Zunyi assessment describes routine reuse within the plant and separately identifies Jingzhou Jinyou Chemical as a buyer in case of surplus. Its 56,000 tonnes per year is total design output, with the quantity sold and any onward supply to pigment plants unspecified. Chaoyang Jinda reports assigning 1.58 to 4.89 percent of joint electrolysis costs to chlorine in 2023 to 2025. This gives an allocation sensitivity for the recovery stage and does not quantify Zunyi's conditioning, releases or delivery. Keep the recorded 0.229 kg and leave this link open pending a complete recovery supplier for the pigment inventory.",
       "links": [
         {
           "consumer_id": 4970,
@@ -8764,6 +8764,8 @@
         "https://zenodo.org/records/24278693 (CLIC 4970, publication 7171, exchange index 21)",
         "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR2_TiO2_CN_ChlorideRoute, row 30)",
         "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=93 (Zunyi engineering assessment, magnesium electrolysis and chlorine reuse)",
+        "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=87 (Zunyi Table 4.1-10, surplus chlorine buyer and total design output)",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12398315&stockid=920071 (Chaoyang Jinda 2025 updated second-round reply, Question 3, annual cost split)",
         "https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=21 (Lubei feasibility report, sources of chlorine)"
       ]
     },

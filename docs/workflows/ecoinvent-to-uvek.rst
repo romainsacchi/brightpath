@@ -22340,11 +22340,12 @@ The Liao comparison reports 0.25 kg of liquid chlorine per
 kilogram of pigment. Separately, the Lubei plant design distinguishes
 purchased liquid chlorine from nearby chlor-alkali plants and on-site
 chlorine recovered from hydrochloric acid. The Zunyi sponge assessment
-describes a closed loop. Its permit states that the plant liquefies
-temporary surplus during equipment maintenance and returns it to its own
-chlorination unit when production resumes. The permit therefore provides
-no evidence of external supply. BrightPath flags the exact 0.229 kg
-exchange in record 4970 for confirmation of the intended supplier.
+describes routine reuse within the plant, including temporary storage
+during maintenance. Table 4.1-10 also identifies Jingzhou Jinyou
+Chemical as a buyer when there is surplus. The 56,000 tonnes per year
+in that table is total design output. The assessment gives no annual
+sales amount or evidence of onward supply to a pigment plant. The
+exact 0.229 kg exchange in record 4970 remains open.
 
 In an energy-only screen at the archived dose, the Zunyi electrolysis
 design contributes about 0.53 kg CO₂-equivalent per kilogram of
@@ -22354,17 +22355,25 @@ hydrochloric-acid case gives about 0.51 for electricity and steam.
 Neither screen includes feedstock, conditioning or waste treatment.
 Using UVEK virgin European membrane-cell chlorine gas would
 contribute about 0.12 before liquefaction and delivery, compared with
-0.22 for the exact archived market on the 3.12 hub. These are different
-production and allocation models, not alternative fits to a single
-measured supply. Preserve the recorded mass and keep the mapping
-blocked. To represent the named recovery route, a helper still needs
-the recovered-salt source, a justified split of recovery burdens,
-and evidence for conditioning, releases and delivery.
+0.22 for the exact archived market on the 3.12 hub. The differences
+reflect the production routes and how each model allocates their burdens.
+
+Chaoyang Jinda's operating accounts allocate 1.58–4.89% of the joint
+electrolysis cost to recovered chlorine in 2023–2025. Applying those
+shares to Zunyi's design figures gives 0.069–0.214 kWh of shared
+electricity per kilogram of chlorine. At the archived dose, the native
+Chinese grid gives about 0.011–0.035 kg CO₂ equivalent per kilogram of
+pigment from that electricity alone. The calculation combines separate
+plants as a sensitivity and excludes recovered-salt burdens,
+conditioning, treatment and delivery. It shows why a mass split
+cannot stand in for a documented allocation. A helper still needs
+an allocation and inventory covering the recoverable product sold.
 `RAWCLIC titanium workbook, PR2 row 30 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Ecoinvent recovery reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/24967/documentation>`_,
 `Liao et al., supporting Table S5 <https://doi.org/10.1007/s11367-012-0429-4>`_,
 `Lubei feasibility report, Tables 1-1, 1-2 and 9-2 and section 6.1 <https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=21>`_,
-`Zunyi engineering assessment, section 3.2 and permit appendix <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=93>`_.
+`Zunyi engineering assessment, Table 4.1-10 and Appendix 16 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=87>`_,
+`Chaoyang Jinda 2025 updated second-round reply, Question 3, annual cost split <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12398315&stockid=920071>`_.
 
 The sulfate-route record (4967) sends 3.27 kg of titanium residue
 per kilogram of pigment to residual landfill. UVEK 2025 has a
