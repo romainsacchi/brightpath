@@ -30117,6 +30117,22 @@ different study and is outside this approval.
 `Ma et al., supplementary Figure S1 and Tables S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 42, 85 and 93 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
+The Korean steel inventory (4606) sends 30.4 g per kg of steel to
+the same rest-of-world refinery-sludge market. Its workbook gives
+no sludge composition or receiving operation. POSCO's 2017 report
+accounts for about 93 g of combined dust and sludge per kg of steel.
+On that combined basis, about 63.5% went to internal use, 26.1% to
+external use, 9.3% to landfill and 1.2% to incineration. Those shares
+pool different residues and describe one producer. POSCO also
+distinguishes water-treatment sludge dewatering from reuse of
+material with high iron content. The Korean exchange needs a
+confirmed residue type and a receiving operation before it can use
+a steelmaking-sludge handoff or any UVEK treatment. Preserve its
+recorded mass.
+`RAWCLIC iron workbook, PR9_CrudeSteel_KR row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`POSCO 2017 report, byproduct recycling <https://www.posco.co.kr/homepage/docs/eng6/jsp/dn/irinfo/posco_report_2017.pdf#page=74>`_,
+`POSCO 2024 report, wastewater treatment and sludge handling <https://sustainability.posco.com/assets/file/POSCO_Sustainability_Report_2024_eng.pdf#page=38>`_.
+
 Two regional examples narrow the treatment choices for the remaining
 Shandong sludges. Rizhao Steel reports changing how it handled
 zinc-bearing dusts and sludges as their composition changed from
