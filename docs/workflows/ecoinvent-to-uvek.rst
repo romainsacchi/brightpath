@@ -8371,6 +8371,18 @@ helper would overstate the process boundary.
 `Demirel et al., Table 5 and external steam supply <https://dergipark.org.tr/en/download/article-file/5456196#page=13>`_,
 `Singapore National Environment Agency, saturated steam properties, Table 1.4 <https://www.nea.gov.sg/docs/default-source/our-services/energy-efficiency/industrial-sector/scem/scas.pdf#page=20>`_.
 
+Primary mill data for a Turkish cotton and cellulose-carbamate knit
+give a cross-check on the broader processing boundary. On 120 kg of
+finished fabric, the measured block uses 0.388 kWh of power,
+25.2 MJ of heat, 4.4 MJ of separately listed gas fuel and 12.5 litres
+of water per kilogram. It includes bleaching, drying, shaving,
+stentering and shrink control. The 10 kg of fibre waste is also
+reported for the whole block. The supplement identifies a silicone
+proxy for the dry finish inside a mixed chemical total. It does
+not give the silicone quantity or the dryer-only heat. The combined
+block cannot be assigned to either of the coat's two exchanges.
+`Hammar et al., section 2.3.5 and supplementary Tables S7 and S9 <https://doi.org/10.1007/s11367-024-02346-2>`_.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram
