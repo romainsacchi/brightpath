@@ -29949,8 +29949,7 @@ Cantung dose, that is 7.1–9.6 g CO₂-equivalent per kilogram of
 concentrate. In the same screen, the largest difference across
 assumptions is about 6% of the contribution of the recorded electricity
 purchase, for acidification. These are checks on one part of the
-inventory. The corresponding Colombian gold purchase still needs a
-representative supply and grade. The three other Cantung reagent holds
+inventory. The three other Cantung reagent holds
 continue to apply to both activity codes.
 `Prospec KAX 51 pellet and drum specification <https://assets-global.website-files.com/63189b7b1e977045f46bca92/637675bb4e4d0ad3df9a65c2_KAX%2051_en%20TDS%202021.pdf>`_,
 `Canada National Pollutant Release Inventory, Prospec 2014 <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=en&npriId=1990&reportYear=2014>`_,
@@ -29962,6 +29961,34 @@ continue to apply to both activity codes.
 `Prospec pellet specification <https://assets-global.website-files.com/63189b7b1e977045f46bca92/637675bb6cfab65664c85f56_KAX%2055_en%20TDS%202021.pdf#page=1>`_,
 `Canada National Pollutant Release Inventory, Prospec 2024 <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=en&npriId=1990&reportYear=2024>`_,
 `Indunor production and cogeneration <https://www.silvateam.com/en/who-we-are/glance/indunor.html>`_.
+
+The Colombian open-pit gold inventory (4535) also uses commercial
+potassium amyl xanthate. The thesis lists 529 tonnes of collector and
+437 tonnes of frother in its flotation chapter. The two figures have the
+same ratio as the archived 27.37 kg of collector and 22.61 kg of frother
+per kilogram of gold. The reported gold output and rounded workbook
+allocation give doses within about 0.1% of both archived amounts. The
+separate emergy table gives 437 tonnes for both rows. BrightPath keeps
+the archived quantity.
+
+The exact collector exchange uses a medium-confidence helper for
+90% active pellets delivered from China. A Colombian supplier describes
+that grade and its packaging, and later customs records show imports
+of the named collector from China. The historical supplier, assay,
+isomer and freight route remain uncertain. The Hengbang plant makes
+potassium isoamyl xanthate. Its separate sodium-grade expansion
+provides comparable estimates for finishing energy, freshwater,
+adsorbent and treated exhaust. The helper combines those operating
+estimates with a potassium salt material balance. It uses Chinese
+coal cogeneration as a proxy for steam supplied by recovered smelter
+heat in the plant report. It preserves the report's internal water
+and solvent recycling. Changing the isomer, yield, heat, freight
+and release assumptions gives about 86–115 kg CO₂-equivalent per
+kilogram of gold for this purchase. The other gold inventory
+exchanges retain their own reviews.
+`Cano-Londoño thesis, flotation inventory <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=62>`_,
+`Colombian commercial pellet specification <https://colombia.pochteca.net/wp-content/uploads/2021/09/ht-pax.pdf>`_,
+`Yantai Hengbang assessment, existing grades and expansion utilities <https://hbj.yantai.gov.cn/cms_files/jcms1/web168/site/attach/0/5089a927b6d74166ad4f06fad304f344.pdf>`_.
 
 The cited spruce-bark study reports per kilogram of tannin equivalents,
 not per kilogram of commercial extract. Its single-step dry-extract

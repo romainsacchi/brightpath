@@ -18278,41 +18278,6 @@
     },
     {
       "archived_identity": [
-        "market for sodium ethyl xanthate",
-        "sodium ethyl xanthate",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Cano-Londoño's thesis identifies the flotation collector as potassium amyl xanthate (PAX), distinct from the frother. The annual quantities for that collector differ between the thesis tables. Confirm the isomer, delivered product grade and mass basis. The exact UVEK isoamyl alcohol inventory provides one possible precursor for a verified branched product. It does not account for finished PAX production.",
-      "evidence": [
-        "https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189 (Cano-Londoño, Table 3-5)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, rows 18)",
-        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1, flotation)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4535,
-          "consumer_publication": 6736,
-          "exchange_index": 9,
-          "runtime_code_aliases": ["clic-46fdb4c1893e4f2ca38dcadd33f591e5"],
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0211",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CO",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 27.3672705680893
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",
