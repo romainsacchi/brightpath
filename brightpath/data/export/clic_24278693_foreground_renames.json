@@ -13376,10 +13376,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -26531.79190751445,
-      "basis": "The RAWCLIC worksheet explicitly adds a co-produced sulfuric acid substitution credit. Chen et al. Table 1 does not identify that output, a displaced producer or the credit quantity. At the worksheet normalization this row implies 45.9 kg of acid per tonne of ore, but that arithmetic does not verify the output. Reconcile the acid yield, displaced supplier and reference basis of 1.73 grams of gold per tonne of ore before applying a credit.",
+      "basis": "The RAWCLIC worksheet explicitly adds a co-produced sulfuric acid substitution credit. The 2016 inventory in Chen et al. (2021), Table 1, does not identify that output or a displaced producer. The workbook implies 45.9 kg of acid per tonne of ore at 1.73 grams of gold per tonne. A separate Qinghai inventory in Chen et al. (2018) reports 23.46 tonnes of 98% acid for sale and 261.93 tonnes of ore per kilogram of gold. This gives 87.8 kg of pure acid per tonne of ore at 3.82 grams of gold per tonne. Saleable acid is documented for a Qinghai operation, but which acid production the sale replaces and the workbook's yield and concentration remain unverified.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, row 24)",
         "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.4, ore throughput and gold yield)",
+        "https://doi.org/10.1016/j.jclepro.2018.01.114 (Table 1 and Figure 1, separate Qinghai inventory with ore input and saleable acid output)",
         "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
       ],
       "links": [

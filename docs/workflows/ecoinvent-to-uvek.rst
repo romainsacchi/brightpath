@@ -28665,6 +28665,16 @@ assign those steps to the two CLIC exchanges.
 `Yintai acquisition filing, Dachaidan process diagram and 2016 production table <https://qccdata.qichacha.com/Disclosure/bd0cc8b449455811e524c04105886b68.pdf#page=150>`_,
 `Chen et al., 2016 inventory and gold balance, Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`__.
 
+An earlier Qinghai gold study reports 23.46 tonnes of 98% sulfuric acid
+for sale and 261.93 tonnes of ore per kilogram of refined gold. This
+works out to 87.8 kg of pure acid per tonne of ore, with a gold yield of
+3.82 g per tonne. The CLIC worksheet implies 45.9 kg of acid per tonne
+of ore and uses a gold yield of 1.73 g per tonne. The earlier study
+supports the sale of acid from this kind of operation. The archived
+acid quantity, concentration and production displaced by the sale
+still need confirmation for the specific inventory.
+`Chen et al. (2018), Table 1 and Figure 1 <https://doi.org/10.1016/j.jclepro.2018.01.114>`__.
+
 The same Qinghai gold inventory (4521) buys copper sulfate. The study
 reports 0.26 kg per tonne of ore and 1.73 g of refined gold from that ore,
 which reproduces the archived 150.289 kg per kilogram of gold. A separate
