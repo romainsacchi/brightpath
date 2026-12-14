@@ -43114,6 +43114,20 @@ precursor in a future helper once those conversion inputs are
 supported. It cannot supply the final amine on its own.
 `Maiqi prospectus, pilot project 2, printed pp. 142–143 <https://qccdata.qichacha.com/ReportData/PDF/531aafa44f91c0e6ac29574f58ae7e53.pdf#page=142>`_.
 
+Gao et al. give a separate check on the precursor charge for two
+continuous reactor trials. The mean conversion and product yield in
+Table S4 are 89.81% and 87.25%. On the archived 0.61 kg amine basis,
+these figures imply 0.814 kg of precursor passing through the reactor
+and 0.731 kg of fresh precursor if all unconverted material is
+recovered and no by-products are recovered. The adjacent trial gives
+0.835 and 0.759 kg on the same bases. Neither run quantifies the
+losses when isolating the amine or shows that industrial hydrogen
+recovery and catalyst lifetime match the trial. The pilot and bench
+results give a basis for screening precursor demand. Using zero
+purification energy or treating the circulating precursor as fresh
+would still leave an incomplete estimate at the factory gate.
+`Gao et al., supporting Tables S3 and S4 <https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5>`__.
+
 The same ionic liquid inventory buys 0.92 kg of bromopropane. A
 published synthesis of this type uses 99% 1-bromopropane. The Ningxia
 Haitai plant assessment specifies the same isomer at 99.5% purity

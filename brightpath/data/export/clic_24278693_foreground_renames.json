@@ -11293,7 +11293,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The BAT4EVER workbook uses this exchange as a proxy for N-methylpyrrolidine, a reactant consumed with bromopropane. The existing N-methyl-2-pyrrolidone solvent approval cannot supply that reactant. A published hydrogenation route establishes the precursor and reaction balance, but a cradle-to-gate helper still needs evidence for hydrogen supply, separation utilities, catalyst make-up and residue treatment. Preserve the archived 0.61 kilograms and keep this exchange blocked.",
+      "basis": "The BAT4EVER workbook uses this exchange as a proxy for N-methylpyrrolidine, a reactant consumed with bromopropane. The existing N-methyl-2-pyrrolidone solvent approval cannot supply that reactant. Published flow reactor data distinguish conversion from product yield. At the Table S4 averages, the archived 0.61 kilograms of amine corresponds to about 0.814 kilograms of precursor through the reactor and at least 0.731 kilograms fresh under complete recovery of unconverted precursor and no recovery of by-products. These are reactor scenarios, not isolated product inventories. The helper still needs evidence for net hydrogen, separation utilities, catalyst make-up and residue treatment. Preserve the archived product quantity and keep this exchange blocked.",
       "links": [
         {
           "consumer_id": 3925,
@@ -11319,7 +11319,8 @@
       "evidence": [
         "https://zenodo.org/records/24278693 (record 3925, publication 6126, exchange 3)",
         "https://zenodo.org/records/12724733 (BAT4EVER workbook, 6.Electrolyte rows 19 and 20)",
-        "https://patents.google.com/patent/DE2813162B2/en (Example 1, feed, conversion and fractional distillation)"
+        "https://patents.google.com/patent/DE2813162B2/en (Example 1, feed, conversion and fractional distillation)",
+        "https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5 (Gao et al., Tables S3 and S4, separate product yields and precursor conversion)"
       ]
     },
     {
