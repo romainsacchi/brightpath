@@ -25196,6 +25196,21 @@ historical salt identity are supported.
 `Nedmag, 32% liquid and 47% flake grades <https://www.nedmag.com/products/magnesium-chloride>`_,
 `Nedmag extraction plan, sections 3.6–3.7 and Appendix 3 <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=27>`_.
 
+The same extraction plan distinguishes two kinds of brine at the well
+after dilution. Bischofite brine contains 30–32% magnesium chloride and
+less than 0.7% sodium chloride. Carnallite brine contains 22–26%
+magnesium chloride and 1–4% sodium chloride. If the recorded 191.56 mg
+per kilogram of concentrate is wet solution, those two grades would
+give 57–61 mg and 42–50 mg of magnesium chloride, respectively.
+The higher-grade brine can already reach the nominal 32% commercial
+concentration. A helper needs evidence of the actual finishing steps
+before assigning evaporation or drying. A Swedish distributor documents
+bulk magnesium chloride arriving by ship at Piteå in 2021. That confirms
+a regional supply route, while leaving the 2015 Aitik supplier, grade
+and transport route open.
+`Nedmag extraction plan, Appendix 3, typical brine composition <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=65>`__,
+`Wibax, Piteå magnesium chloride delivery in 2021 <https://www.wibax.com/nyheter/dammbindning-for-battre-miljo/>`__.
+
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. It records oily water,
 filters and contaminated soil separately. Boliden reports sending

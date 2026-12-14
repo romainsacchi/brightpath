@@ -20866,7 +20866,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0001915588862582423,
-      "basis": "The original Aitik inventory lists salt solution separately from solid road salt and gives no NaCl concentration, salt composition or active-mass convention. Aitik haul-road operations confirm that operators mixed brine into sprinkler water for dust control. The Geological Survey of Sweden identifies calcium chloride and magnesium chloride as the usual salts for this function. Boliden names magnesium chloride at planned neighbouring Liikavaara, without identifying the historical Aitik purchase. UVEK has calcium chloride and sodium chloride brine but no exact magnesium chloride supply. The archived ecoinvent market and native sodium chloride reference both measure contained NaCl. Verify the salt type, concentration and whether the recorded amount is wet solution or active salt.",
+      "basis": "The original Aitik inventory lists salt solution separately from solid road salt and gives no NaCl concentration, salt composition or active-mass convention. Aitik haul-road operations confirm that operators mixed brine into sprinkler water for dust control. The Geological Survey of Sweden identifies calcium chloride and magnesium chloride as the usual salts for this function. Boliden names magnesium chloride at planned neighbouring Liikavaara, without identifying the historical Aitik purchase. UVEK has calcium chloride and sodium chloride brine but no exact magnesium chloride supply. The archived ecoinvent market and native sodium chloride reference both measure contained NaCl. The Veendam extraction plan distinguishes 30–32% magnesium chloride bischofite brine from 22–26% carnallite brine. Only the former reaches the commercial dust-control concentration at the well after dilution. A 2021 bulk shipment to Piteå documents regional availability, not the 2015 purchase. Verify the salt type, concentration and whether the recorded amount is wet solution or active salt.",
       "links": [
         {
           "consumer_id": 4504,
@@ -20893,6 +20893,8 @@
         "https://www.sgu.se/anvandarstod-for-geologiska-fragor/bedomningsgrunder-for-grundvatten/grundvattnets-kvalitet--oorganiska-amnen/klorid/ (Geological Survey of Sweden, dust suppression and deicing salts)",
         "https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17 (Boliden dust assessment, section 5.2, Liikavaara planned controls)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro)",
+        "https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=65 (Appendix 3, brine composition after dilution)",
+        "https://www.wibax.com/nyheter/dammbindning-for-battre-miljo/ (2021 magnesium chloride delivery to Piteå)",
         "https://zenodo.org/records/24278693 (CLIC 4504, publication 6705)"
       ]
     },
