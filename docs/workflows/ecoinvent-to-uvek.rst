@@ -22974,6 +22974,15 @@ that route. BrightPath flags this exact exchange until its material
 and the intended treatment demand or substitution credit are
 confirmed. The archived amount, silver purchase and separate
 aluminium waste are unchanged.
+
+The exact ecoinvent 3.10 and 3.12 markets for that stockpiling service
+use tank infrastructure in both regions. The US branch also buys raw
+primary copper anode slime. The burden-free UVEK electronics stock
+approved for module assembly would drop both contributions. The native
+copper-refinery coproduct would credit primary slime for the full
+quantity and omit the storage. Confirm what the contact process sends
+out and how the author meant to account for it before using either
+candidate.
 `Roffeis et al., section 2.2.1 and Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8>`_,
 `Heraeus, production pastes accepted for precious metal refining <https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7>`_.
 

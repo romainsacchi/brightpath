@@ -9959,12 +9959,13 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -5.7279827870239765e-06,
-      "basis": "Contact formation prints silver paste and has a separate 5.728 mg negative exchange against a market for stocked copper anode slime. Its mass is about 5% of the combined silver, tin and organic paste inputs. The paper lists mixed metal waste at the module level, so that ratio does not establish the material, silver content or receiving operation for this exchange. A native silver producer would make the negative exchange an avoided supply, while a waste service would model treatment. Confirm the original material and whether this is a treatment demand or a substitution credit before mapping it.",
+      "basis": "Contact formation prints silver paste and has a separate 5.728 mg negative exchange against a global stockpiling service for primary copper anode slime. The exact 3.10 and 3.12 markets include tank infrastructure in both branches and purchase primary copper anode slime in the US branch. Reusing the burden-free UVEK electronics stock from module assembly would drop both contributions. Using the UVEK primary slime producer would instead credit a full kilogram of primary slime per kilogram exchanged and omit storage. The negative exchange is about 5% of the combined paste inputs, but the paper lists mixed metal waste only at the module level. Confirm the material and whether the row represents a scrap handoff, a treatment demand or a substitution credit. Preserve the archived amount and sign.",
       "evidence": [
         "https://zenodo.org/records/24278693 (CLIC 347, contact formation, exchange 17 and separate paste inputs)",
         "https://clic.psi.ch/datasets/perovskite-cell-contact-formation/versions/1.0.0/ (B10 archived flow and negative sign)",
         "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8 (Roffeis et al., Table 2 and section 2.2.1, paste and aggregate waste)",
-        "https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7 (commercial recycling accepts precious-metal-bearing production pastes)"
+        "https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7 (commercial recycling accepts precious-metal-bearing production pastes)",
+        "Read-only check of the exact ecoinvent 3.10 and 3.12 cut-off global stockpiling markets, their regional providers and the two native UVEK candidates"
       ],
       "links": [
         {
