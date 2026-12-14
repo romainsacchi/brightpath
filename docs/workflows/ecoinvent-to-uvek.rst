@@ -30174,6 +30174,21 @@ that excludes spent pot lining retain their own treatment decisions.
 `Dunkerque 2020 waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_ and
 `Dunkerque 2023 sustainability report, p. 46 <https://www.aluminiumdunkerque.fr/wp-content/uploads/2024/10/RDD_AD23_V2-1.pdf#page=24>`_.
 
+The separate European carbon-rich exchange sends 2.596 g per kg of
+liquid aluminium for external recovery. Dunkerque's 2020 register
+records 1,032 tonnes sent to Vossenberg and another 163 tonnes sent to
+Audice for energy recovery. It records disposal on separate lines.
+The medium-confidence helper uses the Dunkerque-to-Vossenberg route
+as a European example. It assumes 330 km of bulk road freight and
+4 Wh/kg of Dutch grid electricity for handling and mechanical
+preparation. The Vossenberg permit covers screening of hazardous
+waste for secondary fuel. The helper ends with prepared feed at
+the processor. The final user, combustion emissions and recovered
+energy are unknown. No substitution credit is applied.
+`Dunkerque waste register, p. 55 <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_ and
+`Vossenberg environmental permit, section 2.1 <https://odzuidlimburg.nl/actuele-besluiten-/vergunningen/gemeente%2Bkerkrade%2Bvergunningen/handlerdownloadfiles.ashx?idnv=1449329#page=5>`_.
+
+
 The North American electrolysis inventory (4342) sends 3.853 g
 of refractory lining and 3.534 g of carbon-rich lining for external
 recycling per kilogram of liquid aluminium. The medium-confidence

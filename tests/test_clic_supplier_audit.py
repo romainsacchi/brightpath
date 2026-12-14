@@ -2927,35 +2927,24 @@ def test_calcium_roasting_exhaust_is_not_a_refinery_flare_demand():
     assert not reviewed_clic_exchange_blockers([{**dataset, "code": "other-source"}], source)
 
 
-def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
-    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
-
+def test_european_carbon_lining_uses_the_scoped_energy_recovery_helper():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    groups = [
-        row
+    assert not any(
+        "fraction of spent pot lining for external recycling" in row["basis"]
         for row in proof["open_supplier_intent_reviews"]
-        if "fraction of spent pot lining for external recycling" in row["basis"]
-    ]
-    (review,) = groups
-    assert "carbon fraction" in review["basis"]
-    (link,) = review["links"]
-    assert (link["consumer_id"], link["exchange_index"]) == (4347, 9)
-    owner = link["runtime_owner"]
-    exchange = {
-        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
-        "type": "technosphere",
-        "database": link["archived_database"],
-        "amount": link["archived_amount"],
-    }
-    ds = {
-        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
-        "code": owner["code"],
-        "exchanges": [exchange, {**exchange, "amount": -0.02}],
-    }
-    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
-    assert {i.path for i in reviewed_clic_exchange_blockers([ds], source)} == {
-        "datasets[0].exchanges[0]",
-    }
+    )
+    resource = audit.load_uvek_technosphere_resource()
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-67f8423a34757c5d"]
+    recipe_id = "clic-europe-carbon-pot-lining-energy-recovery"
+    (alternative,) = [row for row in decision["recipe_alternative"] if row["recipe_id"] == recipe_id]
+    (owner,) = alternative["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    supplier = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    exchange = {**supplier, **alternative["exchange_match"], "type": "technosphere"}
+    assert decision["confidence"] == "medium"
+    assert exchange["amount"] == -0.002596381998207859
+    assert resource["recipes"][recipe_id]["location"] == "NL"
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
 
 
 def test_tomago_recycling_keeps_the_two_waste_masses_separate_from_landfill():
@@ -5237,10 +5226,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4347,
             6548,
-            [6, 9, 14, 15, 16, 17],
+            [6, 14, 15, 16, 17],
             [
                 "cathode carbon",
-                "carbon fraction",
                 "waste alumina from electrolysis",
                 "carbon or mix in row 91",
                 "scrubber sludge",

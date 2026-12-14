@@ -14071,53 +14071,6 @@
     },
     {
       "archived_identity": [
-        "market for spent pot liner from Al electrolysis, carbon fraction",
-        "spent pot liner from Al electrolysis, carbon fraction",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The IAI survey lists this exact carbon fraction of spent pot lining for external recycling in the electrolysis inventory. The archived landfill link does not represent external recycling. The survey reports total spent lining sent to landfill separately. Leave the archive quantity and the separate landfill demand unchanged. Confirm the recycling handoff and any pretreatment before selecting a recycling supply; do not substitute landfill, omit the stream, or assume an avoided product credit.",
-      "evidence": [
-        "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf (sections 1.2, 7 and 8 distinguish separated fractions, recycling and landfill)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 105, CLIC publication 6532)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 105, CLIC publication 6538)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 85, CLIC publication 6543)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 92, CLIC publication 6548)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 66, CLIC publication 6553)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 45, CLIC publication 6557)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Other Asia product sheet, electrolysis row 77)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 75, CLIC publication 6566)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4347,
-          "consumer_publication": 6548,
-          "exchange_index": 9,
-          "runtime_code_aliases": ["clic-134b4d737fbd4f5e82e2c61c0e8ae4cf"],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.002596381998207859,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0023",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for cathode, for aluminium electrolysis",
         "cathode, for aluminium electrolysis",
         "GLO",
