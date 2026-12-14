@@ -32980,6 +32980,25 @@ European freight. Its subtotal excludes other reagents, cell materials,
 leachate treatment and waste-specific releases. The two exchanges stay
 blocked and keep their archived masses.
 
+The later Guanzhong assessment gives a second surface-landfill model
+for mixed industrial hazardous waste in Shandong. Its first-phase
+design uses 250 kg of cement, 41 kWh of electricity and 7.8 kg of diesel
+per tonne received at rated capacity. The expansion treats an estimated
+0.15–0.17 m³ of leachate per tonne received, compared with about 0.78 m³
+per tonne in Hong et al., assuming a density close to water. It treats
+and reuses the water, with part sent to a neighboring industrial plant.
+That transfer is distinct from a release to a river. The first-phase
+report also records evaporated salt and sludge for disposal.
+
+Using the same UVEK suppliers for cement, electricity, fresh water and
+diesel in both models gives 0.25 kg CO₂-equivalent per kilogram of waste
+for Guanzhong and 0.44 kg for Hong et al. These subtotals exclude freight,
+other reagents, the landfill cell, waste-specific releases and residual
+disposal. The two models support the same general treatment pathway.
+They give different stabilisation and leachate requirements and leave
+the archived waste class and actual receiver open.
+`Guanzhong assessment, Tables 3.2-3, 3.2-14, 4.4-1 and 4.5-1 <https://download.s21i.faiusr.com/25185595/0/0/ABUIABA9GAAgpp--jQYosKKTuQE.pdf#page=92>`_.
+
 Screening the archived quantities with native UVEK treatment models
 shows why the route matters. The generic hazardous-waste incineration
 score for freshwater ecotoxicity is about 84 times the salt-mine
