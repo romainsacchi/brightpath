@@ -36850,8 +36850,11 @@ published scenario, with chemistry-specific recovery still unverified.
 The six Rönnskär allocations use the same archived waste-market label
 for a different stream. The original smelter inventory lists mixed
 discarded batteries, including lead batteries, under waste outputs. The
-workbook gives no sorting proportions or receiving facility. Those
-links need evidence for the mixed battery treatment. The native mixed
+workbook found no GaBi supplier and selected a lithium-ion market in
+ecoinvent. The site permit records sorting for external treatment and
+excludes ordinary batteries from the deep-disposal condition for stored
+process waste. The Swedish emissions register reports waste transfers
+in aggregate. The mix and destination remain unknown. The native mixed
 service covers lithium-ion and nickel-metal hydride batteries. In
 Statistics Sweden's reported 2015 collection data, lead batteries
 account for about 91% of all reported tonnes and 10% of reported
@@ -36865,7 +36868,9 @@ recorded masses.
 `Sanjuan-Delmás et al., supplementary sheet SM-B, row 35 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `RAWCLIC metal workbooks, Rönnskär route row 106 <https://zenodo.org/records/15075067>`_,
 `Statistics Sweden, 2015 collected tonnes by battery type <https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0309/MI0309T03/>`_,
-`Boliden 2015 annual report, Bergsöe and Rönnskär material routes <https://investors.boliden.com/sites/boliden-ir/files/pr/201603091670-1.pdf#page=51>`_.
+`Boliden 2015 annual report, Bergsöe and Rönnskär material routes <https://investors.boliden.com/sites/boliden-ir/files/pr/201603091670-1.pdf#page=51>`_,
+`Umeå court permit, section 4.2.6.2 and condition 13 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=87>`_,
+`Swedish emissions register, Rönnskär facility <https://utslappisiffror.naturvardsverket.se/sv/Sok/Anlaggningssida/?pid=4505>`_.
 
 The NMC955 cell (1292) uses the existing European polypropylene and
 HDPE granulate supplies for its casing and separator resin purchases.

@@ -10597,7 +10597,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The original Rönnskär study identifies mixed discarded batteries including lead batteries. The native mixed treatment covers lithium-ion and nickel-metal hydride only. In Statistics Sweden's 2015 reported collection data, lead accounts for about 91% across all battery categories and 10% among portable batteries. Neither denominator identifies the smelter's mix. Boliden describes Bergsöe's automotive lead-battery recovery separately from Rönnskär's electronic scrap processing. Preserve the published masses and confirm the battery mix and receiving treatment before applying a supplier.",
+      "basis": "The original Rönnskär workbook identifies mixed discarded batteries including lead batteries. Its GaBi supplier column has no match and its ecoinvent column selects a lithium-ion market. That selection does not establish the physical battery mix. The Umeå permit describes sorting hazardous fractions for external treatment and excludes ordinary battery waste from the condition governing deep disposal of stored process waste. The Swedish emissions register gives aggregate transfers and does not identify battery chemistry or the receiver. The native mixed treatment covers lithium-ion and nickel-metal hydride only. In Statistics Sweden's 2015 reported collection data, lead accounts for about 91% across all battery categories and 10% among portable batteries. Neither denominator identifies the smelter's mix. Boliden describes Bergsöe's automotive lead-battery recovery separately from Rönnskär's electronic scrap processing. Preserve the published masses and confirm the battery mix and receiving treatment before applying a supplier.",
       "links": [
         {
           "consumer_id": 4505,
@@ -10724,6 +10724,8 @@
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (Sanjuan-Delmás et al., SM-B row 35)",
         "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0309/MI0309T03/ (collected tonnes, 2015, reported numeric categories)",
         "https://investors.boliden.com/sites/boliden-ir/files/pr/201603091670-1.pdf#page=51 (material routes between Bergsöe and Rönnskär)",
+        "https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=87 (Umeå court M 1012-09, section 4.2.6.2, sorted fractions for external treatment, and condition 13, ordinary batteries excluded from deep disposal of stored waste)",
+        "https://utslappisiffror.naturvardsverket.se/sv/Sok/Anlaggningssida/?pid=4505 (Rönnskär facility, aggregate waste transfer records)",
         "https://zenodo.org/records/24278693 (six exact allocated Rönnskär records, exchange 46)"
       ]
     },
