@@ -40528,7 +40528,7 @@ The narrower foreground approvals are unchanged.
 
 For the monomer needed by the aircraft fuel-cell inventories (4283 and
 4301), the Fujian Sannong plant reports both actual production and
-feedstock purchases for 2019–2022. The four annual balances give
+feedstock use for 2019–2022. The four annual balances give
 1.883–1.909 kg of chlorodifluoromethane and 29–38 g of active sodium
 hydroxide per kilogram of monomer. The reported dilute hydrochloric
 acid contains 0.408–0.593 kg of active acid per kilogram of monomer.
@@ -40538,6 +40538,28 @@ or enter the difference as an air emission. The Zhejiang Juhua design
 calls for 1.760 kg of chlorodifluoromethane per kilogram of monomer
 and keeps the monomer on site for polymerisation and other products.
 These sources support the material and the monomer production boundary.
+Sannong's reported uses in its hexafluoropropylene and PTFE workshops
+account for 96.2–98.5% of annual monomer output. The gap is 337–736 tonnes
+per year before accounting for stocks, other uses or losses. The report
+gives no delivered market quantity. Its 2020 monomer unit used about
+3,209 tonnes more HCFC-22 than the site reported producing that year.
+The other years nearly reconcile. The operator's 2017 acceptance
+notice confirms the site produced HCFC-22 for its monomer line, but
+does not establish whether the 2020 gap was covered by inventory,
+external purchases or a reporting difference.
+
+The Sannong assessment also lists 3,705 tonnes per year of combined
+distillation residues from TFE, hexafluoropropylene and other lines
+sent to on-site incineration. Two stack tests imply 2.05–2.76 g of
+hydrogen fluoride and 23.7–39.2 g of hydrogen chloride per operating
+hour. These measurements cover the shared incinerator. They cannot
+be divided by monomer output without a matched operating period and
+the monomer line's share of the residues. The tests give no separate
+quantities for the fluorinated gases that can dominate climate impact.
+`Sannong plant acceptance notice, in-house HCFC-22 feedstock <https://www.sannong.com/show.aspx?id=783>`__,
+`Sannong assessment, Table 2.1-3, monomer output and internal use <https://oss.fjhb.org/202408/01/153229/4731/02%E4%B8%89%E5%86%9C%E6%B0%9F%E7%B2%BE%E7%BB%86%E5%8C%96%E5%AD%A6%E5%93%81%E4%BA%8C%E6%9C%9F%E6%8A%80%E6%94%B9%EF%BC%88%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8901.pdf#page=56>`__,
+`Sannong assessment, Tables 2.3-7 and 2.3-18, shared incinerator monitoring and residues <https://oss.fjhb.org/202408/01/153547/4731/02%E4%B8%89%E5%86%9C%E6%B0%9F%E7%B2%BE%E7%BB%86%E5%8C%96%E5%AD%A6%E5%93%81%E4%BA%8C%E6%9C%9F%E6%8A%80%E6%94%B9%EF%BC%88%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8902.pdf#page=4>`__.
+
 The Feiyuan assessment gives a separate balance for the TFE unit,
 including 1.824 kg of chlorodifluoromethane and 2.287 kg of process
 steam per kilogram of monomer. It distinguishes acid recovery, an
