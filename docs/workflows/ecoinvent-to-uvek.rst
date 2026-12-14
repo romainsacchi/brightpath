@@ -30261,7 +30261,7 @@ and whether the dust balls are an internal return remain unresolved.
 
 The Shandong blast furnace (4582) and steelmaking (4583) workbooks use
 the same refinery-sludge market for three different rows. At the source
-production masses, they match 13 kg of blast-furnace sludge, 1.94 kg
+production masses, they match 13 kg of sludge received by the iron plant, 1.94 kg
 of gas sulfur cream and 9.39 kg of steelmaking sludge in Ma et al.
 Figure S1 shows the steelmaking sludge returning to the iron plant
 inside the site, separately from the outgoing wastewater and the
@@ -30278,12 +30278,20 @@ from the site's power plant into the steel plant. Table S2 lists the
 flow under waste from another workshop, before the steel plant's own
 emissions and waste. BrightPath maps that exact archived negative
 exchange to a positive input of 3.18 g per kilogram of billet from an
-internal transfer helper. The helper represents the transfer at the
-steel plant boundary. It assigns no additional power generation,
+shared internal transfer helper. The helper represents receipt at
+the relevant workshop boundary. It assigns no additional production,
 disposal, freight, processing or avoided product credit. The study
 does not specify what the steel plant does with the material after
-receipt. The blast-furnace sludge link still needs its own treatment
-decision.
+receipt.
+
+The diagram also sends sludge from the power plant (1.63 kg), chemical
+plant (1.98 kg) and steel plant (9.39 kg) into the iron plant. The three
+flows add up to the 13 kg listed under waste from other workshops in
+Table S1. The diagram's separate 0.06 kg of wastewater-treatment sludge
+is outside that subtotal. BrightPath maps the archived 17.11 g per
+kilogram of iron to a positive input from the same internal transfer
+helper. It retains the total as one exchange and does not model
+an external sludge treatment or add a recovery credit.
 `Ma et al., supplementary Figure S1 and Tables S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 42, 85 and 93 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
@@ -30303,14 +30311,13 @@ recorded mass.
 `POSCO 2017 report, byproduct recycling <https://www.posco.co.kr/homepage/docs/eng6/jsp/dn/irinfo/posco_report_2017.pdf#page=74>`_,
 `POSCO 2024 report, wastewater treatment and sludge handling <https://sustainability.posco.com/assets/file/POSCO_Sustainability_Report_2024_eng.pdf#page=38>`_.
 
-Two regional examples narrow the treatment choices for the remaining
-Shandong sludges. Rizhao Steel reports changing how it handled
+Rizhao Steel reports changing how it handled
 zinc-bearing dusts and sludges as their composition changed from
 2010 to 2018. The regional examples include direct recycling through
 sintering and thermal zinc removal. The latter produces separate
 zinc-rich and iron-rich streams. Ma et al. give no zinc assay, solids
-content or receiving operation for the blast-furnace sludge, so the
-existing internal steelmaking-sludge handoff does not cover it.
+content or separate processing inventory for the sludge received by
+the iron plant. The scoped conversion ends with the reported transfer.
 
 The Laiwu coke works treats 182,750 tonnes of spent desulfurisation
 liquor per year and produces 42,500 tonnes of 98% sulfuric acid for
