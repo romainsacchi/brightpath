@@ -11770,7 +11770,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Wickerts et al. send the carbon-rich first filter cake to waste treatment, using municipal solid waste as a modelling proxy. Their corrected supplement, Table S38, still uses that proxy after changing the table basis to one Li–S cell. The process description keeps sulfur recovery and recirculates the subsequent aluminium hydroxide precipitate. The archived 0.4 kg refers to the separate first cake. The sodium hydroxide experiment confirms lithium can remain in that cake, and the published full elemental assay is for a different leach. The composition, moisture and receiving treatment for the modeled cake are unverified. Preserve the recorded mass and keep the separate wastewater treatment.",
+      "basis": "Wickerts et al. send the carbon-rich first filter cake to waste treatment, using municipal solid waste as a modelling proxy. Their corrected Table S38 keeps that proxy and switches to a per-cell basis. Tables S35 and S36 imply about 0.043 kg of ground material per cell in the recycling scenario. The corrected cake quantity is then about 0.30 kg per kg of ground material, versus 0.40 kg in CLIC. Sodium hydroxide and wastewater change by different proportions, so a common factor cannot update the archived recipe. The process recirculates the separate aluminium hydroxide precipitate. The sodium hydroxide experiment confirms lithium can remain in the first cake, while the full elemental assay is for a different leach. Confirm the cake quantity, moisture and receiving treatment before assigning a supplier. Preserve the archived quantities and the separate wastewater treatment.",
       "links": [
         {
           "consumer_id": 1203,

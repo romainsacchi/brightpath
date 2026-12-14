@@ -33818,6 +33818,20 @@ hydroxide precipitate as recirculated within the process.
 `Wickerts et al., supporting information, section S3.13.5 and Table S38 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
 `Published CLIC archive, record 1203 <https://zenodo.org/records/24278693>`_.
 
+The correction also changes the basis for cell deactivation. In the
+corrected recycling scenario, Tables S35 and S36 imply about 0.043 kg
+of ground material per cell, using 22 cells per kilogram of deactivated
+material and 0.94 kg of ground output per kilogram deactivated. On that
+basis, Table S38's 13 g of filter cake per cell is about 0.30 kg per
+kilogram of ground material, compared with 0.40 kg in CLIC. The same
+conversion gives about 5.15 kg of sodium hydroxide and 77 kg of
+wastewater, compared with 6.4 kg and 72 litres in the archived inventory.
+At the density of water, 72 litres corresponds to about 72 kg.
+The difference therefore varies by row. A single mass factor cannot
+bring the archived process onto the corrected table, and the cake
+still needs a receiving treatment on a confirmed moisture basis.
+`Wickerts et al., correction notice and corrected Tables S35, S36 and S38 <https://doi.org/10.1021/acssuschemeng.4c01782>`_.
+
 The lab experiment that uses sodium hydroxide and matches the model's
 main leaching conditions retains some lithium in the first filter cake.
 The published assay for a different, nitric-acid experiment reports
