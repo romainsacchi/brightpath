@@ -5606,7 +5606,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             6784,
             [4, 10, 28],
             [
-                "precipitator dust ball",
+                "pressed dust pellets",
                 "silicomanganese",
                 "solidification and disposal in a lined surface landfill",
             ],

@@ -13319,11 +13319,14 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The 5.21 kg entry is precipitator dust ball in Ma et al. Table S2, not heavy equipment. The source does not establish whether the dust is an internal return or purchased, its composition or the pressing supply. Do not add new machinery or assume an avoided-waste credit.",
+      "basis": "Ma et al. Table S2 records 5.21 kg of pressed dust pellets per 0.61 t of billet. Figure S1 draws the pellets as a separate feed, while the 0.88 kg of captured steel dust goes to the iron plant with sludge and mill scale. The figure gives no supplying workshop or link from that captured dust to the pellets. The later Lianzhong permit for the Laiwu works authorizes a switch from steelmaking sludge to non-hazardous steelmaking dust, with mixing, pressing, screening and drying. At the permitted output of 40,000 tonnes per year, the annual limits correspond to 32.7 mg of particulate matter, 2.3 mg of sulfur dioxide and 13.9 mg of nitrogen oxides per kg of pellets. These are permit ceilings at design output. The historical feedstock, pressing and drying utilities, binder and supplier remain unverified. Preserve the pellet mass. Do not add new machinery, omit preparation or assign a recovery credit.",
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Figure S1 and Table S2)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 65)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 4)"
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 4)",
+        "https://jnepb.jinan.gov.cn/col/col115251/art/2026/art_6d3b98e15ea6428693e13114f15fc133.html (Lianzhong permit 17, pp. 1–3, material change, output and annual emissions ceilings)",
+        "https://www.shansteelgroup.com/Uploads/file/20260426/20260426092925_29901.pdf#page=26 (Shandong Steel, Gangcheng converter dust and sludge pellet recovery case)",
+        "https://metalworld.ustb.edu.cn/cn/article/pdf/preview/JSSJ201704009.pdf#page=2 (Tangsteel converter dust pellet preparation and drying with recovered hot gas)"
       ],
       "links": [
         {

@@ -32710,6 +32710,27 @@ The historical electrode grade, supplier and delivery route are unknown.
 `US International Trade Commission, ladle-furnace electrode consumption, section I-28 <https://www.usitc.gov/publications/701_731/pub5657.pdf#page=47>`_,
 `Jinxi Steel ladle-furnace assessment, Tables 3.3-5 and 3.3-6 <https://static.cnfeol.com/chart/news/26/0325/202603251035374090.pdf#page=143>`_.
 
+Figure S1 shows the pressed dust pellets as a separate feed of
+8.54 kg per tonne of billet. It sends the steel plant's captured
+dust, sludge and mill scale to the iron plant, with no link back
+to the pellet feed. A later permit for a Laiwu pellet plant describes
+a change from steelmaking sludge to non-hazardous steelmaking dust.
+It covers mixing, pressing, screening and drying. At its permitted
+capacity of 40,000 tonnes per year, annual emission limits correspond
+to 32.7 mg of particulate matter, 2.3 mg of sulfur dioxide and
+13.9 mg of nitrogen oxides per kg of pellets. These figures are
+permit ceilings at design output. Tangsteel separately documents
+pressing with a binder and drying with recovered hot gas. A Jiyuan
+plant reports 21.1 kWh and 52.6 kg of maize starch per tonne of dry
+charge, with air drying and a different mixture of furnace dusts.
+These figures describe the Jiyuan line. A Shandong supplier model
+still needs the feedstock basis, binder, electricity and drying heat
+for a consistent production route.
+`Ma et al., Shandong material flows, Figure S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`Jinan environmental authority, Lianzhong permit 17, pp. 1–3 <https://jnepb.jinan.gov.cn/col/col115251/art/2026/art_6d3b98e15ea6428693e13114f15fc133.html>`_,
+`Zhang et al., Tangsteel converter dust pellet production, Figure 1 <https://metalworld.ustb.edu.cn/cn/article/pdf/preview/JSSJ201704009.pdf#page=2>`_,
+`Jiyuan dust pellet assessment, Table 4 and process diagram <https://hbj.jiyuan.gov.cn/14196/17078/17081/17106/P020200904394257328345.pdf#page=6>`_.
+
 The source lists 0.361 kg of protective slag per tonne of billet, a dose
 consistent with casting mould powder. BrightPath keeps this amount and
 models the finished powder at medium confidence with one helper.
