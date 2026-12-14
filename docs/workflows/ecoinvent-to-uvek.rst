@@ -8239,8 +8239,7 @@ increase to a greater share of wet water-treatment carbon. Do not use
 its mixed-feed gas intensity for dry air-filter media. The UK Immingham
 site reports 11,624 tonnes of CO₂ in 2024 across its permit, which
 also covers briquetting. That total cannot close the dry carbon
-balance for reactivation. The spent-medium exchange remains open,
-along with the ammonia-bearing and hydrochloric-acid-bearing streams.
+balance for reactivation. The spent-medium exchange remains open.
 `SICAV environmental declaration, Tables 7, 17 and 31 and Figures 13 and 24 <https://sicavsrl.com/img/DA_2021.pdf#page=19>`_,
 `Repur annual operating report, Tables 13–16 <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=15>`_,
 `Environment Agency, Immingham permit and covered operations <https://www.gov.uk/government/publications/dn40-2qr-immingham-briquetting-works-environmental-permit-issued-eprdp3134lkv008>`_,
@@ -8263,6 +8262,23 @@ per kilogram of mixed feed. The two figures have different feed bases
 and show why the fuel figures alone cannot establish a carbon balance.
 `SICAV 2019 declaration, Table 7 and Figure 26 <https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39>`__,
 `US EPA thermal carbon regeneration fact sheet <https://www.epa.gov/sites/default/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf#page=209>`__.
+
+Earlier US trials help distinguish losses of the dry medium from
+moisture and contaminants. Two rotary-tube runs estimated 1.9–2.1%
+total carbon loss using particle volume, with a separate sieve
+measurement of 0.15% fines by mass. The volume estimate does not
+measure carbon dioxide in the exhaust. In a separate infrared-furnace
+programme, losses averaged 7.1% at reactivation and 1.5% during
+transport. Applying the lower rotary-tube estimate to the full
+54.398 kg of spent medium gives roughly 1.0–1.1 kg of loss as a scenario.
+Complete oxidation of that mass as fossil carbon would produce roughly
+3.8–4.2 kg of CO₂. The transport and furnace results cover different
+units and operating conditions. These checks support treating dry media
+loss, transport losses and captured moisture separately. The dry carbon
+oxidised at the Italian furnace and the amount routed to sludge or
+recovered fines remain unverified.
+`US EPA, Regeneration of Spent Granular Activated Carbon, conclusions on rotary-tube losses <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101SCGK.TXT>`_,
+`US EPA, on-site infrared furnace reactivation, results from 20 granular-carbon lots <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=60001C8N.TXT>`_.
 
 Milling, third-stage leaching, silver recovery and gold recovery
 (CLIC 4008, 4011, 4014 and 4015) account for captured water separately
@@ -8296,6 +8312,33 @@ the experiment is unspecified.
 `Westates carbon reactivation, caustic scrubbing and blowdown <https://19january2017snapshot.epa.gov/sites/production/files/2016-09/documents/perfdemotestplan-rev0-complete.pdf#page=57>`_,
 `Repur reactivation report, scrubber and chloride in SF1 effluent <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report-Repur-2023.pdf>`_,
 `Wet-scrubber HCl removal benchmark, Table 8.2-1 <https://www.law.cornell.edu/regulations/california/22-CCR-4.5-Chapter-16-app-IX>`_.
+
+The second leaching stage (4010) has a different filter load. The
+two vapour rows use the same 99% capture assumption. Their ratio
+assigns about 6.03 mg of water and 2.57 mg of ammonia to the 8.6 mg
+retained stream. The experiment separately allocates 130.6 g of the
+filter medium. At the reported range of nitrogen oxide releases
+from the Italian industrial furnace, reactivating that medium would
+release about 55–66 mg of nitrogen oxides. If all of the captured
+ammonia nitrogen instead left as nitrogen oxides, expressed as NO₂,
+it would add about 6.94 mg. If it escaped unchanged, the captured
+quantity is about 99 times the experiment's reported 0.026 mg of
+direct ammonia to air. These are separate bounds, not a prediction
+of stack performance.
+
+Wenzhou measures ammonia in the exhaust from waste storage and
+handling with water spray and carbon adsorption. Its furnace exhaust
+uses separate controls including urea-based NOₓ reduction. The
+reported plant totals cannot separate nitrogen in the captured
+load from that introduced by the urea. The European incineration
+reference also describes how ammonia can escape, react to form
+nitrogen gas or contribute to nitrogen oxides depending on the
+conditions. The water-only helper would miss this separate
+nitrogen load. Keep the exchange open pending a reactivation
+scenario with a supported nitrogen fate.
+`Francini et al., LCI_leaching_recovery, rows 83 and 90–92 <https://doi.org/10.5281/zenodo.17348137>`_,
+`Wenzhou assessment, Table 3.2-5, ammonia monitoring and distinct exhaust controls <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=90>`_,
+`European Commission, waste incineration reference, section 4.5.4.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=435>`_.
 
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the

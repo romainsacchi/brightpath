@@ -16777,7 +16777,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 54.398,
-      "basis": "The equipment table assigns the spent hard-coal filter medium to end-of-life reactivation, separately from the virgin carbon purchase. The archived market supplies recycled stock rather than treating the spent material. The Italian SICAV industrial line reactivates carbon from air pollution controls and wastewater. Its 2015–2018 furnace-specific gas figures and feed masses give 3.07 to 4.10 MJ per kg as received at an assumed 36 MJ per cubic metre. The measured masses imply 69 to 72 percent recovered product in those years. The line's fuel can be estimated independently of the drinking-water kiln. The industrial feed was mixed and the report does not split the missing mass among moisture, adsorbates and carbon lost from the medium. The site tracks scrubber sludge and its reuse as landfill cover without a line-specific residue mass. A UVEK helper still needs a dry-media carbon and residue balance for this service.",
+      "basis": "The equipment table assigns the spent hard-coal filter medium to end-of-life reactivation, separately from the virgin carbon purchase. The archived market supplies recycled stock rather than treating the spent material. The Italian SICAV industrial line reactivates carbon from air pollution controls and wastewater. Its 2015–2018 furnace-specific gas figures and feed masses give 3.07 to 4.10 MJ per kg as received at an assumed 36 MJ per cubic metre. The measured masses imply 69 to 72 percent recovered product in those years. The line's fuel can be estimated independently of the drinking-water kiln. The industrial feed was mixed and the report does not split the missing mass among moisture, adsorbates and carbon lost from the medium. The site tracks scrubber sludge and its reuse as landfill cover without a line-specific residue mass. Separate rotary-tube tests distinguish fines from corrected particle-volume loss, and infrared furnace observations distinguish reactivation from transport loss. Neither measures oxidation of this Italian industrial feed. A UVEK helper still needs a dry-media carbon and residue balance for this service.",
       "links": [
         {
           "consumer_id": 3997,
@@ -16802,6 +16802,8 @@
         "https://zenodo.org/records/24278693 (CLIC 3997, publication 6198)",
         "https://acs.figshare.com/articles/journal_contribution/20529748 (sections 1.2 and C, field inventory basis)",
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100SNDQ.TXT (US EPA SEFA, section 2.12.2 and Table 12)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101SCGK.TXT (rotary-tube tests, correcting particle volume for baking and fines)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=60001C8N.TXT (infrared furnace trial on 20 granular-carbon lots, furnace and transport losses)",
         "https://sicavsrl.com/img/DA_2021.pdf#page=19 (SICAV 2025 declaration, industrial furnace A, Tables 7, 17 and 31 and Figures 13 and 24)",
         "https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39 (SICAV 2019 declaration, industrial feed and recovered mass in Table 7, residue fate on page 41, furnace-specific gas use in Figure 26 on page 44)",
         "https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=15 (Repur annual report, Tables 13–16, measured utility use by reactivation operation)",
@@ -16819,7 +16821,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 8.6e-06,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
+      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The paired vapour rows assign about 6.03 mg of water and 2.57 mg of ammonia to the archived 8.6 mg. If the retained ammonia escaped unchanged it would be about 99 times the separate 0.026 mg foreground ammonia emission. Complete conversion of its nitrogen to NOx as NO2 would account for 6.94 mg, against 55–66 mg from applying the SICAV industrial furnace intensity to the separate 130.6 g media allocation. The Wenzhou operating report monitors ammonia in the handling exhaust and uses urea NOx control in the distinct furnace line. It cannot establish the fate of ammonia desorbed from this filter. Preserve the archived mass and require a supported nitrogen-treatment scenario before approving the link.",
       "links": [
         {
           "consumer_id": 4010,
@@ -16840,7 +16842,9 @@
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 92)",
+        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, rows 83 and 90–92, filter allocation and vapour partition)",
+        "https://sicavsrl.com/img/DA_2021.pdf#page=19 (industrial furnace stack and media benchmark)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=90 (Wenzhou, Table 3.2-5, separate handling and furnace controls)",
         "https://zenodo.org/records/24278693 (CLIC 4010, publication 6211)",
         "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
       ]
