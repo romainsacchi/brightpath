@@ -16234,6 +16234,38 @@ mine inventory does not identify which applies to its starch purchase.
 `IPCC 2019 Refinement, Table 6.8 <https://www.ipcc-tfi.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=34>`__,
 `UNIDO, Três Fronteiras evaluation visit, pp. 66–67 <https://downloads.unido.org/ot/41/04/41040341/EvalRep_150014_Final%20Report%20Terminal%20Evaluation_Biogas%20Brazil.pdf#page=66>`__.
 
+Paraná accounted for about 70% of Brazilian cassava starch output in
+2011–2013. Its 2016 agricultural budget gives field operations and
+purchased inputs for 25 tonnes of fresh roots per hectare harvested
+after 10–12 months, and 40 tonnes after 18–20 months. At the mill
+model's four kilograms of roots per kilogram of starch, using the
+midpoint of each harvest window gives 1.47 and 1.58 square metre-years
+of cropland per kilogram of starch. The two budgets give 51 and 15 g
+of single superphosphate, 32 and 5 g of potassium chloride, and 0 and
+25 g of 5-20-20 compound fertilizer per kilogram, respectively.
+Native UVEK supplies for the first two fertilizers use nutrient mass.
+With the Brazilian minimum grades, those products and the compound
+would supply 9.2 and 7.7 g of P₂O₅, and 16.0 and 7.5 g of K₂O.
+The compound also supplies 1.25 g of nitrogen in the longer cycle.
+The budgets give herbicide volume but leave its active ingredient
+unspecified. An independent Brazilian field study gives 0.59 MJ of
+tractor diesel per kg of starch at the same mill yield. The Paraná
+flour study gives 0.36 MJ on that basis. Use both for a field-fuel
+sensitivity until the farm operation and supply scenario are chosen.
+`Sampaio, regional output and Paraná field budgets, Table 2 and Annex B <https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1119129/1/DissertacaoDanielPortioliSampaio.pdf#page=156>`_,
+`Brazilian Ministry of Agriculture, minimum nutrient guarantees <https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-agricolas/fertilizantes/legislacao/anexo-i-in-39-2018-inclui-siltito-glauconitico-28-08-20.pdf>`_,
+`Veiga et al., Brazilian crop energy data, Table 2 <https://doi.org/10.1590/0103-9016-2015-0188>`_.
+
+The native UVEK 2025 maize- and potato-starch effluent inventories
+model Swiss municipal treatment. At 24.4 L per kilogram of cassava
+starch their direct methane releases would be about 0.75 and 0.17 g,
+respectively. Their treatment routes differ from the Brazilian open
+anaerobic lagoons screened above at 26–43 g per kilogram. Their outlet
+and sludge routes also differ from the documented irrigation case.
+The ready-made treatment datasets therefore leave a material process
+gap for the cassava share. The archive check still finds the exact
+1.17 g starch purchase per kilogram of iron concentrate unresolved.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
