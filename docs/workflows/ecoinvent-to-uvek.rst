@@ -13241,6 +13241,28 @@ and utility totals to the stand-alone conversion stage.
 `NICO technical report, section 17.3.5 <https://www.fortuneminerals.com/files/doc_downloads/FINAL%20Technical%20Report.pdf>`_,
 `Ilunga et al., Usoke plant and pilot, Table VI <https://www.saimm.co.za/Conferences/BM2015/445-Ilunga.pdf#page=8>`_.
 
+The operating Knightsbridge refinery confirms a sulfate route to
+purified cobalt carbonate. It leaches cobalt-bearing ore and removes
+other metals in two solvent-extraction circuits before precipitation.
+Its design processes 4,200 litres of solution per hour for one tonne
+of cobalt per day. At the reported 10 g/L of cobalt, the flows and
+output agree within 1%. This is about 50 litres of upstream process
+liquor per kilogram of dry cobalt carbonate equivalent. That volume
+is measured at the solvent-extraction inlet. It cannot be used as the
+freshwater requirement or as effluent sent to treatment. The study
+does not give a complete dried-carbonate inventory.
+
+The Tongxiang permit gives a minimum of 46% contained cobalt for
+its commercial carbonate grade. CLIC 3827 buys 0.693 kg of anhydrous
+carbonate per kilogram of acetate, equivalent to 0.343 kg of cobalt.
+At exactly 46%, a commercial product would need about 0.746 kg to
+supply the same cobalt. This checks the mass conversion for a future
+supplier and leaves the archived amount unchanged. Matching the cobalt
+alone would still require confirming the composition of the rest of
+the product before reusing the acetate reaction model.
+`Cole, Knightsbridge refinery, Figure 4 and plant design <https://doi.org/10.1016/S0304-386X(02)00013-0>`_,
+`Tongxiang assessment, Table 4.1-9 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf>`_.
+
 The original Crenna workbook expresses the GREET sulfate as anhydrous
 CoSO₄, whose cobalt fraction is about 38%. The later Tongxiang permit
 distinguishes a solution containing 110–140 g of cobalt per litre from
