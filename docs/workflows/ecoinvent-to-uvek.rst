@@ -2762,6 +2762,33 @@ commercial curing, saleable yield and trimming evidence.
 `ICAR dryland agriculture report, Table 64 <https://icar-crida.res.in/assets_c/img/Annualreports/AICRPDA/AICRPDA-NICRA-AR-2018-19.pdf#page=74>`__ and
 `Bureau of Energy Efficiency, oil-mill benchmark, section 6.19.3 <https://beeindia.gov.in/sites/default/files/Annexure%202.pdf#page=141>`__.
 
+The 100 kg in Forcellese et al. comes from the 3D model of the
+shaped master. Both assembled airframes use the same 35,748.56 kg
+for their block or board input. The engineering sheets' cutting
+electricity is derived from the 0.062 kWh prepreg-cutting row in
+the study. It gives no separate power for machining the master.
+The published conversion therefore needs a distinction between
+representing its existing board purchase and adding the missing
+steps to model a complete master.
+
+A machining study reports 1.5 hours to make a 2.44 kg polyurethane
+pattern with a density of 700 kg/m³. A solid rectangular blank
+with the reported 380 × 260 × 90 mm pattern envelope would weigh
+6.22 kg. As a geometry scenario, that gives 2.55 kg of board per
+kilogram retained. The study does not give the purchased blank
+dimensions or electricity. A separate measured foam-machining
+case used about 1.71 kg of board per kilogram retained, for smaller
+surfboard shapes. Applying just these two material factors to the
+published airframe mass would imply about 25.3 and 55.4 tonnes
+of offcuts respectively per modelled airframe. The examples
+show why stock mass and retained master mass must be kept separate.
+They give no basis for adding either scrap amount to the archive.
+`Forcellese et al., Table 1, tooling and cutting rows <https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5>`__,
+`GENESIS engineering workbooks, tooling and process electricity <https://zenodo.org/records/8155003>`__,
+`GENESIS assembled airframe workbooks, rows 64–65 <https://zenodo.org/records/8250228>`__,
+`Foundry-pattern experiment, Tables 1–3 <https://doi.org/10.1007/s40962-023-00989-9>`__ and
+`Barcelos et al., measured polyurethane machining residues, Table 5 <https://doi.org/10.5902/2179460X31540>`__.
+
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
 ``1. processes`` sheet includes ten electric propeller assemblies. Their
