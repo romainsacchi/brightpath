@@ -39068,6 +39068,25 @@ monitoring data, so it leaves this release factor unresolved.
 `Zibo regulator, 2025 TFE upgrade notice <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682664.7259/doc_67ab167a2a429136114b4bfe.html>`_,
 `Dongyue, 2025 disclosure statement <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6787232a6905e80321717032_d564d90430812a1be673c4f6dbae83d7.pdf>`_.
 
+The Haidefu plant's commissioning report separates the monomer
+superheater stack from a shared incinerator that takes wastes
+from monomer, feedstock and polymer production. On two monitoring
+days it reports 26.64 and 26.45 tonnes of TFE and mean superheater
+NOₓ releases of 0.473 and 0.337 kg per hour, respectively. Scaling
+the sampled rates over 24 hours gives about 0.43 and 0.31 g of NOₓ
+per kilogram of TFE for this stack. This estimate covers the two
+monitored days. A combustion inventory would need to avoid
+counting these releases again if it already includes the superheater.
+The operating permit distinguishes 500 tonnes per year of saleable
+TFE from 10,363 tonnes per year used as an intermediate. These are
+permitted capacities. Electricity is reported for the whole site, and
+the incinerator performance test does not quantify HFC-23 destruction
+or residual HFC-23 releases. The data support the monomer and
+merchant-product boundaries, while the unit-level electricity,
+fluorinated releases and shared treatment remain open.
+`Haidefu commissioning report, sections 4.2.1.2 and 4.2.1.8 and Tables 9.1.1 and 9.2.4 <https://oss.fjhb.org/202408/14/200846/7450/%E6%B5%B7%E5%BE%B7%E7%A6%8F%E9%98%B6%E6%AE%B5%E6%80%A7%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A-%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=141>`_,
+`Fujian emergency management authority, Haidefu licence entry <https://yjt.fj.gov.cn/zwgk/tzgg/yjglt_gb/202409/t20240919_6523782.htm>`_.
+
 The Dordrecht site offers a separate check on the monomer-stage
 utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
 gas and 91 TJ of steam to the combined monomer unit. Dividing by
