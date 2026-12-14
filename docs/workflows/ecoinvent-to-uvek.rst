@@ -25511,6 +25511,27 @@ assign shared recovery burdens, or support a freight-only helper.
 `Magnusson, Table 8 <https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38>`_,
 `Lundberg, kraft-mill chemical makeup scenarios, Table 12 <https://publications.lib.chalmers.se/records/fulltext/213987/213987.pdf#page=47>`_.
 
+A freight study reproduces a Boliden forecast for 2007 with 25,000
+tonnes per year of inbound green liquor at Rönnskär. This gives an
+earlier logistics benchmark alongside the measured 2011 quantity.
+The forecast leaves the supplying mill and the actual delivery route
+in the inventory year unknown. The 2018 assessment's 25,000
+cubic metres per year is a separate forecast for the new leach plant.
+It cannot establish the density or annual throughput of the primary
+copper purchase.
+
+A Swedish kraft mill balance shows why mill-specific information
+matters. At Södra Cell Värö, sodium left predominantly in effluent,
+whereas recovery-boiler ash purging carried a material share of sulfur.
+Diverting liquor could change a mill's purges as well as its purchases
+of fresh chemicals. Substituting the full calculated chemical makeup
+would assume unchanged purges. The Värö study provides a comparison
+and does not identify the mill supplying Rönnskär. The same six links
+remain open with their recorded liquid masses.
+`Bothnian Corridor freight study, p. 10, Boliden shipment forecast <https://abcdocz.com/doc/2926477/botniska-korridoren---the-bothnian-corridor>`_,
+`Boliden leach-plant assessment, Table 5-4 <https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf#page=20>`_,
+`Södra Cell Värö sodium and sulfur balance, sections 4.1–4.2 <https://odr.chalmers.se/bitstreams/e5b32501-9bfc-4beb-8d4c-14fd4f099e9c/download#page=29>`_.
+
 The six Rönnskär metal inventories purchase European gaseous chlorine.
 Their reviewed links use the native European membrane-cell chlorine
 dataset and preserve the total kilograms across the ecoinvent version
