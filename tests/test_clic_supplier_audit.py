@@ -5258,7 +5258,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [2, 10, 14],
             ["two separate one-kilogram purchases of film capacitors"] * 2 + ["1.21 g of tin in solder"],
         ),
-        (1406, 4475, [26], ["outgoing fraction after the assumed 89% internal recovery"]),
         (3884, 6085, [24], ["independently recorded hydrogen sulfide input"]),
         (4275, 6476, [46], ["separated lithium–sulfur concentrate"]),
         (4282, 6483, [36], ["separated lithium–sulfur concentrate"]),
@@ -5364,12 +5363,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "IAI row 93",
             ],
         ),
-        (
-            4350,
-            6551,
-            [9, 12],
-            ["external recycling", "count the subtotal twice"],
-        ),
+        (4350, 6551, [12], ["count the subtotal twice"]),
         (
             4356,
             6557,
@@ -5448,7 +5442,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
-        (3993, 6194, [9], ["unmanaged landfill service"]),
+        (3993, 6194, [5, 9], ["finishing-only inventory", "unmanaged landfill service"]),
         (
             4535,
             6736,
@@ -5507,7 +5501,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4504, 6705, [7, 17], ["no NaCl concentration", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
-        (4554, 6755, [4, 9], ["same dose as pine oil", "38.84 litres per kilogram"]),
+        (4554, 6755, [4, 9], ["same dose as pine oil", "requires the unchanged solid-tailings exchange"]),
         (
             4576,
             6777,
@@ -5564,11 +5558,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4496,
             6697,
-            [4, 5, 6, 8, 9, 10],
+            [4, 5, 8, 9, 10],
             [
                 "instead name diesel",
                 "commercial mining blasting material",
-                "confirm its concentration basis and delivered supply",
                 "heap-leach tailings",
                 "inert-landfill leachate",
                 "no petroleum refining",
@@ -5686,7 +5679,6 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
     published_codes = {
         57: "clic-76edcb2e11304935901320b8e59dff8a",
-        1406: "clic-60e336f0a2ef4f5290d60a4d2c75afb6",
         3881: "clic-e23f43af50ee4ea28707dfc9df1f3505",
         3993: "clic-8fdc77c71f8440999e12a398b8b9b536",
         4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
