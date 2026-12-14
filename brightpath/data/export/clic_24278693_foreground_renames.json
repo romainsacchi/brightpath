@@ -17128,7 +17128,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 54.398,
-      "basis": "The equipment table assigns the spent hard-coal filter medium to end-of-life reactivation, separately from the virgin carbon purchase. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. The Italian SICAV industrial line reactivates spent carbon from air pollution controls and wastewater. Its published industrial stack measurements and 72 to 74 percent as-received yield support that treatment boundary. Shared utilities and the split of the missing mass among feed water, adsorbates and lost carbon are unresolved. The UK Immingham emissions register covers other operations alongside reactivation. Verify the dry carbon balance and attributable release and residue treatment before approving a UVEK helper.",
+      "basis": "The equipment table assigns the spent hard-coal filter medium to end-of-life reactivation, separately from the virgin carbon purchase. The archived market supplies recycled stock rather than treating the spent material. The Italian SICAV industrial line reactivates carbon from air pollution controls and wastewater. Its 2015–2018 furnace-specific gas figures and feed masses give 3.07 to 4.10 MJ per kg as received at an assumed 36 MJ per cubic metre. The measured masses imply 69 to 72 percent recovered product in those years. The line's fuel can be estimated independently of the drinking-water kiln. The industrial feed was mixed and the report does not split the missing mass among moisture, adsorbates and carbon lost from the medium. The site tracks scrubber sludge and its reuse as landfill cover without a line-specific residue mass. A UVEK helper still needs a dry-media carbon and residue balance for this service.",
       "links": [
         {
           "consumer_id": 3997,
@@ -17154,6 +17154,7 @@
         "https://acs.figshare.com/articles/journal_contribution/20529748 (sections 1.2 and C, field inventory basis)",
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100SNDQ.TXT (US EPA SEFA, section 2.12.2 and Table 12)",
         "https://sicavsrl.com/img/DA_2021.pdf#page=19 (SICAV 2025 declaration, industrial furnace A, Tables 7, 17 and 31 and Figures 13 and 24)",
+        "https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39 (SICAV 2019 declaration, industrial feed and recovered mass in Table 7, residue fate on page 41, furnace-specific gas use in Figure 26 on page 44)",
         "https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=15 (Repur annual report, Tables 13–16, measured utility use by reactivation operation)",
         "https://www.gov.uk/government/publications/dn40-2qr-immingham-briquetting-works-environmental-permit-issued-eprdp3134lkv008 (Immingham, recovery lines and separate briquetting)",
         "https://www.data.gov.uk/dataset/cfd94301-a2f2-48a2-9915-e477ca6d8b7e/pollution-inventory (permit DP3134LK, 2024 and 2025 whole-site releases)",

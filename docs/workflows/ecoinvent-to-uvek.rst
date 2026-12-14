@@ -8196,6 +8196,24 @@ open, along with the six distinct captured-material exchanges.
 `Environment Agency, Immingham permit and covered operations <https://www.gov.uk/government/publications/dn40-2qr-immingham-briquetting-works-environmental-permit-issued-eprdp3134lkv008>`_,
 `Environment Agency Pollution Inventory, 2024 dataset, permit DP3134LK <https://www.data.gov.uk/dataset/cfd94301-a2f2-48a2-9915-e477ca6d8b7e/pollution-inventory>`_.
 
+SICAV's 2019 declaration gives billed gas use by furnace. Dividing
+the industrial furnace's 2015–2018 gas volumes by its reported spent
+feed gives 3.07–4.10 MJ/kg as received, at an assumed 36 MJ per cubic
+metre. Its mass figures give a 69–72% recovered yield. The printed
+2017 yield is inconsistent with its two masses, which give 71.8%.
+The site identifies the scrubber sludge and documents sending it for
+landfill cover starting in 2018. It gives no industrial-line sludge
+mass or dry carbon balance. These figures can inform a helper's fuel
+input, but the fate of the dry filter medium still needs evidence.
+An EPA wastewater reference reports 2–10% carbon loss from oxidation
+and crushing combined. If 10% of a kilogram of dry fossil carbon
+oxidised completely, it would emit about 0.37 kg of CO₂. That exceeds
+the 0.17–0.23 kg of CO₂ calculated from the industrial furnace's gas
+per kilogram of mixed feed. The two figures have different feed bases
+and show why the fuel figures alone cannot establish a carbon balance.
+`SICAV 2019 declaration, Table 7 and Figure 26 <https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39>`__,
+`US EPA thermal carbon regeneration fact sheet <https://www.epa.gov/sites/default/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf#page=209>`__.
+
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
 existing lorry approval for the gloves and goggles. The native regional
