@@ -35536,10 +35536,32 @@ remelting inventory distinguishes filter dust, spent refractories and
 unspecified hazardous waste as different streams. Those examples help
 identify what to ask for, but the European survey gives no breakdown
 of its landfilled waste. Its composition, landfill type and any
-pretreatment need confirmation before BrightPath can select a UVEK
-supplier.
+pretreatment remain unverified.
 `European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
 `Sphera, North American aluminium can inventory, Figure 3-2 <https://sphera.com/wp-content/uploads/2024/06/2021-Alumium-Can-Full-LCA-Report.pdf#page=32>`_.
+
+The published Swiss inventory for European production-scrap remelting
+models the 2010 survey's hazardous landfill category with German
+underground disposal. The 2015 CLIC workbook selects the same model
+for its equivalent survey row. BrightPath reuses the native German
+service for this exact exchange at medium confidence and preserves
+1.3 grams per kilogram of ingot as positive treatment demand. The
+native model starts at waste receipt, with its own packaging and mine
+operations. The decision preserves the documented modelling choice.
+The survey gives neither the actual receiving plant nor the collection
+distance.
+
+A French inspection lists filter dust and fines-treatment residues
+as hazardous landfill streams at an automotive engine-block recycler.
+Its feed and operations differ from the surveyed clean-scrap remelters,
+so the permit quantities cannot specify the CLIC waste split. At the
+archived dose, the UVEK underground-disposal scenario contributes
+0.34 g CO₂-equivalent per kilogram of ingot. Screening the UVEK
+electrolysis dust and lining residual landfills at the same dose gives
+about 0.39 g each, with two to three times the freshwater ecotoxicity.
+Those surface models cover different waste compositions.
+`Stolz and Frischknecht, section 3.4 and Table 3.9 <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf#page=22>`_,
+`French inspection of SOLYFI SOREMO, sections 1 and 5 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/QNlQTwVaBtM5WbrTsaXJ5EWZkaLIQBlO#page=9>`_.
 
 The earlier European Aluminium survey reports 2.7 kg per tonne of
 hazardous waste to landfill in 2005 and 0.8 kg per tonne in 2010,
@@ -35557,7 +35579,7 @@ hazardous-waste operators in 2018, without identifying the receivers
 for the archived steelworks or the waste they accepted. The German
 underground-deposit model represents a former salt mine and assumes
 no direct waste releases. Its existing approval has no basis for
-extension to these three exchanges. A landfill helper needs the
+extension to the two Shandong exchanges. A landfill helper needs the
 residue class and an appropriate assumption for pretreatment
 and leachate.
 `European Aluminium, 2013 profile report, Table 7-2 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=56>`_,
@@ -35597,8 +35619,9 @@ distinguishes surface hazardous-waste landfill from underground
 storage, which has a site-specific safety assessment. The 2024
 European Aluminium public summary reports a waste trend for newer
 remelting data and does not identify the landfill class or the
-composition behind the 2015 survey total. Keep the three archived
-links open until evidence ties the waste to a suitable treatment.
+composition behind the 2015 survey total. The exact remelting approval
+uses the published inventory precedent described above. The two
+Shandong links remain open.
 `China hazardous-waste landfill standard GB 18598-2001, sections 4–6 <https://www.mee.gov.cn/image20010518/1708.pdf#page=5>`_,
 `China hazardous-waste landfill engineering guidance, section 6.3 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/200405/t20040511_89858.shtml>`_,
 `China hazardous-waste landfill standard GB 18598-2019, sections 3 and 6 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/gthw/gtfwwrkzbz/201910/W020191012511561627894.pdf#page=11>`_,

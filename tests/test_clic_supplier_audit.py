@@ -275,6 +275,7 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
     [
         ("bp-3696e77f293c5503", "native_alternative", 0.000906),
         ("bp-c4d523bcaba06d16", "recipe_alternative", 0.184375),
+        ("bp-aa056a9baa1ba455", "native_alternative", -0.0013),
     ],
 )
 def test_runtime_foreground_alias_reuses_only_the_exact_approved_exchange(rule_id, kind, amount):
@@ -5215,7 +5216,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
     review = next(
         row
         for row in reviews
-        if any(link["consumer_id"] == 4350 and link["exchange_index"] == 9 for link in row["links"])
+        if any(link["consumer_id"] == 4382 and link["exchange_index"] == 11 for link in row["links"])
     )
     (link,) = review["links"]
     owner = link["runtime_owner"]
@@ -5238,7 +5239,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
     assert not result.succeeded and result.value is document and not result.report.changes
     (issue,) = result.report.issues
     assert issue.code == "migration.clic_supplier_intent_unresolved"
-    assert issue.path == "datasets[0].exchanges[1]" and "external recycling" in issue.message
+    assert issue.path == "datasets[0].exchanges[1]" and "dross recycling" in issue.message
     assert document.data == data
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
     assert not reviewed_clic_exchange_blockers(data, audit.UVEK_IMPORT_SOURCE)
