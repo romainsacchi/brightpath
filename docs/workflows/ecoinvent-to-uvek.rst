@@ -37652,6 +37652,36 @@ and collection where applicable.
 `FOEN waste tools, site climates, dust composition and residual landfill transfer fractions <https://www.doka.ch/WasteTools2023.zip>`_,
 `FOEN residual landfill modelling and interpretation, sections 4 and 10 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`_.
 
+Recalculating the 2023 workbook's full set of elemental transfer
+fractions reproduces its saved example and gives a check on the
+other metals. For the Swiss landfill climate and the workbook's
+unalloyed dust, the model releases about 17.7 mg of chromium,
+0.35 mg of lead and 4.87 mg of zinc to surface water per kilogram
+of dust as received. The corresponding long-term groundwater
+releases are about 3,655, 208 and 2,915 mg. The workbook sends
+the modeled chromium releases to chromium VI and does not
+calculate a separate chromium III share. With the same released
+mass, a test that assigns only 0.25% to chromium VI reduces the
+direct chromium contribution to freshwater ecotoxicity from 0.218
+to 0.017 CTUe per kilogram of waste. The fraction is a sensitivity
+from a stainless-steel dust study and needs evidence for unalloyed
+dust before it can be used in a supplier.
+
+Samples from one Serbian steel plant contain 40–450 mg of arsenic
+and 2,500–4,000 mg of total chromium per kilogram of dry dust.
+In the water extraction of one sample, total chromium was below
+0.05 mg per kilogram of dry dust and zinc was 3 mg per kilogram.
+An acidic extraction of that sample yielded about 53.8 g of zinc
+per kilogram of tested dust, using the reported 20 litres per
+kilogram. The authors identify a need for pretreatment and do
+not report a full-scale treated dust and landfill balance.
+Use these samples to test a candidate's dust chemistry and
+conditioning assumptions. The extraction results provide
+neither a landfill release rate nor a chromium VI fraction.
+`FOEN waste tools, avgTKLF and residual landfill worksheets <https://www.doka.ch/WasteTools2023.zip>`_,
+`RIVM chromium speciation review, Table 4.1 <https://www.rivm.nl/bibliotheek/rapporten/2023-0441.pdf#page=87>`_,
+`Trifunović et al., furnace dust samples and extraction tests, Tables 2, 4 and 5 <https://doi.org/10.2298/HEMIND220609018T>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
