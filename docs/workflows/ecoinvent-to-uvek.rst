@@ -8231,6 +8231,44 @@ yet support approving a complete finishing helper.
 `Momentive, example of a 30% active cotton textile softener <https://www.momentive.com/content/dam/momentive/en-us/products/tds/magnasoft/Magnasoft-SRS.pdf#page=2>`_,
 `OECD, fabric finishing emission scenario, Release 8 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/emission-scenario-document-on-chemicals-used-in-fabric-finishing-or-fabric-coating_2c23db49/53392feb-en.pdf#page=58>`_.
 
+The full Cotton Incorporated report also gives a finishing-only
+inventory based on surveys of six knit mills. Its T-shirt example
+lists 1,180 kg of finished fabric. Per kilogram of that output, the
+reported inputs include 0.419 kWh of electricity, 15.48 MJ of heat
+from four fuels, 0.578 kg of separately listed steam and 16.36 kg
+of treated process water. The stage sends 10.17 kg of wastewater
+to treatment and 5.21 g of fabric waste to recycling per kilogram
+of finished fabric. UVEK's textile recycling entry represents the
+cut-off at recycling and has no processing or transport inputs.
+It can mark the handover of fabric waste but cannot supply any
+collection or treatment before that point. The survey is a closer
+boundary match than the combined native UVEK refinement. The report
+uses regulatory limits
+to fill gaps in effluent measurements. A helper using these
+estimates would need to avoid counting the same discharge twice
+through the treatment provider and as direct releases.
+The report gives amounts for softener and water-repellent products,
+but their composition and active content still need support before
+selecting UVEK supplies. The finish uses about 110 g of softener
+product and 26 g of water-repellent product per kilogram of fabric.
+An all-silicone proxy for these inputs would assume a shared
+composition without evidence.
+`Cotton Incorporated, full LCA, Table 7-3 <https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=149>`_,
+`Cotton Incorporated, treatment assumptions and Table 3-15 <https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=56>`_.
+
+In the Indian mill, the separate shrink-control and wrapping step
+adds 0.143 kWh, 3.36 MJ of hardwood heat and 2.5 g of polypropylene
+sheet per kilogram. Using the same UVEK supplies as the 30% active
+softener and wood-chip case above, with polypropylene granulate and
+film extrusion for the sheet, the additional stage contributes
+0.095 kg CO₂ equivalent per coat. Padding and drying alone give
+0.071 kg, and both stages together give 0.166 kg. Use the
+finishing-only boundary for the candidate. The industry report lists
+shrink control separately, and the coat workbook gives no basis
+for adding it. The combined result describes sensitivity to the
+boundary and still excludes effluent and offcut treatment.
+`Murugesh and Selvadass, Table 3, separate compacting inputs <https://jtatm.textiles.ncsu.edu/index.php/JTATM/article/download/3396/2268/0#page=6>`_.
+
 An independent US survey gives 4 g of land-destined cloth waste per
 kilogram of knit fabric from chemical finishing. It reports mechanical
 finishing waste separately. At the archived finishing exchange,
