@@ -66,6 +66,12 @@ and its inputs. The migration report identifies the selected supplier.
 When a helper is used, its report entry and the converted exchange note
 explain the approval that applies to that foreground.
 
+The original workbook and the published CLIC archive can use different
+activity codes for the same foreground. BrightPath records both codes
+when the archived exchanges match the reviewed use. The published
+approval keeps the same supplier, conversion factor and confidence.
+It applies only to the exact foreground identity in the review.
+
 CLIC archive snapshots and Premise can assign different activity codes to
 the same published inventory. A reviewed alternative may list both codes
 after checking that the exact identity, amount and exchange note survive

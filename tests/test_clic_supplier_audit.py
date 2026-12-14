@@ -7397,14 +7397,17 @@ def test_display_glass_reuses_native_solvents_cullet_and_factory_at_recorded_amo
     assert document.data == [activity]
 
 
-def test_zinc_coating_sludge_keeps_regional_treatment_and_freight_uncertainty():
+@pytest.mark.parametrize("scope_index", [0, 1])
+def test_zinc_coating_sludge_keeps_regional_treatment_and_freight_uncertainty(scope_index):
     import math
 
     from brightpath.core.policies import PolicyAction
 
     decisions = audit.load_uvek_quality_review()["decisions"]
-    (owner,) = decisions["bp-121a07b9bf0b887a"]["foregrounds"]
-    assert decisions["bp-0c8337f4e655b1fc"]["foregrounds"] == [owner]
+    scopes = decisions["bp-121a07b9bf0b887a"]["foregrounds"]
+    assert len(scopes) == 2
+    assert decisions["bp-0c8337f4e655b1fc"]["foregrounds"] == scopes
+    owner = scopes[scope_index]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     activity = {
         **identity,
