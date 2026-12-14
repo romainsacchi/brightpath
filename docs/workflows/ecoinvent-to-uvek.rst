@@ -33888,6 +33888,23 @@ sequence. Weber's inventories still leave the point of collection,
 as-received water content and final handling of each archived
 dust exchange unspecified.
 
+South Africa's Water Research Commission independently documents wet
+gas cleaning on Highveld's ironmaking furnaces and dry electrostatic
+collection on its basic oxygen furnaces. The site's wastewater system
+also collects water from the slimes dam and thickeners for reuse.
+Highveld's own reports confirm that it installed thickeners at both
+the iron and steel plants and that its dedicated on-site facility took
+734,460 tonnes of hazardous process waste in 2013. That figure covers
+all documented process waste sent there. The reports give no separate
+tonnage or disposal destination for the furnace dust in these three
+CLIC records. A helper for wet scrubber residue would need to follow the
+solids after thickening and the return water separately. A dry-dust
+landfill proxy would need evidence that the named exchange represents
+dry material by the time it reaches disposal.
+`Water Research Commission industrial water survey, section 3.2, printed pp. 44–45 <https://www.wrc.org.za/wp-content/uploads/mdocs/TT%20705-16.pdf#page=57>`_,
+`Highveld 2005 annual report, water management, printed p. 36 <https://www.sec.gov/Archives/edgar/vprr/0601/06012449.pdf#page=127>`_,
+`Highveld 2013 annual report, steelworks waste table, printed p. 79 <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
+
 An independent South African steelworks study of samples collected in
 2012 reports different leaching classifications for ironmaking and
 steelmaking slimes. It does not identify a sample corresponding to
