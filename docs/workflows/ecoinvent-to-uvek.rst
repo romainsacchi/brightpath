@@ -25584,6 +25584,29 @@ observed background supplier blocker.
 `Raglan production chain, Figure 2 and inventory description <https://www.mdpi.com/2071-1050/18/19/10053>`_,
 `Published CLIC archive, records 3881, 3882 and 4735 <https://zenodo.org/records/24278693>`_.
 
+The worldwide RAWCLIC workbook also counts both tailings rows in its
+combined nickel sulfate inventory. It calls mining, concentration and
+matte production as separate stages. Per kg of nickel sulfate it calls
+21.18 kg of mined ore, 7.70 kg of concentrate and 2.05 kg of matte.
+The concentration and matte stages consequently request 14.12 and
+12.81 kg of tailings treatment, respectively. The 26.93 kg total
+exceeds the ore quantity on the recorded basis. Interpreting both
+as 70% solids would give 18.85 kg of dry residues. That scenario
+leaves open how much of the mass is water, how much came from other
+inputs and where the matte-stage waste was generated. The worldwide
+concentration exchange (4734) uses the generic treatment and is an
+additional hold alongside the three nickel-specific links.
+
+At Raglan the concentrator throughput and tailings mass reported in the
+Canadian MEND case study imply an 83% tailings-to-throughput mass
+ratio on the reported basis. Its filter cake contains 12–15% water
+and is compacted in a dry stack with runoff collection. Treat this
+as a separate example of the operations and mass basis a helper must
+define. It neither verifies the CLIC moisture nor identifies the
+second tailings stream at the matte stage.
+`RAWCLIC nickel workbook, PR11 rows 71, 130 and 313–317 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Canadian Mine Environment Neutral Drainage study, Appendix II, Raglan Mine <https://mend-nedem.org/wp-content/uploads/2.50.1Tailings_Management_TechnologiesL.pdf#page=139>`_.
+
 The Canadian MetalliCan study helps locate site-level waste quantities
 and storage facilities. Its companion modelling workbook assigns
 nickel tailings in tonnes to the Canadian ecoinvent 3.10 cut-off
