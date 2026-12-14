@@ -40782,17 +40782,33 @@ industry average. These comparisons leave 0.09–0.13 kg of the workbook's
 0.21 kg unassigned if their dross masses are applied. Hong et al. give
 an older Chinese estimate of 0.20 kg of dross per kilogram of secondary
 aluminium in 2008, close to the archived mass. Their estimate is for
-dross before recovery and covers the sector. The original 0.21 kg
-entry gives neither its dross content nor its treatment. The audit and
-Premise keep this exchange open until its components and receiving
-routes can be identified.
+dross before recovery and covers the sector. A Zhejiang alloy study
+sends solid residues to cement production. The Xinshao design sends
+12.5 g of ash and 1.53 g of collected dust per kilogram of ingot to
+brickmaking, with its ordinary municipal waste recorded separately.
+The Rui'an design returns recovered metal to its furnace and sends
+the remaining ash and collected dust to licensed hazardous-waste
+treatment. None of these plants identifies the composition or
+destination of the archived 0.21 kg.
+
+At that mass, a read-only EF 3.1 screen gives 0.190 kg CO₂-equivalent
+per kilogram of ingot for the archived rest-of-world municipal market.
+The three native disposal scenarios give 0.127 kg for Swiss sanitary
+landfill, 0.110 kg for Swiss incineration and 0.054 kg for German
+underground disposal. The German scenario raises the water-use score
+about elevenfold. These are scores for the waste exchange alone.
+Keep the exchange open until the waste composition, its stage in metal
+recovery and its receiving service are confirmed.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
 `TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_,
 `International Aluminium Institute, section 7.2 and Figure 7-3 <https://international-aluminium.org/wp-content/uploads/2024/04/Global-Impacts-of-Aluminium-Flows-from-End-of-life-Buildings-in-China.pdf#page=52>`_,
 `Chinese environment ministry, dross and ash definitions and generation rates <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5>`_,
-`Hong et al., section 1 and Figure 2, historical Chinese dross <https://doi.org/10.1016/S1003-6326(09)60435-0>`_.
+`Hong et al., section 1 and Figure 2, historical Chinese dross <https://doi.org/10.1016/S1003-6326(09)60435-0>`_,
+`Hong et al., Zhejiang alloy plant, Figure 1a <https://doi.org/10.1016/j.jclepro.2011.11.003>`_,
+`Xinshao plant assessment, section 2.3.4.3 and Table 2.3-11 <https://www.xinshao.gov.cn/attachment/cmsfile/xsxsthjj/bsfw/201907/ba4a8fcc967a444dafadd0eda64dd961.pdf#page=68>`_,
+`Rui'an plant assessment, section 3.4.5 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=3d7aa67d639d4f4d855abb736147c257.pdf#page=68>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery

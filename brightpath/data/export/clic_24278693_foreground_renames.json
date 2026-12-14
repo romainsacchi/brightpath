@@ -11529,7 +11529,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The secondary aluminium ingot workbook reports 0.21 kg of mixed solid waste per kilogram of ingot, without composition or receiving treatment. Hong et al. estimate 0.20 kg of dross per kilogram of recycled aluminium for China in 2008 and describe historical disposal of that dross. The similarity in mass supports testing dross as a candidate. It does not identify this inventory's waste, its point in the metal recovery chain, or its treatment. The contemporary sector evidence separates metal-rich first skimmings from ash after recovery. Keep the recorded mass and verify the material and destination before applying a disposal proxy.",
+      "basis": "The secondary aluminium ingot workbook reports 0.21 kg of mixed solid waste per kilogram of ingot, without composition or receiving treatment. Hong et al. estimate 0.20 kg of dross per kilogram of recycled aluminium for China in 2008. A separate Zhejiang alloy study sends solid residues to cement production. The Xinshao design sends about 14 g of ash and collected dust per kg of ingot to brick production and accounts for municipal waste separately. The Rui'an design sends metal back to remelting and routes the remaining ash and collected dust to licensed hazardous-waste treatment. These cases distinguish treatment choices without identifying the archived waste or its point in the recovery chain. Preserve the archived mass and confirm the composition and receiving service before mapping it.",
       "links": [
         {
           "consumer_id": 4377,
@@ -11556,6 +11556,9 @@
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR10_Al_CN_Recycling, row 24)",
         "https://doi.org/10.1016/j.jclepro.2016.04.137 (underlying regional study, secondary aluminium process)",
         "https://doi.org/10.1016/S1003-6326(09)60435-0 (section 1 and Figure 2, historic Chinese dross estimate and treatment)",
+        "https://doi.org/10.1016/j.jclepro.2011.11.003 (Figure 1a, separate Zhejiang alloy plant and solid residues to cement production)",
+        "https://www.xinshao.gov.cn/attachment/cmsfile/xsxsthjj/bsfw/201907/ba4a8fcc967a444dafadd0eda64dd961.pdf#page=68 (Xinshao assessment, Table 2.3-11, separate ash and dust, municipal waste and hazardous residues)",
+        "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=3d7aa67d639d4f4d855abb736147c257.pdf#page=68 (Rui'an assessment, section 3.4.5, internal metal recovery and hazardous waste handoff)",
         "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5 (dross and ash classes and generation rates)",
         "https://zenodo.org/records/24278693 (record 4377, publication 6578, exchange 5)"
       ]
