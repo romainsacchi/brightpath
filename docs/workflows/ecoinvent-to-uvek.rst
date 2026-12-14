@@ -31650,20 +31650,26 @@ production and distribution mix. Neither credit adds fertilizer use,
 treats a process liquor or applies to the tungsten ammonium-salt link.
 The separate zinc sulfide credits are 0.00023 kg per kilogram of nickel
 sulfate and 0.0023 kg per kilogram of class 1 nickel. Rows 194 and 430
-of the workbook confirm both credits. The source market models
-pigment-grade zinc sulfide powder. Canadian nickel refining can instead
-recover a zinc-bearing material for further refining or for feed.
-Sherritt's commercial example contains 45–54% zinc by mass. Pure zinc
-sulfide contains about 67% zinc. The UVEK zinc concentrate covers mining
-and beneficiation and represents a different product and production
-boundary. Making pigment-grade zinc sulfide would also require chemical
-conversion and finishing, with a documented source for the sulfide
-reagent. The workbook gives no product specification or destination
-for the two credits. Both remain open pending confirmation of the
-product they are intended to displace.
+of the workbook explicitly select avoided zinc sulfide supply. Almost
+all of the ecoinvent 3.12 market comes from chemical precipitation of
+solid zinc sulfide powder. These two uses reuse the reviewed UVEK
+European powder supplier by kilogram at medium confidence. It makes the
+same substance from zinc sulfate and hydrogen sulfide, with its own
+utilities and wastewater treatment. It stops at the plant gate and
+omits the source market's separate delivery mix. The EF 3.1 comparison
+gives about 4.21 instead of 2.25 kg CO₂ equivalent per kilogram of
+avoided powder. At the two archived quantities this increases the
+climate credit by about 0.45 g and 4.52 g CO₂ equivalent. The additional
+delivery in the source accounts for about 0.056 kg CO₂ equivalent per
+kilogram of powder.
+The approval preserves the workbook's modeled avoided product.
+The actual Canadian coproduct grade and buyer are unspecified.
+For comparison, Sherritt's zinc sulfide intermediate contains
+45–54% zinc by mass, while pure ZnS contains about 67%. The zinc
+sulfide approvals leave that source question open.
 `BAT4EVER workbook, sheet 0.Ni, rows 194 and 430 <https://zenodo.org/records/12724733>`_,
 `Sherritt zinc sulfide product specification <https://sherritt.com/operations/our-products/>`_,
-`European Commission, zinc sulfide pigment production, Section 6.1.2.7.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=191>`_.
+`Zinc sulfide powder, production boundary and product description <https://ecoquery.ecoinvent.org/3.8/apos/dataset/5613>`_.
 
 The same two nickel records credit 0.032 kg and 0.0008 kg of
 platinum-group metal concentrate. The workbook confirms the negative

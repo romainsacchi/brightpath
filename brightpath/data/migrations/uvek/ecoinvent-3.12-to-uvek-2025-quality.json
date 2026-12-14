@@ -104406,14 +104406,151 @@
       }
     },
     "bp-21415b402b08e5b4": {
-      "disposition": "reject",
-      "family": "distinct chemical products",
-      "fingerprint": "afcab9c760686cee3f44a2b319713a5f8bd995717fc5f3f1c27098857ed4650b",
-      "reason": "The source reference is zinc sulfide. The UVEK inventory supplies Polyphenylene sulfide, at plant. Their documented chemical identities differ, so matching the mass unit does not preserve the supplied substance.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for zinc sulfide","zinc sulfide","GLO","kilogram"],"inventory_sha256": "b72cc9fdc266d8b572c3a17b0115e9f93803453690d30ae77e237c19b9c02d29","metadata_sha256": "16601dbf43789a6026b416ecba5a76a647a4858926ce4e82bf7ce2c89db98deb","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Zinc sulfide powder as a modeled avoided product",
+      "fingerprint": "b9b8214f81baf6f8a9c3f375790f2d288af2a572c6707aeccd10817f4484fd35",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 194, explicitly selected zinc sulfide credit)",
+            "https://zenodo.org/records/24278693 (CLIC record 3880, publication 6081, exact negative exchange)",
+            "Reviewed BrightPath decision bp-e05b4f872f1e7151 and local UVEK:2025 inventory for European zinc sulfide powder",
+            "Read-only ecoinvent 3.12 cutoff market and both linked zinc sulfide production inventories, for comparison of product boundary and distribution"
+          ],
+          "exchange_match": {
+            "amount": -0.00023,
+            "comment": "Source 0.Ni!A194; published amount -0.00023 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "foregrounds": [
+            {
+              "code": "66adfd71206e5821bace788e446b26f5",
+              "identity": [
+                "nickel sulfate production, supply sensitivity, low case",
+                "nickel sulfate",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Preserve the negative kilograms for the explicitly modeled displacement of dry zinc sulfide powder. Use the reviewed European UVEK precipitation process, which supplies solid ZnS from zinc monosulfate and hydrogen sulfide. The global source market is supplied almost entirely by the same kind of chemical production in different regions. The native supply stops at the plant and has its own reagent and electricity inputs, inbound transport and effluent treatment. It omits the source market’s distinct customer delivery mix. This approval follows the workbook’s avoided product; the composition or downstream market of the Canadian physical coproduct remains unspecified.",
+          "runtime_foreground_codes": {
+            "clic-1ab3cb28febb4c98acf88965f5ffe3c5": "66adfd71206e5821bace788e446b26f5"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 6,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Zinc sulphide, ZnS, at plant",
+              "Zinc sulphide, ZnS, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "7aae39d8a824391b61958a4979d02bbd0d69b5d81631567c4515e44c6a6135a2",
+            "metadata_sha256": "edcc8619b5abd2afea14322b9d775a48bf91caf5de35b55d7f8282190e5775e2",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         },
-        "target": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["Polyphenylene sulfide, at plant","Polyphenylene sulfide, at plant","GLO","kilogram"],"inventory_sha256": "3ad721101937db01499c5d63455fac18a5f0b1b8890f60587f55bc87772311f1","metadata_sha256": "601c3d2aed440388d130ddd5389d8922c361445e0a90697f405619178c4792f6","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 430, explicitly selected zinc sulfide credit)",
+            "https://zenodo.org/records/24278693 (CLIC record 3884, publication 6085, exact negative exchange)",
+            "Reviewed BrightPath decision bp-e05b4f872f1e7151 and local UVEK:2025 inventory for European zinc sulfide powder",
+            "Read-only ecoinvent 3.12 cutoff market and both linked zinc sulfide production inventories, for comparison of product boundary and distribution"
+          ],
+          "exchange_match": {
+            "amount": -0.0023,
+            "comment": "Source 0.Ni!A430; published amount -0.0023 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "foregrounds": [
+            {
+              "code": "686148d0a840591eb650da866c08aa2f",
+              "identity": [
+                "nickel refining, class 1, supply sensitivity, low case",
+                "nickel, class 1",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Preserve the negative kilograms for the explicitly modeled displacement of dry zinc sulfide powder. Use the reviewed European UVEK precipitation process, which supplies solid ZnS from zinc monosulfate and hydrogen sulfide. The global source market is supplied almost entirely by the same kind of chemical production in different regions. The native supply stops at the plant and has its own reagent and electricity inputs, inbound transport and effluent treatment. It omits the source market’s distinct customer delivery mix. This approval follows the workbook’s avoided product; the composition or downstream market of the Canadian physical coproduct remains unspecified.",
+          "runtime_foreground_codes": {
+            "clic-8c8d6eca86ab40498da43f6b06f529c6": "686148d0a840591eb650da866c08aa2f"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 6,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Zinc sulphide, ZnS, at plant",
+              "Zinc sulphide, ZnS, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "7aae39d8a824391b61958a4979d02bbd0d69b5d81631567c4515e44c6a6135a2",
+            "metadata_sha256": "edcc8619b5abd2afea14322b9d775a48bf91caf5de35b55d7f8282190e5775e2",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Use European UVEK zinc sulfide powder only for the two reviewed Canadian nickel foreground credits.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for zinc sulfide",
+            "zinc sulfide",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "b72cc9fdc266d8b572c3a17b0115e9f93803453690d30ae77e237c19b9c02d29",
+          "metadata_sha256": "16601dbf43789a6026b416ecba5a76a647a4858926ce4e82bf7ce2c89db98deb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Zinc sulphide, ZnS, at plant",
+            "Zinc sulphide, ZnS, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "7aae39d8a824391b61958a4979d02bbd0d69b5d81631567c4515e44c6a6135a2",
+          "metadata_sha256": "edcc8619b5abd2afea14322b9d775a48bf91caf5de35b55d7f8282190e5775e2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
