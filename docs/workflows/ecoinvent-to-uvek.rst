@@ -29905,6 +29905,23 @@ place while the gold basis and grade of the UVEK feed are confirmed.
 `Zhang et al., life cycle assessment of copper waste recovery <https://doi.org/10.1016/j.resconrec.2023.106875>`_,
 `RAWCLIC author workbooks, rows 6 and 33, and tellurium row 45 <https://zenodo.org/records/15075067>`_.
 
+Rönnskär's measured 2009 raw slime averaged 9.4 kg of tellurium
+and 229.5 kg of silver per tonne. At the Chinese recovery model's
+one-tonne input, that Swedish sample could supply at most 61% of
+the 15.34 kg of tellurium in the published copper telluride output,
+even at complete recovery. The assay describes the raw material
+before leaching. It does not establish the grade of the global
+UVEK supply. Jinguan's public notice gives a separate benchmark
+for a Chinese Kaldo route. Its design yields 8.77 kg of copper
+telluride per tonne of slime handled, compared with 22.98 kg in
+the CLIC study's source model. The design yield combines the feed
+grade and the plant's recovery and gives no independent assay.
+Retain the archived allocated doses while looking for a supplier
+with a documented grade and compatible refinery boundary.
+`Bäckström, Rönnskär raw anode slime, Table 3 <https://www.diva-portal.org/smash/get/diva2%3A1031251/FULLTEXT01.pdf#page=21>`_,
+`Tongling development zone, Jinguan expansion notice, existing plant capacity <https://jjjskfq.tl.gov.cn/tlsjjskfq/c00029/pc/content/content_1926072148369924096.html>`_,
+`TianGong copper anode slime recovery, raw feed and copper telluride output <https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde%4001.01.001/exchanges>`_.
+
 The Swedish and rest-of-world markets for anode slime from electronic
 scrap are a separate case. Each passes through one kilogram from a
 single secondary copper refinery, with no freight or losses. They now
