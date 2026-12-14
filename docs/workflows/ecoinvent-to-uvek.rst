@@ -35063,16 +35063,22 @@ outgoing converter slag per reference unit and explicitly allows for
 Normalizing the survey's external recovery, stockpiling and landfill
 shares to the archived outgoing mass gives 79.6 g for external
 recovery, 9.6 g for stockpiling and 15.7 g for internal landfill.
-This is a survey-based scenario, with no verified split for the
-modeled steelworks. Using the native dry basic-oxygen-furnace-waste
-landfill for all the slag would give a landfill climate contribution
-of 31.6 g CO₂e per reference unit. Under the survey-based split
-landfill contributes 4.7 g, before accounting for recovery,
-stockpiling or transport. Keep these three exchanges open. A
-replacement should keep the recovery handoff explicit and represent
-the disposal and storage boundaries where supported.
+One medium-confidence helper uses that split for this exact exchange.
+It uses the existing recovery handoff with a 100 km road haul scenario.
+For the onsite stockpile, it assumes six months of occupation, two
+metres of effective pile depth and one loader pass. It uses native
+dry converter-waste landfill for the disposal share, which contributes
+about 4.7 g CO₂e per reference unit before counting the other branches.
+The survey describes industry practice. The original steelworks'
+destinations, haul distance, stockpile runoff and ultimate storage
+fate are unknown. The helper ends at recovery handoff and gives no
+material substitution credit. The separate ladle slag and the Brazilian
+and South Korean slag exchanges still need their own reviews.
 `CLIC joint steel and vanadium inventory, converter slag exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`_,
-`Worldsteel By-Products Report, Figure 20 and stockpiling discussion <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42>`_.
+`Worldsteel By-Products Report, Figure 20 and stockpiling discussion <https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42>`_,
+`BOF aggregate study, Tables 1 and 2, haul and loader scenarios <https://www.mdpi.com/2071-1050/13/8/4540>`_,
+`Australasian Slag Association, loose bulk density <https://www.asa-inc.org.au/uploads/default/files/asa_qrg_3_steel_furnace_slag_guide.pdf#page=1>`_,
+`US Federal Highway Administration, steel slag stockpile guidance <https://www.fhwa.dot.gov/publications/research/infrastructure/structures/97148/ssa2.cfm>`_.
 
 The joint steel and vanadium inventory also sends 66.3 mg of mill scale
 out of the modeled process per reference unit, after assuming 89%

@@ -45795,16 +45795,21 @@
       }
     },
     "bp-0e3c0fc62c6c49be": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["basic oxygen furnace slag to market for basic oxygen furnace slag, for recovery","basic oxygen furnace slag","RoW","kilogram"],"inventory_sha256": "19bc5655619714b467b9af7eb939cc01a31148407cd0f6bad6a63f8bcfaff0aa","metadata_sha256": "75c84884c42a4a07d6f338cfed6ab8b479c481e88679855254a224e8de2b1ee2","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["basic oxygen furnace slag, for recovery, Recycled Content cut-off","basic oxygen furnace slag, for recovery","GLO","kilogram"],"inventory_sha256": "38bdff3ae142d722a95c002cbb79c231f7e584f755c89d1c80decfd7cc2d2c52","metadata_sha256": "b3045ce63b3e4fdbb7652386dac98f2f7e03fa09758040d5eef5a6fd685513f8","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "omitted waste recovery routing",
+      "disposition": "keep",
+      "family": "Converter slag receipt in the joint steel and vanadium inventory",
       "fingerprint": "831a6aaada1006aa7b26646acf01504f6099b122897fe7426798eb77bfe3cbba",
-      "reason": "The stored market helper drops a nonzero share routed to recovery. That share connects to a cut-off stock, and the active review already rejects deleting the nonzero handoff to that stock. Keeping the other landfill and freight links does not preserve the recovery routing.",
+      "recipe_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (converter slag exchange and the Worldsteel 2010 reference)","https://worldsteel.org/zh-hans/media/publications/by-products/?do_download_id=7e44400421d1dbe1560532b421410642#page=42 (Figure 20, separately reported converter slag destinations)","https://www.mdpi.com/2071-1050/13/8/4540#sec2dot3-sustainability-13-04540 (Tables 1 and 2, haul scenario and aggregate-loader fuel proxy)","https://www.asa-inc.org.au/uploads/default/files/asa_qrg_3_steel_furnace_slag_guide.pdf#page=1 (loose bulk density of steel furnace slag)","https://www.fhwa.dot.gov/publications/research/infrastructure/structures/97148/ssa2.cfm (aggregate handling and stockpile residence practice)","Native UVEK 2025 residual landfill for dry basic oxygen furnace waste and existing converter slag recovery handoff."],"exchange_match":{"amount":-0.1048976,"comment":"Amount reported by worldsteel (2010) and is representative of the average global situation in 2009. Also based on worldsteel (2010), an internal recovery (recycling) rate of 14% is assumed. Source: Worldsteel (2010). Steel industry by-products. World Steel Association: Brussels, Belgium."},"fingerprint":"1255a90f158520bba1bff821741ade234ab7b1aaf95459685727138f2422a020","foregrounds":[{"code":"debeef010e9940d31f52d931a7ecb6b2","identity":["vanadium pentoxide and unalloyed steel production","vanadium pentoxide and unalloyed steel","CN","unit"]}],"reason":"Medium confidence. The public survey named by the CLIC record supports a representative outgoing converter slag mix. Preserve the full archived mass and keep internal recovery and separate ladle, dust and sludge exchanges outside the recipe.","recipe_id":"clic-converter-slag-receipt-and-routing","runtime_foreground_codes":{"clic-60e336f0a2ef4f5290d60a4d2c75afb6":"debeef010e9940d31f52d931a7ecb6b2"}}
+      ],
+      "reason": "The former market reconstruction omitted a nonzero recovery branch. Use the public routing helper only for the exact reviewed joint steel and vanadium exchange; the default reconstruction remains unavailable.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace slag","basic oxygen furnace slag","RoW","kilogram"],"inventory_sha256": "baf1f1de51b2326dc0a6fc721b15aa021f3fe8034c1d7f0e4e6b172ddf300145","metadata_sha256": "7ba9b9e92a2a655549aa100225c88e2a5abf953c769e4e2ea62a690c8e3ecd76","reference_outputs": [[-1.0,true]]
         }
