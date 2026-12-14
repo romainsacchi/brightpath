@@ -12863,7 +12863,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 1.042794232410917e-08,
-      "basis": "Ingwersen Table B-10 models 0.05 of the conventional process-water treatment plant. At the normalization independently reproduced by the chlorine and ferric chloride rows, the archived plant demand represents 0.001 of a plant, a factor of 50 lower. The archive selects a 1 billion litre per year wastewater facility market for lagoon infrastructure. The study describes chemical treatment of mine process water and gives no equivalence to a lagoon by plant count or capacity. Verify the facility boundary and source normalization before altering this demand. Keep the separate acid-water and reverse-osmosis capital inputs separate.",
+      "basis": "Ingwersen Table B-10 models 0.05 of the conventional process-water treatment plant. At the normalization independently reproduced by the chlorine and ferric chloride rows, the archived plant demand represents 0.001 of a plant, a factor of 50 lower. The archive selects a 1 billion litre per year wastewater facility market for lagoon infrastructure. The study describes chemical treatment of mine process water and gives no equivalence to a lagoon by plant count or capacity. Verify the facility boundary and source normalization before altering this demand. Keep the separate acid-water and reverse-osmosis capital inputs separate. An operator paper reports 500 cubic metres per hour per typical conventional train and about eight months of seasonal operation. The nominal annual volume of 2.92 million cubic metres supports the size of the original 3.10 million cubic metre reference. It does not supply a bill of materials for the chemical treatment plant.",
       "links": [
         {
           "consumer_id": 4539,
@@ -12886,7 +12886,8 @@
       "evidence": [
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B, Tables B-9 to B-10)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 23)",
-        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 14)"
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 14)",
+        "https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha (conventional excess-water treatment capacities and Figure 5)"
       ]
     },
     {
@@ -12898,7 +12899,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 1.426542509938136e-05,
-      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those systems, or 0.8 square metres per system. Published Yanacocha Norte engineering identifies 72 pressure vessels containing six 8-inch spiral-wound polyamide and polysulfone elements each in one 250 cubic metre per hour train. An 8-inch industrial element with a representative 37 square metres of active area gives about 16,000 square metres per train. If each modeled system represented one such train, the membrane-only demand would be about 0.285 square metres per kilogram of gold. The installed element model, meaning of the modeled system count, equipment quantities and replacement schedule still need confirmation. Keep the archived exchange blocked and preserve the separate power and reagent demands.",
+      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those systems, or 0.8 square metres per system. Published Yanacocha Norte engineering identifies 72 pressure vessels containing six 8-inch spiral-wound polyamide and polysulfone elements each in one 250 cubic metre per hour train. An 8-inch industrial element with a representative 37 square metres of active area gives about 16,000 square metres per train. If each modeled system represented one such train, the membrane-only demand would be about 0.285 square metres per kilogram of gold. The installed element model, meaning of the modeled system count, equipment quantities and replacement schedule still need confirmation. Keep the archived exchange blocked and preserve the separate power and reagent demands. The 2006 site assessment distinguishes a one-train pilot from a four-train plant. Commissioning the four-train addition at the start of August gives an illustrative 2005 design maximum of 5.86 million cubic metres of treated water including the pilot, close to the 5.55 million cubic metres modelled. This still leaves the 1.71 system equivalents and the share of replacement elements undefined.",
       "links": [
         {
           "consumer_id": 4539,
@@ -12926,7 +12927,9 @@
         "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)",
         "https://cybertesis.uni.edu.pe/bitstream/20.500.14076/8603/1/osores_co.pdf (Osores, printed pp. 34–35 and 96–97, element construction and train layout)",
         "https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/gestiondelacalidaddeaguaenyanacocha.pdf#page=22 (Yanacocha operator diagram for one 250 cubic metre per hour train)",
-        "https://www.lenntech.com/Data-sheets/DuPont-FilmTec-BW30-400-L.pdf#page=1 (representative 8-inch element active area)"
+        "https://www.lenntech.com/Data-sheets/DuPont-FilmTec-BW30-400-L.pdf#page=1 (representative 8-inch element active area)",
+        "https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf (2006 site assessment, section 4.5.2 and Table 4.12)",
+        "https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13 (August 2005 capacity expansion)"
       ]
     },
     {
@@ -18055,11 +18058,12 @@
           "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
-      "basis": "The original Yanacocha acid-water treatment inventory measures the capital contribution in fractions of a complete plant, not kilograms of generic chemical equipment. The archived mass implies 93.12 tonnes of generic equipment per plant when back-calculated with the normalization verified on the neighboring reagent rows. The source does not establish that conversion or its coverage. Verify the installed equipment mass and infrastructure boundary before relinking. Do not apply the generic chemical-equipment approval or change the separate conventional treatment plant.",
+      "basis": "The original Yanacocha acid-water treatment inventory measures the capital contribution in fractions of a complete plant, not kilograms of generic chemical equipment. The archived mass implies 93.12 tonnes of generic equipment per plant when back-calculated with the normalization verified on the neighboring reagent rows. The source does not establish that conversion or its coverage. Verify the installed equipment mass and infrastructure boundary before relinking. Do not apply the generic chemical-equipment approval or change the separate conventional treatment plant. The 2006 assessment gives four tanks and a 36 metre clarifier for each La Quinua acid-water train. The clarifier footprint is about 1,018 square metres per train. The report gives vessel volumes but no equipment masses or construction bill for the archived plant.",
       "evidence": [
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12 and process infrastructure)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 16)",
-        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 7)"
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 7)",
+        "https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf (2006 site assessment, section 4.5.1, La Quinua acid-water train equipment)"
       ]
     },
     {

@@ -24254,6 +24254,40 @@ stay as recorded.
 `Yanacocha operator diagram, 250 m³/h train <https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/gestiondelacalidaddeaguaenyanacocha.pdf#page=22>`__,
 `DuPont, representative industrial reverse-osmosis element <https://www.lenntech.com/Data-sheets/DuPont-FilmTec-BW30-400-L.pdf#page=1>`__.
 
+The contemporaneous site assessment identifies the two Yanacocha
+Norte reverse-osmosis plants as one train and four trains,
+respectively. Each train supplies 250 m³/h of treated water. The
+four-train addition started in August 2005. Assuming full capacity
+from 1 August, the pilot and expansion together could supply at
+most about 5.86 million m³ in 2005, close to the 5.55 million m³
+reference throughput in Ingwersen's reverse-osmosis table. This
+connects the throughput to the historical expansion. It still
+leaves the 1.71 system equivalents undefined. Treating each as an
+entire four-train plant would multiply the membrane area estimate
+by four. Separate the steel housings and other fixed equipment
+from replacement elements before using either interpretation.
+An installation report for the later Pampa Larga plant estimates
+three to four years for membrane life. This is a replacement
+scenario for that later design, without a verified 2005 schedule.
+`Yanacocha Oeste assessment, section 4.5.2 and Table 4.12 <https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf>`__,
+`Universidad de Piura, Yanacocha Norte expansion date, section 1.3 <https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13>`__,
+`Torres Ruiz, Pampa Larga installation report, sections 4.4 and VI <https://hdl.handle.net/20.500.12952/4265>`__.
+
+The operator's 2004 paper describes a typical conventional train
+of 500 m³/h with a clarifier-reactor and an operating season of
+about eight months. Running a train at that rate for eight
+twelfths of the year gives 2.92 million m³, close to the 3.10
+million m³ basis in Ingwersen's conventional-treatment table. A
+later assessment documents two separate La Quinua acid-water
+trains, each with four tanks, a 36 m clarifier and nominal
+capacity of 1,300 m³/h. The clarifier footprint alone is about
+1,018 m² per train. Use the two process descriptions to define
+their equipment inventories separately. They supply no masses of
+the civil works, tanks, mixers or other equipment for the
+archived capital purchases.
+`Yanacocha operators, conventional treatment capacity and Figure 5 <https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha>`__,
+`Yanacocha Oeste assessment, La Quinua neutralisation trains, section 4.5.1 <https://es.scribd.com/document/407448858/Descripcion-proyecto-Yanacocha-pdf>`__.
+
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the
