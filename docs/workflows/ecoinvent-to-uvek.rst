@@ -8205,6 +8205,23 @@ route that accounts for the spent salt as well as the organic load.
 `European Commission, Textiles BREF (2023), Tables 2.6 and 2.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf#page=98>`_,
 `Danish Environmental Protection Agency, dye-bath salt recovery, section 2.2 <https://www2.mst.dk/udgiv/publications/2002/87-7972-009-0/html/kap02_eng.htm>`_.
 
+The Zhejiang Ruihua assessment gives an upstream production check
+for one black reactive dye used on cotton. At the design output of
+39,000 tonnes of unformulated dry powder per year, its synthesis
+stack releases after scrubbing work out to about 50 mg of nitrogen
+oxides and 3.5 mg of hydrogen chloride per kilogram of powder.
+These are design estimates for the synthesis stack. The report
+lists cleanup and scrubber wastewater with shared operations and
+withholds the fresh reagent balance. It also distinguishes the dry
+powder from the diluted and blended commercial product. A second
+assessment, from Yantai, withholds material and water balances for
+its black reactive dye. The published reports identify a credible
+manufacturing boundary and some direct releases. Neither gives
+the upstream inventory or the delivered dye formulation needed for
+the CLIC dyeing exchange.
+`Zhejiang Ruihua assessment, sections 4.1.1 and 4.3.1, Table 4.3.1-5 <https://www.zjshjkj.com/uploadfile/upfiles/201805231118095b04dd719d854.pdf#page=78>`_,
+`Yantai Annoqi assessment, section 4.3.1.8 <https://www.yantai.gov.cn/attach/0/b4332ad99717442985b7e65093f98ada.pdf#page=169>`_.
+
 The separate knit finishing service uses already dyed fabric and
 finishes it with chemicals before drying. The original Cotton
 Incorporated report distinguishes knit finishing from dyeing and
