@@ -16703,10 +16703,12 @@
       ]
     },
     {
-      "basis": "The BAT4EVER workbook uses p-phenylene diamine as a proxy for an organometallic reagent. The scoped aniline correction covers a different foreground where the published additive is phenylamine. Neither that aniline supply nor the generic commodity-organics basket represents this reagent. Retain the published dose and require evidence for the intended reagent or a validated proxy.",
+      "basis": "The BAT4EVER workbook uses p-phenylene diamine as a proxy for an organometallic reagent. Even if treated as the actual feed, its reported dose supplies about 15.05 mol of nitrogen atoms per kg of product, versus 22.36 mol in the product and reported urea credit. Published lithium and magnesium synthesis routes use different reagents and do not establish this foreground's balance. Retain the archived dose and confirm the intended route, reagent quantity and basis of the urea credit before choosing a supplier.",
       "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER, 3.Anode materials, row 191 and its proxy comment)",
-        "https://clic.psi.ch/datasets/3-aminophenylboronic-acid-production/ (published CLIC record 3913)"
+        "https://zenodo.org/records/12724733 (BAT4EVER, 3.Anode materials, rows 190–195, formulas and proxy comment)",
+        "https://clic.psi.ch/datasets/3-aminophenylboronic-acid-production/ (published CLIC record 3913)",
+        "https://patents.google.com/patent/EP1479686B1/en (Example 2, lithium route to the acid)",
+        "https://patents.google.com/patent/EP1988095B1/en (Example 10, magnesium route to the pinacol ester)"
       ],
       "archived_identity": [
         "market for p-phenylene diamine",

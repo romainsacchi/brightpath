@@ -27728,6 +27728,22 @@ evidence does not support an aniline substitution or a new helper.
 `BAT4EVER source workbook, 3.Anode materials rows 191–195 <https://zenodo.org/records/12724733>`_,
 `Australian Industrial Chemicals Introduction Scheme, alkyl borate esters, p. 9 <https://www.industrialchemicals.gov.au/sites/default/files/2025-06/EVA00161%20-%20Evaluation%20statement%20-%2026%20June%202025.pdf>`_.
 
+The BAT4EVER formula calculates 0.814 kg of the proxy using the
+molar mass of p-phenylenediamine. Substituting the same kilograms of a
+different reagent would change the molar basis. If the proxy were
+the actual feed, it would provide 15.05 mol of nitrogen atoms per
+kilogram of product. The 0.452 kg of claimed urea alone would require
+about the same amount, leaving none of that nitrogen for the 7.30 mol
+in the main product. The workbook lists no other nitrogen input for
+the reaction. The published lithium route yields the acid, while a
+separate magnesium example with trimethyl borate yields its pinacol
+ester. Neither confirms which process BAT4EVER intended. The supplier
+and the claimed urea output need to be checked together. The archived
+quantities and the separate UVEK urea identity mapping are retained.
+`BAT4EVER workbook, 3.Anode materials, rows 190–195 <https://zenodo.org/records/12724733>`_,
+`EP1479686B1, Example 2 <https://patents.google.com/patent/EP1479686B1/en>`_,
+`EP1988095B1, Example 10 <https://patents.google.com/patent/EP1988095B1/en>`_.
+
 Dichlorosulfonimide route A (3828) buys molecular urea. The original
 workbook calculates the dose using the molar mass of urea. Reuse the
 native European urea supplier and express the positive purchase as
