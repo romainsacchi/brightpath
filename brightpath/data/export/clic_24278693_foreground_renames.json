@@ -12402,7 +12402,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "IAI Africa cell K93 records landfilled cast-house refractory excluding spent pot lining. Hillside documents distinct refractory from metal ladles and launders and distinguishes on-site and off-site relining. Hulamin documents refractory from remelt maintenance but reports landfill classes only in aggregate. These sources leave the contamination and landfill class of the recorded regional exchange unspecified. Preserve the archived mass and its separate landfill boundary.",
+      "basis": "IAI Africa cell K93 records landfilled cast-house refractory excluding spent pot lining. Hillside documents distinct refractory from metal ladles and launders, while Hulamin reports disposal classes only in aggregate. Mozambique's official records list 72 cubic metres of refractory received at the hazardous Mavoco landfill in 2019, separately from the fluorinated residues category. The register does not identify the originating plant or furnace, the waste mass, or any conditioning. This confirms a regional hazardous landfill route for some refractory, but leaves the class of this exact casting exchange open. Preserve the archived mass and its separate landfill boundary.",
       "links": [
         {
           "consumer_id": 4361,
@@ -12431,7 +12431,9 @@
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, row 76)",
         "https://www.citizen.co.za/zululand-observer/news-headlines/2022/02/21/hillside-aluminium-casthouse-plant-refractories/ (South32 Hillside tender distinguishes cast-house ladles and launders, and on-site and off-site refractory handling)",
         "https://www.hulamin.com/iar2013/downloads/hulamin_iar_2013.pdf#page=57 (Hulamin remelt furnace refractory and aggregate disposal classes)",
-        "https://www.hulamin.com/sites/default/files/downloads/_Hulamin_IAR_for%20the%20year%20ended%202024.pdf#page=111 (Hulamin planned refractory recovery trials)"
+        "https://www.hulamin.com/sites/default/files/downloads/_Hulamin_IAR_for%20the%20year%20ended%202024.pdf#page=111 (Hulamin planned refractory recovery trials)",
+        "https://www.ine.gov.mz/documents/20119/105462/Indicadores%20Basicos%20do%20Ambiente%202017%20-%202021.pdf/3cde57af-0dd7-df6c-55ad-645eaecfcacf?download=true&t=1686305531530&version=1.0#page=33 (Mozambique environmental indicators, Table Q.5.1, hazardous landfill volumes by material)",
+        "https://www.tec.co.mz/en/aterro-industrial-de-residuos-perigosos-de-mavoco/ (Mavoco design and Mozal plus other industrial clients)"
       ]
     },
     {

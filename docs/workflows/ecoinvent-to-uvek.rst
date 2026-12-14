@@ -32337,14 +32337,24 @@ relined off-site and others are relined in place. It gives no waste
 destination. Hulamin identifies refractory waste from remelt
 maintenance and reports several landfill classes across its
 operations. Its later plans consider recovering suitable refractory
-in roadworks, without identifying the 2019 landfill class for this
-stream. The exact exchange remains open pending evidence on the
-material and its landfill class.
+in roadworks. In 2019, Mozambique's Mavoco hazardous landfill
+recorded 72 cubic metres under refractory and 799 cubic metres
+under fluorinated waste. Its design firm identifies Mozal as
+the primary source of fluorinated waste and lists other industrial
+clients. The records establish hazardous disposal of some local
+refractory waste, with no originating furnace, conditioning step
+or mass for that volume. The audit evidence on cement treatment at
+Mozal concerns spent pot lining, which the survey excludes here.
+The casting exchange remains open until the intended landfill class
+can be established.
 `IAI Africa product sheet, cells K93–L93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
 `RAWCLIC aluminium workbook, PR7 row 76 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
 `Hillside cast-house refractory tender <https://www.citizen.co.za/zululand-observer/news-headlines/2022/02/21/hillside-aluminium-casthouse-plant-refractories/>`_,
 `Hulamin 2013 report, refractory waste and disposal <https://www.hulamin.com/iar2013/downloads/hulamin_iar_2013.pdf#page=57>`_ and
-`Hulamin 2024 report, refractory recovery plans <https://www.hulamin.com/sites/default/files/downloads/_Hulamin_IAR_for%20the%20year%20ended%202024.pdf#page=111>`_.
+`Hulamin 2024 report, refractory recovery plans <https://www.hulamin.com/sites/default/files/downloads/_Hulamin_IAR_for%20the%20year%20ended%202024.pdf#page=111>`_,
+`Mozambique environmental indicators, Table Q.5.1 <https://www.ine.gov.mz/documents/20119/105462/Indicadores%20Basicos%20do%20Ambiente%202017%20-%202021.pdf/3cde57af-0dd7-df6c-55ad-645eaecfcacf?download=true&t=1686305531530&version=1.0#page=33>`__,
+`Mavoco hazardous waste landfill, design and clients <https://www.tec.co.mz/en/aterro-industrial-de-residuos-perigosos-de-mavoco/>`__,
+`Mozal ASI audit, sections 6.7b–d <https://aluminium-stewardship.org/wp-content/uploads/2025/06/ASI-Summary-Audit-Report-Mozal-SA-Certificate-204-PS-Rev-2.pdf#page=11>`__.
 
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
