@@ -17530,6 +17530,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-4a8d844635b7637e", "3.9", 0),
         ("bp-38b0e6fc668d17e9", "3.12", 1),
         pytest.param("bp-8e12863c3d36737e", "3.12", 0, id="perovskite-contact-aluminium-waste"),
+        pytest.param("bp-40ab7bc99001c868", "3.12", 0, id="perovskite-module-scrap-stock"),
         ("bp-2ffd6d9d96e8af3c", "3.12", 0),
         ("bp-fb36b57c4751ac7d", "3.12", 0),
         ("bp-17557527b93c3bc6", "3.12", 0),
@@ -17793,6 +17794,8 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert exchange["name"] == "Cationic resin, at plant"
     elif rule_id == "bp-782c14f0ae16e98d":
         assert exchange["amount"] == pytest.approx(0.07111 * 48)
+    elif rule_id == "bp-40ab7bc99001c868":
+        assert exchange["amount"] == demand["amount"] < 0
     else:
         assert exchange["amount"] == abs(match.get("amount", 2.5))
     assert document.data == [dataset]

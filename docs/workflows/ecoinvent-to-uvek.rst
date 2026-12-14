@@ -20860,18 +20860,19 @@ suppliers represent secondary conversion before electrolytic refining.
 The native supplier uses its own electricity, slag and allocation
 assumptions and omits the original incoming scrap logistics. For that
 positive demand alone, the native climate score is about 17% lower
-and water use is about 6.6 times higher. The negative exchange stays
-open. The original converter takes more raw scrap than this separate
-exchange returns. The pair therefore still carries upstream freight.
-The study does not establish the destination of the returned scrap.
-The source study explicitly excludes the use and end-of-life of the
-sold module. It describes manufacturing waste handling in general.
-The two scrap entries in the assembly worksheet have no supplier notes.
-The recorded negative exchange could represent a manufacturing scrap
-handoff, but the public sources do not establish who accepts it, what
-collection is included, or whether the sign is intended as a credit.
+and water use is about 6.6 times higher. The negative exchange now
+uses UVEK's scrap stock for precious-metal recovery. Its full negative
+mass stays in the inventory. Both databases give their scrap stock a
+positive reference output with no assigned production burden. In UVEK,
+preparation burdens belong to the separate printed-wiring-board
+treatment process. The source market adds freight to the stock.
+The scoped mapping therefore drops the freight credit, about 0.20 g
+CO₂ equivalent per square metre, and adds no recycling claim. The
+study covers manufacturing and gives no receiving facility or scrap
+grade. This approval covers only the recorded module-assembly exchange.
 `CLIC perovskite module assembly, version 1.0.0 <https://clic.psi.ch/datasets/perovskite-photovoltaic-module-assembly/versions/1.0.0/>`_,
 `Roffeis et al., section 2.2 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`_,
+`UVEK ICT inventory, Table 2.2-1, electronics scrap <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=32>`_,
 `Boliden Rönnskär, secondary copper conversion <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
 The European-energy SHIFT6m logic chip (4108) restores the naphtha
