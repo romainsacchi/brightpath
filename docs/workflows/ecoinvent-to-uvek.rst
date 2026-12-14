@@ -13264,6 +13264,18 @@ exchange amounts.
 `Kokkola environmental permit 278/2021, p. 12 and condition 2 <https://ylupa.avi.fi/api/v1/documents/attachment/11189361#page=12>`_,
 `Quzhou assessment, 2018 output and carbonate finishing <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/48bd1776d29d4d41bef6307a2735fe9d.pdf#page=54>`_.
 
+The 2024 Kokkola reports narrow the water and air boundaries. Jervois
+reports 0.758 million m³ each of withdrawal and discharge and
+4.97 million m³ of internal water recycling. Its wastewater receives
+chemical pretreatment before it goes to Umicore's industrial treatment
+plant. The municipal air inventory assigns 532 kg of airborne cobalt
+to Jervois and 127 kg to Umicore that year. These are site totals across
+products. A carbonate inventory needs the relevant share of each
+operation's emissions and treatment, and the recycled water cannot be
+added to the site withdrawal.
+`Jervois 2024 sustainability report, p. 25 <https://jervoisglobal.com/wp-content/uploads/2025/08/2024-Sustainability-Report-Final-with-Annexes-1.pdf#page=25>`_,
+`Kokkola 2024 air-quality report, Annex 4, cobalt <https://www.kokkola.fi/tiedostot/ilmanlaadun-yhteistarkkailun-vuosiraportti-2024/#page=59>`_.
+
 The Guizhou refinery design gives a second route from cobalt sulfate,
 using ammonium bicarbonate. UVEK has both named reagents. The design's
 wash rate is about 7.43 kg per kilogram of dry cobalt carbonate, but
@@ -13378,6 +13390,17 @@ omit additional finishing, emissions, freight and salt recovery.
 Their freshwater ecotoxicity is positive, unlike the partial screen
 using native cobalt sulfate. This identifies a more plausible feed
 model for further review. It does not establish a complete helper.
+
+The GREET sulfate table also gives direct air emissions from operations
+other than fuel combustion. At the theoretical sulfate input for one
+kilogram of dry carbonate, the mass and economic allocation cases
+give 3.15 and 10.35 g of fine particles, 27.36 and 89.93 g of particles
+between 2.5 and 10 µm, and 3.59 and 15.71 g of sulfur dioxide,
+respectively. The coarse fraction is the reported PM10 minus PM2.5.
+The same cases report 49 and 120 litres of fresh water consumption
+before the separate carbonate stage. The table gives no cobalt
+discharge, tailings or wastewater inventory for this feed. Its water
+consumption cannot serve as the volume of wastewater to treat.
 `Dai et al., GREET cobalt update, section 2.3 and Tables 4, 10 and 11 <https://greet.anl.gov/files/update_cobalt>`_,
 `Crenna et al., NMC811 worksheet, rows 210–220 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
 `Tongxiang assessment, Tables 4.1-2 and 4.1-6 and Figure 4.6-1 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf>`_.
