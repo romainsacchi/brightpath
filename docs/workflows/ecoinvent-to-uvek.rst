@@ -31846,6 +31846,33 @@ the recorded purchase separately from installation and disposal.
 `Tokai COBEX cathode footprints, section 3 <https://icsoba.org/assets/files/publications/2024/Shorts/AL31S%20-%20Towards%20Greener%20Aluminium%20Production%20-%20A%20Carbon%20Footprint%20Assessment%20of%20Graphitized%20Cathodes%20for%20Electrolysis%20Pots.pdf#page=3>`_ and
 `China National Institute of Standardization, GB 25324–2022, Table 3 <https://www.cnis.ac.cn/ynbm/zhfy/kydt/202306/t20230606_55426.html>`_.
 
+Wanji's monitoring plan isolates two lines that make finished,
+fully graphitized cathode blocks through machining. The reported
+annual utilities divided by their 50,000-tonne combined capacity
+give 4.24 kWh of electricity and 0.198 m³ of natural gas per kg.
+Reading the plan's unit-use columns as per tonne gives 1.124 kWh
+and 0.080 m³ per kg. Neither pair is confirmed against measured
+production.
+The annual purchases give only 0.555 kg of calcined coke and
+0.306 kg of pitch per kg at capacity. Together they fall short
+of the finished mass by 0.139 kg before baking or cutting losses.
+The process recirculates rejects and sells machining offcuts.
+Internal recirculation cannot supply fresh mass at steady state.
+A trade report gives more than 3,000 tonnes of average monthly
+production in 2021 and also mentions other products. It does
+not tie the cathode output to Table 4-3's purchases.
+
+A distributor lists Wanji's fully graphitized and impregnated
+blocks for sale outside China. This supports an export scenario
+for this grade without linking it to a specific 2019 CLIC region.
+The next check is to match annual purchases to actual finished
+cathode output, net packing losses and any separately counted
+grades. The current figures support a utility sensitivity but
+leave the material balance open for a helper.
+`Wanji monitoring plan, Tables 4-3 and 4-4 and Figure 4-2 <https://wanjigroup.com/Upload/file/20220810/1660100599607278.pdf#page=24>`_,
+`China Nonferrous Metals News, Wanji 2021 operating account <https://www.cnmn.com.cn/ShowNews1.aspx?id=432652>`_,
+`Simonsen, Wanji cathode supply grades, p. 8 <https://www.simonsen.eu/wp-content/uploads/2025/10/Dynasty-Update-2007-rev-compressed-1.pdf#page=9>`_.
+
 For the EU27 and EFTA purchase (4347), a French Senate record identifies
 Carbone Savoie as a supplier to Dunkerque and Saint-Jean-de-Maurienne.
 Regulators document a two-site route. Vénissieux bakes blocks before
