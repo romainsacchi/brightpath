@@ -30270,9 +30270,20 @@ handoff for those exact 15.39 g per kilogram of billet. BrightPath
 preserves the full mass as a receiving service with no separately
 modeled disposal, recycling, freight, or avoided material credit.
 The diagram leaves the receiving equipment and sludge conditioning
-unspecified. The blast-furnace sludge and gas sulfur cream still need
-their own receiving operations. The Korean sludge row comes from a
-different study and is outside this approval.
+unspecified. The Korean sludge row comes from a different study and is
+outside this approval.
+
+Figure S1 shows a separate arrow carrying 1.94 kg of gas sulfur cream
+from the site's power plant into the steel plant. Table S2 lists the
+flow under waste from another workshop, before the steel plant's own
+emissions and waste. BrightPath maps that exact archived negative
+exchange to a positive input of 3.18 g per kilogram of billet from an
+internal transfer helper. The helper represents the transfer at the
+steel plant boundary. It assigns no additional power generation,
+disposal, freight, processing or avoided product credit. The study
+does not specify what the steel plant does with the material after
+receipt. The blast-furnace sludge link still needs its own treatment
+decision.
 `Ma et al., supplementary Figure S1 and Tables S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 42, 85 and 93 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
@@ -30301,16 +30312,12 @@ zinc-rich and iron-rich streams. Ma et al. give no zinc assay, solids
 content or receiving operation for the blast-furnace sludge, so the
 existing internal steelmaking-sludge handoff does not cover it.
 
-The Laiwu coke works has a separate recovery route for sulfur-bearing
-desulfurisation waste. Its design treats 182,750 tonnes of spent liquor
-per year and produces 42,500 tonnes of 98% sulfuric acid for internal
-use. This corresponds to 0.228 kg of active acid per kg of incoming
-liquor at the design rates. The figure applies to the mixed liquor,
-whereas Ma et al. list gas sulfur cream as a separate residue.
-Applying the Laiwu yield to that mass or assuming it credits purchased
-acid would require the cream's sulfur and moisture content and a
-documented receiving process. The two exact exchanges stay outside
-the existing approval.
+The Laiwu coke works treats 182,750 tonnes of spent desulfurisation
+liquor per year and produces 42,500 tonnes of 98% sulfuric acid for
+internal use at design rates. The resulting 0.228 kg of active acid per
+kg of incoming liquor applies to a different material and recovery
+operation. The Shandong steel transfer uses the source study's mass and
+destination directly.
 `Yang and Ren, waste dust and sludge treatment at Rizhao Steel <https://doi.org/10.13228/j.boyuan.issn0449-749x.20180375>`_,
 `Shandong Rizhao steel base environmental assessment, solid waste routes <https://www.mee.gov.cn/ywdt/gsgg/gongshi/gsq/201210/W020121019511826041151.pdf#page=28>`_,
 `Jinan environmental authority, Laiwu acid recovery project design <https://jnepb.jinan.gov.cn/col10490/art/2021/art_10490_4763588.html>`_.

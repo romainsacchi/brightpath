@@ -15404,6 +15404,36 @@ def test_gold_vegetation_handoff_preserves_mass_without_offsite_treatment(code, 
     )
 
 
+def test_shandong_gas_sulfur_cream_and_steelmaking_sludge_use_distinct_scoped_transfers():
+    rule_id = "bp-464583e0d19e85ed"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    sludge, sulfur = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = sulfur["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    supplier = {**rule(rule_id)["source"], "type": "technosphere"}
+    demands = [{**supplier, **alternative["exchange_match"]} for alternative in (sulfur, sludge)]
+    row = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    document = InventoryDocument(data=[row], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    converted = next(dataset for dataset in result.value.data if dataset["code"] == owner["code"])
+    helpers = {dataset["code"]: dataset for dataset in result.value.data if "brightpath_conversion" in dataset}
+    for demand, original, expected in zip(converted["exchanges"][1:], demands, (sulfur, sludge), strict=True):
+        assert demand["amount"] == -original["amount"]
+        assert helpers[demand["input"][1]]["brightpath_conversion"]["recipe_id"] == expected["recipe_id"]
+    assert document.data == [row]
+
+    outside = document.replace(data=[{**row, "code": "unreviewed-steelworks"}])
+    rejected = execute_background_migration(outside, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_solar_potassium_nitrate_recombines_the_two_native_nutrient_shares():
     rule_id = "bp-b670b0aae6df20e1"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
