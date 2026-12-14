@@ -17011,7 +17011,7 @@
       ],
       "archived_amount": -0.051,
       "archived_amount_sign": -1,
-      "basis": "The original table reports remelting dross and skimmings, and the study states that its gate-to-gate calculation includes dross recycling. The archived supplier instead selects a dross from Al electrolysis market. The existing landfill treatment for smelting dross does not represent recycling of these skimmings. Confirm recycling, recovery and residue boundaries before linking this exact output.",
+      "basis": "The original table reports remelting dross and skimmings, and the study includes dross recycling within its gate-to-gate calculation. The archived supplier selects an electrolysis dross market. The existing landfill treats a different waste and provides a different service. A published European rotary-furnace case uses a mixed feed including bottom ash and shavings, with 72% alloy output in the salt-recovery scenario. The source remelting dross contains 44% metal. Verify a recovery and residue balance for that dross before selecting a treatment supplier.",
       "links": [
         {
           "consumer_id": 4382,
@@ -17035,7 +17035,8 @@
         "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 30)",
         "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 11)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)",
+        "https://doi.org/10.1016/j.wasman.2024.04.023 (European rotary furnace, mixed feed and salt slag treatment case)"
       ]
     },
     {

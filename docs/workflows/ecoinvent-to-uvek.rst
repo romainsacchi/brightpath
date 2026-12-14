@@ -34438,6 +34438,28 @@ not establish that they follow the same recovery route or credit boundary.
 `European Aluminium Environmental Profile Report 2018, Table 8-2 and section 8.8.2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_,
 `RAWCLIC aluminium workbook, PR12_Al_EUR_Recycling rows 20, 24, 30 and 33 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+A published European rotary-furnace study reports about 720 kg of
+alloy per tonne of mixed dross, bottom ash and shavings when salt
+slag goes to recovery. Applying that yield to the CLIC dross would
+give about 36.7 kg of alloy per tonne of ingot. Table 8-2 puts only
+22.4 kg of metal in the same dross flow. The mixed feed's recovery
+yield is therefore unsuitable for a dross-only treatment. The
+European Aluminium report also states that its 2015 survey did not
+collect specific data to update the dross and salt-slag inventories.
+
+At the published CLIC dose, a UVEK screen of the mixed-feed study's
+common inputs gives about 0.013 kg CO₂ equivalent per kilogram of
+ingot with salt-slag landfill and 0.016 with salt-slag recovery.
+It covers fuel, electricity, water, common salts and other matched
+inputs. The heat supply includes combustion. The screen excludes
+separate reported releases, calcium fluoride, waste handling and
+recovery credits. These figures show the input requirements of two
+handling scenarios. The CLIC exchange needs a recovery balance for
+the dross and evidence for how the residual slag is handled.
+`European Aluminium, sections 8.7 and 8.8 and Table 8-2 <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=74>`_,
+`Vallejo Olivares et al., European rotary furnace study <https://doi.org/10.1016/j.wasman.2024.04.023>`_,
+`Vallejo Olivares et al., MOLTEN 2024, Table 1 <https://www.researchgate.net/publication/384199829_Measuring_circular_economy_through_life_cycle_assessment_-_challenges_and_recommendations_based_on_a_study_on_recycling_of_Al_dross_bottom_ash_and_shavings>`_.
+
 The South and North American primary casting inventories (4332 and 4343)
 and the European scrap remelting inventory (4382) now reuse the native
 membrane-cell gaseous chlorine plant. Their doses match the published
