@@ -31882,6 +31882,26 @@ distinction and a compatible receiving inventory.
 `Highveld 2013 report, production and steelworks waste tables <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_,
 `South African compliance report 2008–2009, section 7.1.2 <https://cer.org.za/wp-content/uploads/2010/05/NECER-2008-9.pdf#page=25>`_.
 
+The November 2012 Highveld power-project assessment describes wet
+scrubbers on the closed-top ironmaking furnaces and on the shaking
+ladles. It separately identifies dry electrostatic dust collection
+on the basic oxygen furnaces. The kiln gas also passes through an
+electrostatic precipitator after spray cooling. The 2007 inspection
+describes capture during charging. That observation and the later
+equipment description cover different parts of the production
+sequence. Weber's inventories still leave the point of collection,
+as-received water content and final handling of each archived
+dust exchange unspecified.
+
+An independent South African steelworks study of samples collected in
+2012 reports different leaching classifications for ironmaking and
+steelmaking slimes. It does not identify a sample corresponding to
+Weber's dust or Blume's separate Mapochs dust. The documented wet
+capture routes make it important to resolve the residue's measurement
+basis before assigning cement stabilisation or a native landfill.
+`Highveld draft assessment, November 2012, sections 2.1.1–2.1.2 <https://www.escience.co.za/project_pdf/DHRS/DHSR%20Draft%20Scoping%20Report%20for%20Public%20Comment.pdf#page=14>`_,
+`Schoeman, 2022 thesis, Table 3-2, measured waste-stream classifications <https://www.researchgate.net/publication/386989367_A_zero-waste_multi-criteria_decision-support_model_for_the_Iron_and_Steel_Industry_in_developing_countries_in_Southern_Africa>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
