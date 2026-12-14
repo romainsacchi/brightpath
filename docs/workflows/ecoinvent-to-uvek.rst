@@ -16485,7 +16485,13 @@ acid coproduct therefore cannot support a resale credit or determine
 the allocation until its concentration and sulfur feed are reconciled.
 The design's solvent-recovery efficiency describes the distillation
 loop and does not resolve the separate dryer loss.
+The management plan also attributes the same monthly acid quantity
+to the downstream amine product, while the capacity and batch tables
+assign it to the monomer. Both tables describe the same quantity.
+They cannot establish two coproduct streams or which line bears their
+recovery burdens.
 `Ganesh Polychem assessment, sections 1.2.1, 2.4.1 and 2.6.1 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=77>`_,
+`Ganesh Polychem assessment, dilute acid management plan, section 2.5.3 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=85>`_,
 `Indian Expert Appraisal Committee, amendment 19.4.3 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/010320173QJVQR6U19theEACMinutesofmeeting.pdf#page=61>`_.
 
 Jiangmen publishes a separate polysulfone line balance. It uses
@@ -16495,13 +16501,32 @@ can supply roughly 565 tonnes of base resin before losses, short of
 the reported 600 tonnes. The report also names NMP in the detailed
 wastewater balance and sulfolane in the summary. Its feed and
 wastewater coefficients therefore need reconciliation before use.
-The same polysulfone supplier remains blocked for CLIC 1375 and 3711.
-The next approval needs plant-level energy and solvent fate for a
-matched monomer route, followed by a resin balance with consistent
-material quantities and solvent treatment.
 `Jiangmen Youju assessment, section 4.4.3.1 and Table 4.4-12 <https://www.jiangmen.gov.cn/attachment/0/310/310021/3129045.pdf#page=216>`_,
 `NIST, bisphenol A molecular mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=C80057>`_,
 `US DOE, polysulfone repeating unit <https://stage.energy.gov/sites/default/files/2014/05/f15/APR13_Energy_Storage_g_VI_Focused_Fundmntl_Research_0.pdf#page=135>`_.
+
+The separate Jiangmen pilot assessment lists 309.5 tonnes of
+bisphenol A for 600 tonnes of polysulfone. At the correct molar mass,
+that is enough for about 600 tonnes of base resin before losses. Its
+process description specifies NMP for this resin, and its solvent
+recovery description follows NMP in the wash water. This supports
+using NMP as the candidate solvent. The raw material table aggregates
+the chlorinated sulfone monomer and carbonate across three resins, so
+it cannot give a measured dose for this line. Theoretical requirements
+are about 389 tonnes of monomer and 144 tonnes of sodium carbonate
+for 600 tonnes of resin, before losses and reagent excess.
+
+The Zhuhai assessment independently gives about 4.12 litres of spent
+purification water per kilogram of polysulfone at design output.
+The earlier Jiangmen balance gives about 4.17 kg per kilogram for
+the comparable stream, excluding drying condensate. The close values
+support the volume scale. They leave wastewater composition, releases
+after treatment and energy for polymerisation and solvent recovery
+unverified. The two archived polysulfone purchases remain open
+pending a compatible monomer inventory and a complete resin balance.
+`Jiangmen pilot assessment, Tables 4.1-1 and 4.1-3 <https://www.jiangmen.gov.cn/attachment/0/281/281150/2946388.pdf#page=115>`_,
+`Jiangmen pilot assessment, polysulfone process description <https://www.jiangmen.gov.cn/attachment/0/281/281150/2946387.pdf#page=144>`_,
+`Zhuhai polysulfone purification water balance <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438013/3922189.pdf#page=129>`_.
 
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
