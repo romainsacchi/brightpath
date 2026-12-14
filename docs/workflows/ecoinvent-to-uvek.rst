@@ -30300,6 +30300,29 @@ combustion as a furnace proxy. They exclude cut-specific air and
 water releases and final transport. The pooled yield and generic
 treatment cannot establish those releases for the purchased solvent.
 Keep the exact anthracene oil exchange open.
+The Xinhe design lists two anthracene-oil cuts at 25,500 and 14,500
+tonnes per year. Its detailed balance combines them but keeps 12,000
+tonnes of ordinary wash oil separate. The plant describes the
+anthracene-oil cut at 300–360 °C. It lists a narrower 270–300 °C
+fraction for naphthalene wash oil, with specifications for keeping
+solids out at low temperature. Its own wash-oil product is the
+broader 230–300 °C cut. A separate engineering design uses
+anthracene oil to extract naphthalene from wash water. That example
+supports the choice of material family. It does not identify either
+Xinhe cut as a match for the Taranto gas absorber. The next check
+is the fresh oil's distillation and low-temperature specifications.
+The Xinhe material balance gives 1.052 kg of coal tar per kilogram
+of saleable products under mass allocation. The shared boiler and
+thermal-oil heater use about 2.33 MJ of natural gas on that basis,
+before the separate naphthalene and pitch heaters. The plant-wide
+electricity figure is 0.0253 kWh on the same basis. These are design
+estimates for a possible helper. The boiler gas includes steam
+generation, so adding the reported steam as a purchase would count
+it twice.
+`Xinhe design, sections 4.1.2 and 4.2.2.1 and Table 4.3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53>`_,
+`Xinhe design, Tables 4.3-2 and 4.3-3 and Figure 4-3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79>`_,
+`Hydrocarbon extraction design, claims 5–7 <https://patents.google.com/patent/US3471999A/en>`_.
+
 `thyssenkrupp Uhde, tar refining, section 17 <https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24>`_,
 `JICA, original layout of Table 2.14 <https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74>`_.
 `Danish EPA, 2017 Nyborg permit, technical report pp. 9–17 and baseline report section 2.1 <https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=107>`_,

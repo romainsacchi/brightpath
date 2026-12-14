@@ -17731,7 +17731,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Figure 2 identifies anthracene oil at the recorded dose. Taranto used it to absorb residual naphthalene from coke-oven gas and regenerated it onsite. The original line stopped in 2013. The equipment reference and Nyborg permit identify anthracene oil as a primary coal-tar distillate, separate from finished creosote and later wash oil workup. JICA Table 2.14 gives 0.193 kg of combined steam per kg of tar for the large Otto design, not two steam inputs of 0.193 kg. The two Otto energy cases and Nyborg's pooled yield give a UVEK-only material and utility screen of 1.10–1.15 kg CO₂-equivalent per kg of distillate. The screen uses a general treatment proxy for the reported water volume and leaves out cut-specific air and wastewater releases and final freight. The pooled measurements cannot establish these releases for the purchased solvent. Keep the exact exchange open for a grade-matched distillate model.",
+      "basis": "Figure 2 identifies purchased anthracene oil at the recorded dose. Taranto used it to absorb residual naphthalene from coke-oven gas and regenerated it onsite. The original line stopped in 2013. Nyborg identifies separate anthracene-oil fractions but reports pooled product yields. The Xinhe design distinguishes ordinary wash oil, a 270–300 °C naphthalene wash-oil grade that it does not specify for its own output, and two anthracene-oil fractions in its primary distillation. Its utility table includes downstream refining and pitch operations. Its documented oil transfer temperatures do not provide a cloud point or establish performance in the Taranto absorber. A separate extraction design confirms that a suitable anthracene oil can be used for naphthalene removal. Establish the matched fresh-oil specification before assigning the distillation inventory, and keep Taranto's onsite regeneration outside the supplier.",
       "links": [
         {
           "consumer_id": 4600,
@@ -17765,7 +17765,9 @@
         "https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8 (tar dewatering and separate wastewater routes)",
         "Exact UVEK 2025 European light fuel oil and creosote supplier identities",
         "https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24 (primary tar refining and product cuts)",
-        "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)"
+        "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)",
+        "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (section 4.1.2 and Tables 4.1-1, 4.1-4 and 4.1-5, product distinctions)",
+        "https://patents.google.com/patent/US3471999A/en (claims 5–7, anthracene oil as a possible solvent in an indirect naphthalene-removal design)"
       ]
     },
     {
