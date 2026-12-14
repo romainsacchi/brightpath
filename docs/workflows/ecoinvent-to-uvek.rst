@@ -12956,6 +12956,25 @@ and the product mass. The workbook does not identify a solvent or justify
 its treatment. Reusing either inventory would change the baseline
 supplier and bring in an unresolved waste model.
 
+The workbook scales those input quantities to one kilogram of cobalt
+oxide and declares one kilogram of cobalt carbonate as the output.
+Dai et al. report the two cobalt intermediates as hydrated salts and
+caustic soda as a 32% solution. The linked workbook rows specify
+anhydrous salts and an active-mass caustic supplier. Interpreting the
+two salt purchases on Dai's hydrate basis gives 0.725 kg of cobalt,
+close to the 0.734 kg in one kilogram of oxide. The linked
+anhydrous basis instead gives 1.323 kg. One kilogram of pure
+carbonate contains 0.495 kg of cobalt. The caustic charge on the
+original solution basis would supply 0.470 kg of active caustic
+before correcting the product basis, versus 1.468 kg recorded.
+Neither interpreting the salts as hydrates nor changing the oxide
+denominator makes the subtraction a measured waste flow. Before
+reusing either variant, reconcile the reagent forms, account for
+the solid and liquor outputs and isolate the stages up to carbonate
+drying from the oxide calcination step.
+`Dai et al., GREET cobalt inventory, section 2.3.2 and Table 5 <https://greet.anl.gov/files/update_cobalt#page=15>`__,
+`BAT4EVER workbook, 0.Co rows 159–170, 208–240 and 266–298 <https://zenodo.org/records/12724733>`__.
+
 `Swartz et al., cobalt carbonate precipitation, p. 390 <https://www.saimm.co.za/Conferences/Hydro2009/385-400_Swartz.pdf#page=7>`_,
 `Life Cycle Assessment of Different Sorbents at Early Stage, Appendix, cobalt acetate route <https://www.researchgate.net/publication/359907329_Life_Cycle_Assessment_of_Different_Sorbents_at_Early_Stage>`_.
 
