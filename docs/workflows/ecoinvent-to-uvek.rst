@@ -4816,6 +4816,20 @@ archived gross mass.
 `Micon/KGHM technical report, Table 17.3 and Figure 17.5 <https://kghm.com/sites/default/files/document-attachments/kghm_technical_report_micon.pdf#page=126>`_,
 `British Columbia Geological Survey, INCO flash-smelting design, Tables 7 and 8 <https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/Paper/BCGS_P1981-05.pdf#page=40>`_.
 
+The European industrial reference describes the gas treatment at Legnica.
+The shaft furnaces send cleaned process gas to the local power plant as
+fuel, where the resulting flue gas is desulfurised. Gas from the later
+conversion of matte to blister has a separate treatment route. The
+secondary shaft-furnace stacks have a reported maximum flow of
+22,000 normal cubic metres per hour and sampled sulfur dioxide
+concentrations of 0.5–78 milligrams per normal cubic metre. Multiplying
+the two upper values gives an indicative 1.72 kg per hour for that stream.
+The values are unpaired and the power plant handles the primary gas, so
+this calculation cannot give total emissions per kilogram of matte.
+A helper still needs shaft-furnace fuel use, matte output and the primary
+gas-treatment burden on the same basis.
+`European Commission, non-ferrous metals reference, sections 3.3.3.2 and 3.3.3.6 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`__.
+
 The aluminium-tab inventories buy primary ingot through a wrought-alloy
 market link and record casting infrastructure and sheet rolling separately.
 The source market link supplies generic primary ingot. The native European
