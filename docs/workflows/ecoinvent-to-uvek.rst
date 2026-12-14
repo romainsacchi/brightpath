@@ -30097,8 +30097,8 @@ the shipments by cut. The figures show the scale of that route, but
 cannot determine its regional share or reconcile differences in stock
 drawdown and reporting coverage. In Qatar, the operator documents
 carbon lining going to a steel electric arc furnace and refractory
-lining going to cement producers. A regional helper needs to distinguish
-these treatment routes before assigning the carbon-lining burden.
+lining going to cement producers. The helpers use separate routes for
+the carbon and refractory cuts.
 `IAI Gulf product sheet, cells I77:J78 and I89:J89 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `EGA's 2019 shipments to cement plants <https://media.ega.ae/ega-marks-global-recycling-day-after-reaching-highest-ever-levels-of-recycling-last-year/>`__,
 `Qatalum, waste recycling by cut, pp. 37–39 <https://www.qatalum.com/Media/Publications/Documents/QATALUM-SR2016-9%20Oct_E%5B1%5D.pdf#page=37>`_.
@@ -30111,7 +30111,19 @@ survey's first cut would produce 11–21 kg of gross CO₂ per tonne of
 aluminium. The corresponding range for the refractory cut is 0–3.9 kg.
 These bounds use the published ranges for carbon content. They give
 neither measured emissions nor the net change from replacing fuel.
-The carbon-rich recycling exchange still needs a supplier decision.
+The 7.549 g of first-cut lining per kilogram of liquid aluminium
+uses a medium-confidence helper based on the documented Sohar route
+in Oman. The smelter has supplied first-cut material for steelmaking
+since 2017. The helper models crushing, handling and delivery of
+feed to the steelworks. It uses 4 Wh/kg of UVEK Middle East grid
+electricity and 10 km of bulk lorry transport. Both quantities are
+estimates. The transfer ends at the steelworks gate. Furnace
+operation and emissions stay with the steel system. The helper takes
+no credit for displaced ingredients. Fines yield and treatment are
+unknown, as are the shares of other Gulf routes.
+`IAI case study on the Sohar first-cut route, p. 63 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=63>`_ and
+`Sohar Aluminium tender for spent pot lining transport <https://www.sohar-aluminium.com/sites/default/files/2020-20-022%20Transportation%20of%20Spent%20Pot%20Lining%20Waste.pdf>`_.
+
 `Al Jawi et al., Ras Al Khaimah kiln study <https://doi.org/10.1007/978-3-030-36408-3_172>`_,
 `IAI composition ranges for the two cuts, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=16>`_.
 

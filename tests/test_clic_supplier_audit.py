@@ -2941,7 +2941,6 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
     assert {(link["consumer_id"], link["exchange_index"]) for link in review["links"]} == {
         (4331, 8),
         (4347, 9),
-        (4356, 8),
     }
     (link,) = (link for link in review["links"] if link["consumer_id"] == 4331)
     owner = link["runtime_owner"]
@@ -5260,11 +5259,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4356,
             6557,
-            [5, 8, 9, 13, 14, 15],
+            [5, 13, 14, 15],
             [
                 "cathode carbon",
-                "carbon fraction",
-                "refractory fraction",
                 "carbon or mix in row 91",
                 "scrubber sludge",
                 "IAI row 93",
