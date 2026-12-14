@@ -33879,6 +33879,20 @@ and leachate.
 `Shandong hazardous-waste survey, Figure 2 and discussion <https://html.rhhz.net/QLGYDXXB/html/658bce7b-041d-4b50-8f76-43261289b442.htm>`_,
 `Doka, underground deposit inventory, section 10.2 <https://www.doka.ch/13_III_Landfills.pdf#page=85>`_.
 
+The Shandong Pingfu operating report documents a lined surface cell
+used for solidified fly ash. The site collects about 10 m³ of leachate
+per day, treats it and reuses it in production. The report lists
+cement and other materials in the centre's shared transport totals.
+Those totals do not give a pretreatment recipe for one kilogram of
+deposited waste. A second regional facility design separates
+stabilisation from direct placement of eligible salts. These are
+different services with different inputs. Neither facility can be
+assigned to the two archived steelworks rows from their landfill
+labels alone. Identifying the residue would allow the pretreatment
+step and receiving cell to be selected together.
+`Pingfu operating acceptance report, sections 3.4 and 3.6–4.1 <https://en.beur.net.cn/uploads/20210916/9ed81008a733d75853fe6c398b00e1bb.pdf#page=19>`_,
+`Shandong environmental assessment, direct placement and pretreatment, section 2.5.1 <https://www.sypip.cn/uploadfile/2026/0803/20260803084132147.pdf#page=82>`_.
+
 The African anode-paste inventory (4359) uses the same underground
 deposit market for 2.880 kg per tonne. That mass is the hazardous
 portion of 3.458 kg per tonne of other industrial waste for landfill.
