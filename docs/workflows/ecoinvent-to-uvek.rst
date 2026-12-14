@@ -1481,6 +1481,16 @@ that balance. The same design makes Z-200 with a separate sodium
 thioglycolate coproduct. Its shared production and waste burdens need
 to be accounted for together.
 
+The 0.15 kg collector purchase in the Xinjiang cobalt inventory (4447)
+uses the existing delivered sodium n-butyl xanthate powder helper.
+TianGong records 150 kg of butyl xanthate per tonne of cobalt sulfate
+and identifies the flow by CAS 141-33-3, the sodium n-butyl salt.
+BrightPath preserves the purchased mass and the other collector
+exchanges. The powder grade and domestic delivery are proxies for
+the original purchase. Its supplier, assay and form remain unknown.
+`TianGong butyl xanthate flow <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=b99b4043-8400-4d1b-bb34-c5b646bbb876&version=00.01.005>`_,
+`PubChem, sodium n-butyl xanthate <https://pubchem.ncbi.nlm.nih.gov/compound/23667651>`_.
+
 The 1.01 g generic purchase per kilogram of cobalt sulfate matches the
 N902 copper extractant named by Zhang et al. The supplier catalogue
 has no equivalent N902 production inventory. An industrial reference

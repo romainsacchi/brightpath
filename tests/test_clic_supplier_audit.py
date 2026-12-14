@@ -5347,12 +5347,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [13, 14, 16, 21, 22, 26, 28, 29],
+            [13, 14, 16, 22, 26, 28, 29],
             [
                 "Equal amounts do not distinguish the two rows",
                 "Equal amounts do not distinguish the two rows",
                 "separately from 12.45 kg of sodium sulfide",
-                "butyl xanthate",
                 "butylamine aerofloat",
                 "N902 formulation",
                 "verified P507 supply",
@@ -7059,15 +7058,16 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
 
 
 @pytest.mark.parametrize(
-    "code,amount",
+    "code,amount,recipe_id",
     [
-        ("rawclic-reviewed-0197", 109.8265895953757),
-        ("rawclic-reviewed-0294", 0.01 / 1500),
-        ("rawclic-reviewed-0187", 0.0006183787969285395),
-        ("rawclic-reviewed-0650", 0.0344),
+        ("rawclic-reviewed-0123", 0.15, "clic-fankou-delivered-sodium-butyl-xanthate-powder"),
+        ("rawclic-reviewed-0197", 109.8265895953757, "clic-liquid-sodium-ethyl-xanthate-za"),
+        ("rawclic-reviewed-0294", 0.01 / 1500, "clic-liquid-sodium-ethyl-xanthate-za"),
+        ("rawclic-reviewed-0187", 0.0006183787969285395, "clic-liquid-sodium-ethyl-xanthate-za"),
+        ("rawclic-reviewed-0650", 0.0344, "clic-liquid-sodium-ethyl-xanthate-za"),
     ],
 )
-def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(code, amount):
+def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(code, amount, recipe_id):
     rule_id = "bp-6046387e041ea5c2"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
@@ -7088,7 +7088,7 @@ def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(co
     assert result.succeeded, result.report.to_json()
     converted, *helpers = result.value.data
     (helper,) = [row for row in helpers if row["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]]
-    assert scope["recipe_id"] == "clic-liquid-sodium-ethyl-xanthate-za"
+    assert scope["recipe_id"] == recipe_id
     assert converted["exchanges"][1]["input"][1] == helper["code"]
     assert converted["exchanges"][1]["amount"] == amount
     assert original.data == [data]
