@@ -8406,6 +8406,25 @@ not give the silicone quantity or the dryer-only heat. The combined
 block cannot be assigned to either of the coat's two exchanges.
 `Hammar et al., section 2.3.5 and supplementary Tables S7 and S9 <https://doi.org/10.1007/s11367-024-02346-2>`_.
 
+A Zibo plant design separates cotton-knit softening, dewatering and
+gas-fired heat setting from the dye bath. Per kilogram of finished
+fabric, it specifies 5.00 litres of softened water and 135 g of
+commercial softener across those steps. Softening and dewatering
+send about 6.39 litres per kilogram to the site wastewater plant,
+including water carried in by the wet fabric. The design assigns
+about 36% of the softener mass to those two wastewater streams.
+The reported concentration range for pooled softening and dewatering
+water gives an illustrative raw chemical oxygen demand of 9.9–10.5 g
+per kilogram of finished fabric. It describes water before treatment.
+
+This gives a separate industrial benchmark for the finishing service.
+The plant totals do not isolate gas and electricity for this line,
+and the shared wastewater plant does not report releases or sludge
+assigned to this finish. The grade and dose used for the CLIC coat
+are also unspecified. BrightPath flags this exact finishing exchange
+with those gaps and retains the published 0.532 kg demand.
+`Zibo Yuhua environmental assessment, Tables 3.6-3 and 3.8-1 and Figure 3.7-1 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=88adadacafd847a38fd34570b5a45828.pdf#page=81>`_.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram

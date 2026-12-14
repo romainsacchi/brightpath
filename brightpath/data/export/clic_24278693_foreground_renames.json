@@ -8022,6 +8022,43 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "finishing, textile, knit cotton",
+        "finishing, textile, knit cotton",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The lab coat buys finishing after its separate fibre dyeing step. The native cotton refinement includes dyeing. The Zibo design isolates softening, dewatering and gas-fired heat setting. It gives a finishing water and softener balance, while the stage utilities and releases after shared wastewater treatment are not isolated. Keep the archived finishing amount on its reported basis pending a representative finishing-only inventory with utilities and waste treatment.",
+      "links": [
+        {
+          "consumer_id": 3993,
+          "consumer_publication": 6194,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.532,
+          "archived_comment": "Mapping disposition: proxy. 0.532 kg × 1 = 0.532 kilogram. System-model/version proxy: source ecoinvent 3.8 APOS provider 'finishing, textile, knit cotton', product 'Finishing, textile, knit cotton', location 'GLO'; target ecoinvent 3.12 cut-off provider 'finishing, textile, knit cotton', product 'finishing, textile, knit cotton', location 'GLO'.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "89de81efc187558aa399ee146e444491",
+            "identity": [
+              "lab coat production",
+              "lab coat",
+              "GLO",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-8fdc77c71f8440999e12a398b8b9b536"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137 (Francini et al., Table A4)",
+        "https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=88adadacafd847a38fd34570b5a45828.pdf#page=81 (Tables 3.6-3 and 3.8-1, Figure 3.7-1)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
