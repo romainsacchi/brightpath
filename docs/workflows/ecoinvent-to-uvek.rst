@@ -18559,9 +18559,10 @@ the two 22 nm VRAM exchanges and the logic wafer for the 30 exchanges
 for 45 nm power-management chips. This keeps the reported area, including
 separately listed foreground losses, and is not a match to the specific
 Taiwanese fab or its mask counts. UVEK uses its own factory yield, inputs,
-and regional electricity. The two 7 nm EUV GPU wafer purchases remain
-blocked because the generic logic inventory does not establish that
-technology. The separate soldering exchanges also remain blocked. The
+and regional electricity. The two GPU wafer purchases modelled in the
+workbook as 7 nm EUV remain open. The generic UVEK logic inventory
+cannot establish the wafer fabrication inputs and releases for this
+process. The separate soldering exchanges also remain blocked. The
 workbook describes reflow soldering services while the CLIC translation
 includes only the mass of the paste.
 `Falk et al., A100 unit-process workbook, rows 469–643 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
@@ -26281,6 +26282,19 @@ assumptions. Use the per-wafer figures for screening before applying
 the A100 inventory's own loss accounting. The study excludes fab
 waste treatment and does not establish a complete UVEK helper.
 `Garcia Bardon et al., 2023 logic technology assessment, Figures 2–6 and section III <https://iedm23.mapyourshow.com/mys_shared/iedm23/handouts/28-1_Wed_13242.pdf#page=3>`_.
+
+The ACT model, using an earlier imec study, gives a different
+lithography comparison. Its parameters imply about 1,074 kWh for a
+300 mm conventional 7 nm wafer and 1,520 kWh with EUV. At the
+combined archived area of 17.98 cm², this would add 11.3 kWh
+before any further yield adjustment. The 2023 imec figures
+instead imply a decrease of about 0.6 kWh over the same area.
+ACT also gives the two routes the same aggregate climate impact
+from process gases at a given abatement setting. The older
+parameters do not establish a direction or size for a UVEK
+electricity correction. They give no mass of individual gas
+releases to model in a helper.
+`Gupta et al., ACT, Table 7 and reference 33 <https://www.cs.cmu.edu/~18742/papers/Gupta2022.pdf#page=13>`_.
 
 TSMC's 2024 sustainability report gives the 2020 product carbon
 footprint for its N7–N10 group as 3,148 kg CO₂ equivalent per wafer,
