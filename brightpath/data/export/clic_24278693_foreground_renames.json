@@ -19951,7 +19951,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The Rönnskär study lists green liquor separately from purchased soda ash. The later workbooks use the same dense soda-ash market for both quantities. The site assessment describes green liquor used in pH adjustment and precipitation. Its supplying route, concentration and split of active compounds remain unspecified. Review that liquor separately before matching this exchange to a UVEK supply.",
+      "basis": "The Rönnskär study lists wet kraft green liquor separately from purchased soda ash. The later workbooks use the same dense soda-ash market for both. The original green liquor row is in the primary-copper column and implies 8,965.6 tonnes before allocation, not the roughly 15,000 tonnes in separate whole-site records. The site uses the liquor for pH adjustment and sulfide precipitation. At the published regional concentration bounds the primary-copper quantity corresponds to about 547–861 tonnes of sodium and 110–221 tonnes of sulfur in the two principal salts. The supplying mill, wet liquor assay and the chemicals actually required to replace or recover the exported sodium and sulfur remain unspecified. Verify those flows before choosing a UVEK helper for these exact quantities.",
       "links": [
         {
           "consumer_id": 4505,
@@ -20063,9 +20063,11 @@
         }
       ],
       "evidence": [
-        "https://doi.org/10.1007/s11367-021-02018-5 (Supplement SM-B, rows 56 and 61)",
+        "https://doi.org/10.1007/s11367-021-02018-5 (Supplement SM-B, rows 56 and 61, and SM-C, row 6)",
         "https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf (Rönnskär assessment, sections 5.3.5 and 5.5.3)",
-        "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär metal output sheets, rows 71 and 76)"
+        "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär metal output sheets, rows 71 and 76)",
+        "https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38 (Magnusson, Table 8, regional liquor composition)",
+        "https://publications.lib.chalmers.se/records/fulltext/213987/213987.pdf#page=47 (Lundberg, Table 12, kraft-mill sodium and sulfur balance)"
       ]
     },
     {

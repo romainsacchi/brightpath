@@ -25348,6 +25348,33 @@ the mills supplied this liquid as a burden-free residue.
 `Nordic Investment Bank, Rönnskär leach plant project <https://www.nib.int/loan/boliden-mineral-ab-22739>`__,
 `Rönnskär scrubber design study, Table 3.1.5 <https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf#page=29>`_.
 
+The original inventory puts green liquor in the primary-copper
+column. Reversing the 28.60% allocation to 67,257 tonnes of
+Aitik cathode gives 8,965.6 tonnes of liquor for the flows covered
+by that column. Using the 17.46% allocation for general site
+flows instead gives 14,683.7 tonnes. The latter is close to the
+whole-site totals from other years, but uses the wrong column.
+Keep the archived purchase quantities and use the primary-copper
+scope when looking for the corresponding mill shipments.
+
+At the published Scandinavian concentration bounds, that mass
+of wet liquor carries about 547–861 tonnes of sodium and 110–221
+tonnes of sulfur. These estimates count only the carbonate and
+sulfide fractions. If the mill replaced all exported sodium with
+sodium sulfate alone, it would introduce another 30–42 g of sulfur
+per kilogram of liquor beyond the amount withdrawn in those two
+salts. Replacing the sulfur with sodium sulfate first would take
+about 55–109 g of sulfate and 75–106 g of active sodium hydroxide
+per kg of liquor to balance those two elements. This assumes full
+retention of makeup chemicals and no change to the mill's other
+losses or purges. A separate kraft-mill study shows why the choice
+of makeup matters. The actual response depends on the supplying
+mill's balance. The estimates cannot establish its purchases,
+assign shared recovery burdens, or support a freight-only helper.
+`Sanjuan-Delmás et al., SM-B row 61 and SM-C row 6 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Magnusson, Table 8 <https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38>`_,
+`Lundberg, kraft-mill chemical makeup scenarios, Table 12 <https://publications.lib.chalmers.se/records/fulltext/213987/213987.pdf#page=47>`_.
+
 The six Rönnskär metal inventories purchase European gaseous chlorine.
 Their reviewed links use the native European membrane-cell chlorine
 dataset and preserve the total kilograms across the ecoinvent version
