@@ -28515,6 +28515,32 @@ and sludge destinations still need evidence before approval.
 `Taiwan Ministry of Environment, Fab 15B January–June 2021 return, pp. 6, 13–15 and treatment systems T01–T08 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000343744&file=B000343744_0_1.PDF&type=Link&type2=Regular>`_,
 `Taiwan Ministry of Environment, Fab 15B July–December 2021 return, pp. 9, 13–15 and treatment systems T01–T08 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000287658&file=A000331943.PDF&type=Link&type2=Regular>`_.
 
+The 2021 filings from the receiving plant give 29.12 million m³ of
+incoming wastewater before internal recirculation and 15.78 GWh of
+treatment electricity. Fab 15B supplied 31.2% of that incoming volume.
+Allocating the park's treatment by volume adds 3.00 kWh per incoming
+wafer and assigns about 1.24 kg of the park's wet sludge haulage per
+wafer. This is a shared-treatment estimate. The park samples represent
+combined discharge, and the filings do not identify the final
+destination of the sludge.
+
+Fab 15B's own permit identifies the sludge from five treatment units as
+ordinary industrial sludge collected by contractors. Its cryolite system
+started in September 2021 and diverted about 500 tonnes of a separate
+hydrofluoric-acid liquid stream by November. That recovery cannot be
+credited against the five reported sludge streams. The permit also
+identifies the main treatment reagents by strength, including 45% caustic
+soda, 50% sulfuric acid and 37% calcium chloride in unit T01. Applying
+those concentrations to the T01 reagent totals gives 3.42, 1.99 and
+3.25 kg of active reagent per incoming wafer, respectively, before
+the other treatment units. The permit lists separate dilute
+regeneration reagents, so the calculation assumes that the named
+quantities refer to the main solutions.
+`Taiwan Ministry of Environment, Taichung park treatment plant January–June 2021 return, pp. 4 and 9–10 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000263569&file=A000303909.PDF&type=Link&type2=Regular>`_,
+`Taiwan Ministry of Environment, Taichung park treatment plant July–December 2021 return, pp. 4 and 9–10 <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000291533&file=A000336353.PDF&type=Link&type2=Regular>`_,
+`Fab 15B water permit, T01 reagent and sludge sections <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000076335&file=A000076335.pdf&type=Link&type2=Rule&type3=CareerSewer#page=296>`_,
+`TSMC, September 2021 start of cryolite recovery at Fab 15B <https://esg.tsmc.com/zh-Hant/articles/18>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
