@@ -25358,6 +25358,19 @@ observed background supplier blocker.
 `Raglan production chain, Figure 2 and inventory description <https://www.mdpi.com/2071-1050/18/19/10053>`_,
 `Published CLIC archive, records 3881, 3882 and 4735 <https://zenodo.org/records/24278693>`_.
 
+The Canadian MetalliCan study helps locate site-level waste quantities
+and storage facilities. Its companion modelling workbook assigns
+nickel tailings in tonnes to the Canadian ecoinvent 3.10 cut-off
+market for nickel mine tailings. The regionalised variant uses the
+same supplier identity. The study also lists that market as a
+contributor to land transformation. Its site measurements can help
+identify the deposited mass and storage route. Its treatment results
+depend on the same background supplier family as the blocked CLIC
+exchanges and cannot provide independent leaching or treatment
+coefficients for a UVEK helper.
+`MetalliCan data description, Waste and Tailings tables <https://doi.org/10.1038/s41597-025-06106-1>`_,
+`Pellan et al., supporting workbook SI_4_Mappings, technosphere_EI row 96 and technosphere_RI row 94 <https://doi.org/10.1021/acs.est.6c01701>`_.
+
 For the nickel-slag row itself, BAT4EVER records +0.0375 kg against
 a waste-treatment supplier. The corresponding RAWCLIC row records
 −0.03740625 kg, using the same 0.9975 factor as closely matching hard
