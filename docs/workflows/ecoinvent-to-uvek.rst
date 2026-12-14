@@ -14868,6 +14868,23 @@ for the archived purchases still need evidence.
 `Jinchuan refinery assessment, Figure 9.2-5 and Table 9.2-2 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_,
 `Jinchuan station dosing system, CN205204889U <https://patents.google.com/patent/CN205204889U/en>`_.
 
+Two examples in Jinchuan's earlier treatment patent give reagent
+benchmarks for the same sequence of precipitation, flotation and
+filtration. Summing both additions in each example gives 0.25–0.45 kg
+polyaluminium chloride, 0.42–0.58 kg polyferric sulfate, 3.5–4.6 g
+polyacrylamide and 0.17–0.18 kg sodium sulfide per tonne of wastewater.
+The examples send the pressed solids to a smelter and return the
+filtrate to treatment. They give no absolute lime or caustic dose,
+reagent grade, electricity or dry sludge mass. The figures allow
+screening reuse of the existing reagent recipes once the purchased
+form is confirmed. The later mixed-salt recovery project adds a
+distinct downstream step, sized for 4,000 m³/day from multiple lines.
+That capacity is not a split of either archived refining exchange.
+The older examples cannot establish how much of either archived
+volume received this treatment.
+`Jinchuan treatment patent CN103819023A, Examples 1 and 2 <https://patents.google.com/patent/CN103819023A/zh>`_,
+`Jinchuan mixed-salt project notice <https://jituanoasystem.oss-cn-hangzhou.aliyuncs.com/1732002210000%E9%87%8D%E9%87%91%E5%B1%9E%E9%AB%98%E7%9B%90%E5%BA%9F%E6%B0%B4%E9%9B%B6%E6%8E%92%E6%94%BE%E6%B2%BB%E7%90%86%E9%A1%B9%E7%9B%AE%E5%85%AC%E5%91%8A.pdf#page=1>`_.
+
 The Jinchuan cobalt works assessment documents a separate pretreatment
 step before wastewater goes to the shared 8,000 m³/day heavy-metal
 station. Its existing nickel-precipitation stream generates 445,500 m³
