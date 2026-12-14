@@ -19996,6 +19996,31 @@ stay open.
 `Pangang expansion assessment, section 3.5.2 and stream W8-2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=230>`_,
 `Pangang acceptance monitoring, section 2.8.2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=140>`_.
 
+Pangang's earlier operating records report about 29,623 m³ of
+alkaline scrubber waste a year. The site sent part to its waste-salt
+plant and part to a separate contractor. The contractor treated
+saline liquor from both sponge and pigment production and recovered
+industrial salt and water. Its design combines pretreatment with
+vapour recompression. The original 4.60 kg of spent liquor would
+contain about 3.64 kg of water if it matched the comparable Pangang
+composition. At the published benchmark of 41 kWh per tonne of
+water evaporated, evaporating all that water would require about
+0.15 kWh per kg of sponge for evaporation alone. The calculation
+gives a design estimate. Actual recovered water, power, reagents,
+and sludge treatment per kg of spent liquor are unspecified. The
+contractor treats multiple streams, so its combined outputs cannot
+provide those factors directly.
+
+BrightPath now flags the exact spent-liquor exchange with this
+reason during conversion. The archived 4.60-litre entry still
+needs a recovery model on the original 4.60-kg basis. The separate
+mine wastewater retains its own review.
+`Pangang assessment, sections 2.3.4 and 2.7.2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=119>`_,
+`Yeanovo, Pangang salt and water recovery case <https://www.caopkun.com/xinwenzixun/jubanfangdongtai_fangdongtai/p-632bbf92771c8.html>`_,
+`Yeanovo treatment design, CN112028368B <https://patents.google.com/patent/CN112028368B/en>`_ and
+`ENERGY STAR chlor-alkali energy guide, brine evaporation benchmark <https://www.energystar.gov/sites/default/files/2025-01/EPA_ES_Chlor-Alkali_Guide_20250114.pdf#page=122>`_.
+
+
 The two Chinese pigment inventories, the magnesium chloride inventory
 and the titanium sponge inventory use the native 2023 Chinese grid
 for seven medium-voltage electricity purchases. China's published
