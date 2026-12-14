@@ -14548,9 +14548,25 @@ The site's central reuse plant uses coagulation, flotation and filtration.
 The smelter acceptance report also records that some hazardous treatment
 sludge returns to the smelter charge. Neither source assigns the central
 plant's inputs or sludge quantities to the matte wastewater in Table S1.
+
+Jinchuan staff report about 1,500 m³/day of dilute acid water at the
+nickel smelter's gas-cleaning stage. Its acid recovery contractor specifies
+300 m³/day of feed after preconcentration, when the acid is already at
+9–11%. These figures describe different points on the route. Dividing the
+contractor's design capacity by the raw volume would give a misleading
+recovery share. The later refinery assessment reports 13,100 m³/day
+treated at the shared heavy-metal station. Its process diagram shows
+separate lines with chemical precipitation, sludge dewatering and water
+reuse. That station also takes streams from other operations. For the two
+matte exchanges, the missing evidence is the volume sent from matte
+production to each route before concentration or reuse, with the
+corresponding operating inputs and sludge handling.
 `Bai et al., supporting Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6 and PR7, rows 29, 72 and 75 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Jinchuan nickel refining assessment, existing water routes <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76>`_,
+`Guo et al., nickel smelter acid water, section 1 <https://m.fx361.com/news/2019/0830/15196057.html>`_,
+`HJS, Jinchuan acid recovery design <https://www.cshsj.com/case2/showproduct.php?id=26>`_,
+`Jinchuan refinery assessment, section 9.2.2.2 and Figure 9.2-5 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_,
 `Jinchuan central reuse treatment, section 9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=346>`_,
 `Chinese environment ministry, smelter acceptance report <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
