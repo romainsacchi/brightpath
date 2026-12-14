@@ -14951,9 +14951,10 @@ delivery accounted for about 2% of the adhesive market's climate score
 and at most 5.7% across the EF 3.1 screen. The native adhesive itself has
 a higher particulate-matter formation score. This approval reproduces
 the material named in the RAWCLIC workbook, not a measured grade at the
-original site. The separate sodium cumenesulfonate link remains blocked.
-RAWCLIC traces the route to Gao et al. Other lead-refining studies make
-lignosulfonate and animal glue plausible in this electrolyte, but do not
+original site. BrightPath flags the separate 0.2 g sodium
+cumenesulfonate row until the additive and its concentration are
+confirmed. RAWCLIC traces the route to Gao et al. Other lead-refining
+studies make lignosulfonate and animal glue plausible in this electrolyte, but do not
 establish the two additives or their concentrations at this site. The
 Polish shaft-furnace study, by contrast, explicitly names sodium
 lignosulfonate. Do not reuse that interpretation for the Chinese plant.
@@ -14964,7 +14965,7 @@ which 502 reference flow definitions absent from the archive. Its
 metadata also specifies copyright and GaBi internal-use terms rather
 than permission to redistribute the inventory. Keep this as a
 benchmark, not a packaged UVEK supplier.
-`RAWCLIC lead workbook, PR2_Pb_CN_South row 37 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC lead workbook, PR2_Pb_CN_South rows 37–38 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
 `RAWCLIC source trace, supplement 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `Gao et al., South China lead smelter <https://doi.org/10.1016/j.jclepro.2023.137796>`_,
 `ERASM sodium cumenesulfonate inventory package <https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/>`_.
@@ -42577,8 +42578,11 @@ reports sending wastewater-plant sludge to its tailings impoundment.
 That documents a plausible source of mineral sludge at a comparable
 mine. The published inventory gives no composition, moisture or
 connection to that route. The only dedicated raw sewage sludge
-disposal in UVEK 2025 is municipal incineration. The landfill exchange
-stays open until its feed and treatment can be identified.
+disposal in UVEK 2025 is municipal incineration. BrightPath flags
+the landfill exchange until its feed and treatment are identified
+and preserves the reported wet mass. Ma et al. identify landfill
+disposal as a major contributor in the original study.
+`Ma et al., Chinese tungsten carbide production <https://www.sciencedirect.com/science/article/pii/S0959652617304109>`_,
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN rows 13, 24, 30, 65–68 and 87 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Dajishan tungsten mine assessment, sections 3.3.1 and 3.3.4 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_ and

@@ -5454,9 +5454,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4982,
             7183,
-            [4, 17, 18],
+            [4, 15, 17, 18],
             [
                 "reported direct discharge",
+                "230 g of dry sludge per litre",
                 "26 tonnes",
                 "64 kg of waste iron",
             ],
@@ -5493,6 +5494,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (4621, 6822, [1, 9], ["lead concentrate and other lead-bearing", "full sulfur balance"]),
+        (4622, 6823, [5], ["Confirm material identity, grade and mass basis"]),
         (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
         (4581, 6782, [1], ["two separate 0.22 t ferrous inputs"]),
         (
@@ -5591,10 +5593,12 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4591: "clic-bd10a48da9344c8980f5d669b72b9411",
         4597: "clic-d5daeb8663774702a594340aaf9d306a",
         4621: "clic-9e72de2ad9594676acb841dd66eb279c",
+        4622: "clic-07b5edfdc9584f3f9140398b2da77111",
         4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
         4678: "clic-60304d89605e4c3990184d16472c48fc",
         4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
         4970: "clic-1f0302cd7c944818b9eef3228e2c3747",
+        4982: "clic-484dd0215b47427b8fc03cd8fbdb9b28",
         4986: "clic-e911af6b6a0b4ac893178848a969ba6d",
         5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
     }
