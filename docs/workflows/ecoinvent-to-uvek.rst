@@ -17787,6 +17787,24 @@ on joint processing and allocation. The two exact CLIC purchases
 still require a flotation-grade supply model.
 `Jiangxi Huayi safety acceptance report, Table 2-12 and following flow diagram <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202449152635384.pdf#page=40>`_.
 
+Privi's Unit III plant assessment adds a joint balance for a line
+that hydrates alpha-pinene with phosphoric acid and then distils it.
+The balance uses 1,609 kg of alpha-pinene and yields 1,000 kg of
+terpineol, 642 kg of dipentene and 94 kg of technical Pine Oil 10.
+Allocation by mass across those three products gives 0.93 kg of
+alpha-pinene and 1.80 kg of process effluent per kilogram of combined
+product before effluent treatment. The report identifies steam and
+electricity as major contributors to the joint line's climate score.
+The mass balance gives neither utility per kilogram and provides no
+flotation assay for Pine Oil 10. Privi's separately marketed Pine
+Oil 50 specifies 18–50% alpha-terpineol by mass. That specification
+covers a single compound and cannot be substituted for the total
+terpene-alcohol content of the Chinese flotation grade. The plant
+balance constrains the finishing stage but still leaves the two
+exact CLIC purchases without a verified UVEK supplier model.
+`Privi Unit III plant assessment, EIA/EMP Text, section 2.5.1 and Table 7.14 <https://environmentclearance.nic.in/state/FB_ECGeneral_Report.aspx?pid=197411>`_,
+`Privi Pine Oil 50 specification <https://privi.com/fragrances/our-product/14-products/115-pine-oil-50>`_.
+
 An upstream industry comparison in Komo's filing reports 0.14–0.24 kg
 of turpentine per kilogram of rosin, depending on the pine species.
 That makes turpentine roughly 12–19% of the two products by mass.
