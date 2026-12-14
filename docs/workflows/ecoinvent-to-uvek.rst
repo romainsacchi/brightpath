@@ -12904,6 +12904,39 @@ a verified cobalt chloride supply and energy for liquor treatment
 before it can serve as a representative helper.
 `Yueyang assessment, Figure 3-3 and Tables 3-16 to 3-18 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=83>`_.
 
+If recovered process water approximates the water evaporated during
+salt recovery, the published equipment range for ammonium salts gives
+0.63–1.01 kWh per kilogram of dry carbonate for the evaporator. A
+partial UVEK screen adds this electricity, the documented bicarbonate
+and acid, direct reaction CO₂ and the handbook range for drying the
+Yueyang cake. The drying screen assumes 90% useful heat from the fuel.
+It gives 3.1–3.7 kg CO₂-equivalent per kilogram of dry carbonate before
+chloride production, residue handling, packaging or delivery. It gives
+no credit for recovered ammonium chloride and leaves freshwater
+withdrawal unspecified.
+As a comparison, the cobalt content of the documented chloride input
+would score 38.8 CTUe on its own if supplied as UVEK primary cobalt
+metal. The partial finishing screen scores 8.0–9.8 CTUe, excluding
+the direct cobalt release and residue treatment. This comparison
+shows why the feed assumption matters for freshwater ecotoxicity.
+
+Tengyuan's operating refinery strips cobalt with hydrochloric acid
+after separating it from nickel, then crystallises the chloride.
+Its public flowsheet confirms how the chloride supply differs from
+refining cobalt metal and then converting the metal to chloride. In a
+published crystalliser example, the cobalt in the feed would give
+6.93 tonnes per hour of hexahydrate. The reported evaporation leaves
+6.92 tonnes per hour. The example does not specify the denominator
+for compressor energy. Using evaporated water or hydrate output gives
+0.09 or 0.15 kWh per kilogram of dry carbonate, respectively, at the
+quoted limit and using the Yueyang chloride dose. This covers only
+the compressor. The refinery still needs a quantified balance for
+leaching, extraction, acid stripping and their wastes, including a
+basis for assigning shared operations to the chloride.
+`Ammonium-salt evaporator equipment benchmark <https://www.hbkjh.com/Baike/393.html>`_,
+`Tengyuan refinery prospectus, printed pp. 162–164 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202112/RAS_202112_00017DDB75596E3FE11E0EACEA1D973F.pdf#page=164>`_,
+`Cobalt chloride crystallisation example, CN108939601A <https://patents.google.com/patent/CN108939601A/en>`_.
+
 An independent finishing sensitivity applies the typical flash-dryer
 range to the Guizhou cake and adds a sulfate crystallisation scenario.
 The latter uses the published 13% liquor example from cobalt–nickel
