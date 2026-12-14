@@ -13425,7 +13425,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment.",
+      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment. The downstream 0.228 kg refinery acid release in CLIC 3864 would contain about 74.5 g of sulfur if stated as pure acid, exceeding the 15.3 g upper bound from typical blister copper at the recorded input mass. Confirm its sulfur source or quantity basis separately before using any refinery data in the treatment.",
       "links": [
         {
           "consumer_id": 3862,
@@ -13450,6 +13450,7 @@
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 59, 92, 94 and 96)",
         "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 82)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100KC7X.TXT (US EPA, typical blister copper purity and separate acid electrolyte)",
         "https://zenodo.org/records/24278693 (CLIC record 3862, publication 6063)"
       ]
     },
@@ -13461,7 +13462,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment.",
+      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link. If both inlets are interpreted as pure compounds, the acid and the reported stack release leave about one quarter of the sulfur unaccounted for. Verify the gas composition or equivalent-mass basis and any additional sulfur outlets before selecting a shared treatment. The downstream 0.228 kg refinery acid release in CLIC 3864 would contain about 74.5 g of sulfur if stated as pure acid, exceeding the 15.3 g upper bound from typical blister copper at the recorded input mass. Confirm its sulfur source or quantity basis separately before using any refinery data in the treatment.",
       "links": [
         {
           "consumer_id": 3863,
@@ -13486,6 +13487,7 @@
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 79, 93, 94 and 96)",
         "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 108)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100KC7X.TXT (US EPA, typical blister copper purity and separate acid electrolyte)",
         "https://zenodo.org/records/24278693 (CLIC record 3863, publication 6064)"
       ]
     },

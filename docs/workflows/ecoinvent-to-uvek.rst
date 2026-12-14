@@ -14812,6 +14812,20 @@ outside the saleable acid and reported stack flow.
 `Chilean environment ministry, historical smelter capture table <https://planesynormas.mma.gob.cl/archivos/2014/proyectos/Folio_N__537-561.pdf#page=1>`_,
 `Caletones regulatory monitoring report, summary table <https://snifa.sma.gob.cl/General/Descargar/1104383475#page=3>`_.
 
+The separate refinery air release in CLIC 3864 also needs a source
+check before building that treatment. If its 0.228 kg is pure acid,
+it contains about 74.5 g of sulfur per kilogram of refined copper.
+At the low end of the US EPA's typical blister copper purity range
+(98.5%), the workbook's 1.02 kg of blister copper could supply at
+most 15.3 g of sulfur even if every impurity were sulfur. The source
+refining table lists no acid or electrolyte input. Its air release
+would require another sulfur source, a different quantity or
+concentration basis, or a correction to the stated process boundary.
+Carry the reported exchange in the source inventory pending
+clarification. Do not use it as an emission factor for the gas treatment.
+`Kuipers et al., Supplement S2, rows 101–111 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`US EPA, primary copper smelting, fire refining and electrolytic refining <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100KC7X.TXT>`_.
+
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
 conversion preserves the combined nitrogen mass across the five regional
