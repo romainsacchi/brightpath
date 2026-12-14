@@ -16773,6 +16773,31 @@ pending a compatible monomer inventory and a complete resin balance.
 `Jiangmen pilot assessment, polysulfone process description <https://www.jiangmen.gov.cn/attachment/0/281/281150/2946387.pdf#page=144>`_,
 `Zhuhai polysulfone purification water balance <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438013/3922189.pdf#page=129>`_.
 
+The detailed Jiangmen balance identifies two destinations for the
+sodium chloride from polysulfone production. It sends 160 tonnes
+per year to an industrial salt stream and 9.98 tonnes in wastewater
+to the site treatment plant. About 94% of the salt in those two
+outputs goes to the separate salt stream. Its absolute totals are
+design estimates based on the incorrect resin mass calculation
+above. At the correct repeat-unit mass the theoretical yield is
+about 0.264 kg of sodium chloride per kg of resin. China's
+environment ministry gives 7–8 g/L total salt for raw purification
+wastewater. At about four litres per kg of resin, that would carry
+only about 0.03 kg of salt, consistent with most leaving separately.
+A helper should account for the separate salt stream and its fate.
+The Jiangmen balance does not establish a market credit for it.
+
+The Jinzhou Sanfeng safety acceptance summary confirms a separate
+4,000-tonne-per-year monomer line. Its associated tanks include
+chlorobenzene, dimethyl sulfate and sulfur trioxide, which supports
+screening the same input families as the Vapi assessment. Tank
+sizes and capacity cannot reconcile the Vapi sulfur balance or
+establish Jinzhou's fresh inputs and utilities. Both CLIC purchases
+still need a monomer inventory.
+`Jiangmen Youju assessment, Table 4.4-11 <https://www.jiangmen.gov.cn/attachment/0/310/310021/3129045.pdf#page=216>`_,
+`China Ministry of Ecology and Environment, resin wastewater review, section 4.1.1 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202603/W020260324681862567284.pdf#page=10>`_,
+`Jinzhou Sanfeng safety acceptance summary <https://www.wysafety.com/index.php/article/8009.html>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
