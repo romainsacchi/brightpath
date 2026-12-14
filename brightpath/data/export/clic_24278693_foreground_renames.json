@@ -15439,7 +15439,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.00117,
-      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Potato starch is not the documented supply. The Paraná Horizonte site measured the decline in chemical oxygen demand through three deep anaerobic ponds before further treatment and river discharge. Combining those concentrations with independently reported flow scenarios gives 26 to 43 grams of methane per kg of cassava starch before capture or adjustment for removed sludge. These scenarios are not measured releases or evidence of the mill that supplied the mine. The Três Fronteiras site confirms that covered digestion, heat and power recovery, and digestate irrigation are also used in Paraná, but its evaluation found unreliable gas monitoring. The treatment route materially changes the cassava inventory. Keep the blend open and preserve the reported mass and crop shares.",
+      "basis": "Ferreira Table 4.7 reports approximately 65.4 percent maize starch and 34.6 percent cassava starch by the purchased mass. Their total rounds to the recorded dose. Samarco sampled delivered fubá and specified at most 1.5% oil. This supports a dry-milled maize branch rather than purified maize starch. Its production trial used cassava flour, but the later mining product sheet uses both flour and starch terminology. A study of the named plant describes wet-extracted starch sold as powder. For comparison, a São Paulo flour mill yields about 330 kg of flour per tonne of roots and separates wash water from press liquor. The wet-extraction effluent data cannot be transferred to that flour route. The Paraná Horizonte site measured the decline in chemical oxygen demand through three deep anaerobic ponds before further treatment and river discharge. Combining those concentrations with independently reported flow scenarios gives 26 to 43 grams of methane per kg of cassava starch before capture or adjustment for removed sludge. These scenarios are not measured releases or evidence of the mill that supplied the mine. The Três Fronteiras site confirms that covered digestion, heat and power recovery, and digestate irrigation are also used in Paraná, but its evaluation found unreliable gas monitoring. The treatment route materially changes the cassava inventory. Keep the blend open and preserve the reported mass and crop shares.",
       "links": [
         {
           "consumer_id": 4575,
@@ -15460,6 +15460,10 @@
         }
       ],
       "evidence": [
+        "https://repositorio.ufmg.br/server/api/core/bitstreams/1794da66-3261-4c84-a221-6bf252013b54/content#page=105 (Mapa, Samarco maize cornmeal deliveries and oil specification)",
+        "https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/milho/pos-producao/agroindustria-do-milho/processamento (dry cornmeal versus wet starch extraction)",
+        "https://repositorio.unesp.br/server/api/core/bitstreams/c8be8066-26b3-4979-bee8-98006c707bf0/content#page=15 (Cordeiro section 2.6, measured São Paulo flour balance)",
+        "https://cepein.femanet.com.br/BDigital/arqTccs/1711480271.pdf#page=23 (Donangelo, standard Lótus product and wet-extraction context)",
         "https://www.repositorio.ufop.br/handle/123456789/3508 (Ferreira thesis, Table 4.7, printed page 74)",
         "https://doi.org/10.1016/j.jclepro.2015.05.140 (Ferreira and Leite, Tables 1 and 6)",
         "https://zenodo.org/records/24278693 (record 4575, publication 6776, exchange 12)",

@@ -16248,8 +16248,16 @@ starch dose under potato starch. Table 4.7 of Ferreira's thesis gives
 concentrate. Their combined quantity rounds to the archived 1.17 kg.
 Use about 65.4% maize and 34.6% cassava by purchased mass for any
 replacement, preserving the archived total. Native maize starch is
-a candidate for the maize share. UVEK does not have a native cassava
-starch supplier. The Jiangxi potato-starch approval does not apply.
+a sensitivity case only. Mapa's study of Samarco documents checks
+on deliveries of maize cornmeal, with a maximum oil content of 1.5%.
+The mine's later production trial used the same material and
+recommended using cassava flour for part of its operation. Embrapa
+distinguishes cornmeal made by dry milling from starch extracted
+by wet milling. A representative supply should use dry-milled maize
+for the maize share. The original inventory does not give the mill
+or the precise commercial specification for the study period.
+`Mapa, study of Samarco concentrator, section 3.5.2 and Table 3.19 <https://repositorio.ufmg.br/server/api/core/bitstreams/1794da66-3261-4c84-a221-6bf252013b54/content#page=105>`_,
+`Embrapa, maize processing routes <https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/milho/pos-producao/agroindustria-do-milho/processamento>`_.
 
 A public Brazilian mill study gives an independent basis for a cassava
 helper. Its flow diagrams produce 250 kg of starch at 14% moisture per
@@ -16480,11 +16488,23 @@ was taken upstream of treatment and cannot establish the site's final
 releases. The newer records do not identify which form was purchased
 in 2009–2010. A wet-extraction helper should not be assigned to the
 historical purchase solely on the basis of data for extracted starch.
+A measured São Paulo flour balance yields about 330 kg of flour
+per tonne of fresh roots. On that basis it generates about 3.6 litres
+of wash water and 1.2 litres of press liquor per kg of flour, at
+water-like density. The two streams have different organic loads.
+The wash and press volumes are not interchangeable with the larger
+combined effluent volume from wet starch extraction. Lótus's mining
+sheet uses both flour and starch terminology. An independent study
+of its plant describes a wet-extracted starch product sold in powder
+form. The sheet alone does not identify the process used for the
+mining grade. The two cassava routes still need separate review.
 `Ferreira thesis, study period and inventory Table 4.7 <https://drive.google.com/file/d/0B3uu1pbDiPLpb0Fmc2VYZmM4N3M/view>`_,
 `Global Methane Initiative, historical plant survey <https://globalmethane.org/documents/ag_brazil_res_assessment.pdf#page=40>`_,
 `Mapa et al., Samarco flotation trials, section 2 <https://abmproceedings.com.br/ptbr/article/download-pdf/utilizao-do-amido-de-mandioca-na-flotao-da-samarco-minerao-sa#page=5>`_,
 `Lótus mining-grade flour safety sheet, sections 1–2 <https://pt.scribd.com/document/945156879/AMIDO-FISPQ-LOTUS-04nov21>`_,
 `Botelho, Lótus sampling and discharge point, sections 3.2 and 4.1 <https://repositorio.utfpr.edu.br/jspui/bitstream/1/4077/1/LD_PPGEA_M_Botelho%2C%20Andr%C3%A9%20Campos%20Colares_2019.pdf#page=49>`_.
+`Del Bianchi and Cereda, São Paulo flour mass balance, summary in Cordeiro section 2.6 <https://repositorio.unesp.br/server/api/core/bitstreams/c8be8066-26b3-4979-bee8-98006c707bf0/content#page=15>`_,
+`Donangelo, Lótus plant and standard product, sections 4.1–4.2 <https://cepein.femanet.com.br/BDigital/arqTccs/1711480271.pdf#page=23>`_.
 
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
