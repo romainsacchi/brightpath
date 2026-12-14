@@ -30311,6 +30311,22 @@ recorded mass.
 `POSCO 2017 report, byproduct recycling <https://www.posco.co.kr/homepage/docs/eng6/jsp/dn/irinfo/posco_report_2017.pdf#page=74>`_,
 `POSCO 2024 report, wastewater treatment and sludge handling <https://sustainability.posco.com/assets/file/POSCO_Sustainability_Report_2024_eng.pdf#page=38>`_.
 
+Hyundai Steel's 2018–2020 totals imply about 28–33 kg of sludge per
+tonne of steel. This estimate divides the reported sludge totals by
+steel output inferred from the same report's sulfur oxide totals and
+rounded emission intensities. The range includes the archived 30.4 kg
+per tonne and shows that a plant-wide sludge total is plausible.
+Hyundai reports recycling across all by-products without identifying
+the sludge destinations. POSCO separately documents rotary-hearth
+treatment of dust and sludge at two works. The reduced iron from
+Gwangyang was used internally, while Pohang exported most of its
+briquetted product. These differences matter even for the same broad
+recovery technology. The archived steel inventory gives neither a
+stream split nor a destination, so neither report supports applying
+a recovery or disposal service to the full 30.4 kg.
+`Hyundai Steel 2021 Factbook, by-product totals and sulfur oxide intensities <https://esg.hyundai-steel.com/pdf_file/2021_HyundaiSteel_eng_Factbook.pdf#page=22>`_,
+`POSCO 2009 Sustainability Report, resource usage and plant-specific recovery <https://www.posco.com/homepage/docs/eng6/jsp/dn/irinfo/2009_SR_eng.pdf#page=35>`_.
+
 Rizhao Steel reports changing how it handled
 zinc-bearing dusts and sludges as their composition changed from
 2010 to 2018. The regional examples include direct recycling through
