@@ -12827,6 +12827,28 @@ dry finishing, cobalt recovery and residual liquor treatment.
 `Vale, carbonate precipitation and Table 13 <https://patentimages.storage.googleapis.com/1c/d6/74/dca45ce4a14680/CA2666229C.pdf#page=19>`_,
 `Boss Mining, 2023 operating report, exports and Figure 2 <https://www.ergafrica.com/wp-content/uploads/Synthese%20des%20activites%202023%20-%20Boss%20Mining%20SAS.pdf#page=26>`_.
 
+The Yiyang industrial survey identifies Anhua Boxing Tungsten as the
+plant with 312.514 tonnes per year of dry-basis cobalt carbonate
+capacity. Its 2026 expansion proposes 329.8 tonnes per year of crude
+carbonate and 2,388 tonnes of dry ammonium paratungstate from tungsten–
+cobalt scrap. The earlier survey gives 12,704 cubic metres per year of
+wastewater for the whole plant. Dividing it by carbonate capacity
+would assign the tungsten operations' wastewater to the carbonate.
+The plant is evidence for secondary recovery. The public figures
+give neither a carbonate-line wastewater balance nor a basis for
+using scrap recovery to represent the baseline purchase.
+
+The original Guizhou Shengtun design includes a carbonate stream in
+the balance for its proposed cobalt-intermediate refining line. The
+2025 revision drops that dedicated line and describes sulfate recovered
+from nickel refining instead. Use the earlier balance as design
+evidence only. It gives no operating carbonate inventory for this
+purchase.
+`Yiyang industrial survey, Table 4.3-1 <https://www.yiyang.gov.cn/yyshjbhj/uploadfiles/202507/2025071815301063399.pdf#page=157>`_,
+`Anhua Boxing expansion, 2026 public notice <https://www.yiyang.gov.cn/yyshjbhj/3454/3654/3656/content_2195299.html>`_,
+`Guizhou Shengtun original design, section 3.5.2.2.4 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202204/P020230109374797233619.pdf#page=126>`_,
+`Guizhou Shengtun revised assessment <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202506/P020250605338892769981.pdf#page=15>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
