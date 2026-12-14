@@ -31132,6 +31132,42 @@ rejected rest-of-world treatment recipe, so it is also rejected.
 `Doka, sections 7.1.3 and 8.1.3 <https://www.doka.ch/13_III_Landfills.pdf>`_,
 `ecoinvent, Swiss residual landfill for furnace dust <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22621>`_.
 
+Weber's supporting tables put the same nominal 9.60 g dust term
+in the ironmaking step and again in the downstream ladle step. The
+ladle table also buys the output of the ironmaking step. The archived
+amounts are 7.27 g per kilogram of cast iron and 78.30 g per kilogram
+of vanadium slag, with 50% of the ladle step allocated to slag. The
+published tables leave the origin of the second dust term uncertain.
+Preserve both archived exchanges pending clarification.
+The Highveld open slag bath study estimates 41 kg of furnace dust
+per tonne of hot metal, compared with about 7.3 kg per tonne in the
+ironmaking table. The plant balance assigns approximately 0.1 kg of
+chromium oxide (Cr₂O₃) to the 41 kg of dust, equivalent to about
+1.7 g of elemental chromium per kilogram of dust. This establishes
+a composition basis for that furnace model. It does not give a
+leaching result, a chromium VI fraction, or a composition for the
+ladle dust or the separate Mapochs workbook exchange.
+
+Highveld's 2009 report distinguishes about 1.58 million tonnes of
+hazardous process waste sent to its own disposal site and 444
+tonnes of hazardous solid waste sent to an external landfill.
+The report aggregates the residues within each route. Neither
+total identifies which route received the dust in the CLIC
+inventories. A separate government finding on dumped furnace dust
+concerns the ArcelorMittal Vereeniging site. The Highveld links
+still need a treatment model supported for the dust they represent.
+For Mapochs record 5017, the soft-blowing workbook lists unalloyed
+electric arc furnace dust separately from basic oxygen furnace waste.
+Scaling the published balance to the archive reproduces both demands
+with the same multiplier. The 0.232 g dust demand therefore cannot use
+the existing helper for the 7.00 g oxygen-furnace waste on the strength
+of the shared source or production step.
+`Weber et al., supporting information, Tables S11 and S13 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Steinberg and Pistorius, Highveld open slag bath furnace, Tables 1–2 <https://repository.up.ac.za/server/api/core/bitstreams/e880918f-9c37-4fd1-a489-4d1786a3b3cd/content#page=3>`_,
+`Highveld Steel, 2009 sustainability review, printed pp. 103–104 <https://www.sec.gov/Archives/edgar/vprr/1001/10015884.pdf#page=111>`_,
+`South African government, 2007 inspection findings by site <https://www.gov.za/news/environmental-affairs-and-tourism-highveld-steel-environmental-compliance-inspection-04-oct>`_,
+`Blume et al., supporting workbook, Table S2-3 rows 34 and 39 <https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
