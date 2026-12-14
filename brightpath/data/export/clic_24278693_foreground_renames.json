@@ -11546,7 +11546,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Chinese workbook explicitly identifies a basic oxygen furnace and records its outgoing slag separately from wastewater. The Chinese steel-slag review reports industry-wide utilization and disposal, without a split or destination for this converter. The native slag product supplies an allocated co-product, and the landfill service covers only the disposal branch. Preserve the archived exchange pending a receiving model with evidence for recovery, storage or final disposal.",
+      "basis": "The Chinese workbook records 180.82 g of outgoing converter slag per kg of steel, separately from wastewater. The CLIC sources leave the point of weighing and receiving operation unspecified. Longmen describes cooling, magnetic recovery, tailings storage and partial sale. Qujing reports a separate balance with 22% internal recovery and 78% external use in cement. The 2018 national 30% utilization figure pools multiple steelmaking slag types. It gives no verified recovery, storage or landfill split for the point represented by this exact exchange. The native slag product supplies an allocated coproduct, and the landfill service models only disposal. Preserve the full archived mass and keep the individual exchange open pending evidence for the receiving route.",
       "links": [
         {
           "consumer_id": 4589,
@@ -11565,6 +11565,10 @@
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN rows 72 and 85–86)",
         "https://www.sciencedirect.com/science/article/pii/S0956053X18302691 (Guo et al., Chinese steel slag routing)",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0959652620351192 (Feng Li et al., Chinese BF-BOF foreground)",
+        "https://sthjt.shaanxi.gov.cn/sy/gs/202209/P020241011609224522203.pdf#page=177 (Longmen converter material balance and slag treatment)",
+        "https://img.zjw.cn/u/cms/www/202307/24150036terp.pdf#page=161 (Qujing slag and magnetic separation, printed pages 155–156)",
+        "https://www.bsteel.com.cn/ywsj/download/MetalIndustrialSolidWaste.pdf#page=5 (national generation and use of steelmaking slag, Table 1-1)",
         "https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, different slag and landfill identities)"
       ]
     },

@@ -37461,13 +37461,41 @@ rows and keep the archived amounts.
 The Chinese inventory (4589) explicitly uses a basic oxygen furnace.
 It records 180.82 g of outgoing slag per kilogram of steel and reports
 wastewater separately. The Chinese industry review describes utilization
-and disposal across the sector. It gives no split for the converter in
-the workbook. The audit and Premise flag the exact slag exchange until
-the receiving route can be represented, including any transfer for
-recovery, interim storage or landfill.
+and disposal across the sector. The original study identifies a large
+Chinese steel plant. The public metadata and workbook give no receiving
+route or split for this furnace.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 72 and 85–86 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Guo et al., steel slag in China <https://www.sciencedirect.com/science/article/pii/S0956053X18302691>`_,
 `FOEN iron and steel inventories, Table 12 <https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_.
+
+Two Chinese works show what a receiving model would need to cover.
+Longmen's design gives about 83 kg of raw converter slag per tonne
+of liquid converter steel, before adding ladle slag. It cools the slag
+with water in enclosed vessels and recovers metal by magnetic
+separation. It stores the remaining material and sells a portion.
+The assessment of the existing Qujing line lists 97,384 tonnes of
+converter slag.
+After separation, 8% goes back to steelmaking, 14% goes to sintering
+and 78% goes to cement plants. China-wide statistics for 2018 put
+steelmaking slag utilization at about 30%. This figure covers multiple
+furnace types and gives no breakdown of the unutilized mass into storage
+and final disposal. Neither the site designs nor the national figure
+identify the route in the CLIC record.
+
+A UVEK 2025 sensitivity check keeps the full 180.82 g exchange. At
+30% external recovery with an illustrative 100 km haul, sending the
+remainder to the native dry converter-waste landfill adds about 39 g
+CO₂-equivalent and 2.78 CTUe per kilogram of steel for those services.
+Sending the remainder through only one stockpile loader pass gives
+about 1.3 g and 0.0037 CTUe for haul and handling. That subtotal
+excludes stockpile occupation, runoff and final fate. These figures
+cover slag receiving and handling, excluding steel production and
+other foreground inputs. The large difference leaves the crosswalk
+open until the receiving route is supported.
+`Feng Li et al., BF–BOF inventory description <https://www.sciencedirect.com/science/article/abs/pii/S0959652620351192>`_,
+`Longmen converter assessment, material balance and slag management, printed pp. 140–142 and 163–164 <https://sthjt.shaanxi.gov.cn/sy/gs/202209/P020241011609224522203.pdf#page=177>`_,
+`Qujing plant assessment, converter slag and magnetic separation, printed pp. 155–156 <https://img.zjw.cn/u/cms/www/202307/24150036terp.pdf#page=161>`_,
+`China steel slag utilization, Table 1-1 <https://www.bsteel.com.cn/ywsj/download/MetalIndustrialSolidWaste.pdf#page=5>`_.
 
 The source-selection workbook traces the Chinese blast-furnace and
 converter route to Feng Li et al.'s inventory from a large steel plant
