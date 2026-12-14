@@ -30739,6 +30739,18 @@ magnesium sulfate still need separate review.
 `Zhengzhou plant study, anode forming description <https://www.sciencedirect.com/science/article/abs/pii/S1309104219304623>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
+The 0.23 kg dust purchase per kilogram of green anode is close in
+scale to recycled carbon in some anode recipes. The Chenfeng design
+reports 50,620 tonnes of returned anode butts against 237,610 tonnes
+of combined green and baked anode output, about 21%. A Chinese
+patent that separately specifies collected dust uses 4% in its
+anode recipe. The operating examples distinguish cleaned butts
+from dust captured during handling. Neither establishes which material
+Yang recorded or whether its preparation is already inside the
+green-pressing inventory. The positive purchase remains open.
+`Chenfeng environmental assessment, Table 3.2-4 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202408/b99986fc5f0a49fda50799ae8e81d5c6/files/%E6%96%B0%E7%96%86%E8%BE%B0%E4%B8%B0%E7%82%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%BB%BF%E8%89%B2%E8%8A%82%E8%83%BD%E4%B8%80%E4%BD%93%E5%8C%96%E8%AF%95%E9%AA%8C%E9%A1%B9%E7%9B%AE.pdf#page=134>`_,
+`Chinese anode formulation patent, claim 1 <https://patents.google.com/patent/CN102758220A/zh>`_.
+
 The eight regional anode-paste inventories buy coal-tar binder pitch
 at the rates in the aluminium survey. They share the same helper with
 the Chinese green-pressing purchase. The helper covers the production
@@ -31480,6 +31492,23 @@ and any stabilisation required.
 `RAWCLIC aluminium workbook, PR4, PR6 and PR8 casting rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
 `EGA casting scope and exclusions <https://www.ega.ae/media/nx3hs0oi/1-iso-14040-life-cycle-assessment.pdf#page=32>`_,
 `Doka, native filter dust and landfill scope, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
+
+Including North America (4343), three exact casting filter-dust
+exchanges still need landfill treatment. A US EPA report measured
+6.2 g of fluorine per kilogram of dust from processing casting
+skims. The UVEK electrolysis filter-dust landfill explicitly
+releases about 90.5 g of fluoride to water per kilogram, including
+long-term groundwater. That is about fifteen times the total
+fluorine in the casting sample. The electrolysis model also uses
+about 0.40 kg of cement per kilogram of dust. The EPA proposed
+about 0.046 kg of hydrated lime and 0.085 kg of water per kilogram
+for a joint casting and shot-blast dust stabilisation scenario.
+That proposal and the historical sample cannot establish the
+conditioning or long-term releases for the surveyed CLIC dust.
+They show why electrolysis dust disposal and a generic inert
+landfill both need evidence before they can stand in for it.
+`US EPA, alternative treatment for primary aluminium casting and shot-blast dust, pp. 129–131 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101S0M4.TXT>`_,
+`Doka, UVEK residual landfill model <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
 
 Fourteen RAWCLIC anode-paste and liquid-aluminium inventories use German
 packed high-alumina refractory for the recorded refractory purchases. The
