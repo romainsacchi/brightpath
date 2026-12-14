@@ -18234,6 +18234,31 @@ use, including the shares of the shared waste streams.
 `Jinhai industry profile, section 7 <https://www.abmed360.com/a/3882>`_ and
 `Niutaike environmental risk assessment, section 2.3.5 and Figure 2.3-5 <https://www.feidachem.com/Public/userfiles/files/jinjiyuan%281%29.pdf#page=39>`_.
 
+The Henan Runwei design separates its 902-tonne-per-year polysulfone
+line from two other sulfone resins. The polysulfone line sends
+5,702 cubic metres of distillation effluent per year to on-site
+wastewater treatment and then to the municipal plant. At design output
+that is 6.32 litres and 9.48 g of chemical oxygen demand per kilogram
+of resin before biological treatment. The line's estimated fugitive
+dimethylacetamide emissions are 0.041 g per kilogram. This is one
+ventilation loss, and the stack emissions are reported jointly for all
+three resins. The site uses dimethylacetamide instead of the
+N-methylpyrrolidone in the Jiangmen process. The public report withholds
+the fresh solvent and utility inputs. These figures give a separate
+check on the resin stage while the upstream monomer remains unresolved.
+`Henan Runwei assessment, section 3.1.6 and Tables 3-1-6, 3-3-79 and 3-3-81 <https://www.yanjin.gov.cn/uploads/ueditor/20240709/0da2c667d3c3417d80245f60121b0315.pdf>`_.
+
+A separate monomer patent reports a 91.3% yield for the sulfoxide
+intermediate in a test with solvent and distillation-residue recovery.
+After oxidation and methanol finishing, it reaches 99.987% monomer
+purity. A related recovery test reports 4.8 litres of wastewater
+containing 2.7 g of organic carbon per litre. If all that carbon were
+from heptanoic acid, the wastewater would contain at most 20 g of
+the acid, about 0.67% of the 3 kg circulating charge. The tests leave
+net solvent makeup, final dry yield and plant energy unresolved.
+`Sulfone monomer preparation, examples 1–5 <https://patents.google.com/patent/US20220267261A1/en>`_,
+`Sulfone monomer purification, example 2 <https://patents.google.com/patent/EP4021890A1/en>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
