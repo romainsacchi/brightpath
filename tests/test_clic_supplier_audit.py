@@ -4344,12 +4344,15 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
     )
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    # The Mapochs removal also edits its guard exchange and has a dedicated test.
     reviews = [
         (review, link)
         for key in ("background_supplier_corrections", "inactive_background_supplier_reviews")
         for review in proof[key]
         for link in review["links"]
-        if "runtime_owner" in link and "elementary_flow" not in link
+        if "runtime_owner" in link
+        and "elementary_flow" not in link
+        and not (link["consumer_id"] == 5016 and link.get("remove_spurious_purchase_when_present"))
     ]
     owner_ids = {
         40,
@@ -4579,6 +4582,55 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         else:
             assert dataset["exchanges"] == required_exchanges
         assert not prepare_clic_foregrounds([dataset], source)
+
+
+def test_mapochs_excluded_titanium_slag_preserves_separate_kiln_treatment():
+    from brightpath.background.clic_preparation import (
+        prepare_clic_foregrounds,
+        reviewed_clic_exchange_blockers,
+    )
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item
+        for item in proof["inactive_background_supplier_reviews"]
+        if item["archived_identity"][0] == "market for titania slag, 85% titanium dioxide"
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    kiln = link["remove_spurious_purchase_when_present"]
+    purchase, treatment = [
+        {
+            **dict(zip(audit.FIELDS, item["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": item["archived_amount"],
+            "database": link["archived_database"],
+            "comment": None,
+        }
+        for item in (review, kiln)
+    ]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    for code in (owner["code"], *link["runtime_code_aliases"]):
+        dataset = {**identity, "code": code, "exchanges": [purchase, treatment]}
+        assert not reviewed_clic_exchange_blockers([dataset], source)
+        assert len(prepare_clic_foregrounds([dataset], source)) == 2
+        (remaining,) = dataset["exchanges"]
+        assert remaining["amount"] == treatment["amount"]
+        assert remaining["name"] == (
+            "treatment of slag from metallurgical grade silicon production, inert material landfill"
+        )
+    for exchanges in (
+        [purchase],
+        [purchase, {**treatment, "amount": treatment["amount"] / 2}],
+        [purchase, treatment, treatment.copy()],
+        [{**purchase, "formula": "slag_mass"}, treatment],
+        [{**purchase, "amount": -purchase["amount"]}, treatment],
+    ):
+        variant = {**identity, "code": owner["code"], "exchanges": exchanges}
+        assert reviewed_clic_exchange_blockers([variant], source)
+        prepare_clic_foregrounds([variant], source)
+        assert variant["exchanges"][0] == exchanges[0]
 
 
 def test_silver_nitrate_combines_both_exact_proxy_purchases():

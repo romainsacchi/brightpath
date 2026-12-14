@@ -28042,14 +28042,15 @@ disposal link. It keeps the waste mass and changes the sign only when
 expressing it as a positive UVEK treatment demand. The proxy does not
 establish the actual composition or receiving site.
 
-The separate “85% titania slag” line remains blocked. Its archived
-positive purchase reproduces the mass of outgoing discard slag in the
-source, not a purchased grade. The published Highveld discard slag
-contains about 35% TiO₂. A compatible stockpile or waste treatment,
-including its handling and releases, is still needed. Likewise, the
-separate coal row must not become a disposal demand for the whole
-input coal mass without a verified waste basis.
+The archived “85% titania slag” purchase reproduces the mass of outgoing
+discard slag. Blume and colleagues explicitly exclude that discard from
+their emissions calculation. BrightPath removes the exact purchase when
+the separate kiln-residue treatment is present, preserving the study's
+boundary. The original study did not model the impacts of stockpiling
+the discard. The separate coal row remains open until its physical waste
+and treatment can be verified.
 `Blume et al., supporting Table S2-2, rows 30–34 <https://link.springer.com/article/10.1111/jiec.13328>`_,
+`Blume et al., section 2.2.2, titanium slag exclusion <https://e-docs.geo-leo.de/bitstream/11858/10348/1/JIEC_JIEC13328.pdf#page=5>`_,
 `RAWCLIC vanadium workbook, PR4 rows 19–21 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Lekobotja et al., Highveld discard slag <https://www.pyrometallurgy.co.za/Mintek/Files/2017Lekobotja.pdf#page=1>`_.
 

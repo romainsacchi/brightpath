@@ -13943,6 +13943,7 @@
           "consumer_publication": 7217,
           "exchange_index": 10,
           "runtime_code_aliases": ["clic-59f5ece976bf447db3b0f16f3a532418"],
+          "allow_reviewed_supplier_removal": true,
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": null,
           "runtime_owner": {
@@ -13964,7 +13965,7 @@
         "https://e-docs.geo-leo.de/bitstream/11858/10348/1/JIEC_JIEC13328.pdf#page=5 (scope and discard stream)",
         "https://www.pyrometallurgy.co.za/Mintek/Files/2017Lekobotja.pdf#page=1 (Highveld discard slag assay)"
       ],
-      "basis": "Blume reports Titan Slag as an outgoing waste from ironmaking, not as a purchased 85% titania product. The archived positive purchase reproduces the waste mass. Published Highveld material has about 35% titanium dioxide and 0.9% vanadium pentoxide, and was stockpiled as waste in the source process. Do not supply high-grade titania or credit the waste. The correction needs a compatible discard or stockpile treatment, including the appropriate leaching and handling boundary. The later sale or proposed processing of older stockpiles does not establish a credit in the original study."
+      "basis": "Blume reports Titan Slag as outgoing waste from ironmaking and explicitly excludes it from the emissions calculation. The archived positive 85% titania purchase reproduces the discard mass but is outside that model boundary. Remove only this exact archived purchase when the separate documented pre-reduction kiln treatment is present. This does not assign zero impacts to real-world stockpiling or approve any titania supplier."
     },
     {
       "archived_identity": [
@@ -13997,10 +13998,12 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx (Blume supporting Table S2-2 rows 32 and 30)",
+        "https://e-docs.geo-leo.de/bitstream/11858/10348/1/JIEC_JIEC13328.pdf#page=8 (section 3.2 and Figure 6, coal burning and associated emissions)",
+        "https://www.saimm.co.za/Conferences/CoalPreparation/005-Sutherland.pdf#page=5 (Table 3 and Figure 2, coal ash content and char carried forward to smelting)",
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4 row 20)",
         "https://zenodo.org/records/24278693 (CLIC record 5016, publication 7217)"
       ],
-      "basis": "The original balance lists Hard Coal under waste, at the same mass as its purchased coal charge. It does not say that all purchased coal becomes ash. The original process separately models combustion releases and pre-reduction kiln residue. The archive substitutes coal ash disposal at the whole coal mass, not a reported ash yield. Confirm whether this row is an inventory notation or a distinct physical waste and establish that waste mass and treatment. Do not infer the ash mass or merge it with the separate kiln residue."
+      "basis": "The original balance lists Hard Coal under waste at the same mass as the purchased coal charge. The study attributes direct emissions to burning coal in the pre-kiln and separately models the kiln residue treatment. Highveld's operating description shows coal carbon consumed in combustion and reduction, and kiln char carried forward to smelting. Its historical coal assay gives 13% dry ash but does not determine this study's ash yield or where it reports. The archive substitutes coal ash disposal at the whole coal mass. Confirm whether the row is inventory notation or a distinct physical waste, and if it is a waste, establish its mass and treatment."
     },
     {
       "archived_identity": [
@@ -25791,6 +25794,54 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for titania slag, 85% titanium dioxide",
+        "titania slag, 85% titanium dioxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.817518248175182,
+      "basis": "Blume et al. section 2.2.2 explicitly excludes the titanium discard slag from the emissions calculation. Table S2-2 lists 0.448 kg of discard per 0.548 kg iron-vanadium but assigns treatment only to the separately listed 0.239 kg of pre-reduction kiln residue. The archive entered the discard as a positive purchase of 85% titania slag. Remove that purchase only when the exact kiln residue treatment remains in the archive inventory. Keep the kiln treatment and the rest of the foreground. This preserves the original study's boundary and does not model disposal of the discard.",
+      "evidence": [
+        "https://e-docs.geo-leo.de/bitstream/11858/10348/1/JIEC_JIEC13328.pdf#page=5 (section 2.2.2, exclusion of discard slag)",
+        "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx (Blume Table S2-2 rows 30–34, discard and separate treated kiln residue)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4 rows 19 and 21)",
+        "https://zenodo.org/records/24278693 (CLIC record 5016, publication 7217)"
+      ],
+      "links": [
+        {
+          "consumer_id": 5016,
+          "consumer_publication": 7217,
+          "exchange_index": 10,
+          "runtime_code_aliases": ["clic-59f5ece976bf447db3b0f16f3a532418"],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0692",
+            "identity": [
+              "mining, concentration and production of iron",
+              "iron",
+              "ZA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "treatment of electric arc furnace slag, residual material landfill",
+              "electric arc furnace slag",
+              "RoW",
+              "kilogram"
+            ],
+            "archived_database": "ecoinvent-3.10-cutoff",
+            "archived_amount": -0.4361313868613138,
+            "archived_comment": null
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for inorganic potassium fertiliser, as K2O",
