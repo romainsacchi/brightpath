@@ -1248,16 +1248,23 @@ cast quartz ingots describe different products.
 The nanowire
 inventory combines the study's silicon-powder and nanowire models. Its
 silicon-powder step specifies 1.25 kg of silica flour per kilogram of
-silicon. Even pure silica at that mass supplies at most 0.585 kg of
-elemental silicon. The audit records this balance as a separate foreground
-issue and retains the archived quantities.
+silicon. At the 80% silica content specified by the authors, the archive's
+6.25 kg of flour supplies at most 2.34 kg of elemental silicon. Making
+5 kg of 99.99% powder would require at least 13.37 kg of that feed
+before production losses. The authors' cited process reference includes
+carbon reductants, refining and recovered furnace fume. It reports
+11–13 kWh per kg of metallurgical silicon before purification, within
+the powder stage's broader electricity boundary. BrightPath keeps the
+exchange open for a powder supplier covering both stages and milling.
 `TI TPD6E004RSER material declaration <https://www.ti.com/quality-reliability-packaging-download/ko-kr/report?opn=TPD6E004RSER>`_,
 `Elkem fused-silica production description <https://www.elkem.com/pt-br/markets/advanced-manufacturing-industrial/refractories/fused-silica/>`_,
 `Lianyungang fused-silica powder approval reference, section XVII.2(3) <https://pdf.dfcfw.com/pdf/H2_AN201910121368577262_1.pdf>`_,
 `Lushi quartz project revision, tables 18–19 <https://www.lushixian.gov.cn/group1/M00/02/BA/CqDIKWMN0PSAE-mfADaxMHSv4c0491.pdf>`_,
 `Lianyungang semiconductor quartz permit, tables 2.2-18 to 2.2-20 <https://www.lyg.gov.cn/zglygzfmhwz/upload/7fa9a4d3-2088-4b11-9d41-7c7be9a349ae.pdf>`_,
 `BAT4EVER workbook, sheet 3.Anode materials, rows 213–214 <https://zenodo.org/records/12724732>`_,
-`Li et al., supporting information, tables S9 and S10 <https://doi.org/10.1021/es4037786>`_.
+`Li et al., supporting information, Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`Xakalashe and Tangstad, furnace and purification routes, Figures 3 and 5 <https://www.saimm.co.za/Conferences/Pyro2011/083-Xakalashe.pdf#page=5>`_,
+`Argonne silicon anode review, section 2.2.3 <https://publications.anl.gov/anlpubs/2022/10/178668.pdf#page=22>`_.
 
 Table S10 specifies five kilograms of 325-mesh silicon powder, reported
 as 99.99% pure, per kilogram of nanowire. A

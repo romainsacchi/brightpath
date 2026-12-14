@@ -20504,7 +20504,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "BAT4EVER rows 213 and 214 combine Li et al. Tables S9 and S10. The 6.25 kg of silica accounts for making 5 kg of silicon powder before nanowire synthesis. Table S9 reports 1.25 kg of silica flour to produce 1 kg of silicon powder. That flour can supply at most 0.585 kg of elemental silicon even at 100% silica. Confirm the silica input basis and any additional silicon-bearing feed before approving the purchase.",
+      "basis": "BAT4EVER rows 213 and 214 combine Li et al. Tables S9 and S10. They assign 6.25 kg of silica flour to making 5 kg of silicon powder before nanowire synthesis. At the 80% silica content stated after Table S9, that feed contains at most 2.34 kg of elemental silicon. Producing the stated 5 kg of 99.99% powder requires at least 13.37 kg of that feed before process losses. The study's cited process reference describes carbon reductants, collection of furnace fume and a separate chemical purification step. The archived silica proxy and its associated electricity represent an incomplete powder supply. Keep this link open pending a grade-matched powder inventory that can replace both terms while retaining the separate nanowire synthesis electricity.",
       "links": [
         {
           "consumer_id": 3914,
@@ -20527,7 +20527,8 @@
       ],
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER, 3.Anode materials, A213–A214)",
-        "https://doi.org/10.1021/es4037786 (Li et al., supporting information, Tables S9 and S10)",
+        "https://doi.org/10.1021/es4037786.s002 (Li et al., Tables S9 and S10 and stated 80% silica feed)",
+        "https://www.saimm.co.za/Conferences/Pyro2011/083-Xakalashe.pdf#page=5 (Li et al.'s cited silicon process reference, furnace boundary in Figure 3)",
         "https://zenodo.org/records/24278693 (CLIC record 3914)"
       ]
     },
