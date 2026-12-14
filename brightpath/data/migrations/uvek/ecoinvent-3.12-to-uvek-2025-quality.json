@@ -205768,6 +205768,8 @@
       }
     },
     "bp-464583e0d19e85ed": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -205792,10 +205794,13 @@
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 1},"identity": ["xx Disposal, refinery sludge, 89.5% water, to landfarming","xx Disposal, refinery sludge, 89.5% water, to landfarming","CH","kilogram"],"inventory_sha256": "9c10b1d624ea641c378c6e7278273b4b8b7fd34892460bd8064a0b55f4970ae5","metadata_sha256": "603a07a92223aa102244ea07bb7070ea0b0ce89b1dfb1665239a96025ab8276e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "market shares or freight require an independent source",
+      "disposition": "keep",
+      "family": "Internal steelmaking sludge recovery in the Shandong steel inventory",
       "fingerprint": "af6f937fd3b9f5ce6e66452811ab4b52df2fa34fade45d3784abcf61b60d4f44",
-      "reason": "The archived multi-input helper uses the licensed source market's exact supplier mix, freight amounts or other operating coefficients. Changing the supplier names to UVEK names does not provide an independent basis for those amounts. A plant-gate link or equal-weight mix would not preserve the market boundary and is not approved. Earlier physical review: The helper keeps the original treatment shares for refinery sludge and the original road or rail collection. The paired source incineration variants contain identical exchanges. UVEK uses its own treatment supplies and residue transport. It also retains the source share sent to sanitary landfill and, where present, landfarming.",
+      "recipe_alternative": [
+        {"evidence":["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Fig. S1, arrow from the steel plant back to the iron plant, and Table S2, separate steelmaking sludge and gas sulfur cream)","https://doi.org/10.1016/j.jenvman.2018.07.027 (study scope includes on-site reuse)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong rows 85 and 93)","https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exact exchange 32)"],"exchange_match":{"amount":-0.01539344262295082,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 93."},"fingerprint":"ab489d9fb6731ac4dc91cf770ac56036ef71f2afac0d81dacc04fd1b8b0d4182","foregrounds":[{"code":"rawclic-reviewed-0259","identity":["refining of steel in shandong, china","steel","CN-SD","kilogram"]}],"reason":"Medium confidence. Ma et al. show the 9.39 kg sludge from the oxygen steelmaking plant returning to the iron plant inside the system. Preserve the signed mass as a recovery handoff. The linked handoff models receipt of that residue. The receiving unit, conditioning, transport and subsequent recycling operations are unspecified. The other sludge-labelled exchange represents gas sulfur cream.","recipe_id":"steel-312-recovery-handoff-26d9a4e5919fbd2f","runtime_foreground_codes":{"clic-9a25a6a1b1a14d1d859885e54ddf60b8":"rawclic-reviewed-0259"}}
+      ],
+      "reason": "The default reconstruction for petroleum refinery sludge uses unverified source-market shares and does not represent this steelmaking material. The scoped approval uses the existing steelmaking sludge handoff only where Fig. S1 establishes the return from the steel plant to the iron plant.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for refinery sludge","refinery sludge","RoW","kilogram"],"inventory_sha256": "e61e9acdfc4aee1ce4d078ec0ab98d1c8837f338070e33d167153d54bf2577ad","metadata_sha256": "7f1de87e59a58e0f9674c3b4915763ceb1394b55297cfa793cd3cd3f6df7747a","reference_outputs": [[-1.0,true]]
         }

@@ -29666,6 +29666,23 @@ and whether the dust balls are an internal return remain unresolved.
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
 
+The Shandong blast furnace (4582) and steelmaking (4583) workbooks use
+the same refinery-sludge market for three different rows. At the source
+production masses, they match 13 kg of blast-furnace sludge, 1.94 kg
+of gas sulfur cream and 9.39 kg of steelmaking sludge in Ma et al.
+Figure S1 shows the steelmaking sludge returning to the iron plant
+inside the site, separately from the outgoing wastewater and the
+listed hazardous waste. Reuse the existing steelmaking-sludge recovery
+handoff for those exact 15.39 g per kilogram of billet. BrightPath
+preserves the full mass as a receiving service with no separately
+modeled disposal, recycling, freight, or avoided material credit.
+The diagram leaves the receiving equipment and sludge conditioning
+unspecified. The blast-furnace sludge and gas sulfur cream still need
+their own receiving operations. The Korean sludge row comes from a
+different study and is outside this approval.
+`Ma et al., supplementary Figure S1 and Tables S1–S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 42, 85 and 93 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
 Ma et al. distinguish domestic garbage from industrial and hazardous
 residues in both Shandong inventories (4582 and 4583). Their reported
 0.14 kg per 760 kg of iron and 0.12 kg per 610 kg of steel reproduce
@@ -29682,9 +29699,10 @@ this approval.
 
 The separate Shandong hazardous-waste rows match 4.40 g per 760 kg
 of iron and 2.89 g per 610 kg of steel in Ma et al., or 5.79 and 4.74 mg
-per kilogram of product. The source tables give no waste description or
-receiving facility. The archived workbook uses the underground-deposit
-market for both. Hong et al., cited in the study's supporting
+per kilogram of product. Figure S1 specifies landfill for both.
+It gives no waste description, landfill class or receiving facility.
+The archived workbook uses the underground-deposit market for both.
+Hong et al., cited in the study's supporting
 information, report different incineration, solidification and landfill
 ratios at four Chinese sites. Those ratios describe the sampled sites
 and cannot determine where these two steelmaking wastes went.
