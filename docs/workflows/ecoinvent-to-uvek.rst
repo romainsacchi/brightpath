@@ -31076,6 +31076,29 @@ still needed before approving a supplier.
 `Scelfo, filter cake water content, p. 51 <https://iris.unipa.it/retrieve/9e06197f-6817-4488-8544-7cc023febbe0/TESI%20Giuseppe%20Scelfo.pdf#page=51>`_,
 `Zhejiang Xinhuan, magnesium fluoride material balance, Table 5.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=75>`_.
 
+Zhejiang separately estimates fluoride in the magnesium fluoride
+centrifuge stream at 35 mg/L. Its reported 360.58 cubic metres of
+effluent and 250.48 tonnes of product per year give about 50 mg of
+fluoride per kilogram of product entering onsite treatment. That is
+four to eight times lower than the estimate from the batch balance.
+The two figures may use different analytical or calculation bases.
+At the stated 40% acid strength, a check across the batch also leaves
+about 2.4–2.6 g of elemental fluorine per kilogram of product outside
+the named streams. This is about 0.4% of the fluorine input, so
+rounding or variation in acid strength could explain the difference.
+It is not a measured loss or an emission factor.
+
+The design uses onsite lime precipitation and a second removal step
+before the shared biological and municipal treatment. Applying the
+planned 90% and 45% removal rates in sequence to the line's 50 mg
+gives approximately 2.8 mg of fluoride remaining per kilogram of
+product. That scenario assumes the shared removal rates apply to
+this line. The report gives only a combined annual release for the
+project. A helper still needs a consistent line basis and a defensible
+share of the treatment chemicals and fluoride-bearing sludge.
+`Zhejiang Xinhuan, Tables 5.3-4, 5.6-2 and 5.6-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=85>`__,
+`Zhejiang Xinhuan, Section 8.1 and Table 8.1-2 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=196>`__.
+
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.
 The oxide route could use the existing UVEK magnesia supply. It still

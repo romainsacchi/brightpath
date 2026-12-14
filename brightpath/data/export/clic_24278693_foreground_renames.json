@@ -15988,7 +15988,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same additive dose as the workbook exchange labelled magnesium sulfate. Preserve the amount and keep the exchange blocked until a verified magnesium fluoride supplier on the appropriate compound basis is available. Zhejiang Xinhuan specifies solid magnesium hydroxide with 99% in the purchasing table and 99.5% in the line balance. A Trapani saltworks pilot measured 98.65% magnesium hydroxide by dry mass from a real brine. The related scale-up estimates stop at filter cake. Matching the dry purchased grade needs finishing data. The Zhejiang centrifuge balance describes fluorine entering treatment. It gives neither the release from the shared plant nor its share of the treatment burdens.",
+      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same dose as the archived magnesium sulfate row. Zhejiang Xinhuan specifies dry magnesium hydroxide at 99% in purchasing and 99.5% in the line balance. The Trapani pilot measured 98.65% dry purity, but the scale-up output is filter cake and excludes dry finishing. Zhejiang separately estimates the centrifuge stream at 35 mg/L fluoride, equivalent to about 50 mg per kg of product, versus 200 to 410 mg inferred from its batch balance depending on the acid basis. The assessment describes onsite removal and predicts a shared discharge via municipal treatment. It does not reconcile the line estimates or attribute a final release or treatment burden to magnesium fluoride. Preserve the archived dose and keep the mapping open.",
       "links": [
         {
           "consumer_id": 4370,
@@ -16014,6 +16014,7 @@
         "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4 (section 3, electrolyte additives)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=a9d48d92-9954-4e9f-bedd-87540cf3b111&version=00.01.005 (inputs, magnesium fluoride dose)",
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=73 (Zhejiang, tables 4.3-1 and 5.3-3 to 5.3-9)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=85 (Zhejiang, Tables 5.6-2 and 5.6-3 and Section 8.1, wastewater loads and treatment)",
         "https://doi.org/10.1021/acssuschemeng.1c05120 (supporting information, table S-2, seawater hydroxide approximation)",
         "https://www.cetjournal.it/cet/25/119/002.pdf#page=4 (Miciletta et al., Table 2, real saltworks brine)",
         "https://discovery.ucl.ac.uk/id/eprint/10220169/1/Final_manuscript.pdf#page=43 (Scelfo et al., scale-up estimates and recovered filter cake boundary)",
