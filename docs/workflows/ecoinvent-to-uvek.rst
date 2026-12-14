@@ -29875,6 +29875,32 @@ historical CLCD process, moisture basis and allocation unresolved.
 `Yang et al., figure 1 and sections 2 and 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=2>`_,
 `TianGong Shandong clinker case, process description and allocation <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=5352072d-cf61-4c27-a798-a61b70aaf95b&version=00.01.005>`_.
 
+The Nantong acetylene assessment specifies 55,000 tonnes of filter cake
+per year, including 34,500 tonnes of dry material. The filtrate goes back
+to the acetylene generator. The plant plans to sell the cake for
+industrial reuse. At that moisture, 25 kg of cake would supply about
+15.7 kg of dry material per tonne of alumina. The Zibo project reports
+about 35% moisture in routine production, with 25% in its best runs.
+Both sources support wet cake as a candidate supply before any drying.
+The Nantong assessment describes customers for neutralisation and
+flue-gas treatment, leaving its suitability for the Bayer refinery open.
+
+A read-only EF 3.1 screen used native UVEK calcium carbide for the
+allocated precursor share and Chinese grid electricity for dewatering.
+Across 25–45% moisture, wet and dry reference masses, and zero to
+0.74% precursor allocation, the screened climate contribution was
+0.018–1.24 g CO₂-equivalent per kilogram of alumina. Using fresh
+carbide at the archived mass would give about 60.6 g. The electricity
+cases compare a pump-only calculation with a separate plant's entire
+power use charged to the cake. These cases exclude hydrolysis and
+handling emissions and cover only this purchase. To select a helper,
+the mass basis and emission controls for the Bayer-grade cake still
+need to be established.
+`Nantong acetylene assessment, section 4.3.2.4 <https://www.nuep.com.cn/ueditor/net/upload/file/20230406/6381637304741355274184147.pdf#page=130>`_,
+`Zibo filter-press operating data, section 3.1.1 <https://www.ccement.com/news/content/701238.html>`_,
+`Xinjiang Jiutai assessment, Table 3.3-1, whole-plant power and residue output <https://qxb-img-osscache.qixin.com/qianlima/%E6%96%B0%E7%96%86%E4%B9%85%E6%B3%B0%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B84%E4%B8%87%E5%90%A8%E5%B9%B4%E7%82%AD%E9%BB%91%E7%94%9F%E4%BA%A7%E7%BA%BF%E5%8D%87%E7%BA%A7%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%8B%9F%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA-%E6%96%B0%E7%96%86%E4%B9%85%E6%B3%B0%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B84%E4%B8%87%E5%90%A8%E5%B9%B4%E7%82%AD%E9%BB%91%E7%94%9F%E4%BA%A7%E7%BA%BF%E5%8D%87%E7%BA%A7%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6-%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf#page=57>`_,
+`TianGong Shandong clinker case, precursor allocation <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=5352072d-cf61-4c27-a798-a61b70aaf95b&version=00.01.005>`_.
+
 For actual fresh technical-grade carbide purchases, the European and
 rest-of-world cut-off markets each buy from an already reviewed producer.
 Both can use the native European plant on the same kilogram basis. Its
