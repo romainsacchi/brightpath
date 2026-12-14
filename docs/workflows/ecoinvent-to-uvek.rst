@@ -40824,6 +40824,27 @@ The narrower foreground approvals are unchanged.
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
 `Jungbluth et al., PTFE production, Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192>`_.
 
+Forcellese et al.'s autoclave inventory identifies the fluoropolymer as
+PTFE release film. The two 2050 GENESIS airframe workbooks (CLIC 4296
+and 4309) carry over about 0.041 kg at that modelling step, along
+with 0.283 kg of polyamide bag and peel ply, 0.45 kg of PET breather
+and 0.015 kg of release agent. Both workbooks record an assembled
+total of 146.57 kg of PTFE. This confirms the
+polymer boundary of the existing bulk PTFE proxy. It excludes separate
+film manufacture and disposal.
+
+In the 2040 and 2050 fuel-cell plants, the corrected amounts are
+2.431 and 0.654 kg of TFE monomer for PFSA manufacture. The existing
+legacy rule also serves an FKM gasket (1388) and a dry EW1100 membrane
+engineering inventory (3648) that use TFE as a chemical feed.
+Their passes use the current proxy. A dedicated monomer supplier should
+be checked against those three exchanges as well as the two open
+aircraft exchanges.
+`Forcellese et al., autoclave consumables in Table 1 <https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5>`_,
+`GENESIS 2050 assembled airframe workbooks, Airframe rows 44 and 58–62 <https://zenodo.org/records/8250228>`_,
+`CLIC FKM gasket inventory <https://clic.psi.ch/datasets/gasket-production-fkm-for-vrfb-system/versions/1.0.2/>`_,
+`CLIC dry EW1100 engineering inventory <https://clic.psi.ch/datasets/perfluorosulfonic-acid-membrane-production-ew1100-engineering-reference/versions/1.0.0/>`_.
+
 For the monomer needed by the aircraft fuel-cell inventories (4283 and
 4301), the Fujian Sannong plant reports both actual production and
 feedstock use for 2019–2022. The four annual balances give
