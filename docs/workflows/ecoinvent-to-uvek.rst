@@ -24992,14 +24992,28 @@ pig iron exchange.
 
 In the Taranto steel-refining inventory (4599), a positive slag purchase
 matches the amount of basic oxygen furnace slag sent to fill an onsite
-quarry. Later inspection records identify iron recovery before quarry
-placement at Mater Gratiae and report nickel and barium leaching above
-the acceptance limits for samples of untreated slag. The exchange
-remains blocked pending a supplier that represents the practice modeled
-by the study.
+quarry, 146.672 kg per tonne of steel. A contemporary plant report maps
+magnetic separation before quarry placement. The operator's 2025
+description gives about 10% iron-rich return and 90% mineral fill after
+separation. Applying those shares would give about 14.7 kg of iron-rich
+return and 132.0 kg of fill per tonne of steel, if the reported mass was
+measured before separation. The older study does not identify that
+weighing point or the historical separation yield.
+
+Tests on three samples of separated slag in 2015 yielded 0.63–0.78 mg
+nickel and 26.75–36.49 mg barium per kg of dry sample at 10 litres of
+test water per kg. These quantities describe laboratory extracts.
+Quarry water movement and actual releases need separate data. The
+UVEK converter-residue landfill assumes cement solidification and
+external truck and rail freight. The coal-tailings surface-backfill
+entry contains only a reference flow. The exchange remains blocked
+pending a suitable representation of separation and quarry placement.
 `Taranto primary inventory, Figures 3–5 and allocation method <https://www.mdpi.com/2071-1050/8/8/719>`_,
+`FLEXINJECT, Taranto process flow and iron recovery, Figure 4 <https://www.certifico.com/component/attachments/download/5524#page=23>`_,
 `Italian environment ministry, Taranto procedure 90/469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
-`Italian parliamentary record, Mater Gratiae slag recovery and leaching <https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=9>`_.
+`Taranto environmental permit review, iron recovery and quarry placement, printed p. 281 <https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=281>`_,
+`Italian parliamentary record, Mater Gratiae slag recovery and leaching <https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=8>`_,
+`APAT, laboratory leaching test EN 12457-2, liquid-to-solid ratio <https://www.isprambiente.gov.it/contentfiles/00003700/3764-r43-2004.pdf#page=140>`_.
 
 The Taranto steel-refining inventory (4599) also sends used mineral oil
 to a generic waste market. The operator's environmental report lists

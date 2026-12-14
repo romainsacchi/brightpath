@@ -19264,13 +19264,15 @@
       ],
       "archived_amount": 0.146672,
       "archived_amount_sign": 1,
-      "basis": "The archived positive blast-furnace slag purchase has the exact mass of the outgoing basic oxygen furnace slag in Figure 5. The study reports that this slag was used to fill a quarry on the steelworks site. It is not a purchase of blast-furnace slag, a delivered supply, or an avoided aggregate credit. Confirm a receiving service for onsite quarry fill before correcting this exchange.",
+      "basis": "The archived blast-furnace slag purchase has the exact mass of the outgoing converter slag in Figure 5. Renzulli et al. send it to fill a quarry on the steelworks site. A contemporary Taranto process report documents magnetic iron separation before quarry placement. The later operating description gives about 10% iron-rich return and 90% mineral fill after separation, but this does not establish the yield or where Figure 5 measured the historic mass. The 2015 compliance tests on separated slag correspond to 0.63–0.78 mg nickel and 26.75–36.49 mg barium in the laboratory extract per kg dry sample at 10 L/kg. They do not measure actual quarry releases. The native converter-residue landfill adds cement solidification and external freight. The catalogue's coal-tailings surface backfill has no inventory. Retain the archived mass until the historic separation and receipt basis, operating inputs and quarry release assumptions are suitable for a receiving service.",
       "links": [
         {
           "consumer_id": 4599,
           "consumer_publication": 6800,
           "exchange_index": 11,
-          "runtime_code_aliases": ["clic-b50487fae7324af2b66788b0b2e7aeb0"],
+          "runtime_code_aliases": [
+            "clic-b50487fae7324af2b66788b0b2e7aeb0"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "identity": [
@@ -19288,7 +19290,11 @@
         "https://www.mdpi.com/2071-1050/8/8/719 (Figure 5 and section 5, onsite quarry fill)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 83)",
         "https://zenodo.org/records/24278693 (record 4599)",
-        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
+        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)",
+        "https://www.certifico.com/component/attachments/download/5524#page=23 (FLEXINJECT, Taranto Fe-plant and quarry routing)",
+        "https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=281 (operator's later process description and 10/90 split, printed p. 281)",
+        "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=8 (ARPA Puglia sampling, nickel, barium and pH across pp. 8–9)",
+        "https://www.isprambiente.gov.it/contentfiles/00003700/3764-r43-2004.pdf#page=140 (EN 12457-2 single-stage laboratory extraction at 10 L/kg)"
       ]
     },
     {
