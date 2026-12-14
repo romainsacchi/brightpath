@@ -19769,6 +19769,19 @@ This does not clear the metal purchase for the M5 cladding inventory.
 `Gediga et al., zircon sand production <https://doi.org/10.1007/s11367-019-01619-5>`_,
 `Iluka, commercial zircon grades <https://www.iluka.com/media/pojjs23m/briefing-paper-zircon-nov18.pdf#page=4>`_.
 
+The native UVEK zirconia inventory uses a chemical-process proxy with
+caustic soda, process heat and 0.0413 kWh per kg. Jarrie specifies fused
+zirconia as its feed. The Tongsheng electric-fusion design gives
+1.49 kg of zircon sand, 0.10 kg of graphite, 2.03 kg of process water
+and 3.33 kWh per kg of zirconia powder before coproduct allocation.
+It also makes about 0.49 kg of saleable silica powder on that basis.
+The sand assay accounts for at most 98.96% zirconia in the stated
+product mass before losses. The design illustrates the missing
+electric-fusion step and coproduct. Its powder grade, power source
+and processing scope have yet to be matched to Jarrie's feed.
+`Framatome, Jarrie feedstock description <https://www.framatome.com/en/implantations/jarrie/>`__,
+`Tongsheng environmental assessment, Tables 6–7 <https://public.xinmi.gov.cn/attachment/%E9%83%91%E5%B7%9E%E5%90%8C%E7%9B%9B%E6%96%B0%E6%9D%90%E6%96%99%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73000%E5%90%A8%E7%BA%B3%E7%B1%B3%E6%B0%A7%E5%8C%96%E9%86%86%E7%B2%89%E4%BD%93%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE.pdf?luc0AFZ9weqSIgQhgqDWtgrnlPbBfSLIG_uLYtKzZV_-C1H4YodRdrTqAAlo0vNiZK4XeG7NF_CRzXLKq3ipoa7OE8KAZn0W=#page=9>`_.
+
 The public Nuss and Eckelman inventory is for a finished metal ingot.
 It estimates energy from titanium production and omits the detailed
 chlorination and hafnium-separation inventory. Lundberg describes these
@@ -19805,6 +19818,24 @@ miss that boundary.
 `Jarrie annual waste-generation filing <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2024-08/2023_01_23_annexecourrier_livrable.pdf>`_,
 `Jarrie capacity permit, p. 16 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/lBTc7M31Db0Q2qge0b9GLVQqmMFlFsJg#page=16>`_,
 `Jarrie discharge inspection, pp. 4–5 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/WNWGURxDQiagyehNzhD8FE44OZdi0b4M>`_.
+
+The June 2026 inspection reports 126.97 tonnes of waste incinerated on
+site in 2025. The permitted feeds include reduction residues and cleaning
+sludges. Hafnium fines now go to external recovery. If all the incinerated
+waste were assigned to zirconium and annual sponge production reached the
+permitted 2,200 tonnes, the rate would be 58 g per kg of sponge. The
+inspection gives neither actual sponge output nor the waste split needed
+for that allocation.
+
+The French disposal study treats the long-lived radioactive residues
+from chlorination and purification separately. It projects storage
+inventories of 4,595 and 1,360 tonnes respectively for 2050, with final
+conditioning still under study. These are projected stocks. The incinerator
+throughput and stored residue inventories represent different streams.
+Use separate treatment inventories for the two routes in a French
+sponge model.
+`Jarrie air and incinerator inspection, findings 5 and 9 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/3g78MIZlgwzkVMBWckg6psvEv0eJxgBy#page=15>`_,
+`Andra shallow disposal study, section 3.1.3 <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2025-11/Dossier%20d%27options%20technique%20et%20de%20s%C3%BBret%C3%A9_art%2033.pdf#page=32>`_.
 
 The 2024 French emissions register for Jarrie reports about 1.63 million
 m³ of groundwater withdrawals and the same volume of direct discharge.
