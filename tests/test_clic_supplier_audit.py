@@ -5532,10 +5532,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4539,
             6740,
-            [7, 10, 14, 18],
+            [7, 14, 18],
             [
                 "fractions of a complete plant",
-                "100% sodium hydrosulfide on an active-mass basis",
                 "a factor of 50 lower",
                 "0.8 square metres per system",
             ],
@@ -6550,6 +6549,41 @@ def test_australian_copper_restores_only_the_reviewed_purchases_and_dry_tailings
     assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
     duplicate = {**owner, "exchanges": [*exchanges, dict(purchases[11])]}
     assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6, 8}
+
+
+def test_yanacocha_hydrosulfide_preserves_active_mass_and_limits_the_delivered_helper():
+    resource = audit.load_uvek_technosphere_resource()
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-0855fe43ba88e1af"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    (code,) = scope["runtime_foreground_codes"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    purchase = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": code, "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    scope_id = scope["recipe_id"]
+    (helper,) = [
+        entry for entry in result.value.data if entry.get("brightpath_conversion", {}).get("recipe_id") == scope_id
+    ]
+    assert resource["recipes"][scope_id]["unit"] == "kilogram"
+    assert result.value.data[0]["exchanges"][1]["input"][1] == helper["code"]
+    assert result.value.data[0]["exchanges"][1]["amount"] == purchase["amount"] == 0.3774915121327522
+    amounts = {ex["name"]: ex["amount"] for ex in helper["exchanges"] if ex["type"] != "production"}
+    assert amounts["Transport, freight, lorry, 32t-40t gross weight, fleet average"] == pytest.approx(0.925 / 0.43)
+    assert amounts["Hydrogen sulfide"] == pytest.approx(amounts["Hydrogen sulphide, H2S, at plant"] * 0.05)
+    unreviewed = audit.document([{**dataset, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
 
 
 def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():

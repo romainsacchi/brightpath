@@ -9200,48 +9200,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The source reports 100% sodium hydrosulfide on an active-mass basis for Yanacocha water treatment. The mine's early excess-water treatment study confirms the reagent but gives no delivered grade. The 2006 Gold Mill design specifies solid bulk bags for a separate SART circuit. Later transport permits list both liquid and 70% product. Keep the active mass and confirm the historical water-treatment grade and upstream supply before choosing a delivered UVEK helper.",
-      "links": [
-        {
-          "consumer_id": 4539,
-          "consumer_publication": 6740,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.3774915121327522,
-          "archived_comment": null,
-          "runtime_owner": {
-            "source_version": "3.10",
-            "code": "rawclic-reviewed-0215",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "PE",
-              "kilogram"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-fa6db6a4da1d4aa394ff05a8c4101025"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen dissertation, Table B-10, active purchase)",
-        "https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha (mine operator's contemporaneous excess-water treatment description)",
-        "https://www.scribd.com/document/92797354/2352-0000-25RP-001-Process-Description-Rev-0 (2006 Gold Mill design, section 3.10.6, solid bulk bags for the separate SART circuit)",
-        "https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7 (solution cargo and Yanacocha route)",
-        "https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21 (70% cargo authorized on route list that includes Yanacocha)",
-        "https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=6 (Peruvian finishing plant imports product feed)",
-        "https://zenodo.org/records/24278693 (CLIC record 4539, publication 6740, exchange 10)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sodium hydrosulfide",
-        "sodium hydrosulfide",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "basis": "The source calculates sodium hydrosulfide for molybdenum precipitation on a stoichiometric basis and reports a separate hydrogen sulfide emission during use. The model does not identify the commercial grade. Keep the active demand and the separate use-stage release. A helper must represent the upstream supply and must not count the use-stage release again.",
       "links": [
         {

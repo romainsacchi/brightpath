@@ -24779,14 +24779,14 @@ concrete volume or equipment mass to use for the CLIC exchange.
 `US EPA, Design Manual Neutralization of Acid Mine Drainage, section 13.3, design example II <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20007H0I.TXT>`__,
 `Merlo, St. Michael acid mine drainage treatment facility <https://www.merlo-inc.com/project-items/st-michael-amd-treatment-facility/>`__.
 
-The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
+The Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the
-gold-output basis. UVEK 2025 has no matching NaHS supply. Its hydrogen
-sulfide, sodium hydroxide and the old sodium arsenide candidate are
-different products, not substitutes for the recorded input. The same
-global market also blocks the CLIC nickel sensitivity case (3884),
-cobalt sulfate (4447) and ammonium paratungstate (4987).
+gold-output basis. BrightPath preserves that active mass and uses a
+delivered 43% solution model informed by a Peruvian plant. The original
+purchase's commercial grade and supplier are unknown. The CLIC nickel
+sensitivity case (3884), cobalt sulfate (4447) and ammonium paratungstate
+(4987) use the same source market and still need their own supply review.
 
 The published process description supports the product identity and a
 production route, but does not establish utilities, releases or how
@@ -24802,8 +24802,8 @@ NaHS. The Shandong assessment identifies wastewater sent to stripping
 and tail gas sent to a flare, without a matching line-level operating
 inventory. The public Carbon Minds description uses generic estimates
 for heat and electricity, not measured plant utilities. These sources
-support separate recovery and production scenarios, but not an
-interchangeable market helper. The four purchases stay blocked.
+support separate recovery and production scenarios. The reviewed
+Peruvian model is limited to the Yanacocha purchase.
 `Montana DEQ, Great Falls refinery permit technical review, modification 2161-04 <https://deq.mt.gov/files/Air/AirQuality/Documents/ARMpermits/TRD2161-24_DEC.pdf#page=5>`_,
 `West Virginia DEP, Natrium permit R13-3328, proposed operation <https://dep.wv.gov/daq/Documents/December%202016%20Permits%20and%20Evals/051-00002_EVAL_13-3328.pdf#page=2>`_,
 `Qingyishan impact assessment, section 2.4.7.6 and Table 2.4-11 <https://jinxuanzi.com/static/file/9.7-1.pdf#page=68>`_,
@@ -24875,8 +24875,7 @@ sulfur recovery. The design gives no steam split between the two
 saleable products. A supplier in Peru documents a 70–75% grade. This
 establishes a local commercial option, while the Yanacocha inventory
 establishes the active NaHS mass. The Yanacocha source does not identify
-the grade actually purchased. These checks leave the four market
-purchases open.
+the grade actually purchased.
 `Zibo Chenbo assessment, Table 2-2-13 and Figure 2-2-8 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=bd1d7926e0524be692a5e2efedfdcd77.pdf#page=79>`_,
 `Peruvian distributor safety data sheet, section 2 <https://www.buenaventura.com/wp-content/uploads/2024/10/HDSM_0603-A_SULFHIDRATO-DE-SODIO-70_02.10.2019.pdf#page=1>`_.
 
@@ -24897,8 +24896,7 @@ use or a measured sulfur release at the plant boundary.
 Gold Fields Peru lists this producer's reagent, but that does not
 identify the source for the older Yanacocha inventory. The integrated
 route also needs an allocation decision for the recovered sulfur feed.
-Keep the 43% liquid scenario available for checking a documented
-local purchase. It does not resolve the four global-market links.
+The delivered scenario uses the 43% liquid production balance.
 `Reátegui-Romero et al., industrial batch balance and agitation, sections 3.6–3.7 <https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/>`_,
 `UNMSM plant engineering study, sections 6.10–6.11 and Table 52 <https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43>`_,
 `Gold Fields Peru, Reactivos Nacionales safety data sheet <https://www.goldfields.com.pe/wp-content/uploads/2022/04/GF-MP-1167A-Sulfhidrato-de-sodio-NaSH-de-Renasa.pdf#page=1>`_.
@@ -24928,8 +24926,7 @@ per kg of gold. The native European 32–40 tonne truck gives about
 0.13 and 0.08 kg CO₂ equivalent for those road legs. The distance
 combines the official Lima–Cajamarca freight reference and a mapped
 mine access leg. The comparison omits any ocean shipment, packaging
-and upstream production. The actual water-treatment purchase stays
-open.
+and upstream production.
 `Yanacocha excess-water treatment study, Figure 5 <https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha>`_,
 `Yanacocha Gold Mill design, section 3.10.6 <https://www.scribd.com/document/92797354/2352-0000-25RP-001-Process-Description-Rev-0>`_,
 `Peru land freight reference table, Lima–Cajamarca <https://busquedas.elperuano.pe/api/visor_html/1962212-2>`_,
@@ -24941,7 +24938,7 @@ source gives separate sodium hydrosulfide and sodium sulfide masses.
 The tungsten study derives its input on an active stoichiometric
 basis and reports a separate use-stage hydrogen sulfide emission.
 These records narrow the intended products and boundaries. They
-leave the supplier mix, finishing and delivery open for each use.
+leave the supplier mix, finishing and delivery open for these three uses.
 `Peru transport authorization 650-2018, solution cargo and Yanacocha route <https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7>`_,
 `Peru transport report 1177-2024, 70% cargo and route list <https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21>`_,
 `Peru PRODUCE decision 416-2023, raw material sourcing and solution finishing <https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=20>`_,
@@ -24949,6 +24946,28 @@ leave the supplier mix, finishing and delivery open for each use.
 `BAT4EVER workbook, 0.Ni rows 388 and 405 <https://zenodo.org/records/12724733>`_,
 `TianGong Xinjiang cobalt sulfate inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
 `Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
+The Jiangmen refinery design provides a separate check on
+recovered-gas supply. Its annual balance gives roughly 480 tonnes of
+active sodium hydrosulfide. The reported product sulfur reconciles with
+about 0.96% sodium sulfide in the solution, within its 1% limit.
+Assigning the full joint acid-water and gas unit to the sodium
+hydrosulfide gives 7.67 kg of steam and 26.8 litres of wastewater sent to
+on-site treatment per kg of active reagent. The unit also makes ammonia
+solution, so these ratios are upper estimates under that allocation.
+`Jiangmen refinery assessment, Tables 3.1-7, 3.3-27 and 3.3-29 <https://gdee.gd.gov.cn/protect/P0201803/P020180305/P020180305569507176471.pdf#page=117>`__.
+
+The Yanacocha helper uses the reported Peruvian caustic ratio and an
+equipment-based electricity estimate. UVEK hydrogen sulfide represents
+the gas supply without a recovery credit. The model uses 95% capture
+and assigns the remainder to air as a conservative assumption. It
+estimates cooling water from the reaction heat. Delivery uses the
+Lima–Cajamarca route with a mine access leg and applies freight to the
+solution's shipped weight. In the scenarios tested, the purchase contributes
+less than 1% to each of 16 EF 3.1 results across 32 matched positive
+background inputs. Other links in the gold inventory remain open.
+`Reátegui-Romero et al., industrial balance and capture, sections 3.6–3.7 and conclusion <https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/>`__,
+`UNMSM engineering study, Table 52 <https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43>`__.
 
 The US ammonium paratungstate inventory has two separate wastewater
 exchanges. BrightPath corrects the first from 6.17 cubic metres to

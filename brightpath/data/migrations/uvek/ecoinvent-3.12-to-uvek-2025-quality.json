@@ -27820,14 +27820,203 @@
       }
     },
     "bp-0855fe43ba88e1af": {
-      "disposition": "reject",
-      "family": "distinct chemical products",
-      "fingerprint": "78254dcd7919773901b9640158a0fb9f37aede3cb1b68a02165718a7db48e821",
-      "reason": "The source reference is sodium hydrosulfide. The UVEK inventory supplies Sodium arsenide, at plant. Their documented chemical identities differ, so matching the mass unit does not preserve the supplied substance. The Yanacocha conventional water-treatment inventory documents an active NaHS purchase (Ingwersen, Table B-10). The exact UVEK 2025 inventory has no NaHS provider. Refinery air permits verify that commercial supply can use sulfur-bearing refinery gas and return treated gas to the host fuel network, or recover sulfur from brine. The documented plant boundaries differ. Permit emission estimates and a published generic utility assumption do not establish a reference product balance with matched utilities, releases and allocation for recovered sulfur feed. Do not replace the purchase with a different chemical. The Shandong Qingyuan operating balance lists 1,611 tonnes of solution annually. The listed caustic would support at most about 540 tonnes of active NaHS if it is the only sodium input, while the assigned sulfur implies about 679 tonnes of NaHS if all product sulfur is in that compound. About 80 tonnes of sulfur per year remain unexplained on that basis. The report identifies shared tail-gas combustion and separate stripper wastewater. A helper needs a reconciled product basis before dividing utilities or emissions by output. Evidence: https://epb.zibo.gov.cn/uploads/soft/160914/22-1609141359113b.pdf#page=52 (Shandong Qingyuan refinery, section 2.2.5 and Table 2.2-2).",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sodium hydrosulfide","sodium hydrosulfide","GLO","kilogram"],"inventory_sha256": "663b7ab801a2b96a72ac6335f609c43d280b97a8a15a6b4eb806a953c48dd662","metadata_sha256": "8e361c2d8b46b1c887822f689ff836505a6c70ebe73927d432933f9ce0ad54a5","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Hydrogen sulphide, H2S, at plant",
+            "Hydrogen sulphide, H2S, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "106e8dda1577768b12faa7d68e5d5f8e20e53a863cb2e318ef629b8573b5cf69",
+          "metadata_sha256": "e3cd636f31b804760da7c6a1a6396f2a0b78d86de59a1b1c0e41c65c3e897063",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["Sodium arsenide, at plant","Sodium arsenide, at plant","GLO","kilogram"],"inventory_sha256": "cfabe7fcf40471f2096c819c79f14f809209f0d7750a86251f6fc8a11e6338b1","metadata_sha256": "646166ee0361474fde57bb030e2ca8bf2eddb7ed2cb9c4fc87d0560e3e19991c","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 13,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d",
+          "metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Water, decarbonised, at plant",
+            "Water, decarbonised, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5",
+          "metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "PE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "796dc6c3a34622115c53a76d308d468cc16b98b9fb0e301feafe0191beb21f02",
+          "metadata_sha256": "c9c15c3a649868b6dc098c23b05f5e6221ad2a2fa48e4b70fbaafa685280826d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Transport, freight, lorry, 32t-40t gross weight, fleet average",
+            "Transport, freight, lorry, 32t-40t gross weight, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b",
+          "metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "reviewed delivered liquid sodium hydrosulfide on an active-mass basis",
+      "fingerprint": "3c34df2adcf7fe85ecc0d3c2bfb5d9206729277f50a321e2fbc8a8cae2b38804",
+      "reason": "Use the independently modelled sodium hydrosulfide supply for the single reviewed Yanacocha water-treatment purchase. The native arsenide candidate is a different compound.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen dissertation, Table B-10, active purchase)",
+            "https://id.scribd.com/document/234511998/Solution-Management-and-Excess-Water-Treatment-at-Yanacocha (mine operator's contemporaneous excess-water treatment description)",
+            "https://www.scribd.com/document/92797354/2352-0000-25RP-001-Process-Description-Rev-0 (2006 Gold Mill design, section 3.10.6, solid bulk bags for the separate SART circuit)",
+            "https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7 (solution cargo and Yanacocha route)",
+            "https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21 (70% cargo authorized on route list that includes Yanacocha)",
+            "https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=6 (Peruvian finishing plant imports product feed)",
+            "https://zenodo.org/records/24278693 (CLIC record 4539, publication 6740, exchange 10)",
+            "https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/ (sections 3.6–3.7 and conclusion, Peruvian industrial liquid-grade example, material and cooling balance and greater than 95% capture)",
+            "https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43 (Table 52, pump and blower design power)",
+            "https://busquedas.elperuano.pe/api/visor_html/1962212-2 (Lima to Cajamarca road freight reference)",
+            "https://repositorio.unc.edu.pe/bitstream/handle/20.500.14074/4483/Tesis%20Profesional_Jhenifer%20V%C3%A1squez.pdf#page=60 (section 3.1.2, mine access distance)",
+            "https://gdee.gd.gov.cn/protect/P0201803/P020180305/P020180305569507176471.pdf#page=117 (independent refinery liquid supply scenario used for sensitivity)"
+          ],
+          "exchange_match": {
+            "amount": 0.3774915121327522,
+            "comment": null
+          },
+          "fingerprint": "50ef2d806ebcce06c3c2b42f9e6f5d6f33bd5e91de39ef3e17c9d80009e5fae9",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0215",
+              "identity": [
+                "mining, concentration, production and refining of gold",
+                "gold, refined",
+                "PE",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The source reports active sodium hydrosulfide for Yanacocha's conventional water treatment. Represent the delivered purchase using a later documented Peruvian 43% aqueous product as a regional analogue. Keep the archived active kilograms. The actual supplier and grade for the 2005 inventory are unknown. Charge the full UVEK hydrogen sulfide supply as an upstream proxy for the recovered feed and take no avoided-treatment credit. Use the caustic ratio from the regional batch inventory, reconciled make-up water for 43% solution and evaporation as an upper cooling-water scenario. Use the agitator, pump and blower electricity estimate on the native Peruvian grid. Model 95% hydrogen sulfide capture and include the remainder as a conservative air release; the paper reports greater than 95% recovery. Include 925 km of road freight from the Lima area using the shipped solution weight and UVEK European truck as a proxy. Ocean freight, separate packaging, cleaning-water discharges and unusual operating releases are unspecified. The solution and recovery scenarios each contribute less than 1% of the 16 screened category results of the 32 matched positive background inputs at this dose. The screen does not represent the entire mine inventory. The scope is only this purchase.",
+          "recipe_id": "clic-yanacocha-sodium-hydrosulfide-delivered",
+          "runtime_foreground_codes": {
+            "clic-fa6db6a4da1d4aa394ff05a8c4101025": "rawclic-reviewed-0215"
+          }
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for sodium hydrosulfide",
+            "sodium hydrosulfide",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "663b7ab801a2b96a72ac6335f609c43d280b97a8a15a6b4eb806a953c48dd662",
+          "metadata_sha256": "8e361c2d8b46b1c887822f689ff836505a6c70ebe73927d432933f9ce0ad54a5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Sodium arsenide, at plant",
+            "Sodium arsenide, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "cfabe7fcf40471f2096c819c79f14f809209f0d7750a86251f6fc8a11e6338b1",
+          "metadata_sha256": "646166ee0361474fde57bb030e2ca8bf2eddb7ed2cb9c4fc87d0560e3e19991c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
