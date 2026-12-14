@@ -23089,9 +23089,30 @@ module inventory. The older workbook used the liquid supplier even for
 another row calculated explicitly with gas density. The scoped mapping
 keeps the recorded hydrogen mass and treats it as a gas-mixture input.
 The native supplier represents conventional European production at the
-plant gate. The active-mass basis of the diborane remains open.
+plant gate.
 `Historical Premise perovskite workbook, rows 135 and 177–180 <https://github.com/polca/premise/blob/7846c730499eee3d611ae760a8fc5275f92ce728/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 `Premise perovskite workbook, PV-perovskite rows 135, 178–180 and 337 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
+
+The study reports about 1.1 litres of diborane diluted in hydrogen per
+tandem module. The workbook applies pure diborane density to the
+entire gas mixture. For CLIC record 339, BrightPath uses 1% diborane by
+volume as a representative concentration from two independent silicon
+heterojunction deposition studies. The actual concentration at the
+original plant is unpublished. The correction converts 18.38 mg per
+archived cell to about 0.184 mg of diborane. In a sensitivity check at
+3% concentration, diborane contributes less than 0.30% of each of
+16 EF 3.1 results for the matched positive background inputs.
+BrightPath uses the native diborane supplier, which uses the same
+main reaction inputs and supplies the pure substance by mass. The native
+model uses its own utilities and waste treatment. It ends at the factory
+gate, and final delivery contributed less than 0.22% of each screened
+indicator in the source market. The scope is limited to the reviewed
+dose, with the separate hydrogen and phosphane exchanges kept as recorded.
+`Roffeis et al., Table 2 <https://d-nb.info/1265567972/34#page=8>`__,
+`Industrial-scale deposition study, section 3.1 <https://publications.rwth-aachen.de/record/973466/files/973466.pdf?version=1#page=31>`__,
+`Qiao et al., experimental details <https://doi.org/10.1016/j.apsusc.2014.10.091>`__,
+`Pandey et al., experimental details <https://doi.org/10.1021/acsaem.4c02475>`__ and
+`CLIC record 339, diborane exchange <https://clic.psi.ch/datasets/pecvd-of-thin-film-layer-for-perovskite/versions/1.0.0/>`__.
 
 For the deposition inventory (343), the hydrogen and first elemental
 iodine purchase match the one-to-one molecular ratio for making hydrogen

@@ -608458,6 +608458,8 @@
       }
     },
     "bp-d928e74cf4a70310": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for boron trifluoride","boron trifluoride","GLO","kilogram"],"inventory_sha256": "605a70c2b37408c598788d294d63618dd9e6f986e88286ad5f7994f596da4b89","metadata_sha256": "410cfed732d42f7500cb717575ed8ca0546d876c0ae1b3bfb22a7669ff95a681","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -608520,10 +608522,63 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "finished-product-delivery",
-      "fingerprint": "879e3fac26ee43624e777bd68cac59f4038458f0f3d6439b567a8ec668483ffc",
-      "reason": "The source market includes distribution of finished diborane. The selected UVEK process covers production at the factory gate. Its model may account for freight of inputs to that factory.",
+      "disposition": "keep",
+      "family": "reviewed thin-film deposition diborane on an active-mass basis",
+      "fingerprint": "f82e8127f2b622af40b011d15d85ab0d65496bb5b365ed753e6472993dd6c17f",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, diborane in hydrogen and 1.1 L of blend per tandem module)",
+            "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 135 and 177–180, gas volume, density and distinct carrier input)",
+            "https://publications.rwth-aachen.de/record/973466/files/973466.pdf?version=1#page=31 (industrial-scale comparable inline PECVD with 1% diborane in hydrogen)",
+            "https://doi.org/10.1016/j.apsusc.2014.10.091 (independent 1% common p-layer gas)",
+            "https://doi.org/10.1021/acsaem.4c02475 (comparable p-layer gas at about 3% diborane)",
+            "https://zenodo.org/records/24278693 (CLIC record 339, publication 4288, exchange 49)",
+            "Exact UVEK 2025 Diborane, at plant GLO and read-only final delivery check"
+          ],
+          "exchange_match": {
+            "amount": 1.8380375688383392e-07,
+            "comment": "1.21g/liter"
+          },
+          "foregrounds": [
+            {
+              "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+              "identity": [
+                "PECVD of thin film layer, for perovskite",
+                "cell, perovskite, to sputter",
+                "DE",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The source market supplies diborane from the sodium tetrahydroborate fluorination route. The native supplier uses the same reaction inputs and supplies active diborane by kilogram. UVEK uses its own energy, allocation and wastewater inventories and ends at the plant gate. The source market's final delivery was below 0.22% in each of 16 EF 3.1 categories. Use the native supplier only for the documented thin-film gas dose after correcting the blend basis.",
+          "runtime_foreground_codes": {
+            "clic-329b1beca3694ba3a7922efa01730c6b": "0aca51ed1c95d8cfd50ff983bf96f000"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 7
+            },
+            "identity": [
+              "Diborane, at plant",
+              "Diborane, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "5b4bfa11b56b6aa892ec069bc41ab49cff82138048d2ba9ad2af7482cc6497a6",
+            "metadata_sha256": "c9f9c488e88ca213e436546352ae184c66ba89f3d66b48c7221eeebff744f45a",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The source market supplies diborane from the sodium tetrahydroborate fluorination route. The native supplier uses the same reaction inputs and supplies active diborane by kilogram. UVEK uses its own energy, allocation and wastewater inventories and ends at the plant gate. The source market's final delivery was below 0.22% in each of 16 EF 3.1 categories. Use the native supplier only for the documented thin-film gas dose after correcting the blend basis.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for diborane","diborane","GLO","kilogram"],"inventory_sha256": "71b8245298eac73d6bd5f795bc5edfb502381c6347821c44322fddea56a04a61","metadata_sha256": "a21366bcff9b406f25f303e4d149f52d2b95a9f6972e48547484e84f73cc03c0","reference_outputs": [[1.0,true]]
         },

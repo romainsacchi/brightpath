@@ -23,6 +23,54 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for diborane",
+        "diborane",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1.8380375688383394e-05,
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.8380375688383392e-07,
+      "basis": "Roffeis Table 2 reports diluted diborane in hydrogen. The archived workbook multiplies the full mixture volume by pure diborane density. The volume reproduces 1.1 litres of mixture per tandem module. Use 1% by volume as a representative input based on an independent industrial-scale silicon heterojunction PECVD study and the independent p-layer study by Qiao et al. The actual blend concentration was not published. A 3% sensitivity contributes less than 0.30% of each EF 3.1 result for the 15 matched positive background supplies. This is not a full cell score. Preserve the original gas-mixture volume and output denominator. Leave the separate hydrogen carrier and other gases as recorded.",
+      "evidence": [
+        "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, diborane in hydrogen and 1.1 L of blend per tandem module)",
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 135 and 177–180, gas volume, density and distinct carrier input)",
+        "https://publications.rwth-aachen.de/record/973466/files/973466.pdf?version=1#page=31 (industrial-scale comparable inline PECVD with 1% diborane in hydrogen)",
+        "https://doi.org/10.1016/j.apsusc.2014.10.091 (independent 1% common p-layer gas)",
+        "https://doi.org/10.1021/acsaem.4c02475 (comparable p-layer gas at about 3% diborane)",
+        "https://zenodo.org/records/24278693 (CLIC record 339, publication 4288, exchange 49)"
+      ],
+      "links": [
+        {
+          "runtime_code_aliases": [
+            "clic-329b1beca3694ba3a7922efa01730c6b"
+          ],
+          "consumer_id": 339,
+          "consumer_publication": 4288,
+          "exchange_index": 49,
+          "archived_database": null,
+          "archived_comment": "1.21g/liter",
+          "supplier_identity": [
+            "market for diborane",
+            "diborane",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+            "identity": [
+              "PECVD of thin film layer, for perovskite",
+              "cell, perovskite, to sputter",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",

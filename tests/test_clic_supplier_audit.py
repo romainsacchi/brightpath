@@ -7470,6 +7470,41 @@ def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewe
         )
 
 
+def test_perovskite_diborane_uses_the_active_mass_only_for_the_reviewed_exchange():
+    rule_id = "bp-d928e74cf4a70310"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    (scope,) = audit.reviewed_native_alternatives(decision)
+    (code,) = scope["runtime_foreground_codes"]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    raw = {
+        **dict(zip(audit.FIELDS, source, strict=True)),
+        "amount": 1.8380375688383394e-05,
+        "comment": "1.21g/liter",
+        "type": "technosphere",
+    }
+    production = {**identity, "amount": 1, "type": "production"}
+    dataset = {**identity, "code": code, "exchanges": [production, raw]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1]
+    assert audit._identity(converted) == tuple(decision["witnesses"]["target"]["identity"])
+    assert converted["amount"] == pytest.approx(raw["amount"] * 0.01, rel=1e-12)
+    assert doc.data[0]["exchanges"][1]["amount"] == raw["amount"]
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    args = resource, candidates, decisions, set()
+    assert audit.screen_uvek_supplier(*args, foreground=dataset, exchange=raw) == ("outside_foreground_scope", rule_id)
+    unreviewed = audit.document([{**dataset, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_perovskite_pecvd_hydrogen_approval_uses_the_reviewed_gas_doses():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
