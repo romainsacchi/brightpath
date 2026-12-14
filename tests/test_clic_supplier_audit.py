@@ -5293,12 +5293,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),
         (3857, 6058, [9], ["saline mother liquor"]),
-        (4008, 6209, [15], ["spent carbon reactivation service"]),
         (4010, 6211, [21], ["spent carbon reactivation service"]),
-        (4011, 6212, [17], ["spent carbon reactivation service"]),
         (4013, 6214, [19], ["spent carbon reactivation service"]),
-        (4014, 6215, [13], ["spent carbon reactivation service"]),
-        (4015, 6216, [13], ["spent carbon reactivation service"]),
         (
             4277,
             6478,
@@ -8584,6 +8580,63 @@ def test_workbook_emission_helper_keeps_native_engine_and_one_public_air_flow():
     )
     with pytest.raises(ValueError, match="unit, reference, compartment or sign"):
         audit.workbook_emission_helper(companion.replace(b";0.025", b";-0.025"), source, identity, correction)
+
+
+def test_spent_carbon_helper_evaporates_only_the_four_reviewed_water_streams():
+    rule_id = "bp-d45f6d5a9aebbea2"
+    recipe_id = "clic-spent-carbon-adsorbed-water-evaporation"
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    scopes = audit.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium"
+    assert [scope["exchange_match"]["amount"] for scope in scopes] == [
+        0.00693, 8.000000000000001e-7, 8.000000000000001e-7, 1.8e-6
+    ]
+    resource = audit.load_uvek_technosphere_resource()
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities={source})[source]
+    data = []
+    for scope in scopes:
+        assert scope["recipe_id"] == recipe_id
+        for owner in scope["foregrounds"]:
+            identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+            exchange = {
+                **dict(zip(audit.FIELDS, source, strict=True)),
+                **scope["exchange_match"],
+                "type": "technosphere",
+            }
+            foreground = {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+            ) == ("keep", rule_id)
+            assert audit.screen_uvek_supplier(
+                resource,
+                candidates,
+                decisions,
+                set(),
+                foreground=foreground,
+                exchange={**exchange, "amount": 2 * exchange["amount"]},
+            ) == ("outside_foreground_scope", rule_id)
+        data.append(foreground)
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set()) == ("outside_foreground_scope", rule_id)
+    source_context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    document = audit.document(data, source_context)
+    result = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    *converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for old, new in zip(data, converted, strict=True):
+        assert new["exchanges"][1]["input"][1] == helper["code"]
+        assert new["exchanges"][1]["amount"] == old["exchanges"][1]["amount"]
+    assert [(row["type"], row["amount"]) for row in helper["exchanges"]] == [
+        ("production", 1),
+        ("technosphere", 2.571),
+        ("biosphere", 0.001),
+    ]
 
 
 def test_ronnskar_sulfite_releases_only_the_six_reviewed_positive_purchases():

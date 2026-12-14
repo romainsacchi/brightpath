@@ -16848,41 +16848,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "archived_amount": 0.00693,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
-      "links": [
-        {
-          "consumer_id": 4008,
-          "consumer_publication": 6209,
-          "exchange_index": 15,
-          "runtime_code_aliases": ["clic-0e7b1415f60348eb84dfba395cb7fcbd"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "c92f47b3abbc5539b63157f833a0f031",
-            "identity": [
-              "milling of waste ram, pretreatment",
-              "milled waste ram",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 34)",
-        "https://zenodo.org/records/24278693 (CLIC 4008, publication 6209)",
-        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for spent activated carbon, granular",
-        "spent activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "archived_amount": 8.6e-06,
       "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
       "links": [
@@ -16918,41 +16883,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "archived_amount": 8.000000000000001e-07,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
-      "links": [
-        {
-          "consumer_id": 4011,
-          "consumer_publication": 6212,
-          "exchange_index": 17,
-          "runtime_code_aliases": ["clic-28ae9e9dc75343638dc826095af0586f"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "eafbb783bbf353dabbebfb3b80fad141",
-            "identity": [
-              "leaching of waste ram, stage 3",
-              "leached waste ram intermediate, stage 3",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 113)",
-        "https://zenodo.org/records/24278693 (CLIC 4011, publication 6212)",
-        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for spent activated carbon, granular",
-        "spent activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "archived_amount": 0.00297,
       "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
       "links": [
@@ -16977,76 +16907,6 @@
       "evidence": [
         "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 155)",
         "https://zenodo.org/records/24278693 (CLIC 4013, publication 6214)",
-        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for spent activated carbon, granular",
-        "spent activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 8.000000000000001e-07,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
-      "links": [
-        {
-          "consumer_id": 4014,
-          "consumer_publication": 6215,
-          "exchange_index": 13,
-          "runtime_code_aliases": ["clic-af5d9a1ebc71445595b11431df275205"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "c0c0c488c66a550eadcf7a6ed85ac1bf",
-            "identity": [
-              "recovery of silver from leachate",
-              "recovered silver",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 173)",
-        "https://zenodo.org/records/24278693 (CLIC 4014, publication 6215)",
-        "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for spent activated carbon, granular",
-        "spent activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 1.8e-06,
-      "basis": "The end-of-life row assigns the material retained by the air filter to the spent carbon reactivation service, separately from the filter equipment input. The archive links that quantity to a positive-reference market supplying spent carbon as recycled stock. That market does not treat the discarded material, even if the sign is reversed. No generic UVEK 2025 carbon reactivation process was found. Its mercury-bearing underground disposal entry is not a treatment match.",
-      "links": [
-        {
-          "consumer_id": 4015,
-          "consumer_publication": 6216,
-          "exchange_index": 13,
-          "runtime_code_aliases": ["clic-79810261ef2d46e08ed34af68dbe5dd5"],
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "3ac7615891cd5cc2b729b3204ad400f0",
-            "identity": [
-              "recovery of gold from leachate",
-              "recovered gold",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (LCI_leaching_recovery, row 191)",
-        "https://zenodo.org/records/24278693 (CLIC 4015, publication 6216)",
         "Exact ecoinvent 3.12 cut-off market reference and UVEK 2025 supplier catalogue."
       ]
     },

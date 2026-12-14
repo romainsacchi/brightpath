@@ -8215,8 +8215,8 @@ increase to a greater share of wet water-treatment carbon. Do not use
 its mixed-feed gas intensity for dry air-filter media. The UK Immingham
 site reports 11,624 tonnes of CO₂ in 2024 across its permit, which
 also covers briquetting. That total cannot close the dry carbon
-balance for reactivation. The exact spent-medium exchange remains
-open, along with the six distinct captured-material exchanges.
+balance for reactivation. The spent-medium exchange remains open,
+along with the ammonia-bearing and hydrochloric-acid-bearing streams.
 `SICAV environmental declaration, Tables 7, 17 and 31 and Figures 13 and 24 <https://sicavsrl.com/img/DA_2021.pdf#page=19>`_,
 `Repur annual operating report, Tables 13–16 <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=15>`_,
 `Environment Agency, Immingham permit and covered operations <https://www.gov.uk/government/publications/dn40-2qr-immingham-briquetting-works-environmental-permit-issued-eprdp3134lkv008>`_,
@@ -8239,6 +8239,21 @@ per kilogram of mixed feed. The two figures have different feed bases
 and show why the fuel figures alone cannot establish a carbon balance.
 `SICAV 2019 declaration, Table 7 and Figure 26 <https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39>`__,
 `US EPA thermal carbon regeneration fact sheet <https://www.epa.gov/sites/default/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf#page=209>`__.
+
+Milling, third-stage leaching, silver recovery and gold recovery
+(CLIC 4008, 4011, 4014 and 4015) account for captured water separately
+from the filter equipment. One reviewed helper preserves those four
+masses and supplies the heat to evaporate the water during reactivation.
+It uses 2.571 MJ of useful heat per kg of water, from the enthalpy
+change between liquid at 25 °C and vapor at 100 °C, with UVEK
+industrial gas heat as the supplier. The model assumes discharge
+to air without condensate or heat recovery. Industrial plants can
+recover condensate, so this is a modeled scenario. The four
+approvals concern moisture only and leave the laboratory's reported
+capture rates and separate filter exchanges in place.
+`Francini et al., LCI_leaching_recovery, rows 33–34, 112–113, 172–173 and 190–191 <https://doi.org/10.5281/zenodo.17348137>`_,
+`NIST water and steam saturation tables <https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906704#page=5>`_,
+`SICAV industrial furnace moisture and condensate handling <https://sicavsrl.com/img/DA_2021.pdf#page=20>`__.
 
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
