@@ -33766,6 +33766,30 @@ supplier.
 `European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
 `Sphera, North American aluminium can inventory, Figure 3-2 <https://sphera.com/wp-content/uploads/2024/06/2021-Alumium-Can-Full-LCA-Report.pdf#page=32>`_.
 
+The earlier European Aluminium survey reports 2.7 kg per tonne of
+hazardous waste to landfill in 2005 and 0.8 kg per tonne in 2010,
+compared with the CLIC source's 1.3 kg per tonne for 2015. All three
+use the broad landfill category. The European industry reference
+lists contaminated refractory, flue-gas dust and spent filter
+materials separately, with different recovery and disposal options.
+The survey totals do not identify which of those materials or
+treatment routes account for the archived mass.
+
+The two Shandong steel records use the same background link, but the
+provincial survey discusses surface landfill with leachate collection
+and treatment. It reports 213,000 tonnes landfilled across surveyed
+hazardous-waste operators in 2018, without identifying the receivers
+for the archived steelworks or the waste they accepted. The German
+underground-deposit model represents a former salt mine and assumes
+no direct waste releases. Its existing approval has no basis for
+extension to these three exchanges. A landfill helper needs the
+residue class and an appropriate assumption for pretreatment
+and leachate.
+`European Aluminium, 2013 profile report, Table 7-2 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=56>`_,
+`European non-ferrous metals reference, Table 2.7 and section 2.9.2 <https://mpo.gov.cz/assets/cz/prumysl/ippc-integrovana-prevence-a-omezovani-znecisteni/referencni-dokumenty-bref/2019/9/JRC107041_NFM_Bref_2018.pdf#page=147>`_,
+`Shandong hazardous-waste survey, Figure 2 and discussion <https://html.rhhz.net/QLGYDXXB/html/658bce7b-041d-4b50-8f76-43261289b442.htm>`_,
+`Doka, underground deposit inventory, section 10.2 <https://www.doka.ch/13_III_Landfills.pdf#page=85>`_.
+
 The African anode-paste inventory (4359) uses the same underground
 deposit market for 2.880 kg per tonne. That mass is the hazardous
 portion of 3.458 kg per tonne of other industrial waste for landfill.
