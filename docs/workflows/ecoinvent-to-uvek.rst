@@ -30192,6 +30192,28 @@ waste-treatment inputs.
 `China environmental technology centre, Qinghai process and coproducts <https://www.ceett.org.cn/nowastecity/jscg/589802647334981.shtml>`__,
 `Qinghai Western Magnesium 2020 carbon audit, Tables 2-26, 2-41 and 2-63 <https://www.westmininggroup.com/tzgg/xxgk/202106/P020231108798391121096.pdf#page=27>`__.
 
+A later Qinghai Western Magnesium design confirms a dry product
+above 99% purity. In its carbide-residue route, the reported
+feed rates imply about 5 litres of refined brine, 2 kg of conditioned
+carbide residue and 30 g of ammonium chloride make-up per kilogram
+of dry product. The design recirculates the ammonium chloride
+liquor and uses the calcium-rich purge to make calcium chloride.
+The company's 2021 disclosure also reports that the operating site
+reuses its process effluent and sends ammonia-stripping liquor to
+a separate calcium chloride producer.
+
+The patent's 15% filter-cake moisture means drying about 0.18 kg
+of water per kg of solids. Evaporation alone needs about 0.4 MJ
+per kg of solids before sensible heating, losses or heat recovery.
+This is a lower bound for drying in this design. The dilute
+brine route described later has a different filter-cake moisture
+and energy requirement. For the Qinghai route, the next inputs
+needed are the burdens of refined brine and conditioned residue,
+the steam and power for ammonia recovery and drying, and the
+division of joint burdens with calcium chloride.
+`Qinghai Western Magnesium patent CN117800371A, worked example II–VIII <https://patents.google.com/patent/CN117800371A/zh>`__,
+`Western Mining 2021 interim report, wastewater management at Western Magnesium <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7384581&stockid=601168>`__.
+
 The Zhejiang purchasing table specifies bagged solid magnesium
 hydroxide at 99%. The line calculation uses 99.5%, equivalent to
 777.1 kg of active hydroxide in the 781 kg batch input. The report
