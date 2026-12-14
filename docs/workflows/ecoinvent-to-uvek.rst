@@ -13790,6 +13790,20 @@ pond model.
 `EGA 2022 sustainability report, fluoride scrubbing <https://www.ega.ae/media/ewvh4qin/ega-2022-sustainability-report.pdf#page=24>`_,
 `US EPA primary aluminium study, anode bake plant scrubber water <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100NY16.TXT>`_.
 
+The South American electrolysis inventory (4331) reports 4.054 g
+of scrubber sludge sent to landfill per kilogram of liquid aluminium.
+UNIDO's historical inspection describes an Albras settling pond that
+previously received potroom scrubber water and later received wet
+anode-baking scrubber water. The plant sent settled carbonaceous
+solids to a sealed hazardous landfill and handled the treated water
+separately. The same report expected dry scrubbing to replace wet
+anode-bake scrubbing. A helper for the archived electrolysis sludge
+still needs the 2019 solid residue's water content and its actual
+treatment route. The historical pond description covers more than
+one operation and period.
+`IAI South America product sheet, cells I92–J92 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`UNIDO regional inspection, Albras carbon plant and recommended changes <https://downloads.unido.org/ot/48/06/4806080/20001-_21041.pdf>`__.
+
 The Russia and Other Europe electrolysis inventory (4352) sends
 5.536 g of scrubber sludge per kilogram of liquid aluminium to disposal.
 A medium-confidence helper represents the lined sludge pond documented
@@ -31705,7 +31719,6 @@ cyanide leaching in the tested samples. These cases support different
 treatment scenarios for different dusts. The native Swiss model covers
 dust collected from electrolysis air. The same composition and pollution
 releases have not been established for the IAI waste-carbon mixtures.
-The fourteen exchanges remain open.
 `Alba assessment, Table 23 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=87>`_,
 `BALCO environmental review, items 10 and 11 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/0911202144977951FinalMOMof47EAC.pdf#page=21>`_,
 `US EPA assessment, sections 4.2.2 and 4.3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT>`_ and
@@ -31715,6 +31728,16 @@ The fourteen exchanges remain open.
 `Alba environmental assessment, sections 4.3.2.3, 4.3.2.5 and 5.5.2 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=45>`_,
 `EGA, 2019 carbon-dust recycling <https://www.ega.ae/en/inside-ega/building-a-circular-economy/>`_,
 `Tomago Wallaroo landfill, section 6 <https://www.tomago.com.au/wp-content/uploads/2024/09/Wallaroo-pirmp.pdf#page=5>`_.
+
+Aluar's hazardous landfill assessment separately identifies
+fluoride-bearing spent-anode cleaning fines and fines from cryolite
+recovery as solids for disposal. The proposed facility uses lined
+cells, pumped leachate collection and an evaporation pond of
+approximately 2,000 cubic metres. The design leaves the composition
+and treatment mix of the regional survey's 67.62 g of carbon waste
+per kilogram of liquid aluminium (4331) uncertain. The exchange
+remains open with its archived mass.
+`Aluar hazardous landfill assessment, sections III.A.2 and III.C.3.8 <https://www.ambiente.chubut.gov.ar/wp-content/uploads/2020/08/EsIA-Relleno-Seguridad-Aluar_compressed.pdf#page=26>`__.
 
 Alba recorded 3,315 and 2,825 tonnes of non-hazardous carbon dust
 landfilled in 2017 and 2018 respectively. Its 2021 report identifies

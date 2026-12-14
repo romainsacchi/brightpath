@@ -9533,7 +9533,8 @@
         "https://bahrainbourse.com/ESGDocuments/21082023080527En/21082023080527En_File1.pdf#page=23 (Alba 2021 shot-blast fraction and external carbon-dust shipment)",
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101S0M4.TXT (p. 129, shot-blast dust composition)",
         "https://www.mdpi.com/2075-4701/11/1/145 (Table 2, electrolysis carbon dust composition)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (native filter dust composition boundary, electrolysis air filtration)"
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (native filter dust composition boundary, electrolysis air filtration)",
+        "https://www.ambiente.chubut.gov.ar/wp-content/uploads/2020/08/EsIA-Relleno-Seguridad-Aluar_compressed.pdf#page=26 (Aluar reports fluoride-bearing spent-anode cleaning fines and cryolite-recovery fines for engineered hazardous landfill; the mix in CLIC 4331 is unspecified)"
       ],
       "links": [
         {
@@ -16816,7 +16817,7 @@
       ],
       "archived_amount": -0.004054235571907689,
       "archived_amount_sign": -1,
-      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
+      "basis": "The 2019 aluminium survey places this scrubber sludge in the electrolysis column's solid waste for landfilling section. A historical Albras report describes a settling pond that received older potroom scrubber water and later treated wet anode-baking scrubber water. Settled carbonaceous solids went to a sealed hazardous landfill, with treated water handled separately. This documents a regional route but does not identify the 2019 electrolysis sludge, its wet mass fraction or the receiving landfill. Preserve the mass and its separate treatment boundary.",
       "links": [
         {
           "consumer_id": 4331,
@@ -16839,7 +16840,8 @@
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America (product), I92, solid waste for landfilling)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 112)",
-        "https://zenodo.org/records/24278693 (CLIC 4331, publication 6532, exchange 15)"
+        "https://zenodo.org/records/24278693 (CLIC 4331, publication 6532, exchange 15)",
+        "https://downloads.unido.org/ot/48/06/4806080/20001-_21041.pdf (1994 regional industry assessment, Albras carbon plant and former potroom wet scrubber)"
       ]
     },
     {
