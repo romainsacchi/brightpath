@@ -5333,7 +5333,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ]
         ],
         (1546, 4602, [13], ["carbon retained in distillers grains and corn oil"]),
-        (4970, 7171, [27], ["24.6 litres per kilogram of pigment"]),
+        (
+            4970,
+            7171,
+            [21, 27],
+            ["surplus is stored and returned to the same plant", "24.6 litres per kilogram of pigment"],
+        ),
         (
             4978,
             7179,
@@ -5589,6 +5594,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
         4678: "clic-60304d89605e4c3990184d16472c48fc",
         4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
+        4970: "clic-1f0302cd7c944818b9eef3228e2c3747",
         4986: "clic-e911af6b6a0b4ac893178848a969ba6d",
         5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
     }

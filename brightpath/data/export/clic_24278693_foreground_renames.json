@@ -8012,6 +8012,45 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chlorine, for reuse in titanium tetrachloride production",
+        "chlorine, for reuse in titanium tetrachloride production",
+        "CN",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The archived row specifies chlorine recovered from titanium sponge production. The Zunyi assessment says surplus is stored and returned to the same plant after maintenance. It does not document a supplier that sells this co-product. The pigment studies also describe chlorine from virgin production and hydrochloric-acid recovery, which have different upstream boundaries. Keep the 0.229 kg recorded demand and confirm the intended external supply before assigning a UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4970,
+          "consumer_publication": 7171,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0646",
+            "identity": [
+              "mining, concentration and production of titanium dioxide pigment through chloride route in china",
+              "titanium dioxide, pigment",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1f0302cd7c944818b9eef3228e2c3747"
+          ],
+          "archived_amount": 0.229
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4970, publication 7171, exchange index 21)",
+        "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR2_TiO2_CN_ChlorideRoute, row 30)",
+        "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=93 (Zunyi engineering assessment, magnesium electrolysis and chlorine reuse)",
+        "https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=21 (Lubei feasibility report, sources of chlorine)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",

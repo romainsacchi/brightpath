@@ -20144,9 +20144,11 @@ The Liao comparison reports 0.25 kg of liquid chlorine per
 kilogram of pigment. Separately, the Lubei plant design distinguishes
 purchased liquid chlorine from nearby chlor-alkali plants and on-site
 chlorine recovered from hydrochloric acid. The Zunyi sponge assessment
-describes a third boundary, in which the recovered gas goes back to
-chlorination and liquefaction applies only to surplus. Neither
-comparison establishes which process supplies the archived demand.
+describes a closed loop. Its permit states that the plant liquefies
+temporary surplus during equipment maintenance and returns it to its own
+chlorination unit when production resumes. The permit therefore provides
+no evidence of external supply. BrightPath flags the exact 0.229 kg
+exchange in record 4970 for confirmation of the intended supplier.
 
 In an energy-only screen at the archived dose, the Zunyi electrolysis
 design contributes about 0.53 kg CO₂-equivalent per kilogram of
@@ -20166,7 +20168,7 @@ and evidence for conditioning, releases and delivery.
 `Ecoinvent recovery reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/24967/documentation>`_,
 `Liao et al., supporting Table S5 <https://doi.org/10.1007/s11367-012-0429-4>`_,
 `Lubei feasibility report, Tables 1-1, 1-2 and 9-2 and section 6.1 <https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=21>`_,
-`Zunyi engineering assessment, sections 3.2 and 4.6 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf>`_.
+`Zunyi engineering assessment, section 3.2 and permit appendix <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=93>`_.
 
 The sulfate-route record (4967) sends 3.27 kg of titanium residue
 per kilogram of pigment to residual landfill. UVEK 2025 has a
