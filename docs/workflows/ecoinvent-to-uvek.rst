@@ -19962,10 +19962,19 @@ remelting after sponge production.
 The same titanium sponge inventory uses the average wastewater market
 for two separate stages. It records 1.44 litres per kilogram of sponge
 from ore mining and concentration, alongside 30.1 litres of water
-withdrawal. A regional ilmenite concentrator sends flotation and
-filtration water to a tailings pond for settling and reuse. The
-workbook gives no receiving route for its 1.44 litres or any split
-between water reused on site and water sent for treatment.
+withdrawal. The mine water exchange now uses a medium-confidence
+helper based on the existing Haohong ilmenite concentrator. The
+regional plant settles flotation and filtration water in a pond and
+pumps it back for reuse. The helper assumes 100 m of total pump
+head and 65% efficiency, informed by the site elevation and return
+pipe dimensions. It uses 0.42 kWh of Chinese electricity per m³
+treated, or 0.00060 kWh per kg of sponge. The original site's water
+routing, pump demand and auxiliary inputs are unknown. The helper
+preserves the volume and leaves the separately recorded tailings,
+overburden, water withdrawal and direct releases in the foreground.
+It gives no freshwater credit.
+`Haohong assessment, existing pump-back system and water flows <https://30542777.s21i.faiusr.com/61/ABUIABA9GAAgie3SwwYo4O3AwwE.pdf#page=64>`_ and
+`Pangang Jiangnan concentrator, clarification and reuse <https://www.pzhepi.com/nd.jsp?id=208>`_.
 
 The other row is 4.60 litres per kilogram in the archived workbook.
 Gao et al.'s Table 2 reports the matching figure as 4.60 kilograms
@@ -19987,8 +19996,7 @@ days measured total outflow to the industrial park of 22.4 and
 26.3 litres per kg of sponge. That outflow has a different boundary
 from the spent liquor. The Pangang composition and density illustrate
 what a helper would need to represent. The properties and treatment
-of Gao's stream remain unverified. The separate mine wastewater
-still needs a receiving-route decision.
+of Gao's stream remain unverified.
 `RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 15, 18 and 62 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Gao et al., Table 2, mine wastewater, spent alkali liquor and acid coproduct <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
 `Haohong ilmenite flotation assessment, wastewater routes <https://30542777.s21i.faiusr.com/61/ABUIABA9GAAgie3SwwYo4O3AwwE.pdf#page=87>`_,
