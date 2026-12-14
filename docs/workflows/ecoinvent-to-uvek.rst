@@ -24280,6 +24280,19 @@ supplier still requires the material and the receiving operation.
 `International Aluminium Institute, global, North American, European and African product sheets, row 83 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, Al_Mining_GLO row 53, PR3 row 53, PR4 row 52 and PR7 row 18 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The same survey identifies 14 steel by-product exchanges sent for
+external recycling in anode paste and aluminium electrolysis. The CLIC
+workbook links those quantities to inert landfill. BrightPath sends
+the 14 exact exchanges to the native UVEK steel and iron recycling
+handoff at medium confidence. Each keeps its recorded mass, expressed
+as positive demand for the handoff. The native reference transfers
+the scrap at the recycling cut-off. It includes no freight, sorting,
+remelting or credit for avoided steel production. The original survey
+does not identify those downstream operations. The same supplier
+identity can still represent landfill for other documented uses.
+`International Aluminium Institute, eight regional product sheets, row 80 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, regional anode-paste and electrolysis sheets <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
 The Gulf and African aluminium foregrounds (4355–4357 and 4359–4361)
 use two regional medium-voltage suppliers for anode paste, electrolysis
 and ingot casting. The archived kilowatt-hours stay unchanged. The
