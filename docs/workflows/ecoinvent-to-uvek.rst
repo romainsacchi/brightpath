@@ -29017,6 +29017,29 @@ or other users of the technical carbide market.
 `Liu et al., Chinese red mud disposal survey <https://doi.org/10.1016/j.jclepro.2014.06.080>`_,
 `Bayer carbide slag preparation, claims 1 and 2 <https://patents.google.com/patent/CN101708859B/zh>`_.
 
+Yang et al. trace the background for the slag to CLCD-China-ECER 0.8,
+representing the Chinese industry average in 2013. The published figure
+gives the dose without saying whether it is wet or dry. At the patent's
+25–45% moisture range, 25 kg of delivered slag would contain 13.75–18.75
+kg of dry solids per tonne of alumina. If the reported dose is dry, it
+would instead require 33.3–45.5 kg of delivered slag. The study excludes
+transport. The patent prepares the slurry within the refinery using hot
+water or recycled wash liquor. A helper matching that boundary should
+represent the slag supply before transport and leave the on-site slurry
+preparation with the refinery where it is already represented.
+
+A Shandong cement case reports 1.2 kg of dry slag per kilogram of carbide
+hydrolysed and assigns 0.74% of the joint production burden to slag by
+economic allocation. At 25 kg of dry slag, only 0.154 kg of the carbide
+input would be attributed to the alumina dose under that separate case's
+allocation. This calculation excludes hydrolysis, handling and delivery.
+The cement case also dries incoming slag from 35% to 15% moisture for the
+kiln. That drying step does not represent the Bayer slurry route. These
+figures distinguish the possible supplier boundaries but leave the
+historical CLCD process, moisture basis and allocation unresolved.
+`Yang et al., figure 1 and sections 2 and 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=2>`_,
+`TianGong Shandong clinker case, process description and allocation <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=5352072d-cf61-4c27-a798-a61b70aaf95b&version=00.01.005>`_.
+
 For actual fresh technical-grade carbide purchases, the European and
 rest-of-world cut-off markets each buy from an already reviewed producer.
 Both can use the native European plant on the same kilogram basis. Its
