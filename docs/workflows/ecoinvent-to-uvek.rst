@@ -14485,6 +14485,29 @@ water. The published total does not allocate water between these paths.
 Using the total as municipal treatment demand would assume it all
 travels through a sewer and leaves the plant after treatment.
 
+The mine plan reports 824 m³/day sent from Longshou to the group's
+treatment station, alongside 9,778 m³/day of site water use. These
+figures cover one mine. They cannot supply a split for the combined
+mining and beneficiation inventory. The third tailings pond assessment
+reports 1,491 m³/day pumped back to the concentrator out of 38,243 m³/day
+of water arriving with the slurry, about 3.9%. It accounts for the
+rest as retention in the tailings, evaporation and seepage. The pond
+water passes through a settling basin and returns through a dedicated
+10.4 km pipeline. This circuit is separate from the concentrator's
+own recycling before the tailings reach the pond.
+
+Applying that pond return service to the entire CLIC wastewater volume
+would assume every litre reached the pond's return pump. The inventory
+already reports 4,160 kWh per tonne of matte for mining and beneficiation
+combined, with no breakdown for water circulation. Keep the recorded
+570 and 434 litres per kilogram of nickel open until evidence identifies
+which flows the treatment entry represents and whether their operating
+electricity is included in the stage total.
+`Jinchuan mine plan, Figure 1.4-3 <https://zrzy.gansu.gov.cn/zrzy/c116317/202101/1608151/files/bd5d8de4715f43768c737601df10b97b.pdf#page=50>`_,
+`Jinchuan third tailings pond assessment, section 3.4.4 <https://sthj.gansu.gov.cn/__local/E/41/5E/11F4D175A5D80757FFB36E79EFC_769B5038_145710A.pdf?e=.pdf#page=40>`_,
+`third tailings pond water balance, Figure 3-3 <https://sthj.gansu.gov.cn/__local/E/41/5E/11F4D175A5D80757FFB36E79EFC_769B5038_145710A.pdf?e=.pdf#page=43>`_ and
+`Bai et al., mine and beneficiation electricity, Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_.
+
 For refining, Bai et al. name the Chinese Process-based Life Cycle
 Inventory Database as the treatment source and list direct water
 emissions separately. The public description of that database traces its
