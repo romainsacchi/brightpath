@@ -24719,6 +24719,16 @@ Penta-I residue or distinguish the archived wet sludge from dry
 mineral waste. The 2019 public audit confirms that the new pond was
 still under construction at the time, with the existing ponds in use.
 
+A later tender gives 1.087 km from the normal conveyor discharge to
+the dump and 3.215 km from the Penta-I bypass. These distances support
+two haulage scenarios for solid residue. The tender gives no share of
+solids hauled from each point. Samples from the shared pond contained
+about 3 g of dissolved boron per litre. That concentration describes
+pond water. A release estimate would also need the volume that leaves
+the site after recirculation and treatment.
+`Kırka 2026 tender decision, sections 2.2.3 and 2.5.5.2 <https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa>`_,
+`Acarkan et al., Kırka pond-water measurements <https://doi.org/10.5937/ror1801021A>`_.
+
 Adding water to UVEK's anhydrous borax would also retain the upstream
 burden of making dry powder. On a pure-product basis, 0.691 kg of
 anhydrous borax corresponds to 1 kg of pentahydrate. That amount of
@@ -27602,6 +27612,14 @@ truck route for solid clay to an onsite dump slope. The 0.7375 kg in
 the pentahydrate inventory is an estimated remainder, so the tender
 alone cannot assign that full mass to the dump. The decahydrate
 inventory extrapolates its solid waste from the pentahydrate process.
+The newer tender gives about 1.09 km for the normal shared discharge,
+2.54 km for the common bypass and 3.08 to 3.67 km for the individual
+Penta bypasses. If the full 0.7375 kg used the normal route, the
+truck leg would be 0.00080 tonne-km per kg of pentahydrate. The
+Penta-I bypass gives 0.00237 tonne-km under the same assumption.
+The tender's 1.691 tonnes per cubic metre is for estimating the
+placed solid mass from dump surveys. It cannot validate the
+archived volume conversion for wet sludge.
 The operator's recovery of a weak decahydrate solution covers a
 different stream. BrightPath's UVEK 2025 candidate for off-site
 non-sulfidic tailings includes only land use and land transformation.
@@ -27612,6 +27630,7 @@ sent to the dump or recovered, along with the releases from disposal.
 `Türkbay et al., Tables S1 and S2, notes e, f, k and m–o <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`__,
 `Kavas, Kırka concentrator waste samples <https://www.sciencedirect.com/science/article/pii/S0360132305003069>`__,
 `Eti Maden, solid waste haulage specification <https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3>`__,
+`Kırka 2026 tender decision, sections 2.5.5.2 and 2.5.7.2 <https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa>`__,
 `Eti Maden, decahydrate solution recovery <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43>`__,
 `Yuce and Ugurluoglu Yasin, Kırka water sampling <https://tao.tcgu.org.tw/index.php/articles/archive/hydrology/item/download/1104_83dc4237e6c620a347ff93dedfb1ed7b>`__.
 

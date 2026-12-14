@@ -12550,7 +12550,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing. Rehydrating the native anhydrous powder would retain the burdens of producing the dry grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. Eti Maden confirms its pentahydrate is sold as a nonferrous casting flux. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The 2016 Kırka Penta-I audit instead gives 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Kırka generated electricity equal to 91% of site consumption and pumped settled pond water back to the Penta plants. The waste-pond assessment's projected site-level waste volume does not give Penta-I releases or freshwater intake. The residue basis and delivered freight remain unresolved.",
+      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing. Rehydrating the native anhydrous powder would retain the burdens of producing the dry grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. Eti Maden confirms its pentahydrate is sold as a nonferrous casting flux. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The 2016 Kırka Penta-I audit instead gives 2.636 kg of crushed ore, 1.66 kg of steam, 0.09133 kWh, 0.00546 kg of soda and 0.00048 kg of flocculant per kilogram of product. Kırka generated electricity equal to 91% of site consumption and pumped settled pond water back to the Penta plants. The waste-pond assessment's projected site-level waste volume does not give Penta-I releases or freshwater intake. The residue basis and delivered freight remain unresolved. The tender gives one-way truck routes of 1.087 km from the normal conveyor and 3.215 km from the Penta-I bypass, without the tonnage split. Pond samples contained roughly 3 g of boron per litre, without a measured release volume.",
       "links": [
         {
           "consumer_id": 4537,
@@ -12575,6 +12575,8 @@
         }
       ],
       "evidence": [
+        "https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa (2026 Kırka tender decision, sections 2.2.3 and 2.5.5.2)",
+        "https://doi.org/10.5937/ror1801021A (measured boron concentration in shared pond water)",
         "https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0 (Cano, section 1.3.3 and Table 1-2, borax flux)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial row 19)",
         "https://db.ecoinvent.org/reports/08_Chemicals.pdf (section 16.4 and Figure 16.1, mining and crushing boundary for the legacy sodium borates model)",
@@ -14076,7 +14078,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.001950416088765604,
-      "basis": "The study reports 1.40625 kg of wet refining sludge per kilogram of borax pentahydrate and assumes 40% solids. The archived cubic metres imply 721 kg/m³ using the whole wet mass, not just the 0.5625 kg of mineral solids. Court of Accounts records show settling in shared Kırka ponds and pumping water back to the Penta plants. The operator's tender describes a separate conveyor and truck route for solids from those plants to an onsite dump slope. The sources leave the split of the archived wet mass between these routes and the release rates unresolved. Verify the quantity and receiving treatment before mapping this row or the separate mineral waste.",
+      "basis": "The study reports 1.40625 kg of wet refining sludge per kilogram of borax pentahydrate and assumes 40% solids. The archived cubic metres imply 721 kg/m³ using the whole wet mass, not just the 0.5625 kg of mineral solids. Court of Accounts records show settling in shared Kırka ponds and pumping water back to the Penta plants. The operator's tender describes a separate conveyor and truck route for solids from those plants to an onsite dump slope. The sources leave the split of the archived wet mass between these routes and the release rates unresolved. Verify the quantity and receiving treatment before mapping this row or the separate mineral waste. The 2026 tender uses 1.691 tonnes per cubic metre to estimate placed solids from surveys of the dump. That factor applies to solids at the dump and gives no density for the archived wet sludge.",
       "links": [
         {
           "consumer_id": 4406,
@@ -14098,6 +14100,7 @@
         }
       ],
       "evidence": [
+        "https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa (2026 Kırka tender decision, section 2.5.7.2)",
         "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Türkbay et al. supporting inventory, note m–n)",
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 39)",
         "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=142 (Court of Accounts, Kırka waste ponds and Penta process-water reuse)",
@@ -17358,8 +17361,9 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.7375,
-      "basis": "The 0.7375 kg is an estimated remainder after subtracting the product and the solids in a separate sludge line from the concentrate input. The operator documents haulage of solid clay from the Penta factories to the onsite dump slope. This supports a route for boron-bearing residues, but does not verify that the full archived estimate is hauled there or quantify its water and boron releases. The native off-site non-sulfidic tailings inventory accounts for land only. Keep the solid-waste and sludge rows separate.",
+      "basis": "The 0.7375 kg is an estimated remainder after subtracting the product and the solids in a separate sludge line from the concentrate input. The operator documents haulage of solid clay from the Penta factories to the onsite dump slope. This supports a route for boron-bearing residues, but does not verify that the full archived estimate is hauled there or quantify its water and boron releases. The native off-site non-sulfidic tailings inventory accounts for land only. Keep the solid-waste and sludge rows separate. Assigning the full estimate to the main conveyor or the Penta-I bypass gives conditional truck activities of 0.00080 or 0.00237 tonne-km per kilogram of product. The tender gives distances but no freight share or residue mass per product.",
       "evidence": [
+        "https://ekap.kik.gov.tr/EKAP/Vatandas/KurulKararGoster.aspx?KararId=947f3dc2cfbdfce368d66da1abdf79c9f063fd5e70a4337b72fa37e5f9e93efa (2026 Kırka tender decision, sections 2.2.3 and 2.5.5.2)",
         "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal, row 40)",
         "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 notes m and n)",
         "https://www.etimaden.gov.tr/storage/tenders/2018/07/tekniksartname.pdf#page=3 (Penta plant solid clay haulage to the dump slope, sections 1.3 and 1.3.1)",
