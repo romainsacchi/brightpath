@@ -22369,6 +22369,19 @@ Use the two models to bracket feedstock demand. Do not combine
 their utilities and emissions. The Cespi supplement separately
 identifies infrastructure and freight quantities taken from
 ecoinvent, which are ineligible for the helper.
+
+A carbon balance also constrains how to use Table S4. Its 0.99 kg
+of propylene can give at most about 0.751 kg of process CO₂ per
+kilogram of pure acrolein, even if all carbon outside the product
+is oxidized. At the 98.6% product purity reported in the separate
+Environmental Genome model, that upper bound would be 0.784 kg
+if impurities carried no carbon. The printed 0.78 kg therefore
+leaves almost no carbon for other products or wastes at that
+purity. The reported value may include fuel combustion. The
+helper still needs a consistent product purity, treatment balance,
+and split between process and fuel emissions before applying a
+native fuel combustion service.
+
 `Environmental Genome, process and inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
 `Cespi et al., supporting information, Table S4 <https://www.rsc.org/suppdata/gc/c4/c4gc01497a/c4gc01497a1.pdf#page=4>`_.
 
@@ -24885,8 +24898,14 @@ The 2016 return also shows Boliden as the sole reported heat source.
 These are annual operating data, not a model of what customers would
 use without the smelter. Keep the original study's 39.6 GWh
 co-production figure distinct from network intake and customer
-delivery. The local returns do not justify using an oil or pellet
-boiler as the displaced supplier.
+delivery. On the copper record's allocation basis, applying the
+measured proportions would give 0.279 MJ per kilogram at network
+intake and 0.216 MJ at customer delivery, compared with 0.316 MJ
+of gross co-production. The local returns establish those quantities
+without identifying the displaced supplier. Boliden reports that the
+2025 network extension allows the utility to reduce peat use and the
+smelter to reduce its own oil use. Those are distinct uses of heat
+enabled by a new connection. They do not establish a 2015 credit.
 In a read-only comparison for the copper record, the 3.6 correction
 would change the credit from 0.088 to 0.316 MJ per kilogram of
 copper if the gross heat ratio is kept. At that quantity, the UVEK
@@ -24901,7 +24920,8 @@ is for the heat exchange alone and does not select a supplier.
 `Energiföretagen, historical local network balances, 2015 and 2016, Spillvärme, Leveranser and Totalt sheets <https://www.energiforetagen.se/statistik/fjarrvarmestatistik/miljovardering-av-fjarrvarme/miljovarden-fran-tidigare-ar/>`_,
 `Rönnskär operating description, section 4.2.7 of the 2013 judgment <https://abcdocz.com/doc/2952864/sid-1--56--svea-hovr%C3%A4tt-mark--och-milj%C3%B6%C3%B6verdomstolen-rotel>`_,
 `Luleå University of Technology, local heat storage assessment <https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1441324>`_,
-`Boliden Rönnskär heat recovery and district heating <https://www.boliden.com/news/waste-heat-from-boliden-ronnskar-to-heat-over-5000-more-homes/>`_.
+`Boliden Rönnskär heat recovery and district heating <https://www.boliden.com/news/waste-heat-from-boliden-ronnskar-to-heat-over-5000-more-homes/>`_,
+`Boliden 2025 annual report, Ecolink energy efficiency, p. 75 <https://investors.boliden.com/sites/boliden-ir/files/pr/Boliden_AR_2025_ENG_Print.pdf#page=77>`_.
 
 The Taranto sinter inventory reports hydrated lime separately from
 limestone and the combined flux and lime charge. It uses native packed

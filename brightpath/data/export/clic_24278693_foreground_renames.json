@@ -20513,7 +20513,7 @@
         "megajoule"
       ],
       "archived_amount_sign": -1,
-      "basis": "The six Rönnskär records have the same numerical heat-to-power ratio as the original smelter outputs, which are both reported in MWh. RAWCLIC explicitly credits heat by substitution, but labels the unchanged heat numbers megajoules and the electricity numbers kilowatt-hours. Multiplying by 3.6 restores the energy ratio, not a verified export quantity. The historical permit distinguishes external district-heat deliveries from internal energy use, and the local 2017–2018 study identifies oil boilers as top-up equipment for the standalone district network. Neither establishes how much of the 2015 heat was exported or how much oil the export displaced. Do not use the small pellet boiler or assume all co-produced heat displaces oil.",
+      "basis": "The six Rönnskär records have the same numerical heat-to-power ratio as the original smelter outputs, which are both reported in MWh. RAWCLIC explicitly credits heat by substitution, but labels the unchanged heat numbers megajoules and the electricity numbers kilowatt-hours. Multiplying by 3.6 restores the energy ratio, not a verified export quantity. The historical permit distinguishes external district-heat deliveries from internal energy use, and the local 2017–2018 study identifies oil boilers as top-up equipment for the standalone district network. The 2015 local return reports 34.977 GWh of Boliden heat entering the network and 27.040 GWh delivered to customers, distinct from 39.6 GWh of gross co-production in the source study. The 2025 Ecolink extension enables peat savings at the utility and separate oil savings at the smelter. Neither effect identifies the 2015 supplier displaced by the exported heat.",
       "links": [
         {
           "consumer_id": 4505,
@@ -20631,6 +20631,8 @@
         "https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1441324 (standalone district network and measured top-up boiler operation in 2017–2018)",
         "https://zenodo.org/records/15075067 (six Rönnskär workbooks, row 57 specifies substitution and rows 115–116 preserve the unconverted ratio)",
         "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär metal output sheets)",
+        "https://www.energiforetagen.se/statistik/fjarrvarmestatistik/miljovardering-av-fjarrvarme/miljovarden-fran-tidigare-ar/ (2015 local heat balance for Ursviken–Skelleftehamn)",
+        "https://investors.boliden.com/sites/boliden-ir/files/pr/Boliden_AR_2025_ENG_Print.pdf#page=77 (effects of the later Ecolink extension)",
         "https://zenodo.org/records/24278693 (the six archived heat and power credits)"
       ]
     },
