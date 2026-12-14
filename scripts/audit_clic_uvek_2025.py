@@ -199,6 +199,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-gold-cip-steam-activated-coconut-shell-carbon": "bf2d0ee74f84a80c94974279d8c12959d68b311374d28a32be2e133cc5e433fe",
     "clic-wickerts-module-plastic-delivered-incineration": "eec6e62fbdef14f1ddadb9b8a6c10acba6620610b8af591bb23f35a5a15ccd6a",
     "clic-genesis-dry-sodium-thiosulfate": "779366e61ad87889e71ac9e2366109d22640f0d629ff2dca9c5fdf1aed47125b",
+    "clic-shandong-casting-mould-powder": "895ecabaf1350a2ee48bb485e0f615f444f82899964ee440ff62801cea625fa7",
     "clic-shandong-light-burned-magnesia-balls": "d601b5313fde6d3fdeb6aee07195b8a8bfca61bfa975bcb9e66e07b66b5c9421",
     "clic-francini-aluminium-remelting-half-treatment": "f1ba0d5f1a5598d9b789928a0caf8e90a827589dba1f4ee6d15437d28ec54551",
     "clic-swiss-paper-non-gas-process-heat": "146671c8d8be17ccf68bea3e7b6f1ed36f26fc65c3d31305f5f320f561429fb5",

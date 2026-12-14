@@ -23730,19 +23730,20 @@ def test_average_blown_film_cannot_use_the_legacy_extrusion_approval():
 
 
 def test_retired_slag_market_graph_blocks_signed_links_even_in_permissive_mode():
-    ids = {
+    scoped_mould_powder = "bp-e91e1e6e4a37df11"
+    rejected_markets = {
         "bp-454fe7a83cbaa613",
-        "bp-e91e1e6e4a37df11",
         "bp-160c0c4fe97c7249",
         "bp-40b5d785fdf3c757",
         "bp-cf154e473ee1d2b5",
         "bp-1e5a7606bdeddda8",
         "bp-ad8494c5d56f2543",
     }
+    dispositions = {**dict.fromkeys(rejected_markets, "reject"), scoped_mould_powder: "outside_foreground_scope"}
     original = foreground(
         *(
             {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
-            for rule_id in sorted(ids)
+            for rule_id in sorted(dispositions)
             for amount in (-2, 4)
         )
     )
@@ -23751,8 +23752,8 @@ def test_retired_slag_market_graph_blocks_signed_links_even_in_permissive_mode()
     assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
     assert original.data == before
     findings = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
-    assert {i.details["rule_id"] for i in findings} == ids
-    assert all(i.details["disposition"] == "reject" and len(i.details["matching_paths"]) == 2 for i in findings)
+    assert {i.details["rule_id"]: i.details["disposition"] for i in findings} == dispositions
+    assert all(len(i.details["matching_paths"]) == 2 for i in findings)
     recipe_ids = load_uvek_technosphere_resource()["recipes"].keys()
     assert (
         not {

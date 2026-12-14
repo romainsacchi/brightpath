@@ -13786,41 +13786,6 @@
     },
     {
       "archived_identity": [
-        "market for blast furnace slag",
-        "blast furnace slag",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S2 gives 0.22 kg of protective slag as a steelmaking input per 0.61 t billet. The study treats blast-furnace slag separately upstream. Confirm the grade and origin of the protective slag before treating it as the blast-furnace coproduct.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 77)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 16)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4583,
-          "consumer_publication": 6784,
-          "exchange_index": 16,
-          "runtime_code_aliases": ["clic-9a25a6a1b1a14d1d859885e54ddf60b8"],
-          "archived_amount": 0.000360655737704918,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0259",
-            "identity": [
-              "refining of steel in shandong, china",
-              "steel",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for sulfur dioxide, liquid",
         "sulfur dioxide, liquid",
         "RoW",

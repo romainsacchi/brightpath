@@ -30518,12 +30518,28 @@ approvals for those two exact rows no longer apply. Keep the two
 separately specified ferromanganese inputs. The 2.50 kg of light-burned
 magnesia balls, 0.14 kg of electrode and 0.22 kg of protective slag also
 match archived amounts, but the workbook labels them magnesium metal,
-metal-electrolysis anode and blast-furnace slag. Do not use those labels
-to select a supplier. The electrode grade, protective-slag formulation
+metal-electrolysis anode and blast-furnace slag. The electrode grade
 and whether the dust balls are an internal return remain unresolved.
 `Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
+The source lists 0.361 kg of protective slag per tonne of billet, a dose
+consistent with casting mould powder. BrightPath keeps this amount and
+models the finished powder at medium confidence with one helper.
+A published Chinese formulation uses 65% ground granulated slag,
+21.28% soda ash, 10.12% fluorspar and 3.6% carbonaceous material.
+The helper uses native prepared slag and carbon black and estimates
+wet milling and drying with 0.30 kg of mixing water, 0.067 kWh of
+electricity and 1.65 MJ of gas per kg of powder. It assumes the mixing
+water evaporates and covers supply through the powder plant gate.
+The Shandong supplier's actual formulation, dust losses and delivery
+are unknown. The mapping applies only to the published billet input.
+Varying only the water and drying energy gives 0.39–0.47 kg CO₂-equivalent
+per kg of powder in a UVEK sensitivity check.
+`Chen et al., section 3.5, mould powder consumption in Chinese billet casting <https://www.mdpi.com/2075-4701/10/7/878>`_,
+`Chinese mould powder formulation, CN101264509B, Example 3 <https://patents.google.com/patent/CN101264509B/zh>`_,
+`Ceramic manufacturing reference, Table 3.32, wet grinding and drying energy <https://mepr.gov.ua/wp-content/uploads/2023/05/cer_bref_eng.pdf#page=148>`_.
 
 The Shandong blast furnace (4582) and steelmaking (4583) workbooks use
 the same refinery-sludge market for three different rows. At the source

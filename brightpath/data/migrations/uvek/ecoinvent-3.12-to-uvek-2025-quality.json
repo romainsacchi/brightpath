@@ -649911,10 +649911,15 @@
       }
     },
     "bp-e91e1e6e4a37df11": {
-      "disposition": "reject",
-      "family": "delivered cut-off blast-furnace slag not represented by allocated production",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "foreground-specific casting mould powder",
       "fingerprint": "72cf25913875017baf49823babdb59a6a69d9ee6520002bfefa4eb8f72075bea",
-      "reason": "The source delivers a cut-off blast-furnace slag stock and the old helper reproduced licensed source freight. The native at-plant blast-furnace slag is a co-product with allocated ironmaking burdens. It does not represent the cut-off handoff or the delivered market. Do not introduce purchased co-product burdens, freight credits or an assumed transport route. The separate verified cut-off stock remains available for its existing use. Evidence: UVEK 2025 read-only checks and the cited public steel and slag sources.",
+      "reason": "The native blast-furnace slag is a co-product with allocated ironmaking burdens. The reviewed mould powder recipe applies only to the exact Shandong protective slag exchange and leaves other uses outside scope.",
+      "recipe_alternative": [
+        {"evidence":["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Table S2 and Figure S1, separate protective slag input and billet output)","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 77)","https://www.mdpi.com/2075-4701/10/7/878#sec3dot5-metals-10-00878 (Chinese billet casting, mold powder use and dose)","https://patents.google.com/patent/CN101264509B/zh (Example 3, Table 5, blend composition and powder drying route)","https://mepr.gov.ua/wp-content/uploads/2023/05/cer_bref_eng.pdf#page=148 (Table 3.32, wet grinding and drying utility analogues)","https://doi.org/10.1081/DRT-200047665 (industrial spray-dryer energy per kilogram of water evaporated)","https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/551_%C3%96kobilanz_ausgew%C3%A4hlter_Betonsorten_v4.1_TitelblattAHB.pdf#page=19 (native prepared ground slag without ironmaking allocation)","https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 16)"],"exchange_match":{"amount":0.000360655737704918,"comment":null},"fingerprint":"92463c21a0cbf707a16646fbf0c611426a6b4ed26f39dba92951dc674deb5c33","foregrounds":[{"code":"rawclic-reviewed-0259","identity":["refining of steel in shandong, china","steel","CN-SD","kilogram"]}],"reason":"The Shandong billet inventory records protective slag as an input at 0.22 kg per 610 kg billet. Interpret it as supplied mould powder and use the published slag-based Chinese formulation, not a direct slag coproduct purchase. Example 3 specifies granulated slag, carbonaceous material, fluorspar and soda ash. Use prepared burden-free ground slag and generic carbon black for the unspecified carbon additive. The plant-gate proxy covers a wet milling and drying route, assuming one kilogram of dry inputs per kilogram of powder and complete evaporation of 0.30 kg of added water. The Chinese grid and Swiss gas furnace supply ancillary electricity and drying fuel based on ceramic-industry benchmarks. The steelworks' actual formulation, powder finishing, dust losses, packaging and delivery are unspecified. No casting-stage emissions are added.","recipe_id":"clic-shandong-casting-mould-powder","runtime_foreground_codes":{"clic-9a25a6a1b1a14d1d859885e54ddf60b8":"rawclic-reviewed-0259"}}
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {
