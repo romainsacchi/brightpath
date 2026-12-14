@@ -13078,6 +13078,20 @@ evidence does not support approving the CLIC 3827 supplier.
 `Hanrui 2025 annual report, carbonate development project <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12095569>`_,
 `GB/T 48437–2026, section 6.2 and Tables A.1 and B.1 <https://www.998pdf.com/84854.html>`_.
 
+The Pacific Organics assessment gives a finished carbonate line
+with a tray dryer and a separate wash-water stream. Its reaction
+specifies hydrated carbonate. The reported 1.282 kg of cobalt
+nitrate hexahydrate supplies 0.260 kg of cobalt per kilogram of
+finished product. That agrees with the stated carbonate hexahydrate
+formula. The CLIC purchase is calculated as anhydrous carbonate,
+which contains about 0.495 kg of cobalt per kilogram. Matching
+cobalt alone would therefore require about 1.91 kg of the
+documented hydrate per kilogram of the archived reagent. The
+assessment's drying step does not establish an anhydrous product,
+and the line does not quantify heat or electricity separately.
+Keep this as a comparison for product form and wash water.
+`Pacific Organics pre-feasibility report, cobalt carbonate reaction and material balance, printed pp. 44–45 <https://environmentclearance.nic.in/writereaddata/Online/TOR/12_Sep_2017_121716393XNVOK34HAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=44>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
