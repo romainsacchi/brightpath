@@ -29976,6 +29976,23 @@ outside the survey row's landfill boundary. Tomago's historical
 landfill documentation identifies leachable fluoride in comparable
 smelter waste and uses capped cells. Its acceptance limit cannot
 quantify releases from Askar or the other surveyed landfills.
+
+The Alba assessment lists 1,136 tonnes of non-hazardous carbon-plant
+dust sent to Askar in 2013. It reports bagged waste and distinguishes
+it from mineral bath dust that went back into the process. BALCO, in
+contrast, identifies carbon, metal shot and fluoride in its anode-cleaning
+dust and gives secure landfill or recovery as authorized routes. The
+older US assessment distinguishes shot-blast dust with little measured
+metal leaching from spent pot lining with substantial fluoride and
+cyanide leaching in the tested samples. These cases support different
+treatment scenarios for different dusts. The native Swiss model covers
+dust collected from electrolysis air. The same composition and pollution
+releases have not been established for the IAI waste-carbon mixtures.
+The fourteen exchanges remain open.
+`Alba assessment, Table 23 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=87>`_,
+`BALCO environmental review, items 10 and 11 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/0911202144977951FinalMOMof47EAC.pdf#page=21>`_,
+`US EPA assessment, sections 4.2.2 and 4.3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT>`_ and
+`Doka residual landfill inventory, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
 `IAI regional workbook, row 91 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `Alba, 2019 sustainability report, p. 29 <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
 `Alba environmental assessment, sections 4.3.2.3, 4.3.2.5 and 5.5.2 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=45>`_,
