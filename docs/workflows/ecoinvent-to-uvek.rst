@@ -32139,6 +32139,22 @@ documented waste breakdown. The exchange masses are preserved.
 `IAI North America and Europe product sheets, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, PR3 rows 56–57 and PR4 rows 144–145 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The survey methodology excludes blank responses from each row's
+production denominator. Multiplying each mean by its coverage puts
+the *reported masses* on a common regional production denominator.
+If the hazardous responses capture all hazardous waste from the
+plants reporting total waste, subtracting all the reported hazardous
+mass gives a conservative lower bound. This is 0.459 g per kg of
+regional North American paste output and 0.0148 g per kg of regional
+European ingot output. Per kilogram of production at the plants
+reporting the total, the conditional bounds are 0.515 and 0.0322 g.
+Blank hazardous responses could hide additional mass. The public
+figures alone cannot guarantee a positive non-hazardous remainder
+or justify changing either archived demand. The split requires the
+hazardous waste mass from the facilities reporting the total,
+including confirmed zeroes.
+`IAI 2019 LCI report, section 3.10.2.1 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
+
 Three more landfill pairs have matching coverage for the total and
 hazardous subtotal. European anode paste (4346) has a non-hazardous
 remainder of 0.745 g per kg of paste, at 45.70% survey coverage.
