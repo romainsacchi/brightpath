@@ -24899,20 +24899,41 @@ haul-road sprinkler water for dust suppression. The later municipal
 assessment also describes brine use during the snow-free season.
 The Geological Survey of Sweden identifies calcium chloride and
 magnesium chloride as the usual salts for dust control on gravel
-roads. A Swedish road trial reports magnesium chloride solutions at
-25–32% in Table 4. If the archived quantity were a wet solution in
-that range, the active salt would be about 0.048–0.061 g per kg of
-concentrate. The trial is a sensitivity case for the amount, since
-the mine-specific concentration and point of measurement remain
-unknown. UVEK has calcium chloride at plant and regional storage but
+roads. UVEK has calcium chloride at plant and regional storage but
 no exact magnesium chloride supply. The 2015 Aitik product
 specification or purchasing record is still needed.
 `Aitik mine permit, 2016, dust-control measures <https://www.domstol.se/globalassets/filer/domstol/markochmiljooverdomstolen/avgoranden/2016/m-10031-14.pdf#page=83>`_,
 `Aitik haul-road operations, 2013 <https://www.entreprenad.com/article/view/391933/grov_plog_drog_till_aitik>`_,
 `Gällivare municipal assessment, section 7.2 <https://gallivare.se/download/18.3110520718f77507d3426b48/1745824669920/Bilaga%205.%20Renn%C3%A4ringsutredning.pdf#page=51>`_,
 `Geological Survey of Sweden, origin of chloride in groundwater <https://www.sgu.se/anvandarstod-for-geologiska-fragor/bedomningsgrunder-for-grundvatten/grundvattnets-kvalitet--oorganiska-amnen/klorid/>`_,
-`Swedish Transport Administration, gravel-road dust-control trial, Table 4 <https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_000801_000900/Publikation_000823/Slutrapport%20Dammbindningsprov090320.pdf#page=13>`_,
 `Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
+
+The Swedish road trial's mixing ratios give a way to distinguish the
+mass of magnesium chloride from the mass of chloride ions. Combining
+its one part of flakes to 0.5–1 part of water with a commercial flake
+grade of 47% MgCl₂ gives 23.5–31.3% MgCl₂ by wet mass. At the archived
+Aitik dose this represents 45–60 mg of MgCl₂ per kg of concentrate,
+containing 34–45 mg of chloride. These are comparisons for a mixed
+road product. Nedmag separately sells a 32% liquid grade for dust
+control, giving 61 mg of MgCl₂ at the same dose. Neither the trial
+nor the product specification identifies the 2015 supply to Aitik.
+
+Veendam's extraction plan distinguishes wet brine from dried flakes.
+Its planned 280,000 tonnes of contained MgCl₂ transported as roughly
+30% brine correspond to about 933,000 tonnes of wet brine and imply
+about 1,333 kg per cubic metre for the reported pipeline volume.
+Charging all shared extraction water and conditioning chemicals to
+that wet-brine output gives about 0.43 L of gross injected water,
+0.17 mL of 65% ammonium bisulfite solution and 0.25 mL of 20%
+caustic solution per kilogram. These are design allocation bounds.
+Injection includes rainwater and recovered process water. The published
+totals give no actual freshwater split, extraction electricity or
+finishing inputs for the commercial dust-control grade. This route
+could supply a future solution-mass helper once those flows and the
+historical salt identity are supported.
+`Swedish gravel-road field trial, Table 4 <https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_000801_000900/Publikation_000823/Slutrapport%20Dammbindningsprov090320.pdf#page=13>`_,
+`Nedmag, 32% liquid and 47% flake grades <https://www.nedmag.com/products/magnesium-chloride>`_,
+`Nedmag extraction plan, sections 3.6–3.7 and Appendix 3 <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=27>`_.
 
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. It records oily water,
