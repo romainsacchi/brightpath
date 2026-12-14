@@ -17529,6 +17529,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-3e43100f56430f0c", "3.12", 0),
         ("bp-4a8d844635b7637e", "3.9", 0),
         ("bp-38b0e6fc668d17e9", "3.12", 1),
+        pytest.param("bp-8e12863c3d36737e", "3.12", 0, id="perovskite-contact-aluminium-waste"),
         ("bp-2ffd6d9d96e8af3c", "3.12", 0),
         ("bp-fb36b57c4751ac7d", "3.12", 0),
         ("bp-17557527b93c3bc6", "3.12", 0),

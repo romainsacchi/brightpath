@@ -20835,18 +20835,21 @@ map any uncured glue.
 `Published CLIC archive, records 347 and 350 <https://zenodo.org/records/24278693>`_.
 
 The contact-formation workbook keeps about 39.86 mg of aluminium waste
-per cell as a separate manufacturing loss. The European part of the
-migrated supply uses municipal incineration throughout. It now uses the
-native Swiss dry-aluminium treatment with the same waste mass. The
-native service leaves out external waste collection. At the recorded
-dose, either model for this European part contributes less than 0.05%
-of the recorded German electricity input in each screened EF 3.1
-indicator. The rest-of-world part also includes landfill. In the
-supplier comparison, that landfill contributes about 80% of the
-freshwater ecotoxicity score despite its small waste share. It still
-needs a comparable treatment mix and collection model. The approval
-covers only the European share of this manufacturing loss.
-`Premise perovskite workbook, PV-perovskite rows 437, 456 and 463 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+per cell as a separate manufacturing loss. The study places cell
+manufacturing and waste handling in Brandenburg, Germany. Both branches
+of the migrated waste exchange now use the native Swiss dry-aluminium
+incineration service, retaining the full waste mass. Incineration
+covers the entire European branch and most of the rest-of-world
+branch. The latter also includes direct landfill, which contributes
+about 80% of that branch's freshwater ecotoxicity score. In all sixteen
+screened EF 3.1 indicators, the change from replacing the rest-of-world
+branch is below 0.49% of the German grid exchange used as a benchmark.
+The native proxy omits direct disposal of a share to landfill and
+external collection. It retains its own recovery and residue treatment.
+The study gives no receiving facility. The approval applies only to
+this exact manufacturing loss. Other uses of the market still require
+review.
+`Roffeis et al., section 2.2.1, German manufacturing and waste context <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC contact-formation inventory <https://clic.psi.ch/datasets/perovskite-cell-contact-formation/versions/1.0.0/>`_.
 
 Module assembly records 5.17 g of a positive copper intermediate and
