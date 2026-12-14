@@ -25232,6 +25232,37 @@ remain material to a supplier decision for all six exchanges.
 `Water atomization energy comparison, Section 2 <https://www.researchgate.net/publication/389841657_Environmental_Impact_of_Powder_Production_for_Additive_Manufacturing_Carbon_Footprint_and_Cumulative_Energy_Demand_of_Gas_Atomization>`_,
 `Copper powder electricity comparison, Section 3.2 <https://www.mdpi.com/2071-1050/18/3/1356>`_.
 
+Reversing the original inventory's 17.46% allocation to 67,257
+tonnes of Aitik cathode gives 102 tonnes of copper powder per
+year for the smelter. This is about 0.05% of reported site cathode
+output. The site could supply that quantity from its own metal
+on a mass basis. The inventory does not document an internal
+powder line or identify an external supplier. In full-scale
+trials at Rönnskär, unreacted powder was observed in the solid
+silver stream that returns to the next batch. This establishes
+an internal return after use. Its quantity and the source of
+fresh powder remain unknown.
+
+A published industrial atomizer uses 14–17 litres of process
+water per kilogram at 13–15 MPa. At an assumed 70% pump efficiency,
+that is about 0.072–0.101 kWh per kilogram for pressurization
+alone. The process-water flow is distinct from fresh makeup in
+the recirculating plant. The same reference gives up to 15%
+moisture after filtration and at most 0.5% after drying. Across
+those endpoints, evaporation alone would take about 0.39 MJ per
+kilogram of finished powder. Both figures leave melting, plant
+losses and the remaining operations out. Pometon's separate
+3 kWh/kg estimate concerns electrolytic powder at removal from
+the cathodes, before finishing. Its 0.24 kWh/kg figure is given
+per kilogram of electrolytic copper and has an unclear stage
+boundary. The two numbers cannot be added as a measured recipe
+for finished powder. Keep the six purchases open pending a
+verified feed and production route.
+`Sanjuan-Delmás et al., SM-B row 72 and SM-C rows 6 and 9 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Bäckström, Rönnskär full-scale tests, discussion pp. 63–64 <https://www.diva-portal.org/smash/get/diva2%3A1031251/FULLTEXT01.pdf#page=72>`_,
+`Handbook of Non-Ferrous Metal Powders, chapter 16, water atomization <https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/TEKNOLOGI%20REKAYASA%20MATERIAL%20PERTAHANAN/Handbook_of_non-ferrous_metal_powders.pdf#page=334>`_,
+`Pometon technical report, sections 2.5.2–2.5.4 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=28>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
