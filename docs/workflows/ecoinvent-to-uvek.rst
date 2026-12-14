@@ -16778,6 +16778,22 @@ recovery burdens.
 `Ganesh Polychem assessment, dilute acid management plan, section 2.5.3 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=85>`_,
 `Indian Expert Appraisal Committee, amendment 19.4.3 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/010320173QJVQR6U19theEACMinutesofmeeting.pdf#page=61>`_.
 
+An eleven-day pilot for a different monomer route used an average of
+2.20 pounds of sulfur trioxide per hour and produced 7.71 pounds of
+mixed isomers per hour. At the reported 87–89% share of the desired
+isomer, that is 0.32–0.33 kg of sulfur trioxide per kg of desired
+isomer before final purification losses. The route recycles unreacted
+sulfonic acid. It cannot substitute for the Vapi fresh feed, which
+also uses dimethyl sulfate and reports a separate acid coproduct.
+Batch examples using the Vapi route confirm that final purification
+and solvent recovery are distinct steps and that recovered acid
+can be concentrated and purified. They do not reconcile the Vapi
+acid yield with its reported sulfur inputs or establish utility use
+at plant scale. A common resin helper still needs one consistent
+monomer inventory through the polymer-grade product gate.
+`Canadian patent CA1275657C, Example 16 and Table VIII <https://patents.google.com/patent/CA1275657C/en#:~:text=PROCESS%20EFFICIENCY>`_,
+`US patent 9340496, purification and recovery, Examples 2–7 <https://patents.justia.com/patent/9340496>`_.
+
 Jiangmen publishes a separate polysulfone line balance. It uses
 200 g/mol for bisphenol A in its calculation, while the actual
 molar mass is 228.29 g/mol. The reported 291.58 tonnes of bisphenol A
