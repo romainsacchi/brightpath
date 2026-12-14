@@ -4594,7 +4594,7 @@ def test_xinjiang_land_transformation_replaces_building_without_changing_occupat
     assert not prepare_clic_foregrounds([owner], source)
 
 
-@pytest.mark.parametrize("record_id", (4335, 4343))
+@pytest.mark.parametrize("record_id", (4330, 4332, 4335, 4343))
 def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_id):
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
@@ -4635,22 +4635,26 @@ def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_i
         assert {issue.path for issue in issues} == expected_paths
         if separate:
             assert any("external recycling" in issue.message for issue in issues)
-        assert prepare_clic_foregrounds([dataset], source)
-        _, *retained_separate, corrected, retained = dataset["exchanges"]
-        assert retained_separate == separate
-        assert retained == hazardous
-        assert corrected["amount"] + retained["amount"] == total["amount"]
-        assert not prepare_clic_foregrounds([dataset], source)
+        (change,) = prepare_clic_foregrounds([dataset], source)
+        if record_id in (4330, 4332):
+            assert dataset["exchanges"] == [production, hazardous]
+            assert change.after is None and change.details["corrected_amount"] == 0
+        else:
+            _, *retained_separate, corrected, retained = dataset["exchanges"]
+            assert retained_separate == separate
+            assert retained == hazardous
+            assert corrected["amount"] + retained["amount"] == total["amount"]
 
-        # Replay the approved treatment with the unresolved rows tested separately.
-        dataset["exchanges"] = [production, corrected]
-        result = audit.execute_background_migration(
-            audit.document([dataset], context), audit.TARGET, audit.PackageCatalogProvider(), audit.SCREEN
-        )
-        assert result.succeeded, result.report.to_json()
-        _, disposal = result.value.data[0]["exchanges"]
-        assert disposal["name"] == "Disposal, inert material, 0% water, to sanitary landfill"
-        assert disposal["amount"] == -corrected["amount"]
+            # Replay the approved treatment with the unresolved rows tested separately.
+            dataset["exchanges"] = [production, corrected]
+            result = audit.execute_background_migration(
+                audit.document([dataset], context), audit.TARGET, audit.PackageCatalogProvider(), audit.SCREEN
+            )
+            assert result.succeeded, result.report.to_json()
+            _, disposal = result.value.data[0]["exchanges"]
+            assert disposal["name"] == "Disposal, inert material, 0% water, to sanitary landfill"
+            assert disposal["amount"] == -corrected["amount"]
+        assert not prepare_clic_foregrounds([dataset], source)
 
         for other in ([], [{**hazardous, "amount": 2 * hazardous["amount"]}], [hazardous, hazardous.copy()]):
             dataset["exchanges"] = [production, total, *other]
@@ -5199,8 +5203,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4330,
             6531,
-            [10, 11, 12, 13],
-            ["carbon or mix in row 91", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [10, 11, 13],
+            ["carbon or mix in row 91", "IAI row 93", "hazardous waste as a subset"],
         ),
         (
             4331,
@@ -5211,12 +5215,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4332,
             6533,
-            [1, 12, 13],
-            [
-                "alloy additives",
-                "hazardous waste entry is a subtotal",
-                "hazardous subtotal",
-            ],
+            [1, 13],
+            ["alloy additives", "hazardous subtotal"],
         ),
         (4336, 6537, [9], ["carbon or mix in row 91"]),
         (

@@ -380,9 +380,13 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
             if subtract_subtotal:
                 if not (
                     isfinite(amount)
-                    and amount < companion_amount < 0
+                    and amount <= companion_amount < 0
                     and review["corrected_amount"] == amount - companion_amount
                 ):
+                    continue
+                if amount == companion_amount:
+                    if tuple(target) == identity and inactive_zero_demand({**exchange, "amount": 0}):
+                        edits[position] = (None, review, link)
                     continue
             elif amount <= 0 or companion_amount <= 0:
                 continue
@@ -499,8 +503,9 @@ def prepare_clic_foregrounds(data, source):
                             else {}
                         ),
                         **(
-                            {"corrected_amount": replacement["amount"]}
-                            if replacement is not None and "corrected_amount" in review
+                            {"corrected_amount": replacement["amount"] if replacement is not None else 0}
+                            if "corrected_amount" in review
+                            and (replacement is not None or review["corrected_amount"] == 0)
                             else {}
                         ),
                         "consumer_id": link["consumer_id"],

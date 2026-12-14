@@ -1380,6 +1380,14 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 if "runtime_owner" in correction
                 else {**exchange, **dict(zip(FIELDS, target, strict=True)), "product": target[1]}
             )
+            if exchanges[position] is None:
+                # Keep the archived position of a fully cancelled subtotal for the census.
+                inactive = {**exchange, "amount": 0}
+                if correction.get("corrected_amount") != 0 or not inactive_zero_demand(inactive):
+                    raise ValueError(
+                        f"Invalid inactive supplier correction for CLIC publication {row['id']}, exchange {position}."
+                    )
+                exchanges[position] = inactive
         revised[rid] = {
             **row,
             "inventory_snapshot": {**snapshot, "exchanges": exchanges + extra},

@@ -32713,13 +32713,24 @@ supplier. The remelting scrap and dross reviews remain separate.
 `IAI, 2019 regional life-cycle inventory, casting inputs <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `European Aluminium, Table 8-2, remelting inputs <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=75>`_.
 
-Twelve other exchanges in 4332 and 4343 remain blocked for those records
+Eleven other exchanges in 4332 and 4343 remain blocked for those records
 only. The regional casting tables do not specify the alloy additives. They
 also distinguish materials sent for recycling from casting residues sent
 to landfill, while the foreground links use electrolysis labels for some
 of those residues. The hazardous waste subtotal is already part of the
 reported industrial waste total and cannot be modelled again as a separate
 treatment without adjusting that total.
+
+For South American anode paste and ingot casting (4330 and 4332), the
+landfill total equals the hazardous subtotal. Both anode figures cover
+100% of production and both casting figures cover 93.85%. The two
+sources report 9.441 g per kg of anode paste and 6.446 g per kg of
+ingot. Each quantity is entered twice in the archived model. The
+conversion removes the inert-disposal demand only when the exact
+hazardous companion is present. It retains the hazardous mass and
+flags the missing landfill treatment.
+`IAI South American product sheet, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC South America, sheet PR1_Al_SAM rows 79–80 and 144–145 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
 For North American casting (4343), the IAI reports 2.365 g of landfilled
 industrial solids and a 2.349 g hazardous subtotal per kg of ingot.
