@@ -23481,21 +23481,22 @@ leave the supplier mix, finishing and delivery open for each use.
 `Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
 The US ammonium paratungstate inventory has two separate wastewater
-quantity issues. The first copies the deionized wash-water mass in
-kilograms into a treatment demand in cubic metres without changing the
-number. The original study lists wash water and sulfate-bearing aqueous
-waste separately. The workbook's second demand is ten times the volume
-implied by its tap-water input at a density of one kilogram per litre,
-but it does not identify which streams it includes. The ecoinvent US
-solvent-extraction comparator treats about 24 litres of APT effluent per
-kilogram of product, compared with more than 6,000 litres from the first
-archived exchange alone. That comparison is not a replacement amount.
-BrightPath keeps both exchanges blocked at their published values until
-their volumes and treatment basis are confirmed.
+exchanges. BrightPath corrects the first from 6.17 cubic metres to
+6.17 litres per kilogram of product. The workbook copies the wash-water
+mass in kilograms into a cubic-metre treatment row. The original study
+balances that water by mass and sends it for average wastewater treatment.
+The correction assumes one kilogram per litre and applies only to this
+row. The mapping uses the Swiss class 4 service for collection, treatment
+and sludge disposal. Its capacity range covers the study's modelled plant
+size, and its wastewater composition and geography are proxies. The
+second exchange stays blocked because the workbook does not identify
+which streams it includes or explain how its volume was calculated.
 `RAWCLIC tungsten workbook, PR2_WC_US rows 42, 50, 53 and 58
 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., supporting inventory, wastewater treatment and aqueous outputs
-<https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+<https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_,
+`Doka, wastewater treatment capacity classes, table 2.1
+<https://www.doka.ch/13_IV_WastewaterTreatment.pdf#page=7>`_.
 
 The same ammonium paratungstate inventory (4987) buys 0.10144 kg of
 generic organic chemical per kilogram of product. Furberg et al.
