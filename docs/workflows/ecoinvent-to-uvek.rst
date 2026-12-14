@@ -13162,6 +13162,38 @@ remain open.
 `FPX Nickel, Awaruite refinery study, Table 2-2, sections 2.6.7 and 4.2.2 and Table 8-1 <https://fpxnickel.com/wp-content/uploads/263522_0000_BA00_RPT_0001_RA.pdf#page=29>`_,
 `Tongxiang assessment, Table 3.1-2 and section 3.1 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf#page=78>`_.
 
+The Tongxiang upgrade specifies 1,550 tonnes of contained cobalt
+in 3,370 tonnes of saleable carbonate per year, a 46.0% cobalt
+grade. On cobalt content alone, 1.077 kg of that material would
+supply the cobalt in one kilogram of the CLIC reagent. Its acid
+consumption and water content still need confirmation before
+applying that factor to the purchase.
+
+The same design reports 0.953 tonnes of ammonia per year after
+scrubbing and 0.906 tonnes of dust after filtration and wet
+abatement. At the design carbonate output, these correspond to
+about 283 mg of ammonia and 269 mg of total dust per kilogram of
+saleable material. The dust figure covers the dryer stack and
+does not give the cobalt fraction or particle-size distribution.
+These are permit estimates on the upgrade design basis. The
+industrial liquor and condensate return to the process following
+membrane treatment and ammonium chloride recovery. Those flows
+need an energy and residue inventory. The design does not support
+adding an average sewage service for the recirculated volume.
+
+The reported 2022 ammonium chloride output is separate from the
+upgrade design. If the 4,742 tonnes were all pure ammonium
+chloride, they would contain about 1,242 tonnes of nitrogen.
+Even treating the two named fresh ammonium reagents as pure gives
+only about 1,058 tonnes. Their nitrogen alone could support the
+reported output mass at up to about 85% salt purity, before
+losses. The report does not give the recovered stream's assay or
+a matched nitrogen balance. Its tonnage cannot be used for a
+coproduct credit as pure salt. A helper still needs the cobalt
+chloride feed and the burdens of the liquor recovery circuit.
+`Tongxiang assessment, Tables 3.1-2 and 3.1-5 and section 3.2.2.2 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf#page=88>`_,
+`Tongxiang assessment, Tables 4.1-2 and 4.6-1 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf#page=190>`_.
+
 Experiments converting cobalt sulfate with soda ash produced solids
 containing 48.1–49.3% cobalt in two near-pure carbonate cases.
 On the CLIC dry-equivalent basis, the reported solution charges give
