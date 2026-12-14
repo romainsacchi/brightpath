@@ -30,14 +30,17 @@ supplier after any ecoinvent release migration.
 CLIC archive verification
 -------------------------
 
-The 14 December 2026 BrightPath dry run covers all 4,731 inventories in
+The 14 December 2026 BrightPath dry run after the Zhangjiagang residue
+correction covers all 4,731 inventories in
 CLIC archive 24278693. Of the 4,414 inventories originally linked to
-ecoinvent, 4,208 pass their own UVEK:2025 conversion and 3,586 also pass
+ecoinvent, 4,209 pass their own UVEK:2025 conversion and 3,591 also pass
 with all referenced foreground inventories. All 317 inventories already
 linked to UVEK:2025 pass both checks. The archive totals are therefore
-4,525 individual passes and 3,903 passes with dependencies.
+4,526 individual passes and 3,908 passes with dependencies. Since the
+previous dry run, Zhangjiagang passes individually and five inventories
+pass with dependencies, including Zhangjiagang itself.
 
-Compared with the previous check of the same archive, 21 inventories
+In an earlier comparison of the same archive, 21 inventories
 gained individual passes and 21 gained passes with dependencies. CLIC
 records 4326 and 4345 lost both passes when the audit began flagging their
 hazardous landfill waste, which the archive had linked to incineration.
@@ -32958,6 +32961,31 @@ separate cases. For a Chinese helper, reconcile the sinter and gas
 balance and verify paste manufacture and residue handling first.
 `Gabon plant study, supplementary Tables 2 and 3 and Text 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344926000820-mmc1.pdf>`__,
 `Yongzhou plant assessment, Table 4.2-4 and sections 4.3 and 4.4 <https://www.yzcity.gov.cn/hbj/031002/202308/b5b42d7eda1e4892ae2a32781e22b7d5/files/a4638f2cf13b41e4b7a2c00ef9e4efe7.pdf#page=80>`__.
+
+The Dalong plant design gives a second Chinese case for the 6818
+alloy. Per kilogram of alloy, it reports 1.30 kg of lump ore,
+0.731 kg of separately sintered ore, 0.510 kg of coke, 0.385 kg of
+silica, 0.050 kg of dolomite, 0.022 kg of electrode paste and 3.70 kWh
+of plant electricity. Its freshwater use is 1.18 litres per kilogram.
+It sends about 0.060 kg of captured dust to the adjacent sinter plant
+and 0.876 kg of washed slag to external recovery. Almost all furnace
+gas goes to a separate power project. It carries 7.25 MJ per kilogram
+of alloy. The plant's own ladle heating uses about 0.002 normal cubic
+metres of gas per kilogram. Treating the exported gas as a direct
+smelter release would put its combustion in the wrong process.
+
+An independent Jiangsu inspection reports the paste ingredient and
+utility balances for a line rated at 80,000 tonnes per year. Per
+kilogram, it reports about 0.33 kg of spent electrodes, 0.34 kg of
+calcined petroleum coke, 0.084 kg of electrically calcined anthracite,
+0.25 kg of pitch, 0.0375 kWh of electricity and 0.0101 cubic metres
+of natural gas. The report identifies the gas use as an engineering
+estimate. Reusing these figures requires a consistent cut-off basis
+for the spent electrodes and compatible supplies for calcined
+carbon and pitch. The Dalong case still needs a matching sinter
+inventory and a carbon balance across the smelter and gas export.
+`Dalong alloy assessment, sections 2.1.2, 2.1.5, 2.2.2 and Table 2.3-7 <https://www.sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202410/P020241030337061639258.pdf#page=78>`_,
+`Jiangsu Rongyuxin electrode-paste acceptance report, Tables 2-4 and 2-5 and Figure 2-1 <https://www.lnjiagu.com/data/upload/file/20231214/1702527115662564.pdf#page=10>`_.
 
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses
