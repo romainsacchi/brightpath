@@ -12897,6 +12897,20 @@ of the carbon and the operation that consumes it.
 `Comptroller and Auditor General of India, SAIL coal and coke audit, report 38 of 2025 <https://saiindia.gov.in/webroot/uploads/download_audit_report/2025/Report-No.-38-of-2025_English-06944ecdf2526e1.52430491.pdf#page=38>`__ and
 `RAWCLIC iron workbook, PR7_CrudeSteel_IN, rows 13 and 26–36 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__.
 
+The Indian resource-efficiency survey gives 1.12–3.2 kg of
+graphite electrodes per tonne of crude steel in electric arc
+furnaces. A separate review reports about 5–10 kg of injected
+carbon per tonne for that furnace type. The archived 87.4 kg is
+about 27 times the upper graphite figure and nearly nine times
+the upper injection figure. The workbook already records a
+separate 1.79 kg anode input per tonne, which lies within the
+graphite range if the anode proxy represents electrode consumption.
+The survey cannot establish that interpretation. These checks
+give no basis to convert the extra granular carbon to a second
+electrode or a generic electric-furnace injection supply.
+`Indian resource-efficiency survey, Table 25 <https://gcpcenvis.nic.in/PDF/Resource_Efficiency_in_the_Steel_and_Paper_Sectors.pdf#page=28>`_,
+`Echterhof, carbon use in electric arc furnaces, section 2 <https://www.mdpi.com/2075-4701/11/2/222>`_.
+
 The LFP and NMC811 lifetime system variants reuse the cable and
 control-unit electronics approvals. Their original component table
 specifies the same purchases. The conversion preserves each variant's
