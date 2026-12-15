@@ -23801,6 +23801,23 @@ does not give the shares needed to apply either route to its discharge.
 `US EPA, Florida titanium mine and mill, Table VIII-72 <https://www.epa.gov/sites/default/files/2015-10/documents/ore-mining_dd_1982.pdf#page=310>`_,
 `Atlas–Campaspe assessment, HMC treatment facility, p. C-5 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-5012%2120190226T124900.556+GMT#page=44>`_.
 
+The original global survey explicitly excluded the impacts of tailings
+dams. The Australian reporting manual also distinguishes the separation
+plant's wet gravity and washing circuits from optional acid washing of
+zircon. It would take about 2.65 g of pure limestone per kg of ilmenite
+or rutile if all the purchased acid remained free, reached the outgoing
+water and was neutralised with limestone. That reaction could form about
+4.57 g of gypsum and release 1.17 g of carbon dioxide per kg of product.
+This calculation isolates the contribution from the recorded acid.
+Consumption of acid in the separation plant and neutralisation by
+other streams would change the amount. The calculation supplies neither
+sludge handling nor the release after treatment. Confirm which part of
+the discharge receives chemical treatment before applying this model
+to all three outgoing links.
+`Gediga et al., conclusion on tailings-dam impacts <https://link.springer.com/article/10.1007/s11367-019-01619-5#Sec16>`_,
+`Australian National Pollutant Inventory, separation circuits, Figure 3 <https://www.dcceew.gov.au/sites/default/files/documents/mineralsand.pdf#page=21>`_ and
+`RAWCLIC titanium workbook, PR4 rows 39–45 and 67–73 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
