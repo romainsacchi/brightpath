@@ -44574,6 +44574,20 @@ fraction the archived waste represents and where it went.
 `Doka, treatment of converter dust, section 4.20.3 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=55>`_,
 `Steelmaking dust characterisation, Table 1, samples 2 and 8 <https://www.academia.edu/130398902/Characterisation_and_Pre_Treatment_of_Steelmaking_Dusts_in_Order_to_Recover_Valuable_Products>`_.
 
+Highveld's 2011 waste tables distinguish 570 tonnes of hazardous
+industrial solid waste sent to an external landfill from 1.43 million
+tonnes of hazardous process waste sent to a dedicated on-site disposal
+area. Against the reported disposal and recovery tonnages for hazardous
+process waste, recovery accounted for about 19% in 2011 and 27% in 2013.
+These are whole-steelworks figures. Applying either split to a specific
+bag-filter residue would assume that dust follows the same routes as
+the other process waste. The archive's cast-iron and slag market links
+need the destination of the captured dust and any collection transport.
+The direct residual-landfill link in record 1417 already specifies
+treatment, so a helper for that exchange would need evidence on waste
+composition, conditioning and releases, without adding market freight.
+`Highveld 2011 annual report, steelworks waste tables, printed pp. 161–162 <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20And%20Vanadium%202011%20Integrated%20Annual%20Report%202012-04-16.pdf#page=166>`_.
+
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
 release change report renames it to light soda ash without an amount
