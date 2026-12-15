@@ -29785,6 +29785,29 @@ benchmark. The check uses native European refined selenium and Chinese
 grid electricity. It does not represent the plant's crude feed, waste
 management or actual electricity use.
 
+An operating assessment for Baiyin confirms that its refinery
+sells the condensed dioxide and returns furnace residue to its
+Kaldo furnace. It treats oxidation exhaust in a dedicated alkaline
+scrubber. The report extrapolates two days of stack monitoring to
+4 kg of total particulate per year at full load. Dividing by the
+12-tonne annual oxide capacity gives about 0.33 g of particulate
+per kilogram of oxide, or 0.37 mg at the CLIC dose. The stack
+measurement does not identify the selenium share or the scrubber
+liquid load. The internal return also differs from Yongren's
+contracted residue treatment. A separate Jinchuan assessment gives
+3.74 normal cubic metres of 98% oxygen per kilogram of oxide at
+design output, about 5.2 kg of contained oxygen compared with
+0.29 kg in the pure product. That figure represents an industrial
+gas supply scenario and cannot be combined with Baiyin's release
+estimate as a measured inventory. The Jingxi manganese producer's
+purchase specification confirms a minimum of 98% selenium dioxide
+for a comparable use. The grade is supported for that use, while
+a coherent oxidation, recovery and treatment balance for the
+supplier proxy remains open.
+`Baiyin operating assessment, section 3.1, Figure 3.4.2-3 and Table 3.5.2-1 <https://sthj.gansu.gov.cn/__local/8/A8/9D/038BE5E78014AC7707524D27D20_C2A25D3F_78AE0F.pdf?e=.pdf#page=96>`__,
+`Jinchuan assessment, section 2.2.1.3, oxide oxygen demand <https://sthj.gansu.gov.cn/sthj/c105990/202104/70952399af19442e935302607c1d5510/files/958b044f0a774468a9a4d263a87e45e0.pdf#page=43>`__ and
+`Jingxi manganese oxide procurement, section 2.2 <https://zb.jlbkjt.com/shengchanfuliaolei/5926.html>`__.
+
 The Yongren assessment classifies the furnace slag as selenium-bearing
 hazardous waste. The slag contains 349.5 kg of selenium per year, about
 nine times the selenium sent to off-gas treatment. Assigning both
