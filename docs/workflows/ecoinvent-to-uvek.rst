@@ -22561,6 +22561,19 @@ emission factor.
 `Karadimas et al., manufacturing boundary, Table 1 and section 3.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`__ and
 `Nippon Carbon environmental report, Nicalon production disclosure <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`__.
 
+Halter et al. use industrial measurements to model two different
+composites. Their liquid silicon infiltration model starts with
+carbon fibre and makes a silicon carbide matrix. Their chemical
+vapour infiltration model uses carbon fibres and a carbon matrix
+deposited from methane. Neither model includes production of
+continuous silicon carbide fibre. The study also follows a finished
+component through use and disposal and links its background to
+ecoinvent. Its reported scores cannot supply the missing stock
+inventory. The independent check points to the need for a measured
+silicon carbide fibre inventory and a compatible ceramic
+densification step before matching the three GENESIS purchases.
+`Halter et al., sections 2 and 3.1, product definitions and modelling boundaries <https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/127489/file/127489.pdf#page=3>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
