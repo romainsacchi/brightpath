@@ -26757,6 +26757,33 @@ reference. That basis still needs confirmation for this exchange.
 `Zhang et al., supporting document, scenario comparison in Table S4 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`_,
 `Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
+The hydrosulfide's point of use is also unconfirmed. The TianGong
+inventory combines mining, flotation and refining in one list. The
+hydrosulfide row appears beside flotation collectors, but the list
+does not assign the row to a stage. A current Xinjiang copper–nickel
+concentrator assessment lists butyl xanthate and butylamine aerofloat
+for its existing line, with no named hydrosulfide purchase. It describes
+a different plant inventory and cannot rule out hydrosulfide in the
+studied flotation. A separate cobalt refining process documents the
+use of hydrosulfide for copper removal, with both solid and solution
+forms possible. Confirm the point of use and the reported grade before
+choosing the delivered supply or reusing the active-mass helper.
+`TianGong baseline, technology description and input rows <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`Kalatongke concentrator assessment, Table 3.1-7 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202512/80d2f1de3e1a425dabe160e10acdf6ce/files/%E5%85%AC%E7%A4%BA%E7%A8%BF---%E5%96%80%E6%8B%89%E9%80%9A%E5%85%8B%E9%93%9C%E9%95%8D%E7%9F%BF%E9%80%89%E7%9F%BF%E4%B8%89%E6%9C%9F%E6%8A%80%E6%94%B9%E5%B7%A5%E7%A8%8B%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`__ and
+`Cobalt sulfate refining patent CN116056774A, copper removal step <https://patents.google.com/patent/CN116056774A/zh>`__.
+
+The same workbook has a separate reference-basis question. Record
+4449 requests 2.630 kg of sulfate per kg of contained cobalt, which
+implies 38.0% cobalt and agrees with anhydrous cobalt sulfate. The
+original study's process diagram gives 20.5% cobalt in its sulfate
+output, corresponding to about 4.88 kg per kg of cobalt. The workbook
+routes both the ordinary and cobalt-content references through the
+same underlying inventory. That makes it important to confirm whether
+the inventory amounts were already normalized to dry sulfate before
+changing either reference amount.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang rows 68–88 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`__ and
+`Zhang et al., Figure 1, refined product grade <https://link.springer.com/article/10.1007/s11367-021-01925-x/figures/1>`__.
+
 The Jiangmen refinery design provides a separate check on
 recovered-gas supply. Its annual balance gives roughly 480 tonnes of
 active sodium hydrosulfide. The reported product sulfur reconciles with

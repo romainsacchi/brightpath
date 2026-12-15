@@ -9324,7 +9324,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. The published CLIC source workbook gives no concentration or commercial form for the hydrosulfide. Zhang et al.'s scenario comparison in Table S4 lists sodium sulfide and sodium sulfite but gives no hydrosulfide mass basis. TianGong places refinery data in southeastern China and mining and beneficiation in Xinjiang, so a Xinjiang product specification does not establish the refinery's supplier. The existing helper requires kilograms of active hydrosulfide. Keep both archived masses and establish the hydrosulfide reporting and supply basis before applying it.",
+      "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. The published CLIC source workbook gives no concentration or commercial form for the hydrosulfide. Zhang et al.'s scenario comparison in Table S4 lists sodium sulfide and sodium sulfite but gives no hydrosulfide mass basis. TianGong combines Xinjiang mining and beneficiation with southeastern refining. Its list places hydrosulfide beside flotation collectors without assigning it to a stage. A separate Xinjiang concentrator lists the collectors but no named hydrosulfide, while other cobalt refining technology documents hydrosulfide for copper removal. Neither identifies the studied purchase. The existing helper requires kilograms of active hydrosulfide. Keep both archived masses and confirm the hydrosulfide point of use, grade and supply basis before applying it.",
       "links": [
         {
           "consumer_id": 4447,
@@ -9350,6 +9350,8 @@
       ],
       "evidence": [
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (TianGong cobalt sulfate inventory, separate sulfide and hydrosulfide purchases)",
+        "https://patents.google.com/patent/CN116056774A/zh (a separate cobalt refining route using sodium hydrosulfide for copper removal, with solid or solution as options)",
+        "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202512/80d2f1de3e1a425dabe160e10acdf6ce/files/%E5%85%AC%E7%A4%BA%E7%A8%BF---%E5%96%80%E6%8B%89%E9%80%9A%E5%85%8B%E9%93%9C%E9%95%8D%E7%9F%BF%E9%80%89%E7%9F%BF%E4%B8%89%E6%9C%9F%E6%8A%80%E6%94%B9%E5%B7%A5%E7%A8%8B%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf (Kalatongke concentrator assessment, Table 3.1-7, named reagents for a regional comparison)",
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., supplementary Table S4, scenario-specific reagent list)",
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (RAWCLIC PR1_CoSO4_CN_Xinjiang rows 25 and 33)",
         "https://zenodo.org/records/24278693 (CLIC record 4447, publication 6648, exchange 16)"
