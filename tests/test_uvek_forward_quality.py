@@ -22932,6 +22932,23 @@ def test_cell_casing_wastewater_preserves_volume_at_the_treatment_plant_inlet():
     assert not outside_scope.succeeded
 
 
+def test_unpolluted_wastewater_preserves_plant_inlet_boundary():
+    release = {**rule("bp-e8fbc821421ab259")["source"], "type": "technosphere", "amount": -0.25}
+    document = foreground(release)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["name"] == helper["name"]
+    assert (parent["exchanges"][1]["amount"], parent["exchanges"][1]["unit"]) == (0.25, "cubic meter")
+    assert document.data[0]["exchanges"][1]["amount"] == -0.25
+    assert {row["name"]: row["amount"] for row in helper["exchanges"] if row["type"] == "technosphere"} == {
+        "Treatment, sewage, unpolluted, to wastewater treatment, class 3": 1,
+        "Sewer grid, class 3": -2.1782e-7,
+    }
+
+
 @pytest.mark.parametrize(
     "rule_id,amount,target_name",
     [

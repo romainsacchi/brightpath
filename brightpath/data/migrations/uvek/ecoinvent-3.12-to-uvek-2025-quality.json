@@ -650811,40 +650811,271 @@
       }
     },
     "bp-e8fbc821421ab259": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee",
+          "metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "CI",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd",
+          "metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "NZ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88",
+          "metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, medium voltage","electricity, medium voltage","RU","kilowatt hour"],"inventory_sha256": "e1b7c50ee514113c3b57b8a5b91ff5ef303f6b9c829613d15bd356af96337c8a","metadata_sha256": "62ac1656be73890c6ac4205fee0b3f1b478aba21586f83ea933a6828a381b802","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "e1b7c50ee514113c3b57b8a5b91ff5ef303f6b9c829613d15bd356af96337c8a",
+          "metadata_sha256": "62ac1656be73890c6ac4205fee0b3f1b478aba21586f83ea933a6828a381b802",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","Europe without Switzerland","kilowatt hour"],"inventory_sha256": "82e337cd3c61abf9a52faa1e1d3d2c32651cb57f0494f8698a1aae44218c1fba","metadata_sha256": "6c79776d2deac61d2359d74ef85d2b5a19065b7d297b07a0d882141183685d5e","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "Europe without Switzerland",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "82e337cd3c61abf9a52faa1e1d3d2c32651cb57f0494f8698a1aae44218c1fba",
+          "metadata_sha256": "6c79776d2deac61d2359d74ef85d2b5a19065b7d297b07a0d882141183685d5e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 29
+          },
+          "identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RAF",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517",
+          "metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAS","kilowatt hour"],"inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4","metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 40
+          },
+          "identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RAS",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4",
+          "metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RLA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1",
+          "metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RNA","kilowatt hour"],"inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099","metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for electricity, medium voltage",
+            "electricity, medium voltage",
+            "RNA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "d48b51f767ef734ac7556145d62ac7c772c27babea8a7c2f8d4c1a3e85826099",
+          "metadata_sha256": "3dbe9a25f31354b56dd6a9af12a203c55bac24ac0561bce3954d2fb00c66c2ad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7",
+          "metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 24},"identity": ["Wastewater treatment plant, class 3","Wastewater treatment plant, class 3","CH","unit"],"inventory_sha256": "fd273cd0f91bd0524a7fbc0e4e1faa1988ddcc04da5947a8b0fc1f03efcdc024","metadata_sha256": "04981f64904c11123a8a535cbb725a4cf48b46371b32964eaea9bc72283e8efb","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 21
+          },
+          "identity": [
+            "Sewer grid, class 3",
+            "Sewer grid, class 3",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3",
+          "metadata_sha256": "76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "wastewater plant and sewer scope under review",
-      "fingerprint": "cf4323eb15bd983482ae6064203995a208f7832c93307f4a3fd92e390e97f1fa",
-      "reason": "The ecoinvent exchange starts at the plant inlet. The UVEK treatment charges for separate collection sewer assets per cubic metre. Using this direct link would add collection infrastructure to a plant-only service and can duplicate the independently linked network. The plant energy and release estimates do not settle this scope difference.",
+      "disposition": "keep",
+      "family": "delivered unpolluted wastewater plant inlet",
+      "fingerprint": "7487b986efaeea4f0296f82098887ea43fbf2585d036660e51faf752e1cc7cc8",
+      "reason": "Both references handle one cubic metre of unpolluted wastewater. The source starts at the treatment plant inlet and accounts for collection separately. Keep the native Swiss hydraulic treatment, grit handling and plant infrastructure. Cancel only the separate sewer-grid exchange. The native class 3 plant is smaller than the source reference and uses its own pumping and residual waste assumptions.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 84},"identity": ["treatment of wastewater, unpolluted, wastewater treatment","wastewater, unpolluted","RoW","cubic meter"],"inventory_sha256": "fb0daef96a6b9c3abfa1728a16225d3ef997809e1911a1a972f9b74325550732","metadata_sha256": "c472543fa499d101cdf2a5b5b112a53cf0300a32ed3002b5d93145b3dfb515a4","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 84
+          },
+          "identity": [
+            "treatment of wastewater, unpolluted, wastewater treatment",
+            "wastewater, unpolluted",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "fb0daef96a6b9c3abfa1728a16225d3ef997809e1911a1a972f9b74325550732",
+          "metadata_sha256": "c472543fa499d101cdf2a5b5b112a53cf0300a32ed3002b5d93145b3dfb515a4",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

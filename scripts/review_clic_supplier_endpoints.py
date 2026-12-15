@@ -15577,6 +15577,44 @@ def reviewed_clic_endpoints():
             "evidence": casing_water_evidence,
         },
     }
+    unpolluted_water_recipe = "unpolluted-wastewater-at-plant-inlet"
+    unpolluted_water_reason = (
+        "Both references handle one cubic metre of unpolluted wastewater. The source starts at the treatment "
+        "plant inlet and accounts for collection separately. Keep the native Swiss hydraulic treatment, grit "
+        "handling and plant infrastructure. Cancel only the separate sewer-grid exchange. The native class 3 "
+        "plant is smaller than the source reference and uses its own pumping and residual waste assumptions."
+    )
+    unpolluted_water_evidence = [
+        "Exact UVEK 2025 unpolluted class 3 treatment and its separately inventoried sewer grid",
+        "https://www.doka.ch/13_IV_WastewaterTreatment.pdf#page=50 (section 7.2, unpolluted hydraulic treatment)",
+    ]
+    reviews["bp-e8fbc821421ab259"] = {
+        "target": {"recipe_ref": unpolluted_water_recipe},
+        "factor": -1,
+        "clear_shared_loss": True,
+        "reason": unpolluted_water_reason,
+        "evidence": unpolluted_water_evidence,
+        "recipe": {
+            "name": "Treatment, unpolluted wastewater, at plant inlet",
+            "reference product": "wastewater, unpolluted",
+            "location": "CH",
+            "unit": "cubic meter",
+            "inputs": [
+                {
+                    **_native("Treatment, sewage, unpolluted, to wastewater treatment, class 3", "CH", "cubic meter"),
+                    "type": "technosphere",
+                    "amount": 1,
+                },
+                {
+                    **_native("Sewer grid, class 3", "CH", "kilometer"),
+                    "type": "technosphere",
+                    "amount": -2.1782e-7,
+                },
+            ],
+            "rationale": unpolluted_water_reason,
+            "evidence": unpolluted_water_evidence,
+        },
+    }
     reviews["bp-0258632fdcd150ed"] = {
         "target": {"recipe_ref": sulphide_recipe},
         "factor": 1,
