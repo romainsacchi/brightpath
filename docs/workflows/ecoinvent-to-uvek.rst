@@ -14772,6 +14772,21 @@ and the line does not quantify heat or electricity separately.
 Keep this as a comparison for product form and wash water.
 `Pacific Organics pre-feasibility report, cobalt carbonate reaction and material balance, printed pp. 44–45 <https://environmentclearance.nic.in/writereaddata/Online/TOR/12_Sep_2017_121716393XNVOK34HAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=44>`_.
 
+A separate industrial process disclosure gives two dry basic
+cobalt carbonate grades with 53.98% and 55% cobalt. On a contained
+cobalt basis, one kilogram of the CLIC reagent would correspond
+to about 0.90–0.92 kg of these powders. Contained cobalt alone
+does not establish how much acid the basic carbonate would consume
+or how much carbon dioxide it would release when making cobalt
+acetate. The examples' stated flow rates and batch times imply
+1.46–1.61 kg of sodium carbonate and 0.53–0.69 kg of ammonium
+bicarbonate per kilogram of anhydrous carbonate equivalent at
+complete cobalt recovery. These are gross charge scenarios. The
+disclosure gives no measured recovery, wet cake solids content
+or net dryer energy. It cannot replace the undoped anhydrous
+carbonate requested by CLIC record 3827.
+`Basic cobalt carbonate, CN111892094A, Examples 1 and 2 <https://patents.google.com/patent/CN111892094A/en>`__.
+
 A Chinese cobalt-chloride precipitation example reports 30 m³ of
 mother liquor and 12.5 tonnes of steam for three-effect evaporation
 and ammonium chloride recovery per tonne of contained cobalt.
