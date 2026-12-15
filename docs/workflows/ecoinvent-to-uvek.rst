@@ -26551,6 +26551,28 @@ use by 7.3% if wood replaces ore pellets. The nickel purchase stays open.
 `BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_,
 `Nickel Institute 2021 nickel sulphate summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_.
 
+At the recorded 7.793 g per kilogram of matte, a dry wood pellet would
+provide about 0.144–0.160 MJ of fuel energy before any conversion
+loss. An iron-ore pellet at a commercial 65.0–67.7% iron grade would
+instead bring about 5.1–5.3 g of iron. Keep that scenario separate
+from the recorded 184 g of iron scrap. The workbook's direct fossil
+carbon dioxide scales identically between the Canadian and worldwide
+cases. It cannot resolve the change in the pellet material.
+
+The Copper Cliff technical report documents silica flux and removal
+of iron through the converter slag. Glencore describes a separate
+process with nickel–copper concentrate and custom feeds. These
+operating descriptions identify material functions but provide no
+matched pellet purchase for the worldwide inventory. The inventory
+paper describes harmonising background links. It does not identify
+this pellet as a deliberate material substitution. The conversion
+keeps the worldwide exchange under review with its recorded mass.
+`Wood fuel guidelines, Annex 5 <https://energia.fi/wp-content/uploads/2023/08/Wood_fuel_guidelines_ENGL_final.pdf#page=49>`__,
+`Iron Ore Company of Canada, pellet grades <https://labradorironore.com/site/assets/files/3053/master_north_america_site_visit_sep_2024_ioc.pdf#page=3>`__,
+`Vale Ontario technical report, Copper Cliff matte production <https://www.sec.gov/Archives/edgar/data/917851/000129281423001493/vale20230403_6k.htm>`__,
+`Glencore Sudbury smelter <https://www.glencore.ca/en/sudburyino/who-we-are/at-a-glance>`__ and
+`Lai et al., background modelling, section 2.2.4 <https://doi.org/10.1016/j.resconrec.2025.108709>`__.
+
 The same three inventories reuse native European plant-gate sodium
 cyanide and liquid sulfuric acid for the positive reagent purchases.
 The ratio of these inputs matches the published regional balances
