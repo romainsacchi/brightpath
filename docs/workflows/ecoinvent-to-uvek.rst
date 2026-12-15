@@ -47107,6 +47107,28 @@ Neither plant report closes the Ningxia treatment or power balance.
 `Xiangzhong production-line change assessment, Table 6 and wastewater and boiler sections <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201410/daofile/10162c3165771d65b4a4284424384667beec5.pdf#page=7>`_,
 `Jay Overseas expansion annexure, section B.2 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Apr_2017_115033967BUZ6F15JAnnexure-ProposedTORFile.pdf#page=38>`_.
 
+US reporting gives an independent check on losses of the finished
+chemical. The 2023 release reports list about 4,938 kg to air from
+Albemarle South and 590 kg from Lanxess Central. Fugitive emissions
+account for about 62% and 1.5% of the respective totals. Both sites
+report zero direct water releases of 1-bromopropane for that year.
+The returns cover the reported chemical across each facility and give
+no measure of bromide salts routed to wastewater treatment.
+
+The separate US production survey identifies both sites as domestic
+manufacturers but withholds their quantities. It publishes a national
+range that includes imports. Lanxess's air permit identifies the wash
+tank as a source of 1-bromopropane emissions and limits production in
+lots per year. It does not give the mass per lot. These records cannot
+give matched releases per kilogram of product. They support including
+both stack and fugitive losses when a representative source is available.
+The UVEK catalog has a bromopropane flow for air and a separate bromide
+flow for water. The purchase in CLIC 3925 remains open pending release
+and treatment quantities on a consistent manufacturing basis.
+`US EPA, 2023 Arkansas Toxics Release Inventory <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2023_AR/csv>`__,
+`US EPA, 2024 Chemical Data Reporting, Manufacture–Import Information <https://www.epa.gov/chemical-data-reporting/access-cdr-data#2024>`__,
+`Arkansas DEQ, Lanxess Central air permit, conditions 18–20 <https://adeq.state.ar.us/downloads/WebDatabases/PermitsOnline/Air/1077-AOP-R9.pdf#page=39>`__.
+
 The Swiss and rest-of-world plant-inlet services for unpolluted
 wastewater use the native Swiss class 3 treatment with its sewer-grid
 exchange removed. The helper retains pumping, grit treatment
