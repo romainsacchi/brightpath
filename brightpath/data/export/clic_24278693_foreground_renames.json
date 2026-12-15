@@ -25349,6 +25349,35 @@
   ],
   "foreground_quantity_corrections": [
     {
+      "archived_identity": ["mining, concentration and production of cobalt sulfate", "cobalt sulfate", "CN", "kilogram"],
+      "archived_input": ["clic-28271e41d145", "rawclic-reviewed-0123"],
+      "archived_amount_sign": 1,
+      "archived_amount": 2.630194634402946,
+      "corrected_amount": 4.878048780487805,
+      "basis": "Zhang et al. Table S1 defines the functional-unit product at 20.50% cobalt. The RAWCLIC supplier retains the study's published inventory per kilogram of that product, including the hydrosulfide, wastewater and natural gas amounts in the TianGong reconstruction. The contained-cobalt wrapper instead uses the inverse cobalt fraction of anhydrous sulfate. Use 1 / 0.205 kg of the same foreground supplier per kilogram of contained cobalt. Keep the supplier and its exchanges intact.",
+      "links": [
+        {
+          "consumer_id": 4449,
+          "consumer_publication": 6650,
+          "exchange_index": 1,
+          "runtime_code_aliases": ["clic-27150b5492f6425ca6692f50c9219d1c"],
+          "archived_database": "clic-28271e41d145",
+          "supplier_identity": ["mining, concentration and production of cobalt sulfate", "cobalt sulfate", "CN", "kilogram"],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0125",
+            "identity": ["extraction of cobalt ore in xinjiang and production of cobalt sulfate in southeastern, copper, nickel, in china, per kilogram of contained cobalt", "cobalt, contained in cobalt sulfate", "CN", "kilogram"],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S1, functional-unit cobalt content)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (reference and matching inventory quantities)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang, base inventory and rows 68–88)",
+        "https://zenodo.org/records/24278693 (CLIC records 4447–4449)"
+      ]
+    },
+    {
       "archived_identity": ["Beryllium", "", "", "kilogram"],
       "archived_amount_sign": 1,
       "archived_amount": 3.123689727463313,

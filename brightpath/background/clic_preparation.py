@@ -61,6 +61,7 @@ def _index_reviews(
         "background_supplier_corrections",
         "inactive_background_supplier_reviews",
         "background_supplier_combinations",
+        "foreground_quantity_corrections",
     ),
 ):
     indexed = defaultdict(list)

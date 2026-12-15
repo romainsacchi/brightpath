@@ -1451,6 +1451,18 @@ def apply_reviewed_foreground_amounts(latest, proof, *, kind):
             if position in positions or "archived_amount" not in correction:
                 raise ValueError(error)
             positions.add(position)
+            if kind == "quantity" and "runtime_owner" in correction:
+                edits = reviewed_exchange_edits(migration_snapshot(row), source_context(row).technosphere, proof=proof)
+                replacement = edits[position][0] if position in edits else None
+                if (
+                    not isinstance(replacement, dict)
+                    or _identity(replacement) != _identity(exchanges[position])
+                    or replacement.get("input") != exchanges[position].get("input")
+                ):
+                    raise ValueError(error)
+                exchanges[position] = replacement
+                correction["corrected_amount"] = replacement["amount"]
+                continue
             exchange = dict(exchanges[position])
             archived_amount = correction["archived_amount"]
             if kind == "sign":

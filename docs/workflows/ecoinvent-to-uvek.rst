@@ -26772,17 +26772,19 @@ choosing the delivered supply or reusing the active-mass helper.
 `Kalatongke concentrator assessment, Table 3.1-7 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202512/80d2f1de3e1a425dabe160e10acdf6ce/files/%E5%85%AC%E7%A4%BA%E7%A8%BF---%E5%96%80%E6%8B%89%E9%80%9A%E5%85%8B%E9%93%9C%E9%95%8D%E7%9F%BF%E9%80%89%E7%9F%BF%E4%B8%89%E6%9C%9F%E6%8A%80%E6%94%B9%E5%B7%A5%E7%A8%8B%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`__ and
 `Cobalt sulfate refining patent CN116056774A, copper removal step <https://patents.google.com/patent/CN116056774A/zh>`__.
 
-The same workbook has a separate reference-basis question. Record
-4449 requests 2.630 kg of sulfate per kg of contained cobalt, which
-implies 38.0% cobalt and agrees with anhydrous cobalt sulfate. The
-original study's process diagram gives 20.5% cobalt in its sulfate
-output, corresponding to about 4.88 kg per kg of cobalt. The workbook
-routes both the ordinary and cobalt-content references through the
-same underlying inventory. That makes it important to confirm whether
-the inventory amounts were already normalized to dry sulfate before
-changing either reference amount.
+Record 4449 requests 2.630 kg of sulfate per kg of contained cobalt,
+which implies the 38.0% cobalt content of anhydrous sulfate. Zhang et
+al.'s Table S1 defines the product in its functional unit at 20.50%
+cobalt. The TianGong inventory and the RAWCLIC workbook agree on the
+underlying quantities per kilogram of this product for several inputs,
+including natural gas, sodium hydrosulfide and wastewater treatment.
+BrightPath corrects the contained-cobalt exchange to 4.878 kg of the
+same sulfate inventory per kg of contained cobalt. The separate
+one-kilogram sulfate reference and all of its inputs keep their
+published quantities. The underlying inventory still has open supplier
+questions.
 `RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang rows 68–88 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`__ and
-`Zhang et al., Figure 1, refined product grade <https://link.springer.com/article/10.1007/s11367-021-01925-x/figures/1>`__.
+`Zhang et al., Table S1, functional-unit product grade <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`__.
 
 The Jiangmen refinery design provides a separate check on
 recovered-gas supply. Its annual balance gives roughly 480 tonnes of

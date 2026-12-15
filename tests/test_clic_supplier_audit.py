@@ -1144,6 +1144,54 @@ def test_reviewed_biosphere_quantity_uses_the_exact_resource_exchange():
         audit.apply_reviewed_foreground_amounts(latest, quantity_review, kind="quantity")
 
 
+def test_contained_cobalt_quantity_correction_preserves_the_foreground_supplier():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item
+        for item in proof["foreground_quantity_corrections"]
+        if any(link["consumer_id"] == 4449 for link in item["links"])
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    archived = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+        "database": link["archived_database"],
+        "input": review["archived_input"],
+    }
+    snapshot = {**dict(zip(audit.FIELDS, owner["identity"], strict=True)), "code": owner["code"]}
+    snapshot["exchanges"] = [{**snapshot, "type": "production", "amount": 1}, archived]
+    runtime = {**snapshot, "exchanges": list(snapshot["exchanges"])}
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    assert len(prepare_clic_foregrounds([runtime], source)) == 1
+    assert prepare_clic_foregrounds([runtime], source) == ()
+    corrected = runtime["exchanges"][1]
+    assert corrected["amount"] == pytest.approx(1 / 0.205)
+    assert corrected["input"] == archived["input"]
+    assert snapshot["exchanges"][1]["amount"] == 2.630194634402946
+    latest = {
+        4449: {
+            "id": link["consumer_publication"],
+            "inventory_snapshot": snapshot,
+            "background_family": "ecoinvent",
+            "background_version": "3.10",
+            "background_system_model": "cutoff",
+            "biosphere_family": "ecoinvent",
+            "biosphere_version": "3.10",
+        }
+    }
+    evidence = {"foreground_quantity_corrections": [review]}
+    audited = audit.apply_reviewed_foreground_amounts(latest, evidence, kind="quantity")
+    assert audited[4449]["inventory_snapshot"] == runtime
+
+    snapshot["exchanges"][1] = {**archived, "input": ["clic-28271e41d145", "another-cobalt-supplier"]}
+    with pytest.raises(ValueError, match="Invalid foreground quantity correction"):
+        audit.apply_reviewed_foreground_amounts(latest, evidence, kind="quantity")
+
+
 def test_corn_ethanol_urea_correction_is_shared_with_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
