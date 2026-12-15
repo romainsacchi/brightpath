@@ -33755,6 +33755,21 @@ and a basis for allocating the shared releases.
 `Existing Sannuo site monitoring plan, Table 3-2 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436858457261807632138.pdf#page=28>`_,
 `Longhua 2024 annual report, environmental disclosures for Sannuo <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10928418&stockid=300263>`_.
 
+The Jiangxi Fengxing acceptance report identifies three workshops
+serving the upgraded 3,750-tonne-per-year P507 line. Their calculated
+electrical loads total 956.5 kW. At the reported shift schedule and
+design output, continuously drawing that load would use 1.84 kWh
+per kilogram of P507. Assigning the separate 160 kW water-evaporation
+workshop to P507 in full raises the scenario to 2.14 kWh per kilogram,
+before shared wastewater treatment and utilities. These calculations
+use design loads and capacity. Actual equipment duty cycles, output
+and energy use are missing. The buyer's award notice confirms the
+supplier sells P507 to a rare-earth refinery. It gives no basis for
+transferring the design electricity estimate or grade to the CLIC
+cobalt purchases.
+`Jiangxi Fengxing safety acceptance report, sections 1.3.2 and 2.7.3 and Table 2-8-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/202511/1e94dd6db8854674b7da3f41b7712975.pdf>`__,
+`Chinalco P507 procurement award <https://zb.chinalco.com.cn/zbxx/001001/001001006/20250908/e227812d-2f8d-457f-9972-2bd651920e32.html>`__.
+
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
 Its high-pressure gas uses the native Chinese supply, with the reviewed
