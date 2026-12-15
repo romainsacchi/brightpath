@@ -16639,6 +16639,18 @@ of the material and its origin, preserving the published mass.
 `Pangang plant report, Table 2.5-1 and section 2.7 <https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=15>`_,
 `Pangang converter-dust trials, Iron Steel Vanadium Titanium 31(3) <https://www.gtft.cn/article/2010/3>`_.
 
+A Pangang patent describes using refining ladle slag as a flux
+in the steel converter after vanadium recovery. It lists the
+recovered slag separately from lime, high-magnesium lime and an
+acidic composite slag. Its purpose is to replace fluorspar, which
+the CLIC workbook still lists separately. The patent's charge is
+also per tonne of vanadium-depleted hot metal, while the CLIC
+quantity is per kilogram of allocated vanadium slag. The patent
+identifies a route where the flux is a recovered material and a
+generic inorganic chemical would be a poor match. It leaves the
+identity of the archived additive unresolved.
+`Pangang patent CN102312037B, claim 1 and background <https://patents.google.com/patent/CN102312037B/zh>`__.
+
 The nickel anode plate inventory (4731) uses the native generic inorganic
 chemicals mix for the single combined chemicals input in Bai et al.,
 Table S6. The anode plate and two Gansu nickel inventories reuse the
