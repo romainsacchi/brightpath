@@ -32770,6 +32770,19 @@ Both utility exchanges remain open.
 `Qingdao coking project, design coke output <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106>`_,
 `NIST saturation table, 0.4 and 0.6 MPa absolute <https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2>`_.
 
+The Meishan coke-oven assessment gives a separate benchmark by
+workshop. Its coking step uses about 0.0282 standard cubic metres of
+ordinary and purified compressed air and 0.075 kg of steam per
+kilogram of dry coke at design output. Gas cleaning uses another
+0.263 kg of steam per kilogram. Thus most steam is outside the
+coking step in this example. Dry quenching supplies steam from
+recovered coke heat, and the wider plant also receives steam from the
+steelworks power plant. Meishan supports treating air compression,
+steam recovery and gas cleaning as separate services. Its volumes
+do not determine what the Shandong workshop bought or the basis of
+the 7.72 cubic metres shown in its inventory.
+`Meishan coke-oven assessment, Tables 3-11, 3-16 and 3-20 <https://documents1.worldbank.org/curated/en/401871468236996446/pdf/E17000v10Meishan0CDQ0EIA0for0Phase0I.pdf#page=42>`__.
+
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
 unburned coal per kilogram of molten iron. This reproduces
 Ma et al.'s 0.10 tonnes of coal per 0.76 tonnes of iron. The table
