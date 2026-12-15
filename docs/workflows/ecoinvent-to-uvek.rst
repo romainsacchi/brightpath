@@ -28173,11 +28173,21 @@ with the existing Swiss inert-material landfill at medium confidence.
 The proxy retains the reported mass and uses Swiss release assumptions.
 The actual composition and receiving facility are unspecified. The
 hazardous treatment stays open. In record 4347, the survey instead
-identifies the material as waste alumina from electrolysis.
-The landfill class cannot be established from the reported mass.
+identifies 1.976 kg of waste alumina from electrolysis sent to landfill
+per tonne of liquid aluminium. The row covers 27.7% of surveyed
+production. Dunkerque's permit lists an external class-1 landfill for
+that type of waste. Its 2020 register records 56.8 tonnes of separately
+coded contaminated alumina sent for physicochemical treatment and
+28.18 tonnes of alumina balls from casting sent to engineered landfill.
+Neither entry identifies what happened to the survey's electrolysis
+waste. The class-1 route is a candidate for a helper once the waste
+conditioning and leachate are supported. Keep the generic inert-waste
+link blocked and preserve the recorded mass.
 `International Aluminium Institute, 2019 LCI data v3, Russia and Other Euro E83/E96/E97 and Europe I90 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
-`Ural industrial landfill, entry 66-00117 in the 2018 register amendment <https://base.garant.ru/72010984/f7ee959fd36b5699076b35abf4f52c5c/>`_.
+`Ural industrial landfill, entry 66-00117 in the 2018 register amendment <https://base.garant.ru/72010984/f7ee959fd36b5699076b35abf4f52c5c/>`_,
+`Dunkerque permit, section 6.3, electrolysis waste alumina <https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51>`__,
+`Dunkerque 2020 waste register, pp. 53–54 <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`__.
 
 Six exchanges carry an inert-landfill label even though the survey
 records them as other by-products for external recycling. They are the

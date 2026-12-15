@@ -17372,9 +17372,11 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.001976090070185399,
-      "basis": "The original survey identifies this mass as waste alumina from electrolysis sent to landfill, not generic construction waste or Bayer-process residue. The survey gives no composition or leaching evidence for this stream. Verify the contamination and landfill class before approving a native treatment.",
+      "basis": "The original survey identifies 1.976 kg of electrolysis waste alumina sent to landfill per tonne of liquid aluminium, based on 27.7% production coverage for this row. Dunkerque's permit lists external class-1 landfill for its electrolysis waste alumina. The plant's 2020 register gives physicochemical treatment for separately coded contaminated alumina and engineered landfill for alumina balls from casting. That establishes different possible routes without identifying the composition, conditioning or leaching behaviour of the regional survey stream. Use the class-1 route as a candidate for a dedicated treatment inventory. Preserve the recorded mass and keep the generic inert-waste substitution blocked.",
       "evidence": [
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Europe (product), I90)",
+        "https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51 (electrolysis waste alumina and listed treatment)",
+        "https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL (2020 register, pp. 53–54, separate alumina streams)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 97)",
         "https://zenodo.org/records/24278693 (CLIC 4347, exchange 14)"
       ],
