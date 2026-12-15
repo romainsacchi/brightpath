@@ -35255,6 +35255,26 @@ production gives about 14 years of output held in stock at that rate.
 This is a stock-to-output ratio. It gives no residence time for the
 archived slag or historical shares of the various receiving routes.
 
+The later closure plan maps 9.7 hectares of slag stockpiles separately
+from the smelter, landfill and fume dams. Applying that full footprint
+to the 117,609 and 110,668 tonnes of slag reported in FY20 and FY21
+gives 0.82–0.88 square metre-years per tonne of slag. On the CLIC
+inventory's basis of 1.049 tonnes of slag per tonne of alloy, this
+is 0.87–0.92 square metre-years per tonne of alloy. Record 4687 has
+no direct land occupation exchange. The estimate charges one year
+of the later mapped footprint to each year's new output. It gives a
+site-based land occupation benchmark without assuming how long each
+batch remained in stock.
+
+The same area would receive about 67,000–69,000 cubic metres of rain
+at the reported FY20 and FY21 rainfall, or 0.60–0.65 litres per
+kilogram of alloy on those annual output bases. This is gross rain
+on the mapped footprint. Evaporation, runoff and seepage would need
+separate estimates before using it to calculate a release. The
+existing foreground water withdrawal stays separate.
+`Bell Bay closure plan, Figure 2 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20B.pdf#page=11>`__,
+`Bell Bay FY20 and FY21 environmental reports, Tables 3 and 8 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf>`__.
+
 For a handling-only comparison, the US EPA material-transfer equation
 gives 0.59–46 grams of PM10 per tonne of alloy at the archived slag
 mass, for one transfer. The two scenarios assume winds of 2.2 and
@@ -35378,11 +35398,12 @@ sulfur dioxide per kg of total tar products. This is a site-average
 check, not a pitch-only measurement. Local records confirm that the
 refinery also processes petroleum tar and sends chemically contaminated
 process water through onsite pretreatment before municipal treatment.
-Cooling water is handled separately. The existing raw coke-plant tar
-and a generic wastewater link would therefore not cover the binder
-boundary on their own. Keep the two paste exchanges blocked until the
-binder and calcining release inventories are reconciled with those
-process boundaries.
+Cooling water is handled separately. These measurements are a
+comparison for the binder stage. The approved paste helper models
+distillation and calcining explicitly at the two reviewed purchases.
+The current archive replay selects approved suppliers for all nine
+rest-of-world pitch uses checked here. The Bell Bay silicomanganese
+record still needs a supplier for its outgoing slag.
 `Danish Centre for Environment and Energy, tables 4.3.10 and 4.3.12 <https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Videnskabelige_rapporter_700-800/SR704.pdf#page=371>`_,
 `Nyborg municipal review, sections 5–7 <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf>`_.
 
