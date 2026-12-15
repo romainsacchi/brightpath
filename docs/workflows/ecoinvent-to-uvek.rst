@@ -46027,6 +46027,24 @@ treatment, so a helper for that exchange would need evidence on waste
 composition, conditioning and releases, without adding market freight.
 `Highveld 2011 annual report, steelworks waste tables, printed pp. 161–162 <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20And%20Vanadium%202011%20Integrated%20Annual%20Report%202012-04-16.pdf#page=166>`_.
 
+The power project assessment distinguishes wet scrubbing of the
+ironmaking furnace gas and the shaking-ladle reaction fumes from
+dry electrostatic collection of basic oxygen furnace reaction
+fumes. The 2007 inspection describes a separate shared bag filter
+for charging emissions at the ladle and basic oxygen furnaces.
+The conveyor contractor documents dry extraction from 36 baghouse
+outlets at Highveld in July 2007, with no receiving facility named.
+This identifies a dry collection route for the shared charging dust
+alongside the wet reaction-fume route. The archived exchanges do
+not distinguish these streams. For records 1407 and 5017, a
+shared treatment would need evidence that the two demands represent
+the same collected waste and destination. For record 1417, retain
+the specified landfill boundary and seek a composition and moisture
+basis for the waste delivered to landfill.
+`Highveld power project assessment, sections 2.1.1–2.1.2 <https://www.escience.co.za/project_pdf/DHRS/DHSR%20Draft%20Scoping%20Report%20for%20Public%20Comment.pdf#page=14>`_,
+`South African compliance report, charging-dust collection <https://www.gov.za/sites/default/files/gcis_document/201409/national-environmental-compliance.pdf#page=25>`_,
+`Techmatic, Highveld baghouse collection installation <https://miningequipmentcompany.com/wp-content/uploads/2020/07/TECHMATIC-ENGINEERING-Catalo.pdf#page=19>`_.
+
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
 release change report renames it to light soda ash without an amount
