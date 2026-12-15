@@ -30503,6 +30503,31 @@ mineral supply.
 `Jiangsu Jiaweilan assessment, Tables 2-3 and 2-4 <https://www.dafeng.gov.cn/module/download/downfile.jsp?classid=0&filename=53b6d79785874804b560b272e82d5221.pdf#page=17>`_,
 `Taihua concentrator acceptance report, sections 3.3–3.4 <https://sthjj.xlgl.gov.cn/sthjj/hjgl/hpsp/xmslqk/88902c0d3e5a41a6af3781256a291fa4/P020220711431712346221.pdf#page=17>`_.
 
+Guangdong Fuyuan reports a filter cake intended for sale as smelter
+flux. Its design puts 1.471 tonnes of elemental fluorine per year
+in 5.889 tonnes of cake from cleaning the alloy electrolysis off-gas.
+If all that fluorine were in calcium fluoride, the cake would contain
+at most about 51% calcium fluoride on the reported mass basis. The
+design gives no dry-matter assay. It describes a separate process from
+the Sichuan wet separation and gives a concrete example of a flux
+outlet at a different grade and physical form from UVEK acid-grade
+fluorspar. The Gongyi design instead dries and forms sludge into
+pellets intended to displace metallurgical fluorspar lump ore.
+The Sichuan record gives neither a sale specification nor a conditioning
+step that would establish either outlet for its coproduct.
+`Guangdong Fuyuan assessment, Figure 4.6-5 and section 4.8.4 <https://www.meizhou.gov.cn/attachment/0/154/154073/2483420.pdf#page=191>`_,
+`Gongyi fluoride-sludge processing proposal, product grades and end use <https://gy.jiceng.zhengzhou.gov.cn/attachment/%E5%B9%B4%E5%A4%84%E7%BD%AE12%E4%B8%87%E5%90%A8%E6%B0%9F%E5%8C%96%E9%92%99%E6%B1%A1%E6%B3%A5%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE.pdf?yFocKUv0qxzTApiYkEiEjYRXcFYpVw5UQe2mnWbzg3DUODv4ac_LfCR3gSIaJAPjSBG9nL9KSQWDi5TRQVq3WtPaTHQNpcMf=#page=23>`_.
+
+The original study expresses the calcium chloride input on an anhydrous
+basis. At 50 g per kilogram of oxides, it supplies enough calcium for
+at most 35.17 g of pure calcium fluoride if all of the purchased calcium
+chloride is used for this purpose and sufficient fluoride is present.
+If the archived 31.86 g is pure calcium fluoride, it would use about
+91% of that calcium. At 85–90% grade it would use about 77–82%.
+The reported purchase quantity is consistent with either case. It
+cannot establish the coproduct grade or the displaced product.
+`Lee and Wen, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_.
+
 Lee and Wen trace the 0.032 kg coproduct to the 2007 Sichuan industry
 report and place it among outputs to the technosphere. The published
 CLIC note specifies a substitution credit. TianGong transcribes the
