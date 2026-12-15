@@ -30462,6 +30462,29 @@ individual gas volumes or replace a coal gasification inventory.
 `Shuguang stock exchange disclosure, pp. 160–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=161>`_,
 `Process Atlas, concept design for the oxo-alcohol route, snapshot cea8fb8 <https://atlas.cheme-as-code.org/processes/2-ethylhexanol-1/>`_.
 
+China's published factors for low-pressure oxo alcohol production
+give 1.815 kg of wastewater per kilogram of combined butanol and
+octanol output. The chemical oxygen demand falls from 6.229 g to
+0.09075 g per kilogram after physical and biological treatment. At
+Guang'an's isooctanol dose, applying that mixed-product benchmark
+would give 1.70 kg of upstream wastewater and 0.085 g of residual
+chemical oxygen demand per kilogram of P507. These are scenario
+values for alcohol production. The P507 plant's own wastewater
+remains a separate treatment load.
+
+Nanjing Chengzhi Yongqing's oxo-alcohol line draws synthesis gas and
+hydrogen separately from a neighbouring plant. Its design makes
+200,000 tonnes of octanol alongside 50,000 tonnes of aldehydes and
+higher alcohols per year. It treats the process wastewater on site,
+reuses recovered water and sends the concentrate to the industrial
+park for further treatment. It also burns most process tail gas in
+an existing boiler. The public summary gives no product-level
+loads or metered gas inputs. A helper based on this route needs
+the net water and utility exchanges across both plants and an
+allocation of their joint inputs to the alcohol.
+`Chinese Ministry of Environmental Protection, Table B.5 <https://www.mee.gov.cn/gkml/hbb/bgg/201712/W020180108392887933177.pdf#page=154>`_,
+`Nanjing Chengzhi Yongqing environmental assessment summary <https://www.chengzhinj.com/news/89.html>`_.
+
 In the new Luoyang design, P507 accounts for about 57.5% of the
 raw wastewater sent to shared evaporation. Allocating the
 documented downstream treatment volume by that share gives
