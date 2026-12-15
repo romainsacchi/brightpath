@@ -29121,6 +29121,19 @@ open.
 `Umeå court judgment, M 2347-22, printed pp. 47–48 <https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=47>`_,
 `Boliden Deponi 16 consultation, sections 6.3 and 6.4.1 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=16>`_.
 
+On a constant dry-solids basis, the reported change from 85% water
+at placement to 70% after storage accounts for about 3.33 kg of water
+per kilogram of dry sludge. That is 0.50 kg per kilogram of wet
+sludge placed. Boliden describes water pooling on the sludge surface
+and evaporating. The change in moisture does not measure evaporation
+or leachate separately. The Stage B wells connect to the bottom
+drainage layer. If collected water needs treatment, it can go back
+to the smelter's water treatment plant. Earlier Stage A cells lacked
+leachate collection and discharged through the embankments. A helper
+for these six records should represent Stage B and avoid treating
+the entire moisture change as a release to the receiving water.
+`Boliden Deponi 16 consultation, sections 6.1.1 and 6.6 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=19>`_.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 and allocation worksheet SM-C row 6 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Rönnskär 2012 sustainability report, 2011 material balance <https://abcdocz.com/doc/2917474/h%C3%A5llbarhetsredovisning-r%C3%B6nnsk%C3%A4r-2012>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
