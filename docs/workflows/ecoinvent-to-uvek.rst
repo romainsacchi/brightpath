@@ -22434,6 +22434,25 @@ unresolved exchanges as well.
 `European Commission, Bayreuth pilot and supply stages <https://cordis.europa.eu/project/id/858389/reporting>`_,
 `BJS Ceramics, commercial fibre and composite route, conference abstract p. 136 <https://ceramics.org/wp-content/uploads/2025/01/Post.1.21.ICACC25_Abstracts-4.pdf#page=136>`_.
 
+The published chemical vapour infiltration case provides a further
+check on what a stock helper would need to cover. The manufacturing
+diagram combines infiltration, heat treatment, machining and
+finishing. Table 1 and section 3.2 report 36 kWh per kilogram for
+the complete manufacturing route, without isolating the energy
+used before machining. Applying that rate to the 80.7% ceramic
+share gives about 29 kWh per kilogram of combined GENESIS purchase
+as a sensitivity. Assigning that whole amount to purchased stock
+could overlap with the engine manufacturing already in the
+foreground. The paper uses ecoinvent and other background data and
+does not identify an independent, commercial fibre inventory.
+Nippon Carbon also reports a 25% reduction in its use of CFC
+substitutes during fibre production but gives neither a chemical
+identity nor an absolute quantity. This supports checking for a
+grade-specific auxiliary input. It cannot supply a recipe or an
+emission factor.
+`Karadimas et al., manufacturing boundary, Table 1 and section 3.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`__ and
+`Nippon Carbon environmental report, Nicalon production disclosure <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`__.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
