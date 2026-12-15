@@ -20344,9 +20344,13 @@ The paired lead-waste inventory (4429) matches the 12,833.73 tonnes
 of solid waste in Table S3. The same table accounts for 16,853.44
 tonnes of secondary zinc oxide returned to the kiln separately.
 The 2020 report lists lead slag and other products sold to Shuikoushan
-without a separate slag quantity. Landfill remains unverified for
-this exchange, and the combined sales entry cannot assign recovery
-to it either.
+without a separate slag quantity. In 2025, Shuikoushan used its zinc
+system to recover lead, silver and zinc from lead slag and silver dross.
+This confirms a recovery route at the receiving facility in 2025.
+The disclosures do not identify the composition, dry mass or treatment
+of the 12,833.73 tonnes reported in the study. The exact exchange
+remains open.
+`Zhuzhou 2025 ESG report, Shuikoushan recovery case <https://static.cninfo.com.cn/finalpage/2026-04-17/1225112171.PDF#page=37>`__.
 
 The EPR pressure-vessel and switchgear inventories name the native nickel
 stock in their published SimaPro exchange metadata. The linked UVEK inventory

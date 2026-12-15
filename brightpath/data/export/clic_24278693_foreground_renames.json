@@ -19560,7 +19560,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The archived mass matches the lead system's reported solid waste. Table S3 lists 12,833.73 tonnes of solid waste, separately from the lead-system product and 16,853.44 tonnes of secondary zinc oxide sent back to the kiln. Zhuzhou's 2020 report lists sales of lead slag and other products to Shuikoushan, but gives a combined sales value without the slag mass or the treatment route. The study gives no waste composition, moisture content or final destination. Confirm the material and receiving process before assigning lead smelter slag landfill on a dry mass basis.",
+      "basis": "The archived mass matches the lead system's reported solid waste. Table S3 lists 12,833.73 tonnes of solid waste separately from the lead-system product and 16,853.44 tonnes of secondary zinc oxide sent back to the kiln. Zhuzhou's 2020 report lists sales of lead slag and other products to Shuikoushan without a separate slag mass. Its 2025 report confirms that Shuikoushan used its zinc system to recover lead, silver and zinc from lead slag and silver dross that year. The study reports no waste composition, moisture content or final destination, and the later report does not identify the study's waste. Confirm the composition, dry mass and receiving process for the study stream before assigning a treatment.",
       "links": [
         {
           "consumer_id": 4429,
@@ -19587,7 +19587,8 @@
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, solid waste and product rows)",
         "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR2_Zn_CN_Yangtze_Hydro, row 142)",
-        "https://static.cninfo.com.cn/finalpage/2021-03-17/1209392813.PDF#page=175 (Zhuzhou 2020 annual report, related-party sales including lead slag to Shuikoushan)"
+        "https://static.cninfo.com.cn/finalpage/2021-03-17/1209392813.PDF#page=175 (Zhuzhou 2020 annual report, related-party sales including lead slag to Shuikoushan)",
+        "https://static.cninfo.com.cn/finalpage/2026-04-17/1225112171.PDF#page=37 (Zhuzhou 2025 ESG report, Shuikoushan recovery via the zinc system)"
       ]
     },
     {
