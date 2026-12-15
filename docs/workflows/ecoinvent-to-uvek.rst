@@ -34360,6 +34360,25 @@ fluoride fate at a plant making suitable metallurgical material.
 `Fujian industry department, fluoride expansion energy review <https://gxt.fujian.gov.cn/zwgk/zfxxgk/fdzdgknr/bszn/202205/t20220530_5922045.htm>`_,
 `Fujian project environmental assessment, section 2.3.9 and Figure 2.3-10 <https://oss.fjhb.org/202412/12/110730/4731/%E4%B8%AD%E6%AC%A3%E6%B0%9F%E6%9D%90%E7%94%B5%E5%AD%90%E7%BA%A7%E6%B0%A2%E6%B0%9F%E9%85%B8%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8902.pdf#page=18>`_.
 
+The Liaoning industry catalogue identifies a commercial route for
+high-purity optical grades. It names reactive magnesia at 98% MgO or
+higher, or magnesium metal, and hydrogen fluoride or ammonium fluoride.
+It reports washing, drying and calcination, with no separate material,
+energy or effluent balance for the oxide-and-acid variant.
+
+A separate magnesite patent reports nine high-purity batches without
+their dry output masses. The first batch starts with 1.10 kg of powder
+containing 90% MgO. Its 0.15 kg of active hydrogen fluoride can make at
+most 0.234 kg of magnesium fluoride, compared with 1.53 kg if all
+the magnesium in the powder entered the product. Even before losses
+to competing reactions, at most 15.3% of the starting magnesium can
+appear in that batch's product. The assay of 99.93% magnesium fluoride
+does not close the mass balance. It leaves the amount of magnesium in
+spent and recirculated liquors and the energy for finishing open. The
+trial cannot supply a yield or scale the treatment loads for CLIC 4370.
+`Liaoning industry catalogue, entries 64–65 <https://gxt.ln.gov.cn/gxt/tztg/05D346F273244AF6868166767FA2C21C/2026030415455075815.pdf#page=20>`_,
+`CN106348322B, Tables 1–3, trial charges and product assays <https://patentimages.storage.googleapis.com/8f/8b/d4/6e12edc3fa09ab/CN106348322B.pdf#page=4>`_.
+
 The RAWCLIC beryllium hydroxide and Tasmanian ferromanganese inventories
 use the same named diesel generating-set combustion service. The
 existing UVEK approval retains the purchased fuel megajoules and uses a
