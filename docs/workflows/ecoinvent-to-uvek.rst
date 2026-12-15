@@ -22213,6 +22213,22 @@ consistent production, drying and effluent inventory.
 `Longxin K30 dryer design, feed and product moisture <https://www.21food.cn/productshow/22388449.html>`_,
 `Martynenko and Vieira, spray-dryer energy, Table 1 <https://doi.org/10.1039/D3FB00080J>`_.
 
+The Anhui Huafu phase-one acceptance identifies separate outlets for the
+polymerisation ammonia scrubber and the three spray dryers. The dryers,
+screens and packing lines use cyclones and fabric filters. Collected
+powder is recovered or sold. The plant pretreats site wastewater before
+sending it to the industrial park's treatment plant. Its annual table
+reports 31,056 m³ of site effluent. Applied to that volume, the highest
+measured daily COD and ammonia-nitrogen concentrations, 103 and
+2.60 mg/L, give 3.20 t and 0.081 t. These reproduce the annual figures to
+rounding precision. The table therefore gives no independent annual
+mean concentrations. The wastewater boundary also includes monomer
+production and other site operations. The acceptance gives no separate
+PVP-line flow or dryer energy per kilogram, so these site totals cannot
+fill the missing quantities in the cathode supplier.
+`Lu'an environmental authority, approval 32/2023 <https://sthjj.luan.gov.cn/public/6608281/10505956.html>`_,
+`Anhui Huafu phase-one acceptance, sections 2–4 <https://www.qianlima.com/bid-636015728.html>`_.
+
 Three CLIC records (1207, 1250 and 1279) expose the same management-system
 market. The long-term lithium-sulfur and lithium-air packs explicitly
 name the ecoinvent market and carry no CLIC supplier key. With the

@@ -18111,7 +18111,7 @@
           "archived_comment": "Input to graphene sulfur composite manufacture. Includes product distribution transport through the supplier market."
         }
       ],
-      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng models polymerisation from a hydroxyethyl pyrrolidone intermediate. A distinct dehydration stage followed by purification supplies the monomer for that route. The BAT4EVER acetylene route can be converted, but its polymer step gives no process water or drying balance. The Balaji K30 design counts 2 kg of charged process water per kg of polymer and reports one combined effluent stream. Its monomer step starts from purchased 2-pyrrolidone. A separate K30 dryer design removes about 1.76 kg of water per kg of powder. Its estimated finishing energy exceeds the archived steam even before adding polymerisation. A replacement needs compatible precursor production, water, drying and treatment on the finished powder basis. Preserve the archived mass pending that inventory.",
+      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng models polymerisation from a hydroxyethyl pyrrolidone intermediate. A distinct dehydration stage followed by purification supplies the monomer for that route. The BAT4EVER acetylene route can be converted, but its polymer step gives no process water or drying balance. The Balaji K30 design counts 2 kg of charged process water per kg of polymer and reports one combined effluent stream. Its monomer step starts from purchased 2-pyrrolidone. A separate K30 dryer design removes about 1.76 kg of water per kg of powder. Its estimated finishing energy exceeds the archived steam even before adding polymerisation. Anhui Huafu's phase-one acceptance reports separate polymerisation ammonia scrubbing, filtered spray-dryer exhaust, dust collection and pretreated plant effluent sent to the industrial park. Dividing plant-wide effluent or contaminant loads by PVP capacity would also assign the monomer line and other plant operations to the polymer. A replacement needs compatible precursor production, water, drying and treatment on the finished powder basis. Preserve the archived mass pending that inventory.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
         "https://zenodo.org/records/8250228 (Battery Li-S row 30)",
@@ -18120,7 +18120,9 @@
         "https://environmentclearance.nic.in/writereaddata/Online/TOR/13_Sep_2016_172633860ZCAOZSNJBGPLADD.pdf#page=32 (Balaji material balances for monomer and PVP K30)",
         "https://www.21food.cn/productshow/22388449.html (K30 spray-dryer moisture specification)",
         "https://doi.org/10.1039/D3FB00080J (generic spray-dryer specific energy, Table 1)",
-        "https://patents.google.com/patent/US6982337B1/en (separate dehydration to vinylpyrrolidone monomer)"
+        "https://patents.google.com/patent/US6982337B1/en (separate dehydration to vinylpyrrolidone monomer)",
+        "https://sthjj.luan.gov.cn/public/6608281/10505956.html (Lu'an environmental authority, Anhui Huafu approval 32/2023)",
+        "https://www.qianlima.com/bid-636015728.html (Anhui Huafu phase-one acceptance, sections 2 through 4)"
       ]
     },
     {
