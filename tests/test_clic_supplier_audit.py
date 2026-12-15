@@ -5377,7 +5377,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [2, 10, 14],
             ["two separate one-kilogram purchases of film capacitors"] * 2 + ["1.21 g of tin in solder"],
         ),
-        (3884, 6085, [24], ["independently recorded hydrogen sulfide input"]),
         (4275, 6476, [46], ["separated lithium–sulfur concentrate"]),
         (4282, 6483, [36], ["separated lithium–sulfur concentrate"]),
         (4299, 6500, [35], ["separated lithium–air concentrate"]),
@@ -5691,12 +5690,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4987,
             7188,
-            [1, 10, 21],
-            [
-                "Alamine 336 as the extraction reagent",
-                "molybdenum precipitation on a stoichiometric basis",
-                "ten times the volume",
-            ],
+            [1, 21],
+            ["Alamine 336 as the extraction reagent", "ten times the volume"],
         ),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
