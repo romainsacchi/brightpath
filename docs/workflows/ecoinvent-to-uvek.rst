@@ -21290,6 +21290,28 @@ residue treatment and basis for allocating any shared burdens.
 `Titanium white waste-acid study, section 2.2.1 and Table 1 <https://www.mdpi.com/2075-4701/16/10/1122>`_,
 `Spent chlorinator melt study, scaled-up test and final oxide recovery <https://www.mdpi.com/1996-1944/19/17/3652>`_.
 
+The Zibo assessment documents a third route, recovering scandium
+from zirconium oxychloride process liquor. Its diagram distinguishes
+the circulating extractant from fresh makeup. For one tonne of
+packaged oxide it shows 242.33 tonnes of incoming liquor, 2.8 tonnes
+of sodium bicarbonate and 2 kg of makeup for each of the two
+extractants. The inputs table gives 1 tonne per year of each
+extractant, the same scale as the diagram's circulating charges.
+Use the separate makeup entries when testing a steady-state balance.
+Most of the acid goes on to polyaluminium chloride production.
+Treating the entire liquor as wastewater would omit that handoff.
+
+The product specification is at least 80% scandium oxide. Against
+the diagram's 0.69 tonnes of elemental scandium in the feed, the
+reported output implies roughly 76–94% recovery if the product
+contains 80–100% oxide. This is a balance check, not an assay.
+The document reports that the line stopped in July 2018. Power
+and steam are given for the whole site. Its historical extraction
+balance can help test a future helper, but a high-purity supply
+would still need a compatible finishing step and an allocation for
+the zirconium-process liquor and reused acid.
+`Zibo assessment, Table 2-3, product Table 2-7(b) and Figure 2.3-8 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_675943b30e2f3689cc4b44e1_30dd02f8c1c35e019e92423464064faf.pdf#page=32>`_.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
