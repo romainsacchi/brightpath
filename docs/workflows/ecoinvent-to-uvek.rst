@@ -26922,9 +26922,23 @@ and published moisture range cannot by themselves account for the
 difference. The archived row may have a unit or scope issue, so keep
 its amount open for confirmation.
 
+The Swedish government's waste inventory separates sulfide sludge
+returned to the smelter from the gypsum and calcium fluoride
+precipitate sent to Deponi 16. It reports about 4% fluorine in
+the lime sludge. Boliden's 2018 sample contains 7%. The
+earlier screen of nine metals does not cover this fluoride or
+the antimony and selenium highlighted by Boliden's historical
+leaching tests. Those tests concern earlier cells. They identify
+which releases to check for Stage B, without quantifying them.
+`Swedish government inquiry SOU 2008:19, Appendix 2, pp. 105–106 <https://www.riksdagen.se/sv/dokument-och-lagar/dokument/statens-offentliga-utredningar/att-slutforvara-langlivat-farligt-avfall-i_gwb319/html/>`_,
+`Boliden Deponi 16 consultation, Table 6-1 and section 7.2.1.1 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=26>`_.
+
 Using the exact allocation factor gives 967 as the annual source
 number behind the sludge row. The same calculation gives 499 for
 demolition waste, 1,484 for metal scrap and 674 for wood waste.
+Boliden reports about 500 tonnes of inert construction and demolition
+waste per year for the historic Stage A area. This is close to the
+workbook's 499 if read in tonnes, but covers an earlier period.
 Taken literally as kilograms, all 13 waste rows together imply
 only 4.17 tonnes for the year. The Swedish EPA register reports
 2,065 tonnes of non-hazardous waste and 230 tonnes of hazardous
