@@ -44202,8 +44202,9 @@ and leaching test affect the measured release. They do not establish
 the waste treatment, long-term release or receiving water compartment
 for the zinc-coating inventory. BrightPath does not transfer those
 test results into either landfill model.
-The published source has no residue or leachate assay, so this exact
-use remains blocked pending evidence for the treatment proxy.
+The published source has no residue or leachate assay. The
+subsequent approval below uses an explicitly modelled landfill
+scenario for this exact use.
 `Dynamic leaching study of stabilised furnace dust <https://www.sciencedirect.com/science/article/abs/pii/S0008884607001949>`_,
 `Furnace dust treatment and leaching tests <https://www.sciencedirect.com/science/article/pii/S030438940701357X>`_,
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
@@ -44430,6 +44431,27 @@ containment are modelling assumptions for the documented landfill
 service. The other furnace-dust uses remain open.
 `FOEN waste tools, unalloyed dust composition and landfill transfer worksheets <https://www.doka.ch/WasteTools2023.zip>`__,
 `German Environment Agency, European landfill transport scenario <https://www.umweltbundesamt.de/sites/default/files/medien/11740/publikationen/2023-06-07_texte_86_2023_klimkreis_teilbericht_eu_eng.pdf#page=86>`__.
+
+The archive replay confirms that record 2041 converts, while furnace
+dust still blocks records 1407, 1417 and 5017. The helper above
+calculates 4.11 g of chromium VI released per dry kilogram across
+its two water compartments. For the Highveld cast-iron stage, the
+operator's furnace balance gives about 1.67 g of total elemental
+chromium per kilogram of collected dust. Under that composition,
+the helper's release would exceed the entire chromium content by a
+factor of about 2.5. Published carbon-steel examples also show why
+the balance needs a dust-specific composition. The German review
+reports typical carbon-steel dust examples with 1–4 g of total
+chromium per kilogram, while the U.S. interlaboratory comparison
+reports 3.8–6.4 g per kilogram for one homogenized carbon-steel
+sample. These solid composition figures only test mass balance.
+They give no landfill release or chromium VI share. The screening
+result applies to the cast-iron dust model. The ladle and Mapochs
+records first need evidence identifying the dust stream and its
+destination before a common treatment can be considered.
+`Highveld open slag bath furnace, Table 2 <https://repository.up.ac.za/server/api/core/bitstreams/e880918f-9c37-4fd1-a489-4d1786a3b3cd/content#page=3>`__,
+`German Environment Agency, dry furnace-dust composition, Table 4.3-5 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2443.pdf#page=115>`__ and
+`U.S. Bureau of Mines, interlaboratory assays, Table 14 <https://stacks.cdc.gov/view/cdc/201756/cdc_201756_DS1.pdf>`__.
 
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
