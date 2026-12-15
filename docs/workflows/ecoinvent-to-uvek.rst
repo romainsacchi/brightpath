@@ -15624,13 +15624,18 @@ filtration for acidic vanadium production wastewater containing manganese
 and ammonium. The plant field study documents reuse in leaching and residue
 washing and measured 18.58 g/L of ammonium in one sample of recycled water.
 Its lime test gives reagent masses without a treated-volume basis for
-those tests. The site assessment also describes a shared wastewater system.
-A treatment model still needs the vanadium stream's chemical and energy
-use and the fate of its residues. Both BrightPath and the archive audit
-flag the exact exchange for this review.
+those tests. The site assessment reports that the vanadium plant
+pretreated 58 m³/h, against a design capacity of 120 m³/h, before routing
+the water to the shared industrial treatment system. The later emergency
+plan confirms the shared system and identifies a 2,000 m³ reuse-water
+tank at the vanadium plant. These figures describe the whole treatment
+line and storage capacity. A helper still needs chemical and electricity
+use per treated cubic metre and the fate of the treatment solids. Both
+BrightPath and the archive audit flag the exact exchange for this review.
 `Zhang et al., supporting Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
 `Wang, Xichang recycled water, Figure 1 and Tables 2–3 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015>`_,
-`Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_.
+`Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_,
+`Xichang emergency response plan, section 4.2.2 <https://www.pzhsteel.com.cn/oss/pgjt/2025-12-04/userfiles/%E6%94%80%E9%92%A2%E9%9B%86%E5%9B%A2%E8%A5%BF%E6%98%8C%E9%92%A2%E9%92%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%AA%81%E5%8F%91%E7%8E%AF%E5%A2%83%E4%BA%8B%E4%BB%B6%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%EF%BC%88%E5%85%A8%E5%86%8C%EF%BC%89_1764821608910.pdf#page=87>`_.
 
 The separate calcium-roasting waste-gas row also needs a foreground
 correction before mapping. Table S3 distinguishes process exhaust from
