@@ -29593,6 +29593,20 @@ for these six records should represent Stage B and avoid treating
 the entire moisture change as a release to the receiving water.
 `Boliden Deponi 16 consultation, sections 6.1.1 and 6.6 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=19>`_.
 
+For an infrastructure estimate, the court record gives an in-cell
+wet density of about 1.7 tonnes per cubic metre at 70% water. On
+that reported basis, the occupied volume is about 1.96 litres per
+kilogram of dry solids, or 0.29 litres per kilogram of wet sludge
+weighed before placement at 85% water. The two figures describe the
+same settled volume on different mass bases. Using the density of
+unsettled sludge to size the occupied cell would mix those stages.
+The new Stage C design also specifies a liner permeability limit
+and a minimum travel time to the receiving water. Those are design
+criteria for the new cells and give no observed Stage B release.
+The six CLIC links still need the original mass basis and releases
+for the historical disposal route.
+`Umeå court judgment, M 2347-22, sludge characteristics and new cell design, printed pp. 14–15 <https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=14>`__.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 and allocation worksheet SM-C row 6 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Rönnskär 2012 sustainability report, 2011 material balance <https://abcdocz.com/doc/2917474/h%C3%A5llbarhetsredovisning-r%C3%B6nnsk%C3%A4r-2012>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
