@@ -45583,6 +45583,21 @@ recovery and its receiving service are confirmed.
 `Xinshao plant assessment, section 2.3.4.3 and Table 2.3-11 <https://www.xinshao.gov.cn/attachment/cmsfile/xsxsthjj/bsfw/201907/ba4a8fcc967a444dafadd0eda64dd961.pdf#page=68>`_,
 `Rui'an plant assessment, section 3.4.5 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=3d7aa67d639d4f4d855abb736147c257.pdf#page=68>`_.
 
+A separate Chinese industry survey gives 80–100 kg of first skimmings
+and 50–80 kg of residue after metal recovery per tonne of recycled
+aluminium. Those figures describe successive stages. Adding them
+would count part of the same material twice. The reported CLIC amount
+is 210 kg per tonne of ingot. A Jiangsu recovery plant's design
+illustrates the difference in scope. It receives furnace skim and
+collected dust separately, recirculates slag after melting, and sends
+fine material and dust to a kiln. The outputs include about 78 kg of
+liquid aluminium and 736 kg of high-alumina material per tonne of
+combined incoming skim and dust. These are design yields for a mixed
+feed. They cannot identify the archived waste or justify a recovery
+credit. The existing municipal waste mapping remains out of scope.
+`Wen et al., hazardous residues from aluminium smelting, Table 2 <https://hjgcjsxb.org.cn/cn/article/pdf/preview/10.12153/j.issn.1674-991X.20210110.pdf#page=3>`_,
+`Jiangsu Hongshun assessment, Table and Figure 4.4.3-1 <https://www.jianhu.gov.cn/module/download/downfile.jsp?classid=0&filename=ea6a168e746649db80ee3d8dc4178d1e.pdf#page=169>`_.
+
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
 gas and petroleum coke at the refinery gate. The rest-of-world entries
