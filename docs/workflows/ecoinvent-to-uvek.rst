@@ -29740,6 +29740,19 @@ The six CLIC links still need the original mass basis and releases
 for the historical disposal route.
 `Umeå court judgment, M 2347-22, sludge characteristics and new cell design, printed pp. 14–15 <https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=14>`__.
 
+The Swedish Environmental Protection Agency's review of the
+remediation investigation identifies tailings and permeable fill
+under Deponi 16 as additional sources in the same drainage area.
+The agency also describes the iron-sand embankments as possible
+sources of dissolved metals and as paths to the sea. The report
+distinguishes the arsenic concentrations in D3a and D3b. It gives
+no share of the catchment loads attributable to newly placed lime
+sludge. Dividing the published D3b groundwater loads by the annual
+lime sludge quantity would assign unrelated historical releases
+to the six CLIC inventories. A shared helper still requires the
+historical cell's sludge-specific releases and the archived mass basis.
+`Swedish Environmental Protection Agency, U11 and U18 review, section 3.1.2.2 and Figure 2 <https://www.naturvardsverket.se/contentassets/c6e81fe520994da58e9833e40dcca4ba/2024-07-11-yttrande-om-provotidsredovisning-u11-u18-u20.pdf#page=10>`__.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 and allocation worksheet SM-C row 6 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Rönnskär 2012 sustainability report, 2011 material balance <https://abcdocz.com/doc/2917474/h%C3%A5llbarhetsredovisning-r%C3%B6nnsk%C3%A4r-2012>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
