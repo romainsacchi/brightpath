@@ -30726,8 +30726,8 @@ coal factor. The two rolling amounts already use that factor and
 stay unchanged. The native delivered Chinese steam-coal mix represents
 these four raw coal purchases, without claiming a particular
 sintering or injection grade. It uses its own mines, imports, transport
-and losses. The correction leaves coke, electricity and direct
-emissions unchanged. Coke production still needs its quantity and
+and losses. The correction applies only to the four raw coal purchases.
+Coke production still needs its quantity and
 blend reviewed separately. That row continues to block this inventory
 and the dependent advanced high-strength steel inventory.
 
@@ -30736,15 +30736,24 @@ standard-coal equivalent in the coke-production box divided by the
 natural-gas conversion factor and by 1,000. Using the table's coal
 factor instead gives 1.662 kg of coal per kilogram of steel. The
 same box lists 402 kg standard-coal equivalent of coke, corresponding
-to 0.414 kg of coke per kilogram of steel. If that coke is the output
-of the listed coal, the implied yield is about 25% by mass. Ma et al.'s
-separate Shandong inventory reports 75%. The comparison raises a
-question about the original coking quantity or its reference basis.
-Confirm the coal and coke balance behind Figure A2 before reusing the
-Shandong coking-coal supply for this row.
+to 0.414 kg of coke per kilogram of steel if that entry uses the same
+steel denominator. The figure gives coke as a positive number in both
+the coke-production and blast-furnace boxes. The workbook carries
+coal and electricity over from the coke-production box and has no
+separate coke, tar or coke-oven-gas exchange in this steel process.
+If the 0.414 kg were the output of the corrected coal charge, the yield
+would be about 25% by mass. Ma et al.'s Shandong inventory reports 75%,
+and a separate Chinese integrated-steel balance reports 337.3 kg of coke
+from 447.3 kg of coking coal, also about 75%. Using that yield with the
+figure's blast-furnace coke quantity alone would imply about 0.406 kg of
+coking coal per kilogram of steel. Using the coke-production figure as
+the output would imply about 0.549 kg. These are two checks on the
+reference basis. Approval still needs the roles and reference products
+of the two coke entries and the treatment of the by-products.
 `RAWCLIC steel workbook, PR2_SteelAHSS_CN, rows 29–46 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
+`He, Guan et al., integrated Chinese steelmaking mass balance <https://www.econstor.eu/bitstream/10419/187885/1/1-s2.0-S2352484717300033-main.pdf#page=5>`_,
 `CLIC steel production and refining <https://clic.psi.ch/datasets/steel-production-and-refining-2/>`_.
 
 CLIC record 4584 is a separate Shandong coke-production inventory.
