@@ -11769,6 +11769,33 @@
       ]
     },
     {
+      "archived_identity": ["market for integrated circuit, logic type", "integrated circuit, logic type", "GLO", "kilogram"],
+      "archived_amount_sign": 1,
+      "basis": "Original SHIFT6m display manufacturing exchange 26 lists one kilogram of logic chips per display, with no quantity source or component description. Original exchange 12 independently records 0.261 grams of the same logic chip product. The separate LP:Display foreground uses 0.260791 grams of its explicitly modelled display circuit. This supports the scale of the smaller exchange but does not prove that the two manufacturing rows are duplicates or that the one-kilogram row has a particular correction. The native LCD assembly used in conversion includes a panel-components service, whereas the finished UVEK desktop module adds a separate logic chip. Neither verifies the one-kilogram entry. Confirm the intended component and quantity before binding that row. Preserve the separate 0.261-gram purchase and its existing supplier approval.",
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 6,
+          "archived_amount": 1,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for integrated circuit, logic type | integrated circuit, logic type | GLO; target ecoinvent 3.12: market for integrated circuit, logic type | integrated circuit, logic type | GLO.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": ["display production", "display, counted component", "GLO", "unit"]
+          },
+          "runtime_code_aliases": ["clic-c3946796caff431b9dcafd82ff994c84"]
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original exchanges 12 and 26; LP:Display, exchange 9)",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchanges 6 and 9)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (LCD assembly and finished module)",
+        "Read-only comparison of the exact UVEK 2025 LCD assembly, panel components and finished LCD module."
+      ]
+    },
+    {
       "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",

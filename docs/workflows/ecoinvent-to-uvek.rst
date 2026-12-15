@@ -25552,6 +25552,20 @@ links, including three inputs to 8-hydroxyquinoline production.
 `FOEN ICT inventories, sections 8.5.12 and 8.5.14 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
 `US EPA historical desktop display inventory <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100M8XQ.TXT>`_.
 
+The original manufacturing file for CLIC 4051 has two purchases
+of logic chips, one of 1 kg and one of 0.261 g. The separate
+SHIFT6m display supply uses 0.260791 g of its modelled display
+circuit. That corroborates the smaller quantity's scale. The
+larger row has no quantity source. The exact UVEK assembly service
+includes panel components and does not purchase a separate logic
+chip. The finished UVEK desktop LCD module has its own logic chip
+alongside that service. This rules out using assembly alone as
+evidence that the one-kilogram purchase duplicates another exchange.
+BrightPath holds just that archived row for review. The existing
+native supplier approval still covers the 0.261 g purchase.
+`SHIFT6m original LP: Manufacturing of Display and LP:Display inventories <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`FOEN ICT inventories, LCD module and assembly boundaries <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
+
 The original 8-hydroxyquinoline inventory (4055) confirms three
 separate chemical inputs on a 0.8 kg output basis. UVEK has no
 exact supplier for any of the three. Do not substitute a generic
