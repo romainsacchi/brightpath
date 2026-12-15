@@ -20227,6 +20227,20 @@ exact CLIC purchases without a verified UVEK supplier model.
 `Privi Unit III plant assessment, EIA/EMP Text, section 2.5.1 and Table 7.14 <https://environmentclearance.nic.in/state/FB_ECGeneral_Report.aspx?pid=197411>`_,
 `Privi Pine Oil 50 specification <https://privi.com/fragrances/our-product/14-products/115-pine-oil-50>`_.
 
+The former Fangcheng plant reports 1,000 tonnes per year of
+accepted capacity across terpineol, pine oil and dipentene,
+including 200 tonnes of pine oil. Its raw-material table lists
+3,000 tonnes of turpentine for the terpineol line. Combining that
+table with the later capacity gives 3 kg of feed per kilogram of
+combined output, compared with about 1 kg in the Deqing and
+Huayi balances. The report does not pair the feed with actual
+output for a common period. Its 1.8 GWh of electricity also
+covers the separate aldehyde line. These figures cannot fill
+the finishing-stage energy gap. The report routes distillation
+tail gas to the boiler, so copying a vented organic release
+from another plant would also change the emissions boundary.
+`Fangcheng site investigation, sections 3.6.4.2 and 3.6.5 and Table 3.6-3 <https://www.grgtest.com/vancheerfile/Files/2020/6/2020060110107097.pdf#page=49>`__.
+
 An upstream industry comparison in Komo's filing reports 0.14–0.24 kg
 of turpentine per kilogram of rosin, depending on the pine species.
 That makes turpentine roughly 12–19% of the two products by mass.
