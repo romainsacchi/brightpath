@@ -35114,6 +35114,31 @@ coproduct treatment still need evidence on a common production basis.
 `Gowda et al., Montevive operations, Table 3 <https://www.tandfonline.com/doi/pdf/10.1080/08827508.2025.2529826#page=10>`__,
 `Chongqing environmental approval, Yuantai project, pp. 2–5 <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2>`__.
 
+Canada's former Point Edward plant confirms that direct conversion
+with soda ash can produce technical and chemical grades of strontium
+carbonate at industrial scale, alongside sodium sulfate. This is a
+separate route from both the ammonium-carbonate design and the archived
+black-ash process. The ideal reaction requires 0.718 kg of dry soda
+ash and produces 0.962 kg of sodium sulfate per kilogram of pure
+strontium carbonate. At the glass inventory's 58.753 g dose, those
+figures are 42.2 g of soda ash and up to 56.5 g of sodium sulfate.
+These amounts describe the reaction. Saleable sulfate would require
+recovery from the liquor, with its own utilities and allocation.
+
+Canadian laboratory tests using ore at 88.13% strontium sulfate
+recover 88.8–93.2% of the strontium in their rapid-stirring cases
+with hot purification. On that basis, roughly 1.51–1.59 kg of the
+tested ore supplies one kilogram of carbonate. The recovery figures
+include the later purification step. Point Edward gives commercial
+evidence for the route, while the laboratory work gives a material
+check. The two sources leave commercial steam, washing, sulfate
+recovery and the final residue balance open. The existing CLIC
+market still reaches the separate sodium sulfide credit, so no
+new foreground binding is approved for the glass purchase.
+`Natural Resources Canada, Point Edward commercial production and coproducts, printed p. 65 <https://ostr-backend-prod.azure.cloud.nrcan-rncan.gc.ca/server/api/core/bitstreams/6fc78620-270e-40f3-b09b-26fe18585347/content#page=69>`__,
+`Sutarno et al., direct conversion and recovery, Tables I and IV <https://publications.gc.ca/collections/collection_2019/rncan-nrcan/m38-1/M38-1-223-1970-eng.pdf#page=19>`__,
+`US EPA, soda ash process and separation <https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part8.pdf#page=49>`__.
+
 The Qinglong Ruisi project provides a separate benchmark for the
 carbon-reduction route. Its design gives 8.46 MJ of energy per
 kilogram of industrial strontium carbonate and 9.54 MJ for electronic
