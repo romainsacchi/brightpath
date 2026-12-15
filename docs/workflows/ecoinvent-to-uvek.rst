@@ -20738,6 +20738,19 @@ the United States and the rest of the world and includes delivery.
 UVEK 2025 provides zircon ore concentrate and zirconium oxide, not
 this metal. The old semiconductor gallium candidate is not a substitute.
 
+The CLIC version page still displays a UVEK screening result
+calculated on 23 November 2026. Recalculating the exact native
+semiconductor-grade gallium candidate at the archived demand of
+0.9884 kg reproduces the published sponge row's climate, freshwater
+ecotoxicity, ionising-radiation and water-use contributions to the
+displayed precision. For example, the public row attributes about
+193.916 kg CO₂-equivalent per kilogram of cladding alloy to the
+sponge purchase. This is the result for gallium. Current archive
+replay rejects that supplier. Use the published page as evidence of
+the legacy mapping only and exclude the screening scores from
+zirconium helper validation.
+`CLIC M5 cladding, screening calculation details and first technosphere input <https://clic.psi.ch/datasets/zirconium-cladding-alloy-production-epr-m5-type/versions/1.0.0/#dataset-contents>`__.
+
 The Australian and rest-of-world mineral separation activities can use
 the native Australian zircon sand as a medium-confidence plant-gate proxy.
 Both use kilograms of dry zircon sand, not kilograms of contained metal.
