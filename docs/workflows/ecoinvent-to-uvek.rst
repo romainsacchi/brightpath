@@ -37037,6 +37037,41 @@ block inventory, including a Japan scenario, before adding sea freight.
 `Comex Stat, annual import records by NCM <https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta>`__,
 `SEC Carbon, manufacturing process <https://sec-carbon.com/en/production/process/>`__.
 
+SEC Carbon's Kyoto expansion documents natural-gas baking. Its 2019
+filing also describes sharing lines between cathode blocks and graphite
+electrodes. Japan's 2019 registers give 340 kg of airborne
+methylnaphthalene for the Kyoto plant and 92,004 tonnes of energy-related
+CO₂ for the company. Neither register allocates emissions to cathode
+blocks. A Japanese supplier model needs the amounts of gas, electricity
+and materials attributable to finished blocks, plus the corresponding
+releases and residues. Neither the company's total emissions nor the
+Brazilian imports provide the production denominator for that model.
+`SEC Carbon, Kyoto expansion and furnace fuel <https://sec-carbon.com/content/uploads/20120828151432uWiNb9.pdf#page=3>`__,
+`SEC Carbon, 2019 securities report, production risks <https://sec-carbon.com/wp/wp-content/uploads/2025/03/20190627180055r1yzyj.pdf#page=8>`__,
+`Japan, 2019 pollutant register, facility P2026000-00006-00 <https://www.env.go.jp/chemi/prtr/kaiji/data/R01PRTRdata.zip>`__ and
+`Japan, 2019 greenhouse gas register, operator 580012953 <https://policies.env.go.jp/earth/ghg-santeikohyo/files/result/r01/result-a_R1_20231027.xlsx>`__.
+
+Nippon Electrode separately offers several grades, from amorphous
+carbon to fully graphitized blocks. Its patent examples use 0.17–0.20 kg
+of binder pitch per kg of dry aggregate in extruded test blocks. The
+aggregate differs between examples and includes calcined coke and
+synthetic graphite. Those masses apply to the mix before baking, so
+they cannot establish the inputs per finished kilogram or the mix of
+grades bought by Brazilian smelters.
+
+If the Japanese import share is modelled as fully graphitized, the
+European industry benchmark of 9–20 GJ per tonne gives an electricity
+scenario of 2.5–5.6 kWh per kg for graphitization alone. With UVEK's
+Japanese grid, that step contributes 1.42–3.16 kg CO₂-equivalent per kg
+of Japanese block, or 4.6–10.1 g per kg of liquid aluminium when weighted
+by the Brazilian import share and the CLIC dose. This scenario covers
+only graphitization electricity and gives no estimate for the other
+manufacturing stages, losses or freight. The South American purchase
+remains open.
+`Nippon Electrode, commercial cathode grades <https://group.nikkeikin.co.jp/ndk/products/carbon_alumi/index.html>`__,
+`Nippon Electrode, patent JP5554117B2, examples 8–11 <https://patents.google.com/patent/JP5554117B2/ja>`__ and
+`European non-ferrous metals industrial reference, section 10.2 <https://aida.ineris.fr/sites/default/files/documents-bref/JRC107041_NFM_bref2017.pdf#page=1020>`__.
+
 For the African electrolysis inventory (4360), a South African smelter
 study identifies SGL as a historical cathode-block supplier. It reports
 that the South African industry used both a nominally 30% graphitized
