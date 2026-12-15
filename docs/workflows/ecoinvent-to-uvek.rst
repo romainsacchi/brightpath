@@ -24992,6 +24992,30 @@ gives neither a quantity for the per-item microphone nor evidence that
 its passive electronics should be counted again. Leave that purchase
 open pending confirmation of what it adds to the explicit components.
 
+The four audio markets used by record 4052 each have a production
+exchange and no supplier inputs. In the author's archive, each
+market shares its reference flow UUID with exactly one separate
+manufacturing activity. In CLIC, the four markets are records 4199,
+4210, 4213 and 4214. The corresponding manufacturing records are
+4194, 4196, 4193 and 4195, respectively. Connecting the markets to
+those producers would introduce their production inventories and
+would require reviewing their quantities before counting them
+together with the kilogram of earpiece and speaker.
+
+The 3.12 cut-off provider supplies a Fairphone 1 earpiece and
+speaker together, including an allowance for unidentified passive
+material and an assembly effort. Seven inputs with the same
+product labels in CLIC's Fairphone microphone record (4194),
+including the assembly effort, agree with the provider's
+per-kilogram values to within 0.28%. This identifies overlapping
+inventory data and explains why the quantity problem extends
+beyond the one-kilogram line in record 4052. Removing that line
+while the four markets have no inputs would omit the earpiece and
+speaker production inventories. A correction needs component quantities and
+verified supply links for the markets.
+`SHIFT6m source archive, audio market and manufacturing reference flows <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`ecoinvent earpiece and speaker production, reference and boundary <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/24552/documentation>`_.
+
 The single-microphone transport inventory (4231) records 288
 tonne-kilometres for Suzhou via Shanghai to Hangzhou. Two other
 inventories in the deposit recover the same route distance. The
