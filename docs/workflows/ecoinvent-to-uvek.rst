@@ -29042,6 +29042,32 @@ that supply.
 `Chongqing Minfeng assessment, dryer outlet and waste balances <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=166>`_,
 `Chongqing Minfeng assessment, line-specific reagent use, Table 10.4-10 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=393>`_.
 
+The revised Minfeng water balance closes at about 7.15 m³ per day
+for the potassium line. At 2,000 tonnes per year and 300 operating
+days, it gives 0.59 L of fresh water, 0.32 L of recovered condensate,
+and 0.055 kg of water in dryer exhaust per kilogram of product. The
+0.65 L of wastewater sent for internal treatment is a separate
+stream. Condensing the reported evaporator vapour corresponds to
+roughly 0.73 MJ per kilogram of product using water's latent heat
+at 100 °C. This is a heat-transfer estimate at the condenser.
+The evaporation pressure, heat recovery and other heating duties
+determine how much steam the plant needs to buy. The rated cooling
+loop circulates 250 m³ per hour. That rate cannot be counted as water
+withdrawal or consumption.
+
+The steam balance covers the whole works, including coal-boiler steam,
+process heat recovery and imports from two nearby plants. A later
+assessment says the potassium line can share equipment with chromium
+chloride, chromium sulfate and sodium chromite production, with
+potassium dichromate output ranging from zero to 2,000 tonnes per year.
+The annual waste figures used above are therefore design quantities
+at the stated product rate. Site-wide or later shared-line utility
+figures need a matched operating period and product mix before they
+can be used to calculate the finishing inventory.
+`Minfeng revised assessment, water balance in Figure 2.2-1 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=84>`_,
+`Minfeng revised assessment, cooling and steam supply <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=125>`_,
+`Minfeng heat-recovery assessment, shared equipment and capacity <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202403/P020250428329940834673.pdf#page=72>`_.
+
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
 landfills put less chromium VI into surface water and more into long-term
