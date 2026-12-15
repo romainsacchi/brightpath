@@ -18726,6 +18726,27 @@ net solvent makeup, final dry yield and plant energy unresolved.
 `Sulfone monomer preparation, examples 1–5 <https://patents.google.com/patent/US20220267261A1/en>`_,
 `Sulfone monomer purification, example 2 <https://patents.google.com/patent/EP4021890A1/en>`_.
 
+A continuous monomer wastewater test used 0.08 kg of steam per
+kilogram of water for solvent stripping. The chlorobenzene concentration
+fell from 802 to 19 mg/L, a 97.6% reduction in concentration. The stripper
+receives an already hot stream and takes additional heat during the
+test. Its steam ratio can inform the stripping stage. Chlorobenzene
+recovered in the condensate is available for reuse, while the liquid
+still needs treatment. The reported outlet is upstream of final
+treatment and cannot be entered as a river emission.
+
+Carbon Minds lists separate cradle-to-gate models for the monomer
+and the finished resin. The public monomer description identifies the
+reagents and utilities without quantities. The published polysulfone
+study identifies the NexantECA report as a separate source of monomer
+coefficients. The public report summary does not include those tables.
+A helper for CLIC 1375 and 3711 still needs an independently supported
+monomer balance and final treatment data on the same production basis.
+`BASF monomer wastewater treatment, Example 4 and claim 17 <https://patents.google.com/patent/WO2021094538A1/en#examples>`_,
+`Carbon Minds, public monomer process description <https://www.climatiq.io/data/emission-factor/9a31af5e-5edf-8578-8840-70b4c03e7ee9>`_,
+`Carbon Minds, public polysulfone process description <https://www.climatiq.io/data/emission-factor/a0245178-724a-862b-a9b2-674cd77efb9b>`_,
+`NexantECA, report summary <https://www.nexanteca.com/reports/amorphous-high-temperature-engineering-thermoplastics-2021-program>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
