@@ -48617,6 +48617,20 @@ their amounts and signs pending confirmation of the reaction inventory.
 `Perovskite workbook, rows 297–300 and 310–313 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
 `Roffeis et al., Figure 4 <https://doi.org/10.1039/d2se00096b>`_.
 
+The unrounded workbook quantities give the same molar ratios in both
+groups. For each mole of tert-butylamine credited, the workbook records
+about 3.26 moles of phosphane, 13.96 moles of ammonia and 1.35 moles of
+hydrogen released. This identifies a repeated set of coefficients.
+It does not establish a recovery yield. Roffeis et al. use synthesis
+and deposition of Spiro-OMeTAD as a proxy for the hole-transport material.
+Their Table 2 also lists phosphine diluted to 1% in hydrogen for both the
+reference silicon module and the tandem module. That module-level gas
+entry cannot identify the two workbook reaction groups or validate
+the amine credit. Keep the two exchanges open until the underlying
+reaction table or recovered stream is identified.
+`Perovskite workbook, unrounded quantities in rows 297–300 and 310–313 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Roffeis et al., section 2.2.1 and Table 2 <https://doi.org/10.1039/d2se00096b>`_.
+
 The 0.245 mg trifluoroacetic acid purchase in record 342 still needs a
 delivered acid supplier. The Salindres production and monitoring reports
 identify a French route starting with tetrachloroethylene, followed by
