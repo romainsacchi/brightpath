@@ -37469,6 +37469,21 @@ foreground already includes the preparation operations.
 `European patent EP 3824121 B1, paragraphs 6 and 7 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-05-21/patents/EP3824121NWB1/document.pdf#page=2>`_,
 `NALCO carbon plant study, section 1 <https://icsoba.org/assets/files/publications/2021/Shorts/CB08S%20-%20Studies%20on%20Influence%20of%20Recycled%20Anode%20Butts%20on%20Properties%20of%20Prebaked%20Anodes%20used%20in%20Aluminium%20Electrolysis.pdf#page=1>`_.
 
+The Jinan Wanrui expansion identifies a dry recovered stream from
+conveying calcined coke and filling the coke silo. Its flow diagram
+sends the collected powder to reuse and shows separate treatment
+for the calciner flue gas. The design estimates 77.49 tonnes per
+year of dust before filtration and 0.78 tonnes emitted after
+filtration. The difference is 76.71 tonnes per year captured, or
+3.07 kg per tonne of added calcined-coke capacity. This is a
+design comparison for one collection point, not the total dust
+returned to green pressing. It supplies a second example, alongside
+East Hope, where a measured or estimated dry dust stream is much
+smaller than the CLIC demand and has a separate collection boundary.
+The evidence for record 4373 still needs to identify whether
+the archived input combines this type of dust with other returns.
+`Jinan Wanrui assessment, Figure 2 and printed pp. 32 and 38–39 <https://jnepb.jinan.gov.cn/cms_files/complat3/1599/attach/20262/9aacca7d2f4940b2a540ea6034e8aa63.pdf#page=54>`_.
+
 The eight regional anode-paste inventories buy coal-tar binder pitch
 at the rates in the aluminium survey. They share the same helper with
 the Chinese green-pressing purchase. The helper covers the production
