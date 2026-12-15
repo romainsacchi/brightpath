@@ -30509,6 +30509,33 @@ quantities refer to the main solutions.
 `Fab 15B water permit, T01 reagent and sludge sections <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000076335&file=A000076335.pdf&type=Link&type2=Rule&type3=CareerSewer#page=296>`_,
 `TSMC, September 2021 start of cryolite recovery at Fab 15B <https://esg.tsmc.com/zh-Hant/articles/18>`_.
 
+The same 2021 returns give a fabrication-chemical benchmark per incoming
+wafer. The reported input masses are 34.27 kg of concentrated sulfuric
+acid, 14.74 kg of hydrogen peroxide, 4.47 kg of isopropanol and 1.68 kg
+of hydrofluoric acid. They also show 12.85 kg of thinner, 1.85 kg of
+developer and 0.22 kg of photoresist. The two half-year figures broadly
+agree. The returns do not give a usable formulation for the mixtures,
+and the hydrogen peroxide strength must be checked before using the
+UVEK 50% solution. The facility reports 529 m³ of nitrogen per incoming
+wafer. The underlying supply and recovery arrangements are unclear, so
+treating that entire volume as a separate purchase could double count
+nitrogen generated with electricity already included at the fab.
+
+The Taiwan emissions registry guide reproduces the fab's 2021 figures
+of 319,327 tonnes of Scope 1 and 1,670,452 tonnes of Scope 2 CO₂e for
+facility B23B6125. These correspond to 194 and 1,017 kg CO₂e per
+incoming wafer. If all Scope 2 came from grid electricity at Taiwan's
+2021 factor of 0.509 kg CO₂e/kWh, that would imply roughly 2,000 kWh per
+incoming wafer. This is a check on the scale of the power needed. The
+registry provides neither metered electricity for this calculation nor
+a breakdown of Scope 1 into individual releases. The reported site
+averages also combine fabrication routes and count incoming wafers.
+The two A100 rows in CLIC record 4242 use the same 75-mask, 7 nm EUV
+fabricated-wafer module. Both remain open until a representative balance
+can link the reported inputs and releases to finished wafer area.
+`Taiwan Climate Change Administration registry guide, p. 10 <https://ghgregistry.moenv.gov.tw/upload/Tools/%E7%92%B0%E5%A2%83%E9%83%A8%E6%B0%A3%E5%80%99%E8%AE%8A%E9%81%B7%E7%BD%B2_%E4%BA%8B%E6%A5%AD%E6%BA%AB%E5%AE%A4%E6%B0%A3%E9%AB%94%E6%8E%92%E6%94%BE%E9%87%8F%E8%B3%87%E8%A8%8A%E5%B9%B3%E5%8F%B0%E4%BB%8B%E7%B4%B9.pdf#page=10>`_,
+`Taiwan Energy Administration, 2021 electricity carbon emission factor <https://www.moeaea.gov.tw/ecw/english/content/Content.aspx?menu_id=20721>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
