@@ -14222,13 +14222,15 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The calcium-roasting study lists 18 kg of final-stage wastewater per kilogram of vanadium pentoxide. The workbook records 0.018 cubic metres on a nominal water-density basis. The Xichang assessment identifies lime neutralisation and fibre-bundle filtration for the vanadium stream. Wang's field study shows treated water reused in leaching and residue washing and reports 18.58 g/L ammonium in a recirculating sample. The site assessment reports 58 cubic metres per hour of vanadium wastewater pretreatment against 120 cubic metres per hour of design capacity, with routing to the shared industrial system. The emergency plan corroborates shared treatment and identifies a 2,000 cubic metre vanadium reuse-water tank. These figures cannot supply the chemical and energy use per treated cubic metre or the fate of treatment solids. The sample describes internal water and is not a direct release or a municipal treatment load.",
+      "basis": "The calcium-roasting study lists 18 kg of final-stage wastewater per kilogram of vanadium pentoxide. The workbook records 0.018 cubic metres on a nominal water-density basis. The Xichang assessment identifies lime neutralisation and fibre-bundle filtration for the vanadium stream. Wang's field study shows treated water reused in leaching and residue washing and reports 18.58 g/L ammonium in a recirculating sample. The site assessment reports 58 cubic metres per hour of vanadium wastewater pretreatment against 120 cubic metres per hour of design capacity, with routing to the shared industrial system. The emergency plan corroborates shared treatment and identifies a 2,000 cubic metre vanadium reuse-water tank. The industrial site sealed its final liquid outlet after years of reuse. Its combined treatment table does not break out the vanadium stream. The older lime trial and newer calcium-only trial have materially different manganese concentrations. The separate annual filter-cake mass cannot be attributed to the precise pretreatment flow or converted to dry solids. Preserve the volume while confirming lime, electricity and treatment solids on the same operating basis.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 22)",
         "https://zenodo.org/records/24278693 (CLIC record 5003, publication 7204)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Tables S3 and S8)",
-        "https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015 (Figure 1 and Table 2, internal reuse and field sample)",
-        "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82 (Table 2.7.2-1, treatment train, flow and design capacity)",
+        "https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015 (Figure 1 and Tables 2–3, internal reuse, field sample and lime trial)",
+        "https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2025.04.001 (Table 4, comparative calcium-only and calcium–magnesium wastewater)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82 (Tables 2.7.2-1 and 2.7.2-2, treatment train and shared water quality)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=91 (Table 2.7.4-1 annual filter cake and section 7.2.5 sealed outlet)",
         "https://www.pzhsteel.com.cn/oss/pgjt/2025-12-04/userfiles/%E6%94%80%E9%92%A2%E9%9B%86%E5%9B%A2%E8%A5%BF%E6%98%8C%E9%92%A2%E9%92%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%AA%81%E5%8F%91%E7%8E%AF%E5%A2%83%E4%BA%8B%E4%BB%B6%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%EF%BC%88%E5%85%A8%E5%86%8C%EF%BC%89_1764821608910.pdf#page=87 (section 4.2.2, shared treatment and reuse-water tank)"
       ],
       "links": [
@@ -14263,11 +14265,11 @@
         "megajoule"
       ],
       "archived_amount_sign": -1,
-      "basis": "The calcium-roasting study lists waste gas separately from fuel and assesses particles in this exhaust. Its particulate score is consistent with the numerical exhaust quantity of 20.5 multiplied by the concentration difference of 75 mg/m3, following Eq. S3. This calculation does not establish the reference gas conditions or whether the quantity is in mass or volume units. The workbook instead records 1,019.3145 MJ without a documented heating value. Pangang's annual report describes dry filtration across the Xichang plant, with several oxide and alloy outlets. It does not give flow or removal data for the archived exhaust. Keep the exhaust separate from gas fuel and establish the gas flow and control service before mapping.",
+      "basis": "The calcium-roasting study lists waste gas separately from fuel and assesses particles in this exhaust. Its particulate score is consistent with the numerical exhaust quantity of 20.5 multiplied by the concentration difference of 75 mg/m3, following Eq. S3. This calculation does not establish the reference gas conditions or whether the quantity is in mass or volume units. The workbook instead records 1,019.3145 MJ without a documented heating value. Pangang's annual report describes dry filtration across the Xichang plant, with several oxide and alloy outlets. The recorded 21.39 cubic metres of final-stage natural gas per kilogram would give about 182 cubic metres of dry flue gas if burned as methane with stoichiometric air on the same conditions basis. The number 20.5 appears in both stages of the separate sodium-roasting case too. The workbook therefore does not establish the total combustion-gas volume, reference state or abatement demand. Keep this exhaust separate from gas fuel.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 23)",
         "https://zenodo.org/records/24278693 (CLIC record 5003, publication 7204)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Tables S3 and S8 and Eq. S3)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Tables S2, S3, S7 and S8 and Eq. S3)",
         "https://www.pgvt.cn/oss/pgvt/2025-06-11/userfiles/2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A_1749623193843.pdf#page=51 (Xichang vanadium plant, aggregate outlets and treatment)"
       ],
       "links": [

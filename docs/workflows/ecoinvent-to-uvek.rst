@@ -15754,6 +15754,32 @@ BrightPath and the archive audit flag the exact exchange for this review.
 `Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_,
 `Xichang emergency response plan, section 4.2.2 <https://www.pzhsteel.com.cn/oss/pgjt/2025-12-04/userfiles/%E6%94%80%E9%92%A2%E9%9B%86%E5%9B%A2%E8%A5%BF%E6%98%8C%E9%92%A2%E9%92%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%AA%81%E5%8F%91%E7%8E%AF%E5%A2%83%E4%BA%8B%E4%BB%B6%E5%BA%94%E6%80%A5%E9%A2%84%E6%A1%88%EF%BC%88%E5%85%A8%E5%86%8C%EF%BC%89_1764821608910.pdf#page=87>`_.
 
+The Xichang assessment states that the industrial site's final
+effluent outlet was sealed after years of water reuse. This rules out
+using a municipal supplier that discharges the treated water to a
+river as a model of the site's documented operation. The shared plant's
+water-quality table lists steelmaking and cooling streams and reports
+the combined outlet. It does not break out the vanadium pretreatment
+stream. The newer Pangang trial reports 2.22 g/L of dissolved manganese
+in wastewater from its calcium-only comparison, below the older
+Xichang study's 3 g/L reuse threshold. The older lime trial started
+at 9.15 g/L and reduced it to 2.98 g/L. If that removal all forms
+manganese hydroxide, it requires the equivalent of about 6.3 g/L of
+pure quicklime for the manganese alone and generates about 10 g/L
+of dry precipitate. The trial does not establish that full-scale
+water has the same initial concentration or treatment burden.
+
+The assessment lists 72.9 tonnes per year of discarded vanadium
+filter cake. Assigning all of it to the reported 58 m³/h pretreatment
+flow across the stated vanadium operating hours gives about
+0.15 kg of cake per cubic metre. The solid-waste table does not
+establish that those figures describe the same process boundary,
+or give the cake's moisture. Treating the two estimates as
+interchangeable would hide the unresolved lime and residue balance.
+`Xichang environmental assessment, section 2.7.2.2 and Table 2.7.4-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=85>`_,
+`Wang, lime trial, Table 3 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015>`_,
+`Pangang calcium and calcium–magnesium roasting comparison, Table 4 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2025.04.001>`_.
+
 The separate calcium-roasting waste-gas row also needs a foreground
 correction before mapping. Table S3 distinguishes process exhaust from
 the gas fuel, and Table S8 reports particulate concentration in that
@@ -15780,6 +15806,21 @@ and scrubber inputs if used, and the destinations of collected residues.
 `RAWCLIC vanadium workbook, PR1_V2O5_CN_CaRoasting, rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Pangang calcium-roasting patent, kiln trials <https://patents.google.com/patent/CN105154663A/zh>`_,
 `Pangang filing, Panzhihua oxide upgrade emissions controls <https://static.cninfo.com.cn/finalpage/2023-04-01/1216304062.PDF#page=107>`_.
+
+A fuel balance gives a separate check on the exhaust quantity.
+The workbook records 21.39 m³ of natural gas for the final stage
+per kilogram of oxide. Treating that fuel as methane burned with
+only the air needed for complete combustion would produce about
+182 m³ of dry flue gas on the same temperature and pressure
+basis. The study's number of 20.5 therefore cannot support a
+total dry combustion exhaust volume on that assumed basis.
+The study repeats 20.5 in both stages of the separate sodium
+roasting case, and uses it in that case's pollution index too.
+These observations leave a separate process vent and a different
+quantity basis as possibilities. Neither establishes a fuel-energy
+value or a treatment demand per kilogram.
+`Zhang et al., Tables S2, S3, S7 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`RAWCLIC vanadium workbook, calcium-roasting rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
 The allocated Pangang crude-steel inventory (5010) uses the same
 German bentonite quarry already approved for the generic iron-ore
