@@ -13060,7 +13060,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.00875,
-      "basis": "The TianGong baseline reports 8.75 kg of butylamine aerofloat per tonne of cobalt sulfate, matching the archived mass. Aerofloat is a flotation collector formulation. The archived tert-butylamine market supplies a standalone amine. Confirm the collector composition and match its full product boundary. The shared name element butylamine is not evidence that the pure amine is the purchased reagent.",
+      "basis": "The TianGong baseline reports 8.75 kg of butylamine aerofloat per tonne of cobalt sulfate, matching the archived mass. Its product-flow formula describes standalone n-butylamine and the archived supplier instead names standalone tert-butylamine. The Chinese standard specifies ammonium di-n-butyl dithiophosphate dry collector with 91% or 95% minimum flotation-active content. The Ji'an design balances a related isobutyl route that also produces ammonium sulfide solution. The supplier still needs a representative grade and n-butyl production basis, utilities, the upstream phosphorus pentasulfide supply, and treatment and allocation for the coproduct and waste streams.",
       "links": [
         {
           "consumer_id": 4447,
@@ -13083,7 +13083,11 @@
       "evidence": [
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 31)",
         "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 22)",
-        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)"
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)",
+        "https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=b7c22102-4bb8-4a75-8671-392bdd6df9d9&version=00.01.005 (conflicting flow name and formula)",
+        "https://img.antpedia.com/standard/files/pdfs_ora/CN-YS/c85/YS_T%20278-2011_3750.pdf#page=3 (YS/T 278-2011 collector grades)",
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41 (Ji'an Tianzhuo section 2.6.1.2.2, plant design and material balance)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=49 (Zhejiang Xinhuan Tables 3.3-1 and 3.3-4, upstream operating data)"
       ]
     },
     {

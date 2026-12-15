@@ -1697,8 +1697,34 @@ matches TianGong's carboxymethyl cellulose powder dose. The conversion
 reuses the European UVEK powder at the plant gate and keeps the mass.
 The exact commercial grade and delivery route are unknown. The separate
 0.00875 kg row corresponds to a flotation collector labelled butylamine
-aerofloat. It stays open pending a supplier for the collector. TianGong
-reports 1.32 square metres transformed to discontinuously built urban
+aerofloat. TianGong's product-flow formula describes n-butylamine, while
+the archived BrightPath source link names tert-butylamine. Both are
+standalone amines. The Chinese YS/T 278-2011 standard identifies the
+commercial collector as ammonium di-n-butyl dithiophosphate powder or
+granules. It specifies minimum active contents of 91% and 95%, including
+other flotation-active compounds counted by the assay.
+
+The Ji'an Tianzhuo design reports a closely related collector and
+balances 1.708 kg of inputs per kilogram of product against the
+collector, about 0.707 kg of ammonium sulfide solution and 0.0007 kg of
+waste gas. It explicitly lists isobutanol, which gives a different
+isomer from the n-butyl product in the standard. This design can inform
+the coproduct boundary and scale of material demand. The Zhejiang
+Xinhuan assessment provides operating data for phosphorus pentasulfide,
+a key input with no native UVEK supplier. Per kilogram of product,
+Table 3.3-1 reports 0.2902 kg of yellow phosphorus and 0.7098 kg of
+sulfur. Scaling Table 3.3-4's annual releases to the reported 2019
+output gives indicative values of 66 mg of sulfur dioxide, 28 mg of
+dust and 8 mg of hydrogen sulfide per kilogram. The published totals
+are a screening basis. A helper still needs a representative n-butyl
+collector inventory, power and cooling, and a justified treatment and
+allocation for the coproduct and residual emissions.
+`TianGong aerofloat product-flow metadata <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=b7c22102-4bb8-4a75-8671-392bdd6df9d9&version=00.01.005>`_,
+`Chinese collector standard YS/T 278-2011, Tables 1 and 2 <https://img.antpedia.com/standard/files/pdfs_ora/CN-YS/c85/YS_T%20278-2011_3750.pdf#page=3>`_,
+`Ji'an Tianzhuo assessment, section 2.6.1.2.2 and Table 2.6.1.2-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41>`_,
+`Zhejiang Xinhuan assessment, Tables 3.3-1 and 3.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=49>`_.
+
+TianGong reports 1.32 square metres transformed to discontinuously built urban
 land per tonne of cobalt sulfate. BrightPath restores that direct land
 exchange as 0.00132 square metres per kilogram in place of the recorded
 building purchase. The TianGong reconstruction gives a separate land
