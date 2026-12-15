@@ -20317,7 +20317,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The CLIC exchange note explicitly identifies a substitution credit for a calcium fluoride coproduct. Lee and Wen list it as a technosphere output and trace it to the 2007 Sichuan industry report. TianGong transcribes the same quantity as an elementary fluorspar output from the same study, so it supplies no independent grade or avoided-product evidence. The 2009 Chinese ministry account describes partial fluoride recovery and an aqueous fluoride stream at Mianning Fangxing but gives no commercial grade for this earlier route. The later Fangxing patent describes selling filtered cake and reports 85.44–86.33% calcium fluoride, below the native UVEK fluorspar grade of 97%. Its examples do not close the fluoride balance on the stated sodium fluoride feed alone. Confirm the grade, mass basis and displaced supplier for the historical coproduct. The separately purchased calcium chloride remains distinct.",
+      "basis": "The CLIC exchange note explicitly identifies a substitution credit for a calcium fluoride coproduct. Lee and Wen list it as a technosphere output and trace it to the 2007 Sichuan industry report. TianGong transcribes the same quantity as an elementary fluorspar output from the same study, so it supplies no independent grade or avoided-product evidence. The 2009 Chinese ministry account describes partial fluoride recovery and an aqueous fluoride stream at Mianning Fangxing but gives no commercial grade for this earlier route. Fangxing's later patents distinguish fluoride recovered from waste electrolysis salts from fluoride removed from bastnaesite leach liquor into a separate solid waste. Neither documents what the coproduct in the 2007 inventory displaced. The patent on selling filtered cake reports 85.44–86.33% calcium fluoride, below native UVEK's 97% grade, and its examples do not close on the stated sodium fluoride feed alone. The Leshan trial's one-hour case requires about 48 g of calcium chloride at its initial dose to reach the archived coproduct mass, and about 11 g more if the same volume goes through the reported polishing step. The archive separately buys 50 g. The trial illustrates the need to distinguish the two treatment stages. It supplies no basis for changing the historical dose or credit. Confirm the grade, mass basis and displaced supplier for the historical coproduct.",
       "links": [
         {
           "consumer_id": 4781,
@@ -20344,7 +20344,9 @@
         "https://clic.psi.ch/datasets/separated-rare-earth-oxide-mix-100-production/versions/1.0.0/ (exchange note confirms substitution credit)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=zh&uuid=f364cf22-95b6-4285-8885-7fc444874442&version=00.01.005 (derived Lee and Wen inventory, fluorspar transcribed as elementary output)",
         "https://www.mee.gov.cn/gkml/hbb/bgth/200910/W020221216830325503960.pdf#page=26 (Chinese ministry account of partial fluoride recovery at Fangxing and remaining fluoride in wastewater)",
-        "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, different process and grades)",
+        "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, Tables 1 and 2, initial and polishing doses)",
+        "https://patents.google.com/patent/CN111636002A/zh (Fangxing bastnaesite leach liquor, fluoride-bearing iron-thorium residue)",
+        "https://patents.google.com/patent/CN113652560B/zh (Fangxing waste electrolysis salt process, calcium fluoride recovery)",
         "https://patents.google.com/patent/CN119430081A/zh (Mianning Fangxing proposal and two examples of filtered cake)"
       ],
       "archived_amount": -0.0318634233055786

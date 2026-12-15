@@ -30141,9 +30141,23 @@ The two grades from the same site show why the coproduct name cannot
 establish the grade or the displaced market. The credit remains open
 pending evidence that the recovered
 product displaces the UVEK grade or a verified lower-grade supply.
+
+At the Leshan trial's one-hour grade and recovery rate, producing
+the recorded 31.86 g of coproduct would use about 3.54 litres of
+the trial wastewater and 48 g of calcium chloride at its initial
+dose. Applying the separate polishing dose to that same volume
+would need about 11 g more. The CLIC inventory separately buys
+50 g of calcium chloride. The comparison shows that agreement on
+the first dose alone cannot establish a combined treatment or a
+grade match. Fangxing's later patents also distinguish calcium
+fluoride made from waste electrolysis salts from a fluoride-bearing
+residue removed from bastnaesite leach liquor. Neither specifies
+the buyer, grade or use of the coproduct in the 2007 source.
 `Lee and Wen, Sichuan inventory, Table 2 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
 `Mianning bastnaesite recovery trial, CN112522528A, examples <https://patents.google.com/patent/CN112522528A/zh>`_,
 `Guo et al., Leshan fluoride-recovery study <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`_,
+`Fangxing, fluoride removal from bastnaesite leach liquor <https://patents.google.com/patent/CN111636002A/zh>`_,
+`Fangxing, calcium fluoride recovery from waste electrolysis salts <https://patents.google.com/patent/CN113652560B/zh>`_,
 `USGS, fluorspar grades and end uses <https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-fluorspar.pdf#page=2>`_.
 
 A practical lower-grade comparison is metallurgical flux. A separate
@@ -30282,6 +30296,19 @@ some condensate, and sends the remainder to further treatment. Its
 published electricity demand is for the full site. Allocating that
 electricity by main-product mass would assign about 0.99 kWh/kg to
 P507, but the permit does not give a line-level allocation.
+
+The Changqingqiao industrial plan provides an independent joint
+production benchmark. Its 240,000-tonne denominator counts
+2-ethylhexanol and n-butanol, and the plan adds 27,500 tonnes
+of isobutanol as a coproduct. Dividing the annual inputs by the
+mass of all three products gives about 0.645 kg propylene, 0.443 kg
+synthesis gas, 0.0366 kg hydrogen, 0.115 kWh electricity and 2.51 kg
+steam per kilogram of mixed output. The wastewater table also
+distinguishes 1.9 tonnes per hour of water sent for treatment
+from circulating cooling water. The plan gives design values
+for the combined line. It does not assign them to 2-ethylhexanol
+or give a composition for the syngas.
+`Changqingqiao industrial plan, Tables 6-11-1 to 6-11-4 <https://www.ningxian.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2022/08/30/202208301559405282.pdf#page=124>`_.
 
 A partial UVEK screen using the reported propylene range's midpoint,
 selected plant-gate materials and the two steam operating bases
