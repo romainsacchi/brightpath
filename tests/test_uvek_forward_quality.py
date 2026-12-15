@@ -22578,6 +22578,20 @@ def test_clic_delivered_polycarbonate_uses_public_european_freight():
     assert [edge["amount"] for edge in (road, rail, barge)] == pytest.approx([0.13, 0.24, 0.27])
 
 
+def test_european_potassium_sulfate_preserves_product_mass_and_converts_nutrient_basis():
+    source = {**rule("bp-20adb4cc25e4b25a")["source"], "type": "technosphere", "amount": 2}
+    result = execute_background_migration(
+        foreground(source), TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (helper["name"], 2)
+    production, supplier = helper["exchanges"]
+    assert (production["amount"], production["unit"]) == (1, "kilogram")
+    assert supplier["name"] == "Potassium sulphate, as K2O, at regional storehouse"
+    assert supplier["amount"] == pytest.approx(0.5405517)
+
+
 @pytest.mark.parametrize(
     "rule_id,provider,provider_region,freight",
     [

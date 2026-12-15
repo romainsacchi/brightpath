@@ -43723,6 +43723,18 @@ content with a separate review of delivery. Retained Swiss field services docume
 in airborne chromium speciation and waste heat alongside the shared operating
 inventory.
 
+The European potassium sulfate market uses the native potassium sulfate
+inventory at regional storage. Both models use potassium chloride and
+sulfuric acid and include delivery. The helper preserves one kilogram
+of pure potassium sulfate equivalent by requesting 0.54055 kg of
+potassium oxide equivalent from UVEK. This is the ratio of the K₂O and
+K₂SO₄ molar masses. UVEK reports its commercial grade as 50% K₂O, so
+it models about 1.08 kg of that material for the same active content.
+Its freight, energy and coproduct handling differ. The approval is
+medium confidence and covers the generic European supplier.
+`NIST, potassium sulfate formula and molar mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=B6000543>`_,
+`K+S, commercial potassium sulfate grade <https://www.ks-france.com/fr-fr/.pdf/product-data-shift/ft-kalisop-fin.pdf#page=1>`_.
+
 The chemical review retains specific European plant-gate resin and monomer
 links, three extruded polystyrene grades and a primary metallurgical alumina
 link. It documents differences in surveys, feedstock logistics, and process

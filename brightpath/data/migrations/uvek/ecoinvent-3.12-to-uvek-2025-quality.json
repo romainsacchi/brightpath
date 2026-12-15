@@ -102770,14 +102770,55 @@
       }
     },
     "bp-20adb4cc25e4b25a": {
-      "disposition": "reject",
-      "family": "formulated fertiliser versus nutrient mass",
-      "fingerprint": "ec47d524f5366cf34529690b22294f521b8e515de54eeabf36c87be9d86427bd",
-      "reason": "The ecoinvent reference is one kilogram of the named fertiliser product. The UVEK reference is one kilogram of its stated nutrient basis. The archived link does not convert the product mass to nutrient content, and the average blends also change formulation.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Potassium sulphate, as K2O, at regional storehouse",
+            "Potassium sulphate, as K2O, at regional storehouse",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8",
+          "metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "delivered European potassium sulfate",
+      "fingerprint": "30ae06e40e2c867005073b321e83b13f809610db25531c21f76908837a6619c0",
+      "reason": "Both references supply potassium sulfate from potassium chloride and sulfuric acid and include regional delivery. Preserve a kilogram of pure potassium sulfate equivalent by purchasing 0.54055 kilograms of K2O-equivalent in the native model. The factor is the ratio of the K2O and K2SO4 molar masses. UVEK represents 50% K2O commercial fertiliser at regional storage. It uses its own production, freight and coproduct assumptions. This review covers the generic European product and does not establish reagent purity.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for potassium sulfate","potassium sulfate","RER","kilogram"],"inventory_sha256": "6c12646cd85a7cddb5a7bc1d03adaa56dc05583174aa656fce118ab0377488b0","metadata_sha256": "a5303f2e2e4728555d2f8d7f9b3efcb50149f56d12b8aa56939d180c6e132200","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["Potassium sulphate, as K2O, at regional storehouse","Potassium sulphate, as K2O, at regional storehouse","RER","kilogram"],"inventory_sha256": "5858968cec9ef1cff78ae74fae3a223ce415ad7f4ef7ddf33734984a78c62bc8","metadata_sha256": "7a022c6f293f2263cb7473492523db68e48584046842c19996a6a2e7ca922f91","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for potassium sulfate",
+            "potassium sulfate",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "6c12646cd85a7cddb5a7bc1d03adaa56dc05583174aa656fce118ab0377488b0",
+          "metadata_sha256": "a5303f2e2e4728555d2f8d7f9b3efcb50149f56d12b8aa56939d180c6e132200",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

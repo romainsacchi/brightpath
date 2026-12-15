@@ -10596,6 +10596,42 @@ def reviewed_clic_endpoints():
             },
         }
 
+    potassium_sulfate = "Potassium sulphate, as K2O, at regional storehouse"
+    potassium_oxide_equivalent = 94.196 / 174.259
+    potassium_sulfate_evidence = [
+        "Exact ecoinvent 3.12 cut-off and UVEK 2025 potassium sulfate inventories and reference product documentation",
+        "https://webbook.nist.gov/cgi/cbook.cgi?ID=B6000543 (potassium sulfate formula mass)",
+        "https://www.ks-france.com/fr-fr/.pdf/product-data-shift/ft-kalisop-fin.pdf (standard 50% K2O product grade)",
+    ]
+    potassium_sulfate_reason = (
+        "Both references supply potassium sulfate from potassium chloride and sulfuric acid and include regional "
+        "delivery. Preserve a kilogram of pure potassium sulfate equivalent by purchasing 0.54055 kilograms of "
+        "K2O-equivalent in the native model. The factor is the ratio of the K2O and K2SO4 molar masses. UVEK "
+        "represents 50% K2O commercial fertiliser at regional storage. It uses its own production, freight and "
+        "coproduct assumptions. This review covers the generic European product and does not establish reagent purity."
+    )
+    reviews["bp-20adb4cc25e4b25a"] = {
+        "target": {"recipe_ref": "delivered-european-potassium-sulfate"},
+        "factor": 1,
+        "reason": potassium_sulfate_reason,
+        "evidence": potassium_sulfate_evidence,
+        "recipe": {
+            "name": "Potassium sulfate, as pure product equivalent, at regional storehouse",
+            "reference product": "potassium sulfate",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native(potassium_sulfate, "RER", "kilogram"),
+                    "type": "technosphere",
+                    "amount": potassium_oxide_equivalent,
+                },
+            ],
+            "rationale": potassium_sulfate_reason,
+            "evidence": potassium_sulfate_evidence,
+        },
+    }
+
     inert_treatment = "Disposal, inert waste, 5% water, to construction waste landfill"
     for rule_id, treatment, source, scope in (
         (
