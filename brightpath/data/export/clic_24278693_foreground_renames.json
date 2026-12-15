@@ -18555,7 +18555,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang Figure 1 labels the same positive input to roasting as collected dust and reports a separate solid-waste output. The archive links the input to a negative-reference electrolysis filter-dust landfill market, not to a supply of recovered material. Do not reverse the sign or use landfill treatment. The figure does not identify the dust collection point or composition. Carbon-rich anode material and fluoride-bearing electrolysis dust are distinct, so a substitute needs evidence for the actual recovered feed and its preparation. Chinese anode-production examples distinguish returned anode butts from collected dust. Similar mass alone does not identify the recovered feed.",
+      "basis": "Yang Figure 1 labels the same positive input to roasting as collected dust and reports a separate solid-waste output. The archive links the input to a negative-reference electrolysis filter-dust landfill market, not to a supply of recovered material. Do not reverse the sign or use landfill treatment. The figure does not identify the dust collection point or composition. Carbon-rich anode material and fluoride-bearing electrolysis dust are distinct, so a substitute needs evidence for the actual recovered feed and its preparation. The East Hope design separates collected dust and returned anode butts, reporting about 32 and 226 kg respectively per tonne entering assembly. The latter is close to Yang's green-pressing input quantity, but refers to a different collection stream and output stage. Yang cites Zhang Ping's 2008 study for the detailed anode balance. The collection point and any feed preparation still need confirmation from the underlying balance.",
       "links": [
         {
           "consumer_id": 4373,
@@ -18581,7 +18581,9 @@
         "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html (sections 2.2.2 and 2.3, anode manufacture and gas cleaning)",
         "https://zenodo.org/records/24278693 (CLIC publication 6574)",
         "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Figure 1, dust input and separate solid-waste output)",
-        "https://patents.google.com/patent/CN102758220A/zh (claim 1, separate collected dust in a green-anode formulation)"
+        "https://patents.google.com/patent/CN102758220A/zh (claim 1, separate collected dust in a green-anode formulation)",
+        "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201710/8b68bd31cd6c438b9a7889471ddcdcd8/files/%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A780%E4%B8%87%E5%90%A8%E9%A2%84%E7%84%99%E9%98%B3%E6%9E%81%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=90 (East Hope Xinjiang anode plant assessment, Figure 3-3, collected dust and separately returned butt fractions)",
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=9 (Yang et al., reference 24, Zhang Ping carbon-enterprise study)"
       ]
     },
     {

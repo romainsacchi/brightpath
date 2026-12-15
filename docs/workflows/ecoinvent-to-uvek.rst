@@ -34566,6 +34566,19 @@ green-pressing inventory. The positive purchase remains open.
 `Chenfeng environmental assessment, Table 3.2-4 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202408/b99986fc5f0a49fda50799ae8e81d5c6/files/%E6%96%B0%E7%96%86%E8%BE%B0%E4%B8%B0%E7%82%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%BB%BF%E8%89%B2%E8%8A%82%E8%83%BD%E4%B8%80%E4%BD%93%E5%8C%96%E8%AF%95%E9%AA%8C%E9%A1%B9%E7%9B%AE.pdf#page=134>`_,
 `Chinese anode formulation patent, claim 1 <https://patents.google.com/patent/CN102758220A/zh>`_.
 
+The East Hope Xinjiang assessment separates 27,291 tonnes per year
+of collected dust from 192,132 tonnes of coarse and fine returned
+anode butts. Relative to the planned 849,890 tonnes per year entering
+anode assembly, these are about 32 and 226 kg per tonne, respectively.
+The butts are close in scale to Yang's 230 kg per tonne. They are a
+different stream from baghouse dust, and their comparison also uses
+a different output stage. Yang attributes the detailed anode balance
+to Zhang Ping's 2008 study of a carbon enterprise. The source balance
+is needed to determine the collection point and whether the recorded
+input includes crushing, separation or other preparation.
+`East Hope Xinjiang pre-baked anode assessment, Figure 3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201710/8b68bd31cd6c438b9a7889471ddcdcd8/files/%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A780%E4%B8%87%E5%90%A8%E9%A2%84%E7%84%99%E9%98%B3%E6%9E%81%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=90>`__,
+`Yang et al., reference 24, underlying carbon-enterprise study <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=9>`__.
+
 The eight regional anode-paste inventories buy coal-tar binder pitch
 at the rates in the aluminium survey. They share the same helper with
 the Chinese green-pressing purchase. The helper covers the production
