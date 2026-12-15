@@ -3164,6 +3164,77 @@
     },
     {
       "archived_identity": [
+        "market for scandium oxide",
+        "scandium oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 8.9349e-09,
+      "archived_amount_sign": 1,
+      "corrected_amount": 4.467411700252735e-09,
+      "basis": "The two author files calculate an oxide proxy from the scandium measured by Tantawi and Hua. The mean of the two quantified Table E7 concentrations at the stated 1.711 g camera mass gives 2.913 micrograms of elemental scandium. The original 8.9349 micrograms of oxide is reproduced by dividing the oxide formula mass by one scandium atom. Use both scandium atoms in Sc2O3, giving 4.4674 micrograms of oxide, and keep the original supplier identity. This preserves the authors’ use of the quantified measurements. The other six measurements do not establish a different mean or identify the actual compound.",
+      "links": [
+        {
+          "runtime_code_aliases": [
+            "clic-2d47d330d71e4da6bcd77a8b99320687"
+          ],
+          "consumer_id": 4063,
+          "consumer_publication": 6264,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for scandium oxide | scandium oxide | GLO; target ecoinvent 3.12: market for scandium oxide | scandium oxide | GLO.",
+          "supplier_identity": [
+            "market for scandium oxide",
+            "scandium oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "b24c167bc06b5bfc9771fb46cb7f5a25",
+            "identity": [
+              "rear camera supply",
+              "rear camera",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        },
+        {
+          "runtime_code_aliases": [
+            "clic-6434e0963638490b9ba3cf7835498b7c"
+          ],
+          "consumer_id": 4064,
+          "consumer_publication": 6265,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for scandium oxide | scandium oxide | GLO; target ecoinvent 3.12: market for scandium oxide | scandium oxide | GLO.",
+          "supplier_identity": [
+            "market for scandium oxide",
+            "scandium oxide",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "15c206d2a74b50aab46b130bc6f499a1",
+            "identity": [
+              "rear camera, for front camera supply",
+              "rear camera, for front camera",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx (Tantawi and Hua, Table E7, two quantified Sc concentrations)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (SHIFT6m author files, 1.711 g camera mass and exchange 50)",
+        "https://zenodo.org/records/24278693 (CLIC records 4063 and 4064, publications 6264 and 6265)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for cobalt oxide",
         "cobalt oxide",
         "GLO",

@@ -21485,8 +21485,9 @@ reproduces that amount, and Sc₂O₃ has two scandium atoms. Four
 measurements were detected without quantification and two were
 below detection. The calculation reproduces the authors' apparent
 use of the quantified results and leaves the true average across
-all eight samples uncertain. The supplier and amount remain open
-in the conversion.
+all eight samples uncertain. BrightPath corrects the oxide mass for
+the two exact exchanges during conversion preparation. It keeps the
+oxide identity and the supplier review remains open.
 `Tantawi and Hua, back-camera concentrations in Table E7 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx>`_,
 `SHIFT6m original LCI deposit, author exchange 50 <https://doi.org/10.17632/w3gyzc4x5s.1>`__.
 
