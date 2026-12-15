@@ -47979,6 +47979,22 @@ exchange name.
 `Dai et al., supporting Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925523003785-mmc1.docx>`__,
 `RAWCLIC titanium workbook, PR2_TiO2_CN_ChlorideRoute row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
+The chloride-route inventory sends 24.6 litres per kilogram of pigment
+to the treatment exchange and records another 2.48 litres as a direct
+water release together with separate waterborne pollutants. The workbook
+gives no link between those entries. The Chinese engineering standard
+gives a design inlet of 20–35 litres per kilogram of chloride-route
+pigment at pH 1–2.5. A surveyed plant in the background report uses
+neutralisation, settling and sludge disposal. Its design inlet is
+25–35 litres per kilogram, with chloride up to 12 g/L. The volume in CLIC
+is compatible with a raw industrial inlet. It is insufficient to
+identify the stream or establish whether treatment is already counted.
+The supplier remains open pending the water composition and the
+treatment stage represented by the 24.6 litres.
+`Chinese titanium dioxide wastewater engineering standard, Table 2 and Figure 3 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202302/W020230214359330526593.pdf#page=6>`__,
+`Ministry of Ecology and Environment survey, chloride-route example, Table 5-11 and Figure 5-6 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=22>`__,
+`RAWCLIC titanium workbook, chloride-route rows 36 and 49–52 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`__.
+
 The exact European and Québec corrugated-box producers now use the
 native European mixed-fibre single-wall packaging inventory. It includes
 the corrugated board and box forming. The previous testliner target
