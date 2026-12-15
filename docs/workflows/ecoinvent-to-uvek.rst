@@ -24173,6 +24173,22 @@ an allocation and inventory covering the recoverable product sold.
 `Zunyi engineering assessment, Table 4.1-10 and Appendix 16 <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=87>`_,
 `Chaoyang Jinda 2025 updated second-round reply, Question 3, annual cost split <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12398315&stockid=920071>`_.
 
+The European plant survey reports 0.114–0.300 kg of chlorine
+make-up per kilogram of pigment. The archived 0.229 kg is within
+that range. The UK technical report gives 0.10–0.20 kg with
+high-grade rutile and 0.60–1.20 kg with a lower-grade mixed
+feedstock. Chlorination of impurities accounts for part of the
+difference. An independent concept model uses 0.128 kg of
+chlor-alkali chlorine per kilogram of raw rutile pigment and
+models the internal recycle separately. It ends before pigment
+finishing. These checks support interpreting the archived purchase
+as make-up chlorine. Neither the quantity nor the pigment process
+identifies whether that make-up came from the recovered supply
+specified by the archived exchange or from merchant chlorine.
+`European inorganic chemicals reference, Table 3.9 <https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=160>`_,
+`UK Environment Agency technical report, Table 5.4 <https://assets.publishing.service.gov.uk/media/5a7cd2d640f0b6629523c07b/str-p200-e-e.pdf#page=118>`_,
+`Process Atlas, chloride-route titanium dioxide concept balance <https://atlas.cheme-as-code.org/processes/titanium-dioxide-1/>`_.
+
 The sulfate-route record (4967) sends 3.27 kg of titanium residue
 per kilogram of pigment to residual landfill. UVEK 2025 has a
 dedicated landfill service for the sulfate digestion residue. Use
