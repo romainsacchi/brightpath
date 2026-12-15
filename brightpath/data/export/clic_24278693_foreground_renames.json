@@ -19426,7 +19426,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The archived mass matches the study's fluorine-, chlorine- and arsenic-bearing dust from the multichamber furnace. Figure 1(b) sends the high-arsenic dust to disposal outside the study boundary without naming its destination. Confirm whether the workbook intentionally assumes underground disposal, or document the receiving treatment and the moisture basis.",
+      "basis": "The archived mass matches the study's fluorine-, chlorine- and arsenic-bearing dust from the multichamber furnace. Figure 1(b) sends the high-arsenic dust to disposal outside the study boundary without naming its destination. Zhuzhou's 2024 transfer disclosure identifies Hunan Xinkesi as the receiver for 678.76 tonnes of a related high-fluorine and high-chlorine dust. Xinkesi reports processing that waste category under its recovery permit. The later transfer does not identify the study batch or its arsenic assay. Confirm the receiving treatment, moisture basis and arsenic fate before selecting a UVEK service.",
       "links": [
         {
           "consumer_id": 4427,
@@ -19468,7 +19468,10 @@
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, volatile kiln solid wastes)",
         "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png (Liu et al., Figure 1(b), high-arsenic dust leaves the study system)",
-        "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF (Zhuzhou Smelter Group, 2024 annual report, pp. 54–55, zinc plant solid waste)"
+        "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF (Zhuzhou Smelter Group, 2024 annual report, pp. 54–55, zinc plant solid waste)",
+        "https://www.torchcn.com/zzxwxx/xxfb2/202512/t20251223_311840.html (Zhuzhou 2024 hazardous-waste transfer)",
+        "https://www.hnxkssw.com/news_detail/14.html (Xinkesi reporting and recovery permit, Tables 3 and 6)",
+        "https://sthjt.hunan.gov.cn/uploadfiles/201512/20151211163145186001.pdf#page=26 (Xinkesi zinc oxide washing and salt recovery)"
       ]
     },
     {

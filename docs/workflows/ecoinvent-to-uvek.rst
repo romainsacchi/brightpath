@@ -41234,6 +41234,30 @@ normalized by its reported zinc output. Table S3 identifies the
 7.243 g as fluorine-, chlorine- and arsenic-bearing dust. The study
 shows it leaving the system, so the choice of underground disposal
 in both workbooks still needs confirmation.
+
+Zhuzhou's hazardous-waste disclosure identifies Hunan Xinkesi as the
+receiver for 678.76 tonnes of high-fluorine, high-chlorine dust from a
+multiple-hearth furnace in 2024. Xinkesi's 2023 disclosure independently
+records 517.82 tonnes of that waste category received and processed
+under a recovery permit. These reports cover different years. The
+2024 transfer record lists zinc, fluorine and chlorine, while Liu et
+al. also identify arsenic and report 2,327.97 tonnes in Table S3.
+The later recovery route is a candidate for review. The reports do
+not link the original study batch to that receiver or give its
+arsenic assay.
+
+Xinkesi's environmental assessment describes washing a secondary zinc
+oxide feed, removing metals from the wash water and evaporating the
+remaining liquor to recover industrial salt. It estimates 0.50 tonnes
+of steam per cubic metre of wash water before a design allowance.
+This provides a treatment-stage benchmark for that feed. Applying it
+to the CLIC dust requires evidence for the feed blends, arsenic fate
+and allocation between recovery products. The signed dust mass in
+each CLIC record stays open.
+`Zhuzhou Smelter Group, 2024 hazardous-waste transfer disclosure <https://www.torchcn.com/zzxwxx/xxfb2/202512/t20251223_311840.html>`_,
+`Hunan Xinkesi, 2023 hazardous-waste disclosure, Tables 3 and 6 <https://www.hnxkssw.com/news_detail/14.html>`_,
+`Hunan Xinkesi environmental assessment, section 3.4.1 <https://sthjt.hunan.gov.cn/uploadfiles/201512/20151211163145186001.pdf#page=26>`_.
+
 `IAI 2019 inventory, Africa sheet, anode-paste rows 92, 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR7 row 22 and PR12 row 31 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC zinc workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
