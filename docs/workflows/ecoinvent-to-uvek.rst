@@ -14501,6 +14501,31 @@ inventory and complete carbonate finishing still need support.
 `Electra 2026 third-quarter disclosure, refinery capacity and schedule <https://www.electrabmc.com/_resources/financials/2026/Electra-MDA-Q3-2026-FINAL.pdf#page=9>`__ and
 `Ontario Environmental Registry, Cobalt Camp refinery effluent approval <https://ero.ontario.ca/notice/019-4033>`__.
 
+The CNGR retrofit assessment gives a line-level balance for a
+cobalt chloride solution containing about 9.49% cobalt. Per
+kilogram of eventual dry carbonate at full downstream recovery,
+the design supplies 5.22 kg of chloride solution. Its refinery
+inputs include 1.48 kg of crude hydroxide, 0.191 kg of carbonate
+intermediate and 1.81 kg of steam. The line recirculates about
+15.16 kg of condensate and reports 0.362 kg of wet leach residue
+on that basis. It sends another 1.22 kg of condensate to discharge
+after treatment. The recycled water is an internal flow.
+
+Scoring only the reported hydrochloric acid, sulfuric acid,
+ammonia and steam with UVEK:2025 European supplies gives 3.25 kg
+CO₂-equivalent on that basis, before coproduct allocation. This
+excludes the cobalt feeds, the other process inputs, electricity,
+treatment, and carbonate finishing and delivery. The site's
+shared cobalt balance reports 12 kg to water and 526 kg to air per
+year. Assigning both totals to the chloride line would give upper
+estimates of about 1 and 43 mg per kilogram of carbonate equivalent.
+They are whole-site design figures. The refinery consumes carbonate
+intermediate itself, so using this route to supply that same
+intermediate would create a circular dependency. A helper needs an
+independent model for that feed or a separately balanced
+hydroxide-only route.
+`CNGR phase-five retrofit assessment, Tables 5.2-1 and 5.2-5 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=139>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
