@@ -37841,6 +37841,24 @@ different quantities and different proportions. A Gulf-wide blend
 would require a common basis for the casting and shipping figures,
 and evidence for the remaining additives.
 
+The Al Taweelah diagram identifies the other nonzero inputs as
+strontium waffles, aluminium–titanium rods, copper tablets,
+chromium alloy and a small amount of aluminium–strontium rod.
+Summing the rounded labels gives a site scenario of about 78.1%
+silicon-labelled input, 16.6% magnesium and 5.3% other additives
+by purchased mass. At the CLIC dose, that is 15.87, 3.38 and
+1.08 grams per kilogram of ingot. These are purchased material
+masses. The diagram labels the silicon input 77% and models the
+copper tablet itself as 90% copper, 5% aluminium and 5% aluminium
+fluoride. Applying elemental metal suppliers to the full additive
+masses would overlook those constituent shares. UVEK 2025 has no
+catalogued strontium material or aluminium–strontium alloy supplier.
+The Qatar and Bahrain product mix, the remaining constituent
+balances and the reason for the two EGA reporting bases still
+need evidence before applying this recipe to the regional entry.
+`EGA primary ingot study, Figure 12 and section 3.2.7.2 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=32>`__,
+`Aluminium Bahrain, casthouse alloying operations <https://www.albasmelter.com/en/category/production-process>`__.
+
 The UVEK magnesium candidate emits 2.9 g of sulfur hexafluoride per
 kilogram of magnesium. That single flow accounts for 0.240 of the
 0.259 kg CO₂ equivalent contributed by the European magnesium in
