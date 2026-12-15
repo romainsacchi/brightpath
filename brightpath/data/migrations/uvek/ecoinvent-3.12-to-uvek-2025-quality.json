@@ -70154,30 +70154,121 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste polyvinylchloride, sanitary landfill", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "99fe011d71061f48d8fba4bfe30109ecf391610a71e9f3e647964bd39771212a", "metadata_sha256": "0107e3f8e1dd27fb283942b0212ff40dbe2f4375e50e06ffa2452bb36b940f13", "reference_outputs": [[1.0, true]]}}
     },
     "bp-1672021adbcbcf55": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "Soft solder, Sn97Cu3, at plant",
+            "Soft solder, Sn97Cu3, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "073c0713e19bc5ebbccce64f83e0dd2463a365f3996d23f7ecab89e9715bbd16",
+          "metadata_sha256": "5150c6f48cfe2e6d72add2aa9cef19598a6280043f53b371fb0b0a1c4c15fcff",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d760323fb5b5641c530af82e9245e3cc1b0fc73941e352797e3d410d6c210183",
+          "metadata_sha256": "4110b1bf96522990e7cb61e97a2212909102becda8cf2d98b2cd67718541a8a8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["soft solder production, Sn97Cu3","soft solder, Sn97Cu3","RER","kilogram"],"inventory_sha256": "de20a2083c39d9dde90e89d0f18969a87369f41e0cda63392aba43248941d490","metadata_sha256": "9b977eb429dcb5dcda8cef440e417eae341ec83e6cc2058255561bd1d49db3c8","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 1},"identity": ["Solder production plant","Solder production plant","RER","unit"],"inventory_sha256": "5e37cd8477536bc5a77df16251160174c371b111a6a3ddfa19d5f198e3c78ddd","metadata_sha256": "9f614eeef5a688cc6b755afe492370912660040ce23e8c19006339a98b40dcf2","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Transport, barge",
+            "Transport, barge",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "8496871de053ce8a70b39531f4eda4f8532a235e4881aaf8a6f393b149c6efb0",
+          "metadata_sha256": "8c795eea4f351dabbfc92de69dc20492da53a616acb47ae1319acec310385b08",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "chemical or solder market loses finished product freight",
-      "fingerprint": "1992c03e7adf0fe16efd37ffd4fd7b5f111591892ca8d77a2563bda05b497e97",
-      "reason": "The source includes freight for the finished product from production to consumption. The proposed factory-gate target omits that delivery. Any freight recorded by the native producer covers its production supply chain.",
+      "disposition": "keep",
+      "family": "delivered European tin copper solder",
+      "fingerprint": "b8e46d2cfa7b5e0ba202dba256639be75d457d50b97c619bc080dc1c88ce8ef6",
+      "reason": "The helper supplies a delivered kilogram of soft solder, Sn97Cu3. The European market and the native producer use the same 97% tin and 3% copper soft-solder inventory lineage. The native plant accounts for alloying and material supply. Add the European Product Environmental Footprint supplier-to-factory freight scenario for the finished solder once. The native model uses its own upstream metal, fuel and waste treatment suppliers. Actual delivery routes and the form supplied to a specific user are unverified.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for soft solder, Sn97Cu3","soft solder, Sn97Cu3","RER","kilogram"],"inventory_sha256": "28da08b373d0c2b4f6f7573b38c267252c44d7f70b13c1a37cc3c2015d36ad96","metadata_sha256": "07d60cb9f539fe099e0e4c2929496a5255c298b6d156adea178f5d39b3673738","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["Soft solder, Sn97Cu3, at plant","Soft solder, Sn97Cu3, at plant","RER","kilogram"],"inventory_sha256": "073c0713e19bc5ebbccce64f83e0dd2463a365f3996d23f7ecab89e9715bbd16","metadata_sha256": "5150c6f48cfe2e6d72add2aa9cef19598a6280043f53b371fb0b0a1c4c15fcff","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for soft solder, Sn97Cu3",
+            "soft solder, Sn97Cu3",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "28da08b373d0c2b4f6f7573b38c267252c44d7f70b13c1a37cc3c2015d36ad96",
+          "metadata_sha256": "07d60cb9f539fe099e0e4c2929496a5255c298b6d156adea178f5d39b3673738",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -43735,6 +43735,18 @@ medium confidence and covers the generic European supplier.
 `NIST, potassium sulfate formula and molar mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=B6000543>`_,
 `K+S, commercial potassium sulfate grade <https://www.ks-france.com/fr-fr/.pdf/product-data-shift/ft-kalisop-fin.pdf#page=1>`_.
 
+The European Sn97Cu3 market uses the native soft solder with the same
+97% tin and 3% copper composition. The helper adds finished-solder
+delivery once using European supplier-to-factory road, rail and barge
+defaults. The lead-free alloy, recorded mass and European supply
+boundary match. The supplier-only EF 3.1 screen gives 11.45 versus
+9.80 kg CO₂-equivalent per kilogram. Land use is about 6.6 times higher
+with UVEK. Its regional tin inventory accounts for about 91% of that
+land-use score, whereas added delivery accounts for less than 1%.
+The approval covers this generic European market at medium confidence.
+`Feinhütte, Sn97Cu3 composition <https://www.feinhuette.de/en/metals/sn97cu3>`_,
+`European Product Environmental Footprint supplier-to-factory defaults <https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng>`_.
+
 The chemical review retains specific European plant-gate resin and monomer
 links, three extruded polystyrene grades and a primary metallurgical alumina
 link. It documents differences in surveys, feedstock logistics, and process

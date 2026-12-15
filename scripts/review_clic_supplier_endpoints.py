@@ -10368,6 +10368,26 @@ def reviewed_clic_endpoints():
     long_haul_lorry = "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul"
     delivered_materials = (
         (
+            "bp-1672021adbcbcf55",
+            "delivered-european-sn97cu3-solder",
+            "soft solder, Sn97Cu3",
+            "Soft solder, Sn97Cu3, at plant",
+            "RER",
+            "a European customer",
+            "RER",
+            [
+                ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", "RER", 130),
+                ("Transport, freight, rail", "RER", 240),
+                ("Transport, barge", "RER", 270),
+            ],
+            (EUROPEAN_FREIGHT, "https://www.feinhuette.de/en/metals/sn97cu3"),
+            "The European market and the native producer use the same 97% tin and 3% copper soft-solder "
+            "inventory lineage. The native plant accounts for alloying and material supply. Add the European "
+            "Product Environmental Footprint supplier-to-factory freight scenario for the finished solder once. "
+            "The native model uses its own upstream metal, fuel and waste treatment suppliers. Actual delivery "
+            "routes and the form supplied to a specific user are unverified.",
+        ),
+        (
             "bp-f7ad55becc12cd62",
             "delivered-european-styrene",
             "styrene",

@@ -22601,6 +22601,12 @@ def test_european_potassium_sulfate_preserves_product_mass_and_converts_nutrient
             "RER",
             [("lorry", "RER", 0.13), ("rail", "RER", 0.24), ("barge tanker", "RER", 0.27)],
         ),
+        (
+            "bp-1672021adbcbcf55",
+            "Soft solder, Sn97Cu3, at plant",
+            "RER",
+            [("lorry", "RER", 0.13), ("rail", "RER", 0.24), ("barge", "RER", 0.27)],
+        ),
         ("bp-2db59faccae4349c", "Oxygen, liquid, at plant", "RER", [("lorry", "RER", 0.0844)]),
         ("bp-412f090ea47af121", "Nitrogen, liquid, at plant", "RER", [("lorry", "RER", 0.0844)]),
         (
