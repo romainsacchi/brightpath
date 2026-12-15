@@ -25194,6 +25194,30 @@ and treatment of the acrolein-bearing purge.
 `Puyang Huaxing production line acceptance tests, CN110357189A, paragraph 0060 <https://patentimages.storage.googleapis.com/70/ed/da/6c163563c11ec2/CN110357189A.pdf#page=8>`__,
 `US EPA, isolated acrolein estimate, Tables 2-5 and 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`__.
 
+Theodore, Alabama gives a commercial-site check on the missing
+fugitive releases. The EPA register for facility 36590DGSSCDEGUS
+reports 15–130 lb of fugitive acrolein and 133–213 lb of stack
+releases per year in 2018–2025, with zero direct water releases
+reported in each filing. The fugitive share of air releases varies
+from about 9% to 49%. Using the Alabama permit table's apparent
+decimal correction of 108.7 million lb per year gives about
+0.15 mg fugitive and 1.49 mg from stacks per kilogram for the 2018
+filing. The printed acrolein production entry is three orders of
+magnitude higher than this interpretation. The permit covers
+2014–2018, so this calculation is a sensitivity on the table's
+implied production, pending confirmation of the actual 2018 output.
+
+The 2018 filing also records 368,613 lb sent to on-site energy
+recovery and 1,863 lb treated on site. These are masses of acrolein
+managed, and the permit sends the process wastewater to shared
+biological treatment. The filing cannot allocate releases or
+treatment burdens between the acrolein unit and its downstream
+users. For a delivered commercial-grade helper, use this evidence
+to check fugitive losses and purge treatment alongside the separate
+Atlas process model.
+`U.S. EPA TRI, Alabama basic files, facility 36590DGSSCDEGUS and CAS 107-02-8 <https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present>`__,
+`Alabama Department of Environmental Management, Theodore permit, facility treatment and 2014–2018 production table <https://lf.adem.alabama.gov/WebLink/ElectronicFile.aspx?dbid=0&docid=104450705&repo=ADEM#page=65>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
