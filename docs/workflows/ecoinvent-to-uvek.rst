@@ -26701,6 +26701,29 @@ and transport route open.
 `Nedmag extraction plan, Appendix 3, typical brine composition <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=65>`__,
 `Wibax, Piteå magnesium chloride delivery in 2021 <https://www.wibax.com/nyheter/dammbindning-for-battre-miljo/>`__.
 
+The same Aitik inventory reports 63.30 g of waste sludge per kilogram
+of copper concentrate. The original authors used two background
+scenarios for this single quantity. One uses high-moisture sludge
+encapsulation and the other a sewage-sludge market. The archive
+retains the latter and represents the mass as a volume at an implied
+density of 1,000 kg per cubic metre.
+
+Multiplying the study ratio by the mine's 306,600 tonnes of concentrate
+in 2015 gives about 19,400 tonnes of sludge. The 2014 permit allows
+placement of mine water treatment sludge in the tailings impoundment.
+It identifies metal hydroxides and sulfates and gives conditional
+estimates of about 3,000 tonnes per year from acid-water neutralisation
+and 800 tonnes per year from a proposed water treatment plant. The
+operator's 2022 report separately records 824 tonnes of contaminated
+sludge and 5,904 tonnes of sludge and latrine waste sent to storage
+before recovery. These figures cover different years and streams.
+No reported stream establishes the origin and fate of the full
+19,400-tonne equivalent. The conversion keeps the sludge link open.
+`Sanjuan-Delmás et al., Supplement SM-A, rows 6 and 30 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`__,
+`Boliden operating presentation, 2015 concentrate production <https://library.e.abb.com/public/a91ba71e88f84f8a873e8bc3bbb0da1e/Day%202%20Presentation%2013-Boliden%20Control%20Strategy%20for%20Increased%20Grinding%20Capacity%20at%20Boliden%20%28presentation%20for%20ABB%29_V2.pdf#page=2>`__,
+`Aitik permit, p. 44 <https://www.havochvatten.se/download/18.236b78771a0fcbaf3a9b5a5f/1794409744197/dom-mmd-m-3093-12-aitik-deldom-141003.pdf#page=44>`__,
+`Boliden Aitik environmental report, sections 14.2–14.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf#page=49>`__.
+
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. It records oily water,
 filters and contaminated soil separately. Boliden reports sending

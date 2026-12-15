@@ -19435,7 +19435,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Aitik study reports unspecified waste sludge by mass. The archived sewage sludge volume implies a density of 1000 kg per cubic metre, but the original table does not give a measured density, moisture basis or final destination. The operator reports separate contaminated and sanitary sludge streams. Identify the relevant stream, quantity basis and receiving treatment before substituting a sewage sludge service.",
+      "basis": "The Aitik study reports 288.59 kg of unspecified waste sludge per 4559.26 kg of copper concentrate, or 0.06330 kg per kilogram. Its two background scenarios use high-moisture encapsulation and a sewage sludge market. Neither specifies the actual stream or receiving facility. The archived volume implies a nominal density of 1000 kg per cubic metre. Applying the study ratio to the operator's 2015 concentrate output gives roughly 19400 tonnes of sludge. The permit separately identifies metal hydroxide and sulfate precipitation sludge for possible tailings storage, with design estimates of 3000 and 800 tonnes per year from two operations. The 2022 report separately records contaminated sludge and sludge and latrine waste sent to storage before recovery. These distinct streams, years and quantities do not identify the archived mass. Keep the link open until the source and treatment are established.",
       "links": [
         {
           "consumer_id": 4504,
@@ -19460,7 +19460,9 @@
       "evidence": [
         "https://doi.org/10.1007/s11367-021-02018-5 (Supplement SM-A, rows 6 and 30)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, row 26)",
-        "https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf (Boliden Aitik, sections 14.2–14.3)"
+        "https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf (Boliden Aitik, sections 14.2–14.3)",
+        "https://www.havochvatten.se/download/18.236b78771a0fcbaf3a9b5a5f/1794409744197/dom-mmd-m-3093-12-aitik-deldom-141003.pdf#page=44 (Aitik permit, sludge origin, composition and proposed tailings storage)",
+        "https://library.e.abb.com/public/a91ba71e88f84f8a873e8bc3bbb0da1e/Day%202%20Presentation%2013-Boliden%20Control%20Strategy%20for%20Increased%20Grinding%20Capacity%20at%20Boliden%20%28presentation%20for%20ABB%29_V2.pdf#page=2 (Boliden operating presentation, 2015 copper concentrate production)"
       ]
     },
     {
