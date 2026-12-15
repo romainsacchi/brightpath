@@ -26671,6 +26671,21 @@ electrowinning, but does not identify a pellet purchase.
 The historical Harties mine report independently records sulfuric
 acid recovery at a South African gold operation. It gives no basis to
 attribute the regional table's acid to Harties or identify a receiver.
+The archived CLIC descriptions explicitly choose substitution for
+the acid while allocating the remaining burdens between gold and
+silver. The negative rows are deliberate credits. Treating the acid
+as a zero-allocation coproduct would restore Andrae et al.'s method
+and would require a change to the published CLIC model.
+AngloGold reported 15,000 tonnes per month of acid at its Ergo
+tailings retreatment operation in 2004, which is 180,000 tonnes
+per year at that rate. This is close to the mass in the South
+African table, but the mine's reported gold output gives about
+26 tonnes of acid per kilogram of gold, compared with 0.38 tonnes in
+the regional table. The production figures cannot identify the source
+of the regional quantity. A later government review records acid
+production from copper, zinc and platinum operations as well as
+sulfur-burning supply. It does not identify which route would have
+replaced gold-sector acid.
 
 UVEK's acid coproduct from viscose manufacture also uses economic
 allocation, but carries part of the viscose plant's burdens. Its EF 3.1
@@ -26686,6 +26701,8 @@ the source's allocation and RAWCLIC's substitution.
 `Giurco et al., Australian gold industry, Figure 5 <https://cfsites1.uts.edu.au/find/isf/publications/Giurcoetal2006sustainablemineralsdevelopment.pdf#page=6>`_,
 `South African Water Research Commission, gold-sector flowsheet, Appendix A <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf>`_,
 `Durban Roodepoort Deep, Harties Section, pp. 14–15 <https://www.sec.gov/Archives/edgar/data/1023512/000104746904011833/a2132131zex-1.htm>`_,
+`AngloGold Ashanti 2004 Form 20-F, Ergo metallurgical operations and operating data, p. 44 <https://www.sec.gov/Archives/edgar/data/1067428/000120561305000121/aga_main.htm>`_,
+`South African Department of Mineral Resources, sulfur production and imports, sections 4.2 and 6.2 <https://www.dmre.gov.za/LinkClick.aspx?fileticket=VfoHOZKNa5o%3D&portalid=0#page=14>`_,
 `RAWCLIC gold and silver workbooks <https://zenodo.org/records/15075067>`_.
 
 The same tables record elemental mercury as a material input. The
