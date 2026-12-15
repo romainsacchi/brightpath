@@ -23333,6 +23333,20 @@ consistent production, drying and effluent inventory.
 `Longxin K30 dryer design, feed and product moisture <https://www.21food.cn/productshow/22388449.html>`_,
 `Martynenko and Vieira, spray-dryer energy, Table 1 <https://doi.org/10.1039/D3FB00080J>`_.
 
+A published K30 operating procedure charges 2,550 kg of process
+water and 1,400 kg of vinylpyrrolidone per batch, or 1.82 kg of
+charged water per kilogram of monomer. This independently supports
+the scale of the Balaji water input. The procedure filters polymer
+solution through resin before spray drying and specifies a separate
+4,000 kg hot-water reactor wash once per month, followed by rinsing.
+The batch frequency and rinse volume are unspecified. The 1.82 kg
+figure cannot serve as either total water intake or liquid effluent.
+The procedure also calls for steam heating and subsequent cooling
+but gives no measured steam use, dryer fuel or resin replacement
+rate. The recovered UVEK monomer links therefore cover only part of
+a finished-powder helper for CLIC 4276.
+`Yearn Chemical, K30 procedure, sections 3.1.4–3.1.5 and 3.2–3.4 <https://www.yearnchemical.com/news/80.html>`__.
+
 The Anhui Huafu phase-one acceptance identifies separate outlets for the
 polymerisation ammonia scrubber and the three spray dryers. The dryers,
 screens and packing lines use cyclones and fabric filters. Collected
