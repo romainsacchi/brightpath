@@ -30813,6 +30813,20 @@ Do not use either mine as the assumed source for these inventories.
 `Buis, Copper Cliff tailings geochemistry <https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/f06edffb-db3d-44cb-adee-7b8310fb4120/content>`_,
 `Doka, public tailings modelling method <https://www.doka.ch/04_TailingsDoka2018.pdf#page=5>`_.
 
+The Copper Cliff report traces seepage from the Pyrrhotite Dam into
+the A-Area drainage system and shows how other dams collect and pump
+seepage back to the impoundment. The area's final pond combines
+drainage from several cells. The treatment plant also accepts water
+from the mill, smelter and mines as well as municipal runoff. Its
+227,000 m³/day capacity cannot be assigned to tailings, and its
+outlet cannot be treated as a measurement of groundwater seepage.
+The report tracks smelter slag separately at about 0.5 million tonnes
+per year. This supports keeping the two matte inventories' separate
+slag exchanges apart from the unresolved mine-tailings rows. A
+shared helper still needs the actual waste at each stage and a
+tailings-specific mass and release balance.
+`Vale Ontario technical report, sections 15.4–15.6 and Table 17-1 <https://valebasemetals.com/wp-content/uploads/2026/06/Exhibit-96.3_Vale_TRS_Sudbury.pdf#page=205>`_.
+
 Raglan provides independent measurements for nickel sulfide tailings.
 In column tests using samples from the Québec mine, untreated tailings
 averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
