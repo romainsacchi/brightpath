@@ -28408,6 +28408,17 @@ plants treated 1.36 million m³ of water that year, including
 use the separate stack runoff flow and its own treatment burden.
 The full site total includes water from other sources and routes.
 
+The Raglan expansion assessment estimates an additional 29,500 m³
+of water treated each year from adding 5 hectares of tailings catchment.
+The calculation assigns the same runoff per hectare to the added area
+as to the combined catchment, about 590 litres per square metre per
+year. A Raglan-style helper could use this as a design assumption for
+collected runoff. It cannot establish measured runoff from the stack,
+the burden per kilogram deposited, or post-closure drainage. The UVEK
+disposal candidate records nickel releases to groundwater over two
+time horizons and has no explicit wastewater treatment exchange.
+`Raglan expansion assessment, section 2.7 <https://www.ree.environnement.gouv.qc.ca/dossiers/3215-14-019/3215-14-019-6.pdf#page=12>`_.
+
 A field trial at the same stack found about 83% lower oxygen uptake
 under a partial rock cover than on uncovered test areas. The covered
 and uncovered tests ran at different temperatures and did not measure
