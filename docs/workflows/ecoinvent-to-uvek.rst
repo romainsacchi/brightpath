@@ -26648,6 +26648,24 @@ spread makes the choice of copper feed material to the shared
 powder helper. The regional storage dataset includes imported
 and recycled copper and its own freight.
 
+UN Comtrade estimates that Sweden imported about 1,323 tonnes of
+non-lamellar copper powder in 2015, including 769 tonnes from the UK
+and 470 from Italy. The estimated Rönnskär requirement of 102 tonnes
+would have been about 8% of those imports. The trade category gives
+neither the buyers nor the powder-making route. Makin was already
+atomizing copper powder in the UK in 2015 and now reports more than
+95% post-consumer material for its atomized copper powder. A separate
+Fuheng plant design calls for 2,000 tonnes of copper cathode for 2,000
+tonnes of water-atomized copper powder. Its 4.8 GWh of planned
+electricity covers three metals, so the site average of 0.48 kWh per kg
+does not identify the copper line's demand. These sources support
+separate external supply scenarios. They leave the historical site
+supplier, feed and production route unresolved.
+`UN Comtrade, Sweden 2015 imports, HS 740610 <https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2015&reporterCode=752&flowCode=M&cmdCode=740610&maxRecords=500>`_,
+`Powder Metallurgy Review, Makin's 2015 Rochdale expansion <https://www.metal-powder.tech/wp-content/uploads/2016/07/MAGAZINE-PMR-Summer-2015-PDF-double-single-edition.pdf#page=6>`_,
+`Makin, recycled content declaration <https://www.makin-metals.com/about-makin-metal-powders/>`_,
+`Fuheng assessment, capacity, feed and electricity, Tables 2-2 to 2-8 <https://www.fjyx.gov.cn/zwgk/hjbh/hpsp/202108/P020210820332147681171.pdf#page=8>`_.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
