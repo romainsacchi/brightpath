@@ -11192,6 +11192,28 @@ supply for this credit.
 `USLCI, sulfuric acid at plant <https://www.lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/1b6afe73-a064-33a3-87b0-265ae10851e9>`_,
 `US EPA, sulfuric acid supply-chain profile <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017QFW.txt>`_.
 
+A separate 2021 Franklin Associates inventory provides a sulfur-burning
+plant benchmark near Houston. Per kilogram of reported acid output, it
+uses 0.332 kg of sulfur and 0.0425 kWh of grid electricity, and releases
+1.75 g of sulfur dioxide and 0.067 g of sulfur trioxide to air. The
+reported oxygen comes from ambient air. The 0.069 truck, 1.255 rail,
+and 0.085 ocean tonne-kilometres bring sulfur to the plant. The finished
+acid leaves at the plant gate. Keep the reported 0.0136 cubic metres of
+avoided natural gas per kilogram as a separate sensitivity for recovered
+heat. The report separately gives process-water feed and total water
+consumption. Check their overlap before assigning resource flows.
+
+UVEK has US grid electricity and diesel rail freight, and
+transoceanic freight. Its closest refinery sulfur and long-haul truck
+links are European. These links support a plant comparison with
+explicit geographical proxies. The US Geological Survey reports that
+Canada and Mexico supplied 81% of US sulfuric acid imports in 2019,
+most thought to come from nonferrous smelters. The Houston process
+represents one production route. The two nickel credits still require
+evidence for displaced supply and the acid concentration basis.
+`Franklin Associates, 2021, table 15 <https://www.americanchemistry.com/content/download/10045/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polyvinyl-PVC-Resin.pdf#page=49>`_,
+`USGS, Sulfur in 2019, foreign trade <https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-sulfur.pdf#page=5>`_.
+
 The RAWCLIC matte inventory (4735) records the same credit and a separate
 air release, plus an agricultural-soil release. Its detailed workbook
 explicitly labels the credit as substitution, while the BAT4EVER
