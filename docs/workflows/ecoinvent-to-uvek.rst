@@ -28558,11 +28558,18 @@ treatment load per kilogram of manganese and keeps the recorded volume.
 The Swiss service represents the generic treatment used in the published
 reconstruction, with its own influent and sludge assumptions. The
 0.00016874 m³ secondary-settling output and the 0.000020 m³ sewage
-treatment output stay open. The reconstruction labels the smaller
-quantity as sewage sludge. Both need a confirmed receiving boundary and
-the volume and direct water releases remain unchanged.
+treatment output stay open. The published table gives 20 kg per tonne
+of manganese for the smaller stream. The reconstruction calls it sewage
+sludge and gives 0.000020 m³ per kilogram. These figures imply a density
+of 1,000 kg/m³ and give no sludge dry matter. A separate Huaihua plant
+assessment reports 1.72 g/L of manganese in the industrial outlet
+after settling. The plant reuses that water and treats domestic sewage
+separately. The comparison shows why the outlet description alone
+cannot establish a final discharge or a further treatment demand.
+Both archived volumes and the direct water releases are preserved.
 `Zhang et al., manganese inventory reproduced in NRC Canada Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
-`Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_.
+`Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_,
+`Huaihua manganese project assessment, section 4.9.2.1 and Table 4.9-5 <https://www.huaihua.gov.cn/sthjj/c115426/202405/361ef74b0d0d403d8eaa681edab1643e/files/15a1c594fead40b48ba8808be33d46ec.pdf>`_.
 
 An elemental selenium helper would omit oxidation and finishing. A
 public peroxide-route example gives a product yield and a selenium

@@ -12232,12 +12232,13 @@
       ]
     },
     {
-      "basis": "The published source table identifies this row as a secondary sedimentation outlet. The table reports an output from an existing settling step. Confirm whether it receives polishing or goes to final discharge and match the separately reported water releases.",
+      "basis": "The published source table identifies this row as a secondary sedimentation outlet. The table reports an output from an existing settling step. A separate Huaihua manganese plant assessment reports 1720 mg/L of manganese after settling and routes the water back to production. That comparison shows that the outlet label alone does not identify the receiving boundary or justify a second average wastewater treatment. Confirm whether the archived outlet is reused, polished or discharged, and match the separately reported water releases.",
       "evidence": [
         "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese inventory)",
         "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada, Table 32, three separate rows)",
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1 Table C.1, generic wastewater service and separate releases)",
-        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN rows 25–27)"
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN rows 25–27)",
+        "https://www.huaihua.gov.cn/sthjj/c115426/202405/361ef74b0d0d403d8eaa681edab1643e/files/15a1c594fead40b48ba8808be33d46ec.pdf (section 4.9.2.1 and Table 4.9-5, post-settling water quality and reuse)"
       ],
       "archived_identity": [
         "treatment of wastewater, average, wastewater treatment",
@@ -12271,7 +12272,7 @@
       ]
     },
     {
-      "basis": "The published source table identifies this row as a sewage treatment outlet. Abdelbaky's reconstruction instead specifies a sewage sludge row at this amount. Confirm whether the foreground represents effluent or sludge and determine the receiving service and unit.",
+      "basis": "The published source table identifies this row as a sewage treatment outlet and gives it in kilograms. Abdelbaky's reconstruction instead lists the same normalized amount in cubic metres as sewage sludge. The two values agree only by applying a bulk density of 1000 kg/m³. That conversion cannot establish stream identity or sludge dry matter. Confirm whether the foreground represents effluent or sludge and determine the receiving service and unit.",
       "evidence": [
         "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese inventory)",
         "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada, Table 32, three separate rows)",
