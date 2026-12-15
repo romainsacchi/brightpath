@@ -34636,6 +34636,22 @@ emissions at the plant remain uncertain.
 `RUSAL cathode block supply contract, 2018–2022 <https://rusal.ru/en/press-center/press-releases/rusal_and_energoprom_entered_into_long_term_contract_for_supply_of_carbon_graphite_products/>`_,
 `EL 6 Novosibirsk cathode block grades <https://www.el6group.ru/en/assets/uploads/files/docs/2022/06/el6-group-eng.pdf#page=11>`_.
 
+For the African electrolysis inventory (4360), a South African smelter
+study identifies SGL as a historical cathode-block supplier. It reports
+that the South African industry used both a nominally 30% graphitized
+grade and a fully graphitized grade. The two used blocks tested from
+one smelter came from different cells and had 96.82% and 92.93% virgin
+graphite content. They confirm that high-graphite blocks were used at
+that smelter. They give no regional purchase shares. SGL's manufacturing
+diagram identifies a separate graphitization stage for graphitized
+blocks. Its former cathode business was part of Tokai COBEX by 2019.
+The supplier history points to the relevant manufacturing routes. The
+archived purchase of 5.98 g per kilogram of liquid aluminium still
+needs a finished-block inventory covering those grades and evidence
+on the 2019 African supply mix.
+`Chauke, South African cathode grades and plant samples, sections 3.3.1 and 4.1–4.2 <https://repository.up.ac.za/server/api/core/bitstreams/f5a461ea-48ee-4365-951f-823f4794394a/content#page=56>`_,
+`Tokai Carbon 2019 annual report, acquisition of COBEX <https://www.tokaicarbon.co.jp/en/ir/ebook/an202005/pageindices/index27.html>`_.
+
 The North American inventory (4342) records 5.98 g of fresh cathode
 carbon per kg of liquid aluminium. This is within the 3–7 g/kg range
 Alcoa reports for its facilities in 2019. Historical U.S. shipping
