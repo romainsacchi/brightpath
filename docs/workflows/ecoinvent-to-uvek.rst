@@ -25072,9 +25072,9 @@ conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the
 gold-output basis. BrightPath preserves that active mass and uses a
 delivered 43% solution model informed by a Peruvian plant. The original
-purchase's commercial grade and supplier are unknown. The CLIC nickel
-sensitivity case (3884) and cobalt sulfate (4447) use the same source
-market and still need their own supply review.
+purchase's commercial grade and supplier are unknown. The CLIC
+cobalt sulfate inventory (4447) uses the same source market and
+still needs its own supply review.
 
 The published process description supports the product identity and a
 production route, but does not establish utilities, releases or how
@@ -25220,16 +25220,21 @@ and upstream production.
 `Peru land freight reference table, Lima–Cajamarca <https://busquedas.elperuano.pe/api/visor_html/1962212-2>`_,
 `Vásquez, section 3.1.2, mine access leg <https://repositorio.unc.edu.pe/bitstream/handle/20.500.14074/4483/Tesis%20Profesional_Jhenifer%20V%C3%A1squez.pdf?isAllowed=y&sequence=1#page=60>`_.
 
-The original Canadian nickel workbook gives a separate sodium
-hydrosulfide purchase and hydrogen sulfide input. The Xinjiang cobalt
-source gives separate sodium hydrosulfide and sodium sulfide masses.
-These two inventories still need evidence for the grades purchased.
+The Xinjiang cobalt source gives separate sodium hydrosulfide and
+sodium sulfide masses. A separate regional petrochemical design
+specifies 32% liquid sodium hydrosulfide. At that grade, 7.35 kg of
+solution would contain 2.35 kg of active reagent. If the inventory's
+7.35 kg denotes active reagent, the same grade would require about
+23.0 kg of delivered solution. The regional design establishes a
+plausible commercial grade. The cobalt source still needs a check
+of its reporting basis and supplier.
 `Peru transport authorization 650-2018, solution cargo and Yanacocha route <https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7>`_,
 `Peru transport report 1177-2024, 70% cargo and route list <https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21>`_,
 `Peru PRODUCE decision 416-2023, raw material sourcing and solution finishing <https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=20>`_,
 `Shandong Jindian exports to Peru and Chile <https://weifang.iqilu.com/wfminsheng/2024/0315/5617849.shtml>`_,
 `BAT4EVER workbook, 0.Ni rows 388 and 405 <https://zenodo.org/records/12724733>`_,
 `TianGong Xinjiang cobalt sulfate inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Xinjiang Longdu environmental assessment, section 3.1.2 <https://www.jmser.gov.cn/u/cms/jmsexrmzfw/202408/2116352232vp.pdf#page=43>`_,
 `Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
 The Jiangmen refinery design provides a separate check on
@@ -25267,6 +25272,19 @@ charges the native hydrogen sulfide supply without a refinery
 recovery credit.
 `Furberg et al., Tables S1, S2 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_,
 `Genesis Energy, US sodium hydrosulfide specification <https://www.genesisenergy.com/sites/default/files/2022-10/NaHS_30-47_Spec.pdf>`_.
+
+The Canadian low-case nickel refining inventory (3884) reuses this
+plant-gate helper for the 0.00099 kg sodium hydrosulfide purchase
+per kilogram of nickel. The workbook records it separately from
+the 0.0024 kg hydrogen sulfide input. A North American supplier
+offers liquid sodium hydrosulfide in Canada, and the Canadian
+government reports imports. BrightPath keeps the workbook's reagent
+mass. The helper represents production of an aqueous
+grade. The workbook gives no actual concentration, supplier or
+finished-product freight route.
+`BAT4EVER workbook, 0.Ni rows 388 and 405 <https://zenodo.org/records/12724733>`_,
+`Canadian assessment, section 4.1 <https://www.canada.ca/content/dam/eccc/documents/pdf/pded/hydrogen-sulfide-sodium-sulfide-and-sodium-sulfide/updated-draft-assessment-h2s.pdf>`_,
+`Genesis Energy, Canadian product documents <https://www.genesisenergy.com/operations/sulfur-services-tdc/tdc-customer-resources>`_.
 
 The US ammonium paratungstate inventory has two separate wastewater
 exchanges. BrightPath corrects the first from 6.17 cubic metres to

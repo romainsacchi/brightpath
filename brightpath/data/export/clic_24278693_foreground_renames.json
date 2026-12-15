@@ -9202,43 +9202,6 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original BAT4EVER nickel-sensitivity workbook records this separate sodium hydrosulfide purchase. It gives no commercial grade or supplier. Keep its mass and the independently recorded hydrogen sulfide input. A comparable North American supply needs a documented production boundary and product form.",
-      "links": [
-        {
-          "consumer_id": 3884,
-          "consumer_publication": 6085,
-          "exchange_index": 24,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.00099,
-          "archived_comment": "Source 0.Ni!A405; published amount 0.00099 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
-          "runtime_owner": {
-            "source_version": "3.12",
-            "code": "686148d0a840591eb650da866c08aa2f",
-            "identity": [
-              "nickel refining, class 1, supply sensitivity, low case",
-              "nickel, class 1",
-              "CA",
-              "kilogram"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-8c8d6eca86ab40498da43f6b06f529c6"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Ni row 405)",
-        "https://zenodo.org/records/24278693 (CLIC record 3884, publication 6085, exchange 24)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sodium hydrosulfide",
-        "sodium hydrosulfide",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
       "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. It does not state the hydrosulfide concentration or commercial form. Keep both masses and establish a matching supply before using this exchange.",
       "links": [
         {

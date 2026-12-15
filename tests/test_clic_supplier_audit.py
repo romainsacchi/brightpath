@@ -6601,16 +6601,23 @@ def test_australian_copper_restores_only_the_reviewed_purchases_and_dry_tailings
 
 
 @pytest.mark.parametrize(
-    "recipe_id, amount, electricity_location, delivery",
+    "recipe_id, version, amount, electricity_location, delivery",
     [
-        ("clic-yanacocha-sodium-hydrosulfide-delivered", 0.3774915121327522, "PE", 0.925 / 0.43),
-        ("clic-us-tungsten-sodium-hydrosulfide-at-plant", 0.04987320371935756, "US", None),
+        ("clic-yanacocha-sodium-hydrosulfide-delivered", "3.10", 0.3774915121327522, "PE", 0.925 / 0.43),
+        ("clic-us-tungsten-sodium-hydrosulfide-at-plant", "3.10", 0.04987320371935756, "US", None),
+        ("clic-us-tungsten-sodium-hydrosulfide-at-plant", "3.12", 0.00099, "US", None),
     ],
 )
-def test_hydrosulfide_preserves_active_mass_and_limits_the_helper(recipe_id, amount, electricity_location, delivery):
+def test_hydrosulfide_preserves_active_mass_and_limits_the_helper(
+    recipe_id, version, amount, electricity_location, delivery
+):
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"]["bp-0855fe43ba88e1af"]
-    (scope,) = [scope for scope in audit.reviewed_recipe_alternatives(decision) if scope["recipe_id"] == recipe_id]
+    (scope,) = [
+        scope
+        for scope in audit.reviewed_recipe_alternatives(decision)
+        if scope["recipe_id"] == recipe_id and scope["exchange_match"]["amount"] == amount
+    ]
     (owner,) = scope["foregrounds"]
     (code,) = scope["runtime_foreground_codes"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -6618,11 +6625,11 @@ def test_hydrosulfide_preserves_active_mass_and_limits_the_helper(recipe_id, amo
         **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
         **scope["exchange_match"],
         "type": "technosphere",
-        "database": "ecoinvent-3.10-cutoff",
+        "database": f"ecoinvent-{version}-cutoff",
     }
     production = {**identity, "type": "production", "amount": 1}
     dataset = {**identity, "code": code, "exchanges": [production, purchase]}
-    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", version, "cutoff"), audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
     doc = audit.document([dataset], context)
     result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
