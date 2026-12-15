@@ -30886,7 +30886,11 @@ steam per kilogram of mixed output. The wastewater table also
 distinguishes 1.9 tonnes per hour of water sent for treatment
 from circulating cooling water. The plan gives design values
 for the combined line. It does not assign them to 2-ethylhexanol
-or give a composition for the syngas.
+or give a composition for the syngas. Assuming a one-to-one
+hydrogen-to-carbon-monoxide molar ratio, the combined feed is
+1.19 normal cubic metres per kilogram of the two main outputs,
+or 1.07 if the isobutanol is included. These averages bracket
+Shuguang's product-specific estimate of total gas demand.
 `Changqingqiao industrial plan, Tables 6-11-1 to 6-11-4 <https://www.ningxian.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2022/08/30/202208301559405282.pdf#page=124>`_.
 
 A partial UVEK screen using the reported propylene range's midpoint,
@@ -31021,19 +31025,6 @@ allocation of their joint inputs to the alcohol.
 `Chinese Ministry of Environmental Protection, Table B.5 <https://www.mee.gov.cn/gkml/hbb/bgg/201712/W020180108392887933177.pdf#page=154>`_,
 `Nanjing Chengzhi Yongqing environmental assessment summary <https://www.chengzhinj.com/news/89.html>`_.
 
-The Qingyang coal-chemicals plan separates synthesis gas and pure
-hydrogen and includes steam and process wastewater for the
-joint butanol and octanol plant. Under a one-to-one molar synthesis
-gas assumption, its design inputs are 0.738 normal cubic metres of
-synthesis gas and 0.456 of separate hydrogen per kilogram of the two
-main alcohols. Including the listed isobutanol coproduct in the
-denominator would reduce the combined figure from 1.19 to 1.07
-normal cubic metres per kilogram. These two plant averages bracket
-Shuguang's octanol estimate. They provide a cross-check for total gas
-demand, with no basis for assigning Qingyang's split or steam demand
-to octanol alone. The published water figure is recirculating cooling
-water. Treat it as a utility duty rather than a freshwater withdrawal.
-
 The Nanjing Nuoao retrofit gives separate coefficients for the
 butyraldehyde and 2-ethylhexanol stages. It uses 1.181 kg of
 n-butyraldehyde and 0.036 kg of direct hydrogen per kilogram of
@@ -31070,6 +31061,46 @@ before accounting for other inputs and outputs. The flowsheet also
 adds treatment reagents and removes salt, sludge and waste oil.
 The public totals do not close a water balance for P507 or establish
 its freshwater demand.
+
+The P507 batch diagram identifies 721.3 kg of sodium chloride in
+two wastewater streams per 1,500 kg of saleable P507, or 0.481 kg
+of dissolved salt per kilogram before shared treatment. It also
+identifies about 0.040 kg of chlorinated coproduct from the finishing
+line. The design assigns the mixed crystallized salt from four
+production lines to sale as industrial-grade sodium chloride. It
+handles the separate SN100 salt as potentially hazardous waste.
+The existing plant's tested salt contains at least 98.62% sodium
+chloride. These figures support tracking salt recovery separately
+from wastewater treatment, but the plant-wide sale quantity does
+not establish the recovered amount attributable to P507. The native
+UVEK powdered sodium chloride at plant is a candidate only if the
+recovered salt's actual use supports that displacement.
+
+The Chinese environmental technology platform reports
+37.4 kWh per tonne of water evaporated in an industrial sodium
+chloride recovery case. The US EPA's chlor-alkali guide gives a
+separate 41 kWh per tonne screening value. Applying both to the
+Luoyang condensate estimate, calculated as the combined wastewater
+feed minus the reported evaporation loss and allocated by each line's
+raw wastewater mass, gives 0.32–0.36 kWh per kilogram of P507.
+This scenario neglects the mass of solids and treatment chemicals
+in the evaporation balance. Using the Chinese UVEK medium-voltage
+grid, the electricity alone contributes about 0.23–0.25 kg CO₂e per
+kilogram of P507. That power may already be part of the site-wide
+electricity figure. Keep it separate only in screens that exclude
+site-wide electricity.
+
+Tables 3-31 and 3-34 assign different dissolved solids concentrations
+to the same condensate stream going to the treatment plant. Applying
+either table to the same volume gives about 1.6 or 109 g of dissolved
+solids per kilogram of P507 under the wastewater mass allocation.
+The UVEK sewage treatment classes cannot stand in for the salt
+removal or settle this discrepancy. An auditable model needs an
+outlet balance for the evaporator and the recovered salt.
+`Luoyang design, Figure 3-6, P507 batch balance <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=113>`_,
+`Luoyang design, Section 8.2.2 and Table 8-4, recovered salt <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=648>`_,
+`Chinese environmental technology platform, sodium chloride recovery case <https://www.ceett.org.cn/techArea/waterArea/kjcg/xjjs/602095186993221.shtml>`_,
+`US EPA chlor-alkali energy guide, mechanical vapor recompression <https://www.energystar.gov/sites/default/files/2025-01/EPA_ES_Chlor-Alkali_Guide_20250114.pdf#page=122>`_.
 
 The existing Sannuo plant sends its saline P507 wash stream through
 evaporation and returns that condensate to production. Its other
