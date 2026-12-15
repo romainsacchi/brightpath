@@ -13147,6 +13147,25 @@ annual releases from the tailings facility.
 `Northam 2026 financial results, Booysendal sales and production tables <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=131>`_,
 `Northam 2026 sustainability report, Booysendal North tailings facility <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=120>`_.
 
+Treating each reported year-end disturbed area as occupied for a
+year, the same 160 g/t concentrate scenario gives 0.083 and
+0.088 square-metre years per kg of concentrate in 2025 and 2026.
+These figures cover the whole Booysendal site before allocating any
+burden to chrome concentrate. The paired site electricity demands
+are approximately 4.06 and 4.03 kWh per kg. The two tailings
+facilities are part of the site footprint, so a helper using that
+footprint would need to check for overlap before adding the land
+occupation of a separate tailings service.
+
+Northam reports 62 ha for the North tailings facility and 68 ha for
+the current South facility, with 184 ha projected after expansion.
+It reports no current underground backfill at Booysendal. Its
+published footprints can help separate tailings land from other mine
+land, but they do not give earlier land cover, post-closure occupation,
+water releases or a facility-specific allocation to concentrate.
+`Northam 2026 results, Booysendal metal output and land use <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=133>`__ and
+`Northam 2026 sustainability report, tailings facilities and backfill, pp. 232–233 <https://northam.co.za/all-categories/send/189-2026/1635-sustainability-2026#page=117>`__.
+
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
 2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
@@ -37550,8 +37569,16 @@ two workbook credits. UVEK's native references cover refined metals
 and other refinery outputs. Before modelling a concentrate credit,
 confirm the displaced product and its contained metals. Avoid crediting
 refined metal per kilogram of concentrate.
+Vale's merchant Sudbury copper concentrate gives a separate
+comparison. It contains 27–34% copper and 2–9 g of platinum per dry
+tonne, compared with 87.5 g of platinum per tonne in the supplier
+selected by the workbook. Its published moisture range is 7–9%.
+The copper product sheet therefore cannot supply an assay or moisture
+correction for the two credits. Confirm the identity of the credited
+stream before applying either specification.
 `BAT4EVER workbook, sheet 0.Ni, rows 182 and 429 <https://zenodo.org/records/12724733>`_,
 `Vale Ontario Operations technical report, Section 14 <https://valebasemetals.com/wp-content/uploads/2026/06/Exhibit-96.3_Vale_TRS_Sudbury.pdf#page=189>`_,
+`Vale Sudbury merchant copper concentrate, product specification <https://vale.com/documents/d/guest/sudbury-concentrates>`__,
 `South African production stages and concentrate reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/documentation>`_.
 
 The formaldehyde purchases use the separate active-mass approval
