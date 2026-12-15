@@ -24712,6 +24712,50 @@ releases for the isolated product, plus a market delivery scenario.
 `Yantai Donghua environmental assessment, sections 2.3.6 and 2.3.8 and Tables 2.3-17 and 2.3-18 <https://www.yantai.gov.cn/cms_files/jcms1/web1/site/attach/0/f067a4baf35a4469a62122c87f725ef7.pdf#page=118>`__,
 `Zhejiang NHU, acrolein product and bulk transport <https://www.cnhu.com/productChemicalsInfo/163/zh-cn>`__.
 
+The original SHIFT6m file records 0.5862 kg of acrolein per 0.8 kg
+of 8-hydroxyquinoline and gives no assay. A commercial-grade proxy
+is therefore appropriate to screen on a delivered-mass basis.
+The open Process Atlas design represents inhibited acrolein at
+about 97% purity, within the commercial range reported by IARC.
+It models isolated product at storage, internal heat recovery and
+incineration of the acidic side stream. This is an alternative to
+the Yantai design, which recovers acrylic acid. The two treatment
+routes should be evaluated separately.
+
+A partial Brightway screen for the Atlas case uses native UVEK:2025
+propylene, electricity, heat, natural gas and regional freight.
+Its climate result is about 2.07 kg CO₂-equivalent per kilogram
+of commercial product, including the model's direct fossil CO₂
+once. At the archived dose, that is about 1.21 kg CO₂-equivalent
+per 0.8 kg of 8-hydroxyquinoline from the screened acrolein inputs
+alone. The screen excludes cooling water, inhibitor and catalyst
+supply, wastewater treatment and unquantified releases.
+
+The Atlas calculation gives about 13 mg of acrolein per kilogram
+in controlled exhaust. At Puyang Huaxing's 4,000-tonne line,
+acceptance tests quoted in a public filing give 10 g per hour
+at the treated outlet. Scaling those tests to the rated annual
+output and assuming 8,000 operating hours gives about 20 mg per
+kilogram. That is a comparison of treated stack emissions.
+The tests do not quantify routine losses outside the stack.
+
+Holding the screened UVEK inputs fixed and using the historical
+US EPA estimate for isolated production instead gives a partial
+freshwater ecotoxicity score of 2.93 CTUe per kilogram, compared
+with 1.51 for the Atlas exhaust. The corresponding partial
+non-cancer human toxicity scores differ by a factor of about
+46. The historical estimate separates stack and fugitive releases.
+The large difference comes from acrolein itself, and the two
+scenarios do not measure the range across modern plants.
+The stack benchmark supports the choice of a production route.
+The mapping remains open pending a justified fugitive inventory
+and treatment of the acrolein-bearing purge.
+`SHIFT6m original inventory, LP:8-hydroquinoline <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Process Atlas, acrolein design version 36775e5 and its LCI <https://atlas.cheme-as-code.org/processes/acrolein-1/#lca>`__,
+`IARC, acrolein technical products and impurities, section 1.1.4 <https://www.ncbi.nlm.nih.gov/sites/books/NBK589593/>`__,
+`Puyang Huaxing production line acceptance tests, CN110357189A, paragraph 0060 <https://patentimages.storage.googleapis.com/70/ed/da/6c163563c11ec2/CN110357189A.pdf#page=8>`__,
+`US EPA, isolated acrolein estimate, Tables 2-5 and 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
