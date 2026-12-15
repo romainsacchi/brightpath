@@ -20683,6 +20683,23 @@ changing either the quantity or the supplier.
 `Chinese casting patent CN108356215B, Example 1 <https://patents.google.com/patent/CN108356215B/zh>`_,
 `Yuneng environmental assessment, smelter materials table <https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmspqgs/202505/P020250526405487457519.pdf#page=122>`_.
 
+The published copper smelter quality specification calls for at
+least 98% barium sulfate on a dry basis, at most 0.004% iron and
+at least 99.8% passing a 325-mesh sieve. The 250-mesh ground ore
+candidate does not document all three properties. A separate
+casting patent describes an alternative powder made by calcining and
+fine-grinding lower-grade barite. This route would add processing
+beyond ore extraction and ordinary grinding. Its spray mixture
+contains about 9–13% dry compound by mass. Applying that range to
+the archived 60.3 kg would give about 5.4–7.8 kg of compound per
+tonne of copper if the exchange measured prepared slurry. That
+would bring the dose closer to the other plant reports, while the
+source still leaves the actual grade and the purchase basis open.
+Keep the caster's barium sulfate demand distinct from the
+Rönnskär ground-barite approval.
+`Liu et al., casting grade, section 3.3.3 <https://enfijournals.enfi.com.cn/lskyen/article/pdf/20220303#page=3>`__ and
+`CN110479955B, ground barite powder and slurry, claims 1 and 6 <https://patents.google.com/patent/CN110479955B/zh>`__.
+
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
 UVEK's current ENTSO-E grid at the same delivered voltage. It includes the
