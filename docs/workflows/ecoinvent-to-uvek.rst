@@ -35720,6 +35720,18 @@ with a documented grade and compatible refinery boundary.
 `Tongling development zone, Jinguan expansion notice, existing plant capacity <https://jjjskfq.tl.gov.cn/tlsjjskfq/c00029/pc/content/content_1926072148369924096.html>`_,
 `TianGong copper anode slime recovery, raw feed and copper telluride output <https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde%4001.01.001/exchanges>`_.
 
+Yunnan Copper's study gives historical raw-slime ranges of 5–20 kg
+of tellurium and 20–50 kg of selenium per tonne, with 25–30% water
+listed in the general composition table. At the upper ends, the
+CLIC recovery model would need about 77% tellurium recovery and
+91% selenium recovery. The study's actual pilot feed contained
+12.3 kg of tellurium and 38.2 kg of selenium per tonne. Even with
+complete recovery it would fall short of both outputs. The historical
+ranges do not show whether the upper concentrations occurred
+together. Keep the delivered moisture basis and the grade tied to
+the same feed before using an assay to qualify the UVEK supplier.
+`Wang and Feng, Yunnan Copper pressure-leaching study, Tables 1–3 <https://www.engineering.org.cn/sscae/CN/1160099993522594726>`_.
+
 The Swedish and rest-of-world markets for anode slime from electronic
 scrap are a separate case. Each passes through one kilogram from a
 single secondary copper refinery, with no freight or losses. They now
