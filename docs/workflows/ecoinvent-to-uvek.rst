@@ -13883,6 +13883,29 @@ water doses do agree with their own source table.
 `BAT4EVER workbook, 0.Li and 0.Precursors <https://zenodo.org/records/12724733>`_,
 `Khakmardan et al., primary-data Greenbushes 6% concentrate inventory <https://doi.org/10.1016/j.jclepro.2025.145123>`_.
 
+Public Greenbushes operating reports provide an independent basis for
+screening a replacement of the full concentration stage. The 2024
+operation processed about 5.6 million tonnes of feed at 2.18% Li₂O
+to produce 1.42 million tonnes of mixed concentrates, about 95% of
+which were 6% chemical grade. This gives 3.94 kg of ore per kg of all
+concentrates. One chemical-grade line used about 6.05 and 4.77 kg of
+ore per kg of output in 2021 and 2022, respectively, as recovery
+improved. Both operating periods used ore near 2% Li₂O. None of
+these balances supports the original low-grade ore input.
+
+Dividing Talison's 2024 reported totals by the mixed concentrate
+output gives about 1.14 MJ of diesel, 0.114 kWh of purchased electricity
+and 2.25 litres of reported water consumption per kg of concentrate.
+Water withdrawal and regulated discharge are about 2.43 and 0.16 L/kg.
+The operator reports rainwater collection, mine dewatering and
+internal reuse. The reported totals cover shared equipment, grades
+and supporting activities. Use them to check a full-stage inventory.
+The plant tables and water report still need a consistent separation
+of mining and concentration before either stage can be linked alone.
+`IGO, 2024 Greenbushes processed ore and concentrate output <https://www.igo.com.au/site/pdf/871f9559-e640-4987-b9a0-b1740dafb6d9/Greenbushes-CY24-Resources-and-Reserves.pdf?Platform=ListPage#page=1>`__,
+`Greenbushes technical report, Table 14-4 <https://www.sec.gov/Archives/edgar/data/915913/000091591323000037/exhibit9611231202210-k.htm>`__ and
+`Talison 2024 sustainability report, environmental performance, printed pp. 72–74 <https://static1.squarespace.com/static/5c0754e24611a07f1ab91992/t/68511903a861164b37ea16de/1758102635710/Talison%2B2024%2BSustainability%2BReport%2Bv2%2BWEB.pdf>`__.
+
 The three cobalt acetate inventories (3827, 3842 and 3844) use the same
 negative formic acid proxy for carbonic acid. Their workbook specifies
 cobalt carbonate and gives the companion carbonic acid quantity on the
