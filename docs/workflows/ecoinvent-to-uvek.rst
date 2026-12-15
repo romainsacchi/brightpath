@@ -43609,6 +43609,39 @@ Retained gas links record the approximate fuel-use difference
 on a common energy basis. Reviewed passenger-car links preserve size, fuel type
 and Euro class, with differences in fuel blends recorded.
 
+The Irish municipal incineration candidate needs its own residue routes.
+UVEK:2025 provides a Swiss mixed-waste incinerator. At Poolbeg, the Irish
+EPA reports that bottom ash went abroad for recycling and that air
+pollution control residues went to a separate recovery route. In 2021,
+per kilogram of waste accepted, Poolbeg generated about 0.181 kg of
+bottom ash, 0.042 kg of air pollution control residue and 0.00046 kg
+of boiler ash. The 2022 report independently gives 0.174 kg of
+non-hazardous waste and 0.043 kg of hazardous waste per kilogram accepted.
+It also gives 0.0012 kWh of imported electricity, 0.059 MJ of diesel,
+0.34 L of public water and 0.78 kWh of net electricity exported.
+The quantities use waste accepted as the denominator. They are specific
+to Poolbeg. Exported electricity is a coproduct quantity.
+`Poolbeg 2021 annual report, Tables 13–14 <https://leap.epa.ie/docs/d0513651-976f-4c11-bcb8-4091a65c25ab.pdf#page=32>`_,
+`Irish EPA Poolbeg licence review, p. 18 <https://epawebapp.epa.ie/licences/lic_eDMS/090151b28086bb8e.pdf#page=18>`_,
+`Poolbeg 2022 annual report, Tables 2–4 and 13–14 <https://leap.epa.ie/docs/b8612fe4-0383-493e-9cd4-b79229e9a3cd.pdf>`_.
+
+The expansion assessment gives about 0.76 kg of direct fossil CO₂
+per kilogram for the additional waste stream. Use that as a design
+comparison and obtain annual stack loads for the operating mix.
+Carranstown accepted about 208,000 tonnes of non-hazardous waste and
+8,900 tonnes of hazardous waste in 2021. Poolbeg accounted for about
+74% of the combined non-hazardous intake at the two plants. That is a
+screening weight because the Carranstown totals include non-municipal
+wastes. Carranstown separates metals and sends remaining bottom ash
+for landfill cover and road construction. A national helper needs
+municipal-waste-specific loads, verified treatment for the exported
+residues and a plant-gate boundary that excludes inbound collection.
+The Irish incineration candidate remains blocked.
+`Poolbeg expansion assessment, Tables 10-5 and 10-6 <https://www.pleanala.ie/publicaccess/EIAR-NIS/309812/DWTE%20s.226%20EIAR%20Volume%2002%20Main%20Report%20Final%202021-03-10.pdf#page=128>`_,
+`Carranstown 2021 annual report, Table 15 <https://epawebapp.epa.ie/licences/lic_eDMS/090151b280810679.pdf#page=36>`_,
+`Carranstown operational report, Figure 9 and residue handling <https://epawebapp.epa.ie/licences/lic_eDMS/090151b28093004f.pdf>`_,
+`Swiss waste inventory guidance, municipal incineration <https://doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf#page=37>`_.
+
 Croatian oil-fired electricity without a specified heat output now uses the
 Croatian UVEK producer instead of the multinational UCTE mix. It supplies
 electricity at the plant and uses nearly the same fuel energy per kWh.
