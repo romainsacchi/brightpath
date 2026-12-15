@@ -22863,6 +22863,23 @@ silicon carbide fibre inventory and a compatible ceramic
 densification step before matching the three GENESIS purchases.
 `Halter et al., sections 2 and 3.1, product definitions and modelling boundaries <https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/127489/file/127489.pdf#page=3>`_.
 
+A Xiangtan research proposal identifies a separate burden for
+composite processing. The site would buy 25.6 kg of silicon carbide
+fibre tube preforms and 2 kg of other fibre products per year. Its
+tube lines coat the bought preforms, while a separate line makes
+29.5 kg of composite articles by impregnation and pyrolysis. The
+400,000 kWh annual figure covers the entire research site. Dividing
+it by the 29.5 kg would assign the two tube lines and other shared
+loads to the articles. The proposal sends used scrubber water for
+hazardous waste treatment and pretreated cleaning water to the
+sewer. A separate Hunan proposal produces just 2 kg of silicon
+carbide fibre per year for research alongside much larger
+carbon-composite outputs. These projects identify different stages
+and treatment routes, but neither provides operating electricity or
+waste quantities per kilogram of commercial fibre or engine stock.
+`Xiangtan composite research site, proposed environmental approval notice <https://hns.qianlima.com/zbcontent-603118640.html>`__,
+`Hunan Sanqi, environmental assessment public notice <https://www.huanbao58.com/detail.php?itemid=5584>`__.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
