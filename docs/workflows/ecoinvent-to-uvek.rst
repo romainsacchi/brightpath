@@ -12873,6 +12873,36 @@ establish consumption or the volumes returned to the watershed.
 `African Mineral Standards, Booysendal North UG2 certificate AMIS 0801 <https://amis.co.za/product/pgm-6e-190-19g-t-ug2-conc-za/>`_,
 `Northam 2026, Booysendal North UG2 production and ore stockpiles <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=133>`_.
 
+The competent person's report gives a North UG2 product grade of
+160 g/t of the four precious metals and distinguishes dense-medium
+separation from flotation. Applying that grade as a scenario to
+Booysendal's combined 2025 precious-metal output gives about
+99,600 tonnes of dry PGM concentrate. The 2025 waste table reports
+397,001 tonnes of dense-medium rejects and 5,775,615 tonnes of
+tailings, all of the latter placed on land. On the scenario's
+product basis these are about 4.0 kg of coarse rejects and 58.0 kg
+of tailings per kg of PGM concentrate, before allocation. Including
+the reported chrome output leaves about 15,000 tonnes of the
+combined ore feed unaccounted for, or 0.21%. The grade comes from
+one stream, and the annual totals cover the operation. This is a
+cross-check of scale, without a measured annual PGM concentrate
+mass or a complete solids balance.
+
+The chrome line accounts for about 12.2% of Booysendal's reported
+revenue in 2025 and 8.7% in 2026. These percentages are benchmarks
+for allocating shared inputs by value. They include the effects
+of bought-in concentrate, stock movements and sales terms, and
+cannot be applied as North UG2 allocation factors without further
+checks. The North mine's tailings facility is partly lined and
+pumps water directly back to the concentrator. Keep the coarse
+rejects and tailings separate in a future helper. The public
+figures do not establish the coarse rejects' destination or
+annual releases from the tailings facility.
+`Northam competent person's report, section 1.8.2 <https://clientportal.jse.co.za/Content/JSEHotlinesItems/JSE%20Service%20Hotline%2018721%20EQM%20-%20Northam%20Prospectus%20%28Attachment%29.pdf#page=209>`_,
+`Northam 2025 ESG waste data <https://www.northam.co.za/all-categories?catid=179&id=1572%3Aesg-data-tables-2024&task=download.send#page=22>`_,
+`Northam 2026 financial results, Booysendal sales and production tables <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=131>`_,
+`Northam 2026 sustainability report, Booysendal North tailings facility <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=120>`_.
+
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
 2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
