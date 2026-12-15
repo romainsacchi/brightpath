@@ -48052,6 +48052,43 @@ glycine supply or just delivery was intended before replacing the link.
 `GENESIS assembled SOFC workbook, row 95 <https://zenodo.org/records/8250228>`_,
 `Pingdingshan industrial glycine assessment <https://sthjj.pds.gov.cn/contents/11330/347487.html>`_.
 
+The assembled workbook also labels the internally modelled lanthanum
+nitrate activity as transport only in the lanthanum manganite
+powder inventory (row 152). The formula links the full activity
+in the same workbook. A commercial glycine purchase would be
+consistent with the published SOFC manufacturing cost study,
+which treats glycine as a purchased input. The original
+GENESIS engineering worksheet separately describes synthesis,
+so the intended boundary still needs confirmation.
+
+If the intended exchange is a complete purchase, the Cangzhou
+Huachen assessment gives a plant-gate industrial material balance.
+Per kilogram of glycine it reports about 1.85 kg of chloroacetic
+acid solution, 0.571 kg of ammonia, 0.040 kg of fresh methanol and
+1.05 kg of ammonium chloride coproduct. The methanol recirculating
+within the plant is excluded from its purchase. The published
+Process Atlas concept gives 1.776 kg of 75% acid solution,
+0.480 kg of ammonia and 0.742 kg of recovered ammonium chloride
+per kilogram. It estimates 16.1 MJ of useful steam heat and
+0.084 kWh of electricity. It is a design estimate and does not
+determine the industrial plant's acid concentration, utilities
+or allocation to recovered salt.
+
+A read-only screen with UVEK chloroacetic acid, ammonia and
+methanol gives 3.76 kg CO₂e per kilogram of glycine for the
+Cangzhou material inputs, assuming 75% active acid and including
+the stated hydrochloric acid input. The concept inputs plus
+Chinese gas heat and power give 4.29 kg CO₂e per kilogram.
+Both are partial results. They exclude the catalyst, salt
+allocation and downstream waste treatment. The Cangzhou
+result also excludes site energy. These values describe the
+potential importance of the production stage, with no bearing
+on what freight was intended in the archived exchange.
+`GENESIS assembled SOFC workbook, rows 95, 108–109 and 152 <https://zenodo.org/records/8250228>`_,
+`PNNL SOFC manufacturing report, Table 26 <https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-22732.pdf#page=26>`_,
+`Cangzhou Huachen industrial assessment, Table 3.2-23 <https://qxb-img-osscache.qixin.com/qianlima/%E6%B2%A7%E5%B7%9E%E5%8D%8E%E6%99%A8%E7%94%9F%E7%89%A9%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%E5%B7%A5%E4%B8%9A%E7%BA%A7%E7%94%98%E6%B0%A8%E9%85%B8%E5%8F%8A3%E4%B8%87%E5%90%A8%E9%A3%9F%E5%93%81%E7%BA%A7%E6%B0%A8%E5%9F%BA%E9%85%B8%E6%8A%80%E6%9C%AF%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8B%9F%E6%89%B9%E5%87%86%E7%8E%AF%E8%AF%84%E6%96%87%E4%BB%B6%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_362527732_229718734.pdf#page=150>`_,
+`Process Atlas, glycine concept inventory <https://atlas.cheme-as-code.org/processes/glycine-1/>`_.
+
 The same SOFC plant uses 3.8388 g of urea in the yttria-stabilised
 zirconia precursor. The native European storehouse reference is
 kilograms of nitrogen, so the conversion represents the original
