@@ -45015,6 +45015,28 @@ fluorinated releases and shared treatment remain open.
 `Haidefu commissioning report, sections 4.2.1.2 and 4.2.1.8 and Tables 9.1.1 and 9.2.4 <https://oss.fjhb.org/202408/14/200846/7450/%E6%B5%B7%E5%BE%B7%E7%A6%8F%E9%98%B6%E6%AE%B5%E6%80%A7%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A-%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=141>`_,
 `Fujian emergency management authority, Haidefu licence entry <https://yjt.fj.gov.cn/zwgk/tzgg/yjglt_gb/202409/t20240919_6523782.htm>`_.
 
+Haidefu's shared incinerator received about five tonnes of liquids
+and gases on each of those two monitoring days. Assigning all that
+waste to the monomer output would give 190–198 g per kilogram of
+TFE. This is an allocation ceiling for those days. The monitored
+superheater separately emitted about 7.3 mg of unsized particulate
+matter per kilogram of TFE on the same 24-hour basis. The shared
+incinerator cannot be represented by that stack measurement.
+
+The Shandong Qifu project plan gives a second check on recovered
+acid. Its monomer unit uses 1.91 kg of HCFC-22 per kilogram of TFE
+and reports 0.797 kg of recovered HCl as active acid. It reuses
+0.160 kg onsite and sends the equivalent of 0.637 kg to sale in
+20% solution. The plant uses all the TFE onsite. Its downstream
+hexafluoropropylene line pairs an estimated 0.53 tonnes per year
+of fugitive PFC-318 with 7.5 tonnes per year of the same gas sent
+to incineration. Those quantities describe the downstream line
+and distinguish a release from a treatment input. They leave the
+monomer line's fluorinated emissions and the shared treatment
+allocation unresolved.
+`Haidefu commissioning report, Tables 9.1.1 and 9.2.4 <https://oss.fjhb.org/202408/14/200846/7450/%E6%B5%B7%E5%BE%B7%E7%A6%8F%E9%98%B6%E6%AE%B5%E6%80%A7%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A-%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=141>`__ and
+`Shandong Qifu assessment, Tables 2-2 and 2-5 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_68b6a3350c81719cbf71820b_d77d1815f499327b7920d08de701f311.pdf#page=36>`__.
+
 The Dordrecht site offers a separate check on the monomer-stage
 utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
 gas and 91 TJ of steam to the combined monomer unit. Dividing by
