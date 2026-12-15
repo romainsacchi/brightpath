@@ -9215,6 +9215,30 @@ model. They do not supply the upstream pretreatment, chemical and
 heat inputs or the solid fibre loss treatment.
 `Zhang et al., Jiaxing wastewater measurements and removal, Tables 4 and 5 <https://html.rhhz.net/hjkxxb/html/20200312002.htm>`_.
 
+The Jiaxing study also measures 2.04 g of total nitrogen and 0.277 g
+of total phosphorus in the combined dyeing and rinsing wastewater
+per kilogram of fibre product. Applying its three plant-wide
+treatment efficiencies gives 0.67–1.29 g of residual total nitrogen
+and 0.017–0.179 g of residual total phosphorus on that same output
+basis. The nitrogen figures already include ammonium nitrogen.
+These are treatment scenarios derived from filtered samples. They
+give no salt balance, solid fibre losses or sludge yield.
+`Zhang et al., sampling method and Tables 4 and 5 <https://html.rhhz.net/hjkxxb/html/20200312002.htm>`__.
+
+A separate Aksu plant assessment documents reuse of a concentrated
+salt stream after evaporation and dye extraction. It reports
+3.58–3.65 g/L of total salts at the factory's combined outlet in
+April 2022. The outlet sends wastewater to the industrial park for
+further treatment. The upgrade also specifies landfill for pressed
+treatment sludge. An inventory based on this route would have to
+allow for recovered salt, the remaining wastewater and sludge. The
+mixed outlet measurement cannot give a final water release per
+kilogram of loose cotton. Keep the dyeing exchange open until a
+compatible process balance also covers the dye supply and fibre loss
+treatment.
+`Aksu Huafu environmental assessment, sections 9.3.3.2–9.3.3.3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202406/dc868e4a9ff04e24abd0f75e28872056/files/%E6%96%B0%E7%96%86%E9%98%BF%E5%85%8B%E8%8B%8F%E5%8D%8E%E5%AD%9A%E7%A7%91%E6%8A%80%E5%8D%87%E7%BA%A7%E5%BB%B6%E9%93%BE%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE24.6.21%E5%85%AC%E7%A4%BA%E6%8B%9F%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf>`__,
+`Xinjiang environmental authority, approval and treatment conditions <https://sthjt.xinjiang.gov.cn/xjepd/gwwjhpyb/202409/273f104283044c238a5add8d1b586767.shtml>`__.
+
 A reactive-dyeing helper also needs to account for salt. The EU
 textile reference gives 4–12 litres of liquor per kilogram of loose
 fibre in a batch autoclave. At an illustrative 8 litres per kilogram,
