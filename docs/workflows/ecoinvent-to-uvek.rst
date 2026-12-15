@@ -24812,6 +24812,19 @@ this evidence.
 `Tronox Namakwa atmospheric impact report, sections 2.2.2.3–2.2.2.4 <https://minedocs.com/20/Tronox-AtmosphericImpactReport-May2019.pdf#page=25>`_,
 `Gediga et al., surveyed sites and system boundary <https://link.springer.com/article/10.1007/s11367-019-01619-5>`_.
 
+Base Titanium, one of the companies named in the zircon survey,
+documents a different route at Kwale. Overflow from the separation
+plant's feed classifier returns to the wet concentrator to recover
+fine minerals. Tailings water also returns to the process-water
+system through settling ponds. The site assessment reports that
+recycled water supplies more than half of the mine's water
+requirement. This is a whole-site figure. It does not split the
+separation plant's outgoing water between internal recycle, solids
+management and final discharge. The Kwale evidence strengthens the
+case for distinguishing those routes before assigning a single
+helper to the three CLIC exchanges.
+`Kwale South Dune assessment, sections 2.6.1.5–2.6.1.7 <https://www.nema.go.ke/images/Docs/EIA_1810-1819/ESIA_1816%20Base%20Titanium%20South%20Dune%20Extension%20SR%202008-min.pdf#page=34>`__.
+
 The Chandala approval quantifies how a mechanical change affects the
 separation mill's water balance. It projects raising clay-fines solids
 from 25% to 75% with mechanical filtration and reducing water sent
