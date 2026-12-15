@@ -8850,6 +8850,24 @@ the dry industrial filter's carbon losses and release split.
 `Nessi, section 4.8.2 and Tables 4.29–4.31 <https://doczz.net/doc/2120608/politecnico-di-milano-prevention-activities-in-lca-of-mun...>`__,
 `Vilén, section 6.5 and Appendix 9 <https://aaltodoc.aalto.fi/server/api/core/bitstreams/03f19b92-e217-41a6-8738-d5eb41db0d5f/content>`__.
 
+The Parker, Arizona plant also accepts carbon used to filter air. Its
+permit describes mixing that feed with water for handling. After
+dewatering, the mixed feed to the furnace averages about 43% water
+by mass. The 2012 footprint model assumes equal shares of four feed
+types, with and without chlorine and from both air and liquid
+treatment. The afterburner accounts for 55% of the modelled gas use,
+and an alternative burner estimate was about three times as high.
+Its fuel and wastewater figures cover the mixed feed and do not give
+separate rates for air-filter carbon. The 2026 stack test plan includes
+CO₂ sampling but expressly excludes a carbon mass balance. Use these
+sources to identify treatment steps, including off-gas treatment and
+scrubber water treatment. An inventory for CLIC 3997 still needs dry
+media recovery and losses, with any CO₂ from the media separated from
+CO₂ from fuel.
+`Parker permit attachment, section B.2 <https://www.epa.gov/sites/default/files/2018-09/documents/002permit_attachment_section_b_-_facility_description_2018_09.pdf#page=7>`__,
+`He, Methods, Table 4 and Discussion <https://www.scribd.com/document/723492607/HeK-2012-granulatedenvironmental-footprint>`__,
+`Parker test plan, sections 4.4.4 and 5.1.1 <https://www.epa.gov/system/files/documents/2026-02/desotec-parker-az-facility-performance-demonstration-test-plan-2026-02.pdf#page=69>`__.
+
 Earlier US trials help distinguish losses of the dry medium from
 moisture and contaminants. Two rotary-tube runs estimated 1.9–2.1%
 total carbon loss using particle volume, with a separate sieve
