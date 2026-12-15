@@ -30696,6 +30696,23 @@ individual gas volumes or replace a coal gasification inventory.
 `Shuguang stock exchange disclosure, pp. 160–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=161>`_,
 `Process Atlas, concept design for the oxo-alcohol route, snapshot cea8fb8 <https://atlas.cheme-as-code.org/processes/2-ethylhexanol-1/>`_.
 
+The August prospectus traces the two gas streams to different operations.
+The plant cleans unshifted coal gas for synthesis gas and shifts a
+separate stream before purifying its hydrogen. For a screening case with
+equal volumes of hydrogen and carbon monoxide in the synthesis gas and
+no inert gas, the minimum reaction demands are 0.344 normal cubic metres
+of carbon monoxide and 0.688 of hydrogen per kilogram of alcohol. The
+reported combined intake of 1.13–1.18 normal cubic metres leaves about
+0.10–0.15 above the reaction minimum. Across that intake range, the
+synthesis-gas stream could be 0.69–0.98 normal cubic metres, with
+0.20–0.49 from the separate hydrogen stream. Pair these quantities
+within the reported total. These screening bounds assume the gases
+and product use the same reporting basis. They do not determine purge
+or coproduct loads or split the coal plant's burdens between its
+unshifted and shifted routes.
+`Shuguang prospectus, coal gasification and gas routing <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=158>`_,
+`Anqing retrofit assessment, oxo-alcohol reactions <https://qxb-img-osscache.qixin.com/qianlima/%E3%80%90%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA%E3%80%91%E5%85%B3%E4%BA%8E%E3%80%8A%E5%AE%89%E5%BA%86%E7%82%BC%E5%8C%96%E6%9B%99%E5%85%89%E4%B8%81%E8%BE%9B%E9%86%87%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B825%E4%B8%87%E5%90%A8/%E5%B9%B4%E4%B8%81%E8%BE%9B%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%E7%9A%84%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_256549846_161759516.pdf#page=45>`_.
+
 China's published factors for low-pressure oxo alcohol production
 give 1.815 kg of wastewater per kilogram of combined butanol and
 octanol output. The chemical oxygen demand falls from 6.229 g to
@@ -30705,6 +30722,17 @@ would give 1.70 kg of upstream wastewater and 0.085 g of residual
 chemical oxygen demand per kilogram of P507. These are scenario
 values for alcohol production. The P507 plant's own wastewater
 remains a separate treatment load.
+
+An earlier European industry reference isolates aldol condensation,
+hydrogenation and their washing streams. That boundary gives
+0.15–0.20 litres of wastewater per kilogram of alcohol and about
+0.4 g of residual chemical oxygen demand after pretreatment and
+biological treatment. The volume is broadly consistent with the
+Process Atlas estimate for its aqueous stream. It covers a narrower
+boundary than China's combined oxo-alcohol wastewater factor.
+Keep the shared utilities and upstream gas-production wastewater
+separate when comparing the two.
+`European Commission draft large-volume organics reference, Chapter 3, oxo alcohols <https://p2infohouse.org/ref/21/20562.pdf#page=65>`_.
 
 Nanjing Chengzhi Yongqing's oxo-alcohol line draws synthesis gas and
 hydrogen separately from a neighbouring plant. Its design makes
