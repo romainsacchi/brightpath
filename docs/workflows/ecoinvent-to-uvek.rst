@@ -42516,6 +42516,42 @@ European market. The other regional markets and named production
 routes stay blocked.
 `European Product Environmental Footprint method, section 4.4.3.4 <https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng>`_.
 
+The US, Chinese, Japanese, Korean and rest-of-world styrene markets
+also use both routes. Each draws on production assigned to its own
+region and includes road, rail and sea freight. The European helper
+represents a different production mix and uses inland barge freight.
+For the US, the EPA's 1990 facility list puts the joint propylene
+oxide route at about 15% of listed capacity. Channelview still reports
+both products, but also has a separate propylene oxide and tert-butyl
+alcohol line. Total site propylene oxide capacity therefore cannot
+provide a current weight for the styrene coproduct.
+`US EPA, styrene plants and routes, Table 4 <https://www.epa.gov/sites/default/files/2020-11/documents/styrene.pdf#page=32>`_,
+`Channelview South, current operations <https://www.lyondellbasell.com/en/locations/north-america/united-states/channelview-complex/channelview-south/>`_.
+
+Franklin Associates' US ethylbenzene and styrene inventory covers the
+main dehydrogenation route, including upstream ethylbenzene synthesis.
+Per kilogram of styrene it gives 0.781 kg of benzene, 0.288 kg of
+ethylene, 0.034 kWh of grid power and 0.401 m³ of boiler gas. The pipeline
+and barge inputs move feedstocks to the plant. Finished styrene would
+need a separate delivery leg. The USLCI version links boiler combustion
+as a separate service, while the report also gives 0.330 kg of direct
+process CO₂ and notes that this category includes flaring. At the US EPA
+standard-gas factor, boiler gas alone adds about 0.77 kg of fossil CO₂
+per kilogram of styrene. Track the two sources separately and check for
+overlap in the flare fuel before combining them. UVEK supplies the
+same benzene and ethylene molecules from European producers. A US
+helper still needs feedstock proxies that represent US routes, a
+separate joint production inventory and finished-product freight.
+The European industry reference gives a starting range for the joint
+process of 0.16–0.20 kWh of electricity and 11–14 MJ of gross steam per
+kilogram of styrene coproduced. The plant configuration, heat recovery
+and allocation between the saleable products still have to be checked
+before using those figures in a US supplier.
+`Franklin Associates, US unit process Table 14 and GWP discussion <https://www.americanchemistry.com/content/download/10598/file/Cradle-to-Gate-Life-Cycle-Analysis-of-General-Purpose-Polystyrene-Resin.pdf#page=45>`_,
+`Federal LCA Commons, USLCI styrene unit process <https://lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/e2884390-2613-3d46-81d2-6051ecadc9c2?commitId=978870b1695caa9519f55aa5904dfd348a823623>`_,
+`US EPA, natural gas combustion factor <https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf#page=2>`_,
+`EU large-volume organic chemicals reference, section 5.3.5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf>`_.
+
 Nine more liquid-feed steam crackers supply the same plant-gate ethylene
 by kilogram. Their source inventories use predominantly naphtha, and the
 native European model describes a naphtha-and-condensate industry mix.

@@ -9770,7 +9770,7 @@
       "disposition": "reject",
       "family": "missing market delivery",
       "fingerprint": "c180597cf6e1246313a0a4969990fccccabe344038dcc4081d241690023843ae",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The source market supplies styrene from region-specific dehydrogenation and joint propylene oxide production and includes road, rail and sea freight. The UVEK plant represents an older European production mix. The approved European delivery helper would also substitute inland barge delivery for the sea leg. An approval here needs a defensible regional production proxy and finished-product delivery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","JP","kilogram"],"inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f","metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077","reference_outputs": [[1.0,true]]
         },
@@ -242546,7 +242546,7 @@
       "disposition": "reject",
       "family": "missing market delivery",
       "fingerprint": "ec581fbf1523768baaa624a99b9029833b8a323082d8616e604e7c42814062a1",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The source market supplies styrene from region-specific dehydrogenation and joint propylene oxide production and includes road, rail and sea freight. The UVEK plant represents an older European production mix. The approved European delivery helper would also substitute inland barge delivery for the sea leg. An approval here needs a defensible regional production proxy and finished-product delivery. Franklin Associates Table 14 and its USLCI counterpart provide a public US dehydrogenation foreground with separate boiler combustion. The published freight moves incoming materials. The US market still needs regional feedstock suppliers, the joint route and outbound freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","US","kilogram"],"inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3","metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204","reference_outputs": [[1.0,true]]
         },
@@ -375363,7 +375363,7 @@
       "disposition": "reject",
       "family": "missing market delivery",
       "fingerprint": "8e1a099ba3154e89859f8da5b4f0e382cc677f9aa56093a8b22627ea578b7cc4",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The source market supplies styrene from region-specific dehydrogenation and joint propylene oxide production and includes road, rail and sea freight. The UVEK plant represents an older European production mix. The approved European delivery helper would also substitute inland barge delivery for the sea leg. An approval here needs a defensible regional production proxy and finished-product delivery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","CN","kilogram"],"inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426","metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3","reference_outputs": [[1.0,true]]
         },
@@ -453765,7 +453765,7 @@
       "disposition": "reject",
       "family": "missing market delivery",
       "fingerprint": "1652315e16b27b68a01ba7152963980008d9986df4c9126ab8f5c3d3afa7ee7e",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The source market supplies styrene from region-specific dehydrogenation and joint propylene oxide production and includes road, rail and sea freight. The UVEK plant represents an older European production mix. The approved European delivery helper would also substitute inland barge delivery for the sea leg. An approval here needs a defensible regional production proxy and finished-product delivery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for styrene","styrene","RoW","kilogram"],"inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6","metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902","reference_outputs": [[1.0,true]]
         },
@@ -594316,7 +594316,7 @@
       "disposition": "reject",
       "family": "missing market delivery",
       "fingerprint": "b49ea860085263adafdd8d36234dc92b3813d13141b0aee5a24cb8463bcd3176",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The source market supplies styrene from region-specific dehydrogenation and joint propylene oxide production and includes road, rail and sea freight. The UVEK plant represents an older European production mix. The approved European delivery helper would also substitute inland barge delivery for the sea leg. An approval here needs a defensible regional production proxy and finished-product delivery.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","KR","kilogram"],"inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c","metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c","reference_outputs": [[1.0,true]]
         },
