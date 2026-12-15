@@ -50919,6 +50919,24 @@ on what freight was intended in the archived exchange.
 `Cangzhou Huachen industrial assessment, Table 3.2-23 <https://qxb-img-osscache.qixin.com/qianlima/%E6%B2%A7%E5%B7%9E%E5%8D%8E%E6%99%A8%E7%94%9F%E7%89%A9%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%E5%B7%A5%E4%B8%9A%E7%BA%A7%E7%94%98%E6%B0%A8%E9%85%B8%E5%8F%8A3%E4%B8%87%E5%90%A8%E9%A3%9F%E5%93%81%E7%BA%A7%E6%B0%A8%E5%9F%BA%E9%85%B8%E6%8A%80%E6%9C%AF%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8B%9F%E6%89%B9%E5%87%86%E7%8E%AF%E8%AF%84%E6%96%87%E4%BB%B6%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_362527732_229718734.pdf#page=150>`_,
 `Process Atlas, glycine concept inventory <https://atlas.cheme-as-code.org/processes/glycine-1/>`_.
 
+The workbook gives 1.3251 kg of glycine per kilogram of cathode
+powder. The CLIC dose of 10.9002726 kg reproduces that row at
+8.226 kg of powder. As a chemistry check, assuming La0.7Sr0.3MnO3
+gives about two moles of glycine per mole of total metal cations.
+Published strontium-doped manganite experiments confirm that glycine
+can serve as a combustion reagent. This supports keeping the
+glycine mass as a material demand pending confirmation of its supply.
+However, reading the separate 0.2805 kg manganese nitrate row as
+pure anhydrous manganese nitrate would provide only 1.57 mol of
+manganese, compared with 4.42 mol per kilogram of that powder.
+Hydration would reduce the manganese further. The assumed powder
+formula is a check, not a change to the inventory. Confirm the
+precursor mass basis alongside the glycine production and delivery
+boundary before approving the exchange.
+`GENESIS assembled SOFC workbook, rows 91–97 <https://zenodo.org/records/8250228>`_,
+`Published CLIC fuel-cell plant, glycine input <https://clic.psi.ch/datasets/solid-oxide-fuel-cell-plant-production-for-solid-oxide-fuel-cell-system-regional-aircraft-solid-oxide-fuel-cell-and-battery-hybrid-2050-technology/>`_,
+`Sr-doped lanthanum manganite experiments, material and combustion method <https://www.sciencedirect.com/science/article/pii/S0272884208003192>`_.
+
 The same SOFC plant uses 3.8388 g of urea in the yttria-stabilised
 zirconia precursor. The native European storehouse reference is
 kilograms of nitrogen, so the conversion represents the original
