@@ -16864,6 +16864,33 @@ boundary before approving the helper.
 `China magnesium greenhouse gas guidance, equation 7 and Table 2.1 <https://www.ndrc.gov.cn/xxgk/zcfb/tz/201311/W020190905508186169308.pdf#page=14>`_,
 `China magnesium smelting permit guidance HJ 933–2017, Appendix F <https://permit.mee.gov.cn/permitExt/images/20180228184215716.pdf#page=57>`_.
 
+A 2025 Chinese magnesium study reports separate combustion factors
+for semi-coke gas and semi-coke tail gas. At almost the same heating
+value, the two factors give 0.35 and 0.55 kg of direct CO₂ per cubic
+metre, respectively. Applying the tail-gas factor to the same
+69 MJ per kg of magnesium in the weighted scenario raises total
+fuel-combustion CO₂ from 4.31 to 5.96 kg per kg. This changes only
+the carbon factor for that gas. It leaves calcination, other fuel
+releases and upstream fuel production outside that difference.
+The higher result is closer to the carbon balance from the Shenmu
+design gas. The study's horizontal-retort case uses about 142 MJ
+of fuel per kilogram of AZ91 alloy, including tail gas and coke-oven
+gas. Its alloy and plant boundary differs from the primary-magnesium
+survey, so its fuel demand cannot replace the weighted 95.6 MJ
+balance. Identify the supplied gas and its carbon basis before
+choosing a combustion coefficient for record 4675.
+`Chinese primary magnesium emissions and reduction potential study, Tables 1 and 3 <https://mete.cbpt.cnki.net/portal/journal/portal/client/paper/c60e746bb2bc896224f8edb3d2ed77ac>`_.
+
+The 2020 study also distinguishes two ways of sharing the burdens
+of producing semi-coke and its gas. Its 28 kg CO₂-equivalent result
+per kg of magnesium shares those burdens by fuel energy. Its
+21.8 kg result excludes gas production from the magnesium fuel
+supply and assigns the shared burdens to coke used upstream of
+ferrosilicon. Use one treatment consistently across the fuel and
+ferrosilicon supplies. The two totals cannot be used as independent
+checks on the gas combustion factor.
+`Ehrenberger 2020, section 3.1.3 <https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf#page=17>`_.
+
 The generic global coke-oven gas mapping also stays blocked for a separate
 reason. Chinese wet- and dry-quench coke ovens dominate the source market.
 The old helper only passed the same megajoules to one legacy UVEK supplier,
