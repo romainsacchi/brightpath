@@ -9147,6 +9147,30 @@ shade.
 `Wuhu Fuchun 2024 operating update <https://static.cninfo.com.cn/finalpage/2024-09-26/1221289579.PDF#page=3>`__,
 `2026 project status report <https://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20260429/9970fba6368d41cb97290dfbfc37517a.PDF#page=12>`__.
 
+The Nihong assessment gives a second industrial recipe with separate
+light and dark batches for loose cotton. Counting the dye bath,
+soaping and net rinse additions gives 24 and 30 litres per kilogram,
+respectively. The full fibre line uses 36 and 42 litres once
+pretreatment and softening are included. On the coat's 0.585 kg
+loading basis the narrower figures give 14.0 and 17.6 litres of bath
+and rinse additions. Deep shades add a third 98 °C soap wash. Heating
+that extra six litres per kilogram from 50 to 98 °C would take about
+0.70 MJ per coat before heat recovery and equipment losses. The
+50 °C inlet is a sensitivity assumption.
+
+The proposed plant treats the combined wastewater on site and
+reuses about half, with the remainder sent to Shangyu treatment
+before discharge to sea. Its loose-fibre wastewater loads combine
+cotton, polyester and acrylic. They cannot establish the cotton
+bath's salt and dye releases or the coat-specific treatment route.
+The cotton recipes provide separate stage and shade checks for a
+future helper. The published CLIC exchange still gives no shade or
+dye identity, and the assessment combines chemical purchases for
+all of its production lines.
+`Nihong assessment, Figures 3.2-11 and 3.2-12 and Table 3.2-10 <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=bb386f0a0058430ab750393154ae96e7.pdf#page=84>`_,
+`Nihong assessment, wastewater balance and Tables 3.2-11 and 3.2-12 <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=bb386f0a0058430ab750393154ae96e7.pdf#page=94>`_,
+`Published CLIC lab coat, exchange table <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
+
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
 39,000 tonnes of unformulated dry powder per year, its synthesis
