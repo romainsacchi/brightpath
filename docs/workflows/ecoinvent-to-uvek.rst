@@ -5301,6 +5301,19 @@ Głogów II charge.
 `KGHM 2013 management report, anode grade and production route <https://kghm.com/sites/default/files/document-attachments/report_s_2013.pdf#page=131>`_,
 `International Copper Association via Chalmers, European anode inventory <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=SM-1999-11-22-840>`_.
 
+The operator's 2012 mining-assets report breaks out the purchased
+feed categories at each smelter. Legnica and Głogów II list
+concentrate, scrap and blister. Głogów I lists concentrate and
+scrap. The report also describes onsite production of anodes
+before electrorefining. This gives direct evidence of purchased
+blister at the flash plant and onsite anode manufacture. Its
+rounded feed shares do not separately identify purchased anodes
+or quantify interim stock or transfers. They support keeping the
+known blister approval separate from the two semi-finished rows.
+The report's shaft matte and flash blister are also different
+materials and cannot share the blister supplier.
+`KGHM mining-assets report, section 2.2.2 and printed pp. 11–12 <https://www.pb.pl/static/att/emitent/2012-09/Aktywa_gornicze_KGHM_eng_201209200000218823.pdf#page=12>`_.
+
 The historical Legnica flowsheet shows a separate 52–56% copper matte
 from briquetted concentrate, coke and recycled converter slag. Its
 typical concentrate contains 18% copper and 12% sulfur. If that concentrate
