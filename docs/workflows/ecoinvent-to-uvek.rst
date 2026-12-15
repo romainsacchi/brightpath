@@ -23333,6 +23333,22 @@ product, recovered salt and wastewater unverified for the cathode.
 `Deng et al., supplementary graphite oxidation inventory <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
 `Leizhou assessment, acid recovery and Table 3.2-18 <https://www.zhanjiang.gov.cn/attachment/0/178/178421/1713882.pdf#page=125>`_.
 
+The same assessment has a separate powder line. Tables 3.2-19
+through 3.2-21 call the intermediate a slurry in one table and
+describe it as powder with about 10% moisture at the entrance to
+reduction. If both entries refer to the same intermediate, the
+102.38-tonne annual stream contains about 92.1 tonnes of dry oxide.
+On that basis the design uses about 0.61 kg of flake graphite,
+1.35 kg of potassium permanganate and 12.0 kg of fresh sulfuric
+acid per kilogram of dry oxide. The oxidation and purification
+tables report about 669 kg of combined wastewater on that basis,
+before treatment. The reported oxidation-stage manganese sulfate
+recovery does not close the manganese balance. Exclude the
+subsequent thermal reduction and confirm the intermediate's
+moisture, wastewater split and treatment before using these design
+quantities in the CLIC helper.
+`Leizhou powder line, Tables 3.2-19 to 3.2-21 <https://www.zhanjiang.gov.cn/attachment/0/178/178421/1713882.pdf#page=126>`__.
+
 For polyvinylpyrrolidone, the donor describes preparation of a
 hydroxyethyl pyrrolidone intermediate and then polymerisation. The
 intermediate is not the vinyl monomer. Commercial routes add a distinct
