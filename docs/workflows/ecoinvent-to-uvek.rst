@@ -27821,6 +27821,20 @@ remain open with their recorded liquid masses.
 `Boliden leach-plant assessment, Table 5-4 <https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf#page=20>`_,
 `Södra Cell Värö sodium and sulfur balance, sections 4.1–4.2 <https://odr.chalmers.se/bitstreams/e5b32501-9bfc-4beb-8d4c-14fd4f099e9c/download#page=29>`_.
 
+The 2006 Rönnskär landfill cover trial used material from the Piteå
+kraft mill. It used solids removed during green-liquor clarification.
+The six copper inventories
+require the liquid used to precipitate metals, so this shipment cannot
+establish their supplier or delivery distance. The Husum permit lists
+green liquor as a by-product and describes its reuse in the mill's
+chemical recovery loop. It discusses off-site uses for separated
+solids and sale of other by-products, but gives no green-liquor sales
+or route to Rönnskär. The evidence still needed from a supplier is
+the destination and distance for shipments of the clarified liquid and
+how the mill accounted for the exported chemicals.
+`Mäkitalo, Rönnskär cover trial and source of the dregs <https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1031700>`_,
+`Husum mill decision M 2697-21, printed pp. 66–69 <https://www.naturvardsverket.se/49e8b9/contentassets/c7ab24b94d964d8cb33d94a5afd27827/2025-02-04-mod-stockholm.pdf#page=80>`_.
+
 The six Rönnskär metal inventories purchase European gaseous chlorine.
 Their reviewed links use the native European membrane-cell chlorine
 dataset and preserve the total kilograms across the ecoinvent version
