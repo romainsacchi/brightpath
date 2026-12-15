@@ -12961,6 +12961,21 @@ electrode or a generic electric-furnace injection supply.
 `Indian resource-efficiency survey, Table 25 <https://gcpcenvis.nic.in/PDF/Resource_Efficiency_in_the_Steel_and_Paper_Sectors.pdf#page=28>`_,
 `Echterhof, carbon use in electric arc furnaces, section 2 <https://www.mdpi.com/2075-4701/11/2/222>`_.
 
+The Indian workbook also records 2.00 kg of direct fossil CO₂ per
+kilogram of crude steel in row 15. At the recorded dose, even if the
+granular carbon were pure carbon and fully oxidised, it could account
+for only 0.320 kg of that CO₂. This does not identify its use. It
+does expose a second question about the process boundary. The IPCC
+illustrates charge carbon and electrodes on the electric-arc route,
+and coal injection on the upstream blast furnace. Its default
+basic-oxygen steel figure includes ironmaking. If the workbook's
+emissions similarly cover both stages, adding a separate pig iron
+supply as in row 36 could count ironmaking twice. The source
+inventory needs to establish both where the granular carbon was
+used and which stages the CO₂ figure includes.
+`RAWCLIC Indian crude steel workbook, rows 12–15 and 34–36 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`IPCC metal industry guidelines, Figures 4.1 and 4.5 and Table 4.1 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf>`_.
+
 The LFP and NMC811 lifetime system variants reuse the cable and
 control-unit electronics approvals. Their original component table
 specifies the same purchases. The conversion preserves each variant's
