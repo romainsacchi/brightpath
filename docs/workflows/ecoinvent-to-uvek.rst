@@ -43144,6 +43144,21 @@ neither a landfill release rate nor a chromium VI fraction.
 `RIVM chromium speciation review, Table 4.1 <https://www.rivm.nl/bibliotheek/rapporten/2023-0441.pdf#page=87>`_,
 `Trifunović et al., furnace dust samples and extraction tests, Tables 2, 4 and 5 <https://doi.org/10.2298/HEMIND220609018T>`_.
 
+The US EPA also reports separate chromium measurements for untreated
+EAF dust from one US steelworks. The reported maxima are 74.2 mg of
+chromium VI and 3,160 mg of total chromium per kilogram. These are
+separate maxima and cannot give a paired speciation fraction. A carbon
+steel dust patent reports 100–200 mg of chromium VI per kilogram in a
+survey of US furnaces. Both give quantities of chromium VI in the dust.
+The EPA's tests of the cured dust use different extraction methods for
+total chromium and chromium VI. They cannot establish what fraction
+of landfill releases would be chromium VI. In the Swiss model, treating
+all of the calculated elemental chromium release as chromium VI would
+release more chromium VI than these US examples contain. Keep the
+speciation check separate from the choice of conditioning and disposal.
+`US EPA, untreated and stabilized EAF dust, Tables 2–4 <https://www.govinfo.gov/content/pkg/FR-1989-07-20/pdf/FR-1989-07-20.pdf#page=56>`_,
+`Chaparral carbon-steel dust patent, description of US furnace dusts <https://patents.google.com/patent/US5082493A/en>`_.
+
 The Vaal audit confirms that Vereeniging historically buried furnace
 dust alongside slag, mill scale and other wastes. Its site had no
 leachate collection. After the 2007 directive, formal disposal moved
