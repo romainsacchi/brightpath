@@ -30769,9 +30769,11 @@ Chen et al.'s public Chinese LP oxo dataset supplies a separate
 steam and electricity estimate for this product after accounting for
 coproduction. The workbook does not report product-specific feedstock
 or wastewater quantities for this line. The JRC's independent
-ester-precursor model gives a useful wastewater-volume check, but the
-published propylene quantity is an order of magnitude below the
-amount required to close elemental carbon. The confidential fossil
+ester-precursor model gives a useful wastewater-volume check. Its
+published propylene and carbon monoxide together supply only about
+0.24 kg of carbon per kilogram of 2-ethylhexanol, which contains
+about 0.74 kg of carbon. The table cannot supply the foreground feed
+quantities as printed. The confidential fossil
 balance in Patel et al. cannot fill those gaps. These checks narrow the
 model-building work but do not yet justify a P507 supplier.
 `Chen et al., Process data workbook, sheet 2 <https://zenodo.org/records/18644356>`_,
@@ -30878,6 +30880,18 @@ or coproduct loads or split the coal plant's burdens between its
 unshifted and shifted routes.
 `Shuguang prospectus, coal gasification and gas routing <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=158>`_,
 `Anqing retrofit assessment, oxo-alcohol reactions <https://qxb-img-osscache.qixin.com/qianlima/%E3%80%90%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA%E3%80%91%E5%85%B3%E4%BA%8E%E3%80%8A%E5%AE%89%E5%BA%86%E7%82%BC%E5%8C%96%E6%9B%99%E5%85%89%E4%B8%81%E8%BE%9B%E9%86%87%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B825%E4%B8%87%E5%90%A8/%E5%B9%B4%E4%B8%81%E8%BE%9B%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%E7%9A%84%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_256549846_161759516.pdf#page=45>`_.
+
+The September Shuguang prospectus reports 0.77–0.82 kg of indirect
+coal use per kilogram of octanol, consistent with the shared-plant
+estimate above. At Guang'an's 0.936 kg alcohol dose this corresponds
+to roughly 0.72–0.77 kg of gasifier coal per kilogram of saleable P507.
+This constrains one feedstock amount for the helper. The disclosure
+still combines synthesis gas and hydrogen. A separate Fujian design
+recovers liquid carbon dioxide alongside both gases, showing why
+carbon dioxide formed during gas conditioning cannot automatically
+be assigned as a direct air emission.
+`Shuguang September prospectus, p. 304 <https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002047_20250930_EE0E.pdf#page=305>`_,
+`Fujian energy review for the Longxiang Hengyu project <https://gxt.fujian.gov.cn/zwgk/jsxm/xmhz/202508/t20250815_6992196.htm>`_.
 
 A published Chinese coal-water-slurry simulation gives a separate
 gasifier check. Its reference case uses 0.606 kg of coal, 0.452 normal

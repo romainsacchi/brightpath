@@ -20317,7 +20317,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. The Guang'an design specifies at least 95% active product and separates phosphorus trichloride from the isooctanol input. UVEK has a phosphorus trichloride producer. Confirm the archived dose basis and a UVEK representation for finished P507, including the alcohol supply and treatment of the concentrated salt streams.",
+      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. The Guang'an design specifies at least 95% active product and separates phosphorus trichloride from the isooctanol input. UVEK has a phosphorus trichloride producer. Shuguang reports octanol-specific propylene and indirect gasifier coal use but combines synthesis gas and hydrogen. Confirm the archived dose basis, account for the alcohol plant's gas processing and utilities, and cover treatment of the concentrated salt streams before linking a finished P507 supplier.",
       "links": [
         {
           "consumer_id": 4781,
@@ -20341,7 +20341,8 @@
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 50)",
         "https://zenodo.org/records/24278693 (publication 6982)",
         "https://www.scls.gov.cn/zfxxgk/xzxk/2048589761699573760/hSqveE8Z.pdf#page=69 (Tables 3.1-5 and 3.3-3, grade and product-specific material inputs)",
-        "https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30 (Table 4.2-3, P507 waste treatment)"
+        "https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30 (Table 4.2-3, P507 waste treatment)",
+        "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002047_20250930_EE0E.pdf#page=305 (p. 304, octanol feedstock and indirect gasifier coal use)"
       ],
       "archived_amount": 0.002
     },
