@@ -21269,16 +21269,30 @@ The Huntsville campus reports making Hi-Nicalon Type S fibre and
 prepreg. Its 2024 US EPA filing records 7.71 kg of fugitive xylene
 releases and 15.24 tonnes of xylene sent for off-site recycling. It
 also records 4.54 kg of boron trichloride releases, split evenly
-between stack and fugitive air. GE announced a design output of up to
-20 tonnes of ceramic composite material per year across the campus.
-That figure covers a different product boundary from fibre alone.
-The EPA figures cover the facility without a split by operation.
-Modelling either production step still requires matched output,
-utilities and the split of emissions and solvent recycling between
-the fibre and prepreg plants. Keep the three composite purchases open.
+between stack and fugitive air. The 2025 filing reports 1.14 tonnes
+of xylene released to air, almost all through the stacks, and 16.57
+tonnes sent for off-site treatment. Only 13.6 kg went for off-site
+recycling. The reported xylene activity ratio is 1.0. That ratio
+gives no absolute throughput. Reported boron trichloride releases
+are the same as in 2024. A model should use the waste route reported
+for its operating period. The filings cover both plants and give no
+annual output or split between fibre production and tape manufacture.
+
+GE's supply-chain description projects up to 10 tons of fibre and
+20 tons of prepreg per year by 2020. These are separate production
+stages and historical projections. The description places fibre
+coating and winding before component shaping and melt infiltration.
+An inventory for dry fibre should end before coating and tape
+manufacture. The production projections cannot serve as the
+denominator for the later EPA filings. Modelling either production
+step still requires matched output, utilities and the split of
+emissions and solvent management. Keep the three composite
+purchases open.
 `GE, Huntsville production and design output <https://www.geaerospace.com/news/articles/manufacturing/ge-aviation-building-us-blueprint-industrialize-cmcs>`__,
 `GE, fibre grade and prepreg made at Huntsville <https://careers.geaerospace.com/global/en/huntsville/1000>`_,
-`US EPA, 2024 Alabama TRI records for facility 3575WGNRLL25235 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_.
+`US EPA, 2024 Alabama TRI records for facility 3575WGNRLL25235 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_,
+`US EPA, 2025 Alabama TRI records for the same facility <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_AL/csv>`_,
+`Steibel, GE production stages and output projections <https://bulletin.ceramics.org/article/ceramic-matrix-composites-taking-flight-at-ge-aviation/>`_.
 
 The Huntsville engineering design identifies separate compressed-air
 systems for the two plants. The fibre plant has two 100 hp compressors
