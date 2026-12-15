@@ -13997,6 +13997,22 @@ Keep these as two scenarios and trace the shared treatment loads
 before using either in a standalone supplier model.
 `Jinchuan electrowinning assessment, Tables 2.1-1, 2.1-14 and 2.6-2 to 2.6-3 and section 2.1.10.6 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf>`_.
 
+The Quzhou Huayou historical process description separates a natural
+gas flash dryer that produces dry carbonate from the electric kiln
+that turns it into cobalt oxide. The site's later assessment identifies
+four carbonate dryer stacks separately from the oxide kiln stacks.
+Day-average particulate rates measured at the dryer stacks in 2022
+range from 6.72 to 58.1 g per hour per stack. The samples provide
+neither the cobalt fraction in that dust nor matched carbonate
+throughput. The 2025 assessment lists 1,000 tonnes of contained cobalt
+per year as approved carbonate capacity and reports zero finished
+carbonate in 2024. Capacity is therefore unsuitable for normalizing
+that year's site totals to a merchant carbonate product. Use the
+stack evidence to separate drying and calcination in a future model.
+`Quzhou Huayou cobalt powder assessment, section 3.6, drying and calcination <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/48bd1776d29d4d41bef6307a2735fe9d.pdf#page=88>`_,
+`Quzhou Huayou nickel expansion assessment, Table 3.7-20, dryer stack tests <https://www.huayou.com/Public/Uploads/uploadfile/files/20240312/zhouhuayou3wandunMHPxiangmubaopigaogongshigao.pdf#page=130>`_,
+`Quzhou Huayou 2025 assessment, Table 3.2-1, product capacity and output <https://www.huayou.com/Public/Uploads/uploadfile/files/20250905/zhouhuayoudianzhengjiyouseyelianxiangmugongshigao.pdf#page=104>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
