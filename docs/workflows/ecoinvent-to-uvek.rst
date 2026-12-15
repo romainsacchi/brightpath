@@ -9191,6 +9191,29 @@ before an approved dyeing helper can use this scenario.
 `Zhejiang Yide exchange filing, reactive black YD-BH balance, printed p. 8-1-92 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202205/RAS_202205_00018097235CF93FE611640FBC6F8A3F.pdf#page=93>`_,
 `H-acid mother-liquor recovery assessment, 2023 operating balance, Table 3-10 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf#page=79>`_.
 
+The Zhejiang Jinguang assessment gives matched 2018 purchases and
+output for the para ester. Per kilogram of reported product, the
+line used 1.47 kg of active chlorosulfonic acid, 0.438 kg of active
+thionyl chloride and 0.307 kg of active sodium bisulfite. The two
+chloride reagents already have reviewed UVEK helpers in BrightPath.
+In the separate YD-BH dye scenario, the reported dye dose and
+formulation would use about 7.8–15.7 g of this ester per coat. That
+would require about 11.5–23.0 g of active chlorosulfonic acid and
+3.4–6.9 g of active thionyl chloride upstream of dye production.
+
+The same line reports 6.53 kg of recovered dilute acid per kilogram
+of ester. Some returns to production. If that entire stream left
+the circuit, the reported fresh sulfur inputs would support at
+most about 25% sulfuric acid by mass after allowing for the sulfur
+in the product. The figure assumes a 96–100% ester grade and
+excludes losses in other streams. The report gives site-wide steam,
+electricity and wastewater totals. A complete ester inventory
+still needs the net split of recovered acid and the line's own
+utilities and waste treatment. These data narrow the upstream
+dye scenario while leaving the original coat's dye and shade open.
+`Zhejiang Jinguang assessment, Tables 3.1-1, 3.1-2 and 3.3.1-1 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=c34245a4fdcf451cb791d8d3c4d98d60.pdf#page=37>`_,
+`Commercial para ester specification, minimum 96% grade <https://www.endorsechem.com/Vinylsulphonebase.html>`_.
+
 The separate knit finishing service uses already dyed fabric and
 finishes it with chemicals before drying. The original Cotton
 Incorporated report distinguishes knit finishing from dyeing and
