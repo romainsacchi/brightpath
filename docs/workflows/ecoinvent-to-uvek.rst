@@ -21104,6 +21104,24 @@ stock-to-component boundary.
 `Torch Electron 2025 environmental report, subsidiary energy figures <https://stockmc.xueqiu.com/202603/603678_20260331_33NI.pdf#page=51>`_,
 `AVIC Securities, quoted precursor-to-fibre ratio, p. 29 <https://pdf.dfcfw.com/pdf/H3_AP202501221642443149_1.pdf#page=29>`_.
 
+The Bayreuth line provides a European candidate for the continuous
+fibre supply. Fraunhofer describes a polysilane route. The Toyama
+and Hunan checks above concern polycarbosilane routes, so their
+precursor yields and curing utilities cannot be applied to Bayreuth.
+The European project report identifies separate raw-material, fibre,
+textile and component stages. The producer reported commercial
+fibre production in 2025 and described a separate composite made
+by chemical vapour infiltration. The public reports give no
+energy, material losses or kiln emissions per kilogram of fibre.
+A Bayreuth helper would need these data for the fibre stage and
+a separate basis for the composite stock purchased in GENESIS.
+The targeted BrightPath check confirms this purchase is the only
+remaining blocker in records 4268 and 4291. Record 4275 has other
+unresolved exchanges as well.
+`Fraunhofer HTL, polysilane fibre route <https://www.htl.fraunhofer.de/en/funded_projects/HaerPy.html>`_,
+`European Commission, Bayreuth pilot and supply stages <https://cordis.europa.eu/project/id/858389/reporting>`_,
+`BJS Ceramics, commercial fibre and composite route, conference abstract p. 136 <https://ceramics.org/wp-content/uploads/2025/01/Post.1.21.ICACC25_Abstracts-4.pdf#page=136>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
