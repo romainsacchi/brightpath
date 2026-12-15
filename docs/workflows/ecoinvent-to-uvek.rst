@@ -28515,6 +28515,20 @@ specific mine.
 `Voisey's Bay Technical Report Summary, sections 15.5 and 15.7 <https://valebasemetals.com/wp-content/uploads/2026/04/Voiseys-TRS-2026-V12-website-1.pdf#page=135>`_,
 `Newfoundland and Labrador 2022 industrial effluent report, Table 82 <https://www.gov.nl.ca/eccc/files/Industrial-Effluent-Compliance-2022-Annual-Report.pdf>`_.
 
+The original Headwater Pond design forecast outward seepage of 0.3 L/s
+across two dams, about 9,460 cubic metres per year. The assessment does
+not pair that forecast with a dry tailings mass or a measured metal load.
+The operating report's 1,000 cubic metres per day describes the water
+balance in the Reid Brook underground mine. The report also says that
+more than half of the tailings go to underground paste backfill, with
+excess slurry and water returned to the concentrator. A treatment helper
+needs separate release data for the tailings that actually enter storage.
+The imported UVEK 2026 off-site treatment retains the same 77 release
+quantities and compartments as the 2025 entry, with a name difference
+on two manganese flows. It provides no new release basis for this case.
+`Canadian impact assessment, section 6.1.1 <https://iaac-aeic.gc.ca/archives/evaluations/5EA5DD6D-1/default_lang=En_n=0A571A1A-1_printfullpage=true.html>`_,
+`Voisey's Bay Technical Report Summary, sections 15.5.3 and 15.6 <https://valebasemetals.com/wp-content/uploads/2026/04/Voiseys-TRS-2026-V12-website-1.pdf#page=137>`_.
+
 The original BAT4EVER formulas also raise a separate waste-basis
 question. On the worksheet's common basis of 3.2 kg of nickel matte,
 33 kg of mined ore feeds the beneficiation stage, which supplies 12 kg
