@@ -17810,6 +17810,19 @@ through a separate plant or back into the process.
 `Chongqing concentrator design, Figure 3.4-4 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202406/P020240607355860749610.pdf#page=101>`_,
 `Leshan concentrator design, Table 3.4-6 <https://www.leshan.gov.cn/lsswszf/hpslgs/3341feef33f04618af77f2e661849880/e2ea4f023ab5411eafb36b88ec5f15db.pdf#page=86>`_.
 
+The newer Yinshan plant treats acid drainage from the open pit, waste
+rock and underground workings. It recovers copper from selected
+inflows, then treats the combined water with lime. The resulting
+sludge goes to the tailings pond and the treated effluent goes to a
+river. The operator reports that routine zinc recovery began in
+2024. This treatment is separate from the flotation-water route
+described in the earlier concentrator study. The operating data for
+acid drainage therefore cannot supply the missing flotation-water
+treatment parameters for CLIC 5023. The archived volume still needs
+a documented receiving process.
+`Yinshan treatment operators, Figure 3 and accompanying text <https://imwa.info/docs/imwa_2015/IMWA2015_Kratochvi_020.pdf#page=7>`__,
+`BQE Water 2024 operating report, Jiangxi joint venture <https://bqewater.com/wp-content/uploads/2025/08/BQE-Water-YE-2024-MDA.pdf#page=16>`__.
+
 The Jiangxi lead and zinc concentration inventories (4618 and 5023)
 also reuse the delivered virgin hard-coal granular activated carbon
 helper. The original studies report 24.1 g per 1.50 tonnes of lead
