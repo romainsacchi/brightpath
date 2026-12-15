@@ -13893,6 +13893,42 @@ electric-evaporation estimate. They still leave the cobalt feed,
 finishing utilities and final releases open.
 `Cobalt chloride precipitation and liquor reuse, CN106430332A, comparative example and examples 1–2 <https://patents.google.com/patent/CN106430332A/zh>`_.
 
+The Jinchuan assessment reports a carbonate line fed directly
+with cobalt chloride solution from its refinery. It dilutes the
+feed from 130 to 110 g of cobalt per litre and reports a 98%
+direct recovery to carbonate. On a pure dry carbonate equivalent
+basis, that corresponds to 3.89 litres of incoming chloride
+solution and 4.60 litres after dilution per kilogram. The design's
+6,966 tonnes of ammonium bicarbonate per year, at a minimum 98%
+assay and a nominal 2,500 tonnes of contained cobalt as carbonate
+per year, give about 1.35 kg of active bicarbonate per kilogram
+of dry equivalent. Both estimates use the reported design basis.
+The chloride can enter the carbonate line without making and
+redissolving chloride crystals.
+
+The line makes aluminium-doped carbonate and sends the filtered
+mother liquor and wash water to shared treatment. It recovers
+downgraded carbonate separately for conversion to saleable oxide.
+At 98% direct recovery, about 10 g of cobalt per kilogram of
+dry equivalent falls outside the main carbonate output. The
+assessment does not assign that whole amount to wastewater.
+A helper still needs the undoped product's utilities, the
+upstream refinery balance and the division of cobalt between
+recovery and final release.
+
+On the same capacity basis, the existing line sends about
+34.3 litres of mother liquor and wash water per kilogram of dry
+equivalent to the shared treatment and reuse system. Separate
+reject water from deionisation and domestic wastewater account
+for about 12.4 litres per kilogram sent to municipal treatment.
+The assessment estimates ammonia emissions from preparation and
+precipitation at 0.57 g per kilogram before the expansion and
+0.94 g per kilogram at the reduced carbonate capacity after it.
+The estimate therefore does not scale in proportion to capacity.
+Keep these as two scenarios and trace the shared treatment loads
+before using either in a standalone supplier model.
+`Jinchuan electrowinning assessment, Tables 2.1-1, 2.1-14 and 2.6-2 to 2.6-3 and section 2.1.10.6 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
