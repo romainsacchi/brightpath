@@ -4897,6 +4897,20 @@ releases. They leave finishing and the net dust balance unresolved.
 `US EPA, ferroalloy industry survey, Tables VI-3 and VI-6 and Appendix G <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000YCCS.TXT>`_,
 `Conventional calcium–silicon routes, industrial energy comparison <https://www.sciencedirect.com/science/article/abs/pii/S0038092X19301525>`_.
 
+The Ketong commissioning report provides a check on a later stage.
+Its induction shop uses 1,555 tonnes per year of internally supplied
+calcium–silicon to make an iron-treatment additive. The shop reports
+9 GWh per year for 18,000 tonnes of two finished alloy products,
+or 0.50 kWh per kilogram of combined output. Its cooling and
+equipment-cleaning makeup is about 0.054 litres per kilogram on
+that same basis. These are downstream operations. They do not
+quantify the manufacture of the incoming calcium–silicon. A
+commercial grade sheet lists both lumps and powder from submerged-arc
+production. The CLIC inventory does not identify either form.
+The replay still flags the calcium–silicon purchase in record 4727.
+`Ketong stage-two commissioning report, Tables 3-3, 3-5 and 3-6 and section 3.5.1 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAgnOzfgwYo6Nu5fg.pdf#page=23>`_ and
+`Atabaş, calcium–silicon grade and sizing specification <https://atabas.com.tr/technical-documents/tds/atabas-global-calcium-silicon-casi-tds.pdf#page=1>`_.
+
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
