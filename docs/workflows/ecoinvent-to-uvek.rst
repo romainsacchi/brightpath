@@ -6908,6 +6908,32 @@ to itself.
 `Leuna site operating information <https://www.domochemicals.com/sites/domo/files/2025-08/2025_leuna_chemical_park_information_of_the_public.pdf#page=17>`_,
 `Solvay sodium sulfide product summary, p. 2 <https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Sulfide.pdf#page=2>`_.
 
+A Guizhou assessment documents a separate commercial route in which
+sodium sulfide comes from both barium carbonate and precipitated
+barium sulfate production. Their combined finishing line is designed
+for 60,000 tonnes of flakes per year at 60% active salt. The finishing
+balance gives 13.92 kg of dilute liquor and 4.17 g of barium sulfide
+for purification per kilogram of active sodium sulfide. It gives
+12.25 kg of water removed by evaporation and 7.22 g of filter residue
+on the same basis. This water is removed from the incoming liquor.
+It cannot be counted as fresh water or automatically entered as a
+release to air. The equipment description includes preheating with
+returned condensate, four-effect evaporation and a separate single-effect
+finisher. The report gives no steam balance for those two steps.
+
+The barium sulfate branch alone gives 256,035 tonnes of dilute
+sulfide liquor. Including the 245,111 tonnes from the barium
+carbonate branch exactly reproduces the combined finishing feed.
+Under the ideal reaction, the barium sulfate output could account for
+about 20,100 of the 36,000 tonnes of active sulfide. That is a
+stoichiometric check. It does not give either liquor's measured grade,
+the finishing heat, or a basis for dividing upstream burdens among
+the barium products and sulfide. The source gives a physical basis for
+the finishing stage of an independent supply scenario. A shared supplier
+still needs the upstream allocation and the grade represented by the
+strontium coproduct credit.
+`Guizhou barium-products assessment, section 3.4.1.6 and Tables 3.2-12 and 3.4-11 to 3.4-14 <https://www.qiannan.gov.cn/zwgk/zdlygk/sthj/sthjaqjg/202107/P020220529233475627261.pdf>`_.
+
 The paraformaldehyde inventory now buys active formaldehyde from the
 European UVEK chemical dataset, which allocates part of production to
 exported steam. The LPG bus uses native service-station autogas with a
