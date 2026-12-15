@@ -26820,6 +26820,26 @@ scenario for that later design, without a verified 2005 schedule.
 `Palomino Escobar, Yanacocha Norte installed equipment and membrane intervention, pp. 30–32 and 122–123 <https://repositorio.uncp.edu.pe/server/api/core/bitstreams/9951a9ee-1db8-4c65-8136-7e7bc6397133/content>`__,
 `Torres Ruiz, Pampa Larga installation report, sections 4.4 and VI <https://hdl.handle.net/20.500.12952/4265>`__.
 
+Ingwersen's Table B-9 uses 4.68 million m³ of reverse-osmosis
+treatment in the annual water-treatment inventory. Table B-11
+defines 1.71 system equivalents per 5.55 million m³. Applying
+that rate to Table B-9 gives 1.44 system equivalents before
+normalization to gold output. This follows the original model's
+two reference quantities and still leaves the equipment and
+replacement assumptions behind the system equivalent open.
+
+The exact UVEK 2025 entry named “Membrane” (GLO, per unit) supplies
+an 80 kW automotive PEM fuel-cell stack. Its inventory uses a
+fluoropolymer and titanium dioxide. It does not supply the
+spiral-wound polyamide and polysulfone elements used at Yanacocha
+Norte or the surrounding train equipment. The UVEK catalog has
+no named reverse-osmosis equipment supplier. The targeted BrightPath
+replay of record 4539 still identifies the archived row as requiring
+foreground supplier review.
+`Ingwersen, Appendix B, Tables B-9 and B-11 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
+`Miotti et al., automotive fuel-cell inventory cited by UVEK 2025 <https://doi.org/10.1007/s11367-015-0986-4>`__,
+`Osores, Yanacocha Norte membrane construction, printed pp. 34–35 <https://cybertesis.uni.edu.pe/bitstream/20.500.14076/8603/1/osores_co.pdf#page=34>`__.
+
 The operator's 2004 paper describes a typical conventional train
 of 500 m³/h with a clarifier-reactor and an operating season of
 about eight months. Running a train at that rate for eight
