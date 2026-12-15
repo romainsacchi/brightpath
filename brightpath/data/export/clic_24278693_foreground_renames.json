@@ -9202,7 +9202,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. It does not state the hydrosulfide concentration or commercial form. Keep both masses and establish a matching supply before using this exchange.",
+      "basis": "The original Xinjiang cobalt inventory confirms 7.35 kg of sodium hydrosulfide per tonne of cobalt sulfate, separately from 12.45 kg of sodium sulfide. The published CLIC source workbook gives no concentration or commercial form for the hydrosulfide. Zhang et al.'s scenario comparison in Table S4 lists sodium sulfide and sodium sulfite but gives no hydrosulfide mass basis. TianGong places refinery data in southeastern China and mining and beneficiation in Xinjiang, so a Xinjiang product specification does not establish the refinery's supplier. The existing helper requires kilograms of active hydrosulfide. Keep both archived masses and establish the hydrosulfide reporting and supply basis before applying it.",
       "links": [
         {
           "consumer_id": 4447,
@@ -9228,6 +9228,8 @@
       ],
       "evidence": [
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (TianGong cobalt sulfate inventory, separate sulfide and hydrosulfide purchases)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., supplementary Table S4, scenario-specific reagent list)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (RAWCLIC PR1_CoSO4_CN_Xinjiang rows 25 and 33)",
         "https://zenodo.org/records/24278693 (CLIC record 4447, publication 6648, exchange 16)"
       ]
     },

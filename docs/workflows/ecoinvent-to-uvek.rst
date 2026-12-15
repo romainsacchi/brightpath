@@ -25504,14 +25504,20 @@ and upstream production.
 `Peru land freight reference table, Lima–Cajamarca <https://busquedas.elperuano.pe/api/visor_html/1962212-2>`_,
 `Vásquez, section 3.1.2, mine access leg <https://repositorio.unc.edu.pe/bitstream/handle/20.500.14074/4483/Tesis%20Profesional_Jhenifer%20V%C3%A1squez.pdf?isAllowed=y&sequence=1#page=60>`_.
 
-The Xinjiang cobalt source gives separate sodium hydrosulfide and
-sodium sulfide masses. A separate regional petrochemical design
-specifies 32% liquid sodium hydrosulfide. At that grade, 7.35 kg of
-solution would contain 2.35 kg of active reagent. If the inventory's
-7.35 kg denotes active reagent, the same grade would require about
-23.0 kg of delivered solution. The regional design establishes a
-plausible commercial grade. The cobalt source still needs a check
-of its reporting basis and supplier.
+The cobalt inventory based on Xinjiang ore gives separate sodium
+hydrosulfide and sodium sulfide masses. The corresponding TianGong
+record distinguishes mining and beneficiation in Xinjiang from
+refining in southeastern China. The Xinjiang petrochemical example
+establishes a commercial 32% grade in China. It gives no evidence
+of the refinery's supplier. At that grade, 7.35 kg of solution would
+contain 2.35 kg of active reagent. If the inventory's 7.35 kg denotes
+active reagent, the same grade would require about 23.0 kg of
+delivered solution. The published CLIC source workbook, row 25,
+gives the 7.35 kg quantity without a concentration. Zhang et al.'s
+scenario comparison in Table S4 lists sodium sulfide and sodium
+sulfite. Neither entry establishes a mass basis for sodium
+hydrosulfide. The existing helper takes active reagent as its
+reference. That basis still needs confirmation for this exchange.
 `Peru transport authorization 650-2018, solution cargo and Yanacocha route <https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7>`_,
 `Peru transport report 1177-2024, 70% cargo and route list <https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21>`_,
 `Peru PRODUCE decision 416-2023, raw material sourcing and solution finishing <https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=20>`_,
@@ -25519,6 +25525,8 @@ of its reporting basis and supplier.
 `BAT4EVER workbook, 0.Ni rows 388 and 405 <https://zenodo.org/records/12724733>`_,
 `TianGong Xinjiang cobalt sulfate inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
 `Xinjiang Longdu environmental assessment, section 3.1.2 <https://www.jmser.gov.cn/u/cms/jmsexrmzfw/202408/2116352232vp.pdf#page=43>`_,
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang rows 25 and 33 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
+`Zhang et al., supporting document, scenario comparison in Table S4 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`_,
 `Furberg et al., Tables S1 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
 The Jiangmen refinery design provides a separate check on
