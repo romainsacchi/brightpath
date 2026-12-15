@@ -31680,6 +31680,22 @@ services. These comparisons are for the wafer area only.
 `SafeMap, Fab 15B facility B23B6125, annual declarations for 2021 <https://safemap.tw/site/B23B6125/>`__ and
 `International Energy Agency, Energy and AI, Figure 1.14 <https://iea.blob.core.windows.net/assets/ed0483fd-aab4-4cf9-b25a-5aa362b56a2f/EnergyandAI.pdf#page=40>`__.
 
+An imec wet-cleaning study provides a measured comparison for one
+part of wafer processing. It models a 28 nm wafer with 46 backside
+cleans. Scaling the two measured cleaning recipes to those 46
+passes reduces tap water from about 149 to 102 litres and combined
+cleaning and support electricity from 11.2 to 4.7 kWh. The
+contaminated acid wastewater rises from about 18 to 36 litres
+per wafer, and the associated calcium hydroxide input almost doubles.
+The study keeps that stream separate from the larger industrial
+wastewater stream. A single total wastewater amount would miss
+the change in treatment chemistry. These quantities describe the
+28 nm comparison before linking background supplies. The 7 nm
+A100 source does not give the matching number or kind of wet
+cleans, so these data cannot be substituted for its fab-wide
+wastewater or electricity inventory.
+`Imec wet-cleaning comparison, Figure 6 and Table 2 <https://lirias.kuleuven.be/retrieve/b7d26bd6-06f8-418d-9985-ff5ee8358afd#page=12>`__.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
