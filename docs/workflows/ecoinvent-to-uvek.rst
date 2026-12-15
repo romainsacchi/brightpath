@@ -29546,6 +29546,31 @@ basis for the CLIC beneficiation exchange.
 `BQE Water, Raglan annual treatment volumes <https://www.bqewater.com/wp-content/uploads/2024/04/BQE-Water-2023-Annual-Report.pdf.pdf#page=62>`_ and
 `Raglan stack oxygen consumption tests, uncovered and partial-cover results <https://central.bac-lac.gc.ca/.item?app=Library&id=TC-BRC-516&oclc_number=1032984755&op=pdf#page=49>`_.
 
+Raglan's concentrator description puts the thickener before the
+pressure filter. It returns thickener overflow to process water
+through an underground reservoir. The solids fractions of 60–65%
+after thickening and 83–87% in the transported cake imply that
+the filter removes about 0.33–0.52 litres of water per dry kilogram,
+assuming constant dry solids and a water density of 1 kg/L. Account
+for that water at the concentrator boundary. The restoration plan
+and the more recent project assessment show separate routes for
+the stack catchment and the Spoon outfall. The latter drains other
+mining areas, so its reported 427,000 cubic metres per year cannot
+serve as the stack's discharge.
+
+For closure, the feasibility plan describes about 1.3 m of
+granular protection above a high-density polyethylene membrane.
+That implies 1.3 cubic metres of granular material per square
+metre of cover before placement losses. Converting this to an
+inventory per kilogram requires the actual area covered and the
+cumulative dry mass under that cover. The projected 98-hectare
+footprint for phases I and II must not be assigned to one year's
+deposition. The filtration and cover figures define two operations
+for a Raglan-style model. The CLIC records still need an identified
+disposal route, a mass basis and a long-term release estimate.
+`Raglan restoration plan, sections 3.3.2, 3.4.3 and 4.5.1.2 <https://gestim.mines.gouv.qc.ca/documents/001_Plan_restauration_Raglan_2018-05-15_0000046333.pdf>`__ and
+`Raglan Mine 14 assessment, mine effluents <https://www.ree.environnement.gouv.qc.ca/dossiers/3215-10-018/3215-10-018-5.pdf#page=149>`__.
+
 Thompson gives a separate Canadian check on the treatment boundary.
 Its closure plan estimates that the first year of flooding Areas 1–3
 would send about 36 tonnes of dissolved nickel to the basin in the
