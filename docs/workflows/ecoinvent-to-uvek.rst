@@ -39462,6 +39462,21 @@ to establish the right quantity and material for CLIC 4982.
 `Ganzhou Maoping draft approval, operating solid wastes <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202604/c13b95527ad347818c761f7163aebae0.shtml>`_,
 `Ma et al., original study, functional unit <https://doi.org/10.1016/j.jclepro.2017.02.184>`_.
 
+The Qipangou tungsten assessment distinguishes ferrous material
+removed from the ore during crushing from the much larger tailings
+streams. It estimates 1.2 tonnes per year of wires, nails and
+iron filings for sale to a recycler and 4,305 tonnes per year of
+tungsten concentrate. Assigning the entire recovered scrap stream
+to tungsten gives about 0.28 g per kilogram of concentrate. The
+same site's tailings balance gives about 69 kg per kilogram of
+concentrate. This shows why an amount of the order seen in CLIC
+4982 needs a check of both the material and the unit before using
+the existing recycling handoff. A factor-of-1,000 correction would
+put the archived quantity at about 34 g/kg, still well above this
+ore-scrap example and below the Dongyang equipment-scrap estimate.
+Neither comparison establishes the original quantity.
+`Qipangou assessment, plant material balance and section 3.6.2, electromagnetic iron removal <https://sthjt.shaanxi.gov.cn/sy/gs/202107/P020241011606862244633.pdf#page=148>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The
@@ -53455,6 +53470,16 @@ It preserves the purchase volume and the separate waste amount.
 `Furberg et al., Table S18, wood input and waste output <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
 `Brazilian particleboard inventory, Table 3 <https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN, particleboard and waste wood <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The Dongling assessment documents a different wood boundary at a
+Chinese tungsten project. Its existing mineral-processing site
+uses discarded wood as canteen fuel and reports emissions from
+that use separately. It gives no basis for treating the CLIC wood
+as an output of the mine or assigning it to a fuel-recovery service.
+The source inventory still needs to identify the origin and fate of
+the archived wood. A targeted BrightPath audit still flags both
+the wood and ferrous waste in record 4982.
+`Dongling assessment, Table 2-7, existing site's heat supply <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201703/daofile/507315e51e8f7646e4327bfff95659f3ac978.pdf#page=45>`_.
 
 The tungsten mine inventory (4982) lists separate iron and steel inputs.
 The follow-up study uses pig iron for the iron input, which the archived
