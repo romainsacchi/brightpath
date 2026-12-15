@@ -12602,7 +12602,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Zhang et al. report a flotation frother without naming the formulation. The amount ratio in Table S1 gives about 39.5 g per tonne of ore. Anhui copper examples use No. 2 oil at comparable doses. A published mining inventory distinguishes two different products sold as No. 2 oil, and a reagent manufacturer describes blending two inputs without identifying them. The dose does not identify the purchased product. Verify the formulation and its manufacturing inventory before applying a supplier.",
+      "basis": "Zhang et al. report a flotation frother without naming the formulation. The amount ratio in Table S1 gives about 39.5 g per tonne of ore. Anhui copper examples use No. 2 oil at comparable doses, and a published mining inventory describes two different products sold as No. 2 oil. A Dongguashan trial found butyl ether alcohol competitive for copper flotation and methyl isobutyl carbinol for a separate sulfur stage. In a Yunnan copper trial, two chemically different frothers used the same 27 g per tonne dose. These studies leave the purchased formulation open. Verify the product and its manufacturing inventory before applying a supplier.",
       "links": [
         {
           "consumer_id": 4511,
@@ -12631,6 +12631,8 @@
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro row 13)",
         "https://castjournals.cast.org.cn/joweb/kygczz/CN/1241081040958190178 (section 2.5, 60 g of No. 2 oil per tonne of Anhui copper ore)",
         "https://patents.google.com/patent/CN117160668A/zh (Tongling copper ore example, 50 g of No. 2 oil per tonne)",
+        "https://ysxk.ijournals.cn/ysjsxkbf/article/issue/2018_3 (Deng, pp. 87–91, alternative frothers tested on Dongguashan ore)",
+        "https://www.sciengine.com/doi/pdfView/75E3760480FB47A5A74A5AB1EB2C94D7#page=4 (Figure 6 and Table 2, equal doses for two different copper frothers)",
         "https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436859444743547181936.pdf#page=11 (Table 5-2, two products sold as No. 2 flotation oil)",
         "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48 (Table 2.6.1.4-1, blending without specified feedstock identities)"
       ]
