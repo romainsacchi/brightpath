@@ -34518,8 +34518,21 @@ unleached solids and plant wastewater go to on-site ponds. The state
 documents seepage beneath the older pond and recovery wells. The
 EPA's historic plant survey reports combined waste entering the pond
 at 7–8% solids by mass. The original table gives no solids content for
-its tailings weight. Confirm the intended destination and mass basis
-before assigning treatment. Overburden is recorded separately.
+its tailings weight. Overburden is recorded separately.
+
+The EPA survey estimates that 90–95% of the ore it describes
+remained in the leached solids. Applying that historical estimate to
+the table's 435 kg mill feed would give about 392–413 kg of dry
+residue, compared with the table's 228 kg of tailings. Interpreting
+228 kg as whole pond-feed slurry at the EPA's 7–8% solids would
+give only 16–18 kg of dry solids. The EPA survey describes a
+different reporting period and includes mixed waste streams. These
+two checks show why neither its solids fraction nor its pond water
+can be assigned to the CLIC exchange by mass conversion alone.
+The Utah permit identifies the evidence that would support a
+pond model: separate monthly records of slurry pumped to the pond
+and recovered seepage, plus a facility water balance.
+`Utah draft permit UGW270001, Part I.D.4–5 <https://www.utah.gov/pmn/files/1149015.pdf#page=5>`_.
 
 The archived ore haul reflects one kilogram of payload at 80 km. The
 original study describes trucking the 435 kg ore charge that produces
