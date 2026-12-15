@@ -34856,6 +34856,25 @@ runtime flag gelatin and thiourea as separate gaps in record 4512.
 `EU animal by-product BAT conclusions, Tables 5.8–5.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=460>`_,
 `Konya gelatin feasibility report, Tables 28 and 39 <https://www.konyadayatirim.gov.tr/assets/upload/dosyalarENG/konya-province-gelatin-production-pre-feasibility-report-with-appendix.pdf#page=50>`_.
 
+The Jiyuan Taihang assessment gives a separate Chinese industrial
+gelatin design based on fresh bovine hides. Per kilogram of powder,
+it reports 4 kg of fresh hide, 1.60 kWh of electricity and 8.4 kg
+of steam. The purchased reagents correspond to 0.384 kg of active
+sodium hydroxide, 0.314 kg of active sulfuric acid and 0.0062 kg of
+active hydrochloric acid. About 0.019 kg of the active sodium
+hydroxide is already assigned to on-site wastewater neutralisation.
+Counting it in both production and treatment would duplicate it.
+At 330 operating days and 2,000 tonnes of powder per year, the site's
+reported 192.06 m³ per day sent to municipal treatment corresponds to
+31.7 litres per kilogram of powder. The larger on-site treatment
+flow includes water returned to production. The assessment gives
+design quantities and does not establish that the powder was sold
+for copper electrorefining. The UVEK 2025 catalog lacks a fresh
+bovine hide supplier. A shared helper for records 4477 and 4512
+still needs a representative feedstock burden, proof of a suitable
+grade and a complete treatment inventory for the two-stage route.
+`Jiyuan Taihang environmental assessment, sections 3.1 and 3.7, material and water balances <https://hbj.jiyuan.gov.cn/hjpj/hpgs/P020210926407463010366.pdf>`__.
+
 For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as
 generic chemicals. Scaling the source table to the worksheet's sodium
