@@ -42850,6 +42850,20 @@ combined-cycle generation and delivered CO₂ balance.
 `Alstom, four-unit plant arrangement, slide 9 <https://hgeo.energy.gov/archives/cslf/sites/default/files/documents/riyadh2015/Ennenbach-AlstomOxycombustionTechnology-TG-Riyadh1115.pdf#page=9>`_,
 `Younes et al., oxy-firing test and scale-up study <https://doi.org/10.1016/j.egypro.2017.03.1193>`_.
 
+The Sri Lankan regulator's plant table explicitly distinguishes the
+West Coast furnace-oil combined cycle from combined-cycle units
+burning auto diesel. At its full-load heat rate of 2,247 kcal per
+kWh and the IPCC residual fuel oil carbon factor, the 1.1 kWh
+foreground purchase would supply about 0.800 kg of combustion CO₂.
+At 95% capture it would send about 0.760 kg to storage. Keeping both
+the archived electricity demand and the 95% capture fraction would
+require about 2,498 kcal per kWh on the same fuel basis. This is a
+comparison against an air-fired plant at full load. A higher heat
+rate could reflect part-load operation or another plant, but using
+one solely to match the fixed archived capture would leave the
+capture energy and geographic supply unresolved.
+`Sri Lankan regulator, thermal plant parameters, West Coast Combined Cycle <https://www.pucsl.gov.lk/wp-content/uploads/2023/11/Economic-Study-on-Optimum-Integration-of-Solar-PV-in-Sri-Lanka.pdf#page=88>`_.
+
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation
