@@ -363312,17 +363312,121 @@
     "bp-7e6f4062c7e8b87c": {
       "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 28},"identity": ["Light fuel oil, at refinery","Light fuel oil, at refinery","RER","kilogram"],"inventory_sha256": "d2d6bfcbc204384410548302b23584eb5d4d4e87a2c9d5c48fa86efa7d5370aa","metadata_sha256": "d37bd71345bf2ff1aa8c2cd57454944c308e9e1b64bada10497b7b56392534f9","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 28
+          },
+          "identity": [
+            "Light fuel oil, at refinery",
+            "Light fuel oil, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "d2d6bfcbc204384410548302b23584eb5d4d4e87a2c9d5c48fa86efa7d5370aa",
+          "metadata_sha256": "d37bd71345bf2ff1aa8c2cd57454944c308e9e1b64bada10497b7b56392534f9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
       "family": "European light fuel oil delivered to consumer",
       "fingerprint": "7f7d1136491cca382a9766a7f27e38a44697b67fe585800242b12b793db67c20",
+      "preserve_base_for_other_foregrounds": true,
       "reason": "Both supply a kilogram of petroleum light fuel oil to European consumers. The native inventory includes refinery supply, storage, transport and storage wastewater treatment. The native European region serves as a proxy for Europe outside Switzerland, with differences in refinery sourcing, fuel losses and the distribution modes.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.3390/su8080719 (Figure 2, material purchased by Taranto)",
+            "https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=73 (section CO-1, use in final gas cleaning and onsite regeneration)",
+            "https://patents.google.com/patent/US2809717A/en (description of conventional removal of residual naphthalene from coke oven gas by high-boiling anthracene oil)",
+            "https://zenodo.org/records/24278693 (record 4600, publication 6801, archived exchange 3)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (product plan and anthracene fractions)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=63 (product trains and separate phenol, naphthalene and pitch finishing)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (material balance, and shared water and gas)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, emissions by outlet and process wastewater reuse)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=91 (section 4.4.3, hazardous residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (representative regional delivery distances)"
+          ],
+          "exchange_match": {
+            "amount": 0.0003821803845917608,
+            "comment": null
+          },
+          "fingerprint": "6176d80a8b4661a49c138c0f51b127d23427f8d59729296e25d7df2e3e99d9fa",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0276",
+              "identity": [
+                "coke production",
+                "coke, measured as mass",
+                "IT",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-b1659d70b05e44cc886015fcad8efbea",
+              "identity": [
+                "coke production",
+                "coke, measured as mass",
+                "IT",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one kilogram of purchased coal-tar anthracene oil for final removal of naphthalene from coke oven gas. The published Taranto inventory and permit identify the material and its use. An independent engineering reference identifies high-boiling anthracene oil for that same stage. The Xinhe process represents the high-boiling oil family at the primary distillation outlet. Its two oils total 40,000 tonnes per year and their individual specification and supplier mix for the historical purchase are unknown. Allocate common plant inputs by the 142,648 tonnes of saleable coproducts in the material balance. The recipe includes primary distillation, feed and oil storage, common boilers, water and power, reported outlet and shared fugitive emissions, wastewater treatment sludge and representative inbound and outbound regional freight. Common water excludes domestic use, pitch cooling make-up and caustic dilution for phenol recovery. Electricity is a site-wide proxy because the stages are not separately metered. The design reuses treated process water, with treatment chemistry unquantified. The 7.1 tonnes of tar and pitch residue are reported together and are shared by mass as a proxy. The plant design and its emission factors are representative. Use native European supply for the utilities. Separate phenol recovery, naphthalene refining, and pitch finishing operations are outside the boundary. Taranto's own solvent use and regeneration are outside the purchased supply. The exact published quantity is preserved.",
+          "recipe_id": "clic-anthracene-oil-coal-tar-taranto"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for light fuel oil","light fuel oil","Europe without Switzerland","kilogram"],"inventory_sha256": "7352c705fd4ba95b4ca04a632f854bc10c627862d0878dea6df0bd7761dd9203","metadata_sha256": "8a33cd3fac87bb83d39b706b7b4649e7428175725fff6159b12c44e51983798a","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "market for light fuel oil",
+            "light fuel oil",
+            "Europe without Switzerland",
+            "kilogram"
+          ],
+          "inventory_sha256": "7352c705fd4ba95b4ca04a632f854bc10c627862d0878dea6df0bd7761dd9203",
+          "metadata_sha256": "8a33cd3fac87bb83d39b706b7b4649e7428175725fff6159b12c44e51983798a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 12},"identity": ["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256": "4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256": "2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "Light fuel oil, at regional storage",
+            "Light fuel oil, at regional storage",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65",
+          "metadata_sha256": "2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

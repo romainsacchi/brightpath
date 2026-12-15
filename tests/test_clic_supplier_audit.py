@@ -406,6 +406,46 @@ def test_shandong_coke_hard_coal_uses_only_the_scoped_coking_coal_helper():
     assert not blocked.succeeded and blocked.value is outside
 
 
+@pytest.mark.parametrize("code", ["rawclic-reviewed-0276", "clic-b1659d70b05e44cc886015fcad8efbea"])
+def test_taranto_anthracene_oil_only_replaces_the_reviewed_purchase(code):
+    owner = {
+        "name": "coke production",
+        "reference product": "coke, measured as mass",
+        "location": "IT",
+        "unit": "kilogram",
+        "code": code,
+    }
+    purchase = {
+        "name": "market for light fuel oil",
+        "reference product": "light fuel oil",
+        "location": "Europe without Switzerland",
+        "unit": "kilogram",
+        "database": "ecoinvent-3.10-cutoff",
+        "type": "technosphere",
+        "amount": 0.0003821803845917608,
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def migrate(dataset, exchange):
+        production = {**dataset, "type": "production", "amount": 1}
+        document = audit.document([{**dataset, "exchanges": [production, exchange]}], context)
+        return audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+
+    result = migrate(owner, purchase)
+    assert result.succeeded
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anthracene-oil-coal-tar-taranto"
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+
+    assert not migrate(owner, {**purchase, "amount": 2 * purchase["amount"]}).succeeded
+    other = migrate({**owner, "code": "unrelated-fuel-oil-buyer"}, purchase)
+    assert other.succeeded
+    (converted,) = other.value.data
+    assert converted["exchanges"][1]["name"] == "Light fuel oil, at regional storage"
+
+
 def test_araxa_niobium_wastewater_uses_the_reviewed_treatment_for_both_owners():
     rule_id = "bp-3c10f9aaee8ffe42"
     resource = audit.load_uvek_technosphere_resource()

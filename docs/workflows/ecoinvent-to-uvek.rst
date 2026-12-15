@@ -32360,8 +32360,7 @@ regenerates its wash oil separately. The permit records a shutdown of
 the original removal line in 2013, with a later proposal for restarting
 it. The native light fuel oil inventory covers petroleum fuel. The
 native creosote inventory uses coke production and provides no assay
-or separate coal-tar distillation stage. A verified supply for the
-wash-oil grade is still needed.
+or separate coal-tar distillation stage.
 `RAWCLIC iron workbook, PR6_Steel_IT rows 103 and 110 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Renzulli et al., section 3 and Figure 2 <https://doi.org/10.3390/su8080719>`_,
 `Taranto operating permit review, section CO-1, pp. 72–74 <https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=73>`_,
@@ -32425,7 +32424,6 @@ the screened climate score. The two cases use natural-gas
 combustion as a furnace proxy. They exclude cut-specific air and
 water releases and final transport. The pooled yield and generic
 treatment cannot establish those releases for the purchased solvent.
-Keep the exact anthracene oil exchange open.
 The Xinhe design lists two anthracene-oil cuts at 25,500 and 14,500
 tonnes per year. Its detailed balance combines them but keeps 12,000
 tonnes of ordinary wash oil separate. The plant describes the
@@ -32433,10 +32431,10 @@ anthracene-oil cut at 300–360 °C. It lists a narrower 270–300 °C
 fraction for naphthalene wash oil, with specifications for keeping
 solids out at low temperature. Its own wash-oil product is the
 broader 230–300 °C cut. A separate engineering design uses
-anthracene oil to extract naphthalene from wash water. That example
-supports the choice of material family. It does not identify either
-Xinhe cut as a match for the Taranto gas absorber. The next check
-is the fresh oil's distillation and low-temperature specifications.
+anthracene oil to extract naphthalene from wash water. A second
+engineering reference identifies high-boiling anthracene oil for
+removing residual naphthalene directly from coke-oven gas, the same
+use recorded at Taranto. The exact grade purchased by Taranto is unknown.
 The Xinhe material balance gives 1.052 kg of coal tar per kilogram
 of saleable products under mass allocation. The shared boiler and
 thermal-oil heater use about 2.33 MJ of natural gas on that basis,
@@ -32445,9 +32443,28 @@ electricity figure is 0.0253 kWh on the same basis. These are design
 estimates for a possible helper. The boiler gas includes steam
 generation, so adding the reported steam as a purchase would count
 it twice.
+
+The medium-confidence approval covers the archived anthracene oil
+purchase in record 4600 (publication 6801), preserving the stated
+0.00038218 kg per kilogram of coke. The helper represents one
+kilogram of delivered high-boiling anthracene oil from primary tar
+distillation. Common inputs are shared by the mass of all saleable
+coproducts. The oil includes a share of common fuel, feed and oil
+storage releases, wastewater treatment sludge and regional freight.
+The Xinhe design reuses treated process wastewater. Plant-wide
+electricity is a proxy for shared electricity. The design reports
+boiler dust without size classes, which the helper represents as
+fine particulate. Tar and pitch residues are reported together and
+shared by mass. Phenol, naphthalene and pitch finishing are outside
+the helper, as are the use and regeneration of the oil at Taranto.
+European utilities and representative regional freight model the
+purchased supply. The design and supply assumptions describe a
+representative plant and leave the actual historical supplier and
+distillate grade open.
 `Xinhe design, sections 4.1.2 and 4.2.2.1 and Table 4.3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53>`_,
 `Xinhe design, Tables 4.3-2 and 4.3-3 and Figure 4-3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79>`_,
-`Hydrocarbon extraction design, claims 5–7 <https://patents.google.com/patent/US3471999A/en>`_.
+`Hydrocarbon extraction design, claims 5–7 <https://patents.google.com/patent/US3471999A/en>`_,
+`Engineering reference, final removal of naphthalene from coke-oven gas <https://patents.google.com/patent/US2809717A/en>`__.
 
 `thyssenkrupp Uhde, tar refining, section 17 <https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24>`_,
 `JICA, original layout of Table 2.14 <https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74>`_.

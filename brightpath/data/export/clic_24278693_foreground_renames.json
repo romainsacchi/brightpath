@@ -17792,53 +17792,6 @@
     },
     {
       "archived_identity": [
-        "market for light fuel oil",
-        "light fuel oil",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Figure 2 identifies purchased anthracene oil at the recorded dose. Taranto used it to absorb residual naphthalene from coke-oven gas and regenerated it onsite. The original line stopped in 2013. Nyborg identifies separate anthracene-oil fractions but reports pooled product yields. The Xinhe design distinguishes ordinary wash oil, a 270–300 °C naphthalene wash-oil grade that it does not specify for its own output, and two anthracene-oil fractions in its primary distillation. Its utility table includes downstream refining and pitch operations. Its documented oil transfer temperatures do not provide a cloud point or establish performance in the Taranto absorber. A separate extraction design confirms that a suitable anthracene oil can be used for naphthalene removal. Establish the matched fresh-oil specification before assigning the distillation inventory, and keep Taranto's onsite regeneration outside the supplier.",
-      "links": [
-        {
-          "consumer_id": 4600,
-          "consumer_publication": 6801,
-          "exchange_index": 3,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0276",
-            "identity": [
-              "coke production",
-              "coke, measured as mass",
-              "IT",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.0003821803845917608,
-          "archived_comment": null,
-          "runtime_code_aliases": [
-            "clic-b1659d70b05e44cc886015fcad8efbea"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/su8080719 (Figure 2, coal input and anthracene oil)",
-        "https://www.comune.taranto.it/s3/7152/allegati/pic_exilva_10_06_25-clean_signed_aggiornato.pdf#page=73 (CO-1, use, shutdown and proposed regeneration)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 105)",
-        "https://zenodo.org/records/24278693 (record 4600)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf (coke oven gas treatment and tar distillation products)",
-        "https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=109 (Nyborg permit, annual product quantities; PDF page 115, stage-specific air measurements; PDF page 231, baseline report product flow diagram)",
-        "https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8 (tar dewatering and separate wastewater routes)",
-        "Exact UVEK 2025 European light fuel oil and creosote supplier identities",
-        "https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24 (primary tar refining and product cuts)",
-        "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)",
-        "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (section 4.1.2 and Tables 4.1-1, 4.1-4 and 4.1-5, product distinctions)",
-        "https://patents.google.com/patent/US3471999A/en (claims 5–7, anthracene oil as a possible solvent in an indirect naphthalene-removal design)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for sewage sludge",
         "sewage sludge",
         "RoW",
