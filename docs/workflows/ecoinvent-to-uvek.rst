@@ -33143,6 +33143,24 @@ or other users of the technical carbide market.
 `Liu et al., Chinese red mud disposal survey <https://doi.org/10.1016/j.jclepro.2014.06.080>`_,
 `Bayer carbide slag preparation, claims 1 and 2 <https://patents.google.com/patent/CN101708859B/zh>`_.
 
+Yang et al. attribute their carbide-slag input to the 2013 industry
+average in CLCD-China-ECER 0.8. The paper also excludes transportation.
+Its 25 kg per tonne of alumina therefore does not establish a shipment
+from a particular PVC plant. Applying the patent's dry-slag milling
+range of 5–15% to the study's 2.41 tonnes of bauxite per tonne of
+alumina would give about 121–362 kg of dry slag per tonne. This cannot
+explain the recorded 25 kg even if all 25 kg were dry. The same patent
+also uses slag separately as a filter aid, at a dose stated per
+kilogram of liquor. The study provides no matching liquor throughput
+or split between these uses. A different patent uses dry acetylene
+residue activated with red mud, with its own measured composition
+and preparation energy boundary. Neither process supports copying
+its conditioning inputs into the archived exchange. A supplier
+helper still needs the original CLCD reference basis and the
+preparation steps represented by that reference.
+`Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`_ and
+`Dry carbide slag activation, CN113247926B, examples 1–2 <https://patents.google.com/patent/CN113247926B/zh>`_.
+
 Yang et al. trace the background for the slag to CLCD-China-ECER 0.8,
 representing the Chinese industry average in 2013. The published figure
 gives the dose without saying whether it is wet or dry. At the patent's
