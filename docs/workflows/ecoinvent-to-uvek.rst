@@ -25098,6 +25098,23 @@ Its conditioned-water supplier already includes municipal treatment at
 its own boundary. The two large wastewater rows need a documented origin
 and destination before adding any further treatment.
 
+The cooling-service balance rules out one simple explanation for
+those two rows. The workbook already attaches 10.32 litres of
+municipal treatment per cell to the conditioned cooling-water
+purchase. Its separate 2.58-litre return has only a negative
+reference exchange and carries no additional treatment inputs.
+The two large generic rows total about 4.28 times the treatment
+volume already in the cooling service. They cannot both be a
+second account of the same cooling stream at either recorded
+volume. The paper assigns on-site neutralization and its slurry
+output to wafer cleaning and texturing, a separate stage before
+deposition. It cannot identify the destination of these deposition
+rows. Preserve the reported demands pending the stream-by-stream
+balance, and count the municipal service inside conditioned cooling
+once in any future correction.
+`CLIC deposition inventory, wastewater purchases and signed cooling exchanges <https://clic.psi.ch/datasets/perovskite-cell-deposition/versions/1.0.0/>`__,
+`Roffeis et al., section 2.2.1 and Table 2 <https://pubs.rsc.org/en/content/articlepdf/2022/se/d2se00096b#page=7>`__.
+
 The other three market rows total 0.102 litres per cell. The four direct
 treatment rows total 0.0839 millilitres per cell and have an extra
 division by 1,000 in their formulas. The source units of those numerators
