@@ -30383,6 +30383,20 @@ already accounts for two lime purchases and ammonium sulfate separately.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 19–22 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Zhang et al., economic inventory, supplementary Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
 
+Chengde's separate ammonium metavanadate assessment identifies
+polyaluminium chloride as an impurity-removal reagent during
+conversion to the ammonium salt. The batch balance for feed from
+the sub-molten-salt process assigns all 75 kg of that reagent to the
+calcium-carbonate residue. The annual balance gives 18.75 tonnes of
+reagent and 126.83 tonnes of contained vanadium in the ammonium
+product. This works out to 0.083 kg of reagent per kilogram of
+equivalent V₂O₅, about 2.8 times the 0.03 kg reported by Zhang et al.
+The Chengde project starts with redissolved sodium vanadate crystals
+and ends at an ammonium salt. It establishes a named candidate for
+a related impurity-removal step. The difference in process, product
+and dose leaves the identity of the CLIC reagent open.
+`Chengde ammonium metavanadate assessment, Tables 2-3-12 and 2-3-14 and Figure 2-3-7 <https://shj.chengde.gov.cn/attach/0/9e3a1ac3f7be46fea8031a3f5fdaa957.pdf#page=123>`__.
+
 The Canadian low-case beneficiation (3882) and nickel matte (3881)
 inventories still need a treatment supplier for their separate sulfidic
 tailings exchanges. Voisey's Bay provides a Canadian example of lime
