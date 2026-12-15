@@ -32576,6 +32576,32 @@ separate.
 `Urakaev, coking by-product separation study <https://doi.org/10.1021/ie800880h>`__,
 `CN112409230A, thermal conversion and recycle example <https://patents.google.com/patent/CN112409230A/en>`__.
 
+The Shandong Yifeng thiourea assessment gives two distinct wastewater
+routes. At the rated 20,000 tonnes of thiourea per year, the evaporator
+stream contributes 3.33 litres per kilogram of product to industrial
+wastewater treatment. The scrubber contributes another 0.213 litres to
+a refinery stripper, with about 0.299 g of ammonia nitrogen per kilogram
+of product before treatment. Table 3-30 gives 200 mg/L of chemical oxygen
+demand for the evaporator stream, or about 0.666 g per kilogram of
+thiourea. The later discharge calculation assumes 3,000 mg/L for the
+same incoming stream, or about 9.99 g per kilogram. Both use the same
+annual volume. The estimates describe the burden before treatment and
+cannot both describe the same operating concentration.
+
+The Ningxia Jinhua lime-nitrogen line gives 0.77 kg of carbide and
+0.020 kg of fluorspar per kilogram of designed saleable output. Its
+mass balance gives 0.563 kg of nitrogen per kilogram, while its
+raw-materials table gives 5,625 m³ per tonne. If interpreted as
+normal cubic metres, that would be about 7.03 kg of nitrogen per
+kilogram, over twelve times the closed mass balance. The plant makes
+gaseous nitrogen on site. Confirm the nitrogen basis, dedicated
+utilities and filter-dust handling before using this precursor.
+These designs narrow the evidence needed for a common supplier
+for CLIC 4477 and 4512.
+`Yifeng assessment, Table 3-30 and section 3.6.2 <https://video.ceultimate.com/100009_1906125018/%E5%B1%B1%E4%B8%9C%E7%9B%8A%E4%B8%B0%E7%94%9F%E5%8C%96%E7%8E%AF%E4%BF%9D%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B82%E4%B8%87%E5%90%A8%E7%A1%AB%E8%84%B2%E5%8F%8A7500%E5%90%A8%E5%8D%95%E6%B0%B0%E8%83%BA%E8%81%94%E4%BA%A7%E8%A3%85%E7%BD%AE%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%8F%90%E5%8D%87%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE.pdf#page=121>`_,
+`Jinhua assessment, raw materials table <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE-%E6%8A%A5%E6%89%B9%E5%89%8D%E5%85%AC%E7%A4%BA%E6%9D%BF--%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E6%96%87%E6%9C%AC.pdf#page=131>`_ and
+`lime-nitrogen material balance <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE-%E6%8A%A5%E6%89%B9%E5%89%8D%E5%85%AC%E7%A4%BA%E6%9D%BF--%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E6%96%87%E6%9C%AC.pdf#page=172>`_.
+
 For gelatin, the EU reference's published energy and wastewater ranges
 apply specifically to plants using pig skin and are expressed per tonne
 of raw feed. Those figures cannot be used directly per kilogram of dry
