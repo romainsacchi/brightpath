@@ -540,6 +540,18 @@ treated stack gas, discharged water and solid residues.
 `Jappen et al., pure PTFE bench testing, Tables 4–5 <https://doi.org/10.1016/j.jfluchem.2026.110603>`_,
 `Gehrmann et al., pilot incineration, section 4.2 and Figure 3 <https://doi.org/10.1016/j.chemosphere.2024.143403>`_.
 
+An industry-commissioned survey distinguishes separately collected
+PTFE trim from finished gaskets. Respondents describe reuse or
+recycling of clean trim and municipal waste-to-energy for some
+uncontaminated trim sent for disposal. Its full-scale measurements
+cover mixed waste feeds. The fluoropolymer input to the three
+hazardous-waste plants was estimated from regional waste statistics.
+The reported stack factors are for selected organic compounds and
+do not balance inorganic fluoride through water and solids. They
+support a treatment-boundary check for the archived mixed-waste
+proxy. The receiving route for CLIC 3649 remains unspecified.
+`Ramboll, production trim and industrial stack measurements, section 4.4 and Table 5-1 <https://www.fluoropolymers.eu/wp-content/uploads/2026/06/EoL-Report-1.pdf#page=41>`__.
+
 The resin purchase in the same inventory is also not an extension of
 the legacy tetrafluoroethylene approval. Jungbluth et al. explicitly
 describe the native proxy as an estimate for PTFE, but warn that it
@@ -568,6 +580,31 @@ reported in studies of fluoropolymer production. Keep the
 route-specific emissions question open when evaluating a dry-resin helper.
 `Chinese PTFE study, supporting information sections 1.5–1.6 <https://acs.figshare.com/articles/journal_contribution/Comprehensive_Assessment_of_Poly-_and_Perfluoroalkyl_Substances_in_China_Flows_Stocks_and_Emissions_from_Polytetrafluoroethylene/31144952>`_,
 `Measurements of HFPO-DA emissions in the Netherlands <https://pmc.ncbi.nlm.nih.gov/articles/PMC12060278/>`_.
+
+Zhejiang Juhua's suspension-resin design reports 4.0 kWh of
+electricity and 8.0 kg of low-pressure steam per kg of combined
+resin output, including 8.5% captured off-grade material. The
+monomer balance gives 1.001 kg of TFE per kg on that combined
+basis if the recovered monomer is reused internally. Assigning the
+same monomer entirely to the primary grade gives 1.094 kg per kg.
+The purge figures distinguish about 0.68 g of TFE per kg sent to
+onsite incineration from about 6.9 mg per kg vented directly.
+The design also routes about 5.9 litres of collected water per
+kg of combined resin to equipment cleaning in the monomer workshop.
+The process-water balance and the broader utility-water allowance
+have different totals. A helper must reconcile them before
+assigning direct water withdrawals.
+
+The Zibo suspension-resin design gives an independent comparison
+of 1.039 kg of TFE and 7.5 litres of process water per kg of
+granular resin, after subtracting recovered monomer from the
+gross TFE charge. It sends about 34 g of polymer per kg of resin
+to onsite and then regional wastewater treatment in wash water
+and mother liquor. This is the inlet load. An independent helper
+still needs an approved monomer supply, a common basis for the
+off-grade resin and the fate of the fluorine sent to treatment.
+`Zhejiang Juhua assessment, suspension utility table and Tables 4.2.2-9–14 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/381d68413c714b8d971dc3a2845c5d3a.pdf#page=113>`__ and
+`Zibo Feiyuan assessment, Tables 3.3-10 and 3.3-11 <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=106>`__.
 
 The PEM, alkaline and solid oxide balance-of-plant inventories send used
 cables, cast iron and reinforcing steel to three native UVEK treatment
