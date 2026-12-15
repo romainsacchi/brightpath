@@ -28929,6 +28929,26 @@ scrubber inlet also cannot be used as the release to air.
 `Xinhuang 2024 assessment, Table 3.2-21 and solid waste inventory <https://www.huaihua.gov.cn/sthjj/c115426/202401/60b2614b06484c48b88e9dc2f2738a2e/files/5231c12b0df8492e9a1fbf48554ba62e.pdf#page=113>`_,
 `RAWCLIC manganese workbook, PR1_Mn_CN rows 18 and 24 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
+A read-only UVEK 2025 check used the pure-oxide selenium requirement
+and the full Yongren site electricity assigned to oxide at design
+output. Relative to the manganese inventory's 7.385 kWh electricity
+purchase alone, these two inputs add about 0.45% for climate change,
+0.62% for water use and 0.71% for freshwater ecotoxicity. Ozone
+depletion is more sensitive, at about 5.3% of the electricity
+benchmark. The check uses native European refined selenium and Chinese
+grid electricity. It does not represent the plant's crude feed, waste
+management or actual electricity use.
+
+The Yongren assessment classifies the furnace slag as selenium-bearing
+hazardous waste. The slag contains 349.5 kg of selenium per year, about
+nine times the selenium sent to off-gas treatment. Assigning both
+quantities to surface water as selenium IV would add 0.00067 CTUe per
+kg of manganese under the installed EF 3.1 method. That is a release
+sensitivity on one characterization basis. The actual forms, receiving
+routes and eventual releases are still needed for an oxide inventory.
+`Yongren assessment, oxide mass and element balance, section 3.2.3 <https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=92>`_,
+`Yongren assessment, hazardous furnace slag, section 3.4.4 <https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=114>`_.
+
 There is a separate problem with the native UVEK 2025 sodium dichromate
 plant. It has two direct wastewater rows labelled chromium VI. Both
 ecoinvent producers and the UVEK 2026 ecoSpold2 file label one of those
