@@ -13581,6 +13581,18 @@ beneficiation twice. Confirm the ore basis and concentrate grade or
 replace the complete foreground concentration stage as an explicit
 inventory revision.
 
+For a full-stage revision, the independent Greenbushes study reports
+4.11 kg of ore per kilogram of 6% concentrate. That yield requires an
+ore grade of at least 1.46% lithium oxide even with perfect recovery,
+so its mining stage cannot supply the 0.8–0.9% ore as specified in
+the existing recipe. The study identifies 0.128 kWh of processing
+electricity per kilogram of concentrate and separates harvested
+rainwater from tap water. A replacement inventory could use published
+site measurements and UVEK suppliers. It would need independent data
+or UVEK models for the mining operations that the study models with
+ecoinvent proxies.
+`Khakmardan et al., Table 2 and sections 2.2.3 and 2.2.6–2.2.7 <https://minerva-access.unimelb.edu.au/rest/bitstreams/0f8fcff0-3e0d-40dc-acdd-fe8d15c636f9/retrieve#page=4>`_.
+
 The same CLIC record (3870, ``spodumene-concentration``) also reports
 0.000003 m³ of lake water per kilogram in workbook row 17, whereas
 Table 4 reports 3 m³ of fresh water per tonne, or 0.003 m³ per

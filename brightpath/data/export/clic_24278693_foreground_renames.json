@@ -20530,7 +20530,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Kelly et al. Table 4 combines ore mining and concentration. At the upper 0.9% ore grade, 4.5 kg of ore supplies at most 0.0405 kg of lithium oxide, below both the approximately 5% concentrate in section 3.1 and the 6% refinery feed in Table 5. The archived ore link already includes beneficiation. Workbook row 17 also repeats a factor-of-1,000 water shortfall versus the study's combined mining and concentration water, which is not identified as lake water. Confirm run-of-mine and concentrate grades, stage boundaries and water accounting or revise the whole concentrate stage explicitly. A swap of background suppliers cannot resolve these inconsistencies.",
+      "basis": "Kelly et al. Table 4 combines ore mining and concentration. At the upper 0.9% ore grade, 4.5 kg of ore supplies at most 0.0405 kg of lithium oxide, below both the approximately 5% concentrate in section 3.1 and the 6% refinery feed in Table 5. The archived ore link already includes beneficiation. Workbook row 17 also repeats a factor-of-1,000 water shortfall versus the study's combined mining and concentration water, which is not identified as lake water. The independent Greenbushes inventory uses 4.11 kg of ore for 1 kg of 6% concentrate, requiring at least 1.46% lithium oxide in the feed even with perfect recovery. It therefore describes a different ore basis. Its primary processing data may support an explicit full-stage revision, provided the mining proxies sourced from ecoinvent are independently replaced. Confirm run-of-mine and concentrate grades, stage boundaries and water accounting before revising the foreground.",
       "links": [
         {
           "consumer_id": 3870,
@@ -20554,7 +20554,7 @@
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER, 0.Li, rows 13–17)",
         "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., section 3.1 and Tables 4 and 5)",
-        "https://doi.org/10.1016/j.jclepro.2025.145123 (primary-data Greenbushes mining and beneficiation route for 6% concentrate, a possible explicit foreground replacement)",
+        "https://doi.org/10.1016/j.jclepro.2025.145123 (Khakmardan et al., Table 2 and sections 2.2.3 and 2.2.6–2.2.7, site processing data and mining proxy boundaries)",
         "https://zenodo.org/records/24278693 (CLIC record 3870)"
       ]
     },
