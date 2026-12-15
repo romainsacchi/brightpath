@@ -34063,6 +34063,34 @@ published RAWCLIC carbonate supplier still depends on an unresolved
 sodium sulfide substitution credit. BrightPath therefore leaves this
 exchange blocked rather than supply copper carbonate or omit the credit.
 
+UVEK's own LCD-glass inventory also uses 58.753 g of copper carbonate
+per kilogram of glass. Its report attributes the row to the US EPA
+study, whose material table lists strontium carbonate. In UVEK's
+published glass results the copper proxy contributes 14% of the
+Swiss ecological-scarcity score and 3% of the climate score. These are
+shares of the proxy inventory. The matching amount identifies the
+shared source but supplies no strontium carbonate production inventory.
+`UVEK ICT inventory, Tables 8.5-23 and 8.5-24 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=299>`_,
+`US EPA LCD inventory, Table 2-56 <https://19january2017snapshot.epa.gov/sites/production/files/2015-04/documents/ch2.pdf#page=119>`_.
+
+Two historical US EPA studies provide an independent comparison for
+the carbon-reduction route. A carbonate filter cake at 60% solids
+contains about 0.67 kg of water per kilogram of dry carbonate.
+Evaporating it would account for about 1.50 MJ per kilogram of
+carbonate before dryer losses or sensible heat. The other study
+lists about 0.60 kg of kiln CO₂ and 0.10–0.20 kg of ore residue
+per kilogram of carbonate. At the archived glass dose these correspond
+to about 35 g of kiln CO₂ and 5.9–11.8 g of ore residue per kilogram of
+glass. The reported upper coproduct quantity of 0.53 kg of sodium
+sulfide per kilogram of carbonate is consistent with the theoretical
+dry yield of 0.529 kg for the soda-ash route. The historical report
+also describes a separate route that uses carbon dioxide and recovers
+sulfur compounds internally. These data support a production comparison
+and the plausibility of a dry sodium sulfide basis. They give no
+modern utility balance or evidence for the displaced sulfide supplier.
+`US EPA inorganic chemicals assessment, strontium carbonate, printed pp. 103–104 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`_,
+`US EPA mineral processing waste report, strontium, Figure 3-64 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1005N9Y.TXT>`_.
+
 A direct-conversion supplier would give the same carbonate through a
 different chemical route. Yuantai's environmental approval describes
 converting celestite with ammonium carbonate, followed by finishing
