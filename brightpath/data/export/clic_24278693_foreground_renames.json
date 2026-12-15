@@ -19141,7 +19141,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -5.26,
-      "basis": "Table 2 reports calcium silicate as 5.26 kg per kg of magnesium, among residue components mixed in slag or sludge. It does not assign this mass to a landfill. RIMA's 2019 Bocaiuva review describes grinding the spent mixture and marketing or using it as a soil amendment. This later route is evidence to examine alongside residue composition, not proof of the reference year's destination. Confirm the complete residue mass and the receiving route together with the separately reported iron component before approval. Account for the 0.18 kg iron component within this joint residue review after removing its erroneous purchase. The removal does not assign a separate credit or a treatment destination.",
+      "basis": "Table 2 reports calcium silicate as 5.26 kg per kg of magnesium, among residue components mixed in slag or sludge. It does not assign this mass to a landfill. Oliveira sampled RIMA's on-site stockpiles for a 2004 study. If 5.26 kg represents the dry mixed residue, two measured fresh samples would imply 0.235–0.291 kg of contained iron, against 0.18 kg in the source balance. The 2019 review describes agricultural reuse and records that the site's residue storage area lacked drainage. These are distinct handling stages with different release assumptions. Confirm the full residue mass, the reference-year destination and stockpile releases before approval. Account for the iron as part of this residue after removing the erroneous purchase, without assigning a separate credit.",
       "links": [
         {
           "consumer_id": 4678,
@@ -19169,7 +19169,9 @@
         "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR2_Mg_BR_Dolomite_Bolzano)",
         "https://zenodo.org/records/24278693",
         "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11 (2019 Bocaiuva review, section 3.1.2 and section 9.2)",
-        "https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f (Martins 2019, Table 8, sample provided by RIMA)"
+        "https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f (Martins 2019, Table 8, sample provided by RIMA)",
+        "https://repositorio.ufmg.br/server/api/core/bitstreams/f1f5edf0-a38c-4d40-83c4-5f415848d7ec/content#page=91 (Oliveira 2004, section 4.2 and Table V.2, RIMA stockpiles and measured fresh residue)",
+        "https://sistemas.meioambiente.mg.gov.br/licenciamento/uploads/t4gV5SKfe5sUsBXV8Cz5Sxq48afeCST4.pdf#page=19 (Bocaiuva review, stormwater drainage and residue handling)"
       ]
     },
     {

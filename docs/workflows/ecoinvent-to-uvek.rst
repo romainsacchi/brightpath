@@ -28710,6 +28710,21 @@ the spent reduction mixture for agricultural use and lists maintenance
 scrap separately. An analysis of the spent mixture reports 3.2% iron
 oxide on the measured oxide basis. The disposal route in the study's
 reference year and the full residue mass still need evidence.
+
+Oliveira's 2004 study sampled fresh and older residue from RIMA's on-site
+stockpiles. The two fresh samples contained 6.38–7.92% iron oxide on
+the reported dry basis. If the archived 5.26 kg were the dry mass of
+that same mixed residue, the samples would imply 0.235–0.291 kg of
+contained iron per kilogram of magnesium. This differs from the
+0.18 kg in Cherubini's balance and leaves the mass basis unresolved.
+The 2019 licensing review also records that the site's residue storage
+area lacked drainage. Together these sources support modelling on-site
+stockpiling as a candidate historical route. A stockpile model still
+needs a mass basis, handling inputs and site release data. The Swiss
+landfill candidates use different containment and release assumptions.
+`Oliveira, 2004, section 4.2 and Table V.2 <https://repositorio.ufmg.br/server/api/core/bitstreams/f1f5edf0-a38c-4d40-83c4-5f415848d7ec/content#page=91>`_,
+`Minas Gerais, Bocaiúva licensing review, drainage and solid waste sections <https://sistemas.meioambiente.mg.gov.br/licenciamento/uploads/t4gV5SKfe5sUsBXV8Cz5Sxq48afeCST4.pdf#page=19>`_.
+
 `Cherubini et al., section 3 and Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
 `RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_,
 `Minas Gerais, Bocaiúva licensing review, sections 3.1.2 and 9.2 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11>`_,
