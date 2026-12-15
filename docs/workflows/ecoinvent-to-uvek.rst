@@ -32239,13 +32239,25 @@ the recorded releases. The inventory reports SO₂ and particulates
 without a direct CO₂ exchange. Its combustion carbon balance is a separate
 foreground review question.
 
-The Shandong ferrite row remains blocked. Its quantity matches two
-different ferrous feeds in the original table, iron powder and other
-ferrous materials. The study identifies neither as magnetic ferrite
-and reports rich ore powder separately. Establish the feed identity,
-grade and full sinter charge before selecting a supplier.
+The Shandong sinter inventory (4581) carries only one of three
+iron-bearing feed masses in Ma et al.'s Table S1. The source lists
+0.80 tonnes of rich ore powder and two separate 0.22-tonne entries
+for iron powder and other ferrous materials, per 1.30 tonnes of
+sinter. The workbook's only iron-bearing feed is 0.169 kg of
+ferrite per kilogram of sinter, which matches either smaller entry.
+On the source basis the two unrepresented rows total 0.785 kg of
+feed per kilogram of sinter. Even treating the archived ferrite
+mass as pure iron would supply only 0.169 kg of iron per kilogram
+of sinter. A separate Shandong study measured 0.575 kg of iron per
+kilogram of sinter. That measurement is a regional comparison.
+The missing feed masses come from the original study.
+The native ferrite is used in electronics. The supplier review
+needs the full sinter charge, including which ferrous feeds are
+purchased and which return from other stages of the steelworks.
 `Ma et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
 `RAWCLIC iron workbook, PR3 rows 10–16 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
+`Shandong blast-furnace feed measurements, Table 1 <https://www.jstage.jst.go.jp/article/isijinternational/59/7/59_ISIJINT-2018-822/_html/-char/en>`_,
+`Swiss solar inverter inventory, Table 3.2, ferrite in electronics <https://www.aramis.admin.ch/Default?DocumentID=65440&Load=true#page=13>`_,
 `FOEN solid-fuel inventories, Tables 2.9, 3.5 and 5.2 <https://digitalcollection.zhaw.ch/server/api/core/bitstreams/c63b348f-80ac-40c0-b5f1-d17f13bfead6/content>`_,
 `Pengfei Group, Jincheng and Yangquan coal sales <https://en.pengfeijituan.cn/>`_.
 

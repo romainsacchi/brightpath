@@ -13294,10 +13294,11 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S1 has two separate 0.22 t ferrous inputs, Iron powder and Other ferrous materials, per 1.30 t sinter. The archived ferrite row matches either mass. It does not establish a manganese-zinc ferrite input or distinguish the two possible feedstocks. The 0.80 t rich ore powder is a separate line. Confirm the source row, origin and grade before supplying the iron-bearing material.",
+      "basis": "Ma et al. Table S1 has two separate 0.22 t ferrous inputs, Iron powder and Other ferrous materials, per 1.30 t sinter. The archived ferrite row matches either mass. The other 0.22 t entry and the separate 0.80 t rich ore powder have no corresponding feeds in the workbook. On the source basis they total about 0.785 kg per kilogram of sinter. The archive therefore needs the full sinter charge, including which feeds are purchased or returned internally, before assigning a UVEK supply. Neither label establishes an electronic ferrite input.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 10)",
+        "https://www.jstage.jst.go.jp/article/isijinternational/59/7/59_ISIJINT-2018-822/_html/-char/en (Table 1, independent iron-content measurement for Shandong sinter)",
         "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 1)"
       ],
       "links": [
