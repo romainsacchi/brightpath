@@ -13642,6 +13642,33 @@ give usable concentrator benchmarks, while a complete supplier
 still needs those stages and a compatible grade and moisture basis.
 `Sibanye-Stillwater, Rustenburg technical report, sections 14.1 and 14.5 and Tables 57, 61–63 <https://www.sec.gov/Archives/edgar/data/1786909/000162828026026991/ssw_rustenburgxoperation.htm>`_.
 
+Mogalakwena's annual production tables give 4.55 and 5.45 kg of
+open-pit waste rock per kg of ore milled in 2025 and 2024,
+respectively. The operator reports about 0.37 and 0.39 MJ of
+site energy per kg of ore milled in those years. These figures
+are site-level checks on mining and concentration. Combining
+them with the North concentrator's product grade or mass yield
+would require evidence that the energy, ore and concentrate
+cover the same facilities and reporting period.
+
+The operator identifies Polokwane as the concentrate's destination.
+Include delivery to the smelter gate in a Mogalakwena scenario.
+The reported 37.1 GWh reduction after the flotation upgrade is
+electricity saved in smelting and sits downstream of that gate.
+The independent mine assessment and the operator's facility
+disclosure identify Blinkwater 1 as the receiver of tailings after
+Vaalkop stopped taking deposits in 2021. The assessment also records
+spills from the return-water system without quantifying their loads.
+A helper still needs a treatment inventory with a compatible
+water and release balance. A targeted BrightPath replay confirms
+that the credits in records 3880 and 3884 still lack an approved
+supplier.
+`Valterra Platinum, Mogalakwena production history and concentrate destination <https://reports.valterraplatinum.com/25/downloads/valterra-platinum-ore-reserves-and-mineral-resources-report-2025.pdf#page=49>`_,
+`Valterra Platinum, operating energy and flotation upgrade <https://reports.valterraplatinum.com/25/downloads/vp-iar-2025-operational-performance.pdf#page=3>`_,
+`Valterra Platinum, downstream power savings <https://www.valterraplatinum.com/wp-content/uploads/2026/05/sustainability-report-2025.pdf#page=66>`_,
+`IRMA, tailings routing and return-water spills, pp. 235–236 and 247–248 <https://responsiblemining.net/wp-content/uploads/2025/03/Mogalakwena-Audit-Report.pdf#page=235>`_,
+`Valterra Platinum, Blinkwater 1 facility disclosure <https://www.valterraplatinum.com/~/media/Files/V/Valterra-Platinum/Platinum/sustainability/gistm-disclosure-report-2025#page=2>`_.
+
 The Waterberg design also gives flotation reagent and grinding-media
 rates. At its nominal 2.9% dry yield, the tabulated doses amount to
 about 4.0 g of sodium isobutyl xanthate, 14.3 g of carboxymethyl
