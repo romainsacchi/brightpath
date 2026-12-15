@@ -31308,6 +31308,30 @@ can link the reported inputs and releases to finished wafer area.
 `Taiwan Climate Change Administration registry guide, p. 10 <https://ghgregistry.moenv.gov.tw/upload/Tools/%E7%92%B0%E5%A2%83%E9%83%A8%E6%B0%A3%E5%80%99%E8%AE%8A%E9%81%B7%E7%BD%B2_%E4%BA%8B%E6%A5%AD%E6%BA%AB%E5%AE%A4%E6%B0%A3%E9%AB%94%E6%8E%92%E6%94%BE%E9%87%8F%E8%B3%87%E8%A8%8A%E5%B9%B3%E5%8F%B0%E4%BB%8B%E7%B4%B9.pdf#page=10>`_,
 `Taiwan Energy Administration, 2021 electricity carbon emission factor <https://www.moeaea.gov.tw/ecw/english/content/Content.aspx?menu_id=20721>`_.
 
+The 2021 air-pollutant declarations for the same facility give
+16.7 g of nitrogen oxides, 3.0 g of sulfur oxides, 16.3 g of volatile
+organic compounds and 1.17 g of total suspended particles per
+incoming wafer, using the raw wafer count above. A first-pass area
+comparison with the combined 1,798 mm² in the A100 workbook gives
+about 0.42 g of nitrogen oxides and 0.42 g of volatile organic
+compounds. It assumes the same intensity across incoming wafers and
+adds no further yield correction. The particle total does not give
+a size distribution, and the declarations do not isolate the N7
+route or separate all process releases from facility utilities.
+
+The IEA's representative 7 nm wafer uses 1.49 MWh of electricity.
+Its 0.80 MWh for auxiliary and other work includes services such as
+cooling and water preparation. Applying the total to the archived
+area gives about 38 kWh, compared with 31 kWh for UVEK logic wafer
+electricity alone. The IEA calculation uses published model data and
+does not establish a factory-specific energy balance. An eventual
+helper using that total needs to identify any auxiliary electricity
+already included before adding separate treatment or preparation
+services. These comparisons are for the wafer area only.
+`Taiwan Ministry of Environment, stationary-source air declaration dataset EMS_P_08 <https://data.moenv.gov.tw/en/dataset/detail/EMS_P_08>`__,
+`SafeMap, Fab 15B facility B23B6125, annual declarations for 2021 <https://safemap.tw/site/B23B6125/>`__ and
+`International Energy Agency, Energy and AI, Figure 1.14 <https://iea.blob.core.windows.net/assets/ed0483fd-aab4-4cf9-b25a-5aa362b56a2f/EnergyandAI.pdf#page=40>`__.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
