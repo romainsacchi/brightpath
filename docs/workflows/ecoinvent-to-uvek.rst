@@ -21673,6 +21673,23 @@ off-site solvent waste. The three GENESIS links remain open.
 `Japan PRTR site records, NGS Advanced Fibers, Toyama <https://www.env.go.jp/chemi/prtr/kaiji/index.html>`_,
 `NGS Advanced Fibers, Toyama expansion and product grades <https://www.ngs-advanced-fibers.com/jpn/news/20140904.pdf>`_.
 
+The opening report for the Toyama expansion puts nominal annual
+capacity for the high-performance lines at approximately 10 tonnes,
+up from one tonne. It identifies the fibre as a commercial input to
+LEAP aircraft engines. Dividing the site's 2019 and 2020 energy-related
+CO₂ by 10 tonnes gives about 410 and 402 kg of CO₂ per kg of fibre
+in a scenario that assigns the whole site total to that output.
+If all the CO₂ were from electricity bought from Hokuriku Electric
+at its respective annual retail factors of 0.510 and 0.469 kg CO₂/kWh,
+that would imply about 8.0 and 8.6 GWh for the site and about 800 and
+860 kWh per kg of fibre at that hypothetical output.
+The site's published total includes fuel and electricity without
+giving their split. Capacity is a different measure from output,
+and other fibre grades could share the total. These figures serve
+as scale checks and do not establish a usable electricity exchange.
+`Aviation Wire, Toyama opening and planned annual production capacity <https://www.aviationwire.jp/archives/99880>`_,
+`Hokuriku Electric, 2019 and 2020 basic retail electricity factors <https://www.rikuden.co.jp/kankyodata/attach/integratedreport2021p59_60.pdf#page=1>`_.
+
 The Huntsville commercial site uses the Toyama fibre technology and
 has separate plants for continuous fibre and the tape made from it.
 NASA identifies Hi-Nicalon Type S fibre from Toyama in a GE
