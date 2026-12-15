@@ -4986,6 +4986,22 @@ a different waste composition. The landfill link remains open.
 `Ma et al., Figure 1 <https://link.springer.com/article/10.1007/s11367-019-01600-2/figures/1>`__,
 `Doka, sections 4.8.2, 4.20.1 and 4.20.4 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=43>`__.
 
+China's industry coefficients for laterite ferronickel made by rotary
+kiln reduction and refining give 3.70 tonnes of industrial wastewater
+and 0.32 g of nickel entering wastewater per tonne of alloy. If 88%
+of that nickel were captured by coagulation and all captured nickel
+entered Ma et al.'s 10 kg of sludge, the result would be 28 mg of
+nickel per kg of sludge. Applying the same wastewater concentration to
+the study's lower water load instead gives about 7 mg/kg. These are
+two screening assumptions. The model behind the steel rolling landfill
+uses about 4,950 mg of nickel per kg of sludge. It also assumes cement
+solidification. The screening figures are neither a measured sludge
+composition nor a landfill release estimate. For this exchange, the
+landfill still needs evidence for which solids enter it, their moisture
+and chemistry, and where the leachate goes.
+`China Ministry of Ecology and Environment, ferronickel process coefficients, Table 8 continuation, pp. 23–24 <https://www.mee.gov.cn/uplodfile/3213%E9%95%8D%E9%92%B4%E5%86%B6%E7%82%BC%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=24>`__ and
+`Doka, steel rolling sludge composition in Table A.10 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=86>`__.
+
 The supplement distinguishes purchased coal from coke. If the archived
 electricity, coke and reported comprehensive energy use share the same
 boundary, the reported total leaves about 2.6 MJ per kilogram of the
