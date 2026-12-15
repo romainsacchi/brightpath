@@ -6281,6 +6281,23 @@ the Sanming sludge's solids, drying demand or displaced fuel.
 `Sanming approval, 2017 sludge pretreatment expansion <https://www.sm.gov.cn/zw/zfxxgkzdgz/zdjsxm/zcfg/202504/t20250401_2111584.htm>`__,
 `Guangdong kiln assessment, Tables 3.4-4 and 3.6-3 <https://www.enping.gov.cn/zwgk/zdlygk/hjbhxxgk/jsxmhjyxpjxx/201812/P020181224629717884917.pdf#page=137>`__.
 
+Records from the Fuyuan separation plant distinguish neutralization
+residue from radioactive acid-dissolution residue and hazardous
+extraction waste. The operator reports 244 tonnes of neutralization
+residue in 2023 and 1,256 tonnes in 2024, with 1,152 tonnes transferred
+for treatment in 2024. Opening stock plus generation minus transfers
+matches the reported closing stock of 348 tonnes. The reports give
+no moisture content or specific treatment for the transferred solids.
+The Yiyang Hongyuan approval separately requires radionuclide testing
+before its treatment-plant sludge can follow the ordinary industrial
+waste route. These records support modelling the residue actually
+identified in the survey. They give no basis to assign the Sanming
+sludge to municipal sludge handling, a cement kiln, or an industrial
+landfill.
+`Fuyuan operator, 2023 environmental disclosure <https://financialfilings.com/filings/china-rare-earth-nonferrous-metals-coltd/annual-report/2024/40632964/>`_,
+`Fuyuan operator, 2024 residue stock and transfers <https://pdf.dfcfw.com/pdf/H2_AN202503281648791564_1.pdf#page=63>`_,
+`Hunan regulator, Yiyang Hongyuan assessment, solid waste conditions <https://sthjt.hunan.gov.cn/xxgk/xzgs/jsxm/hpgs/spyjgk_2/201907/t20190725_5406199.html>`_.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
