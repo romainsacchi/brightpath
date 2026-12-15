@@ -18538,6 +18538,23 @@ use, including the shares of the shared waste streams.
 `Jinhai industry profile, section 7 <https://www.abmed360.com/a/3882>`_ and
 `Niutaike environmental risk assessment, section 2.3.5 and Figure 2.3-5 <https://www.feidachem.com/Public/userfiles/files/jinjiyuan%281%29.pdf#page=39>`_.
 
+Youju's 2021 invoices give a check on Jinhai's saleable volume.
+The reported purchase value and unit price imply that Youju bought
+about 461 tonnes of the monomer. The filing estimates that this
+purchase represented about 30% of Jinhai's sales of the same product
+by value. At the same average price for all buyers, that gives about
+1,540 tonnes of sales. Varying the share from 25% to 35% gives roughly
+1,320–1,850 tonnes. If the clean-production notice's annual totals
+covered the same sales basis and all belonged to this monomer, they
+would imply 1.7–2.4 kWh of electricity, 11–15 litres of wastewater
+and 0.18–0.25 g of chlorobenzene released to air per kilogram sold.
+These are screening estimates. The sales filing gives no stock
+movements, and the clean-production notice gives no matching output
+year or allocation among site operations. The estimates cannot serve
+as production coefficients for a helper.
+`Youju response to the Shenzhen Stock Exchange, monomer purchase values, prices and supplier sales shares, pp. 189–190 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202211/RAS_202211_00018440B2AE3F3FDA583AC731AA983F.pdf#page=190>`_,
+`Jinhai clean-production notice, Tables 1–2 <https://www.jxhbjl.com/nd.jsp?id=137>`_.
+
 The Henan Runwei design separates its 902-tonne-per-year polysulfone
 line from two other sulfone resins. The polysulfone line sends
 5,702 cubic metres of distillation effluent per year to on-site
