@@ -14906,6 +14906,22 @@ independent model for that feed or a separately balanced
 hydroxide-only route.
 `CNGR phase-five retrofit assessment, Tables 5.2-1 and 5.2-5 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=139>`_.
 
+The Lishui Ruiyun battery-recycling assessment provides an industrial
+design check on the reaction from cobalt sulfate liquor and soda ash.
+It lists 200 tonnes per year of packaged carbonate and assigns it
+49.55% cobalt in the balance, matching the nominal dry basis of the
+BAT4EVER exchange. The product specification guarantees only 46%
+cobalt. The report combines filtration and wash water from the
+cobalt and nickel carbonate lines, nickel metal and cobalt oxide
+in one 12,730-tonne annual wastewater stream. That total cannot be
+normalized to the carbonate output alone. The design's sulfate
+liquor comes from spent batteries. Its model would need the recovery
+boundary and coproduct allocation before it could represent that
+feed. The assessment supports the conversion chemistry and grade
+check while leaving the primary feed and standalone finishing
+inventory for CLIC 3827 open.
+`Lishui Ruiyun environmental assessment, section 3.2.1.7.3, product specifications and filtration wastewater <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3640/site/attach/0/48d0b7fff45c4094bfc16dbe1b232b6b.pdf#page=152>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
