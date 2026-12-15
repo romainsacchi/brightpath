@@ -24772,6 +24772,50 @@ finished ortho-nitrophenol or establish the alkali concentration,
 product purity, or a product-specific utility and effluent balance.
 `Urmit Chemicals environmental clearance filing, printed pages 14–15 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Dec_2018_16084517781BTGZSPAnnexure.pdf#page=15>`_.
 
+The Bhachau plant proposal supplies a fresh-input and waste balance
+for the chlorinated precursor. It reports 1.006 kg of crude
+chloronitrobenzenes for 1 kg of finished isomers and 6 g of residue
+sent to hazardous incineration. Across its two nitration balances,
+this gives 0.727–0.728 kg of fresh monochlorobenzene, 0.407–0.411 kg
+of nitric acid as reported and 0.312–0.314 kg of sulfuric acid,
+including the scrubber. It also gives 0.178 kg of effluent for on-site
+treatment and 0.440 kg of spent acid sold. Recycled acid, recycled
+water and recovered chlorobenzene stay within the production
+boundary. The UVEK catalog has monochlorobenzene. The nitric acid
+quantity is close to the theoretical pure-acid minimum, so it
+cannot be read as kilograms of the native 50% solution. The proposal
+gives site-wide power and combines the isomer outputs. The next
+inventory check is the energy and yield of isolating the ortho isomer,
+including how the plant shares burdens with the other isomers and
+sold acid. The Indian pollution control board places the usual para
+to ortho production ratio at about two to one. Its older survey
+reports 4.15 litres per kilogram from product washing and gas
+scrubbing combined. That is about 23 times the Bhachau design's
+net effluent if both streams are treated as water for this
+comparison. Use the Bhachau recycling and treatment boundary with
+its own material balance. The older survey does not establish
+Bhachau's releases.
+
+The Nandesari filing independently lists 1.50 kg of the chlorinated
+precursor and 0.0575 kg of hydrogen per kilogram of finished
+aminophenol. Those values agree within about 5% with Urmit's
+integrated-route figures. The filing also gives 0.823 kg of active
+caustic soda and 0.386 kg of active hydrochloric acid. These are
+reported inputs to the combined hydrolysis and hydrogenation line.
+The Qinyang plant file separately lists 99% ortho-nitrophenol and
+99% ortho-aminophenol. Its design capacities imply 1.284 kg of the
+intermediate per kilogram of finished aminophenol, close to the
+1.275 kg theoretical ratio. The report treats this nitrophenol as
+an internal stream and withholds feedstock, process and stack data.
+Its water diagram distinguishes the nitrophenol line from the
+combined wastewater treatment outlet. It therefore helps locate
+the process boundary without supplying a measured product yield or
+a treatment inventory for the two separate SHIFT6m purchases.
+`Aarti Industries, Bhachau proposal, Tables 3-10, 3-11, 3-34 and 3-35 <https://environmentclearance.nic.in/writereaddata/Online/TOR/20_Apr_2022_12461777338852774PFR.pdf#page=37>`__,
+`Central Pollution Control Board, chlorobenzene sector, sections 6.4.1 and 6.4.3 <https://cpcb.nic.in/openpdffile.php?id=UmVwb3J0RmlsZXMvTmV3SXRlbV8xMzdfY2hsb3JpbmVfcGFja2FnZS5wZGY%3D#page=56>`__,
+`V-Chem, Nandesari clearance filing, process balance p. 7 <https://www.scribd.com/document/991604787/Data-for-Risk-Assessment>`__,
+`Qinyang Hongsheng revised assessment, Table 2-2 and sections 2.1.1.4–2.1.3.2 <https://qxb-img-osscache.qixin.com/qianlima/%E6%B2%81%E9%98%B3%E6%B3%93%E7%9B%9B%E7%B2%BE%E7%BB%86%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A71800%E5%90%A88-%E7%BE%9F%E5%9F%BA%E5%96%B9%E5%95%89%E7%AD%89%E7%B3%BB%E5%88%97%E7%B2%BE%E7%BB%86%E5%8C%96%E5%B7%A5%E4%BA%A7%E5%93%81%E9%A1%B9%E7%9B%AE%28%E9%87%8D%E6%96%B0%E6%8A%A5%E6%89%B9%29-%E6%B2%81%E9%98%B3%E6%B3%93%E7%9B%9B%E7%B2%BE%E7%BB%86%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A71800%E5%90%A88-%E7%BE%9F%E5%9F%BA%E5%96%B9%E5%95%89%E7%AD%89%E7%B3%BB%E5%88%97%E7%B2%BE%E7%BB%86%E5%8C%96%E5%B7%A5%E4%BA%A7%E5%93%81%E9%A1%B9%E7%9B%AE%28%E9%87%8D%E6%96%B0%E6%8A%A5%E6%89%B9%29%EF%BC%88%E5%85%AC%E7%A4%BA%E7%89%88%EF%BC%89.pdf#page=89>`__.
+
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
 grade by kilogram and uses European tap water. Its electricity demand,
