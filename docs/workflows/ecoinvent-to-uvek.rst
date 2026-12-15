@@ -33212,6 +33212,31 @@ share of heat and power, and wastewater treatment per unit of output.
 `La Escondida plantation study, abstract and discussion <https://ri.conicet.gov.ar/server/api/core/bitstreams/678541ce-1348-42bc-938e-51f17cb3dc0d/content>`__,
 `La Escondida furfural wastewater study <https://www.ina.gob.ar/ifrh-2014/Eje2/2.29.pdf>`__.
 
+Argentina's industrial survey reports 3.5–4.2 kg of roundwood per
+kilogram of quebracho extract. The Chaco figures for 2005 give
+199,683 tonnes of wood and 51,383 tonnes of extract, or 3.89 kg/kg.
+On that industry basis, the archived Cantung powder demand would
+require about 59–70 g of roundwood per kilogram of concentrate before
+allocating any burden to coproducts. The survey neither specifies
+the wood moisture nor isolates the sulfited powder grade. Treat the
+range as a check on gross wood supply.
+
+Indunor's 2021 declaration for a different quebracho extract from
+La Escondida describes extraction, liquid concentration and spray
+drying. It allocates burdens to spent wood by mass and sends that
+wood to cogeneration. The declaration models joint steam and power
+with 74% of generation burdens assigned to steam and reports
+Argentine grid electricity for product manufacture. The provincial
+power report also records electricity supplied to the national
+grid from La Escondida. Counting all generated electricity as
+on-site electricity use would overstate the powder's inputs. The
+declaration publishes no physical quantities for the mining-grade
+powder. A helper still needs the sulfiting reagent, the powder line's
+share of utilities and a representative native-forest supply.
+`Argentina industrial survey, quebracho yield and Chaco wood balance, printed pp. 310 and 410 <https://cdi.mecon.gob.ar/bases/docelec/ml1160.pdf#page=310>`_,
+`Indunor, Silvafeed Q environmental declaration, manufacturing and allocation <https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6>`_,
+`Chaco sector report, Table C.5 and accompanying text <https://iccti.chaco.gob.ar/wp-content/uploads/2023/11/Diagnosticos-sectoriales-tecnologicos-en-Chaco-CIECTI-2022.pdf#page=73>`_.
+
 BrightPath now maps the collector itself at medium confidence to a
 representative Canadian supply of commercial potassium amyl xanthate
 pellets. It keeps the published 2.25 g per kilogram of concentrate.
