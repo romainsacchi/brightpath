@@ -25073,8 +25073,8 @@ conventional process-water treatment. Ingwersen's Table B-10 specifies
 gold-output basis. BrightPath preserves that active mass and uses a
 delivered 43% solution model informed by a Peruvian plant. The original
 purchase's commercial grade and supplier are unknown. The CLIC nickel
-sensitivity case (3884), cobalt sulfate (4447) and ammonium paratungstate
-(4987) use the same source market and still need their own supply review.
+sensitivity case (3884) and cobalt sulfate (4447) use the same source
+market and still need their own supply review.
 
 The published process description supports the product identity and a
 production route, but does not establish utilities, releases or how
@@ -25223,10 +25223,7 @@ and upstream production.
 The original Canadian nickel workbook gives a separate sodium
 hydrosulfide purchase and hydrogen sulfide input. The Xinjiang cobalt
 source gives separate sodium hydrosulfide and sodium sulfide masses.
-The tungsten study derives its input on an active stoichiometric
-basis and reports a separate use-stage hydrogen sulfide emission.
-These records narrow the intended products and boundaries. They
-leave the supplier mix, finishing and delivery open for these three uses.
+These two inventories still need evidence for the grades purchased.
 `Peru transport authorization 650-2018, solution cargo and Yanacocha route <https://portal.mtc.gob.pe/transportes/socioambientales/documentos/2018/R.D.%20N%C2%B0%20650-2018-MTC-16.pdf#page=7>`_,
 `Peru transport report 1177-2024, 70% cargo and route list <https://cdn.www.gob.pe/uploads/document/file/6516897/5683669-informe-n-1177-2024.pdf?v=1719012133#page=21>`_,
 `Peru PRODUCE decision 416-2023, raw material sourcing and solution finishing <https://cdn.www.gob.pe/uploads/document/file/4906198/rd%20416-2023-produce-dgaami.pdf#page=20>`_,
@@ -25256,6 +25253,20 @@ less than 1% to each of 16 EF 3.1 results across 32 matched positive
 background inputs. Other links in the gold inventory remain open.
 `Reátegui-Romero et al., industrial balance and capture, sections 3.6–3.7 and conclusion <https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/>`__,
 `UNMSM engineering study, Table 52 <https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43>`__.
+
+The US ammonium paratungstate inventory (4987) uses sodium hydrosulfide
+to precipitate molybdenum. The original study calculates the active
+mass and selects a supplier at the production gate. BrightPath keeps
+the recorded 0.04987 kg per kg of ammonium paratungstate and the
+separate hydrogen sulfide release from using the reagent. The
+helper uses the same 43% solution production model as the Peruvian
+recipe, with US electricity and a factory-gate boundary. The
+concentration falls within the US manufacturer's commercial range
+of 30–47%. The actual grade and supplier are unknown. The model
+charges the native hydrogen sulfide supply without a refinery
+recovery credit.
+`Furberg et al., Tables S1, S2 and S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_,
+`Genesis Energy, US sodium hydrosulfide specification <https://www.genesisenergy.com/sites/default/files/2022-10/NaHS_30-47_Spec.pdf>`_.
 
 The US ammonium paratungstate inventory has two separate wastewater
 exchanges. BrightPath corrects the first from 6.17 cubic metres to

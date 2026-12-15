@@ -96,6 +96,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-wulf-unalloyed-furnace-dust-landfill": "9ad94acaae18beea8e632fb76f1fd1933d308a22efc4490af7e83db50d543188",
     "clic-nanowire-high-purity-silicon-powder": "a85480ed439dbbf1e9677ae3e8df54089289a55574d8344dc269b5450842fea0",
+    "clic-us-tungsten-sodium-hydrosulfide-at-plant": "9ae246bd15196933445ec5c7dcf37cca8b6332a464d807c11c0ad3a226a6cee7",
     "clic-yanacocha-sodium-hydrosulfide-delivered": "07951f76f258d110eaf78cd413b9f66dffb557efe6c0c6b926196d3bd426dcc1",
     "clic-spent-carbon-copper-recovery-acid-moisture": "d68dfd824c26bedb604a236a13e8ff7328eb3277e644d4046ec70108ce545b4b",
     "clic-samarco-dry-flocculant-blend": "e9bbba1c1bde665f6aecfa6e70db161dbaaa63ef59165a38b9a9490a41eac9ae",

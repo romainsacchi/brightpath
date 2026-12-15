@@ -9270,43 +9270,6 @@
     },
     {
       "archived_identity": [
-        "market for sodium hydrosulfide",
-        "sodium hydrosulfide",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The source calculates sodium hydrosulfide for molybdenum precipitation on a stoichiometric basis and reports a separate hydrogen sulfide emission during use. The model does not identify the commercial grade. Keep the active demand and the separate use-stage release. A helper must represent the upstream supply and must not count the use-stage release again.",
-      "links": [
-        {
-          "consumer_id": 4987,
-          "consumer_publication": 7188,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.04987320371935756,
-          "archived_comment": null,
-          "runtime_owner": {
-            "source_version": "3.10",
-            "code": "rawclic-reviewed-0663",
-            "identity": [
-              "ammonium paratungstate production",
-              "ammonium paratungstate",
-              "US",
-              "kilogram"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-d54fafd27fac4513a384d12e401e0a61"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Furberg et al., Tables S1 and S18, stoichiometric sodium hydrosulfide demand and separate use-stage release)",
-        "https://zenodo.org/records/24278693 (CLIC record 4987, publication 7188, exchange 10)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for refinery sludge",
         "refinery sludge",
         "Europe without Switzerland",

@@ -6600,10 +6600,17 @@ def test_australian_copper_restores_only_the_reviewed_purchases_and_dry_tailings
     assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6, 8}
 
 
-def test_yanacocha_hydrosulfide_preserves_active_mass_and_limits_the_delivered_helper():
+@pytest.mark.parametrize(
+    "recipe_id, amount, electricity_location, delivery",
+    [
+        ("clic-yanacocha-sodium-hydrosulfide-delivered", 0.3774915121327522, "PE", 0.925 / 0.43),
+        ("clic-us-tungsten-sodium-hydrosulfide-at-plant", 0.04987320371935756, "US", None),
+    ],
+)
+def test_hydrosulfide_preserves_active_mass_and_limits_the_helper(recipe_id, amount, electricity_location, delivery):
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"]["bp-0855fe43ba88e1af"]
-    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (scope,) = [scope for scope in audit.reviewed_recipe_alternatives(decision) if scope["recipe_id"] == recipe_id]
     (owner,) = scope["foregrounds"]
     (code,) = scope["runtime_foreground_codes"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -6626,9 +6633,15 @@ def test_yanacocha_hydrosulfide_preserves_active_mass_and_limits_the_delivered_h
     ]
     assert resource["recipes"][scope_id]["unit"] == "kilogram"
     assert result.value.data[0]["exchanges"][1]["input"][1] == helper["code"]
-    assert result.value.data[0]["exchanges"][1]["amount"] == purchase["amount"] == 0.3774915121327522
+    assert result.value.data[0]["exchanges"][1]["amount"] == purchase["amount"] == amount
+    (electricity,) = [exchange for exchange in helper["exchanges"] if exchange["unit"] == "kilowatt hour"]
+    assert electricity["location"] == electricity_location
     amounts = {ex["name"]: ex["amount"] for ex in helper["exchanges"] if ex["type"] != "production"}
-    assert amounts["Transport, freight, lorry, 32t-40t gross weight, fleet average"] == pytest.approx(0.925 / 0.43)
+    transport = "Transport, freight, lorry, 32t-40t gross weight, fleet average"
+    if delivery is None:
+        assert transport not in amounts
+    else:
+        assert amounts[transport] == pytest.approx(delivery)
     assert amounts["Hydrogen sulfide"] == pytest.approx(amounts["Hydrogen sulphide, H2S, at plant"] * 0.05)
     unreviewed = audit.document([{**dataset, "code": "unreviewed"}], context)
     blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
