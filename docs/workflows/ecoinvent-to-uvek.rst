@@ -29193,6 +29193,26 @@ observed background supplier blocker.
 `Raglan production chain, Figure 2 and inventory description <https://www.mdpi.com/2071-1050/18/19/10053>`_,
 `Published CLIC archive, records 3881, 3882 and 4735 <https://zenodo.org/records/24278693>`_.
 
+The Canadian workbook calculates 22 kg of beneficiation tailings
+and a further 20 kg of matte-stage tailings on a common 3.2 kg
+matte basis. The same chain uses 33 kg of mined ore and 12 kg of
+prepared ore and concentrate. If the ore and concentrate amounts
+are dry and ore is the only source of solids, the beneficiation
+row closes at about 95% solids by mass. At the matte stage, even
+before accounting for slag and other outputs, 12 kg of feed minus
+3.2 kg of matte leaves at most 8.8 kg of feed solids for the 20 kg
+tailings row. Under that assumption the row would have to be at
+least 56% water. This is a check on the proposed interpretation.
+Other solids inputs, moisture or allocation could change the
+balance. RAWCLIC repeats the beneficiation rate and uses 99.75%
+of the Canadian matte rate. The similar rates do not independently
+identify a second waste stream. The Nickel Institute's public
+summary gives aggregate results and leaves the stage inventory
+available by request.
+`BAT4EVER workbook, 0.Ni rows 249 and 318 <https://zenodo.org/records/12724733>`_,
+`RAWCLIC nickel workbook, PR11 rows 71 and 130 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_ and
+`Nickel Institute, 2021 nickel sulphate summary, p. 2 <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf#page=2>`_.
+
 The worldwide RAWCLIC workbook also counts both tailings rows in its
 combined nickel sulfate inventory. It calls mining, concentration and
 matte production as separate stages. Per kg of nickel sulfate it calls
