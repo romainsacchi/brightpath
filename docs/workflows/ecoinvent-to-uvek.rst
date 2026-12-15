@@ -30,7 +30,7 @@ supplier after any ecoinvent release migration.
 CLIC archive verification
 -------------------------
 
-The 15 December 2026 BrightPath dry run at commit ``43d5e9a8`` covers
+The 15 December 2026 BrightPath dry run at commit ``22f1bdae`` covers
 all 4,731 inventories in CLIC archive 24278693. Of the 4,414 inventories
 originally linked to ecoinvent, 4,213 pass their own UVEK:2025 conversion
 and 3,597 also pass with all referenced foreground inventories.
@@ -40,6 +40,13 @@ dependencies. Since the 14 December full run, the Mapochs ash, thin-film
 diborane, silicon nanowire powder and Wulf furnace dust changes added
 four individual passes and six passes with dependencies. No previous
 pass was lost in that comparison.
+
+The same-day rerun verifies the sodium hydrosulfide links for Canadian
+nickel (3884) and US tungsten (4987). Both replacements use the existing
+helper. The nickel record still needs a platinum-group concentrate
+supplier, and tungsten still needs a reagent and wastewater treatment.
+No inventory gained or lost a full pass between the two runs. Sodium
+hydrosulfide remains open for the cobalt sulfate record (4447).
 
 In an earlier comparison of the same archive, 21 inventories
 gained individual passes and 21 gained passes with dependencies. CLIC
