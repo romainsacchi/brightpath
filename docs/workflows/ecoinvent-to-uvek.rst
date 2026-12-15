@@ -33813,6 +33813,18 @@ receiving process and provide no basis for a supplier credit.
 `Yang et al., Figure 1 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
 `Bayer digestion and fine filtration, CN101708859B, claims 1–4 <https://patents.google.com/patent/CN101708859B/zh>`__.
 
+Mu et al. measured up to 0.71% residual calcium carbide in
+dry-process slag. At the 25 kg dose per tonne of alumina, the upper
+sample value would correspond to about 0.18 kg of residual carbide.
+Complete hydrolysis of that portion could form about 72 g of
+acetylene. This is a stoichiometric sensitivity for the dry-process
+sample. It gives neither a measured release nor an emission factor
+for a wet filter cake. A supplier model needs to distinguish the
+remaining reactive material and any gas already removed during
+storage or preparation. The broad fresh-carbide mapping cannot
+represent that recovered slag.
+`Mu et al., dry-process carbide slag properties and residual carbide <https://hgxb.cip.com.cn/EN/10.11949/0438-1157.20201263>`_.
+
 For actual fresh technical-grade carbide purchases, the European and
 rest-of-world cut-off markets each buy from an already reviewed producer.
 Both can use the native European plant on the same kilogram basis. Its
