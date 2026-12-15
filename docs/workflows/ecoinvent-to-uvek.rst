@@ -28553,6 +28553,31 @@ the full charge was already available onsite.
 `Italian environment ministry, Taranto procedure 469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
 `Taranto inspection, external mill scale at sintering <https://www.questionegiustizia.it/doc/trib_taranto_ilva_gip_decreto_sequestro_preventivo_lug_2012.pdf#page=57>`_.
 
+The historical permit's waste returns confirm that external mill
+scale entered the site. Table 50 reports 4,475, 1,386 and 3,093
+tonnes received in 2004, 2005 and 2006. Table 51 separately reports
+21,568 and 6,118 tonnes sent offsite in 2004 and 2005. These are
+annual flows at the works gate. Figure 3 gives a charge per million
+tonnes of steel and does not allocate receipts among stockpiling,
+sintering and briquetting. The two tables therefore cannot provide an
+external share by netting the entries or dividing by 17,758 tonnes.
+
+The official remediation plan documents internal separation of
+converter slag by crushing and magnetic recovery. After screening,
+the 0–10 mm ferrous fraction goes to sintering and the 10–350 mm
+fraction goes back to steelmaking. It also documents a separate
+route for hot-rolling scale that can go to sintering or briquetting.
+This supports separating fine sinter feed preparation from sorted
+and pressed steel scrap. At the archive's 15.27 g per kilogram of
+sinter, reusing the existing scale-handling proxy gives 0.000104 MJ
+of machine diesel for one loader pass. An illustrative 100 km
+external haul for the full dose would add 0.00153 tonne-kilometres
+per kilogram of sinter. These scenarios use UVEK services. The
+reports do not establish how much of the archived residue needed
+crushing, screening or external freight, so the exact link stays open.
+`Taranto 2011 permit, Tables 50 and 51 <https://va.mite.gov.it/File/Documento/291749#page=245>`_,
+`Italian environment ministry, Taranto remediation plan, printed pp. 36–37 <https://www.mase.gov.it/sites/default/files/Piano%20Comitato%20Esperti.pdf#page=37>`_.
+
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised
 coal injection in Figure 4, divided by the reported pig-iron output.
