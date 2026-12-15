@@ -18973,6 +18973,31 @@ It does not give the physical energy used for each product or allocate
 forest management between wood and tapped resin.
 `Komo stock exchange filing, resin yields and manufacturing costs, pp. 94–95 and 102 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202207/RAS_202207_000181F7FBC89A3FE0EF27B78EC81F3F.pdf#page=98>`_.
 
+A Guangxi land-restoration plan gives a joint forestry scenario over 16
+years. It projects 4,008 kg of resin from eight tapping years and 22 m³
+of timber per mu. The stated prices put 55% of the gross sales value on
+resin. Applying that share to the whole plantation period gives about
+1.46 m²-years of allocated forest occupation per kilogram of resin. The
+plan assumes all 167 trees per mu yield 3 kg each tapping year. Fujian
+Jinsen reports about five tappable trees per mu across its eligible
+forest area. Its much lower density shows why land occupation depends on
+the resin source as well as the allocation. The Guangxi result can be
+used to screen a managed dual-purpose plantation scenario.
+`Guangxi land-restoration plan, section 9.3 <https://hz.dnr.gxzf.gov.cn/bdcdj/bdcdjgg/W020200323771473036904.pdf#page=100>`_,
+`Fujian Jinsen forestry prospectus, available tapping area and trees <https://www.csrc.gov.cn/csrc/c101803/c1009447/1009447/files/%E7%A6%8F%E5%BB%BA%E9%87%91%E6%A3%AE%E6%9E%97%E4%B8%9A%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E5%8F%91%E8%A1%8C%E8%82%A1%E7%A5%A8%E6%8B%9B%E8%82%A1%E8%AF%B4%E6%98%8E%E4%B9%A6%28%E7%94%B3%E6%8A%A5%E7%A8%BF%29.pdf#page=97>`_.
+
+The Yunfu Linxing assessment reports 500 tonnes per year of synthetic
+terpineol at 98–99% purity and 62 tonnes of monoterpene coproduct. On
+that combined output basis, the documented fresh process water and
+estimated direct vent release are 0.104 kg of deionised water and
+2.24 g of non-methane hydrocarbons per kilogram. The water figure
+excludes shared cooling-water makeup. The vent figure excludes streams
+sent to combustion. The report withholds the line's material balance
+and reports electricity for the whole site. These figures can screen
+water and VOC assumptions for terpineol production. A flotation-oil
+helper still needs coefficients for the mixed product grade.
+`Yunfu Linxing assessment, product list, exhaust table and water balance <https://www.yunfu.gov.cn/pub/yfhjbhj/xxgk/zdlyxxgkzl/jsxmhjyxpj/slgg/201906/P020190703674865594355.pdf#page=59>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site
