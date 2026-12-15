@@ -43249,6 +43249,23 @@ capture fraction would range from about 74% to 98%. None represents
 the documented regional oil supply. Picking a country to get close
 to 95% would leave the meaning of the leakage entry unresolved.
 
+The two published CO₂ rows also expose a test for a replacement.
+Their absolute values add to 0.889900 kg per kWh. At that original
+baseline, subtracting the stated capture already leaves 44.495 g of
+combustion CO₂. Adding the positive row again leaves 88.990 g before
+the downstream transport and injection service. With UVEK's UCTE
+supplier, the same arithmetic still leaves about 38 g positive even
+though the captured mass alone exceeds the combustion emissions.
+A positive combined result therefore cannot validate the carbon
+balance. Check the fossil carbon produced, captured and left at the
+stack separately. If the generation inventory already reports the
+post-capture stack release, do not subtract the same captured mass
+again. The three CLIC purchases account for 28 open versioned
+identities after the split. They need one consistent foreground
+decision on generation, capture energy and delivery to storage.
+`CLIC record 57, published fossil CO₂ and capture amounts <https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`__,
+`Environment and Climate Change Canada, CCS accounting, section 4.2.2 and footnote 30 <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html#toc168>`__.
+
 Eurostat's 35% efficiency benchmark for residual fuel oil in
 electricity-only plants and the IPCC combustion factor give 0.876 kg
 of direct fossil CO₂ per net kWh at the recorded electricity demand.
