@@ -21570,6 +21570,23 @@ a candidate scenario.
 `Al6082–SiC stir-casting study <https://www.sciencedirect.com/science/article/pii/S2214785322072637>`_,
 `Rio Tinto, Duralcan grades <https://www.riotinto.com/-/media/Content/Documents/Products/Aluminium/RT-Aluminium-Duralcan-fact-sheet.pdf>`_.
 
+An AA7075 stir-casting study tests 3–9% silicon carbide, below the
+10–30% tested in the squeeze-casting study. Across these published
+formulations, one kilogram of the combined GENESIS purchase would
+use about 0.135–0.187 kg of aluminium alloy and 0.006–0.058 kg of
+particulate silicon carbide in the metal-matrix portion, before
+casting losses. The separate ceramic-matrix portion still accounts
+for about 0.807 kg. The European foundry reference gives 400–1,200
+kWh of melting energy per tonne of aluminium charge. Applied only
+to that alloy mass, it gives a melting-energy benchmark of about
+0.05–0.22 kWh per kilogram of the combined purchase. It gives no
+energy for preheating particles, stirring, holding or finishing the
+composite, and no split between fuel and electricity. These figures
+bound a stock model without assuming that an unreinforced alloy
+supplies the whole exchange.
+`AA7075 stir-casting experiment, Figure 1 and Table 4 <https://doi.org/10.1155/2022/2381425>`_ and
+`European Commission foundry reference, executive summary on energy use <https://mepr.gov.ua/wp-content/uploads/2023/07/sf_bref_0505_1-eng.pdf#page=6>`_.
+
 For the ceramic composite, one published laminate model uses 40%
 continuous SiC fibre and 60% matrix by mass. Its three manufacturing
 routes use 18.96–66 kWh per kilogram of laminate. Using the same UVEK
