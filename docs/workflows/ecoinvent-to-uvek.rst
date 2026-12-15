@@ -23368,6 +23368,31 @@ recovery routes, stage releases and a consistent allocation for the
 separately recorded precursor input.
 `Jinda response to the Beijing Stock Exchange, southern plant balances and power, printed pp. 116–129 and sponge prices p. 187 <https://pdf.dfcfw.com/pdf/H2_AN202506301700475622_1.pdf%3F1751312052000.pdf#page=127>`__.
 
+Jinda's updated filing distinguishes the southern site, which buys
+tetrachloride and magnesium, from the integrated northern site,
+which recycles magnesium chloride to electrolysis. The southern
+site reports 45–241 g of magnesium-chloride-related residue per
+kilogram of sponge during 2022–2025. Its 2025 figure is about
+45 g/kg, after it began grading large pieces of previously
+discarded material. For magnesium-bearing residue, the filing
+also reports a transfer of northern material to southern
+weighing and storage from 2023. The southern ledger therefore
+cannot give a production coefficient for that fraction on its
+own. The company's environmental disclosure distinguishes reuse
+of excess magnesium, sale or reuse of furnace slag, and external
+treatment of filter sludge and used filter cloth. The public
+tables leave the split by destination for the weighed residue
+categories open. Treat the saleable chloride separately from
+those streams when allocating the reduction-stage inventory.
+
+The BrightPath archive check also confirms that the Chinese
+sponge foreground (4974) still has unresolved links and includes
+upstream processing. Linking it into records 4978 or 4979 would
+double-count stages those records already include. They need a
+reduction and finishing model on the separate precursor basis.
+`Jinda updated first-round exchange response, northern and southern waste tables <https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202606171823631590&pageIndex=35>`__ and
+`Jinda registration legal opinion, waste and coproduct destinations <https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608071827751254&pageIndex=68>`__.
+
 The Chinese titanium sponge inventory (4974) reuses the existing
 UVEK refinery coke and the finished graphite electrode helper. The workbook buys
 coke separately for high-titania slag production and chlorination,
