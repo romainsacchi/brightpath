@@ -33708,6 +33708,28 @@ coproduct treatment still need evidence on a common production basis.
 `Gowda et al., Montevive operations, Table 3 <https://www.tandfonline.com/doi/pdf/10.1080/08827508.2025.2529826#page=10>`__,
 `Chongqing environmental approval, Yuantai project, pp. 2–5 <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2>`__.
 
+The Qinglong Ruisi project provides a separate benchmark for the
+carbon-reduction route. Its design gives 8.46 MJ of energy per
+kilogram of industrial strontium carbonate and 9.54 MJ for electronic
+grade, both excluding coal used as a reductant. The project reports
+site-wide electricity, fuel coal, natural gas and reductant coal.
+It gives no split of those inputs for the LCD-glass grade. The kiln
+also supplies recovered heat, so a helper based on the reported energy
+total needs to account for that heat before adding purchased steam.
+
+Qinglong can route sulfur from carbonation to elemental sulfur,
+thiourea or a 32% sodium hydrosulfide solution. The solution contains
+1,600 tonnes of active sodium hydrosulfide at its stated annual
+capacity of 5,000 tonnes. Those routes do not identify a sodium
+sulfide product that can fulfill the substitution credit in record
+4951. The energy figures can check an independently built carbonate
+inventory. Grade-specific energy carriers, fresh reagents, waste
+and coproduct allocation are still needed to use this plant for the
+LCD-glass supply.
+`Chongqing energy review, sections III–IV <https://fzggw.cq.gov.cn/zwgk/zfxxgkml/sphzbaxx/202508/t20250828_14944446.html>`_,
+`Qinglong environmental approval, production and coproduct routes <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202604/W020260421811316942011.pdf#page=2>`_ and
+`Chongqing environmental review, kiln heat recovery <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/scjsxmhpxxgs/202604/t20260403_15588239_wap.html>`_.
+
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
 the same dark red chromium trioxide represented by the native European
