@@ -25923,6 +25923,34 @@ the route taken by the archived purchase.
 `Turkish Court of Accounts, 2016 water and energy sections and Table 14 <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=139>`_,
 `Eti Maden, 2024 water management disclosures <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=42>`_.
 
+The two documented export chains give a basis for freight
+sensitivity. U.S. Borax reports rail from Boron to its Wilmington
+terminal and loading onto bulk vessels. Eti Maden's 2016 audit
+reports both road and rail to its export ports and identifies
+Bandırma as a bulk outlet for Kırka Etibor-48. A later operator
+interview documents container rail to Yarımca. The studies and
+trade statistics give no shipment or port for the CLIC purchase.
+
+With Cartagena as a common scenario destination, SeaRoute 1.6.2
+gives about 6,110 km from Wilmington via Panama and 10,990 to
+11,030 km from Bandırma or Yarımca via Gibraltar. At the archived
+75.044 kg of borax, that is about 458 or 825–828 tonne-kilometres
+of marine freight per kilogram of gold. The UVEK bulk and container
+inventories give 0.042–0.098 kg CO₂e per kilogram of borax on the
+US route and 0.076–0.176 on the Turkish routes, for the sea leg
+alone. A 426 km truck scenario from Cartagena to El Bagre adds
+about 0.060 kg CO₂e per kilogram of borax using a Swiss 32-tonne
+long-haul vehicle as a proxy. These calculations exclude origin
+land freight, terminals, packaging and production. They establish
+the scale of delivery, while the hydrous grade, upstream production
+and residue handling still need a common basis.
+`Port of Los Angeles, U.S. Borax bulk terminal <https://portoflosangeles.org/business/terminals/dry-bulk/rio-tinto-minerals>`_,
+`U.S. Borax, rail and ship handling at Wilmington <https://www.borax.com/about/borax-operations/wilmington>`_,
+`Turkish Court of Accounts, 2016 freight section <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=86>`_,
+`DP World, Eti Maden container route to Yarımca <https://www.dpworld.com/en/news/turkiye/20etimaden>`_,
+`SeaRoute 1.6.2, maritime network and method <https://pypi.org/project/searoute/1.6.2/>`_,
+`Cartagena to El Bagre, road distance scenario <https://www.rome2rio.com/es/s/Cartagena-de-Indias/El-Bagre>`_.
+
 Adding water to UVEK's anhydrous borax would also retain the upstream
 burden of making dry powder. On a pure-product basis, 0.691 kg of
 anhydrous borax corresponds to 1 kg of pentahydrate. That amount of
