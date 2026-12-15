@@ -21980,6 +21980,35 @@ would still need a compatible finishing step and an allocation for
 the zirconium-process liquor and reused acid.
 `Zibo assessment, Table 2-3, product Table 2-7(b) and Figure 2.3-8 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_675943b30e2f3689cc4b44e1_30dd02f8c1c35e019e92423464064faf.pdf#page=32>`_.
 
+The Quzhou Huayou design recovers scandium from a nickel refinery
+residue and distinguishes finished oxide from the crude oxide,
+oxalate and hydroxide products. The four products share a capacity
+of 90 tonnes of contained scandium per year. If all of it goes to
+finished oxide, it corresponds to about 138 tonnes of pure Sc₂O₃
+equivalent. The finished-oxide design then requires about 107 kg of
+purified water and sends 114 kg of process washwater to on-site
+treatment per kilogram of oxide equivalent. Assigning the project's
+reported electricity to that scenario gives 4.71 kWh per kilogram.
+The washwater contains nickel, copper and sulfate, and the plant
+treats it before discharge to the industrial park's treatment works.
+The washwater figures describe the load entering treatment.
+The report withholds the reagent inventory and material balance,
+so the figures support checks on an oxide recovery helper while
+leaving its reagent, upstream and treatment burdens open.
+`Quzhou Huayou assessment, Table 4.1-1, sections 4.1.3 and 4.2–4.5, and Tables 4.6-8 and 4.7-4 <https://www.huayou.com/Public/Uploads/uploadfile/files/20250905/zhouhuayoudianzhengjiyouseyelianxiangmugongshigao.pdf#page=170>`__.
+
+Rio Tinto's Sorel-Tracy demonstration establishes commercial-scale
+production of high-purity oxide from titanium dioxide residues. A
+separate published sulfate-process example gives 2.8–2.9 kg of
+finished oxide per hour from 125,000 litres of waste acid per hour.
+That is about 43–45 m³ of existing waste acid per kilogram of oxide.
+It helps bound the feed throughput for that recovery route. The
+example gives no plant-level inventory of fresh extractant, energy
+or final disposal, and the Sorel-Tracy disclosure gives no factor
+to transfer those quantities to its plant.
+`Rio Tinto Sorel-Tracy commissioning disclosure <https://www.sec.gov/Archives/edgar/data/863064/000162828022015867/ex04d06nascandiummr.htm>`__,
+`Titanium residue recovery, WO2014110216A1, paragraphs 0055–0062 <https://patents.google.com/patent/WO2014110216A1/en>`__.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
