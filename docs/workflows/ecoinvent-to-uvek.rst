@@ -26568,6 +26568,34 @@ useful treatment boundaries, but it cannot supply a single per-kilogram
 inventory without reconciling the product assay and the two balances.
 `Shandong Qingyuan refinery assessment, section 2.2.5 and Table 2.2-2 <https://epb.zibo.gov.cn/uploads/soft/160914/22-1609141359113b.pdf#page=52>`_.
 
+Xinhuang Luxiang documents a historical flake route. It used hydrogen
+sulfide from barium nitrate production and heated the evaporator with
+steam from the same works. The plant report combines a nominal output
+of 6,000 tonnes per year with 1,860 tonnes per year of 98% caustic.
+If the caustic is the sole sodium feed, it can supply at most about
+2,555 tonnes of active NaHS per year. At the nominal output that
+implies a maximum assay of about 43%. A 70% flake scenario cannot use
+both annual quantities as a matched balance. The report also uses
+inconsistent product names in its historical tables. Treat the figures
+as a check on the data, with no implied product assay or measured
+utility use. The later permit switched the recovered gas to saleable
+elemental sulfur. These are alternative products from gas recovery,
+so a helper for the earlier route would need a separate treatment
+and allocation decision for that gas and the shared steam.
+`Xinhuang Luxiang assessment, Tables 2.1-1, 2.1-4 and section 2.1.2 <https://www.huaihua.gov.cn/sthjj/c115426/202111/e39c1756111d494bbe32c8127004d4bf/files/2d24a37b328c482baaf1113ddf2507d0.pdf#page=36>`_,
+`Huaihua environmental authority, 2021 process-change approval <https://www.huaihua.gov.cn/sthjj/c115428/202112/0ffe5b3638774db5bf7d9749181ee2aa.shtml>`_.
+
+The Xinjiang cobalt sulfate reconstruction explicitly lists a 7.35 g
+NaHS purchase per kilogram of cobalt sulfate. It lists sodium sulfide
+separately. The same 7.35 g label would represent 2.65 g of active NaHS
+if it were commercial 36% solution by mass, or 5.15 g if it were
+70% flakes. If the quantity is already specified as active NaHS,
+the full 7.35 g applies. The original purchase gives no reporting
+basis to choose among these values. The existing helper's reference
+is active NaHS, so applying it requires resolving that basis first.
+`TianGong cobalt sulfate inventory, reagent inputs <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Chinese supplier, 36% solution and 70% flakes <https://www.tj-xinghe.com/product-57793-61964-228324.html>`_.
+
 The Leuna producer documents both liquid grades and 70–72% flakes. Its
 water permit lists a separate steam-condensate stream limited to 2 m³ per
 hour and 48 m³ per day. The limit does not establish actual discharge,
