@@ -2646,6 +2646,22 @@ packaging mass, freight and separate polyethylene disposal. It does
 not change the general corrugated-box or paperboard waste market rules.
 `Tschümperlin et al., Table 3.2, energy and packaging <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=11>`_.
 
+The European folding-carton producer is a separate exchange for one
+kilogram of carton blanks ready to fill. One medium-confidence
+helper uses 1.205 kg of native folding boxboard and one kilogram of
+the Swiss offset conversion service. This follows the native
+converter's 83% yield. The 2021 Pro Carton survey reports 1.169 kg
+of board per kilogram of finished cartons. Its mill-to-converter
+freight adds 0.886 tonne-kilometres by road and 0.045 by rail per
+kilogram of carton. The helper ends at the converter gate and uses
+the native offset model's own consumables and waste assumptions.
+The supplier-only EF 3.1 screen gives 1.85 kg CO₂-equivalent per
+kilogram of carton, compared with 1.71 in the source model. Water
+use is about 18% higher and land use about 57% higher. The four
+reviewed solar inverter inventories specify board stock and still
+use the separate plant-gate board mapping.
+`Pro Carton and RISE, European cartonboard and carton production, Table 2 and section 6 <https://www.procarton.com/wp-content/uploads/2024/01/ProCarton-environmental-database-June-2023.pdf#page=38>`_.
+
 The 200 kW depot charger also discards its wooden packaging and
 reinforced foundation. The packaging mass matches ABB's wood quantity
 after the documented charger and lifetime scaling. The native Swiss

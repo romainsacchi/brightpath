@@ -22610,6 +22610,27 @@ def test_european_potassium_sulfate_preserves_product_mass_and_converts_nutrient
     assert supplier["amount"] == pytest.approx(0.5405517)
 
 
+def test_european_folding_carton_adds_conversion_and_board_delivery():
+    source = {**rule("bp-1a2ec9adb247161f")["source"], "type": "technosphere", "amount": 2}
+    result = execute_background_migration(
+        foreground(source), TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (helper["name"], 2)
+    production, board, converter, road, rail = helper["exchanges"]
+    assert (production["unit"], production["amount"]) == ("kilogram", 1)
+    assert (board["name"], board["amount"]) == ("Folding boxboard, FBB, at plant", pytest.approx(1 / 0.83))
+    assert (converter["name"], converter["amount"]) == (
+        "xx Production of carton board boxes, offset printing, at plant",
+        1,
+    )
+    assert [(leg["unit"], leg["amount"]) for leg in (road, rail)] == [
+        ("ton kilometer", 0.886),
+        ("ton kilometer", 0.045),
+    ]
+
+
 @pytest.mark.parametrize(
     "rule_id,provider,provider_region,freight",
     [

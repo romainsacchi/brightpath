@@ -10649,6 +10649,56 @@ def reviewed_clic_endpoints():
             },
         }
 
+    folding_carton_id = "european-folding-boxboard-carton"
+    folding_carton_evidence = [
+        "UVEK 2025 offset carton conversion module: one kilogram of board yields 0.83 kilograms of cartons",
+        "https://www.procarton.com/wp-content/uploads/2024/01/ProCarton-environmental-database-June-2023.pdf#page=38",
+    ]
+    folding_carton_reason = (
+        "The source supplies a printed folding boxboard carton ready for filling. The helper combines the native "
+        "folding boxboard stock with Swiss offset printing and converting, using the converter's stated yield. "
+        "It adds measured European mill-to-converter road and rail freight from the 2021 Pro Carton survey. "
+        "The native converting module uses its own materials and treatment assumptions. It represents an offset "
+        "scenario for a European average and ends at the converter gate."
+    )
+    reviews["bp-1a2ec9adb247161f"] = {
+        "target": {"recipe_ref": folding_carton_id},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": folding_carton_reason,
+        "evidence": folding_carton_evidence,
+        "recipe": {
+            "name": "Folding boxboard carton, offset printed, at converter",
+            "reference product": "folding boxboard carton",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native("Folding boxboard, FBB, at plant", "RER", "kilogram"),
+                    "type": "technosphere",
+                    "amount": 1 / 0.83,
+                },
+                {
+                    **_native("xx Production of carton board boxes, offset printing, at plant", "CH", "kilogram"),
+                    "type": "technosphere",
+                    "amount": 1,
+                },
+                {
+                    **_native(long_haul_lorry, "RER", "ton kilometer"),
+                    "type": "technosphere",
+                    "amount": 0.886,
+                },
+                {
+                    **_native("Transport, freight, rail", "RER", "ton kilometer"),
+                    "type": "technosphere",
+                    "amount": 0.045,
+                },
+            ],
+            "rationale": folding_carton_reason,
+            "evidence": folding_carton_evidence,
+        },
+    }
+
     potassium_sulfate = "Potassium sulphate, as K2O, at regional storehouse"
     potassium_oxide_equivalent = 94.196 / 174.259
     potassium_sulfate_evidence = [
