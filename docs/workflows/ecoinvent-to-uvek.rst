@@ -43094,6 +43094,21 @@ monitoring data, so it leaves this release factor unresolved.
 `Zibo regulator, 2025 TFE upgrade notice <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682664.7259/doc_67ab167a2a429136114b4bfe.html>`_,
 `Dongyue, 2025 disclosure statement <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6787232a6905e80321717032_d564d90430812a1be673c4f6dbae83d7.pdf>`_.
 
+Dongyue's assessment of a separate expansion gives two monomer lines
+with a combined design capacity of 24,000 tonnes per year. On this
+basis, their process wastewater includes 0.394 L per kilogram of
+monomer sent to triple-effect evaporation and another 0.173 L per
+kilogram sent to condensate treatment. The three evaporation inlet
+streams carry 10.66 g of chloride per kilogram of monomer. This is
+the load entering treatment. It cannot be entered as a river release.
+The report estimates 130 mg of fugitive VOCs per kilogram of monomer
+across the two lines. This estimate uses a generic leak factor and
+gives no species breakdown. A monomer helper still needs treatment
+energy and residue destinations for these loads, and a separate
+estimate of fluorinated releases at the same production boundary.
+`Dongyue expansion assessment, Table 3.5-1, design capacity <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=fb9c1f35cb4946538cc1d7eaf44be2a8.pdf#page=82>`_,
+`Tables 3.10-6 and 3.10-8, monomer-line leaks and wastewater <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=fb9c1f35cb4946538cc1d7eaf44be2a8.pdf#page=113>`_.
+
 The Haidefu plant's commissioning report separates the monomer
 superheater stack from a shared incinerator that takes wastes
 from monomer, feedstock and polymer production. On two monitoring
