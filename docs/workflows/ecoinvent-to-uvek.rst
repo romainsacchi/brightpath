@@ -37016,6 +37016,27 @@ appropriate supply mix.
 `USGS, primary aluminium production by country in 2019 <https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-latin-america-canada_adv-rel.pdf#page=6>`__,
 `Carrère et al., factory-gate footprint of French blocks <https://link.springer.com/chapter/10.1007/978-3-031-50308-5_86>`__.
 
+Brazil's 2019 customs data give a sourcing scenario for graphite
+cathode blocks. The tariff line for these blocks (NCM 85451920) records
+3,399 tonnes, all shipped by sea. By net mass, 53.6% came from Japan,
+32.9% from France, 8.1% from Russia and 5.4% from Poland. The recorded
+destination states were Pará and São Paulo. Japan also supplied the
+largest share in each year from 2017 through 2021. Applying the CLIC
+dose of 5.98 g per kg of liquid aluminium to the combined 2019 output
+of CBA and Albras gives about 3,890 tonnes, compared with the 3,399 tonnes
+in the trade data. This compares annual scales without assigning the
+imports to the two companies or accounting for their stocks. The data
+do not identify individual buyers, product grades, domestic purchases or
+imports into other South American countries. The existing Russian
+semi-graphitic helper does not represent this import mix. SEC Carbon
+documents an industrial Japanese route with baking, graphitization and
+machining, but gives no physical amounts per finished block. A stock
+helper using the Brazilian import mix as a proxy still needs a finished
+block inventory, including a Japan scenario, before adding sea freight.
+`Brazilian 2017 tariff schedule, NCM 85451920 <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/anexo/and8950.pdf#page=380>`__,
+`Comex Stat, annual import records by NCM <https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta>`__,
+`SEC Carbon, manufacturing process <https://sec-carbon.com/en/production/process/>`__.
+
 For the African electrolysis inventory (4360), a South African smelter
 study identifies SGL as a historical cathode-block supplier. It reports
 that the South African industry used both a nominally 30% graphitized
