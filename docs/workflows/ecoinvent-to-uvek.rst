@@ -45843,6 +45843,22 @@ fraction the archived waste represents and where it went.
 `Doka, treatment of converter dust, section 4.20.3 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=55>`_,
 `Steelmaking dust characterisation, Table 1, samples 2 and 8 <https://www.academia.edu/130398902/Characterisation_and_Pre_Treatment_of_Steelmaking_Dusts_in_Order_to_Recover_Valuable_Products>`_.
 
+The soft-blowing workbook lists a basic oxygen furnace converter as
+equipment and gives separate output rows for oxygen-furnace waste,
+inert waste for final disposal, and unalloyed furnace dust. Only the
+inert-waste row specifies final disposal. The archived dust market
+link therefore cannot establish how Highveld routed the dust. The
+site's engineering contractor confirms that it monitored tailings
+from the iron and steel plants between 2000 and 2012. A separate
+environmental assessment identifies legacy Highveld slag as potential
+feedstock for a titanium pigment plant. Neither source traces the
+soft-blowing dust to a receiving facility. For record 5017 the
+remaining evidence needed is the destination and physical form of
+the dust itself.
+`Blume et al., supporting workbook, Table S2-3 rows 17 and 34–39 <https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx>`__,
+`Jones & Wagener, Highveld Steel tailings surveillance <https://www.jaws.co.za/wp-content/uploads/2017/10/JW01_00_GEN_20150805_r0_js_WTCapability-1.pdf#page=9>`_ and
+`Nyanza environmental impact report, sections 5.2–5.2.1 <https://www.afdb.org/sites/default/files/585503_20230302_nyanza_final_eir_.pdf#page=63>`_.
+
 Highveld's 2011 waste tables distinguish 570 tonnes of hazardous
 industrial solid waste sent to an external landfill from 1.43 million
 tonnes of hazardous process waste sent to a dedicated on-site disposal
