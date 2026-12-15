@@ -19347,6 +19347,22 @@ the fresh solvent and utility inputs. These figures give a separate
 check on the resin stage while the upstream monomer remains unresolved.
 `Henan Runwei assessment, section 3.1.6 and Tables 3-1-6, 3-3-79 and 3-3-81 <https://www.yanjin.gov.cn/uploads/ueditor/20240709/0da2c667d3c3417d80245f60121b0315.pdf>`_.
 
+The Youju design in Yichang gives a separate check for a resin line
+using N-methylpyrrolidone. At 5,000 tonnes of resin per year, its
+two filter residues amount to 1.09 g per kilogram of resin and go
+to licensed waste handlers. Its separately listed fugitive organic
+emissions from polymerisation and solvent recovery total 0.442 g
+per kilogram at that design output. The solvent-recovery wastewater
+has about 24.3 g/L of chemical oxygen demand, compared with 3.17 g/L
+for purification water. These are incoming treatment loads. The
+water streams are intermittent and their listed hourly rates cannot
+be annualised without the operating hours for each stream. The
+assessment sends the process wastewater to on-site treatment
+followed by municipal treatment. Neither the monomer inventory
+nor the resin line's fresh solvent and utility balances are public
+in this assessment.
+`Youju Yichang assessment, design capacity and Tables 3.1-15–3.1-17 <https://www.china-uju.com/upload/20221121/2b47defa0810cf.pdf#page=82>`_.
+
 A separate monomer patent reports a 91.3% yield for the sulfoxide
 intermediate in a test with solvent and distillation-residue recovery.
 After oxidation and methanol finishing, it reaches 99.987% monomer
