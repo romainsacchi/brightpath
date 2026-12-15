@@ -12904,12 +12904,16 @@
       ],
       "archived_amount": 0.00101,
       "archived_amount_sign": 1,
-      "basis": "The dose matches the Xinjiang baseline copper extractant and the rounded N902 quantity in Zhang et al., Table S4. The active compound is a nonylsalicylaldoxime. N902, its separately reported carrier and the adjacent P204 and P507 extractants have different roles. Confirm the supplied N902 formulation and its manufacturing inventory.",
+      "basis": "The dose matches the Xinjiang baseline N902 quantity in Zhang et al., Table S4. The Luoyang Sannuo plant design gives a complete batch mass balance for an 84.7%-active 5-nonylsalicylaldoxime concentrate. The N902 supplier's copper-loading specification implies roughly 47–51% active by mass under a two-ligand saturation assumption. A proxy needs defensible upstream inventories for nonylphenol and hydroxylamine hydrochloride, a grade adjustment to commercial N902 and production-line utilities. Preserve the separate kerosene, P204 and P507 exchanges.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 35)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
         "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
-        "https://patents.google.com/patent/CN102234722A/zh (N902 active compound and separate carrier)"
+        "https://patentimages.storage.googleapis.com/28/65/2b/fd04ac099f334e/CN101759222A.pdf#page=2 (N902 active compound and working dilution after adding kerosene)",
+        "https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=149 (Luoyang Sannuo plant design, Figure 3-17)",
+        "https://www.lschemical.net/pd.jsp?id=619 (N902 supplier copper-loading specification)",
+        "https://www.sciengine.com/doi/pdf/EDA9E3BA0AF243FD9A1FD30DF8ED9AC8#page=1 (N902 density)",
+        "https://abmproceedings.com.br/en/article/download-pdf/recuperacao-de-cobre-do-licor-de-minerio-limonitico-atraves-da-tecnica-de-extracao-por-solventes#page=3 (copper complex stoichiometry)"
       ],
       "links": [
         {

@@ -1655,17 +1655,42 @@ the original purchase. Its supplier, assay and form remain unknown.
 `PubChem, sodium n-butyl xanthate <https://pubchem.ncbi.nlm.nih.gov/compound/23667651>`_.
 
 The 1.01 g generic purchase per kilogram of cobalt sulfate matches the
-N902 copper extractant named by Zhang et al. The supplier catalogue
-has no equivalent N902 production inventory. An industrial reference
-identifies the main active compound as a nonylsalicylaldoxime and treats
-kerosene as a separate carrier. The nearby 1.2 g generic purchase matches
-the baseline P507 dose and needs its own supply. The previously approved
-P204 producer covers the separate 0.6 g purchase only.
+N902 copper extractant named by Zhang et al. N902's main active compound
+is 5-nonylsalicylaldoxime. The Xinjiang inventory records kerosene
+separately. The 30% N902 concentration in a published extraction
+process is the working dilution after adding kerosene.
+
+The Luoyang Sannuo plant design gives a closed balance of 8,026.2 kg
+per batch in Figure 3-17. The batch makes 778 kg of concentrate
+containing 659.2 kg of the active compound (84.7%). It consumes
+700 kg of nonylphenol, 360 kg of paraformaldehyde and 210 kg of
+hydroxylamine hydrochloride, along with other inputs. The balance
+accounts for recycled solvents and reports wastewater, distillation
+residues and gas streams before treatment. For commercial N902, the
+supplier reports 5.5–5.9 g of copper per litre at 10% by volume and
+the published density is 0.95–0.97 kg/L. Assuming two molecules of
+the active compound bind each copper ion and all copper uptake comes
+from that compound, the reported capacity corresponds to about
+47–51% active ingredient by mass. This estimate leaves the modifier
+and carrier composition of the Xinjiang purchase uncertain.
+
+The UVEK:2025 catalogue has no equivalent finished N902 or suppliers
+for nonylphenol and hydroxylamine hydrochloride. The plant design
+reports power and steam for the whole site, which also makes other
+products. A helper still needs defensible upstream inventories, a
+grade adjustment and a share of plant utilities for this production
+line. The nearby 1.2 g generic purchase matches the baseline P507 dose
+and needs its own supply. The approved P204 producer covers the
+separate 0.6 g purchase only.
 `TianGong, Xinjiang baseline, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
 `PubChem, potassium ethyl xanthate identity <https://pubchem.ncbi.nlm.nih.gov/compound/2735045>`__,
 `Zhang et al., Table S4 and sections 3.2–3.3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`__,
 `Liaoning Chihong design, section 2.4 and Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`__,
-`N902 in nickel, cobalt and copper separation, CN102234722A <https://patents.google.com/patent/CN102234722A/zh>`_.
+`N902 working dilution, CN101759222A <https://patentimages.storage.googleapis.com/28/65/2b/fd04ac099f334e/CN101759222A.pdf#page=2>`_,
+`Luoyang Sannuo assessment, Figure 3-17 and Table 3-11 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=149>`_,
+`N902 supplier specification <https://www.lschemical.net/pd.jsp?id=619>`_,
+`N902 density, Chinese Journal of Applied Chemistry <https://www.sciengine.com/doi/pdf/EDA9E3BA0AF243FD9A1FD30DF8ED9AC8#page=1>`_,
+`Copper complex stoichiometry with 5-nonylsalicylaldoxime, Equation 1 <https://abmproceedings.com.br/en/article/download-pdf/recuperacao-de-cobre-do-licor-de-minerio-limonitico-atraves-da-tecnica-de-extracao-por-solventes#page=3>`_.
 
 The Xinjiang inventory's 0.0103 kg generic organic chemical purchase
 matches TianGong's carboxymethyl cellulose powder dose. The conversion
