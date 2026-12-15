@@ -31021,6 +31021,43 @@ allocation of their joint inputs to the alcohol.
 `Chinese Ministry of Environmental Protection, Table B.5 <https://www.mee.gov.cn/gkml/hbb/bgg/201712/W020180108392887933177.pdf#page=154>`_,
 `Nanjing Chengzhi Yongqing environmental assessment summary <https://www.chengzhinj.com/news/89.html>`_.
 
+The Qingyang coal-chemicals plan separates synthesis gas and pure
+hydrogen and includes steam and process wastewater for the
+joint butanol and octanol plant. Under a one-to-one molar synthesis
+gas assumption, its design inputs are 0.738 normal cubic metres of
+synthesis gas and 0.456 of separate hydrogen per kilogram of the two
+main alcohols. Including the listed isobutanol coproduct in the
+denominator would reduce the combined figure from 1.19 to 1.07
+normal cubic metres per kilogram. These two plant averages bracket
+Shuguang's octanol estimate. They provide a cross-check for total gas
+demand, with no basis for assigning Qingyang's split or steam demand
+to octanol alone. The published water figure is recirculating cooling
+water. Treat it as a utility duty rather than a freshwater withdrawal.
+
+The Nanjing Nuoao retrofit gives separate coefficients for the
+butyraldehyde and 2-ethylhexanol stages. It uses 1.181 kg of
+n-butyraldehyde and 0.036 kg of direct hydrogen per kilogram of
+2-ethylhexanol. Applying the stated joint aldehyde intensities
+by output mass gives about 0.70 kg of propylene, 0.52 kg of
+synthesis gas and 0.038 kg of separate hydrogen over both stages.
+Using the same gas composition and normal conditions as above
+gives about 1.19 normal cubic metres of combined gas per kilogram.
+This gives a product-specific starting point for the alcohol recipe.
+The aldehyde split uses mass allocation, and the report redacts
+individual gas components and emissions in the full balance.
+Track the distillation wastes and purchased gas production separately.
+`Nanjing Nuoao retrofit, Tables 4.2-6 and 4.3-3 through 4.3-4 <https://qxb-img-osscache.qixin.com/qianlima/%E5%8D%97%E4%BA%AC%E8%AF%BA%E5%A5%A5%E6%96%B0%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A72%E4%B8%87%E5%90%A8%E4%B8%99%E9%86%9B%E5%92%8C10%E4%B8%87%E5%90%A8%E6%AD%A3%E4%B8%99%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%85%AC%E7%A4%BA-%E8%AF%BA%E5%A5%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF.pdf#page=160>`_.
+
+The European Commission's Table A 27 is another example of an
+independent alcohol inventory, but its printed propylene coefficient
+of 64.6 g/kg is one tenth of the stoichiometric minimum of 646 g/kg
+for the stated propylene route. The table also assumes zero delivered
+heat, whereas the Qingyang design reports imported high-pressure steam.
+Neither table establishes product-specific utilities for the Chinese
+alcohol in the P507 recipe.
+`Qingyang industrial plan, Tables 6-11-1 through 6-11-4 <https://www.ningxian.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2022/08/30/202208301559405282.pdf#page=124>`_,
+`European Commission JRC, Table A 27 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC131878/JRC131878_01.pdf#page=142>`_.
+
 In the new Luoyang design, P507 accounts for about 57.5% of the
 raw wastewater sent to shared evaporation. Allocating the
 documented downstream treatment volume by that share gives
