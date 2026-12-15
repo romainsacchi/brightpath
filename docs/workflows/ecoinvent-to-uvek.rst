@@ -40816,6 +40816,25 @@ respectively. Their matched UVEK suppliers cover those purchases.
 `Qiu et al., Supplementary Table 6 and note d <https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31146-1/MediaObjects/41467_2022_31146_MOESM1_ESM.pdf>`_,
 `McQueen et al., thermal and electric calciner designs <https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2020.618644/full>`_.
 
+The National Academies gives about 0.083 kWh per kilogram of
+atmospheric CO₂ for producing oxygen in its oxy-fired case. This
+would be about 24% of the 0.345 kWh already recorded in each CLIC
+variant. The published CLIC inventories give no split that would
+show whether to add that power or leave it in the existing total.
+The same report estimates 0.38 kg of combustion CO₂ per kilogram
+captured at the low end of its natural-gas calcination range. If
+this gas were co-captured and stored with the atmospheric CO₂,
+the storage demand would be about 1.38 kg, compared with the
+archived 1.00 kg. This is a check on a possible oxy-fired balance.
+In McQueen's electric design, steam is an option for fluidizing
+the carbonate, while resistive heating supplies the calciner duty.
+The two configurations need different electricity and CO₂ exchanges.
+The existing steam mapping therefore covers a possible drying duty
+only. The published CLIC notes also leave the heat grade and
+handling of the fuel-derived CO₂ open.
+`National Academies, chapter 5, pp. 201–202 and footnote 4 <https://www.nationalacademies.org/read/25259/chapter/7>`_,
+`McQueen et al., Case 1B and Figure 3 <https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2020.618644/full>`_.
+
 The two solid-sorbent variants use low-temperature heat to release carbon
 dioxide from the sorbent. The FOEN power-to-X study models that service
 using European chemical-industry steam. The native steam-heat link
