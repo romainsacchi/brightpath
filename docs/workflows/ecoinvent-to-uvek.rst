@@ -6382,6 +6382,23 @@ landfill.
 `Fuyuan operator, 2024 residue stock and transfers <https://pdf.dfcfw.com/pdf/H2_AN202503281648791564_1.pdf#page=63>`_,
 `Hunan regulator, Yiyang Hongyuan assessment, solid waste conditions <https://sthjt.hunan.gov.cn/xxgk/xzgs/jsxm/hpgs/spyjgk_2/201907/t20190725_5406199.html>`_.
 
+The Sanming municipal records establish the project status at the
+time of the Fujian inventory. The 2018 plan names Jinming's
+successor and lists 10,000 tonnes per year of planned rare-earth
+separation capacity. The commissioned lines listed in the plan make
+battery cathode materials. In January 2021 the city stated that
+construction of the separation project had yet to begin because
+the required quotas were unavailable. The July 2021 industrial
+plan still describes the separation project as proposed capacity.
+The 2017 study's sludge amount therefore represents the design.
+The original assessment could establish the planned filter-cake
+handling. A comparable operating separation plant could support a
+representative treatment scenario. The successor's battery-material
+waste disclosures concern a different process.
+`Sanming 2018 plan, Appendix 2, project and operator history <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm>`_,
+`Sanming January 2021 industrial status, section II <https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm>`_,
+`Sanming July 2021 industrial plan, rare-earth sector <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/ghjh/202107/t20210719_1685528.htm>`_.
+
 The Guangxi Guosheng separation plant gives a closer check on waste
 classification. The same engineering institute prepared its assessment
 and the Sanming design within about a year. Guangxi's commissioning
