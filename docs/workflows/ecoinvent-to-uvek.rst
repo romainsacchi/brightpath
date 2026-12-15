@@ -14475,6 +14475,32 @@ still need a single consistent balance for CLIC 3827.
 `Zhejiang Gepai assessment, Tables 5.2-5 and 5.5-5 <https://www.greatpowercn.com/data/upload/file/202206/f40baaf521151bc343121539fd13f5c8.pdf#page=92>`__,
 `Battery-grade carbonate drying design, CN112197518A, centrifuge and disc dryer <https://patents.google.com/patent/CN112197518A/zh>`__.
 
+The Electra refinery design in Ontario provides a separate
+primary-feed benchmark. Its current design processes about
+18,000 tonnes of cobalt hydroxide feed to make 5,120 tonnes of
+contained cobalt in sulfate per year. On the BAT4EVER dry
+carbonate basis, that is about 1.74 kg of hydroxide feed per kg
+of eventual carbonate before precipitation losses. The pilot
+crystals contained 22.3% cobalt, equivalent to 2.22 kg of crystals
+per kg of carbonate at complete conversion. The refinery's
+estimated 96% cobalt recovery implies about 21 g of cobalt
+outside the sulfate product on that basis. The pilot treated the
+extraction wastes with lime. Its gypsum residue is destined for
+on-site storage. The recovery figure gives no split of that cobalt
+between the gypsum and final water discharge.
+
+The approval keeps chemical treatment separate from non-contact
+cooling water, which joins the treated effluent before discharge
+to Lake Timiskaming. The permitted lake withdrawal and outfall
+capacities do not measure refinery process-water consumption.
+The design is for a plant expected to enter commercial production
+in 2027. It can anchor the reference-product and feed balances
+of a primary sulfate scenario, but the physical utilities, mine
+inventory and complete carbonate finishing still need support.
+`Electra 2025 Annual Information Form, refinery pilot and recovery methods <https://electrabmc.com/_resources/financials/2025/2025-AIF.pdf#page=41>`__,
+`Electra 2026 third-quarter disclosure, refinery capacity and schedule <https://www.electrabmc.com/_resources/financials/2026/Electra-MDA-Q3-2026-FINAL.pdf#page=9>`__ and
+`Ontario Environmental Registry, Cobalt Camp refinery effluent approval <https://ero.ontario.ca/notice/019-4033>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
