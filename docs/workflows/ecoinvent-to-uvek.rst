@@ -9650,6 +9650,18 @@ managed site with gas or leachate collection.
 `IPCC 2006 Guidelines, Volume 5, Chapter 2, Table 2.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf#page=14>`_,
 `IPCC 2019 Refinement, Volume 5, Chapter 3, Equation 3.2 and Tables 3.0–3.1 <https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12>`_.
 
+A separate controlled digestion experiment reports about 103 litres
+of methane per kilogram of cotton volatile solids. If the whole
+0.52674 kg coat were treated as volatile solids for a screening
+calculation, that yield would give about 54 litres, or roughly
+39 g of methane at standard temperature and pressure. This is an
+experimental comparison for one inoculated digestion setup before
+any landfill management adjustment. It gives neither the fraction
+of the coat that degrades in an unmanaged landfill nor its leachate
+or land occupation. Use it to check the scale of the methane
+assumptions, with the disposal link still open.
+`Cotton textile digestion experiment, section 3.2.1 and Figure 2 <https://doi.org/10.1007/s42768-026-00316-y>`__.
+
 A field-scale Sri Lankan open-dump experiment collected 1,510.1 L
 of leachate in its first two reported phases from 3,498.1 kg of
 fresh mixed municipal waste, about 0.432 L/kg. The cell diameter
