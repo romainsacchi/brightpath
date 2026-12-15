@@ -13569,7 +13569,7 @@
           }
         }
       ],
-      "basis": "The published manganese inventory reports 0.00057 kg of potassium dichromate. The archived exchange uses sodium dichromate at that same dose. ECHA and the US plant diagram support the conversion of sodium dichromate with potassium chloride. The 2025 and 2026 sodium precursor inventories agree apart from one surface-water chromium label, within numerical precision. The potassium plant separately generates chromate-contaminated chloride salt and spent filter aid, and uses steam for drying and salt concentration. The UVEK landfill for sodium-dichromate ore residue represents a different waste. The published plant data lack a usable assay or treatment inventory for the potassium plant wastes and quantities for its finishing utilities. Keep the dose and leave the exchange open.",
+      "basis": "The published manganese inventory reports 0.00057 kg of potassium dichromate. The archived exchange uses sodium dichromate at that same dose. ECHA and the US plant diagram support the conversion of sodium dichromate with potassium chloride. The 2025 and 2026 sodium precursor inventories agree apart from one surface-water chromium label, within numerical precision. The potassium plant separately generates chromate-contaminated chloride salt and spent filter aid, and uses steam for drying and salt concentration. The UVEK landfill for sodium-dichromate ore residue represents a different waste. The Chongqing Minfeng plant uses 0.890 kg of active sodium dichromate and 0.505 kg of active potassium chloride per kg of finished product on its stated grade basis. It reports 0.432 kg of saleable sodium chloride after chromium removal, 0.0338 kg of wet filter residue for onsite reduction and landfill, and 0.65 L of wastewater carrying 1.08 g of total chromium to internal treatment per kg of product. The report does not give the line’s utility totals, the recovered salt assay or the leaching from its treated filter residue. Its internal liquor also has a different finishing boundary from the native precursor. Keep the dose and leave the exchange open.",
       "evidence": [
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 20)",
@@ -13579,7 +13579,10 @@
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004KMK.TXT (US EPA pretreatment supplement, pp. 115–116, noncontact cooling and salt waste)",
         "https://stacks.cdc.gov/view/cdc/235414/cdc_235414_DS1.pdf#page=42 (NIOSH waste survey, figure 14, inputs and steam users)",
         "https://archive.epa.gov/epawaste/hazard/web/pdf/inorsurv.pdf#page=49 (US EPA survey, p. 47, chromate contamination in salt waste)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (FOEN residual landfill model, section 7, origin of the sodium-dichromate waste)"
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (FOEN residual landfill model, section 7, origin of the sodium-dichromate waste)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=393 (Minfeng Table 10.4-10, active reagent basis)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=110 (Minfeng product scheme and recovered salt output)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=169 (Minfeng section 3.4, internal wastewater and filter residue treatment)"
       ]
     },
     {

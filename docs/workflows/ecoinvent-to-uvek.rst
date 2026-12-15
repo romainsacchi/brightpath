@@ -29011,6 +29011,37 @@ finishing utilities and treatment of its additional wastes.
 `Zhang et al., technical comparison, table 1 <https://skoge.folk.ntnu.no/prost/proceedings/aiche-2008/data/papers/P130102.pdf#page=6>`_,
 `US EPA listing background document, section 3.1 <https://archive.epa.gov/epawaste/hazard/web/pdf/pot-dich.pdf#page=5>`_.
 
+The Chongqing Minfeng assessment gives a plant-specific basis for the
+same sodium-to-potassium route. At the stated output of 2,000 tonnes per
+year, the reported 1.3905 kg of 64% sodium dichromate liquor and 0.515 kg
+of 98% potassium chloride per kilogram of product imply 0.890 kg and
+0.505 kg of active salt, respectively. Both are within 0.5% of the
+ideal reaction requirements if the stated grades denote active salts.
+The line treats the residual sodium chloride to remove chromium and
+reports 0.432 kg of saleable salt per kilogram of potassium dichromate.
+This exceeds the ideal 0.397 kg of dry sodium chloride. The coproduct
+assay and the sources of salt in the liquor need confirmation before
+using the reported mass for allocation or a substitution credit.
+
+The same assessment gives 33.8 g of wet filter residue per kilogram
+of product, including 24.8 g of dry material. Minfeng treats the
+residue with ferrous sulfate before disposal in its chromium-residue
+landfill. It sends approximately 0.65 L of wash and reduction
+wastewater carrying 1.08 g of total chromium per kilogram of product
+to its internal treatment system, using the stated 300 operating
+days. These figures describe treatment inlets and cannot be used as
+surface-water releases. The dryer outlet carries about 0.50 mg of
+reported chromic acid mist per kilogram at design output. The report
+gives no line-specific steam and electricity totals or separate
+leaching results for the potassium line's treated solids. Its sodium
+feed is an internal liquor. A helper replacing it with the UVEK
+precursor needs to account for any finishing or drying already in
+that supply.
+`Chongqing Minfeng assessment, product and coproduct output <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=110>`_,
+`Chongqing Minfeng assessment, finishing and salt recovery, section 3.2.8 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=141>`_,
+`Chongqing Minfeng assessment, dryer outlet and waste balances <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=166>`_,
+`Chongqing Minfeng assessment, line-specific reagent use, Table 10.4-10 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/P020250703332495266998.pdf#page=393>`_.
+
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
 landfills put less chromium VI into surface water and more into long-term
