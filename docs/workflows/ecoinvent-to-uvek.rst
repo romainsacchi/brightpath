@@ -34294,6 +34294,31 @@ share of heat and power, and wastewater treatment per unit of output.
 `La Escondida plantation study, abstract and discussion <https://ri.conicet.gov.ar/server/api/core/bitstreams/678541ce-1348-42bc-938e-51f17cb3dc0d/content>`__,
 `La Escondida furfural wastewater study <https://www.ina.gob.ar/ifrh-2014/Eje2/2.29.pdf>`__.
 
+Byrne et al. identify the named Tupasol ATO as a spray-dried extract
+from two red quebracho species, treated with sodium bisulfite. They
+report the supplier's specification of 72% tannin and 8% moisture.
+The 16.74 g commercial powder in the Cantung inventory therefore
+corresponds to about 12.05 g of tannin and 1.34 g of water on that
+specification. The powder is the appropriate reference product for
+the archived dose. The analysis establishes the finishing steps and
+the commercial mass basis. It gives no factory bisulfite use.
+
+A published quebracho process describes a 4–8% bisulfite charge. If
+that percentage is relative to dry untreated extract and the added
+mass stays in the powder, it implies about 0.59–1.14 g of active
+bisulfite per kilogram of Cantung concentrate. The existing UVEK-based
+bisulfite scenarios give about 0.38–0.92 g CO₂e for that reagent alone.
+This is a sensitivity check. It leaves the sourcing of forest wood,
+shared extraction heat and wastewater outside the result. A native
+forest management plan from Formosa allows 8.19 m³ of red quebracho
+per hectare over an 80-year cycle, about 0.10 m³ per hectare-year
+before sharing the land among the harvested species. This illustrates
+why the plantation growth rate cannot stand in for the supplier's
+native-forest yield. The three Cantung reagent exchanges remain open.
+`Byrne et al., section 2.1 and Table 1 <https://pp.bme.hu/ch/article/download/44850/24725#page=7>`_,
+`Quebracho sulfitation comparison, WO2002075039A1, Example 9 <https://patents.google.com/patent/WO2002075039A1/en>`_,
+`Formosa native-forest management plan, Table 15 and section 10.1.4 <https://redaf.org.ar/wp-content/uploads/2008/10/ampliacion-de-tierras-de-la-comunidad-wichi-lote-27.pdf#page=33>`_.
+
 Argentina's industrial survey reports 3.5–4.2 kg of roundwood per
 kilogram of quebracho extract. The Chaco figures for 2005 give
 199,683 tonnes of wood and 51,383 tonnes of extract, or 3.89 kg/kg.
