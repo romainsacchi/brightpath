@@ -6233,10 +6233,19 @@ receiving repository.
 `Sanming municipal government, separation project status in 2021 <https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm>`_.
 
 The original study uses the 2015 design assessment for the proposed
-Sanming Jinming plant. The assessment author confirms the project's
-identity, and the site was still described as unbuilt in 2021. Treat its
-sludge figure as a design estimate. The 2026 Changting relocation
-assessment distinguishes filter-pressed
+Sanming Jinming plant. The company's prospectus identifies Sanming
+Jinming Rare Earth as an earlier name of Sanming XTC New Energy
+Materials. The city's 2018 plan lists the rare-earth separation project
+separately from that company's battery cathode lines and describes a
+dedicated wastewater treatment plant. The separation project was
+still unbuilt in 2021. Waste records for the operating cathode lines
+therefore cannot establish the handling of sludge from the proposed
+rare-earth line. The 2015 separation design is the relevant source to
+check for that handling.
+`XTC New Energy Materials prospectus, former company names <https://static.sse.com.cn/stock/disclosure/announcement/c/202106/000686_20210629_8YGM.pdf#page=16>`_,
+`Sanming municipal government, 2018 industrial plan, annex 2 <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm>`_.
+
+The 2026 Changting relocation assessment distinguishes filter-pressed
 industrial wastewater sludge for recovery or industrial landfill from
 low-activity residues for licensed disposal. It reports two low-activity
 streams at 80 percent moisture. The general wastewater sludge comes
@@ -6255,8 +6264,11 @@ were established.
 
 The source table lists 1.17 kg of this sludge for 547 kg of oxide
 products, with no treatment supplier or wet/dry qualifier. That mass
-reproduces the archive. The Changting assessment's detailed waste
-section also lists laboratory and gas-scrubber wastewater entering
+reproduces the archive. The table lists 30.84 m³ of well-water input and
+29.47 m³ of wastewater as a release. The 1.37 m³ difference does not constrain
+cake moisture. Even if the full 1.17 kg were water, it would account
+for less than 0.1% of that difference. The detailed waste section of
+the Changting assessment lists laboratory and gas-scrubber wastewater entering
 general treatment. It is not evidence that either site's filter cake
 comes only from treating utility water. The 80% moisture values for
 other Changting residues cannot be carried over. A supplier-only
