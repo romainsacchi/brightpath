@@ -16380,6 +16380,20 @@ global-average plant in the Kuipers model.
 `Chuquicamata acid plant assessment, weak-acid effluent <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=d2%2F1e%2Fc4bbb3efff4c802554a6168d1ee69494fc75>`_,
 `Potrerillos sulfur and arsenic balance, cleaning wastes <https://snifa.sma.gob.cl/General/Descargar/1125397029#page=20>`_.
 
+Chile's 2020 stack study estimates about 600 kg of arsenic to
+air from the two Chuquicamata acid plants, 100 kg from the two
+listed Altonorte acid plants and 20 kg from the Ministro Hales
+acid plant. The study keeps the separate slag-cleaning stacks
+out of these acid-plant totals. At Chagres, for example, the
+acid stack accounts for 60 kg while slag cleaning accounts
+for 360 kg. The annual estimates combine stack measurements
+with operating times. They have no matched acid output by
+stack in that table. This identifies a release a treatment
+helper should check while excluding releases from slag
+cleaning. The values do not give arsenic per kilogram of
+acid or resolve either archived inlet's sulfur balance.
+`Chilean environment ministry, arsenic standard background study, Table 3-8 <https://pras.mma.gob.cl/wp-content/uploads/2023/01/220617-Antecedentes-NPCA-Arsenico-InformeFinal-NC.pdf#page=177>`__.
+
 The separate refinery air release in CLIC 3864 also needs a source
 check before building that treatment. If its 0.228 kg is pure acid,
 it contains about 74.5 g of sulfur per kilogram of refined copper.
