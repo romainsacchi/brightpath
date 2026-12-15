@@ -28901,6 +28901,22 @@ supply and utility and wastewater inputs on the same product basis.
 `UNIDO small-scale industrial glue design <https://downloads.unido.org/ot/48/13/4813146/15001-20000_16057.pdf#page=103>`_,
 `UNIDO Damascus field survey, section 7.2.2 and Table 26 <https://downloads.unido.org/ot/48/07/4807492/20001-_21514.pdf#page=149>`_.
 
+The Konya pre-feasibility study gives a consistent production and
+sales basis for a proposed bovine-bone gelatin plant. Per kilogram
+of powder, the design starts with 17 kg of fresh bones and reports
+2.5 kWh of electricity, 35 kg of steam and a well-water estimate
+of 600–700 litres with treatment. The steam calculation gives
+about 73 MJ of useful heat per kilogram of powder before allocating
+any shared burdens. Forecast sales assign about 72% of revenue to
+the gelatin and the remainder to bone oil, bone meal and dicalcium
+phosphate. The design gives about 6% powder yield from fresh bones,
+well below the 15–18% technical-glue benchmark. It also gives no
+treated wastewater inventory. These quantities provide an independent
+check for an edible-grade scenario. Applying their utilities or
+allocation directly to the six technical-glue exchanges would need
+evidence that the product and extraction stages are comparable.
+`Konya gelatin pre-feasibility study, installed capacity and Tables 38–39 <https://www.konyadayatirim.gov.tr/assets/upload/dosyalarENG/konya-province-gelatin-production-pre-feasibility-report-with-appendix.pdf#page=63>`__.
+
 Four inputs in each of the six Rönnskär inventories share a generic
 inorganic-chemical link in RAWCLIC. Their source rows distinguish lead
 oxide flux, Ekoflock 91 polyaluminium chloride, metallic iron powder,
