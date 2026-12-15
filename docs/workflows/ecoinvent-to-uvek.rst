@@ -48339,6 +48339,26 @@ treatment stage represented by the 24.6 litres.
 `Ministry of Ecology and Environment survey, chloride-route example, Table 5-11 and Figure 5-6 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=22>`__,
 `RAWCLIC titanium workbook, chloride-route rows 36 and 49–52 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`__.
 
+The 12 g/L design case can also be checked against the workbook's
+chlorine balance. If all 0.229 kg of recorded make-up chlorine and
+all chloride in 0.0075 kg of sodium chloride reached this one stream,
+the 24.6 litres would contain at most 9.5 g/L from those inputs.
+At 12 g/L they could supply only 19.5 litres, before allowing for
+chlorine leaving in other streams. This check assumes no additional
+chloride enters with the feed or water. It cannot estimate the actual
+share needing treatment.
+
+The US EPA's chloride-process example distinguishes settling alone
+from chemical neutralisation and solids disposal, and reports that
+soluble salts remain in the effluent after chemical treatment.
+The UVEK catalogue has unpolluted sewage and several industry-specific
+wastewater treatments but no labelled chloride-route pigment treatment.
+Any helper would need the actual acid load and outlet for dissolved
+salts, as well as the volume already represented by the separately
+reported water release. The archive's sign and 24.6-litre volume
+remain the reference for review.
+`US EPA inorganic chemicals effluent study, section 3.5.2.3 and Table 78 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91022TYE.TXT>`__.
+
 The exact European and Québec corrugated-box producers now use the
 native European mixed-fibre single-wall packaging inventory. It includes
 the corrugated board and box forming. The previous testliner target
