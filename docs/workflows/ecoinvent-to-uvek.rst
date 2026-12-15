@@ -13841,6 +13841,22 @@ The stated 54 million cubic metres includes water, so the figure
 cannot give liner use per dry tonne without a solids storage basis.
 The containment design also cannot establish a zero long-term release.
 
+The operator's 2022–2024 reports give a site-wide check on the tailings
+mass. Dividing the reported non-hazardous waste masses by their
+intensities gives about 8.9, 12.5 and 20.3 million tonnes of ore
+processed. Reported tailings per tonne of ore were about 1.04, 1.14
+and 1.14 tonnes in those years. The original design combines leach
+solids with magnesium hydroxide and other precipitates in one lined
+facility. These figures support modelling a single combined residue
+and give a range for checking total mass. The operating reports give
+no moisture basis or split by storage facility. The 2007 design
+specifies 46% solids by mass in the slurry as pumped. That fraction
+does not describe the settled tailings or establish the basis of the
+later reported masses. Do not use it to normalise the liner or to add
+the circulated water as fresh makeup.
+`Tenke Fungurume 2024 ESG report, Waste Management and Emissions and Waste <https://cms.tfmofficial.com/uploads/TFM_ESG_Report_2024_EN_17d46e2516.pdf#page=55>`_,
+`Tenke feasibility study, sections 23.2.3 and 23.4 <https://www.sec.gov/Archives/edgar/data/1377085/000120445908000516/lundinexh991.htm>`_.
+
 In a UVEK-only sensitivity, the two generic off-site models give
 about 9–49 EF 3.1 land-use points per kilogram of carbonate when the
 study's assumed tailings quantity is assigned to either model. The
