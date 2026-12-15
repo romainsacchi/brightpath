@@ -34826,6 +34826,20 @@ separate.
 `Urakaev, coking by-product separation study <https://doi.org/10.1021/ie800880h>`__,
 `CN112409230A, thermal conversion and recycle example <https://patents.google.com/patent/CN112409230A/en>`__.
 
+A separate equipment design describes the ammonium thiocyanate
+route using an ethylene glycol loop. It heats the reaction with
+steam, cools and separates the crystals, and returns the filtrate
+to the reaction. Washing and a second centrifugation produce at
+least 98% thiourea. The design specifies wash water at 5% of solids
+and rectifies the wash liquor when salts accumulate, returning
+the recovered glycol. The quoted glycol charge is circulating
+inventory. Its ratio to the salt does not establish fresh glycol
+purchases. The design also omits net steam use, purge composition
+and losses beyond separation. The UVEK ammonium thiocyanate
+supplier can represent the feed only once those finishing and
+treatment quantities are supported.
+`CN216584822U, Figure 2 and equipment description <https://patents.google.com/patent/CN216584822U/en>`__.
+
 The Shandong Yifeng thiourea assessment gives two distinct wastewater
 routes. At the rated 20,000 tonnes of thiourea per year, the evaporator
 stream contributes 3.33 litres per kilogram of product to industrial
