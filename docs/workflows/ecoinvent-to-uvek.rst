@@ -28556,12 +28556,25 @@ corresponds to 0.80 mg per kilogram of manganese at the same dose.
 This is the amount before treatment. The line also sends 7.95 tonnes
 of oxidized slag per year to a licensed contractor. The final waste
 route and selenium releases remain open for the helper.
+
+Xinhuang's earlier design separately reports 1,423 tonnes of oxide
+per year before further processing into refined selenium. Its 2024
+assessment confirms that the oxide is collected before dissolution
+and reduction. The oxide-stage selenium balance assigns 83.94 tonnes
+of selenium per year to furnace residue, while the solid waste
+inventory lists just 5 tonnes of total residue from that furnace.
+The same balance sends 0.19 tonnes of selenium per year to the
+shared scrubber. Until the residue figures are reconciled, they
+cannot be used to size the oxide helper's waste exchange. The
+scrubber inlet also cannot be used as the release to air.
 `US2616791A, example 1 <https://patents.google.com/patent/US2616791A/en>`_,
 `Abdelbaky, Appendix A.3, Tables 1.1 and 1.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=247>`_,
 `China's cleaner production indicators for electrolytic manganese, row 19 <https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202302/P020230217326570309290.pdf#page=9>`_,
 `Yongren assessment, selenium dioxide mass and element balances <https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=91>`_,
 `Tianyuan chemical plant monitoring plan, oxide line, pp. 4–7 <https://www.nxtymy.com/uploads/soft/250115/2-2501150S356.pdf#page=4>`_,
 `Humon plant assessment, section 2.2.1.7.2 <https://www.yantai.gov.cn/attach/0/6ee0233952ee414cac01fe89de3d9b2c.pdf#page=62>`_,
+`Xinhuang design, Table 4.5-1 <https://www.huaihua.gov.cn/sthjj/c115426/201912/bdd0b4e2aef648c19d23b2580f4a66f9/files/0ad623e23204445dbd17f027a0cc7eb6.pdf#page=62>`_,
+`Xinhuang 2024 assessment, Table 3.2-21 and solid waste inventory <https://www.huaihua.gov.cn/sthjj/c115426/202401/60b2614b06484c48b88e9dc2f2738a2e/files/5231c12b0df8492e9a1fbf48554ba62e.pdf#page=113>`_,
 `RAWCLIC manganese workbook, PR1_Mn_CN rows 18 and 24 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
 There is a separate problem with the native UVEK 2025 sodium dichromate
