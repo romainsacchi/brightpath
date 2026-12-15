@@ -19683,6 +19683,22 @@ liquor. The prospectus does not tie its purchases to the patent batches.
 `Jinhai finishing example 3 <https://patents.google.com/patent/CN106588719A/zh>`_,
 `Jinhai acidic-liquor treatment <https://patentimages.storage.googleapis.com/d7/cc/29/28847e462597a1/CN106745602A.pdf>`_.
 
+A continuous-flow patent tests direct reuse of the monochlorobenzene
+and aluminium chloride filtrate in the same two-stage chemistry.
+On the reported thionyl chloride basis, the first trial charges about
+4.17 kg of monochlorobenzene per kilogram of product. With half the
+fresh charge and the reported yields in three reuse trials, the
+calculated fresh addition falls to roughly 2.12–2.18 kg/kg. The
+reported product purity falls from 99.70% to 93.21% by the third
+reuse. The corresponding thionyl chloride charge is about
+0.44–0.46 kg/kg, assuming its sulfur sets theoretical yield. This
+offers a scale for testing the existing thionyl chloride helper
+as one input. The trials leave the commercial solvent purge,
+final polymer-grade purification, utilities and residues open.
+Using the fresh addition as a finished monomer recipe would miss
+those steps.
+`Continuous-flow sulfone monomer patent, Examples 6–7 <https://patents.google.com/patent/CN121318794A/en#examples>`_.
+
 Jinhai's 2021 clean-production notice publishes annual reagent use,
 3.20 GWh of electricity, 1.94 million m³ of boiler gas and 20,202 m³
 of wastewater for the site. It gives no saleable output for those
