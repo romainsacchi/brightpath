@@ -46109,6 +46109,38 @@ balance and a justified treatment model for the distillation liquids.
 `Siping environmental assessment, Tables 3-5, 3-6, 3-12 and 3-15 <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=144>`_,
 `Siping environmental assessment, Table 3-30, solid waste and section 7.2.4.2 <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=179>`_.
 
+The assessment identifies Tengyue as the existing plant's waste
+contractor. Its August 2025 permit covers incineration of HW11
+distillation residues, the class recorded for the two D05 liquids.
+This makes hazardous incineration a plausible treatment scenario.
+The available documents do not track a D05 shipment or specify
+the liquid composition and incinerator performance on that feed.
+`Siping environmental assessment, existing hazardous waste contractor <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=109>`_,
+`Jilin environmental authority, Tengyue permit 2204210120 <https://sthjt.jl.gov.cn/ztzl/sgszl/xzxkxx/202601/t20260129_3550714.html>`_.
+
+A partial UVEK comparison uses corrected N-methyl-2-pyrrolidone
+supply, methanol and reforming CO₂ for hydrogen, Chinese grid
+electricity, Swiss wood-chip heat, water supply and Swiss hazardous
+incineration. It assigns the shared utilities equally by finished
+product mass. It gives about 8.4 kg CO₂-equivalent per kg of finished
+amine, compared with 4.3 for 1 kg of the corrected solvent. At the
+same waste mass, switching to native solvent-mixture incineration
+changes the partial climate score by about 1% and freshwater
+ecotoxicity by 13%. The partial model excludes wastewater treatment,
+catalyst supply and recovery, and direct amine-line air emissions.
+
+The Swiss heat proxy accounts for 84% of the partial particulate
+score and 46% of land use. The Siping design gives 7,980 tonnes
+of biomass fuel and 1,133 tonnes of boiler residue per year for
+the whole boiler. Allocating the reported boiler residue by
+design heat gives about 0.33 kg per kg of amine, compared with
+about 0.035 kg of dry ash in the Swiss heat proxy. The site
+report does not specify the residue's moisture or fuel composition
+in these figures, and redacts the boiler emissions table. A
+suitable heat model needs the fuel and emissions basis before
+this helper can meet the review threshold.
+`Siping environmental assessment, boiler fuel, emissions table and waste balance <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=132>`_.
+
 The same ionic liquid inventory buys 0.92 kg of bromopropane. A
 published synthesis of this type uses 99% 1-bromopropane. The Ningxia
 Haitai plant assessment specifies the same isomer at 99.5% purity
