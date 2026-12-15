@@ -6382,6 +6382,29 @@ landfill.
 `Fuyuan operator, 2024 residue stock and transfers <https://pdf.dfcfw.com/pdf/H2_AN202503281648791564_1.pdf#page=63>`_,
 `Hunan regulator, Yiyang Hongyuan assessment, solid waste conditions <https://sthjt.hunan.gov.cn/xxgk/xzgs/jsxm/hpgs/spyjgk_2/201907/t20190725_5406199.html>`_.
 
+The Guangxi Guosheng separation plant gives a closer check on waste
+classification. The same engineering institute prepared its assessment
+and the Sanming design within about a year. Guangxi's commissioning
+inspection tested sludge from wastewater neutralization separately
+from the retained residues of acid dissolution and extraction
+pretreatment. The tested sludge had radionuclide activities comparable
+to regional soil. The regulator allowed sale for recovery or disposal
+in a landfill for ordinary solid waste. The inspection did not identify
+an actual receiver or a dry-mass fraction.
+
+The Changting operator's 2021 disclosure also separates the wastes
+by site. The industrial area that hosted its rare-earth separation
+line recorded 4,090 tonnes of neutralization residue sent to an
+external handler. The 89 tonnes reported for the rare-earth
+industrial park came from a separate site with metal and surface
+treatment operations. The industrial-area total includes other
+operations, so it cannot give a sludge rate per tonne of separated
+oxides. These examples establish possible routes for tested industrial
+filter cake. Sanming's mass basis and intended destination remain open.
+`China Ministry of Ecology and Environment, Guosheng design, project 21 <https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/nscxmgs/201605/t20160522_339530.shtml>`_,
+`Guangxi regulator, Guosheng commissioning inspection, printed p. 7 <https://sthjt.gxzf.gov.cn/zdxxgk/2949139433374353.pdf#page=7>`_,
+`Xiamen Tungsten, 2021 environmental disclosures, printed pp. 78–79 <https://static.cninfo.com.cn/finalpage/2022-03-31/1212754030.PDF#page=78>`_.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
