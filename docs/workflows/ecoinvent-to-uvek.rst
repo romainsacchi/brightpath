@@ -8313,6 +8313,38 @@ for the receiving service and pretreatment.
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
 
+The quaternization recipe (1374) buys 8.233 kg of
+N,N-dimethylformamide (DMF) and sends 8.2 L to treatment per kg of
+chloride-form polymer. It gives no DMF output, recovery credit or
+separate process-water input. The purchase equals 8.72 L of neat
+DMF at 25 °C. The two quantities are close, but they do not
+establish the wastewater concentration. If 0.1% of the solvent
+purchase reaches that treatment stream, it contributes about
+1.54 g/L of theoretical oxygen demand and 0.192 g/L of organic
+nitrogen. At 1%, the respective values are 15.4 and 1.92 g/L.
+The oxygen demand assumes oxidation to carbon dioxide, water
+and ammonia and excludes nitrification. The native Swiss class 3
+municipal plant assumes 0.156 g/L of incoming chemical oxygen
+demand. The 0.1% scenario adds nearly ten times that load from
+DMF alone. The calculation does not assign a discharge to air
+or water.
+
+A published Ningbo polysulfone membrane design recovers about
+96% of its overall DMF charge, with 2.0% remaining in distillation
+wastewater and 1.0% in a separate distillation residue. The
+post-recovery water still goes to onsite industrial treatment.
+The design estimates 20 g/L of total chemical oxygen demand
+at that step, including other solvents. Separately, it
+reports measured oxygen demand of 0.16–0.31 g/L in the
+DMF-bearing equalisation tank at an older membrane plant.
+These are different streams at different sites. They illustrate
+the significance of segregation and recovery for treatment.
+The CLIC exchange stays open until the model specifies the
+fate of the solvent and which liquid stream the 8.2 L represents.
+`CLIC QAPS quaternization, version 1.0.0 <https://clic.psi.ch/datasets/quaternization-of-cmps-for-rfb/versions/1.0.0/>`_,
+`WHO, DMF formula and density, Table 1 <https://www.inchem.org/documents/cicads/cicads/cicad31.htm>`_,
+`Ningbo environmental assessment, Tables 3.3-1, 3.3-22 and 3.3-24 <https://www.yy.gov.cn/module/download/downfile.jsp?classid=0&filename=bb5aaaeda4744b4e8d31b752476c3617.pdf#page=99>`_.
+
 The quaternization inventory (1374) buys trimethylamine. Of the 0.5301 kg
 bought, 0.3534 kg is reported as a direct air release. The remainder
 matches the amount needed for the polymer's reported substitution.

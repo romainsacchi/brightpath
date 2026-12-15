@@ -13877,11 +13877,13 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.0082,
-      "basis": "The quaternisation records DMF, ethanol and trimethylamine purchases and separate direct emissions. It supplies no assay for the remaining 8.2 L of wastewater and no solvent-recovery or pretreatment information for that stream. Preserve the volume and direct emissions. Do not assume all solvents reach sewage or that the stream is already compatible with ordinary municipal treatment.",
+      "basis": "The quaternization recipe buys 8.2329 kg of DMF per kilogram of polymer, with no DMF output or recovery credit and no separate process-water input. The recorded 8.2 L of wastewater is close to the 8.72 L of neat solvent purchased at 25 °C. That does not establish the composition of the discarded liquid. If just 0.1% of the purchased DMF enters the stream, it adds about 1.54 g/L of theoretical oxygen demand and 0.192 g/L of organic nitrogen. An industrial membrane design recovers most DMF and treats the remaining distillation water onsite, separately from the distillation residue. This evidence does not assign that route to the CLIC process. Preserve the wastewater volume and direct air releases while confirming the solvent fate and pretreatment boundary.",
       "evidence": [
         "https://clic.psi.ch/datasets/quaternization-of-cmps-for-rfb/versions/1.0.0/ (foreground reference and exchanges)",
         "https://doi.org/10.1039/D4EB00027G (source study)",
-        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)"
+        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)",
+        "https://www.inchem.org/documents/cicads/cicads/cicad31.htm (WHO, DMF formula and density, Table 1)",
+        "https://www.yy.gov.cn/module/download/downfile.jsp?classid=0&filename=bb5aaaeda4744b4e8d31b752476c3617.pdf#page=99 (Ningbo membrane assessment, section 3.3, Tables 3.3-1, 3.3-22 and 3.3-24)"
       ],
       "links": [
         {
