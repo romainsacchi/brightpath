@@ -2863,6 +2863,31 @@ They give no basis for adding either scrap amount to the archive.
 `Foundry-pattern experiment, Tables 1–3 <https://doi.org/10.1007/s40962-023-00989-9>`__ and
 `Barcelos et al., measured polyurethane machining residues, Table 5 <https://doi.org/10.5902/2179460X31540>`__.
 
+An analysis of a commercial RenShape 5460 board found calcium
+carbonate and silica in machining debris using microscopy and
+infrared spectroscopy. The board's safety data sheet gives no
+quantitative filler composition. The analysis confirms that the
+commercial board contains mineral filler. It leaves the filler mass
+open and cannot establish that either patent formulation represents
+the unspecified Ureol grade.
+
+The Quanzhou board plant's proposed approval covers 900 tonnes of
+resin tooling board per year. It includes mixing, forming, oven
+heating and board finishing. It specifies separate dust and organic
+vapour controls and sends offcuts for resale. This adds evidence for
+which stages belong in the board supplier's inventory. The notice
+gives no grade-specific formulation, electricity or offcut rate. The
+Zhejiang aerospace tooling assessment also makes the boundary
+explicit. It forms some blocks on site, buys the rest, then bonds and
+machines them into tools. Its total electricity covers several
+product lines and both block and tool production. The two aircraft
+links therefore still need a board inventory with measured or
+independently bounded curing energy and saleable output.
+`Yerrabolu, RenShape 5460 sample analysis, sections 5.2.2.3–5.2.2.4 <https://www.researchgate.net/publication/283318387_Safer_Reaming_Tools_for_Hard_Biological_Tissues>`_,
+`Huntsman, RenShape 5460 safety data sheet, section 3 <https://files.ekmcdn.com/mouldlife/resources/other/bm-5460-msds.pdf#page=2>`_,
+`Quanzhou, tooling board plant proposed environmental approval, clauses 5–6 <https://www.qzkfq.gov.cn/zwgk/xwzx/tzgg/201909/t20190920_1922101.htm>`_,
+`Zhejiang, aerospace tools assessment, Table 2-7 and Figure 2-9 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=055b359c969b4662865149ec41089a9b.pdf#page=24>`_.
+
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
 ``1. processes`` sheet includes ten electric propeller assemblies. Their
