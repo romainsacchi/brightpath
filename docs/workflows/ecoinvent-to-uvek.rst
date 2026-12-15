@@ -22963,6 +22963,22 @@ fill the missing quantities in the cathode supplier.
 `Lu'an environmental authority, approval 32/2023 <https://sthjj.luan.gov.cn/public/6608281/10505956.html>`_,
 `Anhui Huafu phase-one acceptance, sections 2–4 <https://www.qianlima.com/bid-636015728.html>`_.
 
+Jiaozuo Zhongwei discloses a commercial K30 line with purified process
+water, aqueous polymerisation, and a separate spray dryer that heats
+air through a thermal-oil system. Its flow sheet also includes powder
+separation, screening and packaging. This supports including a
+separate drying duty in a factory-gate supplier model. It gives no
+heat demand per kilogram. A separate patent specifies 2 kg of purified
+water per kilogram of vinylpyrrolidone charged. If that water all reaches
+the dryer and the finished powder contains 3.5% water, evaporation
+alone requires about 4.4–4.5 MJ per kilogram of dry polymer before
+heating the feed and air or accounting for losses. This is conditional
+on the published formulation and distinguishes water that evaporates
+from the discharged wastewater. It does not establish the plant's
+metered heat or the water split after filtration.
+`Jiaozuo Zhongwei operating disclosure, printed pp. 1-1-67–68 <https://pdf.dfcfw.com/pdf/H2_AN201702280369629610_1.pdf#page=69>`_ and
+`Aqueous K30 polymerisation patent, CN104193869A, examples 1–3 <https://patents.google.com/patent/CN104193869A/zh>`_.
+
 Three CLIC records (1207, 1250 and 1279) expose the same management-system
 market. The long-term lithium-sulfur and lithium-air packs explicitly
 name the ecoinvent market and carry no CLIC supplier key. With the
