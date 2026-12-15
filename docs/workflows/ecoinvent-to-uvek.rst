@@ -30906,6 +30906,21 @@ the buyer, grade or use of the coproduct in the 2007 source.
 `Fangxing, calcium fluoride recovery from waste electrolysis salts <https://patents.google.com/patent/CN113652560B/zh>`_,
 `USGS, fluorspar grades and end uses <https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-fluorspar.pdf#page=2>`_.
 
+A Sichuan plant patent describing the older roast, hydrochloric acid
+leach and alkali conversion route reports around 80% calcium fluoride
+when the fluoride-bearing alkaline wastewater reacted with calcium
+chloride-bearing extraction wastewater. The authors report that the
+recovered solid required upgrading before sale. The Mianning industrial
+park assessment describes a separate pellet plant that buys fluorspar
+concentrate and adds bentonite. It lists Fangxing's rare-earth separation
+plant separately and provides no evidence that its recovered fluoride
+feeds the pellet plant. The 80% figure describes the older route and
+cannot establish an assay for the historical CLIC exchange. UVEK 2025
+offers 97% fluorspar at plant. The credit needs evidence of a saleable
+grade and a product it displaced.
+`Sichuan rare-earth separation patent, CN114314635B, background and drawback 4 <https://patents.google.com/patent/CN114314635B/zh>`_,
+`Mianning industrial park assessment, page 194 <https://sthjt.sc.gov.cn/sthjt/c103939/2024/7/1/e5988b8ec7c8400da2ed43b0bb131789/files/%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%89-20250114114918912.pdf#page=199>`_.
+
 A practical lower-grade comparison is metallurgical flux. A separate
 trial on photovoltaic sludge produced 89% calcium fluoride after
 refining, with 3.8% silica, 0.057% sulfur and 0.025% phosphorus. It
