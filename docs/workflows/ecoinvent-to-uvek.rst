@@ -53909,6 +53909,20 @@ disposal as a major contributor in the original study.
 `Dajishan tungsten mine assessment, sections 3.3.1 and 3.3.4 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_ and
 `FAO wastewater characteristics, Table 1 <https://www.fao.org/4/T0551E/t0551e03.htm>`_.
 
+The Dongyang design sends about 1.44 tonnes per year of sludge
+from domestic sewage treatment and water purification to municipal
+waste handlers after filter pressing. Dividing by the two design
+outputs gives about 0.28–0.34 g of reported sludge per kilogram
+of tungsten concentrate, versus 46.92 kg in CLIC. The report does
+not give a matched moisture basis for those two masses. At Hongtao,
+the permit review lists process wastewater sludge separately from
+domestic sludge. The former goes to the tailings stockpile for
+reuse and the latter to municipal handlers. These examples help
+distinguish the two services. They supply neither a replacement
+quantity nor a receiving route for the archived sludge.
+`Dongyang tungsten assessment, Table 2.6-1 and section 6.4.6 <https://sthjt.shaanxi.gov.cn/sy/gs/202203/P020241011591567437482.pdf#page=169>`__,
+`Hongtao tungsten draft environmental approval, solid waste routes <https://www.ganzhou.gov.cn/zfxxgk/c143969/202607/1bff62c5c5aa4c98ad5ab61620bd1899.shtml>`__.
+
 The same tungsten mining inventory buys 0.0009415 m³ of wood per
 kilogram of concentrate. The source describes the input as wood.
 RAWCLIC uses uncoated virgin-wood particleboard. A published study of

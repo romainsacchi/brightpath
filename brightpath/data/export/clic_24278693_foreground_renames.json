@@ -8940,7 +8940,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Chinese tungsten comparison reports 88 kg of sludge sent to landfill per kg of carbide and separate sewage treatment of 0.096 cubic metres. The workbook maps the sludge to a 75% water municipal sludge landfill, but the cited inventory does not give that moisture content or establish a municipal sludge feed. Taking both assumptions literally would give about 230 g of dry sludge per litre of the separately reported sewage. Confirm sludge source, moisture and landfill treatment before assigning a UVEK service. Keep the reported mass.",
+      "basis": "The Chinese tungsten comparison reports 88 kg of sludge sent to landfill per kg of carbide and separate sewage treatment of 0.096 cubic metres. The workbook maps the sludge to a 75% water municipal sludge landfill, but the cited inventory does not give that moisture content or establish a municipal sludge feed. Taking both assumptions literally would give about 230 g of dry sludge per litre of the separately reported sewage. The Dongyang design reports about 0.28–0.34 g of sludge from water purification and domestic sewage treatment per kilogram of concentrate at design output. The Hongtao proposal routes process sludge and domestic sludge separately. These examples do not establish the same moisture basis or the receiving route for this exchange. Confirm sludge source, moisture and landfill treatment before assigning a UVEK service. Keep the reported mass.",
       "links": [
         {
           "consumer_id": 4982,
@@ -8968,7 +8968,9 @@
         "https://zenodo.org/records/24278693 (CLIC 4982, publication 7183, exchange index 15)",
         "https://www.sciencedirect.com/science/article/pii/S0959652617304109 (original Chinese inventory)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28 (Table S18, sludge and sewage quantities)",
-        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 24)"
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 24)",
+        "https://sthjt.shaanxi.gov.cn/sy/gs/202203/P020241011591567437482.pdf#page=169 (Dongyang Table 2.6-1 and section 6.4.6, output and sludge quantity)",
+        "https://www.ganzhou.gov.cn/zfxxgk/c143969/202607/1bff62c5c5aa4c98ad5ab61620bd1899.shtml (Hongtao separates process and domestic sludge)"
       ]
     },
     {
