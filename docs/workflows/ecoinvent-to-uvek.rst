@@ -23381,6 +23381,17 @@ this evidence.
 `Tronox Namakwa atmospheric impact report, sections 2.2.2.3–2.2.2.4 <https://minedocs.com/20/Tronox-AtmosphericImpactReport-May2019.pdf#page=25>`_,
 `Gediga et al., surveyed sites and system boundary <https://link.springer.com/article/10.1007/s11367-019-01619-5>`_.
 
+The Chandala approval quantifies how a mechanical change affects the
+separation mill's water balance. It projects raising clay-fines solids
+from 25% to 75% with mechanical filtration and reducing water sent
+away with the fines from about 26,000 to 8,000 m³ per year. The same
+approval describes a separate caustic circuit that recovers water by
+evaporation and can use its bleed to neutralise waste from acid leaching.
+The figures support modelling the water retained in mineral fines
+separately from liquid effluent. The projected reduction applies to one
+facility and gives no split for the survey's outgoing wastewater volume.
+`Western Australia, Chandala works approval, Water and Waste sections <https://www.der.wa.gov.au/images/documents/our-work/licences-and-works-approvals/Decisions_/W6301-2019-1_D.pdf#page=5>`_.
+
 The Australian radiation protection agency describes drying dams for fines
 removed from secondary separation water. It describes treatment and
 discharge of liquid effluent separately, under downstream chemical
