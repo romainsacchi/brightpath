@@ -22211,6 +22211,27 @@ to transfer those quantities to its plant.
 `Rio Tinto Sorel-Tracy commissioning disclosure <https://www.sec.gov/Archives/edgar/data/863064/000162828022015867/ex04d06nascandiummr.htm>`__,
 `Titanium residue recovery, WO2014110216A1, paragraphs 0055–0062 <https://patents.google.com/patent/WO2014110216A1/en>`__.
 
+The Shandong Dongjia assessment describes a separate 3.5-tonne-per-year
+oxide line that stopped after trial operation. Of the roughly 170,000
+tonnes of spent acid generated annually, around 160,000 tonnes went
+to water-treatment chemical production. That left about 10,000 tonnes
+before other demands. At full design output this remainder would
+require at least 350 mg of scandium oxide equivalent per kilogram of
+acid, even at complete recovery. The report gives no assay or operating
+output to support that scenario. It does show that the acid has an
+existing use and that the plant returns recovered titanium dioxide to
+pigment production. A helper would need to account for these material
+flows without treating the full acid stream as freely available.
+
+A separate polishing trial reports 93.49% recovery for oxide already
+at 99–99.95% purity. This implies about 1.07–1.08 kg of that feed per
+kilogram of final oxide at the reported 99.999% purity. It describes
+only the polishing step and cannot establish the yield of extracting
+scandium from the spent acid. The two camera purchases stay open
+pending a consistent recovery, refining and treatment inventory.
+`Shandong Dongjia assessment, section 2.5.1 and Figure 2.5-1 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=a1e72b258fde44b78e12ade3995fe1b0.pdf#page=102>`__ and
+`Wei et al., crude scandium oxide purification, 2012 <https://mete.cbpt.cnki.net/portal/journal/portal/client/paper/a604b1419e63c0c8fadcd44593a328e8>`__.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
