@@ -638854,72 +638854,139 @@
     },
     "bp-e3fed10e5cfb35ce": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":1,"production":1,"technosphere":8},"identity":["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256":"27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256":"6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":1,"production":1,"technosphere":21},"identity":["Sewer grid, class 3","Sewer grid, class 3","CH","kilometer"],"inventory_sha256":"8faa626cadc2bfcb6707be0871ea0a126322b4ec536c5d856305a42403447ea3","metadata_sha256":"76c961a66fcbd83acc793c02b14124da9d773c02988c059968d178f315f8ed17","reference_outputs":[[1.0,true]],"role":"target"}
+      ],
       "disposition": "keep",
-      "family": "Swiss class 3 treatment of unpolluted photovoltaic production wastewater",
-      "fingerprint": "e7de62cfe02875a53c64a2bb9eb75f27986be7407371ed7d365f16a1a8c8cfa3",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)",
-        "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)",
-        "https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)",
-        "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
-      ],
-      "foregrounds": [
-        {"code": "cbe8f54337fffba21af57c96a4d6c5b5","identity": ["emulsion polymerisation, polyvinylchlorid","emulsion polymerisation, polyvinylchlorid","RER","kilogram"]
+      "family": "Swiss unpolluted wastewater treatment at the plant inlet",
+      "fingerprint": "56db4da824bf7c6b6742de09fd38a3b02fdd0db48c9bda2e76876f12277eaaa7",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://www.iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf",
+            "https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf",
+            "Jungbluth et al. (2012), tables 15.15 and 15.20",
+            "Exact UVEK 2025 supplier and CLIC archive 24278693",
+            "IEA PVPS 2020, Table 27, and exact UVEK 2025 German CIS laminate inventory",
+            "https://clic.psi.ch/datasets/photovoltaic-laminate-cis-at-plant/",
+            "https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)",
+            "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)",
+            "https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)",
+            "https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
+          ],
+          "foregrounds": [
+            {"code":"cbe8f54337fffba21af57c96a4d6c5b5","identity":["emulsion polymerisation, polyvinylchlorid","emulsion polymerisation, polyvinylchlorid","RER","kilogram"]},
+            {"code":"b460dac53f73864faf5347e3b0e8d6ee","identity":["inverter, 10 kW, average, at plant","inverter, 10 kW, average, at plant","RER","unit"]},
+            {"code":"664d34c763ec74af3a3a27c94add6dc9","identity":["inverter, 2.5 kW, average, at plant","inverter, 2.5 kW, average, at plant","RER","unit"]},
+            {"code":"acd14de86b169d02388c615729e732da","identity":["inverter, 20 kW, average, at plant","inverter, 20 kW, average, at plant","RER","unit"]},
+            {"code":"220d969bbcd81733be3476af5bc18b06","identity":["inverter, 5 kW, average, at plant","inverter, 5 kW, average, at plant","RER","unit"]},
+            {"code":"a199f2498470ae60a47ccc37b83fa7a4","identity":["photovoltaic laminate, CIS, at plant","photovoltaic laminate, CIS, at plant","DE","square meter"]},
+            {"code":"c35d55d0fe873060b8214fee5fb35f24","identity":["photovoltaic laminate, CdTe, first solar series 4, at plant","photovoltaic laminate, CdTe, First Solar Series 4, at plant","US","square meter"]},
+            {"code":"e72229a1c555e36e024b885f348c8865","identity":["photovoltaic laminate, CdTe, first solar series 6, at plant","photovoltaic laminate, CdTe, First Solar Series 6, at plant","US","square meter"]},
+            {"code":"c3ffbd8efbc5cfbdb61d90ba7520a581","identity":["polyvinylbutyral, powder, at plant","polyvinylbutyral, powder, at plant","RER","kilogram"]},
+            {"code":"31970db430f7f70d00d903f187f7573c","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
+            {"code":"cbb0e86d8c2b2f86caa9418afb7ec17e","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},
+            {"code":"8f1919112f67175f6ecdde4c45eb5691","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
+            {"code":"6e224b531a474eb08cd9b3d221068fca","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},
+            {"code":"clic-d26e22e46f8347b0a581743a78fecfde","identity":["emulsion polymerisation, polyvinylchlorid","emulsion polymerisation, polyvinylchlorid","RER","kilogram"]},
+            {"code":"clic-11f15be2a59a4870a4181fdc91a5ad8c","identity":["inverter, 10 kW, average, at plant","inverter, 10 kW, average, at plant","RER","unit"]},
+            {"code":"clic-2968b4af87be4f718c4ffc1db4cb5d40","identity":["inverter, 2.5 kW, average, at plant","inverter, 2.5 kW, average, at plant","RER","unit"]},
+            {"code":"clic-a069de6861c4492eb1877fddbf2e3bdd","identity":["inverter, 20 kW, average, at plant","inverter, 20 kW, average, at plant","RER","unit"]},
+            {"code":"clic-791061ecc4924543963fc85f4b8b6fd9","identity":["inverter, 5 kW, average, at plant","inverter, 5 kW, average, at plant","RER","unit"]},
+            {"code":"clic-9049d62c4e5a4bf0930968254068d8d8","identity":["photovoltaic laminate, CIS, at plant","photovoltaic laminate, CIS, at plant","DE","square meter"]},
+            {"code":"clic-dfa6253deeb64e6f989760b317c44943","identity":["photovoltaic laminate, CdTe, first solar series 4, at plant","photovoltaic laminate, CdTe, First Solar Series 4, at plant","US","square meter"]},
+            {"code":"clic-7e713cfcc4314633bda00860a02c0cf4","identity":["photovoltaic laminate, CdTe, first solar series 6, at plant","photovoltaic laminate, CdTe, First Solar Series 6, at plant","US","square meter"]},
+            {"code":"clic-3997d0a6a67045a0bb669e5f84143b58","identity":["polyvinylbutyral, powder, at plant","polyvinylbutyral, powder, at plant","RER","kilogram"]},
+            {"code":"clic-802951f43275404d8b72de7ea28c6838","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
+            {"code":"clic-dab0148bfce84154b82b56035c6acc8f","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},
+            {"code":"clic-38003598d00f495b84fe6a8321687b75","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
+            {"code":"clic-622daca497dd4b4ba3693833751e14d5","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
+          ],
+          "reason": "The reviewed inverter, CdTe laminate, emulsion polymerisation and polyvinylbutyral inventories explicitly select unpolluted wastewater treatment in a Swiss class 3 plant. The native service includes a shared sewer network. The reviewed inventories model no separate sewer construction. Preserve the wastewater volume as positive treatment demand. The German CIS laminate likewise specifies the class 3 unpolluted sewage proxy. Both MOX fuel inventories name the Swiss class 3 unpolluted wastewater service. The native treatment includes its shared sewer network. Preserve the recorded wastewater volume as positive treatment demand. The two parallel fabrication inventories repeat the reviewed fuel fabrication model's old Swiss class 3 unpolluted wastewater service. The signed volume and original use note match. Convert each volume to positive treatment demand and use the native sewer and treatment model.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 1,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+              "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+              "CH",
+              "cubic meter"
+            ],
+            "inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7",
+            "metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         },
-        {"code": "b460dac53f73864faf5347e3b0e8d6ee","identity": ["inverter, 10 kW, average, at plant","inverter, 10 kW, average, at plant","RER","unit"]
-        },
-        {"code": "664d34c763ec74af3a3a27c94add6dc9","identity": ["inverter, 2.5 kW, average, at plant","inverter, 2.5 kW, average, at plant","RER","unit"]
-        },
-        {"code": "acd14de86b169d02388c615729e732da","identity": ["inverter, 20 kW, average, at plant","inverter, 20 kW, average, at plant","RER","unit"]
-        },
-        {"code": "220d969bbcd81733be3476af5bc18b06","identity": ["inverter, 5 kW, average, at plant","inverter, 5 kW, average, at plant","RER","unit"]
-        },
-        {"code": "a199f2498470ae60a47ccc37b83fa7a4","identity": ["photovoltaic laminate, CIS, at plant","photovoltaic laminate, CIS, at plant","DE","square meter"]
-        },
-        {"code": "c35d55d0fe873060b8214fee5fb35f24","identity": ["photovoltaic laminate, CdTe, first solar series 4, at plant","photovoltaic laminate, CdTe, First Solar Series 4, at plant","US","square meter"]
-        },
-        {"code": "e72229a1c555e36e024b885f348c8865","identity": ["photovoltaic laminate, CdTe, first solar series 6, at plant","photovoltaic laminate, CdTe, First Solar Series 6, at plant","US","square meter"]
-        },
-        {"code": "c3ffbd8efbc5cfbdb61d90ba7520a581","identity": ["polyvinylbutyral, powder, at plant","polyvinylbutyral, powder, at plant","RER","kilogram"]
-        },
-        {"code": "31970db430f7f70d00d903f187f7573c","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]
-        },
-        {"code": "cbb0e86d8c2b2f86caa9418afb7ec17e","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]
-        },
-        {"code": "8f1919112f67175f6ecdde4c45eb5691","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]
-        },
-        {"code": "6e224b531a474eb08cd9b3d221068fca","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]
-        },
-        {"code":"clic-d26e22e46f8347b0a581743a78fecfde","identity":["emulsion polymerisation, polyvinylchlorid","emulsion polymerisation, polyvinylchlorid","RER","kilogram"]},
-        {"code":"clic-11f15be2a59a4870a4181fdc91a5ad8c","identity":["inverter, 10 kW, average, at plant","inverter, 10 kW, average, at plant","RER","unit"]},
-        {"code":"clic-2968b4af87be4f718c4ffc1db4cb5d40","identity":["inverter, 2.5 kW, average, at plant","inverter, 2.5 kW, average, at plant","RER","unit"]},
-        {"code":"clic-a069de6861c4492eb1877fddbf2e3bdd","identity":["inverter, 20 kW, average, at plant","inverter, 20 kW, average, at plant","RER","unit"]},
-        {"code":"clic-791061ecc4924543963fc85f4b8b6fd9","identity":["inverter, 5 kW, average, at plant","inverter, 5 kW, average, at plant","RER","unit"]},
-        {"code":"clic-9049d62c4e5a4bf0930968254068d8d8","identity":["photovoltaic laminate, CIS, at plant","photovoltaic laminate, CIS, at plant","DE","square meter"]},
-        {"code":"clic-dfa6253deeb64e6f989760b317c44943","identity":["photovoltaic laminate, CdTe, first solar series 4, at plant","photovoltaic laminate, CdTe, First Solar Series 4, at plant","US","square meter"]},
-        {"code":"clic-7e713cfcc4314633bda00860a02c0cf4","identity":["photovoltaic laminate, CdTe, first solar series 6, at plant","photovoltaic laminate, CdTe, First Solar Series 6, at plant","US","square meter"]},
-        {"code":"clic-3997d0a6a67045a0bb669e5f84143b58","identity":["polyvinylbutyral, powder, at plant","polyvinylbutyral, powder, at plant","RER","kilogram"]},
-        {"code":"clic-802951f43275404d8b72de7ea28c6838","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
-        {"code":"clic-dab0148bfce84154b82b56035c6acc8f","identity":["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},
-        {"code":"clic-38003598d00f495b84fe6a8321687b75","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},
-        {"code":"clic-622daca497dd4b4ba3693833751e14d5","identity":["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
-      ],
-      "native_alternative": {
-        "evidence": ["https://clic.psi.ch/datasets/photovoltaic-laminate-micro-si-at-plant/","https://clic.psi.ch/datasets/photovoltaic-panel-micro-si-at-plant/","Oerlikon Solar (2011), ThinFab planning data cited in the archived inventories","Original Chinese micro-Si panel and laminate inventories in UVEK 2025","https://www.doka.ch/13_IV_WastewaterTreatment.pdf"
-        ],
-        "foregrounds": [{"code": "a53822cd3694969294d38070e8f9d718","identity": ["photovoltaic laminate, micro-Si, at plant","photovoltaic laminate, micro-Si, at plant","CN","square meter"]},{"code": "58be4e96441ef6f3aee56afbd4752df6","identity": ["photovoltaic panel, micro-Si, at plant","photovoltaic panel, micro-Si, at plant","CN","square meter"]},
-        {"code":"clic-466f6063b1f24a3a8629da94f0876b64","identity":["photovoltaic laminate, micro-Si, at plant","photovoltaic laminate, micro-Si, at plant","CN","square meter"]},
-        {"code":"clic-410958a9898442fb848273d64e0d498b","identity":["photovoltaic panel, micro-Si, at plant","photovoltaic panel, micro-Si, at plant","CN","square meter"]}
-        ],
-        "reason": "The historical micro-Si models use Swiss class 2 unpolluted sewage treatment as a proxy for the reported water volume. The archive lists the substances in the effluent separately. Restore the documented facility class and preserve the signed volume as positive treatment demand.",
-        "target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 9},"identity": ["Treatment, sewage, unpolluted, from residence, to wastewater treatment, class 2","Treatment, sewage, unpolluted, from residence, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "0cbff4767ed7e21a9be2ee2d9baf1cd71247ce9b387b58509beb52b1d1604385","metadata_sha256": "88bd19e17a28d53f9acb9d4fab090dee7675e3aba979c349ab6947351c2f9f19","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/photovoltaic-laminate-micro-si-at-plant/",
+            "https://clic.psi.ch/datasets/photovoltaic-panel-micro-si-at-plant/",
+            "Oerlikon Solar (2011), ThinFab planning data cited in the archived inventories",
+            "Original Chinese micro-Si panel and laminate inventories in UVEK 2025",
+            "https://www.doka.ch/13_IV_WastewaterTreatment.pdf"
+          ],
+          "foregrounds": [
+            {"code":"a53822cd3694969294d38070e8f9d718","identity":["photovoltaic laminate, micro-Si, at plant","photovoltaic laminate, micro-Si, at plant","CN","square meter"]},
+            {"code":"58be4e96441ef6f3aee56afbd4752df6","identity":["photovoltaic panel, micro-Si, at plant","photovoltaic panel, micro-Si, at plant","CN","square meter"]},
+            {"code":"clic-466f6063b1f24a3a8629da94f0876b64","identity":["photovoltaic laminate, micro-Si, at plant","photovoltaic laminate, micro-Si, at plant","CN","square meter"]},
+            {"code":"clic-410958a9898442fb848273d64e0d498b","identity":["photovoltaic panel, micro-Si, at plant","photovoltaic panel, micro-Si, at plant","CN","square meter"]}
+          ],
+          "reason": "The historical micro-Si models use Swiss class 2 unpolluted sewage treatment as a proxy for the reported water volume. The archive lists the substances in the effluent separately. Restore the documented facility class and preserve the signed volume as positive treatment demand.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 1,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Treatment, sewage, unpolluted, from residence, to wastewater treatment, class 2",
+              "Treatment, sewage, unpolluted, from residence, to wastewater treatment, class 2",
+              "CH",
+              "cubic meter"
+            ],
+            "inventory_sha256": "0cbff4767ed7e21a9be2ee2d9baf1cd71247ce9b387b58509beb52b1d1604385",
+            "metadata_sha256": "88bd19e17a28d53f9acb9d4fab090dee7675e3aba979c349ab6947351c2f9f19",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
-      "reason": "The reviewed inverter, CdTe laminate, emulsion polymerisation and polyvinylbutyral inventories explicitly select unpolluted wastewater treatment in a Swiss class 3 plant. The native service includes a shared sewer network. The reviewed inventories model no separate sewer construction. Preserve the wastewater volume as positive treatment demand. The German CIS laminate likewise specifies the class 3 unpolluted sewage proxy. Both MOX fuel inventories name the Swiss class 3 unpolluted wastewater service. The native treatment includes its shared sewer network. Preserve the recorded wastewater volume as positive treatment demand. The two parallel fabrication inventories repeat the reviewed fuel fabrication model's old Swiss class 3 unpolluted wastewater service. The signed volume and original use note match. Convert each volume to positive treatment demand and use the native sewer and treatment model.",
+      ],
+      "preserve_base_for_other_foregrounds": true,
+      "reason": "Both references handle one cubic metre of unpolluted wastewater. The source starts at the treatment plant inlet and accounts for collection separately. Keep the native Swiss hydraulic treatment, grit handling and plant infrastructure. Cancel only the separate sewer-grid exchange. The native class 3 plant is smaller than the source reference and uses its own pumping and residual waste assumptions.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 31},"identity": ["treatment of wastewater, unpolluted, wastewater treatment","wastewater, unpolluted","CH","cubic meter"],"inventory_sha256": "b982105d211ac639543109171f2baacdf7586c0c66fdfd81507102c524962ad2","metadata_sha256": "f8625973f9a9bbcfc715da9bb90238d26ab4beb2de0e41b0ac91f1f3f4d9a564","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Treatment, sewage, unpolluted, to wastewater treatment, class 3","Treatment, sewage, unpolluted, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7","metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 31
+          },
+          "identity": [
+            "treatment of wastewater, unpolluted, wastewater treatment",
+            "wastewater, unpolluted",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "b982105d211ac639543109171f2baacdf7586c0c66fdfd81507102c524962ad2",
+          "metadata_sha256": "f8625973f9a9bbcfc715da9bb90238d26ab4beb2de0e41b0ac91f1f3f4d9a564",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         }
       }
     },

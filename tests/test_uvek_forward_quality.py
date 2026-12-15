@@ -14985,7 +14985,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-6464c3d11092748b", -2, "Disposal, building, reinforced concrete, to sorting plant", 1),
         ("bp-7d1cbd89fff74546", -2, "Disposal, steel, 0% water, to construction waste landfill", 3),
         ("bp-3e43100f56430f0c", -2, "Disposal, paper, 11.2% water, to municipal incineration", 1),
-        ("bp-e3fed10e5cfb35ce", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 13),
         ("bp-f0e5477f0ab1a422", 2, "Folding boxboard, FBB, at plant", 4),
         ("bp-10fe25549a9e81db", 2, "Tin, at regional storage", 22),
         ("bp-2a2c48b3e3925513", 2, "Transistor, SMD type, surface mounting, at plant", 13),
@@ -22932,8 +22931,9 @@ def test_cell_casing_wastewater_preserves_volume_at_the_treatment_plant_inlet():
     assert not outside_scope.succeeded
 
 
-def test_unpolluted_wastewater_preserves_plant_inlet_boundary():
-    release = {**rule("bp-e8fbc821421ab259")["source"], "type": "technosphere", "amount": -0.25}
+@pytest.mark.parametrize("rule_id", ["bp-e8fbc821421ab259", "bp-e3fed10e5cfb35ce"])
+def test_unpolluted_wastewater_preserves_plant_inlet_boundary(rule_id):
+    release = {**rule(rule_id)["source"], "type": "technosphere", "amount": -0.25}
     document = foreground(release)
     result = execute_background_migration(
         document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
@@ -22947,6 +22947,40 @@ def test_unpolluted_wastewater_preserves_plant_inlet_boundary():
         "Treatment, sewage, unpolluted, to wastewater treatment, class 3": 1,
         "Sewer grid, class 3": -2.1782e-7,
     }
+
+
+def test_swiss_unpolluted_wastewater_keeps_both_reviewed_sewer_services():
+    rule_id = "bp-e3fed10e5cfb35ce"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    expected = {
+        "Treatment, sewage, unpolluted, to wastewater treatment, class 3": 26,
+        "Treatment, sewage, unpolluted, from residence, to wastewater treatment, class 2": 4,
+    }
+    alternatives = uvek_quality.reviewed_native_alternatives(decision)
+    assert {entry["target_witness"]["identity"][0]: len(entry["foregrounds"]) for entry in alternatives} == expected
+    release = {**rule(rule_id)["source"], "type": "technosphere", "amount": -0.25}
+    fields = ("name", "reference product", "location", "unit")
+    rows = []
+    targets = []
+    for entry in alternatives:
+        for owner in entry["foregrounds"]:
+            identity = dict(zip(fields, owner["identity"], strict=True))
+            rows.append(
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, release.copy()],
+                }
+            )
+            targets.append(entry["target_witness"]["identity"][0])
+    document = foreground(release).replace(data=rows)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert [(row["exchanges"][1]["name"], row["exchanges"][1]["amount"]) for row in result.value.data] == [
+        (target, 0.25) for target in targets
+    ]
 
 
 @pytest.mark.parametrize(

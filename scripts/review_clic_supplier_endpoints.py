@@ -13235,18 +13235,6 @@ def reviewed_clic_endpoints():
             (PVPS_INVENTORIES,),
         ),
         (
-            "bp-e3fed10e5cfb35ce",
-            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
-            "CH",
-            "cubic meter",
-            -1,
-            "The reviewed inverter, CdTe laminate, emulsion polymerisation and polyvinylbutyral inventories "
-            "explicitly select unpolluted wastewater treatment in a Swiss class 3 plant. The native service "
-            "includes a shared sewer network. The reviewed inventories model no separate sewer construction. "
-            "Preserve the wastewater volume as positive treatment demand.",
-            (PVPS_INVENTORIES, PVPS_CELL_INFRASTRUCTURE_AND_PASTE, "Jungbluth et al. (2012), tables 15.15 and 15.20"),
-        ),
-        (
             "bp-10fe25549a9e81db",
             "Tin, at regional storage",
             "RER",
@@ -15443,16 +15431,9 @@ def reviewed_clic_endpoints():
             "reason": reason,
             "evidence": [*cis_evidence, *references],
         }
-    for rule_id, reason in (
-        ("bp-ebd7c279dbf36002", "The German CIS model also specifies this high-purity dip-coating material."),
-        ("bp-e3fed10e5cfb35ce", "The German CIS laminate likewise specifies the class 3 unpolluted sewage proxy."),
-    ):
-        existing = reviews[rule_id]
-        reviews[rule_id] = {
-            **existing,
-            "reason": f"{existing['reason']} {reason}",
-            "evidence": [*existing["evidence"], *cis_evidence],
-        }
+    cadmium_sulphide = reviews["bp-ebd7c279dbf36002"]
+    cadmium_sulphide["reason"] += " The German CIS model also specifies this high-purity dip-coating material."
+    cadmium_sulphide["evidence"].extend(cis_evidence)
 
     sulphide_recipe = "clic-hydrogen-sulphide-with-refinery-sulphur"
     sulphide_evidence = [
@@ -15615,6 +15596,7 @@ def reviewed_clic_endpoints():
             "evidence": unpolluted_water_evidence,
         },
     }
+    reviews["bp-e3fed10e5cfb35ce"] = reviews["bp-e8fbc821421ab259"]
     reviews["bp-0258632fdcd150ed"] = {
         "target": {"recipe_ref": sulphide_recipe},
         "factor": 1,

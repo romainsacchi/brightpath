@@ -45578,17 +45578,20 @@ Neither plant report closes the Ningxia treatment or power balance.
 `Xiangzhong production-line change assessment, Table 6 and wastewater and boiler sections <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201410/daofile/10162c3165771d65b4a4284424384667beec5.pdf#page=7>`_,
 `Jay Overseas expansion annexure, section B.2 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Apr_2017_115033967BUZ6F15JAnnexure-ProposedTORFile.pdf#page=38>`_.
 
-The rest-of-world plant-inlet service for unpolluted wastewater
-now uses the native Swiss class 3 treatment with its sewer-grid
+The Swiss and rest-of-world plant-inlet services for unpolluted
+wastewater use the native Swiss class 3 treatment with its sewer-grid
 exchange removed. The helper retains pumping, grit treatment
 and plant infrastructure. It keeps the volume and uses the
 positive UVEK treatment sign. The Swiss plant is smaller than the
 source reference. In a supplier-only EF 3.1 screen, the full native
 treatment scores 0.285 kg CO₂-equivalent per cubic metre and the
-plant-inlet helper scores 0.159, compared with 0.117 in the source
-model. The medium-confidence mapping applies to unpolluted water
-already at the inlet. It does not establish a treatment for an
-industrial discharge with unspecified composition.
+plant-inlet helper scores 0.159, compared with 0.117 in the
+rest-of-world source model and 0.061 in the Swiss source model.
+The medium-confidence mapping applies
+to unpolluted water already at the inlet. The reviewed CLIC exchanges
+that explicitly use Swiss class 2 or class 3 treatment with collection
+still use their respective native services. An industrial discharge
+needs its own composition and treatment review.
 `Doka, hydraulic treatment of unpolluted water, section 7.2 <https://www.doka.ch/13_IV_WastewaterTreatment.pdf#page=50>`_.
 
 The Spiro-OMeTAD deposition record (342) specifies a separate,
