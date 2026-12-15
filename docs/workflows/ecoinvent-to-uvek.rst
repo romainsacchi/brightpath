@@ -29940,6 +29940,29 @@ sent to the dump or recovered, along with the releases from disposal.
 `Eti Maden, decahydrate solution recovery <https://www.etimaden.gov.tr/storage/2025/Eti%20Maden%202024%20Sustainability%20Report.pdf#page=43>`__,
 `Yuce and Ugurluoglu Yasin, Kırka water sampling <https://tao.tcgu.org.tw/index.php/articles/archive/hydrology/item/download/1104_83dc4237e6c620a347ff93dedfb1ed7b>`__.
 
+The Kırka Pond 7 construction audit gives a physical basis for the
+lined-pond part of a disposal model. Phase one has 20 million cubic
+metres of designed storage and a reservoir footprint of 2.36 million
+square metres. Using the works billed through December 2019, each
+cubic metre of phase-one capacity corresponds to about 0.204 kg of
+HDPE liner, 0.00338 kg of geotextile and 0.00259 cubic metres of
+concrete. The liner calculation assumes a density of 940 kg/m³ and
+uses the separately reported areas and thicknesses. These figures
+are selected construction inputs per cubic metre of design capacity,
+without later works, operating energy or land occupation time. Using
+the ultimate 60 million cubic metre capacity for the same quantities
+would understate the phase-one inputs by a factor of three.
+
+Eti Maden's 2025 tender identifies a separate pumping and evaporation
+system for water in Pond 7. This is another reason to keep pond water
+management separate from the solid-clay haul to the dump slope. The
+construction quantities do not identify how much of either archived
+waste enters the pond, the as-deposited water content or the final
+boron releases. Use the quantities for pond infrastructure only once
+the wet waste and dry solids have been separated on the source basis.
+`Turkish Court of Accounts, Eti Maden 2019 audit, phase-one capacity and Table 23 <https://siyasalparadigmalar.org/wp-content/uploads/2021/02/ETI%CC%87-MADEN-2019.pdf#page=70>`__,
+`Eti Maden, 2025 Pond 7 water evaporation tender <https://www.etimaden.gov.tr/ihale-yonetim-sistemi/16124>`__.
+
 The colemanite and tincal concentrators (4401 and 4405) reuse the
 existing UVEK PVC market for their positive bulk-resin inputs.
 The source tables list PVC separately and the RAWCLIC workbook
