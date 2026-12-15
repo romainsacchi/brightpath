@@ -34027,6 +34027,29 @@ share of the treatment chemicals and fluoride-bearing sludge.
 `Zhejiang Xinhuan, Tables 5.3-4, 5.6-2 and 5.6-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=85>`__,
 `Zhejiang Xinhuan, Section 8.1 and Table 8.1-2 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=196>`__.
 
+The Chinese magnesium fluoride standard provides a finished-product
+check for aluminium electrolysis. The published test table gives
+minimum elemental fluorine and magnesium masses of 60% and 38% and
+a moisture limit of 0.2% for the tested grade. Zhejiang specifies at
+least 99% magnesium fluoride and less than 0.5% moisture. At exactly
+99%, the magnesium fluoride alone contributes about 60.4% fluorine
+and 38.6% magnesium by mass. The assessment does not show compliance
+with the tighter moisture and impurity limits. Those limits apply to the
+fluoride additive, separate from the hydroxide fed to its production.
+
+Nuova Sima's product declaration gives a dry brucite comparison.
+Hydrofy G contains 99.5% brucite and 0.5% ethylene glycol. Hydrofy
+GS contains 98.7% brucite with glycol and stearic acid. The declaration
+reports results for an average of both grades and includes customer
+delivery. It does not give a separate physical inventory for the
+uncoated hydroxide required in the Zhejiang design. The composition
+is useful for checking grade. The aggregate impact results cannot
+supply the inputs for this helper.
+`Chinese industry standard YS/T 691-2009 <https://hbba.sacinfo.org.cn/stdDetail/31df0625e7647c2920effde8e47b7e21>`_,
+`Patent CN111943245A, Table 5, tested grade and listed limits <https://patents.google.com/patent/CN111943245A/zh>`_,
+`Zhejiang Xinhuan, Table 4.1-2, fluoride product specification <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=62>`_,
+`Hydrofy product declaration, Tables 1 and 2, declared compositions <https://nuovasima.it/public/filemanager/source/company%20quality/NUOVA%20SIMA%20S.r.l.%20EDP%20HYDROFY%20G_GS%202.5.pdf#page=5>`_.
+
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.
 The oxide route could use the existing UVEK magnesia supply. It still

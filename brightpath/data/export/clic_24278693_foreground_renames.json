@@ -15692,7 +15692,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same dose as the archived magnesium sulfate row. Zhejiang Xinhuan specifies dry magnesium hydroxide at 99% in purchasing and 99.5% in the line balance. The Trapani pilot measured 98.65% dry purity, but the scale-up output is filter cake and excludes dry finishing. Zhejiang separately estimates the centrifuge stream at 35 mg/L fluoride, equivalent to about 50 mg per kg of product, versus 200 to 410 mg inferred from its batch balance depending on the acid basis. The assessment describes onsite removal and predicts a shared discharge via municipal treatment. It does not reconcile the line estimates or attribute a final release or treatment burden to magnesium fluoride. Preserve the archived dose and keep the mapping open.",
+      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same dose as the archived magnesium sulfate row. Zhejiang Xinhuan specifies dry magnesium hydroxide at 99% in purchasing and 99.5% in the line balance. The Trapani pilot measured 98.65% dry purity, but the scale-up output is filter cake and excludes dry finishing. Zhejiang separately estimates the centrifuge stream at 35 mg/L fluoride, equivalent to about 50 mg per kg of product, versus 200 to 410 mg inferred from its batch balance depending on the acid basis. The assessment describes onsite removal and predicts a shared discharge via municipal treatment. It does not reconcile the line estimates or attribute a final release or treatment burden to magnesium fluoride. YS/T 691-2009 establishes a finished magnesium fluoride specification for aluminium electrolysis. Zhejiang's 99% product assay and its moisture limit alone do not demonstrate that grade's impurity limits. The Hydrofy declaration lists dry 99.5% brucite with glycol and a separate 98.7% grade with glycol and stearic acid. It averages the two grades and does not publish a separable physical inventory for uncoated hydroxide. Use the product composition as a grade check only. Preserve the archived dose and keep the mapping open.",
       "links": [
         {
           "consumer_id": 4370,
@@ -15722,6 +15722,9 @@
         "https://doi.org/10.1021/acssuschemeng.1c05120 (supporting information, table S-2, seawater hydroxide approximation)",
         "https://www.cetjournal.it/cet/25/119/002.pdf#page=4 (Miciletta et al., Table 2, real saltworks brine)",
         "https://discovery.ucl.ac.uk/id/eprint/10220169/1/Final_manuscript.pdf#page=43 (Scelfo et al., scale-up estimates and recovered filter cake boundary)",
+        "https://hbba.sacinfo.org.cn/stdDetail/31df0625e7647c2920effde8e47b7e21 (finished magnesium fluoride standard)",
+        "https://patents.google.com/patent/CN111943245A/zh (Table 5, elemental and impurity limits for YS/T 691-2009)",
+        "https://nuovasima.it/public/filemanager/source/company%20quality/NUOVA%20SIMA%20S.r.l.%20EDP%20HYDROFY%20G_GS%202.5.pdf#page=5 (Tables 1 and 2, dry hydroxide product compositions only)",
         "https://zenodo.org/records/24278693 (CLIC publication 6571)"
       ]
     },
