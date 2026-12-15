@@ -51003,6 +51003,46 @@ off-gas balance for the chosen route.
 `Billings sulfur recovery permit, sulfide line capacity <https://archive.legmt.gov/content/publications/mepa/2015/deq0202_2015004.pdf#page=54>`_,
 `Oklahoma DEQ, Jupiter draft permit, sections II and V <https://applications.deq.ok.gov/permitspublic/storedpermits/8843.pdf#page=2>`_.
 
+A technical-grade production example reports 10–17.5% more
+ammonia than the stoichiometric requirement. Scaling that feed
+ratio to the modelled 17% solution gives 0.093–0.100 kg of
+ammonia and about 0.085 kg of hydrogen sulfide per kilogram of
+solution. This uses the feed ratio as a scenario for the lower
+grade, which the source does not itself produce. The source
+reports free ammonia in the finished solution, so excess feed
+cannot be treated as an ammonia release.
+
+Across all three Ji'an product lines, the published design gives
+3,000 tonnes per year of ammonium sulfide solution and 3.1 tonnes
+of combined waste gas from the flotation-reagent lines. The gas
+total covers several operations, with no pollutant split at the
+ammonium sulfide outlet. Based on the site's reported 7,200
+annual operating hours, running both listed product pumps at
+rated power throughout would give about 0.011 kWh per kilogram
+of solution. Assigning all listed workshop refrigeration, cooling
+and vacuum equipment and those product pumps to the solution
+would give 0.385 kWh per kilogram. These are two design sensitivities.
+The report gives shared equipment ratings and no metered split.
+In a UVEK screen, adding representative regional freight and
+varying the electricity and ammonia inputs gives 0.26–0.54 kg
+CO₂-equivalent per kilogram of solution, or 0.016–0.033 kg
+at the archived dose. The screen excludes direct releases and
+any wastewater treatment.
+
+The Mandan refinery design routes the absorber vent to the
+sulfur-recovery incinerator. Its design estimate lists 0.23 kg/h
+of hydrogen sulfide at the absorber vent and 0.45 kg/h of added
+sulfur dioxide at the incinerator. These describe the same sulfur
+stream before and after treatment. The estimate gives no matching
+product throughput. It cannot be combined with Ji'an's annual
+solution output to derive a release per kilogram. The planned
+solution grades and waste routes now have separate checks. A
+medium-confidence mapping still needs a product-specific release
+estimate for one of the production routes.
+`Technical ammonium sulfide production, RU2154608C1, examples 1–2 <https://patents.google.com/patent/RU2154608C1/en>`__,
+`Ji'an Tianzhuo assessment, Tables 2.6.1.2-1 to 2.6.1.2-3 and 2.8.1-1 and section 2.10 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=39>`__,
+`US EPA, Mandan refinery process change, Appendix A <https://www.epa.gov/sites/default/files/documents/bp5th-amendment-cd.pdf#page=10>`__.
+
 The same tungsten carbide inventory uses the existing European
 factory-gate supply for the separate peroxide purchase. The RAWCLIC
 workbook explicitly selects the active-mass basis in 50% solution.
