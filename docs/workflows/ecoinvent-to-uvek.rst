@@ -8639,6 +8639,21 @@ and show why the fuel figures alone cannot establish a carbon balance.
 `SICAV 2019 declaration, Table 7 and Figure 26 <https://www.sicavsrl.com/img/DA_Sicav_new.pdf#page=39>`__,
 `US EPA thermal carbon regeneration fact sheet <https://www.epa.gov/sites/default/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf#page=209>`__.
 
+Two published models put limits on the data that can be reused.
+Nessi transcribes SICAV's earlier operating records. The site's
+35.1 kWh of electricity and 8.11 kg of gas washing water sent to
+treatment per tonne of spent carbon use a combined feed denominator.
+About 76% of that feed was food-grade. The 57.8 cubic metres of
+methane per tonne and the airborne emission factors use the
+food-grade kiln basis. The inventory does not measure CO₂ from
+the lost carbon. Vilén reports about 15% media loss for drinking
+water carbon processed at Feluy. The loss is from the operator.
+The other reactivation quantities in Appendix 9 use ecoinvent
+and cannot supply an independent helper. Neither model provides
+the dry industrial filter's carbon losses and release split.
+`Nessi, section 4.8.2 and Tables 4.29–4.31 <https://doczz.net/doc/2120608/politecnico-di-milano-prevention-activities-in-lca-of-mun...>`__,
+`Vilén, section 6.5 and Appendix 9 <https://aaltodoc.aalto.fi/server/api/core/bitstreams/03f19b92-e217-41a6-8738-d5eb41db0d5f/content>`__.
+
 Earlier US trials help distinguish losses of the dry medium from
 moisture and contaminants. Two rotary-tube runs estimated 1.9–2.1%
 total carbon loss using particle volume, with a separate sieve
