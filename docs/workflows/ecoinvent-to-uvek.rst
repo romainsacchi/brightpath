@@ -44628,6 +44628,22 @@ scoped choice of representative feedstock.
 `Dongyue HCFC-22 upgrade assessment, Tables 2.5-2, 2.5-8 and 2.5-20 and section 2.5.7 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=9376148e53294e9facfb91169b5350c7.pdf>`_,
 `Dongyue 2015 HFC-23 destruction verification, Tables 23–25 <https://www.dongyuechem.com/UploadFiles/News/2017/11/59604c1b-224a-43d4-80ed-df219c4d575c.pdf#page=22>`_.
 
+The December 2026 Montreal Protocol fund report pairs the Chinese
+2025 verification's 1,130 tonnes of HFC-23 emissions with 998,038
+tonnes of HCFC-22 output across all uses. China's separate Article 7
+return gives 1,456 tonnes of emissions. Dividing each total by the
+same output gives national sensitivities of 1.13 and 1.46 g of
+HFC-23 per kg of feedstock. At the Dongyue monomer feed rate they
+correspond to about 29 and 37 kg CO₂-equivalent per kg of TFE, using
+the corrected IPCC factor of 14,100. The native UVEK release rate
+gives about 49 kg with that same factor. Atmospheric estimates for
+eastern China in 2023 also exceeded the reported national total
+that year. These comparisons cover one upstream gas. The
+plant-specific release and separate monomer-stage fluorinated
+releases remain unresolved.
+`Multilateral Fund Production Sector Sub-group, December 2026, paragraphs 9–13 <https://www.multilateralfund.org/download/file/dc86e8a6-4f2d-401f-8617-46aa69212854?filename=9988ri.pdf#page=3>`__ and
+`Montreal Protocol parties, 2023 atmospheric estimate summary <https://ozone.unep.org/system/files/documents/MOP-37-9E.pdf#page=41>`__.
+
 Italy's national inventory reports a low-emission example at
 Spinetta Marengo. The operator estimated less than 100 kg of
 residual HFC-23 at 30,000 tonnes of HCFC-22 production. That is
