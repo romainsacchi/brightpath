@@ -38817,6 +38817,19 @@ releases would also require leachability and landfill information.
 `US EPA shot-blast dust analysis, p. 129 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101S0M4.TXT>`_ and
 `Electrolysis carbon dust, Table 2 <https://www.mdpi.com/2075-4701/11/1/145>`_.
 
+Tomago's landfill incident plan dates the end of disposal of its
+approved smelter wastes at Wallaroo to 1999. The plan names
+shot-blast anode dust among the wastes previously accepted there.
+Wallaroo therefore gives a historical facility comparison for
+that material. It cannot establish that Tomago's 2019 waste
+went there. At Kurri Kurri, a separate historical assessment
+records bulk-bag storage of carbon dust and anode butt waste
+on site, separately from its stored pot lining. It gives no
+final destination for the bagged waste. These checks leave
+the 2019 Oceania disposal route open for records 4336 and 4337.
+`Tomago Wallaroo landfill incident plan, section 6 <https://www.tomago.com.au/wp-content/uploads/2024/09/Wallaroo-pirmp.pdf#page=5>`__,
+`Hydro Kurri Kurri site assessment, section 5.4 <https://regrowthkurrikurri.com.au/storage/2021/01/App-10_Hydro_Phase-1-ESA.pdf#page=27>`__.
+
 The public-input sensitivity for a 45–60% carbon fraction and 0–100 km
 road haul gives 0.30–0.32 kg CO₂ equivalent per kilogram treated,
 compared with 0.35 for the original refractory-only market.
