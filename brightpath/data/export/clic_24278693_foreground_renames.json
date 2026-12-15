@@ -20973,13 +20973,14 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 33.72514619883041,
-      "basis": "Figure S1 shows 115.34 cubic metres of air into the coking workshop per 0.36 tonnes of coke. Table S1 labels the same air quantity as tonnes. Using the diagram gives 0.3204 cubic metres per kilogram of coke, before interpreting the pressure or temperature. The archived amount treats the table as mass and divides by 9.5 kilograms per cubic metre. At 800 kPa gauge it would require at least 2.07 kWh per kilogram of coke for ideal isothermal compression of normal air. A separate Qingdao coking project in Shandong explicitly distinguishes compressed air for production, dust control and instruments. Its design gives about 0.028 normal cubic metres per kilogram at 0.6 MPa. The comparison does not establish how much of the original workshop air was compressed. Keep the exact exchange open pending its function and reference conditions.",
+      "basis": "Figure S1 shows 115.34 cubic metres of air into the coking workshop per 0.36 tonnes of coke. Table S1 labels the same air quantity as tonnes. Using the diagram gives 0.3204 cubic metres per kilogram of coke, before interpreting the pressure or temperature. The archived amount treats the table as mass and divides by 9.5 kilograms per cubic metre. At 800 kPa gauge, ideal isothermal compression of the diagram volume on a normal-air basis would already require 0.0197 kWh per kilogram, 5.7 times the recorded workshop electricity. A separate Qingdao coking project distinguishes compressed air for production, dust control and instruments. Its design gives about 0.028 normal cubic metres per kilogram at 0.6 MPa. The source also shows two process-gas fuel inputs. At representative gas compositions and equal reference conditions, complete combustion needs at least 0.69 cubic metres of air per kilogram, more than twice the diagram's air entry. These comparisons leave both the compressed share and the combustion air balance uncertain. Retain the exact hold pending the air function, supply boundary and reference conditions.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Figure S1 coking air input and Table S1 conflicting air unit)",
         "https://clic.psi.ch/datasets/coke-production-in-shandong-china/versions/1.0.0/ (CLIC record 4584, publication 6785)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, workbook row 108)",
         "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=93 (Qingdao coking project, Tables 3.2-1 and 3.2-5, annual compressed air, uses and pressure)",
-        "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106 (Qingdao coking project, section 3.3.2, annual dry coke output)"
+        "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=106 (Qingdao coking project, section 3.3.2, annual dry coke output)",
+        "https://ifrf.net/research/handbook/what-are-typical-fuel-gases-used-in-integrated-iron-and-steelworks/ (Table 1, gas composition scenario)"
       ],
       "links": [
         {

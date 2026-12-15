@@ -32295,6 +32295,21 @@ dust control and instrumentation as separate uses. The pressure
 and the compressed share of the original workshop air remain
 unverified.
 
+The diagram's smaller air volume also fails two simple boundary
+checks. At 800 kPa gauge, compressing 0.3204 normal cubic metres
+would take at least 0.0197 kWh per kilogram of coke, 5.7 times the
+recorded workshop electricity if produced on site. The diagram
+also shows blast-furnace gas and coke-oven gas entering the workshop.
+Using representative fuel-gas compositions, their complete combustion
+would require about 0.69 cubic metres of air per kilogram of coke
+before excess air or higher hydrocarbons. This is more than twice
+the diagram's air entry on a common volume basis. The fuel gases
+represent about 3.49 MJ per kilogram of coke in this scenario.
+Both gas inputs are absent from record 4584. The air entry alone
+cannot restore the workshop's fuel and air balance or determine
+how much compressed air it purchased.
+`International Flame Research Foundation, fuel-gas composition and heating values, Table 1 <https://ifrf.net/research/handbook/what-are-typical-fuel-gases-used-in-integrated-iron-and-steelworks/>`__.
+
 Both sources give the steam input as 7.72 m³ per 360 kg of coke.
 The archive assumes liquid-water density and records 21.44 kg
 of steam per kg of coke. At design throughput, the separate
