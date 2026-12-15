@@ -8546,6 +8546,25 @@ treatment balance at the purified product gate.
 `Methylchlorosilane separation, conventional and improved steam examples <https://patents.google.com/patent/CN109897057B/en>`_,
 `European Commission, silicones utilities and abatement, sections 6.3.3.1–6.3.3.4 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=242>`_.
 
+The Hoshine phase-two design reports 608 tonnes per year of
+trimethylchlorosilane passed internally to silicone-oil production.
+Using the total of its five monomer cuts, excluding the recycled
+high-boiling cut, as the allocation basis gives 2.20 kg of steam per
+kilogram of separated output. The same mass basis gives 22.3 g of
+spent catalyst sent to licensed hazardous-waste treatment and
+0.093 litres of wastewater from synthesis and separation per kilogram.
+The two wastewater streams together contain about 0.37 g of chemical
+oxygen demand on that basis before treatment. The high-boiling recycle
+introduces another 0.096 litres of wastewater per kilogram. It is a
+separate treatment load, not an additional product in the denominator.
+The site sends wastewater through its own treatment and the industrial
+park's treatment before reuse in the park. The assessment still leaves
+shared utility allocation, final waste handling and finished-product
+delivery unresolved for the merchant supply used in CLIC 1375.
+`Hoshine phase-two assessment, product and waste balances <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201910/2f466736c9684e10a78b4715fd03a4bd/files/%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%EF%BC%88%E9%84%AF%E5%96%84%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E4%BA%8C%E6%9C%9F%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E7%A1%85%E6%B0%A7%E7%83%B7%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=65>`_,
+`wastewater loads <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201910/2f466736c9684e10a78b4715fd03a4bd/files/%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%EF%BC%88%E9%84%AF%E5%96%84%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E4%BA%8C%E6%9C%9F%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E7%A1%85%E6%B0%A7%E7%83%B7%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=73>`_ and
+`distillation steam, Table 3.2.9-1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201910/2f466736c9684e10a78b4715fd03a4bd/files/%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%EF%BC%88%E9%84%AF%E5%96%84%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E4%BA%8C%E6%9C%9F%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E7%A1%85%E6%B0%A7%E7%83%B7%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=88>`_.
+
 The alkalization inventory's 20.1 litres match the input mass left
 after subtracting the finished membrane (20.1061 kg). The dry
 chloride-to-hydroxide mass change accounts for about 0.177 kg of the
