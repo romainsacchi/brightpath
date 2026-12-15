@@ -34151,6 +34151,19 @@ on the reported additive mass basis.
 `Ehrenberger, Chinese magnesium process and emissions by fuel, sections 3.1.2–3.1.3 <https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf#page=15>`_,
 `Aluminum Extruders Council, North American billet casting inventory, Table 3-6 <https://aec.org/sites/default/files/2022-11/AEC_EPDs_Background_Report_20221107_signed.pdf#page=25>`_.
 
+For Europe, the industry survey reports 23 kg of additives per tonne
+of sawn ingot in 2015, compared with 18.96 kg per tonne of cast product
+in the 2019 CLIC inventory. The earlier survey's model represents
+the metal flow as pure aluminium and supplies no additive recipe.
+A separate Turkish billet study reports 1 g of silicon and 5 g of
+magnesium per kilogram of billet, alongside remelted casting scrap.
+That total is less than one-third of the archived European dose.
+Scaling it to the full dose would transfer the
+magnesium-heavy mix of a particular billet route to a regional
+primary-ingot survey with no matching grade breakdown.
+`European Aluminium, environmental profile, Table 4-8 and conclusions <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=35>`_,
+`Asistal, billet foreground inputs, section 4.16 <https://asistal.com/storage/sustainabilityfiles/media/3722/asistalaluminyum-enx-lca-20240610.pdf#page=29>`_.
+
 Eight regional RAWCLIC ingot-casting inventories originally sent dross
 to a landfill market. Their published masses match the International
 Aluminium Institute's row for external recycling. The conversion now

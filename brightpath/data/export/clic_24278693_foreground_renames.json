@@ -10319,10 +10319,12 @@
       ],
       "archived_amount": 0.01895825234704712,
       "archived_amount_sign": 1,
-      "basis": "The IAI 2019 Europe casting sheet records 18.958252 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "basis": "The IAI 2019 Europe casting sheet records 18.958252 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. The European Aluminium survey gives a total of 23 kg per tonne in 2015 and models the metal flow as pure aluminium. Asistal's separate billet study reports 6 kg per tonne of silicon and magnesium in a route using remelted casting scrap. Neither establishes the metals and master-alloy proportions in the 2019 regional purchase.",
       "evidence": [
         "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe (product), cells A30, B30 and K30)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 130)",
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=35 (Table 4-8, 2015 sawn ingot inputs)",
+        "https://asistal.com/storage/sustainabilityfiles/media/3722/asistalaluminyum-enx-lca-20240610.pdf#page=29 (section 4.16, reported billet foreground inputs)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
       ],
       "links": [
@@ -10395,10 +10397,11 @@
       ],
       "archived_amount": 0.02032488605093807,
       "archived_amount_sign": 1,
-      "basis": "The IAI 2019 GCC casting sheet records 20.324886 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "basis": "The IAI 2019 GCC casting sheet records 20.324886 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. EGA's 2022 shipping table supports a scenario of 72% silicon, 16% magnesium and 12% other additives across its two UAE sites. The Al Taweelah casting diagram gives different proportions from the shipping table. The breakdown of the remaining additives and the regional purchase mix are still unknown. The UVEK European primary magnesium record also carries a different process emissions profile from the Chinese route used in EGA's assessment.",
       "evidence": [
         "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (GCC (product), cells A30, B30 and K30)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, row 76)",
+        "https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=34 (Table 5, 2022 alloy additive purchase masses and port-to-port distances)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
       ],
       "links": [
