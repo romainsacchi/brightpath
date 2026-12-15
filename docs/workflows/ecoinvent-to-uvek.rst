@@ -25478,6 +25478,29 @@ Atlas process model.
 `U.S. EPA TRI, Alabama basic files, facility 36590DGSSCDEGUS and CAS 107-02-8 <https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present>`__,
 `Alabama Department of Environmental Management, Theodore permit, facility treatment and 2014–2018 production table <https://lf.adem.alabama.gov/WebLink/ElectronicFile.aspx?dbid=0&docid=104450705&repo=ADEM#page=65>`__.
 
+The Beaumont plant provides an independent check on fugitive
+emissions. Its 2026 air permit allows up to 1.58 US tons of total
+volatile organic compounds per year from acrolein process fugitives.
+Dividing this limit by the original planned capacity of 36,000
+metric tonnes per year gives about 40 mg of total volatile organic
+compounds per kg at that assumed throughput. The permit gives
+neither the actual output nor the acrolein share of those compounds.
+The site's 2023 EPA filing separately reports 5 lb of fugitive
+acrolein, 5 lb from stacks and no direct discharge to water. Using
+the original planned capacity as an illustrative denominator gives
+0.063 mg/kg for each reported air category. The filing covers the
+site, and the production volume for that year is unknown.
+The later wastewater application sends process and utility wastewater
+to a shared off-site treatment plant. The process makes acrolein as
+an internal intermediate, so these records cannot supply a finished
+product inventory with storage and delivery. They do identify two
+steps to include in a commercial proxy, fugitive releases and
+treatment of the organic purge.
+`Texas air permit 865A, maximum allowable emission rates, source ACRO-Fug <https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&dID=10244684&searchType=External#page=120>`__,
+`TotalFinaElf 2001 annual report, Beaumont capacity <https://bib.kuleuven.be/files/ebib/jaarverslagen/Total_2001.pdf#page=142>`__,
+`US EPA Texas TRI data, 2023, facility 77704PNNWL2052G <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2023_TX/csv>`__,
+`Beaumont wastewater permit application, treatment system and attachment T-1 <https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0001872000-arkemainc-arkemabeaumontplant-jefferson-tpdes-adminpackage.pdf#page=65>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
