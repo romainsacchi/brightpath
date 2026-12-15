@@ -13539,16 +13539,35 @@ different scope.
 For North tailings, the 2026 report lists a 62-hectare footprint and
 77 million tonnes of maximum storage in its table, with 82 million
 tonnes of design capacity in the facility description. Both imply
-about 0.008 square metres per tonne at capacity. The approximately
-30 million tonnes placed to date give about 0.021 square metres per
-tonne using the same area. These are area-to-mass ratios. Land
-occupation requires deposition and rehabilitation timing, and
-the partial liner and return water system do not establish annual
-seepage loads. The calculation supports a North UG2 scenario but
-leaves the two concentrate credits open.
+about 0.008 square metres per tonne at capacity. The same table's
+26.8 million tonnes at June 2026 give about 0.023 square metres per
+tonne. The facility description's rounded 30 million tonnes give
+about 0.021 square metres per tonne for comparison. These are
+area-to-mass ratios. Land occupation requires deposition and
+rehabilitation timing. The partial liner and return water system do
+not establish annual seepage loads. The calculation supports a
+North UG2 scenario but leaves the two concentrate credits open.
 `Northam 2025 results, North UG2 production and ore stockpiles <https://northam.co.za/downloads?catid=186&id=1607&m=0&task=download.send#page=102>`_,
 `Northam competent person's report, sections 1.8.2 and 1.8.2.1 <https://clientportal.jse.co.za/Content/JSEHotlinesItems/JSE%20Service%20Hotline%2018721%20EQM%20-%20Northam%20Prospectus%20%28Attachment%29.pdf#page=210>`_,
 `Northam 2026 sustainability report, tailings table and North facility description <https://northam.co.za/all-categories/send/189-2026/1635-sustainability-2026#page=118>`_.
+
+The market supplies concentrate delivered for further processing.
+Northam documents filtration before dispatch from Booysendal and
+identifies Zondereinde as the main receiver. It processes concentrate
+there and sells chromite separately. Published coordinates for their
+tailings facilities put the two sites about 277 km apart in a straight
+line. For a Northam-based scenario, that is a check of roughly
+0.28 tonne-kilometres per kilogram before allowing for the road route
+and shipment moisture. It does not establish the distance for a
+South African market average. The industry study publishes aggregated
+results for refined metals and keeps the site inventories confidential.
+Its guidance supports splitting burdens by economic value at
+flotation, while its refined-metal results include smelting and
+refining beyond the delivered-concentrate boundary.
+`Northam, mineral resources statement, Booysendal site and concentrate delivery <https://northam.co.za/downloads?catid=186&id=1600&m=0&task=download.send#page=12>`_,
+`Northam 2026 sustainability report, tailings facility coordinates <https://northam.co.za/all-categories/send/189-2026/1635-sustainability-2026#page=118>`_,
+`International Platinum Group Metals Association, allocation and process diagram <https://ipa-news.com/assets/pdfs/ipa-pgm-carbon-footprint-guidance-document-october-2023.pdf#page=15>`_,
+`International Platinum Group Metals Association, study scope and data availability <https://ipa-news.de/assets/contentimg/sustainability/ipa-lca-3-faqs-april-2025-new.pdf>`_.
 
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
