@@ -48694,6 +48694,22 @@ reported water release. The archive's sign and 24.6-litre volume
 remain the reference for review.
 `US EPA inorganic chemicals effluent study, section 3.5.2.3 and Table 78 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91022TYE.TXT>`__.
 
+The Pangang molten-salt chloride project illustrates the difference
+between water treated onsite and water sent to the industrial park.
+The design recycles the high-salt filtration, washing and scrubber
+streams after membrane separation or evaporation. At 60,000 tonnes
+of pigment and 7,200 operating hours per year, the 169.9 m³/h
+filtration and wash stream alone is about 20.4 litres per kilogram.
+The separate plant outlet to the park is about 10.4 litres per
+kilogram including domestic wastewater, at 47.6 mg/L chloride in
+the combined outlet. Those are design values from a site with
+integrated chlor-alkali production. They cannot identify the
+24.6-litre archived stream. Using the existing unpolluted sewage
+approval would skip salt recovery if the exchange is upstream of
+it. A helper needs the stream split before adding either salt
+recovery or treatment at the downstream plant.
+`Pangang chloride pigment assessment, section 3.5.2.2 and Tables 3.5.2-1 to 3.5.2-3 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/8/10/9419771c492f4f9c9a54a5541df0d0d7/files/a65595ed9b3d4fff94fc8d42d0de5f2e.pdf#page=139>`_.
+
 The exact European and Québec corrugated-box producers now use the
 native European mixed-fibre single-wall packaging inventory. It includes
 the corrugated board and box forming. The previous testliner target
