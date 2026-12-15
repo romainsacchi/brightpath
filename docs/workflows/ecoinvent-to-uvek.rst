@@ -6391,6 +6391,31 @@ wastewater sludge.
 `Ganzhou Longnan separation design, section 4.5.2.4 and Table 4.5-24 <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202309/c4c204349ba6429086989fb379c1d5a3/files/b21c3ac1a68f4c5b8dd741cf24640134.pdf#page=115>`__,
 `Survey of southern Chinese ion-adsorption rare-earth residues, section 3.2 <https://html.rhhz.net/ZGFSWS/HTML/2019-3-299.htm>`__.
 
+The Dingnan Dahua separation design gives a more specific landfill
+comparison. It specifies 45% water in the ordinary wastewater
+neutralization cake, which contains calcium oxalate, calcium hydroxide
+and calcium chloride. The planned destination is the Longnan industrial
+solids landfill. The same project reports 45% water in a separate
+hazardous cake from extraction-wastewater pretreatment and sends that
+cake to a licensed handler. Moisture alone cannot establish the route.
+If Sanming's archived 2.14 kg per tonne of oxide were wet cake at 45%
+water, it would represent 1.18 kg of dry solids per tonne. The Dingnan
+design does not establish that interpretation of the archived mass.
+
+The native dry brine-filtration landfill uses a calcite, magnesium
+hydroxide and barite composition with cement solidification. That
+composition and conditioning differ from the documented Dingnan
+analogue. A separate Jiangsu sludge study also shows why waste-specific
+releases matter. Laboratory extraction measured 27.6 mg/L of barium
+and 3.89 mg/L of lead from the untreated wastewater sludge. Those
+values are extract concentrations for another site and cannot be
+entered as landfill releases. The archive replay still flags the
+Sanming exchange. A treatment helper needs a matched solids basis
+and a route with compatible conditioning and leachate handling.
+`Dingnan Dahua separation assessment, section 4.5.2.4 and Table 4.5-6 <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%9A%E5%8D%97%E5%A4%A7%E5%8D%8E%E6%96%B0%E6%9D%90%E6%96%99%E8%B5%84%E6%BA%90%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%A8%80%E5%9C%9F%E5%86%B6%E7%82%BC%E5%88%86%E7%A6%BB%E6%8A%80%E6%94%B9%E5%8D%87%E7%BA%A7%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E5%85%AC%E7%A4%BA-1.pdf#page=168>`__,
+`Doka, brine filtration sludge, section 4.23.6 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=59>`__ and
+`Kim et al., rare-earth wastewater sludge leaching, Table 2 <https://doi.org/10.12972/ksmer.2017.54.2.91>`__.
+
 The separate Sanming Baofu fluoride design estimates 5.1 tonnes of
 wastewater-treatment sludge per year for 3,500 tonnes of fluoride
 capacity, about 1.46 kg per tonne on its reported basis. It lists
