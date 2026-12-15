@@ -15203,7 +15203,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "This is the outgoing mineral-separation wastewater, not the smaller incoming reclaimed-water supply. The Narngulu permit routes washwater to reuse or tailings storage and flotation bleed to process-water dams. It separately routes neutralised used acid to tailings storage. Namakwa measured a concentrated hot-acid-leach liquor, not the full survey discharge. Identify the share and receiving route of each stream, and establish the residual acidity, metals and sludge basis at the treatment inlet before selecting a supplier. Do not assume municipal treatment or send the whole volume to acid neutralisation.",
+      "basis": "This is the outgoing mineral-separation wastewater, not the smaller incoming reclaimed-water supply. The Narngulu permit routes washwater to reuse or tailings storage and flotation bleed to process-water dams. It separately routes neutralised used acid to tailings storage. Namakwa measured a concentrated hot-acid-leach liquor, not the full survey discharge. US EPA monitoring in Florida gives less than 10 mg/L of suspended solids in a treated mixture of mine water, runoff and caustic pond overflow. This is an outlet concentration and gives no incoming solids load or reagent demand. The Atlas–Campaspe design returns reverse osmosis reject and salt-wash water to the site water system. Identify the share and receiving route of each stream, and establish the residual acidity, metals and sludge basis at the treatment inlet before selecting a supplier. Do not assume municipal treatment or send the whole volume to acid neutralisation.",
       "links": [
         {
           "consumer_id": 4976,
@@ -15270,7 +15270,9 @@
         "https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., Table 2, separate outgoing volume)",
         "https://der.wa.gov.au/component/k2/item/download/19567_ff7edba6c0347dbdc4c748af26b18199 (Narngulu licence L5425/1989/12, Table 2, separate water routes)",
         "https://scholar.sun.ac.za/items/af06a1a7-9644-41c9-991c-864b95246e79/full (Namakwa, Table 4.3, untreated and neutralised leach liquor)",
-        "https://zenodo.org/records/24278693 (published exchange 10 in records 4976, 4977 and 5038)"
+        "https://zenodo.org/records/24278693 (published exchange 10 in records 4976, 4977 and 5038)",
+        "https://www.epa.gov/sites/default/files/2015-10/documents/ore-mining_dd_1982.pdf#page=310 (Florida titanium mine and mill 9906, mixed treated discharge and Table VIII-72)",
+        "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-5012%2120190226T124900.556+GMT#page=44 (Atlas–Campaspe assessment, p. C-5, salt-wash and reverse osmosis reject reuse)"
       ]
     },
     {

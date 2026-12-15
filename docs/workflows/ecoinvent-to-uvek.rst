@@ -23005,6 +23005,22 @@ emissions.
 `ARPANSA Technical Report 165, sections 2.3.2–2.3.3 <https://www.arpansa.gov.au/sites/default/files/legacy/pubs/technicalreports/tr165.pdf#page=19>`_,
 `US EPA ore mining and dressing development document, section IX, titanium ores <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101NALC.TXT>`_.
 
+The EPA also reports an operating example from a Florida titanium
+mine and mill. Its combined mine water, runoff and caustic pond
+overflow passed through acid-assisted coagulation and settling,
+then pH adjustment and final ponds. The mean treated discharge had
+less than 10 mg/L of suspended solids. Using that concentration
+as a scenario gives less than 35.2 mg of discharged suspended solids
+per kg of ilmenite or rutile, and less than 32 mg per kg of zircon,
+at the recorded CLIC volumes. These are outlet loads for a mixed
+stream. They give neither the mass removed nor the treatment inputs.
+The Australian Atlas–Campaspe design separately returns reverse
+osmosis reject and salt-wash water to the site's water system.
+The two examples support different water routes. The global survey
+does not give the shares needed to apply either route to its discharge.
+`US EPA, Florida titanium mine and mill, Table VIII-72 <https://www.epa.gov/sites/default/files/2015-10/documents/ore-mining_dd_1982.pdf#page=310>`_,
+`Atlas–Campaspe assessment, HMC treatment facility, p. C-5 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-5012%2120190226T124900.556+GMT#page=44>`_.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
