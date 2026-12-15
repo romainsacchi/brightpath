@@ -37003,6 +37003,21 @@ per kilogram of liquid aluminium (4331) uncertain. The exchange
 remains open with its archived mass.
 `Aluar hazardous landfill assessment, sections III.A.2 and III.C.3.8 <https://www.ambiente.chubut.gov.ar/wp-content/uploads/2020/08/EsIA-Relleno-Seguridad-Aluar_compressed.pdf#page=26>`__.
 
+Aluar's operating reports place the start of the new off-site
+landfill in October 2021. Use its evaporation pond and off-site
+haul only to describe the later facility. For a 2019 Aluar
+scenario, the relevant historical site to investigate is the older
+on-site RAAI4. The later reports also distinguish spent pot material
+sold for recovery from August 2019, fine carbon powder from anode
+production tested for sale, and a non-hazardous coal-dust stream
+reported as recycled in 2023–2024 (6,667 tonnes). The regional table
+gives no breakdown of the material sent to landfill by plant or
+waste type. None of these recovery quantities can be used to split
+the reported landfill mass or choose a treatment for the whole
+exchange.
+`Aluar 2022–2023 sustainability report, pp. 46, 82 and 88 <https://soluciones-arquitectura.aluar.com.ar/assets/admin/archivos/menu_principal/pdf/70/Reporte_de_Sustentabilidad_2022-2023.pdf#page=46>`__ and
+`Aluar 2023–2024 sustainability report, note 33 <https://soluciones-arquitectura.aluar.com.ar/assets/admin/archivos/menu_principal/pdf/132/Reporte-de-Sostenibilidad-Aluar-2023-2024-ingle%CC%81s.pdf#page=104>`__.
+
 Alba recorded 3,315 and 2,825 tonnes of non-hazardous carbon dust
 landfilled in 2017 and 2018 respectively. Its 2021 report identifies
 the contaminated shot-blast fraction as hazardous landfill material
