@@ -26867,6 +26867,22 @@ ore denominator matters. The flowsheet gives neither the bypass share
 for the archived balance nor the form of its iron purchase.
 `South African Water Research Commission, reclaimed feed share and grinding routes <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf#page=158>`_.
 
+Andrae's tables give 20.0 g of iron per kWh of total site electricity
+for Australia and 22.6 g for South Africa. If all the reported iron
+were grinding media and mills used half the site power, the rates would
+be about 40 and 45 g per kWh of mill electricity, within Ballantyne's
+observed modern range. The archived inventories give no mill electricity
+share. The iron, cyanide, lime and carbon totals are also all about
+3.7 times larger in the South African balance. Their similar proportions
+do not establish independent evidence for the material form. If the
+input is confirmed as grinding media, the supply needs the ball-making
+stage as well as steel. Ballantyne's Table 2 assigns different energy
+requirements to forged and cast media. Its listed manufacturing inputs
+do not sum to their subtotals, so the table is a comparison of routes
+and does not provide a complete manufacturing inventory for a helper.
+`Andrae et al., regional iron and electricity inputs <https://doi.org/10.1021/es0709829.s001>`__,
+`Ballantyne, Table 2 and Figure 4 <https://www.ausenco.com/assets/images/Quantifying-the-Additional-Energy-Consumed-by-Ancillary-Equipment-and-Embodied-in-Grinding-Media-in-Comminution-Circuits_Grant-Ballantyne.pdf#page=5>`_.
+
 Two other inventories use the same pellet market. The follow-up study
 of Chinese tungsten concentrate uses pig iron for the separate iron
 input. The conversion restores that proxy for the purchase. The same
