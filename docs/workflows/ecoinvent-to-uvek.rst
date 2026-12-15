@@ -22846,6 +22846,28 @@ influent to the whole row would require a substantial unrecorded
 source of chlorine. The split between saline wastewater, other
 process water and utility water remains unknown, as does the
 treatment stage of the recorded volume.
+
+The Shandong expansion plans a 1,000 m³/day plant for process
+effluent from a 60,000-tonne/year pigment expansion. Even allowing
+365 days at treatment capacity, that would handle at most
+6.1 litres per kilogram at the expansion's nominal output. Its
+process system neutralises, settles and filters the polluted
+streams, then concentrates dissolved salts before sending the
+treated water to the industrial park. The full CLIC volume is
+about four times that capacity per kilogram. This comparison
+cannot establish the CLIC treatment split, but it rules out using
+that design per kilogram of pigment as evidence for treating the
+entire CLIC volume in the plant's process effluent system.
+
+The CLIC worksheet purchases 34.4 kg of tap and deionised
+water in total and reports 2.48 litres as a separate direct release
+to water. It does not say whether this release is part of the
+24.6 litres sent to treatment or a different stream. A helper would
+need to identify the flow at each treatment inlet and reconcile
+direct and treated water before assigning a discharge.
+`Shandong Xianghai chloride expansion, sections 8.2.2 and 8.3.1 <https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF#page=121>`_,
+`RAWCLIC titanium workbook, PR2 rows 27–28, 36 and 49 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
+
 `China Ministry of Ecology and Environment, titanium dioxide wastewater guidance development report, Tables 5-5 and 5-7 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=15>`_.
 `RAWCLIC titanium workbook, PR1 row 33 and PR2 row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Ningbo Xinfu environmental assessment, sections 3.4, 3.10.2 and 3.12 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3428/site/attach/0/244ba378913240baabcb88fc9788d8c6.pdf#page=153>`_,
