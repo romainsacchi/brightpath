@@ -32060,6 +32060,30 @@ wafer. The underlying supply and recovery arrangements are unclear, so
 treating that entire volume as a separate purchase could double count
 nitrogen generated with electricity already included at the fab.
 
+Taiwan's industrial development report identifies a 70:30 mix of
+propylene glycol methyl ether (PGME) and its acetate (PGMEA) as a
+common photoresist thinner. A Ningbo plant assessment independently
+gives inputs of 0.702 kg of PGME and 0.301 kg of PGMEA per kilogram of
+packaged thinner at design capacity. This covers blending and
+purification of electronic-grade inputs. The assessment estimates
+12.5 mg of stack non-methane hydrocarbons per kilogram of product
+after treatment. On the 2021 Fab 15B average, the same blend would
+imply about 9.0 kg of PGME and 3.85 kg of PGMEA per incoming wafer.
+The fab's filing does not report that split. Its photoresist and
+developer are separate inputs.
+
+The UVEK 2025 catalogue has no named PGME or PGMEA supply. It lists
+dipropylene glycol monomethyl ether, which is a different compound.
+The Ningbo balance can support a thinner blending estimate once
+the two upstream solvent inventories are established. TSMC reports
+qualifying recovered electronic-grade PGME/PGMEA at Fab 15B in 2026.
+Its older route sent recovered solvent to industrial markets. The
+later qualification gives no basis for assuming closed-loop
+electronic-grade reuse in the 2021 wafer inventory.
+`Taiwan Industrial Development Administration, thinner formulation, Figure 41 <https://www.ida.gov.tw/ctlr?PRO=filepath.DownloadFile&f=executive&id=19236&t=f#page=151>`__,
+`Ningbo thinner plant assessment, Tables 2-5 and 4-5–4-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3499/site/attach/0/c8f27ae7750848dd82e8ce8360c9a06f.pdf#page=13>`__,
+`TSMC, electronic-grade solvent recovery and reuse <https://esg.tsmc.com/_next/articles/389>`__.
+
 The Taiwan emissions registry guide reproduces the fab's 2021 figures
 of 319,327 tonnes of Scope 1 and 1,670,452 tonnes of Scope 2 CO₂e for
 facility B23B6125. These correspond to 194 and 1,017 kg CO₂e per
