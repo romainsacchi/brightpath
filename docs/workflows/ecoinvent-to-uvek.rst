@@ -2573,6 +2573,19 @@ coal assay. It calls for checking any missing carbon inputs and whether
 the reported emissions share the same boundary as the coal purchase.
 `IPCC default coking-coal factors, Table 1 <https://www.legislation.gov.uk/eur/2018/2066/annex/VI/division/1/data.xht>`_.
 
+Usiminas measured 78.5–85.2% carbon by dry mass in five coking
+coals from the US, Australia and Canada. Its reference blend had
+28% Brazilian petroleum coke. The assays and blend recipe imply
+83.4% carbon in the dry blend, or 76.7% at the pilot test's 8%
+target moisture. The imported coal portion alone gives 80.4% on a
+dry basis. A low-volatile coal at the upper end of the assays could
+meet the workbook's carbon threshold at low moisture. The measured
+range makes that physically plausible. It does not identify the
+purchased grade or show that the recorded hard-coal quantity includes
+petroleum coke. The quantities and source scope still need to be
+checked together before approving a supplier for the three branches.
+`Usiminas pilot study, Tables 1 and 2 and section 2.2 <https://www.scielo.br/pdf/remi/v73n2/2448-167X-remi-73-02-0189.pdf#page=2>`__.
+
 A read-only check used native hard-coal mines, one-way ocean distances
 to Sepetiba, export rail and a storage and inland-delivery sensitivity.
 The industry estimate for 2017 gives approximately 45% US and 40%
