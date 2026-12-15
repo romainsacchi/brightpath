@@ -4777,14 +4777,23 @@ in the furnace or how much leaves the plant for treatment.
 
 The Ningxia Jiamingyuan project gives about 1.11 kg of purchased
 calcium–silicon granules and 0.108 kg of slag per kg of finished product.
-Its induction line remelts already produced alloy and can only
-inform a separate finishing scenario. Do not add it to the European
-furnace figures without evidence that this remelting step is needed.
+Its induction line remelts already produced alloy. The assessment
+reports 31.9 GWh per year for the site and 25,000 tonnes per year of
+combined alloy output. This gives a design average of 1.276 kWh per
+kg of finished product without distinguishing the calcium–silicon line.
+The shared water balance gives 2.40 cubic metres per operating day of
+fresh cooling makeup, of which 2.28 are accounted for as losses and
+0.12 are reused to suppress dust. The site also sells non-chromium
+slag for recovery. Its gross slag mass cannot be treated as a landfill
+exchange. At the CLIC dose, the average power corresponds to a further
+0.00255 kWh per kg of ferronickel if this remelting step applies.
+The Australian workbook gives the alloy name and mass. It does not
+specify whether its supplier crushes or remelts the tapped alloy.
 The archive exchange stays open pending a finished-alloy recipe with
 a consistent dust and slag balance, power supply and paste finishing.
 `Chinese Ministry of Ecology and Environment, 2021 ferroalloy factors, p. 11 <https://www.mee.gov.cn/uplodfile/3140%E9%93%81%E5%90%88%E9%87%91%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=12>`_,
 `Earlier Chinese industrial pollution census, ferroalloy factors, p. 1219 <https://shanghai.chinatax.gov.cn/zcfw/zcfgk/hbs/202105/P020210531357499266035.pdf#page=1226>`_,
-`Ningxia Jiamingyuan assessment, finishing process and Table 3.2-2 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202501/P020250124620554441781.pdf#page=91>`_.
+`Ningxia Jiamingyuan assessment, section 2.7 and Tables 3.2-2 and 3.4-11 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202501/P020250124620554441781.pdf#page=91>`_.
 
 Finardi's historical smelter survey gives a separate check on the
 calcium balance. If the 0.90 kg of limestone in the European table
