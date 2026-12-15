@@ -39745,6 +39745,23 @@ stream before applying either specification.
 `Vale Sudbury merchant copper concentrate, product specification <https://vale.com/documents/d/guest/sudbury-concentrates>`__,
 `South African production stages and concentrate reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/documentation>`_.
 
+Both BAT4EVER formulas link to the same Canadian nickel intermediate
+at row 203. The sulfate recipe uses 3.2 kg of the intermediate and
+the class 1 recipe uses 1.8 kg. On that common input basis the
+concentrate credits are 10 and 0.44 g per kilogram of intermediate,
+a factor of 22.5 apart. The two refining recipes cite different Nickel
+Institute studies, and the workbook provides neither a recovery
+balance nor a derivation for the credit quantities. A single common
+coproduct yield would therefore need additional evidence. The Nickel
+Institute's current guidance generally allocates the impacts of
+metallic coproducts by mass or economic value, and reserves
+substitution credits for non-metallic coproducts. Applying that
+guidance here would require rebuilding the foreground's coproduct
+accounting. Preserve both recorded credits for the conversion review
+and check equivalence at the concentrate gate.
+`BAT4EVER workbook, sheet 0.Ni, rows 120, 138, 182, 203, 370, 389 and 429 <https://zenodo.org/records/12724732>`__,
+`Nickel Institute, guidance for nickel production, section 7.2.2 <https://nickelinstitute.org/media/xp5ha1fr/202412-how-to-calculate-ghg-emissions-from-nickel-production.pdf>`__.
+
 The formaldehyde purchases use the separate active-mass approval
 described above. The class 1 nickel worksheet specifies liquid hydrogen,
 while the CLIC link specifies low-pressure gas. Its underground
