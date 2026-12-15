@@ -21538,6 +21538,30 @@ report also confirms the use of both onsite and purchased electricity.
 `Tunhe stock-exchange filing, printed pp. 8-1-180 and 8-1-308 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202211/RAS_202211_000184750BED753FE8D9DDF65C4B0F3F.pdf>`_,
 `Tunhe commissioning report, Table 2-5 and section 9.1 <https://sthjt.xinjiang.gov.cn/xjepd/eportal/fileDir/xjepb/resource/cms/article/1964/undefined/2017060119253863033.pdf>`_.
 
+The Sanlong design identifies nominal molecular mass 1,000 PTMEG
+as a commercial grade for thermoplastic polyurethane. At capacity,
+its two lines make 65,000 tonnes of THF per year, send 55,500 tonnes
+to polymerisation and sell 9,500 tonnes. The internal transfer is
+0.991 kg per kilogram of the 56,000 tonnes of mixed-grade PTMEG.
+The plan does not give the production share or reagent balance for
+the grade used in cable jackets. It confirms that a separate
+merchant THF stream leaves the plant. Charging all THF production
+to polymerisation would count about 17% too much THF at the stated
+output rates.
+
+Sanlong buys steam from an industrial heat network. Both supply pipes
+running at their rated flow for 8,000 hours would deliver up to
+3.71 kg of steam per kilogram of PTMEG if assigned wholly to the
+polymer. At the same denominator, the combined production design
+reports 0.308 kg of process wastewater and 29 mg of treated-stack
+THF per kilogram. These are screening figures across the two
+production stages. They cannot be added in full to a helper that
+already buys finished THF. Grade-specific utility consumption and
+the split at the transfer between units are still missing.
+`Sanlong assessment, Table 4.1-1, commercial grades and internal transfers <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3249/site/attach/0/51330a4a375843e695be25677ce77e92.pdf#page=75>`__,
+`Sanlong assessment, Table 4.1-4, steam network capacity <https://epb.hangzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=51330a4a375843e695be25677ce77e92.pdf#page=79>`__,
+`Sanlong assessment, section 4.2.6, modeled stack releases and process wastewater <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3249/site/attach/0/51330a4a375843e695be25677ce77e92.pdf#page=84>`__.
+
 The industrial extrusion benchmark of 0.53 kWh per kg covers the
 machine alone. At the archived mass of 130.005 kg of sheath, that
 would use about 69 kWh. The UVEK European and Chinese medium-voltage
