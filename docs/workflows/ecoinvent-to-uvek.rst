@@ -5350,6 +5350,32 @@ A helper still needs shaft-furnace fuel use, matte output and the primary
 gas-treatment burden on the same basis.
 `European Commission, non-ferrous metals reference, sections 3.3.3.2 and 3.3.3.6 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`__.
 
+Table S3 reports an annual input of 85 tonnes of 56% copper
+matte, or 47.6 tonnes of contained copper. The archived dose is
+0.369 g of gross matte per kg of cathode and agrees with the
+rounded output in that table. Poland's national trade tables give
+no 2012 imports under CN 7401 00, which covers matte and cement
+copper. The evidence supports evaluating domestic supply and
+interplant transfers. The trade tables cannot identify the source
+of the 85 tonnes or establish whether upstream production is
+already counted.
+
+The shaft-route inventory in Table S3 reports 58,000 tonnes of
+lump coke and 32,000 tonnes of coke breeze for 900,000 tonnes
+of concentrates. This gives 100 kg of combined coke per tonne
+of concentrate across the reported route. A Polish shaft-furnace
+example distinguishes 3% coke mixed into the concentrate from a
+further 5% lump coke on the total furnace charge. The different
+denominators and the use of other copper-bearing feed prevent
+assigning the full annual coke total per kilogram of matte.
+Legnica's final sulfur removal also treats the sulfuric-acid
+plant's tail gas. A matte-only inventory needs the contribution
+from its own gas stream before assigning the shared treatment.
+`Kulczycka et al., supporting Table S3 <https://onlinelibrary.wiley.com/doi/10.1111/jiec.12369>`__,
+`Polish Geological Institute, 2012 Minerals Yearbook, Tables 8–9 <https://www.pgi.gov.pl/images/surowce/2012/Minerals_Yearbook_of_Poland_2012.pdf#page=174>`__,
+`Polish Patent PL185036B1, shaft-furnace example and separate fuel bases <https://patents.google.com/patent/PL185036B1/pl>`__,
+`European Commission, non-ferrous metals reference, sections 3.3.3.2 and 3.3.3.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`__.
+
 The aluminium-tab inventories buy primary ingot through a wrought-alloy
 market link and record casting infrastructure and sheet rolling separately.
 The source market link supplies generic primary ingot. The native European

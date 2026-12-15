@@ -15700,7 +15700,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Table S3 records 56% copper matte as a separate flash-furnace feed. The original RAWCLIC workbook puts the reported matte mass on a copper sulfate link, and CLIC identifies that link as a known mapping error. The European industrial reference documents a Polish shaft route that burns cleaned furnace gas in a local power plant and removes sulfur from the resulting flue gas. The converter treats its own gas separately. A matte helper needs the shaft-stage fuel and gas-treatment balance per kilogram of matte, without counting the later conversion to blister. Preserve the archived amount until a supplier covering that boundary is reviewed.",
+      "basis": "Table S3 records 85 tonnes of 56% copper matte as a separate flash-furnace feed in 2012. The original RAWCLIC workbook puts the reported matte mass on a copper sulfate link, and CLIC identifies that link as a known mapping error. Poland's trade yearbook reports no 2012 imports in the category covering copper matte and cement copper. This supports evaluating a domestic supply or internal transfer but does not establish which plant produced the matte or whether its production was already counted. The European industrial reference documents a Polish shaft route that burns cleaned furnace gas in a local power plant and removes sulfur from the resulting flue gas. At Legnica the final removal step also handles tail gas from the converter's sulfuric-acid plant. A matte helper needs the shaft-stage fuel, its share of shared gas treatment, and a check for internal transfer before adding new upstream burdens. Preserve the archived amount until a supplier covering that boundary is reviewed.",
       "links": [
         {
           "consumer_id": 4509,
@@ -15725,7 +15725,8 @@
         "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, flash-furnace matte input)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR15_Cu_PO_FlashFurnace, row 13, MD5 bb3adfa4acddc29c354df6671b148a24)",
         "https://zenodo.org/records/24278693 (CLIC 4509, publication 6710 and B04 note)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (sections 3.3.3.2 and 3.3.3.3, shaft off-gas and separate matte conversion)"
+        "https://www.pgi.gov.pl/images/surowce/2012/Minerals_Yearbook_of_Poland_2012.pdf#page=174 (Tables 8 and 9, CN 7401 00 trade)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (sections 3.3.3.2, 3.3.3.3 and 3.3.3.9, shaft off-gas, conversion and shared final desulfurisation)"
       ]
     },
     {
