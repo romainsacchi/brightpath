@@ -18595,6 +18595,21 @@ Both inventories already include the lime used to neutralize the water.
 `Engels et al., supplementary Table 7 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Published CLIC archive, records 2003 and 4556 <https://zenodo.org/records/24278693>`_.
 
+For 4556, the reported 180 kg of hydrofluoric acid could supply up to
+171 kg of fluorine per tonne of graphite on an active-acid basis. If
+all of it went to the reported 917 kg of sludge, this would be 18.6%
+fluorine by mass and about 351 kg of dry calcium fluoride. The Jixi
+graphite design estimates 60% moisture in its own filter cake.
+Combining both assumptions would leave only about 16 kg of room for
+other dry solids in the reported sludge. A published graphite design
+describes gypsum and metal hydroxides alongside calcium fluoride.
+The Qingdao plant sends its separately generated sludge to recovery.
+These comparisons leave the composition and leaching of the material
+sent to landfill open. The existing lime, water treatment and
+three-kilometre freight remain separate.
+`Jixi graphite project assessment, sludge balance and classification <https://www.jixi.gov.cn/jixi/c100078/202312/281866/files/%E9%B8%A1%E8%A5%BF%E5%93%88%E5%B7%A5%E5%A4%A9%E7%84%B6%E7%9F%B3%E5%A2%A8%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A75%E4%B8%87%E5%90%A8%E5%A4%A9%E7%84%B6%E7%9F%B3%E5%A2%A8%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE.pdf#page=125>`__,
+`Graphite purification patent, paragraph 158 <https://patents.google.com/patent/EP4547607A1/en>`__.
+
 A landfill for inorganic process residues is closer to the reported
 disposal route than one for petroleum sludge, but its material-specific
 releases also need to fit. The wafer-production residue model uses a

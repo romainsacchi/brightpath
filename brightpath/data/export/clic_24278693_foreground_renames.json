@@ -19805,7 +19805,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Engels et al. Table 7 identifies this material as calcium sludge from graphite acid purification, not petroleum refinery sludge. The archived quantity matches the reported mass sent to sludge landfill. The UVEK petroleum refinery sludge treatment uses a different waste composition and leachate model. Keep this disposal separate from the neutralized water and verify a suitable landfill service for the calcium residue without changing its reported mass.",
+      "basis": "Engels et al. Table 7 identifies calcium sludge from graphite acid purification and reports 917 kg sent to landfill per tonne of product. The UVEK petroleum refinery sludge uses a different waste and release model. The 180 kg hydrofluoric acid input could supply up to 171 kg of fluorine on an active-acid basis, or 18.6% of the reported sludge mass if all of it were captured there. As calcium fluoride that would be about 351 kg of dry mineral. The Jixi design gives 60% moisture for a different graphite sludge, which would leave only 16 kg of other dry matter if both assumptions were applied here. Qingdao's analogous lime-treatment sludge is sent for recovery, while a separate graphite design reports a mixed filter cake. These sources constrain a landfill scenario but do not establish the archived sludge moisture, fluoride phases, leachability or receiving landfill. Preserve the disposal mass, the separate three-kilometre haul, the existing lime and the neutralized wastewater.",
       "links": [
         {
           "consumer_id": 4556,
@@ -19828,7 +19828,10 @@
       ],
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 7, calcium sludge and landfill freight)",
-        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, purification outputs)"
+        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, purification outputs)",
+        "https://www.jixi.gov.cn/jixi/c100078/202312/281866/files/%E9%B8%A1%E8%A5%BF%E5%93%88%E5%B7%A5%E5%A4%A9%E7%84%B6%E7%9F%B3%E5%A2%A8%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A75%E4%B8%87%E5%90%A8%E5%A4%A9%E7%84%B6%E7%9F%B3%E5%A2%A8%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE.pdf#page=125 (Jixi projected dewatered sludge mass and classification steps)",
+        "https://patents.google.com/patent/EP4547607A1/en (paragraph 158, mixed calcium fluoride, gypsum and metal hydroxides)",
+        "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B3%B0%E5%92%8C%E8%83%BD%E6%BA%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%90%83%E5%BD%A2%E7%9F%B3%E5%A2%A8%E5%8F%8A%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%EF%BC%88%E4%B8%80%E6%9C%9F%EF%BC%89%E7%AB%A3%E5%B7%A5%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E9%AA%8C%E6%94%B6%E7%84%A0%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_220359302_134820696.pdf#page=21 (Qingdao commissioning report, Table 4-3, sludge for recovery)"
       ]
     },
     {
