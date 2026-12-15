@@ -40604,6 +40604,18 @@ the supplier or scaling the shared transport and storage service.
 `IPCC capture report, section 3.4.5.1 <https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_wholereport.pdf#page=139>`_,
 `IEAGHG, capture energy benchmarks, Table 3-2 <https://publications.ieaghg.org/technicalreports/2010-TR2%20Environmental%20Evaluation%20of%20CCS%20Using%20Life%20Cycle%20Assessment%20%28LCA%29.pdf#page=24>`_.
 
+The White Rose design gives a separate check on the gross-to-net
+boundary. Its full-load oxy-fuel design is rated at up to 448 MW
+gross and about 300 MW net, a difference of about 0.49 kWh per
+net kWh. This includes the plant's auxiliary loads. The process
+balance separates the purification vent from the compressed CO₂
+sent to the pipeline. It also places pipeline pumping and injection
+downstream of the electricity plant. This coal-fired steam-cycle
+design provides a boundary check. The loads and capture amounts
+need an oil-fired combined-cycle basis before use in CLIC 57.
+`White Rose basis of design, sections 2.2.2 and 3.6 <https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/532014/K02_Full_Chain_Basis_of_Design.pdf>`_,
+`White Rose heat and material balances, Table 2.2 <https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/532017/K23_Heat_And_material_balances.pdf#page=10>`_.
+
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation
