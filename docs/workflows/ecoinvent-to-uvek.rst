@@ -49662,6 +49662,27 @@ still need a model that accounts for these pathways.
 `Kilgo et al., sections 2.4–2.5, 3.4–3.5 and Figure 4 <https://www.osti.gov/servlets/purl/1976925#page=9>`_,
 `Field measurements from six municipal landfills, sections 3.1 and 3.3–3.4 <https://pmc.ncbi.nlm.nih.gov/articles/PMC13492471/>`_.
 
+The workbook specifies 33 g of electrolyte in an 86.15 g cell. If
+the five chemical inputs are normalised to a finished blend before
+losses, the salt contributes about 36 g of fluorine per kilogram of
+cells. Using the unnormalised salt coefficient gives 54 g. With the
+reported binder included, those accounting scenarios send about 3.5
+and 4.8 g of fluorine to incineration in the baseline per kilogram of
+spent cells. Neither scenario measures the composition of the
+finished electrolyte or the releases from the treatment plant.
+
+A published LiFePO₄ pack study accounts for fluoride-bearing
+scrubber solids and measures a separate solid pyrolysis residue. It
+first dismantles the cells, sends plastics to incineration and treats
+the remaining cell material by pyrolysis. A separate electrolyte
+disposal study models treatment after separating the liquid from the
+rest of the battery. Both approaches leave the distribution of
+fluorine and metals across stack gas, scrubber residues and bottom ash
+for the whole-cell incineration scenario unresolved.
+`BAT4EVER workbook, 9.Cell EU B6 and B38 and 6.Electrolyte B68–B72 <https://zenodo.org/records/12724732>`__,
+`LiFePO₄ pack disposal study, sections 2.1 and 3.1 <https://www.mdpi.com/1660-4601/17/23/8828>`__ and
+`Plachý et al., electrolyte treatment, sections 2.1–2.3 <https://doi.org/10.1080/17518253.2026.2640679>`__.
+
 The BAT4EVER spodumene routes to lithium hydroxide and lithium carbonate
 (CLIC 3871 and 3875) use a shared high-purity ground limestone helper.
 The workbook links to synthetic precipitated calcium carbonate, but the
