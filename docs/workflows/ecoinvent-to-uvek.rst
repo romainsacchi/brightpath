@@ -6382,6 +6382,18 @@ wastewater sludge.
 `Ganzhou Longnan separation design, section 4.5.2.4 and Table 4.5-24 <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202309/c4c204349ba6429086989fb379c1d5a3/files/b21c3ac1a68f4c5b8dd741cf24640134.pdf#page=115>`__,
 `Survey of southern Chinese ion-adsorption rare-earth residues, section 3.2 <https://html.rhhz.net/ZGFSWS/HTML/2019-3-299.htm>`__.
 
+The separate Sanming Baofu fluoride design estimates 5.1 tonnes of
+wastewater-treatment sludge per year for 3,500 tonnes of fluoride
+capacity, about 1.46 kg per tonne on its reported basis. It lists
+another 6.1 tonnes of alkaline scrubber sludge as a separate stream.
+Both are earmarked for external recovery. The design gives no
+receiving process, and fluorination uses a different feed and waste
+chemistry from oxide separation. This supports keeping the two
+sludge streams separate when looking for a treatment model. It
+gives no moisture factor or treatment inventory for the older
+Sanming oxide design.
+`Sanming Baofu environmental assessment, section 2.8.4 and Table 2.8-6 <https://oss.fjhb.org/202404/02/113001/4731/%E5%AE%9D%E6%B0%9F%E6%96%B0%E6%9D%90%E6%96%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf>`_.
+
 Sanming Jinniu operated a local cement-kiln waste service. Its
 2015 capacity was 46,000 tonnes per year across several waste
 streams, including municipal sludge and hazardous waste. The
