@@ -42699,9 +42699,25 @@ basis, compared with 1.93 g per kg in the native UVEK inventory.
 The Italian report separately cites a monitored annual release of
 about 10 kg, without giving the corresponding annual production.
 The same abatement system handles several lines and still emits
-tetrafluoromethane. The Italian figure supports the plausibility
-of a low-HFC-23 scenario. Applying it to Dongyue would require
-evidence of comparable capture across the facility.
+tetrafluoromethane (CF₄). The Italian inventory attributes about 35%
+of the CF₄ leaving the historical shared system to formation during
+treatment. It reports the series under HCFC-22 production for national
+accounting, using monomer output to estimate historical releases.
+That sector label alone does not assign the release to precursor
+manufacture. UVEK 2025 provides a CF₄ air flow. Its Dutch HCFC-22
+producer has no direct CF₄ exchange, so pulling in that producer
+does not supply the Italian treatment release. The helper still
+needs the share of the shared release attributable to monomer production.
+
+The European release register shows that reported whole-site
+perfluorocarbon emissions fell from 117.7 tonnes in 2019 to 39.4
+tonnes in 2021. Italy reports an abatement upgrade from 2020.
+The register gives no corresponding monomer output or breakdown
+by individual gas. The decline supports using matched production
+and emissions from the same operating period. The earlier HFC-23
+figure supports a low-emission precursor scenario. Applying it to
+Dongyue would require evidence of comparable capture across the
+facility.
 
 The German environment agency also publishes an aggregated European
 TFE profile. Its metadata identify ecoinvent as the source, so its
@@ -42710,6 +42726,8 @@ OECD's European compilation pools site-level permitted and reported
 amounts. It gives no matched monomer output for calculating a
 per-kilogram emission rate from those amounts.
 `Italy's national greenhouse gas inventory, section 4.10.1 <https://unfccc.int/sites/default/files/resource/NID2025_Italy_stampa.pdf#page=155>`_,
+`Italy's 2026 national inventory, accounting for CF₄ at Spinetta Marengo <https://www.isprambiente.gov.it/files2026/pubblicazioni/rapporti/rpporto-428_26_nid2026_italy_stampa.pdf#page=155>`_,
+`OECD fluoropolymer synthesis report, Table A H.4, reported site emissions <https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/synthesis-report-on-understanding-fluoropolymers-and-their-life-cycle_2ed189aa/35b035df-en.pdf#page=135>`_,
 `German Environment Agency, ProBas TFE profile and provenance <https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=3c69bb41-073e-5a82-914b-69a56f05029a>`_,
 `OECD fluoropolymer synthesis report, Table A H.3 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/synthesis-report-on-understanding-fluoropolymers-and-their-life-cycle_2ed189aa/35b035df-en.pdf#page=134>`_.
 
