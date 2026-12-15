@@ -29221,6 +29221,19 @@ crushing, screening or external freight, so the exact link stays open.
 `Taranto 2011 permit, Tables 50 and 51 <https://va.mite.gov.it/File/Documento/291749#page=245>`_,
 `Italian environment ministry, Taranto remediation plan, printed pp. 36–37 <https://www.mase.gov.it/sites/default/files/Piano%20Comitato%20Esperti.pdf#page=37>`_.
 
+The Taranto remediation plan reports 15.951 kg of scale generated per
+tonne of hot-rolled coils and sheets. It splits that scale between
+onsite sintering, onsite briquetting and offsite recovery without
+reporting the shares. Even at full recovery to sinter, generating
+17,758 tonnes at that rate would require about 1.11 million tonnes
+of hot-rolled coils and sheets per million tonnes of solid steel in
+Figure 3. The study excludes hot rolling from its modeled boundary.
+The rate therefore cannot identify the archived charge as wholly
+rolling scale or establish its onsite preparation. A BrightPath
+dry run still held the scrap link in the exact sinter inventory.
+`Italian environment ministry, Taranto remediation plan, printed p. 36 <https://www.mase.gov.it/sites/default/files/Piano%20Comitato%20Esperti.pdf#page=36>`_,
+`Renzulli et al., Figure 3 and system boundary <https://doi.org/10.3390/su8080719>`_.
+
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised
 coal injection in Figure 4, divided by the reported pig-iron output.
