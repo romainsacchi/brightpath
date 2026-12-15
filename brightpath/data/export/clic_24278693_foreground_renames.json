@@ -16335,14 +16335,15 @@
       ],
       "archived_amount": 0.058753,
       "archived_amount_sign": 1,
-      "basis": "The SHIFT6m author file explicitly uses copper carbonate as a proxy for strontium carbonate. The strontium dose follows the same scaling as the barium, potassium and sodium carbonates and zircon sand in the EPA LCD glass recipe. This supports 0.058753 kg of strontium carbonate, not contained strontium or strontium oxide. The published RAWCLIC carbonate market depends on a process whose sodium sulfide substitution credit has no approved supplier. A separate Yuantai design uses direct conversion with ammonium carbonate. Montevive site data can inform the ore stage, but Yuantai's permit gives no line-specific inputs or releases for finished carbonate and its coproducts. Keep this exchange blocked pending a compatible finished carbonate supply.",
+      "basis": "The SHIFT6m author file explicitly uses copper carbonate as a proxy for strontium carbonate. The strontium dose follows the same scaling as the barium, potassium and sodium carbonates and zircon sand in the EPA LCD glass recipe. This supports 0.058753 kg of strontium carbonate, not contained strontium or strontium oxide. The published RAWCLIC carbonate market depends on a process whose sodium sulfide substitution credit has no approved supplier. A separate Yuantai design uses direct conversion with ammonium carbonate. The full assessment provides a product-specific drying benchmark of 2.31 MJ of natural gas per kilogram at design output and identifies the processing and recycling of acid and ammonia scrubber liquids. The published assessment redacts the conversion material and water balances. Montevive data can inform the ore stage. A finished carbonate supply still needs the fresh reagent and coproduct balances and a split of shared utilities.",
       "evidence": [
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 62)",
         "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 47)",
         "https://19january2017snapshot.epa.gov/sites/production/files/2015-04/documents/ch2.pdf#page=119 (EPA Table 2-56, LCD glass carbonate and zircon sand masses)",
         "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (RAWCLIC strontium carbonate production and its sodium sulfide substitution credit)",
         "https://www.tandfonline.com/doi/pdf/10.1080/08827508.2025.2529826#page=10 (Table 3, Montevive mine operating data)",
-        "https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2 (Yuantai direct conversion project and product lines)"
+        "https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2 (Yuantai direct conversion project and product lines)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202504/P020250425373004387315.pdf#page=126 (Yuantai full assessment, sections 3.8.2–3.9.4 and Table 3.15-1)"
       ],
       "links": [
         {

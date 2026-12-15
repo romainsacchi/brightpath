@@ -31957,7 +31957,21 @@ pure strontium sulfate and 0.651 kg of ammonium carbonate and yields
 0.895 kg of ammonium sulfate before losses. UVEK has ammonium carbonate
 and calcium chloride, and its ammonium sulfate is expressed as nitrogen
 mass. The approval describes the proposed plant but gives no
-line-specific inventory of fresh reagents, utilities or releases.
+line-specific inventory of fresh reagents and shared utilities.
+
+The full environmental assessment separates the industrial carbonate
+dryer from the high-purity line. At the design rate of 3,500 tonnes
+per year, the industrial dryer uses about 0.0716 normal cubic metres
+of natural gas, or 2.31 MJ of fuel, per kilogram of product. The
+reported combustion factors imply about 66 mg of nitrogen oxides
+and 14 mg of sulfur dioxide per kilogram at that stage. The crude
+carbonate line routes acid scrubber liquor to strontium chloride
+production and ammonia scrubber liquor to ammonium sulfate
+production. Its public version redacts the conversion material and
+water balances. The drying figures can support the finishing stage.
+The shared utilities, fresh reagents, coproducts and residual waste
+still need a common production basis before using this supplier.
+`Yuantai environmental assessment, sections 3.8.2–3.9.4 and finishing stack DA008 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202504/P020250425373004387315.pdf#page=126>`__.
 
 For the ore stage, Montevive's 2021 high-grade case reports about 0.349 L
 of diesel, 0.108 kWh of electricity, 13.6 L of water and 0.0548 kg of
