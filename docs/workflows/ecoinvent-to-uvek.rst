@@ -41,7 +41,16 @@ diborane, silicon nanowire powder and Wulf furnace dust changes added
 four individual passes and six passes with dependencies. No previous
 pass was lost in that comparison.
 
-The same-day rerun verifies the sodium hydrosulfide links for Canadian
+The later full rerun at commit ``da9c8d02`` verifies 4,531 inventories
+individually and 3,916 with all their foreground dependencies. The newly
+approved delivered coking coal makes the steel ingot inventory (4579)
+pass both checks and clears the dependency of the downstream CLIC record
+4580. All 41 CLIC users of the Chinese hard coal market pass that
+supplier check. The lead and ferronickel inventories (4625 and 4723)
+still have separate waste-treatment blockers. Every inventory that
+passed the previous run also passes this rerun.
+
+An earlier same-day rerun verifies the sodium hydrosulfide links for Canadian
 nickel (3884) and US tungsten (4987). Both replacements use the existing
 helper. The nickel record still needs a platinum-group concentrate
 supplier, and tungsten still needs a reagent and wastewater treatment.
@@ -35433,6 +35442,30 @@ carbon and graphite production. Those limits do not give actual
 throughput, utilization or electricity use. The permit requires
 separate annual estimates of graphitization emissions, including
 sulfur dioxide, dust and PAHs.
+
+For La Léchère, the regional energy diagnosis reports 100 GWh of
+electricity in 2012. The site's 2008 production figures are 35,420
+tonnes of cathodes and slabs plus 15,810 tonnes of ramming paste.
+Dividing 2012 electricity by those earlier totals gives 1.95 kWh per
+kilogram of mixed output. Charging it all to cathodes and slabs
+gives 2.82 kWh per kilogram on the same earlier basis. Both are
+cross-year comparisons. Neither isolates the electricity for a
+finished cathode.
+
+The 2008 pollutant register records 3.25 million cubic metres of
+total water withdrawn and 854 kg of polycyclic aromatic hydrocarbons
+released to air at the site. Against the same year's combined
+output these are 63.5 litres withdrawn and 16.7 mg of PAHs per
+kilogram of product before any allocation by product. The register
+lists all 25,800 tonnes of reported CO₂ as biomass-derived. The
+site description includes fossil carbon and fuel use, so the source
+split needs verification before the figure can be used in a helper.
+These figures cover La Léchère. A finished block sent through the
+separate Vénissieux baking works needs that stage on a compatible
+production basis.
+`La Léchère environmental authority opinion, section 1.2 <https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr/IMG/pdf/Avis_AE_Carbone_cle2fd54b.pdf#page=2>`__,
+`Tarentaise energy diagnosis, section 2.2.1 <https://www.tarentaise-vanoise.fr/wp-content/uploads/2026/04/Diagnostic-PCAET-2017.pdf#page=27>`__,
+`French pollutant register, facility 0006104439 in 2008 <https://files.georisques.fr/irep/2008.zip>`__.
 
 On the recorded purchase of 12.36 g of fresh cathode carbon per kg of
 liquid aluminium, the whole native UVEK cathode would add 15.69 g of
