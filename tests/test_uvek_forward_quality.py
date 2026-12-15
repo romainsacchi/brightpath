@@ -2256,7 +2256,10 @@ def test_bat4ever_petrol_purchase_uses_regional_storage_and_stays_scoped():
     key = "bp-a3c515458cd0a130"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
     scopes = [scope for scope in decision["foregrounds"] if "supply sensitivity, low case" in scope["identity"][0]]
-    assert len(scopes) == 5
+    assert len(scopes) == 6
+    assert len({tuple(scope["identity"]) for scope in scopes}) == 5
+    mining_codes = {scope["code"] for scope in scopes if scope["identity"][0].startswith("nickel ore mining")}
+    assert mining_codes == {"50100938085b5e568bba889ae5a872d6", "clic-9d1b048ff4ec49d8a9e556ceb7b47a90"}
     fields = ("name", "reference product", "location", "unit")
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
