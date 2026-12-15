@@ -5376,6 +5376,22 @@ from its own gas stream before assigning the shared treatment.
 `Polish Patent PL185036B1, shaft-furnace example and separate fuel bases <https://patents.google.com/patent/PL185036B1/pl>`__,
 `European Commission, non-ferrous metals reference, sections 3.3.3.2 and 3.3.3.9 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`__.
 
+The Lower Silesian air programme reports 88.95 kg of arsenic to air
+from three Legnica sources in 2013. Charge preparation accounts for
+5.31 kg, including 4.07 kg from dryers. Shaft-furnace vents account
+for 78.3 kg and emergency bypass of cleaned shaft gas for 5.34 kg.
+These figures cover only those three sources. Normal shaft gas
+passes through dry and wet dust removal and combustion at the power
+plant. The dry dust returns to the furnace feed and the scrubber
+sludge goes to lead production. After combustion, the gas enters
+dechlorination before mixing with acid-plant tail gas for cooling
+and desulfurisation. The reported 7,414 kg of arsenic in wastewater
+from dechlorination is a load sent to further treatment. The report
+traces the molten matte to onsite converters. A matte helper still
+needs corresponding annual matte output and evidence linking that
+supply to the 2012 flash-furnace record.
+`Lower Silesian air quality programme, Legnica arsenic inventory, pp. 85–87 <https://edzienniki.duw.pl/WDU_D/2015/4539/akt.pdf#page=86>`__.
+
 The aluminium-tab inventories buy primary ingot through a wrought-alloy
 market link and record casting infrastructure and sheet rolling separately.
 The source market link supplies generic primary ingot. The native European
