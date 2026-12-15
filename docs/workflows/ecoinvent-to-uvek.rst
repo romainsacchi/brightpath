@@ -25779,6 +25779,26 @@ treatment of the organic purge.
 `US EPA Texas TRI data, 2023, facility 77704PNNWL2052G <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2023_TX/csv>`__,
 `Beaumont wastewater permit application, treatment system and attachment T-1 <https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0001872000-arkemainc-arkemabeaumontplant-jefferson-tpdes-adminpackage.pdf#page=65>`__.
 
+The former Pierre-Bénite plant confirms that an isolated product can
+include bulk storage and rail loading. Its permit lists 30,000 tonnes
+per year of capacity, and the French government's incident review
+reports an average output of 35 tonnes per day and transfer to a
+methionine plant. The permit capacity gives no annual shipment total
+or routine losses from storage and loading. The newer Adisseo
+Les Roches inspection estimates 1.1 kg of acrolein in 2021 from
+measurements at the MMPS1 incinerator. That stack serves an integrated
+methionine intermediate line, and the report gives no matching mass
+of isolated acrolein. Stepan Voreppe's 84,460 tonnes of 2023 output
+and 0.2 kg of acrolein emissions cover a specialty chemicals site.
+Neither report supports a release factor per kilogram of acrolein
+sold. Keep the helper open pending product-specific fugitive and
+purge data. Rail delivery is a documented scenario for sensitivity
+analysis, with distance and market share still unknown.
+`Rhône prefecture, Pierre-Bénite permit, acrolein unit <https://www.georisques.gouv.fr/webappReport/ws/installations/document/m9jwsjtBMQnal9ERJ1zECrXfVqmoS7tW#page=13>`__,
+`French environment ministry, Pierre-Bénite incident review <https://www.aria.developpement-durable.gouv.fr/wp-content/files_mf/A4999_ips04999_001.pdf>`__,
+`French inspection of Adisseo Les Roches, process scope and measured stack releases <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/SHUzlx2TAccFUizLCjoTWfOmGbfPr6de#page=6>`__,
+`French inspection of Stepan Voreppe, 2023 emission balance <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/6Cpr0CJdXdaZHHDkDfrImf9SXLe1UCOw#page=23>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
