@@ -19562,6 +19562,22 @@ monomer balance and final treatment data on the same production basis.
 `Carbon Minds, public polysulfone process description <https://www.climatiq.io/data/emission-factor/a0245178-724a-862b-a9b2-674cd77efb9b>`_,
 `NexantECA, report summary <https://www.nexanteca.com/reports/amorphous-high-temperature-engineering-thermoplastics-2021-program>`_.
 
+A Jiangmen expansion report gives 1,368 tonnes of chlorinated
+sulfone monomer for a combined 2,000 tonnes of three resin powders.
+The named product mix would consume about 1,334 tonnes at the
+theoretical minimum, including 389 tonnes for the 600 tonnes of
+polysulfone. The combined feed is about 2.6% above that minimum.
+The report gives no basis for assigning all excess to polysulfone.
+Its bisphenol A total repeats the earlier shortfall, so the plausible
+combined monomer total does not validate the individual resin balance.
+It also reports separate sulfolane and NMP inputs for the combined
+line. The 4.16 kg of ultrapure water and 4.25 kg of wastewater per
+kilogram of combined output are useful checks on water quantities.
+They cannot determine the treatment load for the polysulfone grade.
+Use the product-specific pilot balance as the starting point for
+that grade and keep both CLIC links open pending the monomer inventory.
+`Jiangmen Youju expansion, Tables 4.1-1, 4.1-3 and 4.1-4(1) <https://www.jiangmen.gov.cn/attachment/0/310/310021/3129046.pdf#page=179>`__.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
