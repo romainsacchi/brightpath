@@ -27028,6 +27028,28 @@ co-products. The cooking liquor is identified separately as animal feed.
 `EFPRA case study, Sonac Vuren, Figures 1 and 2 <https://efpra.eu/wp-content/uploads/2025/05/CASE_STUDY_15_25.pdf#page=2>`_,
 `European Commission, allocation defaults for cattle and pigs, Tables 17–18 <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=77>`_.
 
+Commercial technical glue is available as dried bovine-bone powder
+or pearls for electrolysis. Another supplier describes a mixed
+pig-and-cattle bone product made by pressure extraction, then dried
+and bagged. It gives no animal shares. Applying the EU bone allocation
+factors to the same reported fresh-bone yield gives 0.22–0.27 kg of
+pig live-weight burden or 0.67–0.80 kg of cattle live-weight burden
+per kg of glue. These are separate feedstock scenarios. The Swedish
+Klippan gelatin plant takes pigskin in the EU site survey, so its
+utility figures would cover a different raw material.
+
+A gelatin engineering handbook estimates that producing a kilogram
+from alkaline-conditioned ossein takes an additional 3–4 kWh of
+electricity, 15–18 kg of steam and 100 litres of water over its
+hide-based case. The increment includes bone degreasing and
+demineralization. Use it to check what a pigskin inventory would
+leave out. It does not establish the process or utility load of the
+technical glue used at Rönnskär.
+`Commercial technical glue, bovine feedstock and electrolysis use <https://www.elephant-co.com/en/technical-gelatin-glue>`_,
+`Commercial mixed-bone glue, extraction and drying <https://amstelproducts.nl/product/bone-glue/>`_,
+`EU slaughterhouse reference survey, site SE190 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2021-06/SA-BREF-20210629.pdf#page=753>`_,
+`Schrieber and Gareis, Gelatine Handbook, section 2.2.12 <https://kolay.lokmanhekim.edu.tr/uploads/2024-12/gelatine_handbook_theory_and_industrial_practice_67655f003763d.pdf#page=111>`_.
+
 The UVEK 2025 catalog also lacks a bovine live-weight supplier that
 could carry the upstream bone burden. A Swedish beef climate benchmark
 shows why this gap matters. The published 19–22 kg CO₂e per kilogram

@@ -8949,7 +8949,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The Rönnskär source inventory identifies bone glue, while the published inventory uses a generic organic chemical. Keep the recorded adhesive mass. The Chinese industry survey reports 200 litres of wastewater per kilogram of industrial bone glue at a Yunnan plant. Its measurements imply 0.60–0.80 kg of chemical oxygen demand before treatment and 0.012–0.020 kg discharged to river water per kilogram of glue. The UVEK class 3 municipal treatment assumes a much lower influent load. The survey does not give the industrial treatment's power, chemicals or sludge balance. The conversion still requires compatible bone sourcing, glue extraction, coproduct allocation and wastewater treatment.",
+      "basis": "The Rönnskär source inventory identifies bone glue, while the published inventory uses a generic organic chemical. Keep the recorded adhesive mass. The Chinese industry survey reports 200 litres of wastewater per kilogram of industrial bone glue at a Yunnan plant. Its measurements imply 0.60–0.80 kg of chemical oxygen demand before treatment and 0.012–0.020 kg discharged to river water per kilogram of glue. The UVEK class 3 municipal treatment assumes a much lower influent load. The survey does not give the industrial treatment's power, chemicals or sludge balance. The conversion still requires compatible bone sourcing, glue extraction, coproduct allocation and wastewater treatment. Commercial technical glues include dry cattle-bone products explicitly sold for electrolysis and a mixed pig-and-cattle bone product. The latter discloses pressure extraction and drying without raw-bone shares or resource use. The EU site survey lists pigskin as the Klippan gelatin plant feedstock. These observations confirm two plausible bone feedstock scenarios but do not identify the smelter's supplier or an upstream bone inventory.",
       "links": [
         {
           "consumer_id": 4505,
@@ -9083,7 +9083,10 @@
         "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 79)",
         "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11 (industrial bone glue process)",
         "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=18 (Table 5, industrial bone glue plant 5, wastewater volume and treatment measurements)",
-        "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)"
+        "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)",
+        "https://amstelproducts.nl/product/bone-glue/ (commercial mixed-bone dry product and extraction boundary)",
+        "https://www.elephant-co.com/en/technical-gelatin-glue (bovine bone glue grades and electrolysis application)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2021-06/SA-BREF-20210629.pdf#page=753 (site SE190, Klippan gelatin feedstock)"
       ]
     },
     {
