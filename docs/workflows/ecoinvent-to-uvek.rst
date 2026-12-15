@@ -25720,6 +25720,17 @@ need confirmation before using a steel or grinding-media supplier.
 `South Kalgoorlie technical report, plant history <https://minedocs.com/21/South_Kalgoorlie_Operations-TR-04032012.pdf#page=131>`_,
 `Australian Anti-Dumping Commission, grinding-ball manufacturing verification, section 3.5 <https://www.industry.gov.au/sites/default/files/adc/public-record/014_-_verification_report_-_aust_industry_-_moly-cop.pdf#page=10>`_.
 
+The South African Water Research Commission's flowsheet draws on the
+same underlying inventory work. It estimates that 43% of the feed was
+reclaimed tailings or mine-dump sands and shows a route that feeds slimes
+directly to flotation. If all reclaimed material bypassed grinding and
+the entire iron input went to grinding, the earlier 0.88 kg per tonne
+scale check would rise to about 1.55 kg per tonne of milled feed, close
+to Blyvoor's 1.57 kg per tonne. This conditional comparison shows why the
+ore denominator matters. The flowsheet gives neither the bypass share
+for the archived balance nor the form of its iron purchase.
+`South African Water Research Commission, reclaimed feed share and grinding routes <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf#page=158>`_.
+
 Two other inventories use the same pellet market. The follow-up study
 of Chinese tungsten concentrate uses pig iron for the separate iron
 input. The conversion restores that proxy for the purchase. The same

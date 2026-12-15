@@ -13792,11 +13792,12 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 215.2389928897444,
-      "basis": "The South African regional balance names the input only as iron. Its unallocated total is 97,000 tonnes per 450 tonnes of gold output. Applying the reported 2001 national recovered grade gives about 0.88 kg of iron per tonne of ore as a scale check. Blyvoor reports grinding balls per tonne of ore and steel wool separately per tonne of carbon. The amount is consistent with grinding media, but the historical inventory gives no material specification or split by use. Confirm the underlying form before replacing the archived ore-pellet link.",
+      "basis": "The South African regional balance names the input only as iron. Its unallocated total is 97,000 tonnes per 450 tonnes of gold output. The 2001 national recovered grade gives a scale check of 0.88 kg of iron per tonne of ore. The South African Water Research Commission reports roughly 43% reclaimed feed and shows a route that sends slimes directly to flotation. If all reclaimed feed bypassed grinding and all this iron went to grinding, the scale check would be 1.55 kg per tonne of milled feed, close to Blyvoor's 1.57 kg of grinding balls per tonne. Blyvoor reports steel wool separately per tonne of carbon. The historical balance gives no material specification, split by use or measured bypass share. Confirm the underlying form before replacing the archived ore-pellet link.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR13_Au_ZA row 11)",
         "https://doi.org/10.1021/es0709829.s001 (Andrae et al., supporting Tables S4 and S5)",
         "https://www.sec.gov/Archives/edgar/data/932419/000102140802015281/dex99d.htm (2001 South African national average recovered grade)",
+        "https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf#page=158 (Appendix A, reclaimed feed share and gold-sector flowsheet)",
         "https://www.sec.gov/Archives/edgar/data/2025049/000182912624004947/projectblazerigel_ex96-1.htm (Blyvoor, Table 32, separate grinding-ball and steel-wool consumables)"
       ],
       "links": [
