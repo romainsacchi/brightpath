@@ -31254,6 +31254,25 @@ alcohol in the P507 recipe.
 `Qingyang industrial plan, Tables 6-11-1 through 6-11-4 <https://www.ningxian.gov.cn/Upload/main/InfoPublicity/PublicInformation/File/2022/08/30/202208301559405282.pdf#page=124>`_,
 `European Commission JRC, Table A 27 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC131878/JRC131878_01.pdf#page=142>`_.
 
+LG Chem's distillation tests report both reboiler heat and finished
+2-ethylhexanol output. Normalizing each test by its own product flow
+gives 1.03–1.25 MJ/kg for the conventional columns and 0.82–1.00 MJ/kg
+for the divided-wall columns. At Guang'an's isooctanol dose, these
+are about 0.77–1.17 MJ of refining heat per kilogram of P507 across
+the four tests. This fills the heat gap in a purification-stage
+comparison. The test boundary starts at crude alcohol and cannot
+establish net imported steam after heat recovery across the oxo plant.
+
+The US EPA's historical profile from n-butyraldehyde through alcohol
+finishing gives 0.625 kg of steam per kg of product at its stated
+capacity. Nameplate power at the same output gives 0.172 kWh/kg.
+Reported cooling flow is about 44 L/kg, with no basis for treating
+it as freshwater consumption. The profile covers the alcohol stage.
+It gives no supply for the aldehyde, gas separation or current
+Chinese wastewater and residue treatment.
+`LG Chem, EP2457630B1, Tables 1–2 and Figures 5–6 <https://patentimages.storage.googleapis.com/8c/f0/2d/ffdbb842a80077/EP2457630B1.pdf#page=6>`_,
+`US EPA, industrial organic chemicals, process 90 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910169ST.TXT>`_.
+
 In the new Luoyang design, P507 accounts for about 57.5% of the
 raw wastewater sent to shared evaporation. Allocating the
 documented downstream treatment volume by that share gives

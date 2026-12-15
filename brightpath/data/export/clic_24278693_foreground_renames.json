@@ -20330,7 +20330,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. The Guang'an design specifies at least 95% active product and separates phosphorus trichloride from the isooctanol input. UVEK has a phosphorus trichloride producer. Shuguang reports octanol-specific propylene and indirect gasifier coal use but combines synthesis gas and hydrogen. Confirm the archived dose basis, account for the alcohol plant's gas processing and utilities, and cover treatment of the concentrated salt streams before linking a finished P507 supplier.",
+      "basis": "The source workbook names P507 as the extractant behind its phosphoric acid proxy. The Guang'an design specifies at least 95% active product and separates phosphorus trichloride from the isooctanol input. UVEK has a phosphorus trichloride producer. Shuguang reports octanol-specific propylene and indirect gasifier coal use but combines synthesis gas and hydrogen. Confirm the archived dose basis, account for the alcohol plant's gas processing and utilities, and cover treatment of the concentrated salt streams before linking a finished P507 supplier. LG Chem's reported distillation tests give 0.82 to 1.25 MJ of reboiler heat per kg of refined 2-ethylhexanol. That is 0.77 to 1.17 MJ per kg of P507 at the Guang'an alcohol dose. The tests cover refining of crude alcohol and do not give net external steam across the wider oxo plant. A historical EPA profile gives separate utilities from n-butyraldehyde to finished alcohol and does not identify the net cooling-water demand or treatment for the current Chinese route.",
       "links": [
         {
           "consumer_id": 4781,
@@ -20355,7 +20355,9 @@
         "https://zenodo.org/records/24278693 (publication 6982)",
         "https://www.scls.gov.cn/zfxxgk/xzxk/2048589761699573760/hSqveE8Z.pdf#page=69 (Tables 3.1-5 and 3.3-3, grade and product-specific material inputs)",
         "https://www.shanzhou.gov.cn/backend/ueditor/jsp/upload/files/szq_data/file/20231115/1700030050133359.pdf#page=30 (Table 4.2-3, P507 waste treatment)",
-        "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002047_20250930_EE0E.pdf#page=305 (p. 304, octanol feedstock and indirect gasifier coal use)"
+        "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002047_20250930_EE0E.pdf#page=305 (p. 304, octanol feedstock and indirect gasifier coal use)",
+        "https://patentimages.storage.googleapis.com/8c/f0/2d/ffdbb842a80077/EP2457630B1.pdf#page=6 (Tables 1 and 2 and Figures 5 and 6, alcohol distillation energy and output)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=910169ST.TXT (industrial organic chemicals, process 90, alcohol from n-butyraldehyde)"
       ],
       "archived_amount": 0.002
     },
