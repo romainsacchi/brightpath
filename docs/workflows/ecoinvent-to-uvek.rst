@@ -30,15 +30,16 @@ supplier after any ecoinvent release migration.
 CLIC archive verification
 -------------------------
 
-The 14 December 2026 BrightPath dry run after the Zhangjiagang residue
-correction covers all 4,731 inventories in
-CLIC archive 24278693. Of the 4,414 inventories originally linked to
-ecoinvent, 4,209 pass their own UVEK:2025 conversion and 3,591 also pass
-with all referenced foreground inventories. All 317 inventories already
-linked to UVEK:2025 pass both checks. The archive totals are therefore
-4,526 individual passes and 3,908 passes with dependencies. Since the
-previous dry run, Zhangjiagang passes individually and five inventories
-pass with dependencies, including Zhangjiagang itself.
+The 15 December 2026 BrightPath dry run at commit ``43d5e9a8`` covers
+all 4,731 inventories in CLIC archive 24278693. Of the 4,414 inventories
+originally linked to ecoinvent, 4,213 pass their own UVEK:2025 conversion
+and 3,597 also pass with all referenced foreground inventories.
+All 317 inventories already linked to UVEK:2025 pass both checks.
+The archive totals are 4,530 individual passes and 3,914 passes with
+dependencies. Since the 14 December full run, the Mapochs ash, thin-film
+diborane, silicon nanowire powder and Wulf furnace dust changes added
+four individual passes and six passes with dependencies. No previous
+pass was lost in that comparison.
 
 In an earlier comparison of the same archive, 21 inventories
 gained individual passes and 21 gained passes with dependencies. CLIC
@@ -49,11 +50,15 @@ landfill and incineration boundary is discussed in the alumina review
 below. The conversion from ecoinvent also remains incomplete for the
 other open supplier and foreground decisions.
 
-The largest groups with a single observed supplier blocker are
-nuclear-grade zirconium sponge (11 inventories), the aircraft
-metal-matrix and ceramic composite purchase (8), and cobalt carbonate
-(4). A confirmed mapping for each supplier would make those groups
-the next candidates for a full conversion check.
+The Sanming rare-earth separation inventory (4888) is the sole failed
+inventory in 247 conversion chains. Its outstanding exchange is the
+industrial sludge treatment. The Sichuan separation inventory (4781)
+is the sole failed inventory in 20 chains. Its open supplier decisions
+concern a calcium fluoride credit and the purchase of P507 extractant.
+Another 25 chains depend on both separation inventories. Resolving
+every blocker in those two records could therefore
+complete 292 chains in the current archive. Nuclear-grade zirconium
+sponge remains the only blocker in 11 chains.
 `CLIC archive 24278693 <https://zenodo.org/records/24278693>`_.
 
 Accepting heuristic mappings
