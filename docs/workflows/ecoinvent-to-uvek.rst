@@ -6263,6 +6263,16 @@ the Sanming sludge's solids, drying demand or displaced fuel.
 `Sanming approval, 2017 sludge pretreatment expansion <https://www.sm.gov.cn/zw/zfxxgkzdgz/zdjsxm/zcfg/202504/t20250401_2111584.htm>`__,
 `Guangdong kiln assessment, Tables 3.4-4 and 3.6-3 <https://www.enping.gov.cn/zwgk/zdlygk/hjbhxxgk/jsxmhjyxpjxx/201812/P020181224629717884917.pdf#page=137>`__.
 
+The Fujian review for the planned rare-earth line's industrial park
+requires industrial solids management and addresses low-activity
+residues separately. The city's later zoning rules prohibit
+discharging high-salinity rare-earth process water. The park's
+sewer service therefore does not establish where the sludge came
+from or how it was to be treated. A supplier still needs the project's
+planned filter-cake handling and a wet or dry mass basis.
+`Fujian planning review, appendix 9, notice 48 of 2015 <https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=85>`__,
+`Sanming industrial zoning, Jikou wastewater conditions <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/202108/t20210823_1697186.htm>`__.
+
 The conversion now checks the exact Fujian foreground exchange before
 it can use the generic dried-sludge mapping. It remains blocked even
 under permissive migration. The same archive-bound check applies to

@@ -17933,7 +17933,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Sanming design lists wastewater sludge as 1.17 kg of solid waste per 547 kg of oxide products, separate from low-activity, hazardous and municipal wastes, with no supplier or wet/dry qualifier. The workbook recodes the whole mass as dried sewage sludge. The related Changting design describes filter-pressed industrial sludge for recovery or industrial landfill. It includes laboratory and scrubber wastewater alongside utility-water concentrates and gives no general sludge moisture content. Sanming Jinniu offered local kiln treatment of municipal sludge and hazardous wastes. Its 2017 expansion added sludge pretreatment but neither record designates the rare-earth project as a source. An independent Guangdong kiln design uses 40 percent water for an industrial sludge scenario and reports unchanged coal across its combined waste introduction. That is not evidence for a fuel credit or for the dry mass of the rare-earth sludge. Confirm the mass basis, waste composition and receiving service before applying a UVEK treatment.",
+      "basis": "The Sanming design lists wastewater sludge as 1.17 kg of solid waste per 547 kg of oxide products, separate from low-activity, hazardous and municipal wastes, with no supplier or wet/dry qualifier. The workbook recodes the whole mass as dried sewage sludge. Fujian's 2015 review for the exact Jikou processing park specifies industrial solid-waste management and separate attention to low-activity residues. The 2021 zoning rules prohibit discharge of high-salinity rare-earth process water. These records do not identify the sludge as municipal or specify a treatment receiver. The related Changting design describes filter-pressed industrial sludge for recovery or industrial landfill. It includes laboratory and scrubber wastewater alongside utility-water concentrates and gives no general sludge moisture content. The local Jinniu kiln and its sludge pretreatment line are possible receivers without a documented link to this project. A Guangdong kiln design with 40 percent water and unchanged coal across a combined waste mix does not establish this sludge's dry mass or any fuel credit. Confirm the mass basis, composition and receiving service before applying a UVEK treatment.",
       "links": [
         {
           "consumer_id": 4888,
@@ -17961,7 +17961,8 @@
         "https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx (Vahidi and Zhao, Table S2)",
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR5_REO_CN_IAC row 61)",
         "https://hjgc.bgrimm.com/kyly/5034.htm (project assessment prepared by the authoring institute)",
-        "https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=83 (2015 planning review)",
+        "https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=85 (2015 planning review, industrial solids and low-activity waste handling)",
+        "https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/202108/t20210823_1697186.htm (Jikou zoning rules for high-salinity rare-earth process water)",
         "https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm (2021 project status)",
         "https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf (section 5.3.4.1, general wastewater sludge S4)",
         "https://zenodo.org/records/24278693",
