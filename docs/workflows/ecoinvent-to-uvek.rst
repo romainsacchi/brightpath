@@ -9122,6 +9122,33 @@ the CLIC dyeing exchange.
 `Zhejiang Ruihua assessment, sections 4.1.1 and 4.3.1, Table 4.3.1-5 <https://www.zjshjkj.com/uploadfile/upfiles/201805231118095b04dd719d854.pdf#page=78>`_,
 `Yantai Annoqi assessment, section 4.3.1.8 <https://www.yantai.gov.cn/attach/0/b4332ad99717442985b7e65093f98ada.pdf#page=169>`_.
 
+Zhejiang Yide discloses a theoretical material balance per kilogram of
+finished reactive black YD-BH. It reports 0.446 kg of para ester,
+0.292 kg of H acid, 0.186 kg of hydrochloric acid, 0.105 kg of sodium
+nitrite, 0.198 kg of sodium bicarbonate and 0.100 kg of sodium sulfate.
+The balance also reports 1.940 kg of process water as an input and
+2.164 kg of water vapour and 0.103 kg of carbon dioxide as outputs.
+The dye is spray-dried and includes the added sodium sulfate. The
+published balance describes a finished dye formulation. It gives no
+metered drying fuel, electricity or wastewater treatment inventory.
+UVEK has a native sodium sulfate mix and hydrochloric acid. Verify the
+reported acid concentration before linking it on an active-mass basis.
+There are no exact UVEK suppliers for the two named dye intermediates.
+
+A separate assessment gives the 2023 operating balance for H acid
+monosodium salt. Per kilogram of packaged salt, it reports about
+0.59 kg of refined naphthalene, 0.44 kg of nitric acid and 0.88 kg
+of iron powder, as well as sulfuric acid streams and about 5.5 kg of
+H-acid mother liquor. The liquor is a process stream for treatment
+or recovery. Its mass is not a direct release. Check H-acid grade
+and the acid and liquor recovery boundaries before linking these
+balances. This evidence supports a separate upstream dye model.
+The lab coat record does not identify a dye formulation, and the
+para ester, plant energy and waste treatment still need inventories
+before an approved dyeing helper can use this scenario.
+`Zhejiang Yide exchange filing, reactive black YD-BH balance, printed p. 8-1-92 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202205/RAS_202205_00018097235CF93FE611640FBC6F8A3F.pdf#page=93>`_,
+`H-acid mother-liquor recovery assessment, 2023 operating balance, Table 3-10 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf#page=79>`_.
+
 The separate knit finishing service uses already dyed fabric and
 finishes it with chemicals before drying. The original Cotton
 Incorporated report distinguishes knit finishing from dyeing and
