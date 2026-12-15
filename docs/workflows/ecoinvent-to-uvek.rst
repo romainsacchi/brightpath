@@ -36614,6 +36614,19 @@ input includes crushing, separation or other preparation.
 `East Hope Xinjiang pre-baked anode assessment, Figure 3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201710/8b68bd31cd6c438b9a7889471ddcdcd8/files/%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A780%E4%B8%87%E5%90%A8%E9%A2%84%E7%84%99%E9%98%B3%E6%9E%81%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=90>`__,
 `Yang et al., reference 24, underlying carbon-enterprise study <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=9>`__.
 
+The coke, binder and collected material in Yang's diagram account
+for 66.4%, 13.3% and 20.4% of those three inputs by mass. A typical
+industry recipe gives 65% coke, 15% pitch and 20% recycled anode
+butts. NALCO reports using 15–30% recycled butts after removing
+adhering electrolyte, shot blasting and crushing. The near match
+supports investigating returned carbon for the open exchange. The
+reported percentage alone cannot distinguish crushed butts from a
+mix of returned carbon and coke fines. The exact supplier review
+records the distinction and the need to check whether the
+foreground already includes the preparation operations.
+`European patent EP 3824121 B1, paragraphs 6 and 7 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-05-21/patents/EP3824121NWB1/document.pdf#page=2>`_,
+`NALCO carbon plant study, section 1 <https://icsoba.org/assets/files/publications/2021/Shorts/CB08S%20-%20Studies%20on%20Influence%20of%20Recycled%20Anode%20Butts%20on%20Properties%20of%20Prebaked%20Anodes%20used%20in%20Aluminium%20Electrolysis.pdf#page=1>`_.
+
 The eight regional anode-paste inventories buy coal-tar binder pitch
 at the rates in the aluminium survey. They share the same helper with
 the Chinese green-pressing purchase. The helper covers the production

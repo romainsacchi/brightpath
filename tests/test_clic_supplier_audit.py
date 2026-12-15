@@ -5654,7 +5654,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (1203, 4347, [10], ["carbon-rich first filter cake"]),
         (4377, 6578, [5], ["0.21 kg of mixed solid waste"]),
         (4370, 6571, [3], ["magnesium fluoride"]),
-        (4373, 6574, [3], ["supply of recovered material"]),
+        (4373, 6574, [3], ["cleaned and crushed anode butts"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4556, 6757, [12], ["calcium sludge from graphite acid purification"]),
         (
