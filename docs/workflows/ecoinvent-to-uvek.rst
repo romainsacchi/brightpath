@@ -42484,8 +42484,7 @@ The legacy European styrene inventory combines direct ethylbenzene
 dehydrogenation and joint styrene and propylene oxide production. It does
 not identify the separate route weights. BrightPath rejects using this mix
 for twelve exact producer links that specify one route or the other.
-Generic delivered styrene markets are a separate case and still need their
-delivery accounted for.
+Generic delivered styrene markets need their delivery accounted for.
 `Plastindustrien LCA database report, legacy styrene profile <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46>`_.
 
 The 2022 European styrene eco-profile estimates a 60:40 split between
@@ -42498,10 +42497,24 @@ A separate Dutch export study identifies road, rail, barge and sea
 deliveries. Its 29 destinations account for about 70% of Dutch exports
 in the study period of 2010–2012. The study estimates shipments using
 export statistics and capacity, and covers Dutch origins only.
-A representative European delivered supplier still needs freight
-weights and distances that cover the broader supply area.
 `European styrene eco-profile and independent review statement <https://www.styrenics.info/wp-content/uploads/2022/12/220217_Eco-profile_Styrene_final-including-review-statement.pdf>`_,
 `TU Eindhoven, European styrene logistics case study, chapter 5 <https://pure.tue.nl/ws/portalfiles/portal/46932122/758923-1.pdf>`_.
+
+The ecoinvent 3.12 cut-off European market buys both routes from
+European producers. BrightPath supplies it with one medium-confidence
+helper. Each delivered kilogram uses one kilogram of native European
+styrene and 0.13, 0.24 and 0.27 tonne-kilometres of road, rail and
+barge tanker freight, respectively. These are the European Product
+Environmental Footprint defaults for delivery of non-packaging
+materials to a factory. The helper uses the native mixed process with
+its own route shares, allocation and operating data. The actual shipment
+mix is uncertain. In the supplier-only EF 3.1 comparison, the helper
+scored 4.61 versus 3.36 kg CO₂-equivalent per kilogram. Delivery accounted
+for less than 1% of the helper's climate score. Water and land use were
+about 75% and 80% lower, respectively. The approval applies to this
+European market. The other regional markets and named production
+routes stay blocked.
+`European Product Environmental Footprint method, section 4.4.3.4 <https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng>`_.
 
 Nine more liquid-feed steam crackers supply the same plant-gate ethylene
 by kilogram. Their source inventories use predominantly naphtha, and the

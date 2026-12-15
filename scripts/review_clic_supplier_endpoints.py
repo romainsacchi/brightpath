@@ -10368,6 +10368,30 @@ def reviewed_clic_endpoints():
     long_haul_lorry = "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul"
     delivered_materials = (
         (
+            "bp-f7ad55becc12cd62",
+            "delivered-european-styrene",
+            "styrene",
+            "Styrene, at plant",
+            "RER",
+            "a European customer",
+            "RER",
+            [
+                ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", "RER", 130),
+                ("Transport, freight, rail", "RER", 240),
+                ("Transport, barge tanker", "RER", 270),
+            ],
+            (
+                EUROPEAN_FREIGHT,
+                "https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46",
+                "https://www.styrenics.info/wp-content/uploads/2022/12/220217_Eco-profile_Styrene_final-including-review-statement.pdf",
+            ),
+            "Both inventories supply generic European liquid styrene and cover ethylbenzene dehydrogenation "
+            "and joint styrene and propylene oxide production. The helper adds road, rail and barge tanker "
+            "delivery using the European Product Environmental Footprint supplier-to-factory scenario. "
+            "The legacy native plant mix has different energy and allocation assumptions and unreported route weights. "
+            "The freight distances represent a regional scenario. The approval covers the mixed market only.",
+        ),
+        (
             "bp-2db59faccae4349c",
             "clic-delivered-liquid-oxygen",
             "oxygen, liquid",

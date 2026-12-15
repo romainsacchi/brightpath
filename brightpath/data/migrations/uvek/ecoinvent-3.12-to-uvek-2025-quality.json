@@ -691745,14 +691745,121 @@
       }
     },
     "bp-f7ad55becc12cd62": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "fc0393aca7e614fe8561443090b453f1042a2f0f86589cdd618c7b70d2ba844c",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","RER","kilogram"],"inventory_sha256": "78608c5c0211d6f6c807e585fe2995c0bd54a8162684a4ea3069479f1baab13b","metadata_sha256": "954722dac94f61cb827de011615e9d229e0b4592af813ceea5efcd5c6ebd7d21","reference_outputs": [[1.0,true]]
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 138,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Styrene, at plant",
+            "Styrene, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "73220bbc39304a9a2494d4d81a7a54033bbeb99ae222dfae868b98497339c23f",
+          "metadata_sha256": "c235520606f9768fad8136d84ec7f3973c1fe112ccc4d18539516269b1153be3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Styrene, at plant","Styrene, at plant","RER","kilogram"],"inventory_sha256": "73220bbc39304a9a2494d4d81a7a54033bbeb99ae222dfae868b98497339c23f","metadata_sha256": "c235520606f9768fad8136d84ec7f3973c1fe112ccc4d18539516269b1153be3","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d760323fb5b5641c530af82e9245e3cc1b0fc73941e352797e3d410d6c210183",
+          "metadata_sha256": "4110b1bf96522990e7cb61e97a2212909102becda8cf2d98b2cd67718541a8a8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Transport, barge tanker",
+            "Transport, barge tanker",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea8f5a98e8de01c045cd244a3ecb4bb59c34843401118d0fc9e1893d2c44172b",
+          "metadata_sha256": "be2856dbfeb7fb82e2b67ae361a031ed58aea2c0a38f1d92d3e32eb0a74eb2b6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "delivered European styrene",
+      "fingerprint": "97aaa86654244afaea640b4f81e02e73102f49fe36886b76b1866dc368725a3a",
+      "reason": "The helper supplies a delivered kilogram of styrene. Both inventories supply generic European liquid styrene and cover ethylbenzene dehydrogenation and joint styrene and propylene oxide production. The helper adds road, rail and barge tanker delivery using the European Product Environmental Footprint supplier-to-factory scenario. The legacy native plant mix has different energy and allocation assumptions and unreported route weights. The freight distances represent a regional scenario. The approval covers the mixed market only.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for styrene",
+            "styrene",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "78608c5c0211d6f6c807e585fe2995c0bd54a8162684a4ea3069479f1baab13b",
+          "metadata_sha256": "954722dac94f61cb827de011615e9d229e0b4592af813ceea5efcd5c6ebd7d21",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

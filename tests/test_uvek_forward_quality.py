@@ -22581,6 +22581,12 @@ def test_clic_delivered_polycarbonate_uses_public_european_freight():
 @pytest.mark.parametrize(
     "rule_id,provider,provider_region,freight",
     [
+        (
+            "bp-f7ad55becc12cd62",
+            "Styrene, at plant",
+            "RER",
+            [("lorry", "RER", 0.13), ("rail", "RER", 0.24), ("barge tanker", "RER", 0.27)],
+        ),
         ("bp-2db59faccae4349c", "Oxygen, liquid, at plant", "RER", [("lorry", "RER", 0.0844)]),
         ("bp-412f090ea47af121", "Nitrogen, liquid, at plant", "RER", [("lorry", "RER", 0.0844)]),
         (
