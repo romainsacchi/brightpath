@@ -35230,6 +35230,31 @@ emissions at the plant remain uncertain.
 `RUSAL cathode block supply contract, 2018–2022 <https://rusal.ru/en/press-center/press-releases/rusal_and_energoprom_entered_into_long_term_contract_for_supply_of_carbon_graphite_products/>`_,
 `EL 6 Novosibirsk cathode block grades <https://www.el6group.ru/en/assets/uploads/files/docs/2022/06/el6-group-eng.pdf#page=11>`_.
 
+The South American purchase (4331) has a documented graphitized
+candidate. CBA's 2018 operating report identifies graphitized blocks
+in its cells and describes the refractory lining separately. CBA
+made 323,600 tonnes of primary aluminium in 2019, or roughly 30%
+of the South American production reported by USGS. Albras made
+another 326,600 tonnes. These are production shares. They do not
+identify the smelters represented in the IAI questionnaire or their
+shares of replacement block purchases. CBA's operating evidence
+does rule out using the Russian semi-graphitic model as a proxy
+for that plant.
+
+A separate manufacturer study puts the French production footprint
+at 4.1 kg CO₂-equivalent per kilogram of finished graphitized cathode
+before customer delivery. Its sensitivity ranges from 20% lower with
+a lower-carbon calcined coke to 101% higher with coal-fired power.
+The study identifies calcination, baking and graphitization as the
+major stages. It provides a check for a future model and does not
+supply the full production inputs and releases. The South American
+purchase remains open for a graphitized block inventory and an
+appropriate supply mix.
+`CBA operating study, section 2 <https://icsoba.org/assets/files/publications/2018/AL10.pdf#page=3>`__,
+`Brazilian Aluminium Association, primary production by plant <https://abal.org.br/wp-content/uploads/2026/05/anuario-estatistico-abal-2022.pdf#page=24>`__,
+`USGS, primary aluminium production by country in 2019 <https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-latin-america-canada_adv-rel.pdf#page=6>`__,
+`Carrère et al., factory-gate footprint of French blocks <https://link.springer.com/chapter/10.1007/978-3-031-50308-5_86>`__.
+
 For the African electrolysis inventory (4360), a South African smelter
 study identifies SGL as a historical cathode-block supplier. It reports
 that the South African industry used both a nominally 30% graphitized
