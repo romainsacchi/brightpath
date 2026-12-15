@@ -4768,6 +4768,19 @@ the net dust and other residues leaving the site.
 `Shenghua energy assessment, proposed generation in the project summary <https://max.book118.com/html/2015/1107/28825701.shtm>`_,
 `Wei et al., installed waste heat generation <https://doi.org/10.13228/j.boyuan.issn1006-9356.20160291>`_.
 
+The US EPA's historical open-furnace survey gives 11.8 MWh per US
+short ton of alloy, or about 13.0 kWh per kilogram. It reports 3.9 kg
+of total furnace charge per kilogram of product and an industry
+estimate of 0.672 kg of uncontrolled particulates per kilogram.
+The survey gives no measurements downstream of controls for this
+alloy. A later review gives 10–15 kWh per kilogram for conventional
+production. At the CLIC dose this means 0.020–0.030 kWh per kilogram
+of ferronickel before finishing. These figures provide an energy
+benchmark for the furnace and distinguish raw fume from stack
+releases. They leave finishing and the net dust balance unresolved.
+`US EPA, ferroalloy industry survey, Tables VI-3 and VI-6 and Appendix G <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000YCCS.TXT>`_,
+`Conventional calcium–silicon routes, industrial energy comparison <https://www.sciencedirect.com/science/article/abs/pii/S0038092X19301525>`_.
+
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
