@@ -51531,6 +51531,20 @@ open pending evidence of which form the aircraft model represents.
 `Karakoussis et al., pressure-vessel insulation, Tables 1 and 10 <https://doi.org/10.1016/S0378-7753(01)00482-7>`_,
 `Etex microporous panels, sections 2.5, 2.6, 3.3 and 6 <https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=3>`_.
 
+A separate 2 kW fuel-cell study also documents aluminosilicate insulation
+around the stack. A SolidPower study lists glass ceramic insulation and
+uses glass wool mat as its background proxy. Neither source identifies
+the aircraft material's form. A Turkish product declaration provides a
+physical comparison for binder-free blanket, with 43–45% alumina,
+52–54% silica and a density of 128 kg/m³. At the archived mass that grade
+would occupy about 0.263 m³ across the six stacks. This is a check for a
+future enclosure drawing. It cannot establish the aircraft grade or
+provide its factory inventory. The declaration's impact results use
+ecoinvent background data and are excluded from any helper inputs.
+`Shen et al., section 2.1, 2 kW fuel-cell plant insulation <https://www.mdpi.com/2071-1050/16/9/3863>`__,
+`SolidPower comparison, Table 10 <https://odr.chalmers.se/server/api/core/bitstreams/89311334-1026-4e11-8b72-3eb53db8d0e2/content#page=40>`__,
+`Ravago blanket, physical technical specifications <https://ravagobuildingsolutions.com/tr/wp-content/uploads/sites/26/2024/02/ceramic-fiber-blanket.pdf#page=4>`__.
+
 A public German plant inventory gives a basis for the fumed silica
 component of that panel scenario. Per kilogram of silica it reports
 2.79 kg of silicon tetrachloride, 1.58 kWh of electricity and 4.15 MJ
