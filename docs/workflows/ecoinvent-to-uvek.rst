@@ -13873,6 +13873,26 @@ and the line does not quantify heat or electricity separately.
 Keep this as a comparison for product form and wash water.
 `Pacific Organics pre-feasibility report, cobalt carbonate reaction and material balance, printed pp. 44–45 <https://environmentclearance.nic.in/writereaddata/Online/TOR/12_Sep_2017_121716393XNVOK34HAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=44>`_.
 
+A Chinese cobalt-chloride precipitation example reports 30 m³ of
+mother liquor and 12.5 tonnes of steam for three-effect evaporation
+and ammonium chloride recovery per tonne of contained cobalt.
+On an anhydrous carbonate equivalent basis, that is about
+14.9 litres of liquor and 6.2 kg of steam per kilogram of carbonate.
+The mother liquor figures describe material entering salt recovery.
+The example gives no corresponding wastewater discharge.
+
+Reusing the liquor once or twice reduces purchased ammonium
+bicarbonate by 11% or 14%, respectively. The examples give
+3.039 and 2.919 kg per kg of cobalt, or about 1.51 and 1.45 kg
+per kg of anhydrous carbonate equivalent. The no-reuse example
+corresponds to 1.68 kg per kg of carbonate. The recycle examples
+do not report steam demand, so the reported saving in reagent
+cannot be carried over to the evaporator energy. These balances
+support a steam-driven salt-recovery scenario independent of the
+electric-evaporation estimate. They still leave the cobalt feed,
+finishing utilities and final releases open.
+`Cobalt chloride precipitation and liquor reuse, CN106430332A, comparative example and examples 1–2 <https://patents.google.com/patent/CN106430332A/zh>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
