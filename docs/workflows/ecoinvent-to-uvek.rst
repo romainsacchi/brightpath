@@ -21161,6 +21161,22 @@ a medium-confidence UVEK supplier.
 `Hengevoss et al., bauxite-residue pilot and its supporting inventory <https://doi.org/10.1016/j.clwas.2024.100129>`_,
 `TianGong dataset reference flow <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=1ae3e767-7646-4fc3-9763-93bb95c8a87b&version=00.01.005>`_.
 
+For the Bayan Obo route, Wang et al.'s upstream design reports
+2.71 kWh of electricity and 1.76 tonnes of residual tailings per tonne
+of scandium concentrate for the final grinding and magnetic separation
+steps. The grinding water is shown as reclaimed water, so its gross
+circulation cannot be counted as fresh water consumption. A separate
+study measured 502 ppm scandium oxide in a Bayan Obo concentrate.
+Using that assay as a screening assumption gives about two tonnes of
+concentrate and 5.4 kWh for the two separation steps per kilogram of
+oxide at perfect recovery. The two studies cover different process
+trains. The screen leaves out earlier shared concentration steps and
+downstream refining. It cannot represent the finished oxide supply.
+The oxide-gate review still needs an independently sourced refining
+balance and a basis for assigning shared upstream burdens.
+`Wang et al., Bayan Obo concentration design, Figure 3 <https://aloki.hu/pdf/1702_43434359.pdf#page=7>`_,
+`Bayan Obo concentrate assay, Table 2 <https://www.sciencedirect.com/science/article/pii/S2213343723017761>`_.
+
 The Taojiang Ruilong assessment gives a separate finishing balance
 for 99.99% scandium oxide. The design was reduced from 20 to 5 tonnes
 per year. At the revised capacity, its 53.1 tonnes of wet crude
