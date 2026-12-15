@@ -37031,6 +37031,22 @@ basis before assigning cement stabilisation or a native landfill.
 `Highveld draft assessment, November 2012, sections 2.1.1–2.1.2 <https://www.escience.co.za/project_pdf/DHRS/DHSR%20Draft%20Scoping%20Report%20for%20Public%20Comment.pdf#page=14>`_,
 `Schoeman, 2022 thesis, Table 3-2, measured waste-stream classifications <https://www.researchgate.net/publication/386989367_A_zero-waste_multi-criteria_decision-support_model_for_the_Iron_and_Steel_Industry_in_developing_countries_in_Southern_Africa>`_.
 
+The study's site can be identified from exact matches to Highveld's
+annual figures. Its 2012 and 2013 production figures of 571,787 and
+642,405 tonnes match the plant's continuously cast block totals. The
+study's process waste totals for those years, 1,014,494 and 734,769
+tonnes, equal the sums of the hazardous tonnages disposed of on site
+and off site in the company reports. About 99.97% and 99.96% of those
+totals went to the dedicated on-site facility, respectively. These are
+site-wide shares for disposed material. The study's Type 3 result for
+iron slimes and Type 2 result for steel slimes now have a site-specific
+basis. The sampling categories still cannot identify the archived dust
+or show whether its chromium becomes leachate or reaches the environment.
+`Schoeman, Appendix 3-2 and Table 3-2 <https://www.researchgate.net/publication/386989367_A_zero-waste_multi-criteria_decision-support_model_for_the_Iron_and_Steel_Industry_in_developing_countries_in_Southern_Africa>`_,
+`Highveld 2013 annual report, continuously cast blocks <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=19>`_,
+`2012 waste table <https://www.evrazhighveld.co.za/annual_reports/EHSV%20Annual%20Report%202012.pdf#page=96>`_ and
+`2013 waste table <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
