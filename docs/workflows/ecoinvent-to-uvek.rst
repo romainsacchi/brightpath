@@ -6495,6 +6495,26 @@ the Sanming sludge's solids, drying demand or displaced fuel.
 `Sanming approval, 2017 sludge pretreatment expansion <https://www.sm.gov.cn/zw/zfxxgkzdgz/zdjsxm/zcfg/202504/t20250401_2111584.htm>`__,
 `Guangdong kiln assessment, Tables 3.4-4 and 3.6-3 <https://www.enping.gov.cn/zwgk/zdlygk/hjbhxxgk/jsxmhjyxpjxx/201812/P020181224629717884917.pdf#page=137>`__.
 
+A published Jiangxi kiln pilot used rare-earth processing residue as
+mineral feed at 0.35% of the raw mix. Its pretreatment used washing
+and drying. The patent reports a separate washwater outlet to a
+treatment plant and a 30% moisture limit for the conditioned feed.
+A comparison at 35.3% moisture disrupted feeding and reduced kiln
+throughput. The pilot provides a mineral-recovery scenario. It supplies
+no measured fuel substitution per kilogram of this material.
+
+If the Sanming quantity were wet cake and had either 40% or 45% water
+as in the separate Longnan and Dingnan designs, reaching the pilot's
+30% would require removing about 0.31 or 0.46 kg of water per tonne of
+oxide output. At an assumed 2.257 MJ per kilogram evaporated, that is
+about 0.69 or 1.03 MJ per tonne for evaporation alone. These figures
+exclude dryer losses, washing and treatment of the washwater.
+UVEK has Chinese natural-gas process heat for a scenario with external
+drying. The pilot uses a different residue and does not establish
+Sanming's moisture, conditioning or destination. The recorded mass
+and its supplier hold therefore remain in place.
+`CN120535221B, rare-earth residue pilot and comparison 1 <https://patents.google.com/patent/CN120535221B/zh#description>`_.
+
 Records from the Fuyuan separation plant distinguish neutralization
 residue from radioactive acid-dissolution residue and hazardous
 extraction waste. The operator reports 244 tonnes of neutralization
