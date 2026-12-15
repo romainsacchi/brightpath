@@ -22624,6 +22624,19 @@ are the same as in 2024. A model should use the waste route reported
 for its operating period. The filings cover both plants and give no
 annual output or split between fibre production and tape manufacture.
 
+Huntsville's 2025 draft permits identify two different production
+denominators. The fibre plant must derive a volatile organic compound
+factor for precursor synthesis using polydimethylsilane feed and
+measured emissions. The tow and tape plant must use fibre tow
+throughput for the hazardous air pollutant factors for vapour coating.
+The permits require the supporting data to be kept at the facility.
+They do not publish the measured factors or annual production.
+This separates synthesis from downstream coating and identifies the
+measurement needed at each stage. Site-wide totals cannot fill
+either gap in the proposed UVEK stock helper.
+`Huntsville draft fibre permit Z002, conditions 10–14 <https://www.huntsvilleal.gov/wp-content/uploads/2025/03/GE-Aviation-Z002-2025-SMOP.pdf>`__,
+`Huntsville draft tow and tape permit Z003, conditions 9–13 <https://www.huntsvilleal.gov/wp-content/uploads/2025/03/GE-Aviation-Z003-2025-SMOP.pdf>`__.
+
 GE's supply-chain description projects up to 10 tons of fibre and
 20 tons of prepreg per year by 2020. These are separate production
 stages and historical projections. The description places fibre
