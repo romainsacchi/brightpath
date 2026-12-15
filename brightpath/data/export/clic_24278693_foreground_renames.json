@@ -17464,7 +17464,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 2.354389706263096,
-      "basis": "Both publications report an annual 7.3-tonne organic load carried by domestic wastewater. The archive assigns that load to a purchased organic chemical. The later paper identifies domestic wastewater treatment among the mine's supporting services. Confirm the wastewater volume, receiving treatment and the definition of the organic-load mass before converting the exchange.",
+      "basis": "Both publications report an annual 7.3-tonne organic load carried by domestic wastewater. The archive assigns that load to a purchased organic chemical. The later paper includes domestic wastewater treatment among the supporting services. At the comparable Nechi alluvial operation, the 2017 assessment describes settling and anaerobic filtration on bucket dredges, with discharge to the operating pond. The 2021 inspection confirms on-board septic treatment and describes separate camp systems discharging to infiltration fields. These records distinguish the domestic routes from beneficiation and tailings water, but do not tie the study's organic load to a particular route or define it as COD or BOD. Confirm the load definition, treated volume and split before selecting or constructing a treatment supplier.",
       "links": [
         {
           "consumer_id": 4537,
@@ -17487,6 +17487,8 @@
       "evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
         "https://www.mdpi.com/1996-1073/18/13/3247 (Table 1 and section 2.2, domestic wastewater services)",
+        "https://es.scribd.com/document/501241274/auto-4953-31102017-ct-5196 (ANLA 2017 assessment, pp. 51–52, domestic dredge wastewater)",
+        "https://www.anla.gov.co/images/documentos/autos/2024-05-30-anla-auto-11568-31122021.pdf#page=12 (ANLA 2021 inspection, dredge and camp treatment)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
         "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]

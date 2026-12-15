@@ -26404,8 +26404,19 @@ two rows as the emulsifying and flotation agents. They reuse the native
 organic chemical basket on the recorded positive kilogram basis. The
 study models these unspecified formulations as generic chemicals. The
 native mix has its own composition and ends at the plant gate. The largest
-row matches organic material carried in domestic wastewater. Its intended
-treatment and quantity basis need review. Table 3-6 of Cano-Londoño's
+row matches 7.3 tonnes of organic material carried in domestic wastewater
+per year. The comparable Nechí operation reported three settling units
+and an anaerobic filter on bucket dredges in 2017. The 2021 inspection
+confirmed on-board septic treatment with discharge to the dredging pond.
+The camp has separate septic systems that discharge to infiltration
+fields. The study gives no split across treatment routes or wastewater
+volume, and does not say whether the organic load is measured as COD or
+BOD. The existing plant-inlet wastewater links have a volume basis and
+do not cover these on-site routes. The exchange stays open.
+`ANLA 2017 assessment, pp. 51–52 <https://es.scribd.com/document/501241274/auto-4953-31102017-ct-5196>`__,
+`ANLA 2021 inspection, domestic wastewater <https://www.anla.gov.co/images/documentos/autos/2024-05-30-anla-auto-11568-31122021.pdf#page=12>`__.
+
+Table 3-6 of Cano-Londoño's
 thesis identifies the fourth row as Magnafloc 155. The 446 kg per year
 in the thesis rounds to the article's 0.45 tonnes of coagulant at the
 tailings treatment plant. The supplier describes dry anionic
