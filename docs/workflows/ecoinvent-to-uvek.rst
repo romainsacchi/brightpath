@@ -12840,6 +12840,39 @@ range from 130 to 340 g/t. Waterberg is a plausible lower-grade
 production scenario. The grade and mass basis of the displaced
 concentrate still need confirmation for both credits.
 
+The source supplier's public product description specifies 87.5 g
+of platinum per tonne of concentrate. A certified sample from
+Northam's Booysendal North UG2 concentrator has 88.54 g/t of
+platinum and 190.19 g/t of the six reported precious metals. This
+makes it a closer grade analogue for the modelled avoided product.
+It describes one sample and does not establish the assay or
+moisture of the Canadian coproduct.
+
+Northam's 2026 North UG2 figures give 2.72 g/t of the four
+reported precious metals in the feed and 87.8% recovery. Using
+the certified sample's two four-metal assay estimates gives
+about 65–68 kg of ore per kilogram of dry PGM concentrate. The
+same annual figures imply 8.6–9.0 kg of saleable chrome
+concentrate per kilogram of PGM concentrate in that scenario.
+These are estimates from a sample assay applied to annual
+operations. The report does not give a matching bulk PGM
+concentrate tonnage. A supplier model based on North UG2 needs
+to account for the chrome coproduct and distinguish dense-medium
+rejects from flotation tailings before assigning either a disposal
+inventory. The two CLIC credits remain open.
+
+The same year's totals for all Booysendal operations give
+58.2 kWh of purchased electricity per tonne of ore milled,
+including 24.3 kWh for shafts and 34.0 kWh for plants.
+Reported potable, borehole and surface inputs total 234 litres
+per tonne, with a further 1,096 litres recirculated on site.
+These are operation-wide benchmarks before allocation between
+PGM and chrome concentrate. The external water inputs do not
+establish consumption or the volumes returned to the watershed.
+`Public source product description <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/lci>`_,
+`African Mineral Standards, Booysendal North UG2 certificate AMIS 0801 <https://amis.co.za/product/pgm-6e-190-19g-t-ug2-conc-za/>`_,
+`Northam 2026, Booysendal North UG2 production and ore stockpiles <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=133>`_.
+
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
 2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
