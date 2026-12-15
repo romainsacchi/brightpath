@@ -40024,6 +40024,29 @@ off-gas and residue treatment boundary.
 `US EPA SEFA inventory report, section 2.12.2 and Table 12 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100SNDQ.TXT>`_,
 `Published CLIC air-filter record <https://clic.psi.ch/datasets/activated-carbon-air-filter-production/>`_.
 
+The Ningbo Haijing design isolates heat supplied by desorbed
+organics. It estimates 4.34 MJ of total furnace fuel per kilogram
+of incoming spent media, of which only 1.45 MJ is purchased gas.
+The difference depends on the design feed carrying about 99 g of
+desorbed organics per kilogram. The design excludes media containing
+halogens or heavy metals. Use its fuel split as a sensitivity check.
+Applying its lower purchased-gas figure to the CLIC filter would
+assume that site's adsorbate composition and heat recovery.
+
+The European waste-treatment reference reports measured stack
+concentrations and identifies emissions to water and sludge.
+Its stack ranges require a measured dry exhaust volume on the same
+oxygen reference basis to derive mass per kilogram of spent media.
+Jacobi reports 0.55 kg CO₂e per kilogram of reactivated output for
+direct emissions and purchased energy, with a further 0.30 kg
+reported as biogenic. The report pools operating sites and media.
+It gives a climate check for any future helper, while the plant
+fuel, adsorbate and dry fossil-carbon amounts still need their
+own mass balance.
+`Ningbo Haijing assessment, Tables 4.10-3 and 4.10-5 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3499/site/attach/0/43e6de7e18444e73911eef2dbebbdee6.pdf#page=163>`_,
+`European waste-treatment reference, Figure 5.20 and Tables 5.53–5.54 <https://emis.vito.be/sites/emis/files/pages/1125/2018/BREF_waste_treatment_versie_10-2018.pdf#page=602>`_,
+`Jacobi 2023 sustainability report, reactivation service results <https://www.jacobi.net/wp-content/uploads/2024/01/Jacobi-Sustainability-Report-2-2023.pdf#page=13>`_.
+
 The wood-fired capture inventory also reuses the Volkart group's
 native European monoethanolamine and caustic soda supplies. The MEA
 purchase measures active solvent. The recorded caustic dose measures
