@@ -19663,7 +19663,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. RAWCLIC assigns each charge to packed lime. The operator's 2006 and 2007 totals place lime at about 13% of limestone plus lime fed to sintering across the whole stage. This does not identify the composition of the combined row after the separately recorded limestone and hydrated lime. The site technical report identifies on-site natural-gas-fired quicklime production, mostly for steelmaking, and slaking for sintering. Steelworks specifications list both calcined fluxes and raw dolomitic limestone without their quantities in the converter charge. Confirm the split within each archived charge before selecting UVEK suppliers.",
+      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. RAWCLIC assigns each charge to packed lime. The operator's 2006 and 2007 totals place lime at about 13% of limestone plus lime fed to sintering across the whole stage. This does not identify the composition of the combined row after the separately recorded limestone and hydrated lime. The site technical report identifies on-site natural-gas-fired quicklime production, mostly for steelmaking, and slaking for sintering. Steelworks specifications list both calcined fluxes and raw dolomitic limestone without their quantities in the converter charge. A Taranto design allows about 8 kg of iron-bearing briquettes per tonne of steel, including hydrated lime binder. Even the whole briquette mass is smaller than the 9.2–9.9 kg calcium- and magnesium-oxide gap when the historic slag assays are applied to the reported slag mass. Neither the design nor the later pilot establishes the actual briquette charge or its contribution to that slag. Confirm the split within each archived charge before selecting UVEK suppliers.",
       "links": [
         {
           "consumer_id": 4597,
@@ -19710,7 +19710,9 @@
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, rows 11 and 74)",
         "https://va.mite.gov.it/File/Documento/260508#page=1 (ILVA permit filing, sinter charge quantities in 2006 and 2007)",
         "https://va.mite.gov.it/File/Documento/260003 (ILVA permit filing, production process description, sintering and limestone and lime production)",
-        "https://va.mite.gov.it/File/Documento/260544#page=8 (ILVA permit filing, chemical specifications of steelmaking fluxes)"
+        "https://va.mite.gov.it/File/Documento/260544#page=8 (ILVA permit filing, chemical specifications of steelmaking fluxes)",
+        "https://masinstvo.unze.ba/article/46/pdf#page=2 (Figure 2 and section 3.1, Taranto converter briquette design allowance)",
+        "https://www.iris.unisa.it/handle/11386/4863949 (pilot briquetting, comparison to normal converter inputs)"
       ]
     },
     {

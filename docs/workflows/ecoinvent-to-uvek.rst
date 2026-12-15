@@ -27254,6 +27254,20 @@ flux recipe. Keep the archived charge outside both native approvals.
 `ILVA steelworks slag assays, ATM-4 pp. 3–4 <https://va.mite.gov.it/File/Documento/260561#page=3>`_,
 `ILVA steelworks material storage, B.13 entries 55–58 <https://va.mite.gov.it/File/Documento/260186>`_.
 
+The Taranto briquetting design identifies one potential source of
+calcium and magnesium outside the fresh flux charge. It allows about
+8 kg of recovered iron-bearing briquettes per tonne of steel to
+enter the converter. The briquettes include iron-bearing residues
+and a hydrated-lime and molasses binder. Even if the converter used
+the full design amount and every kilogram entered the slag as calcium
+or magnesium oxide, the briquettes alone could not close the
+9.2–9.9 kg gap. A separate pilot study describes briquettes as a
+supplement to the normal converter inputs. Neither study establishes
+the amount used during the archived inventory period or the
+composition of the fresh flux charge.
+`Schwelberger et al., Taranto briquetting design, Figure 2 and section 3.1 <https://masinstvo.unze.ba/article/46/pdf#page=2>`_,
+`Fiore et al., Taranto pilot briquetting and site balance <https://www.iris.unisa.it/handle/11386/4863949>`_.
+
 In the Taranto pig iron inventory (4598), the amount recorded as refinery
 sludge matches the blast furnace's dust and sludge output. The study
 reports the same 34,925 tonnes entering sintering and models internal
