@@ -6319,6 +6319,20 @@ They do not establish a dry-mass factor or receiver for Sanming.
 `Leshan rare-earth recycling assessment, industrial wastewater sludge <https://www.leshan.gov.cn/lsswszf/hpgs/88be2d690f6741199fab49ab2/f1d6f656e59d4817811f92ff0ba8b7f9.pdf#page=184>`__,
 `Fujian operator, 2020 semiannual report, industrial solid wastes <https://static.cninfo.com.cn/finalpage/2020-08-22/1208227718.PDF#page=68>`__.
 
+A closer comparison comes from the Ganzhou Longnan plant, which
+separates oxides from ion-adsorption ore. Its design lists wastewater
+sludge made up mainly of oxalate and chloride salts. It reports 30
+tonnes per year at 40% water for 2,500 tonnes of oxide output. That is
+12 kg of wet sludge per tonne of oxides, about 5.6 times the quantity
+reported for Sanming. The design assigns that sludge to local waste
+services and lists a separate neutralization residue for sale. A
+separate survey describes reuse of neutralization residues as cement
+raw material or road material. Those uses concern mineral feedstock.
+They provide no fuel credit or disposal destination for Sanming's
+wastewater sludge.
+`Ganzhou Longnan separation design, section 4.5.2.4 and Table 4.5-24 <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202309/c4c204349ba6429086989fb379c1d5a3/files/b21c3ac1a68f4c5b8dd741cf24640134.pdf#page=115>`__,
+`Survey of southern Chinese ion-adsorption rare-earth residues, section 3.2 <https://html.rhhz.net/ZGFSWS/HTML/2019-3-299.htm>`__.
+
 Sanming Jinniu operated a local cement-kiln waste service. Its
 2015 capacity was 46,000 tonnes per year across several waste
 streams, including municipal sludge and hazardous waste. The
