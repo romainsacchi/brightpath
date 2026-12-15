@@ -35429,6 +35429,21 @@ LCD-glass supply.
 `Qinglong environmental approval, production and coproduct routes <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202604/W020260421811316942011.pdf#page=2>`_ and
 `Chongqing environmental review, kiln heat recovery <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/scjsxmhpxxgs/202604/t20260403_15588239_wap.html>`_.
 
+A separate strontium carbonate process specifies evaporation of
+the recovered sodium sulfide liquor to make a 60% commercial
+product. Another design specifies 60–72% for its low-iron product.
+For CLIC 4951, the 0.50 kg credit on an active sodium sulfide basis
+would correspond to 0.69–0.83 kg of these grades. If the original
+0.50 kg instead referred to finished product, it would correspond
+to only 0.30–0.36 kg on the active basis. The active amount is also
+about 95% of the theoretical 0.529 kg per kilogram of pure carbonate.
+These checks support a saleable coproduct scenario and show why
+the supplier must match both the active mass and the finishing
+boundary. The public examples do not establish the CLIC grade or
+which sodium sulfide production the coproduct displaces.
+`Strontium carbonate process, sodium sulfide finishing step S600 <https://patents.google.com/patent/CN109502621A/zh>`_,
+`Low-iron sodium sulfide coproduct specification <https://patents.google.com/patent/CN101070177A/zh>`_.
+
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
 the same dark red chromium trioxide represented by the native European
