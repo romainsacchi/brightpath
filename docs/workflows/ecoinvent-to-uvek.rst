@@ -27455,6 +27455,23 @@ using a mass-only adjustment to cover the casting purchase.
 `Kırka No. 7 waste pond assessment, project overview and waste management <https://www.scribd.com/document/806170659/Eti-Maden-Yeni-Atik-Baraji-CED-Raporu-2>`_,
 `Turkish Court of Accounts, 2019 Eti Maden report, waste pond construction <https://siyasalparadigmalar.org/wp-content/uploads/2021/02/ETI%CC%87-MADEN-2019.pdf#page=54>`_.
 
+The alluvial mine inventory covers 2012–2018. In the final study
+year, Colombia recorded 7,534 tonnes of hydrated borax imports.
+The United States supplied 59.1% by mass and Turkey 35.6%.
+In 2019, after the study period, their relative shares reversed
+to 39.5% and 54.2%. In 2018 the anhydrous category reported
+103 kg with known mass and a third entry without a mass.
+These figures support a hydrated grade as the bulk-supply
+scenario and show that a fixed national origin mix is sensitive
+to the year selected. The customs category combines hydrated
+grades and does not identify the mine's purchases. Retain both
+production-route candidates until the grade and refinery
+balances support a delivered supplier.
+`Cano-Londoño et al., alluvial operations period, section 2.2.3 <https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=7>`_,
+`World Bank WITS, 2018 Colombian hydrated imports <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2018/tradeflow/Imports/partner/ALL/product/284019>`_,
+`World Bank WITS, 2018 Colombian anhydrous imports <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2018/tradeflow/Imports/partner/ALL/product/284011>`_,
+`World Bank WITS, 2019 Colombian hydrated imports <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2019/tradeflow/Imports/partner/ALL/product/284019>`_.
+
 The study uses propane for drying and ferrous-mineral separation. Its
 annual fuel energy divided by its annual gold output agrees with the
 archived 5.16 MJ of fuel per kilogram of gold. The archived machine
