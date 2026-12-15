@@ -8986,6 +8986,28 @@ with a theoretical 7.4 mg of sulfuric acid and form about 10.0 mg
 of ammonium sulfate. Neither plant documents that balance for the
 lab waste. Keep the measured discharge examples separate from
 that scenario and from the carbon medium's own treatment.
+
+A Zhejiang assessment transcribes two commissioning measurements
+of 0.42 and 0.57 mg of ammonia per cubic metre of stack gas from a
+comparable carbon reactivation unit. The tests lack a matching
+ammonia input and carbon feed rate, so they establish residual
+ammonia at the stack without giving a release factor for the
+captured load.
+
+The separate Hanjia design adds about 4.75 g of active ammonia
+per kilogram of spent carbon received for catalytic nitrogen-oxide
+control. The plant's design table and gas-flow figure imply about
+5.5 and 5.9 mg of stack ammonia per kilogram of carbon received,
+respectively, at the stated nominal feed. The two calculations
+use different dry gas flows listed for the case without the auxiliary
+incinerator. Both describe the plant's assumed total stack release.
+They cannot be used as a conversion fraction for the 2.57 mg of
+ammonia carried into treatment by the CLIC experiment. Any further
+model needs to track this added nitrogen separately from the
+reagent used to control stack emissions.
+`Zhejiang Lianfa assessment, Table 4.3.3-2 and reactivation controls <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3001/site/attach/0/eb5130798cd149439cc1ea021c05c2f2.pdf#page=97>`_,
+`Taizhou Hanjia assessment, Tables 4.2-3, 4.4-2 and 4.4-3 and Figure 4.3-5 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web91/site/attach/0/96d2e37296664234a6f1c0aaec6287c8.pdf>`_.
+
 `SICAV environmental declaration, pp. 19–20 and 34 <https://sicavsrl.com/img/DA_2021.pdf#page=20>`__,
 `Repur operating report, Tables 10, 14 and 19 <https://www.provincia.savona.it/sites/default/files/allegati/ippc/documenti-autocontrolli/Report%20annuale%20esercizio%202024.pdf#page=21>`__ and
 `Westates reactivation performance tests, sections 1 and 4 and Table 3-4 <https://www.epa.gov/sites/default/files/2016-09/documents/westatespdtreportrev0.pdf>`__.
