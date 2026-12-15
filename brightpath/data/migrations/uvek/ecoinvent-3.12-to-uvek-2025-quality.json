@@ -691334,14 +691334,53 @@
       }
     },
     "bp-f769a0cd396f7df7": {
-      "disposition": "reject",
-      "family": "refinery fuels",
-      "fingerprint": "4f28cfa05265259c2d3fe73a2418c7103f46b80169216e07adfda07dfe2785d7",
-      "reason": "The source supplies fuel to consumers and includes distribution from the producers or imports. The UVEK fuel is a refinery output with upstream crude-oil supply. The proposed link drops the source market’s downstream distribution and supply mix.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered Swiss fossil petrol",
+      "fingerprint": "4dae7bd68405b27f052451af2a8f739299a7308930386e14ac4fe28f6f3e66ec",
+      "reason": "Both references supply one kilogram of fossil road petrol to Swiss consumers and include distribution, storage and operation of the fuel supply infrastructure. The ecoinvent source explicitly excludes biofuel blending. The native model includes imported and domestic refinery petrol and fossil MTBE. Its refinery mix, distribution and storage releases differ. Keep the purchased fuel mass and its separate use-stage emissions.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 13},"identity": ["market for petrol, low-sulfur","petrol, low-sulfur","CH","kilogram"],"inventory_sha256": "ef757c9c2f24788c46855d9fe8757999cd1cde6c98fa973d1921b4db52fd78ac","metadata_sha256": "beb2487c4bcbce2fb833f7d43510fe37a10296d0de30af1f96e7d94503a98aad","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "market for petrol, low-sulfur",
+            "petrol, low-sulfur",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "ef757c9c2f24788c46855d9fe8757999cd1cde6c98fa973d1921b4db52fd78ac",
+          "metadata_sha256": "beb2487c4bcbce2fb833f7d43510fe37a10296d0de30af1f96e7d94503a98aad",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 73,"production": 1,"technosphere": 32},"identity": ["Petrol, at refinery","Petrol, at refinery","CH","kilogram"],"inventory_sha256": "db31a940b8ff7aec21a9fa0a95aff014fac823df790afdbc450e892958fdadeb","metadata_sha256": "7b860da37593357bcae6aa20464c0607bb829a9dfcaf22b81db5c47a5cb8896f","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "Petrol, fossil, at regional storage",
+            "Petrol, fossil, at regional storage",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "7838259bc0dbd8dbe9108849aa73c60a059e2ef29d693fceb6a5bb0ffe459bc2",
+          "metadata_sha256": "7fa29f1aebe648d865f870de7e3f9972a3831f88fbae5b075292d01e9645f9b1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

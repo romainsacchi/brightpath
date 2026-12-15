@@ -41186,6 +41186,17 @@ and 16.6–16.9 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bi
 `ecoinvent v3.11 report of changes, §3.2
 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 
+The Swiss low-sulfur petrol market uses the native Swiss fossil petrol
+at regional storage. Both cover refinery supply, domestic distribution
+and storage through delivery to the user. The source market explicitly
+excludes biofuel blending. Its closing reference to light fuel oil is
+inconsistent with the documented reference product and its petrol inputs.
+UVEK uses its own domestic and imported refinery mix, fossil MTBE and
+delivery model. The mapping keeps the purchased kilograms and the
+foreground's separate use-stage emissions.
+`Swiss Federal Office for the Environment, road-fuel specifications <https://www.bafu.admin.ch/de/anforderungen-an-treibstoffe-und-brennstoffe>`_,
+`Jungbluth et al., refinery products and distribution <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
+
 Eighty-eight U.S. bioethanol inventories in the CLIC archive use the generic
 tap-water market for plant water. Their ecoinvent 3.8 cut-off links pass
 through the release migrations to 3.12 and use the existing U.S. UVEK 2025

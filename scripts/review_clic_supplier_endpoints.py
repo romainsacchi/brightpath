@@ -11610,6 +11610,15 @@ def reviewed_clic_endpoints():
     }
     fossil_road_fuels = (
         (
+            "bp-f769a0cd396f7df7",
+            "Petrol, fossil, at regional storage",
+            "Both references supply one kilogram of fossil road petrol to Swiss consumers and include distribution, "
+            "storage and operation of the fuel supply infrastructure. The ecoinvent source explicitly excludes "
+            "biofuel blending. The native model includes imported and domestic refinery petrol and fossil MTBE. "
+            "Its refinery mix, distribution and storage releases differ. Keep the purchased fuel mass and its "
+            "separate use-stage emissions.",
+        ),
+        (
             "bp-565489cccf0b67ff",
             "Diesel, fossil, at regional storage",
             "Both activities deliver fossil road diesel by kilogram and include depot and retail distribution. "

@@ -2236,6 +2236,22 @@ def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unrev
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_swiss_low_sulfur_petrol_uses_delivered_fossil_petrol():
+    source = {**rule("bp-f769a0cd396f7df7")["source"], "type": "technosphere", "amount": 2}
+    document = foreground(source)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    petrol = dataset["exchanges"][1]
+    assert (petrol["name"], petrol["location"], petrol["unit"], petrol["amount"]) == (
+        "Petrol, fossil, at regional storage", "CH", "kilogram", 2
+    )
+    assert document.data[0]["exchanges"][1] == source
+
+
 def test_bat4ever_petrol_purchase_uses_regional_storage_and_stays_scoped():
     key = "bp-a3c515458cd0a130"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
