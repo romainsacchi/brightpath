@@ -5713,16 +5713,22 @@ phosphorus pentachloride supply specified in the earlier lithium-salt
 recipe. These links preserve the recorded input masses. The R-132b
 workbook calculates the waste by subtracting product mass from all
 reactants and process water. It leaves the waste-treatment and notes
-cells blank. The residual equals the acid and water inputs because the
-workbook uses the same mass for trichloroethylene feed and product.
-A stoichiometric check shows the reported mass could include reaction
-hydrogen chloride, excess hydrogen fluoride and residual solvent.
+cells blank. CLIC records 0.0013 cubic metres of wastewater for the
+stored 2.2 kilogram production batch. The workbook cites Hu et al.
+Their supplement gives no R-132b wastewater inventory. A patent they
+cite for this exact product describes gas scrubbing in water and
+separate washing of the organic layer. It does not quantify waste
+streams or describe their subsequent treatment. A stoichiometric check
+shows the mass could include reaction hydrogen chloride, excess
+hydrogen fluoride and residual solvent.
 The US EPA documents acid recovery and residual treatment as separate
 steps for related fluorocarbon processes. UVEK's semiconductor effluent
 datasets model wastewater at the receiving municipal plant. The record
 still needs confirmation of which streams were combined, any
 pretreatment and the basis for recording that mass as a wastewater volume.
 `Zhang et al., R-132b inputs and waste, workbook rows 34–44 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`Hu et al., supporting information <https://doi.org/10.1021/acssuschemeng.1c05350.s001>`_,
+`Harmon, R-132b scrubbing and washing <https://patents.google.com/patent/US2399024A/en>`_,
 `US EPA, related fluorocarbon production and waste management <https://www.epa.gov/sites/production/files/2020-11/documents/perchloroethylene-trichloroethylene.pdf#page=69>`_,
 `Norphlet Chemicals, separate acid and reactant streams in a related process <https://patents.google.com/patent/US7405333B1/en>`_,
 `Li et al., Chinese phosphorus pentachloride in Table S13 <https://doi.org/10.1021/es4037786>`_.

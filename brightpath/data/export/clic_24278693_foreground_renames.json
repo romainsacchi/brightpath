@@ -20430,7 +20430,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The sodium-ion workbook calculates R-132b waste as total reactant and process-water mass minus product mass. The treatment and notes cells for that row are blank. The equal modelled trichloroethylene and product masses make the residual numerically equal to the hydrogen fluoride plus process water, without establishing its composition or phase. The archive assigns the residual to average wastewater by volume. Related industrial fluorination separates gaseous hydrogen chloride and recovers excess reactants. Confirm the actual aqueous stream, any pretreatment and the mass-to-volume basis before reusing average treatment.",
+      "basis": "The sodium-ion workbook calculates R-132b waste as total reactant and process-water mass minus product mass. The treatment and notes cells for that row are blank. The archive records 0.0013 cubic metres of average wastewater for a 2.2 kilogram product batch. The workbook cites Hu et al., whose supplement does not specify R-132b wastewater. A patent cited by Hu et al. describes an ice-water scrubber and separate washing of the organic layer for this exact product, without reporting the waste volume, composition or downstream treatment. Confirm which streams enter treatment, any pretreatment and the mass-to-volume basis before reusing average treatment.",
       "links": [
         {
           "consumer_id": 1330,
@@ -20454,6 +20454,8 @@
       "evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 1330, publication 4449)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical, AC44 mass-balance formula and blank treatment and note cells)",
+        "https://doi.org/10.1021/acssuschemeng.1c05350.s001 (Hu et al., supporting information does not specify R-132b wastewater)",
+        "https://patents.google.com/patent/US2399024A/en (Harmon, acid-gas scrubbing and separate organic-layer washing for R-132b)",
         "https://patents.google.com/patent/US7405333B1/en (separate hydrogen chloride and reactant streams in a related TCE fluorination process)"
       ]
     },
