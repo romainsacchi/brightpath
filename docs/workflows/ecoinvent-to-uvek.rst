@@ -24640,6 +24640,25 @@ hydroxide inputs, refining utilities and freight.
 `Dai et al., Table 4 and section 2.3.1 <https://greet.anl.gov/files/update_cobalt>`_,
 `CLIC disodium disulphite, version 1.0.0 <https://clic.psi.ch/datasets/disodium-disulphite/versions/1.0.0/>`_.
 
+The BAT4EVER industrial cobalt mine (3850) assigns 49.56 kg of
+sulfidic tailings to one kilogram of mined ore. The next workbook
+stage buys 93.09 kg of that ore per kilogram of crude cobalt
+hydroxide. As published, this carries about 4,613 kg of tailings
+treatment into each kilogram of hydroxide. The original workbook has
+no formula or comment explaining the tailings dose. In a separate
+model of Tenke Fungurume, the industrial mining inventory reports no
+tailings. Its downstream hydrometallurgy model assumes 22 kg of
+sulfidic and 22 kg of oxidic tailings per kilogram of hydroxide from
+46 kg of ore. These are estimates on that study's allocation basis.
+The mine's technical report likewise distinguishes pit waste rock
+from leach and refinery residues, which are neutralized and pumped to
+a lined pond. The approved Australian copper concentrator treatment
+cannot resolve the cobalt exchange's amount or process stage. Keep
+the link blocked until the quantity and its intended stage are known.
+`BAT4EVER workbook, 0.Co rows 112–157 <https://zenodo.org/records/12724733>`_,
+`Arvidsson et al., supporting Tables S4–S5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02084-3/MediaObjects/11367_2022_2084_MOESM1_ESM.pdf#page=7>`_,
+`Tenke Fungurume technical report, sections 5.2.5 and 23.2 <https://www.sec.gov/Archives/edgar/data/1377085/000120445909000571/exh991.htm>`_.
+
 The BAT4EVER sulfate and carbonate recipes copy the 32% caustic soda
 solution masses from Tables 4 and 5. The quantities relative to
 kerosene or ammonium bicarbonate confirm the solution basis. The
