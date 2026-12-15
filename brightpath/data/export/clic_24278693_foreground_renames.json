@@ -10380,12 +10380,16 @@
       ],
       "archived_amount": 0.01895825234704712,
       "archived_amount_sign": 1,
-      "basis": "The IAI 2019 Europe casting sheet records 18.958252 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. The European Aluminium survey gives a total of 23 kg per tonne in 2015 and models the metal flow as pure aluminium. Asistal's separate billet study reports 6 kg per tonne of silicon and magnesium in a route using remelted casting scrap. Neither establishes the metals and master-alloy proportions in the 2019 regional purchase.",
+      "basis": "The IAI 2019 Europe casting sheet records 18.958252 kg of alloy additives per tonne of cast product, with 86.46% production coverage. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. Electrolysis metal and alloy additives have different reporting coverage, so their totals cannot establish an additive yield or a correction to the primary metal demand. European producer declarations report 10–20 kg of alloy additions per tonne for extrusion ingot and 80–120 kg for high-silicon foundry alloy. Dunkerque's 2019 sales break out plates, alloy ingots and P1020, but do not report additive purchases by grade. The EU competition review distinguishes additions as pure metals from master alloys that carry a base metal. Keep the recorded CLIC mass and confirm the mix of metals and purchased master-alloy forms before mapping it.",
       "evidence": [
         "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe (product), cells A30, B30 and K30)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 130)",
         "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=35 (Table 4-8, 2015 sawn ingot inputs)",
         "https://asistal.com/storage/sustainabilityfiles/media/3722/asistalaluminyum-enx-lca-20240610.pdf#page=29 (section 4.16, reported billet foreground inputs)",
+        "https://www.hydro.com/globalassets/download-center/certificates/nepd-1839-768-hydro-aluminium-extrusion-ingot-europe.pdf#page=3 (extrusion ingot alloy input)",
+        "https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=dd3e1310-a152-49f4-a85b-a85b2168481c&version=00.03.003 (foundry alloy physical material inputs)",
+        "https://fliphtml5.com/fdpck/wtku/Rapport_Aluminium_Dunkerque_SEF_Juin_2024/59/ (2019 sales tonnage by product family)",
+        "https://ec.europa.eu/competition/mergers/cases1/202451/M_10658_10421960_4543_3.pdf#page=22 (paragraph 100, purchased master alloys and pure metals)",
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
       ],
       "links": [

@@ -37515,6 +37515,24 @@ primary-ingot survey with no matching grade breakdown.
 `European Aluminium, environmental profile, Table 4-8 and conclusions <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=35>`_,
 `Asistal, billet foreground inputs, section 4.16 <https://asistal.com/storage/sustainabilityfiles/media/3722/asistalaluminyum-enx-lca-20240610.pdf#page=29>`_.
 
+Hydro's European producer declarations give 10–20 kg of alloy inputs
+per tonne of extrusion ingot and 80–120 kg per tonne of high-silicon
+foundry alloy. Dunkerque reports 35,576 tonnes of alloy ingot within
+268,719 tonnes of 2019 sales. Applying the Hydro foundry range to
+that share alone would account for 10.6–15.9 kg of additives per tonne
+of total sales, before any additions to plate grades. This comparison
+uses a separate producer's range and an illustrative split. It shows
+how the survey total could arise from several product mixes. It cannot
+recover the regional purchase recipe. The IAI figures for electrolysis
+metal and alloy inputs also have different reporting coverage, 95.51%
+and 86.46%. They cannot be subtracted from one another to infer a yield.
+Keep the CLIC purchase open until the pure metals and master alloys
+can be identified on the purchased-mass basis.
+`Hydro, European extrusion ingot materials <https://www.hydro.com/globalassets/download-center/certificates/nepd-1839-768-hydro-aluminium-extrusion-ingot-europe.pdf#page=3>`__,
+`Hydro, high-silicon primary foundry alloy materials <https://epdnorway.lca-data.com/datasetdetail/process.xhtml?uuid=dd3e1310-a152-49f4-a85b-a85b2168481c&version=00.03.003>`__,
+`Dunkerque sales by product family, p. 59 <https://fliphtml5.com/fdpck/wtku/Rapport_Aluminium_Dunkerque_SEF_Juin_2024/59/>`__,
+`IAI 2019 survey, Europe (product), K29–L30 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__.
+
 Eight regional RAWCLIC ingot-casting inventories originally sent dross
 to a landfill market. Their published masses match the International
 Aluminium Institute's row for external recycling. The conversion now
