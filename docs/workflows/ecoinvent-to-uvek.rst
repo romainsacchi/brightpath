@@ -47055,6 +47055,17 @@ destination before a common treatment can be considered.
 `German Environment Agency, dry furnace-dust composition, Table 4.3-5 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2443.pdf#page=115>`__ and
 `U.S. Bureau of Mines, interlaboratory assays, Table 14 <https://stacks.cdc.gov/view/cdc/201756/cdc_201756_DS1.pdf>`__.
 
+Highveld's stockpile prospectus identifies the Elkem Ti–V resource
+as slag separated during furnace tapping and stockpiled after varying
+degrees of iron recovery. The Fodere project disclosure similarly
+uses slag as the feed for its planned recovery plant. This rules out
+using the published stockpile assay or the proposed recovery route
+as evidence for treating captured furnace dust. Records 1407 and
+5017 still need a documented receiving route. Record 1417 names
+landfill and needs a dust-specific composition and release model.
+`Highveld Ti–V resource prospectus, origin and assay, pp. 4 and 8 <https://evrazhighveld.co.za/winddown/prospectuses/Ti-V%20Resource%20Prospectus%20public%20copy.pdf#page=4>`__,
+`Jangada regulatory disclosure, Fodere Witbank project <https://www.lse.co.uk/rns/investee-company-update-fodere-titanium-jpbqf36xf4it4yb.html>`__.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
