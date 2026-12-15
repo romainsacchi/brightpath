@@ -26469,6 +26469,33 @@ on-site treatment per kg of active reagent. The unit also makes ammonia
 solution, so these ratios are upper estimates under that allocation.
 `Jiangmen refinery assessment, Tables 3.1-7, 3.3-27 and 3.3-29 <https://gdee.gd.gov.cn/protect/P0201803/P020180305/P020180305569507176471.pdf#page=117>`__.
 
+A Hubei waste-oil refinery design offers a second China-specific
+supply benchmark. It reports 1,237.45 tonnes per year of 36%
+solution for sale and 995.3 tonnes of 32% caustic solution.
+That gives 0.715 kg of active sodium hydroxide per kg of active
+hydrosulfide, close to the reaction requirement of 0.714.
+The design sends remaining mixed gas to its process heaters
+and sends acid-water stripper effluent to on-site treatment.
+It provides a caustic input for a recovered-gas scenario. Its
+shared utilities and the heat recovered from the remaining gas
+still need to be allocated.
+
+A Jiangxi flotation-reagent plant separately reports a 32%
+solution as a coproduct. The caustic listed in its published
+balance can supply at most 842 tonnes of active hydrosulfide
+under the stated reaction, compared with about 928 tonnes
+implied by the reported output and grade. That balance needs
+reconciliation before it can supply a recipe. TianGong's
+dedicated flow description specifies kilograms and names the
+chemical, while leaving its assay unspecified. At the Hubei
+grade the archived 7.35 kg would contain 2.65 kg of active
+reagent if it were solution mass. If it were active mass, it
+would require 20.4 kg of solution. The existing active-mass
+helper therefore stays outside the scope of this exchange.
+`Hubei Runchi assessment, Table 4.1-8 <https://www.tianmen.gov.cn/zwgk/zfxxgkml/gysydj/sthj/hpgzcy/202411/P020241113538277840796.pdf#page=104>`__,
+`Jiangxi Tianbin assessment, section 2.4.1.7 and Table 2.4-6 <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271543130488.pdf#page=43>`__ and
+`TianGong sodium hydrosulfide flow <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=e7f2a00a-828e-4776-85c7-631fdaf08e66&version=00.01.005>`__.
+
 The Yanacocha helper uses the reported Peruvian caustic ratio and an
 equipment-based electricity estimate. UVEK hydrogen sulfide represents
 the gas supply without a recovery credit. The model uses 95% capture
