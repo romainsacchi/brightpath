@@ -33792,6 +33792,26 @@ residues that return to a furnace and neutralisation residue sent to a
 licensed contractor. It gives no basis for assigning either archived
 row to salt-mine disposal. The hazardous-waste exchange remains open
 at its original mass.
+
+The Lai et al. source-selection workbook traces this Anhui route to
+Hong et al. (2017). Hong's public Figure 2(b) compares contributions
+from secondary refining but groups the smaller contributors under
+“Others.” It does not identify what was sent for disposal. The RAWCLIC
+workbook has four inert-disposal rows totalling 69.81 g per kg of
+refined lead and a separate 410 g of lead smelter slag. The two 5.01 g
+rows have the same pedigree as these other waste rows, which cannot
+distinguish their origin or establish duplication.
+
+Published assays from another Chinese lead smelter illustrate why
+identification matters. At 5.01 g of dry residue, its measured lead
+concentrations imply about 4 mg of lead for water-quenched slag,
+21 mg for environmental sludge from crude lead smelting, or 1.19 g
+for lead-refining furnace dust. These are amounts in the solids,
+before any release or recovery. The assays cannot determine which
+service the Anhui inventory requires.
+`Hong et al., Figure 2(b), secondary lead refining <https://link.springer.com/article/10.1007/s11367-016-1209-3/figures/2>`_,
+`Chinese lead smelter residue assays, Table 4 <https://mete.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=files%2Fmete%2Fhtmlfulltext%2Fpdf%2F2025%2F05%2F%E9%93%85%E5%86%B6%E7%82%BC%E5%9B%BA%E5%BA%9F%E7%9A%84%E8%B5%84%E6%BA%90%E7%8E%AF%E5%A2%83%E5%B1%9E%E6%80%A7%E8%A7%A3%E6%9E%90%E4%B8%8E%E5%A4%84%E7%90%86%E5%A4%84%E7%BD%AE%E5%BB%BA%E8%AE%AE.pdf#page=4>`_.
+
 `Anhui Huabo, lead-paste furnace description and Example 1 <https://patents.google.com/patent/CN107083488A/zh>`_,
 `Chizhou assessment, coal composition in Tables 3.3-6 and 3.3-8 <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244>`_,
 `Chizhou assessment, waste routes <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459>`_,

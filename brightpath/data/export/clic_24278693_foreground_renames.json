@@ -12790,7 +12790,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The workbook assigns 5.01 g per kilogram of lead to an underground-deposit market. Another row records the same mass as inert waste. Neither row names its physical stream or original treatment. Keep both exchanges separate. The Chizhou lead-line assessment distinguishes residues fed back to smelting from neutralisation residue sent to a licensed contractor, without identifying the destination. A German salt-mine inventory for dry waste requires a verified receiving route and waste condition for this use.",
+      "basis": "The workbook assigns 5.01 g per kilogram of lead to an underground-deposit market. Another row records the same mass as inert waste. Neither row names its physical stream or original treatment. The two equal rows share a pedigree with other waste rows, so that metadata cannot show duplication. The source-selection workbook identifies Hong et al. (2017), whose public Figure 2(b) groups smaller contributions without identifying the waste. Keep both exchanges separate. The Chizhou lead-line assessment distinguishes residues fed back to smelting from neutralisation residue sent to a licensed contractor, without identifying the destination. A German salt-mine inventory for dry waste requires a verified receiving route and waste condition for this use.",
       "links": [
         {
           "consumer_id": 4625,
@@ -12818,6 +12818,8 @@
         "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR3_Pb_CN_Anhui_Recycling, row 22)",
         "https://zenodo.org/records/24278693 (CLIC record 4625, publication 6826)",
         "https://doi.org/10.1007/s11367-016-1209-3 (source study for this foreground)",
+        "https://link.springer.com/article/10.1007/s11367-016-1209-3/figures/2 (secondary refining, aggregated contributions in Figure 2b)",
+        "https://doi.org/10.1016/j.resconrec.2025.108709 (Lai et al., source-selection workbook, LCI_Review&Analysis_Details row 475)",
         "https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459 (waste summary, documented different routes)",
         "https://www.doka.ch/13_III_Landfills.pdf (section 10, underground hazardous waste disposal)"
       ]
