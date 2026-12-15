@@ -4890,9 +4890,19 @@ sewage sludge. Ma et al.'s costing model assumes landfill for solid waste.
 The recorded municipal waste mass uses the existing Swiss sanitary
 landfill as a proxy, with native moisture, treatment and release
 assumptions. The conversion changes the negative waste exchange to
-positive treatment demand. The study specifies a separate wastewater
-treatment cost and leaves the sludge volume basis and receiving service
-open.
+positive treatment demand.
+
+Figure 1 sends 0.010 kg of wastewater treatment sludge to solid waste
+landfill per kilogram of ferronickel. It treats 0.90 kg of wastewater
+separately and returns the water to smelting. The archived sludge
+volume reproduces the reported mass at an implied density of 721 kg
+per cubic metre. The source establishes the mass and destination but
+gives no sludge moisture, leachability or landfill design. The native
+steel rolling model assumes cement solidification, the pig iron model
+treats gas scrubbing sludge, and the cooling tower model represents
+a different waste composition. The landfill link remains open.
+`Ma et al., Figure 1 <https://link.springer.com/article/10.1007/s11367-019-01600-2/figures/1>`__,
+`Doka, sections 4.8.2, 4.20.1 and 4.20.4 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=43>`__.
 
 The supplement distinguishes purchased coal from coke. If the archived
 electricity, coke and reported comprehensive energy use share the same

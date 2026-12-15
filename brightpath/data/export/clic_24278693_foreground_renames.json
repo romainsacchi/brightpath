@@ -17792,7 +17792,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -1.3869625520111e-05,
-      "basis": "The published workbook records a volume under a sewage-sludge market. Ma et al.'s costing model specifies a wastewater treatment cost and a separate solid-waste landfill cost. The supplement gives neither a sludge volume basis nor a sludge treatment route. Confirm whether this line represents treatment of wastewater or sludge, and establish the receiving treatment before selecting a native service.",
+      "basis": "Ma et al. Figure 1 sends 0.01 tonnes of wastewater treatment sludge to solid waste landfill per tonne of ferronickel. The published volume reproduces this mass at an implied 721 kilograms per cubic metre. Use the reported 0.010 kilogram of sludge per kilogram of alloy as the mass basis for a future landfill link. The study depicts 0.90 tonnes of wastewater treated separately and distinguishes the sludge from municipal waste, hazardous waste sent to incineration, and slag and gypsum sold. It gives no sludge moisture, composition, leachability or landfill design. The steel rolling candidate uses a cement-solidified sludge from another process, the pig iron sludge comes from gas scrubbing, and the sanitary landfill residue comes from power plant cooling towers. Keep the exchange open until there is evidence for a comparable disposal model and material-specific releases.",
       "links": [
         {
           "consumer_id": 4723,
@@ -17813,7 +17813,9 @@
         }
       ],
       "evidence": [
+        "https://link.springer.com/article/10.1007/s11367-019-01600-2/figures/1 (Ma et al., Figure 1, sludge mass and disposal route)",
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR8_FeNi_CN_Smelting_Laterites, row 22)",
+        "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=43 (sections 4.8.2, 4.20.1 and 4.20.4, distinctions among the screened landfill candidates)",
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-019-01600-2/MediaObjects/11367_2019_1600_MOESM1_ESM.doc (costing method and Tables S1–S3)",
         "https://zenodo.org/records/24278693"
       ]
