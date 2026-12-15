@@ -29068,6 +29068,35 @@ can be used to calculate the finishing inventory.
 `Minfeng revised assessment, cooling and steam supply <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=125>`_,
 `Minfeng heat-recovery assessment, shared equipment and capacity <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202403/P020250428329940834673.pdf#page=72>`_.
 
+Minfeng's chromium landfill collects leachate and pumps it to the
+plant's reduction and precipitation system. Treated water returns to
+chromate leaching. The existing landfill averages 100 m³ of collected
+leachate per day. The expansion design estimates 120 m³ per day. Using
+the monitored mean and the design concentration gives about 4.9 and
+7.7 kg of chromium VI entering treatment per year for the whole
+landfill, respectively. Mass allocation by the potassium line's
+67.6 tonnes of wet filter residue out of 100,730 tonnes of mixed
+chromium waste gives about 0.0016–0.0026 mg of chromium VI collected
+per kilogram of potassium dichromate. This tests a simple allocation
+of the operating load. The leachate comes from waste deposited over
+many years, and the report gives no release specific to the filter
+residue. The closure plan retains collection and recycling and
+projects that leachate will largely cease within ten years. It does
+not measure a lifetime groundwater release.
+
+At the reported 24.75 g of dry filter residue, the native Swiss
+sodium-dichromate ore-residue inventory would add about 68 mg of
+chromium VI to surface water and 213 mg to long-term groundwater per
+kilogram of potassium dichromate. Those are modeled environmental
+releases from a different waste. The Minfeng values above describe
+water collected for treatment. A helper needs to account for wet
+reduction, landfill operation, leachate treatment and any eventual
+release without counting the recycled leachate as a discharge.
+`Minfeng revised assessment, site collection loop <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=89>`_,
+`Minfeng revised assessment, measured and forecast leachate, Table 3.3-1 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=148>`_,
+`Minfeng revised assessment, post-closure collection <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=306>`_,
+`Minfeng revised assessment, combined wet residue mass <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/P020250703343557700910.pdf#page=383>`_.
+
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional
 landfills put less chromium VI into surface water and more into long-term
