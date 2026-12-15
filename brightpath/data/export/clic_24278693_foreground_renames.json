@@ -11337,7 +11337,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The BAT4EVER workbook uses this exchange as a proxy for N-methylpyrrolidine, a reactant consumed with bromopropane. The existing N-methyl-2-pyrrolidone solvent approval cannot supply that reactant. Published flow reactor data distinguish conversion from product yield. At the Table S4 averages, the archived 0.61 kilograms of amine corresponds to about 0.814 kilograms of precursor through the reactor and at least 0.731 kilograms fresh under complete recovery of unconverted precursor and no recovery of by-products. These are reactor scenarios, not isolated product inventories. The helper still needs evidence for net hydrogen, separation utilities, catalyst make-up and residue treatment. Preserve the archived product quantity and keep this exchange blocked.",
+      "basis": "The BAT4EVER workbook uses this exchange as a proxy for N-methylpyrrolidine, a reactant consumed with bromopropane. The existing N-methyl-2-pyrrolidone approval covers solvent purchases. Gao et al. Table S4 implies about 0.814 kg of reactor precursor feed for the archived 0.61 kg of amine and about 0.731 kg of fresh precursor under complete recovery of unconverted feed. Siping's commercial-scale hydrogenation design uses 37.81 tonnes of onsite methanol-derived hydrogen for two 300-tonne amine campaigns. The shared design gives 53.3 MJ of biomass steam and 2.17 kWh of electricity per kilogram of combined output. The N-methylpyrrolidine campaign itself generates 0.261 kg of hazardous distillation liquids and 0.8 g of spent catalyst per kilogram of product. The assessment redacts the product's fresh precursor balance, combines the utilities and does not identify final treatment of the distillation liquids. Preserve the archived product mass and leave this exchange open.",
       "links": [
         {
           "consumer_id": 3925,
@@ -11364,7 +11364,9 @@
         "https://zenodo.org/records/24278693 (record 3925, publication 6126, exchange 3)",
         "https://zenodo.org/records/12724733 (BAT4EVER workbook, 6.Electrolyte rows 19 and 20)",
         "https://patents.google.com/patent/DE2813162B2/en (Example 1, feed, conversion and fractional distillation)",
-        "https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5 (Gao et al., Tables S3 and S4, separate product yields and precursor conversion)"
+        "https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5 (Gao et al., Tables S3 and S4, separate product yields and precursor conversion)",
+        "https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=144 (Siping assessment, Tables 3-5, 3-6 and 3-12, shared line and utility balances)",
+        "https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=179 (Siping assessment, Table 3-30, Section 3.3.2 hazardous wastes and Section 7.2.4.2 electricity and onsite hydrogen)"
       ]
     },
     {

@@ -46076,6 +46076,39 @@ purification energy or treating the circulating precursor as fresh
 would still leave an incomplete estimate at the factory gate.
 `Gao et al., supporting Tables S3 and S4 <https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5>`__.
 
+A Siping commercial-scale design uses the same hydrogenation route
+to make 300 tonnes per year of N-methylpyrrolidine (D05). A separate
+300-tonne pyrrolidine campaign shares the line. The design specifies
+37.81 tonnes per year of hydrogen for both campaigns. It makes
+hydrogen onsite by reforming methanol. The hydrogen plant's nominal
+output includes spare capacity for future demand. At its published
+capacity the design implies 5.75 kg of methanol and 7.33 kg of direct
+CO₂ per kilogram of recovered hydrogen. Those ratios describe design
+capacity. The declared hydrogen demand averaged across both products
+is 0.063 kg per kg. For a check on the missing split, assuming pure
+products and allowing the second campaign only its stoichiometric
+minimum gives 0.047–0.069 kg of hydrogen per kg of D05, before any
+correction for the actual product grades.
+
+The assessment gives enough detail to show that finishing is material.
+The joint design assigns 32 TJ per year to steam from a biomass
+boiler and 1,300 MWh per year to site electricity. Dividing these totals
+by the combined product output gives 53.3 MJ and 2.17 kWh per kg.
+These are shared design intensities. They do not allocate separation
+or electricity for hydrogen production to either product. The D05
+campaign produces about 0.261 kg of hazardous distillation liquid
+and 0.8 g of spent catalyst per kg of product. The assessment gives
+about 0.248 g of non-methane hydrocarbon stack emissions per kg
+before adding fugitives. It sends the liquids to licensed treatment
+and the catalyst to a recycler. The redacted input table gives no
+fresh precursor balance for D05 and does not identify the
+distillation waste's final treatment. The public design supports
+the industrial route and improves the utility and waste bounds.
+The conversion still requires an allocated material and energy
+balance and a justified treatment model for the distillation liquids.
+`Siping environmental assessment, Tables 3-5, 3-6, 3-12 and 3-15 <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=144>`_,
+`Siping environmental assessment, Table 3-30, solid waste and section 7.2.4.2 <https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=179>`_.
+
 The same ionic liquid inventory buys 0.92 kg of bromopropane. A
 published synthesis of this type uses 99% 1-bromopropane. The Ningxia
 Haitai plant assessment specifies the same isomer at 99.5% purity
