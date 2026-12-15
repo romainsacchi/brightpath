@@ -20328,7 +20328,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The RAWCLIC workbook gives 1.666634 kilograms of cobalt acetate as the sole cobalt-bearing input per kilogram of Co3O4. Even anhydrous cobalt(II) acetate could supply less than 76% of the cobalt in that output. The recorded mass equals the hydrated cobalt chloride dose in GREET Table 5 after scaling by the workbook's cobalt-equivalent factor. GREET also lists hydrated cobalt sulfate. Confirm the intended cobalt compounds, their hydration and the mass allocated to each feedstock before linking this quantity to UVEK.",
+      "basis": "The RAWCLIC workbook gives 1.666634 kilograms of cobalt acetate as the sole cobalt-bearing input per kilogram of Co3O4. Even anhydrous cobalt(II) acetate could supply less than 76% of the cobalt in that output. The recorded mass matches cobalt chloride hexahydrate in GREET Table 5 and supplies 56.2% of the required cobalt. Adding the listed sulfate heptahydrate would account for about 98.8% in total. The later Quzhou project history identifies the underlying 3,500-tonne project as making both oxide and carbonate from purchased chloride. Table 5 therefore cannot establish how much of each salt goes into the oxide line or whether the sulfate is a separate purchase. GREET section 3 models upstream chloride on a cobalt-equivalent sulfate basis and does not resolve the oxide-line split. Confirm the oxide-line material balance and the purchase boundary before linking this quantity to UVEK.",
       "links": [
         {
           "consumer_id": 4455,
@@ -20351,7 +20351,8 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR3_Co3O4_CD-CN_Quzhou rows 9 and 13–16)",
-        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 5)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 5 and cradle-to-gate cobalt chloride modelling)",
+        "https://www.qz.gov.cn/module/download/downfile.jsp?classid=0&filename=81ae729b03cd4c8390e5a1e668406eb6.pdf#page=86 (Quzhou Huayou project history, first row of Table 3-2)",
         "https://www.ncbi.nlm.nih.gov/books/NBK598325/table/T001.001/ (IARC molecular masses and formulas)",
         "https://zenodo.org/records/24278693 (CLIC publication 6656)"
       ]

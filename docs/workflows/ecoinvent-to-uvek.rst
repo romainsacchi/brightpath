@@ -16053,14 +16053,19 @@ The Quzhou workbook lists cobalt acetate as the only cobalt-bearing
 input. Even anhydrous cobalt acetate at the stated mass could provide
 less than 76% of the cobalt in one kilogram of the declared Co₃O₄.
 The recorded mass equals the GREET dose for cobalt chloride hexahydrate
-after scaling to the workbook's cobalt-equivalent basis. GREET also
-lists cobalt sulfate heptahydrate. The two reported salt amounts
-together supply about 98.8% of the cobalt in the stated oxide output,
-consistent with a combined balance at the precision of the report.
-Do not interpret that as evidence for either salt alone, or convert the
-acetate amount to a single sulfate purchase. The cobalt-chloride supply
-and the basis for the combined feed in the CLIC foreground still need
-review. The published acetate exchange stays blocked. The caustic soda
+after scaling to the workbook's cobalt-equivalent basis. That dose
+provides 56.2% of the cobalt in the stated oxide output. Including
+the listed cobalt sulfate heptahydrate would bring the total to about
+98.8%. The later Quzhou project history records that the 2016 acceptance
+covered both oxide and carbonate lines. It gives design capacities of
+3,000 and 500 tonnes per year of contained cobalt, respectively, and
+identifies purchased chloride as the feed for both. GREET's two salt
+amounts are consistent with a combined cobalt balance, but the project
+history leaves the oxide line's share and the status of sulfate as a
+separate purchase uncertain. GREET's upstream chloride model scales
+the sulfate inventory by cobalt content, so it cannot settle that split.
+Keep the acetate exchange blocked until the oxide-line feed balance and
+purchase boundary are confirmed. The caustic soda
 amount matches the 32% commercial
 solution in GREET Table 5. The workbook uses its cobalt-to-oxide
 conversion on the solution mass, while the archived supplier counts
@@ -16071,7 +16076,8 @@ makes the same correction for this one purchase. It supplies
 of treating all 1.4684 kg of solution as active. The existing UVEK
 membrane-cell proxy uses its own solution grade. The separate water
 and cobalt inputs are unchanged.
-`GREET cobalt update, section 2.3.2 and Tables 5 and 10 <https://greet.anl.gov/files/update_cobalt>`_,
+`GREET cobalt update, sections 2.3.2 and 3 and Tables 5 and 10 <https://greet.anl.gov/files/update_cobalt>`_,
+`Quzhou project history, Table 3-2 <https://www.qz.gov.cn/module/download/downfile.jsp?classid=0&filename=81ae729b03cd4c8390e5a1e668406eb6.pdf#page=86>`_,
 `RAWCLIC cobalt workbook, Quzhou sheet rows 9 and 13–16 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
 `BAT4EVER workbook, sheet 0.Co rows 229 and 287 <https://zenodo.org/records/12724732>`_,
 `IARC, cobalt compound molecular masses, Table 1.1 <https://www.ncbi.nlm.nih.gov/books/NBK598325/table/T001.001/>`_.
