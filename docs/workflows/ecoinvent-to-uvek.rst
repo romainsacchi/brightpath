@@ -13505,6 +13505,23 @@ water releases or a facility-specific allocation to concentrate.
 `Northam 2026 results, Booysendal metal output and land use <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=133>`__ and
 `Northam 2026 sustainability report, tailings facilities and backfill, pp. 232–233 <https://northam.co.za/all-categories/send/189-2026/1635-sustainability-2026#page=117>`__.
 
+Booysendal's material accounts provide a separate check on the mining
+inputs. Normalised by ore milled, its 2024–2025 totals give
+1.91–1.93 kg of cartridge and emulsion explosives, 1.34–1.35 litres
+of lubricating and hydraulic oils and 1.15–1.32 litres of diesel
+per tonne. On the 99,600-tonne dry-concentrate scenario above, the
+2025 totals correspond to 0.136 kg of explosives, 0.096 litres of oil
+and 0.081 litres of diesel per kilogram before chrome allocation.
+UVEK has native explosives and lubricant production. The report does
+not split the oil grades or diesel between generators and vehicles.
+These are site-wide inputs. A proposed concentrate helper should
+check those splits before assigning the fuel to specific combustion
+services, and keep downstream smelting and refining outside the
+concentrate boundary. The two CLIC credits still need a complete
+mine and concentrator model.
+`Northam 2025 environmental and social data, resource consumption <https://www.northam.co.za/all-categories?catid=179&id=1572%3Aesg-data-tables-2024&task=download.send#page=15>`_,
+`USGS, platinum-group metal processing boundaries, Table 37 <https://pubs.usgs.gov/of/2011/1253/report/OF11-1253.pdf#page=95>`_.
+
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
 2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
