@@ -24004,6 +24004,29 @@ open.
 `Huaihua Hengyu acid recovery design, Tables 3.2-2, 3.2-3 and 3.3-1 <https://www.huaihua.gov.cn/sthjj/c115426/201805/7921fbb37612461184266141b45f1ddd/files/da65d094f01e4f3cb582e2deef247ee7.pdf#page=34>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
+Another published pickling recovery route reports three clarified
+ferrous chloride solutions at 2.415–2.518 moles of iron per litre,
+equivalent to 306–319 g of active salt per litre. At the archived
+0.46508 kg active dose, this implies 1.46–1.52 litres of delivered
+solution per kilogram of cathode. Under a constant-volume assumption,
+the example reagent additions correspond to about 0.15–0.23 g of
+polyacrylamide and 0.03–0.07 g of aluminium sulfide per kilogram of
+cathode. The examples use the purified solution for lithium iron
+phosphate production. They give no density for calculating freight,
+no measured energy demand, and no full recovery or residue balance.
+
+The Zhongsheng plant design gives a separate scale check. Its
+14,638 tonnes of spent acid and 354 tonnes of scrap iron give a
+calculated upper estimate of 28.6% active salt in the 14,989 tonnes
+of product, using the reported 23.8% salt in the spent acid and
+assuming pure scrap and complete iron recovery. The product is a
+technical solution for water treatment. Its acid content and process
+balance give no basis for estimating the additional purification
+burdens of the battery-grade scenario. BrightPath keeps the exact
+link open pending a representative delivered supply.
+`Ferrous chloride for battery precursor production, CN115010185A, examples 1–3 and Table 1 <https://patents.google.com/patent/CN115010185A/en>`_,
+`Zhongsheng plant assessment, Tables 2-9 and 2-10 and printed p. 57 <https://zsepb.zs.gov.cn/attachment/0/546/546352/2544267.pdf#page=59>`_.
+
 The Chinese wafer-packaging inventory (336) maps both migrated
 high-impact polystyrene market branches to the European HIPS plant
 and preserves their total resin mass. The European supply is a proxy
