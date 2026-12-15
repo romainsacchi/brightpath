@@ -34875,6 +34875,22 @@ still needs a representative feedstock burden, proof of a suitable
 grade and a complete treatment inventory for the two-stage route.
 `Jiyuan Taihang environmental assessment, sections 3.1 and 3.7, material and water balances <https://hbj.jiyuan.gov.cn/hjpj/hpgs/P020210926407463010366.pdf>`__.
 
+The same assessment specifies at least 200 Bloom gel strength and
+at most 14% moisture for its industrial product. It discusses use
+in adhesives and other industries but gives no molecular-weight
+distribution or copper-refining performance. The copper literature
+uses molecular-weight distribution to characterize the active
+additive. The Bloom specification alone cannot establish that match.
+The assessment gives 25.72 mg/L of COD and 5.2 mg/L of ammonia
+nitrogen at the factory sewer connection. At the design discharge
+volume, these represent about 0.815 and 0.165 g per kilogram of
+gelatin entering municipal treatment. The corresponding 25 and
+2 mg/L figures used for the river are regulatory assumptions at
+the municipal outlet. They are not measured releases and must not
+be added to the sewer loads as extra direct emissions.
+`Jiyuan Taihang assessment, Tables 3-19 and 6-6 and section 10.4 <https://hbj.jiyuan.gov.cn/hjpj/hpgs/P020210926407463010366.pdf>`__,
+`Copper electrorefining additive measurements, section 2.2 <https://html.rhhz.net/YSJSYKXGC/html/200803008.htm>`__.
+
 For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as
 generic chemicals. Scaling the source table to the worksheet's sodium
