@@ -11118,6 +11118,23 @@ need evidence of a common receiving process for these different
 liquids. Keep the twelve waste exchanges open.
 `Lingbao rolled copper foil assessment, section 3.2.3, expansion utilities and Figure 3.3-4 <https://www.lingbao.gov.cn/group1/M00/04/E1/CqDIKWbyZQuAJh-NAMVfS2wpJr4573.pdf#page=142>`_.
 
+The Zhejiang Mingdao assessment gives a separate aluminium foil
+cleaning comparison. Its 25,000-tonne-per-year brazing foil design
+lists 4,800 tonnes of spent alkaline wash and 36,351 tonnes of
+rinse and squeezing water per year. On its design basis these
+are about 0.19 and 1.45 litres per kilogram of foil, assuming the
+density of water. The combined cleaning wastewater goes through
+on-site coagulation, biological treatment and filtration before
+municipal treatment. It contains aluminium and residues of
+rolling oil. This comparison covers brazing foil and gives no
+spent acid or aluminium load per kilogram for the collector foil.
+A Jianhu chemical cleaning line separately identifies spent
+caustic, spent sulfuric acid and recycled rinse water. These
+examples leave both the CLIC water volume and the split between
+recovery and disposal open.
+`Zhejiang Mingdao project assessment, Table 2-3a, Table 4-9 and Figure 4-1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3235/site/attach/0/c6f2bef20b814dcc94a049d8fc252ae3.pdf#page=54>`__,
+`Jianhu environmental assessment, aluminium foil chemical cleaning flow diagram <https://www.jianhu.gov.cn/module/download/downfile.jsp?classid=0&filename=ef246350cef64259a0a093eb7dad0dfc.pdf#page=35>`__.
+
 The CLIC dry algae cultivation and corn-starch ethanol inventories
 buy urea by mass. The existing European UVEK urea supply uses nitrogen
 mass, so represent each kilogram of urea as 0.466 kg of nitrogen in
