@@ -42673,6 +42673,25 @@ disposal routes also remain uncertain.
 `German Environment Agency, class III leachate, Table 40 <https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147>`_,
 `North Rhine-Westphalia leachate survey, section 3 <https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39>`_.
 
+The published zinc-coating record (2041) specifies landfill for
+unalloyed furnace dust. BrightPath preserves its 0.0147 kg of
+dust and uses a scoped residual-landfill helper. The helper uses
+the 2023 Swiss model's unalloyed dust composition and transfer
+equations for the full set of waste-specific releases, without
+cement conditioning. It expresses the modelling results per dry
+kilogram of dust and retains the native operation and infrastructure.
+It adds a 50 km European road collection scenario.
+
+The model places about 3.69 mg of arsenic per dry kilogram in
+surface water during the first 100 years and about 438 mg in
+long-term groundwater thereafter. The 2023 model's convention
+assigns dissolved chromium to chromium VI. This is a conservative
+speciation assumption. Moisture, conditioning, the haul and
+containment are modelling assumptions for the documented landfill
+service. The other furnace-dust uses remain open.
+`FOEN waste tools, unalloyed dust composition and landfill transfer worksheets <https://www.doka.ch/WasteTools2023.zip>`__,
+`German Environment Agency, European landfill transport scenario <https://www.umweltbundesamt.de/sites/default/files/medien/11740/publikationen/2023-06-07_texte_86_2023_klimkreis_teilbericht_eu_eng.pdf#page=86>`__.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed

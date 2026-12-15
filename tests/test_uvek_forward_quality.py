@@ -5228,10 +5228,51 @@ def test_eaf_dust_does_not_fall_back_to_native_landfill_or_legacy_helper():
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert {issue.details["rule_id"] for issue in blocked} == set(ids)
-    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == {
+        **dict.fromkeys(ids, "reject"),
+        landfill_links[0]: "outside_foreground_scope",
+    }
     reasons = {issue.details["rule_id"]: issue.message for issue in blocked}
-    assert all("chromium VI" in reasons[key] and "native proxy is withdrawn" in reasons[key] for key in landfill_links)
+    assert all(
+        "chromium VI" in reasons[key] and "native proxy is withdrawn" in reasons[key] for key in landfill_links[1:]
+    )
     assert "same rejected" in reasons[indian_market] and "rest-of-world treatment" in reasons[indian_market]
+
+
+def test_wulf_furnace_dust_uses_the_scoped_updated_landfill():
+    rule_id = "bp-434f170fb4106a3a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchange = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    document = foreground().replace(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        ]
+    )
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    activity, helper = result.value.data
+    assert activity["exchanges"][1]["amount"] == 0.0147
+    assert activity["exchanges"][1]["name"] == helper["name"]
+    assert helper["brightpath_conversion"]["recipe_id"] == approval["recipe_id"]
+    arsenic = {tuple(ex["categories"]): ex["amount"] for ex in helper["exchanges"] if ex["name"] == "Arsenic ion"}
+    assert arsenic == {
+        ("water", "surface water"): pytest.approx(3.6866116551571035e-6),
+        ("water", "ground-, long-term"): pytest.approx(0.00043784901949994157),
+    }
+    assert document.data[0]["exchanges"][1]["amount"] == -0.0147
+    changed = deepcopy(document.data)
+    changed[0]["exchanges"][1]["amount"] = -0.02
+    result = execute_background_migration(document.replace(data=changed), TARGET, provider, policy)
+    assert not result.succeeded and not result.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
 
 
 def test_sodium_dichromate_supply_with_wrong_chromium_speciation_is_blocked():
@@ -9992,7 +10033,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-10bc75f676e0a9b4", "reject", id="recycled-flakes-helper-to-fleece-energy"),
         pytest.param("bp-81a681f3cf44064c", "reject", id="polypropylene-mix-to-incineration"),
         pytest.param("bp-0329b6ad1f417fd3", "reject", id="pet-collection-container-to-construction-sorting"),
-        pytest.param("bp-434f170fb4106a3a", "reject", id="eaf-dust-landfill-chromium-balance"),
+        pytest.param("bp-434f170fb4106a3a", "outside_foreground_scope", id="eaf-dust-outside-wulf-scope"),
         pytest.param("bp-121a07b9bf0b887a", "outside_foreground_scope", id="canadian-rolling-sludge-helper-scope"),
         pytest.param("bp-0c8337f4e655b1fc", "outside_foreground_scope", id="row-rolling-sludge-helper-scope"),
         pytest.param("bp-f06cc703900ba298", "outside_foreground_scope", id="mapochs-bof-landfill-chromium-balance"),

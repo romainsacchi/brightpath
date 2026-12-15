@@ -148,10 +148,7 @@ def test_shandong_scrap_corrections_keep_purchase_sale_and_disposal_distinct():
 
 def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
-    dust = exclusions[("bp-434f170fb4106a3a", 2041)]
-    assert "archived 3.7 market" in dust and "migrated 3.12 market" in dust
-    assert "chromium VI revision lowers" in dust
-    assert "independently supported arsenic release" in dust
+    assert ("bp-434f170fb4106a3a", 2041) not in exclusions
     gas = (
         ("bp-e5c0f91e3ad85dad", 4326),
         ("bp-d072bb271c449f54", 4335),

@@ -197344,10 +197344,118 @@
       }
     },
     "bp-434f170fb4106a3a": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Process-specific burdens, residual material landfill",
+            "Process-specific burdens, residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd",
+          "metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Residual material landfill facility",
+            "Residual material landfill facility",
+            "CH",
+            "unit"
+          ],
+          "inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837",
+          "metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "34105c72a064039ced790d8267f66e052750c46ffb87dd1b79c1d21a2168a84e",
+          "metadata_sha256": "06214e449f7c85d9e42924f3deb6db6e48c1b5f440ac40792693a295ec10303d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
       "family": "wet waste treatment",
       "fingerprint": "f41eaa50936911fec35f494eb6919eec1c38f128a74c41678f7466586d2cba75",
-      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The former scope covered the Highveld cast-iron foreground only. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified. Follow-up: the 1 mg/kg figure in the cited study is the chromium VI content of solid furnace slag, not a measured release from stabilized furnace dust. Doka’s legacy landfill method explicitly models mobile chromium in ash leachate as chromium VI without measuring this dust. Compared with the exact Swiss and rest-of-world ecoinvent 3.12 treatments per kilogram as received, the native surface-water release is about eight to ten times larger even though total chromium VI is about 23 percent as large. The source and target also differ in the moisture basis and stabilization inventory. Neither relabeling the releases nor uniformly scaling them establishes a correction. Evidence: https://www.stahleisen.de/wp-content/uploads/2020/03/Chromium-stability-in-steel-slags_stahl-und-eisen-2017.pdf#page=1 (Table 1, solid slag composition), https://www.doka.ch/13_III_Landfills.pdf (sections 7.1.3 and 8.1.3, ash leachate assumptions), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22621 (Swiss EAF dust landfill boundary), and exact read-only inventories. Field cross-check: the Chaparral EAF dust landfill collected leachate and sent the tank contents offsite for injection. Its arsenic and chromium concentrations, including chromium VI nondetections, are not measurements of discharge to receiving water or releases per kilogram of dust. This independently rules out deriving a water-release factor from the tank measurements or their bench-treatment results. Evidence: https://www.govinfo.gov/content/pkg/FR-1999-08-24/html/99-21941.htm (sections III.C–E and Table 2). Field evidence: the 2015 Highveld inspection reports unlined on-site disposal facilities and process-water dams but does not give a dust-specific route or pollutant load. EPA monitoring at a separate Ohio landfill receiving predominantly stabilized electric furnace dust and sludge identifies elevated arsenic, cadmium and zinc in collected leachate. This identifies analytes to cover when screening a replacement dust treatment, while a water balance and receiving route are still needed to express releases per kilogram. Evidence: https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65 (Highveld inspection, printed p. 53) and https://www.govinfo.gov/content/pkg/FR-2000-06-19/pdf/00-15392.pdf#page=14 (US EPA, Envirosafe field observation, printed p. 37945).",
+      "reason": "The archive records a waste treatment demand, not airborne dust or a product credit. Both Weber foregrounds share the same waste and default provider in the author ILCD export. Their signed archived masses are preserved but the native proxy is withdrawn. UVEK Table 42 describes a 1 mg/kg chromium VI revision split between surface water and groundwater, but also lists a much larger set of terms. Only the larger terms, about 980 mg/kg in total, are present in the exact native inventory. They account for about 63 percent of screened carcinogenic toxicity and 44 percent of freshwater ecotoxicity. Do not assume which releases apply or use a different landfill stream to avoid them. The former scope covered the Highveld cast-iron foreground only. Evidence: https://zenodo.org/records/10589869 (author ILCD export, cast iron and slag processes share a signed dust waste linking to the same provider) | https://zenodo.org/records/24278693 (CLIC 1407 and 1417, signed archived dust amounts) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (section 6.2 and Table 42, larger terms plus documented one mg per kg revision) | Exact local UVEK 2025 releases and read-only EF 3.1 comparison; the UVEK 2026 reimport retains the same amounts. No native database or emissions are modified. Follow-up: the 1 mg/kg figure in the cited study is the chromium VI content of solid furnace slag, not a measured release from stabilized furnace dust. Doka’s legacy landfill method explicitly models mobile chromium in ash leachate as chromium VI without measuring this dust. Compared with the exact Swiss and rest-of-world ecoinvent 3.12 treatments per kilogram as received, the native surface-water release is about eight to ten times larger even though total chromium VI is about 23 percent as large. The source and target also differ in the moisture basis and stabilization inventory. Neither relabeling the releases nor uniformly scaling them establishes a correction. Evidence: https://www.stahleisen.de/wp-content/uploads/2020/03/Chromium-stability-in-steel-slags_stahl-und-eisen-2017.pdf#page=1 (Table 1, solid slag composition), https://www.doka.ch/13_III_Landfills.pdf (sections 7.1.3 and 8.1.3, ash leachate assumptions), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22621 (Swiss EAF dust landfill boundary), and exact read-only inventories. Field cross-check: the Chaparral EAF dust landfill collected leachate and sent the tank contents offsite for injection. Its arsenic and chromium concentrations, including chromium VI nondetections, are not measurements of discharge to receiving water or releases per kilogram of dust. This independently rules out deriving a water-release factor from the tank measurements or their bench-treatment results. Evidence: https://www.govinfo.gov/content/pkg/FR-1999-08-24/html/99-21941.htm (sections III.C–E and Table 2). Field evidence: the 2015 Highveld inspection reports unlined on-site disposal facilities and process-water dams but does not give a dust-specific route or pollutant load. EPA monitoring at a separate Ohio landfill receiving predominantly stabilized electric furnace dust and sludge identifies elevated arsenic, cadmium and zinc in collected leachate. This identifies analytes to cover when screening a replacement dust treatment, while a water balance and receiving route are still needed to express releases per kilogram. Evidence: https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65 (Highveld inspection, printed p. 53) and https://www.govinfo.gov/content/pkg/FR-2000-06-19/pdf/00-15392.pdf#page=14 (US EPA, Envirosafe field observation, printed p. 37945). The only approved alternative is the scoped Wulf landfill model.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx (Wulf et al., Table S3, unalloyed electric steel dust to landfill)",
+            "https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/ (publication 4847 and quantity correction)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
+            "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, section 6.2 and Table 42)",
+            "https://www.doka.ch/WasteTools2023.zip (FOEN waste tools, Central Repository 2023, waste input CD20, CD33, CD66 and row 151, DS info row 603)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)",
+            "https://patents.google.com/patent/US5278111A/en (Tables I and III, carbon-steel dust and dissolved chromium speciation)",
+            "https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147 (Table 40, concentrations in collected class III leachate)",
+            "https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39 (section 3, treatment and release boundaries)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=18 (organic carbon conversion and updated landfill model)",
+            "https://www.umweltbundesamt.de/sites/default/files/medien/11740/publikationen/2023-06-07_texte_86_2023_klimkreis_teilbericht_eu_eng.pdf#page=86 (generic 50 km European landfill haul assumption)",
+            "Read-only native UVEK 2025 landfill operation, infrastructure and organic-carbon conversion factors."
+          ],
+          "exchange_match": {
+            "amount": -0.0147,
+            "comment": "Direct XML-table reading of Wulf Table S3 gives 14.7 kg dust disposal per tonne coating, hence 0.0147 kg/kg; both current legacy/new coating definitions match. This is a source-unit correction, not validation of the complete coating recipe, unassayed dust chemistry, treatment representativeness or other source-table anomalies.\n\nHistorical exchange note: "
+          },
+          "fingerprint": "1da0a40706c7aa4c82119c6fb46651c27ff908cdf2fd905677523f8d96126db7",
+          "foregrounds": [
+            {
+              "code": "615f07da8db8000e45a05ed8c43d996d",
+              "identity": [
+                "zinc coating for hydrogen pipeline",
+                "zinc coating for hydrogen pipeline",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Landfill the unalloyed electric arc furnace dust explicitly recorded by Wulf et al. in CLIC 2041. Use the 2023 FOEN residual-material landfill scenario without cement conditioning. Use its unalloyed steel dust composition and Swiss landfill climate to calculate the entire elemental leaching inventory. Allocate releases in the first 100 years to surface water and later releases to long-term groundwater up to 60,000 years. Follow the FOEN chromium VI convention as a conservative speciation assumption. Convert its 10.54% moisture input to one kilogram of dry incoming dust, and use native landfill operations and infrastructure on the corresponding modelled throughput. Use the native ratios for the separately reported organic-carbon demand indicators. Add a 50 km European regional truck collection scenario, based on the German Environment Agency fallback to landfill. The actual vehicle, haul, moisture, conditioning and disposal site are unspecified. Do not add cement, metal recovery or credits in this scenario. The rule preserves the recorded 0.0147 kg waste demand and is limited to the exact published zinc-coating exchange.",
+          "recipe_id": "clic-wulf-unalloyed-furnace-dust-landfill",
+          "runtime_foreground_codes": {
+            "clic-3c7411fa0d294df6b58371fa0b9ff7f6": "615f07da8db8000e45a05ed8c43d996d"
+          }
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {

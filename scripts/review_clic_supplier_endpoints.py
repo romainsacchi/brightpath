@@ -69,15 +69,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "separately listed waste services. Confirm whether the positive row is a treatment credit or has the "
         "wrong sign. Do not apply the mixed-waste treatment approval or reverse the recorded amount."
     ),
-    ("bp-434f170fb4106a3a", 2041): (
-        "Wulf Table S3 sends unalloyed electric-steel dust to landfill. The archived 3.7 market also "
-        "includes clinker co-processing, whereas the migrated 3.12 market uses landfill only. "
-        "The published waste has no measured moisture or metal content. Switching to the native Swiss "
-        "15.4%-water treatment more than doubles the screened human toxicity scores at the recorded mass. "
-        "Using the report's stated 1 mg/kg chromium VI revision lowers the carcinogenic increase to 54%, "
-        "while the arsenic-driven non-carcinogenic increase remains about 151%. "
-        "A replacement needs an independently supported arsenic release and a comparable disposal route."
-    ),
     ("bp-656e502f8a1766b9", 3885): (
         "The BAT4EVER workbook does not identify the flocculant's commercial grade or charge. The exact "
         "background supplier models dry active homopolymer, not an emulsion. Reusing the anionic tailings "

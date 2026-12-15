@@ -10887,49 +10887,6 @@
     },
     {
       "archived_identity": [
-        "market for electric arc furnace dust",
-        "electric arc furnace dust",
-        "RER",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. The native Swiss process has no cement input and its surface-water arsenic term nearly equals the entire arsenic content of the modeled dust. The 2023 FOEN workbook disables cement and retains 10.54% input water under a 15.4% label. Four carbon-steel dust leachates give chromium VI fractions of dissolved chromium from 4.5% to 98%. The German class III landfill survey reports mixed-waste leachate collected before treatment. Those results constrain sensitivity tests but cannot specify final dust-derived releases. Preserve the archived dust mass. A treatment decision still needs a supported conditioning and moisture basis and an inventory for the destination of the leachate and treatment residues.",
-      "links": [
-        {
-          "consumer_id": 2041,
-          "consumer_publication": 4847,
-          "exchange_index": 1,
-          "archived_database": null,
-          "archived_amount": -0.0147,
-          "runtime_owner": {
-            "source_version": "3.7",
-            "code": "615f07da8db8000e45a05ed8c43d996d",
-            "identity": [
-              "zinc coating for hydrogen pipeline",
-              "zinc coating for hydrogen pipeline",
-              "RER",
-              "kilogram"
-            ]
-          },
-          "runtime_code_aliases": [
-            "clic-3c7411fa0d294df6b58371fa0b9ff7f6"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx (Wulf et al., Table S3, unalloyed electric steel dust to landfill)",
-        "https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/ (publication 4847 and quantity correction)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
-        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, section 6.2 and Table 42)",
-        "https://www.doka.ch/WasteTools2023.zip (FOEN waste tools, Central Repository 2023, waste input CD20, CD33, CD66 and row 151, DS info row 603)",
-        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)",
-        "https://patents.google.com/patent/US5278111A/en (Tables I and III, carbon-steel dust and dissolved chromium speciation)",
-        "https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147 (Table 40, concentrations in collected class III leachate)",
-        "https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39 (section 3, treatment and release boundaries)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for iron(II) chloride",
         "iron(II) chloride",
         "GLO",
@@ -21217,6 +21174,52 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for electric arc furnace dust",
+        "electric arc furnace dust",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Landfill the unalloyed electric arc furnace dust explicitly recorded by Wulf et al. in CLIC 2041. Use the 2023 FOEN residual-material landfill scenario without cement conditioning. Use its unalloyed steel dust composition and Swiss landfill climate to calculate the entire elemental leaching inventory. Allocate releases in the first 100 years to surface water and later releases to long-term groundwater up to 60,000 years. Follow the FOEN chromium VI convention as a conservative speciation assumption. Convert its 10.54% moisture input to one kilogram of dry incoming dust, and use native landfill operations and infrastructure on the corresponding modelled throughput. Use the native ratios for the separately reported organic-carbon demand indicators. Add a 50 km European regional truck collection scenario, based on the German Environment Agency fallback to landfill. The actual vehicle, haul, moisture, conditioning and disposal site are unspecified. Do not add cement, metal recovery or credits in this scenario. The rule preserves the recorded 0.0147 kg waste demand and is limited to the exact published zinc-coating exchange.",
+      "links": [
+        {
+          "consumer_id": 2041,
+          "consumer_publication": 4847,
+          "exchange_index": 1,
+          "archived_database": null,
+          "archived_amount": -0.0147,
+          "runtime_owner": {
+            "source_version": "3.7",
+            "code": "615f07da8db8000e45a05ed8c43d996d",
+            "identity": [
+              "zinc coating for hydrogen pipeline",
+              "zinc coating for hydrogen pipeline",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-3c7411fa0d294df6b58371fa0b9ff7f6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx (Wulf et al., Table S3, unalloyed electric steel dust to landfill)",
+        "https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/ (publication 4847 and quantity correction)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, section 6.2 and Table 42)",
+        "https://www.doka.ch/WasteTools2023.zip (FOEN waste tools, Central Repository 2023, waste input CD20, CD33, CD66 and row 151, DS info row 603)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24 (FOEN landfill model, sections 4.1.1 and 4.4)",
+        "https://patents.google.com/patent/US5278111A/en (Tables I and III, carbon-steel dust and dissolved chromium speciation)",
+        "https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/38_2026_TEXTE.pdf#page=147 (Table 40, concentrations in collected class III leachate)",
+        "https://www.lanuk.nrw.de/fileadmin/lanuvpubl/3_fachberichte/30024.pdf#page=39 (section 3, treatment and release boundaries)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=18 (organic carbon conversion and updated landfill model)",
+        "https://www.umweltbundesamt.de/sites/default/files/medien/11740/publikationen/2023-06-07_texte_86_2023_klimkreis_teilbericht_eu_eng.pdf#page=86 (generic 50 km European landfill haul assumption)",
+        "Read-only native UVEK 2025 landfill operation, infrastructure and organic-carbon conversion factors."
+      ]
+    },
     {
       "archived_identity": [
         "market for chemical, inorganic",
