@@ -30296,6 +30296,17 @@ An additional fluoride source or a different reporting basis would be
 needed to close those balances. The proposal demonstrates a possible
 outlet for recovered cake and leaves the original grade and use open.
 
+The Chinese Rare Earth Society's history identifies high-purity
+cerium fluoride as an output of the Fangxing demonstration accepted
+in 2006. A later Fangxing patent describes a related route that
+recovers fluoride as cryolite. The demonstration and the patent
+show two different uses for fluoride recovered from bastnaesite.
+Neither ties its output to Lee and Wen's calcium fluoride quantity.
+The original grade or sale specification is needed to identify
+the avoided product.
+`Chinese Rare Earth Society, 2005–2006 industrial demonstration <https://www.cs-re.org.cn/about/a2988.html>`_,
+`Fangxing patent CN102146512B, claim 5 <https://patents.google.com/patent/CN102146512B/zh>`_.
+
 At the archived dose, crediting 97% UVEK fluorspar would subtract
 0.00373 kg CO₂-eq and 0.01064 CTUe of freshwater ecotoxicity per kg of
 rare earth oxides. Crediting UVEK calcium chloride at that same dose
