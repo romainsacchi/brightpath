@@ -50342,6 +50342,29 @@ open pending evidence of which form the aircraft model represents.
 `Karakoussis et al., pressure-vessel insulation, Tables 1 and 10 <https://doi.org/10.1016/S0378-7753(01)00482-7>`_,
 `Etex microporous panels, sections 2.5, 2.6, 3.3 and 6 <https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=3>`_.
 
+A public German plant inventory gives a basis for the fumed silica
+component of that panel scenario. Per kilogram of silica it reports
+2.79 kg of silicon tetrachloride, 1.58 kWh of electricity and 4.15 MJ
+of natural gas. It also reports 2.399 kg of hydrochloric acid, with
+some returned to precursor manufacture. Its separately reported
+hydrogen stage uses coproduct methanol and recovered process steam.
+The recorded caustic amount is an estimate for the scrubber.
+
+A partial EF 3.1 screen reuses native UVEK:2025 inputs for the German
+plant scenario. With the German silicon tetrachloride provider and
+native global methanol as a proxy for the site's coproduct feed, it
+gives 6.18 kg CO₂-equivalent per kilogram of fumed silica before
+acid allocation. Substituting the native global tetrachlorosilane
+provider alone raises the result to 188 kg. The global provider has
+far larger silicon and energy inputs per reference kilogram. The
+screen includes the reported direct fossil CO₂ and excludes grit
+disposal and acid recovery. This supports keeping the German
+precursor in the European scenario. The panel's oxide proportions,
+fumed alumina inventory and pressing and sewing inputs still need
+evidence, as does the matching supply for the Chinese share.
+`Schönhardt et al., plant inventories and acid loop, Tables 3.6 and 3.7 <https://www.osti.gov/etdeweb/servlets/purl/20869354#page=30>`_,
+`Argonne National Laboratory, fumed silica inventory and coproduct sensitivity, Figure 4 and Table A17 <https://publications.anl.gov/anlpubs/2021/10/171657.pdf#page=62>`_.
+
 For Chinese alumina (4369), the native calcium carbide changes screened
 background ionising radiation by about 69%. That comparison uses the
 wrong starting material in both databases. The original reference is
