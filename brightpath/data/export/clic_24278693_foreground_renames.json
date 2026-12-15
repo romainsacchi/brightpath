@@ -20974,7 +20974,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.002445977011494251,
-      "basis": "This generic organic purchase matches the study's scheelite flotation frother, which has a separate dose from the sulfide flotation pine oil. Cantung's 2014 stock list names Dowfroth 250 or Polyfroth W31 and separately lists MIBC. The technical report confirms frother addition in scheelite flotation without identifying the formulation. Establish the formulation and mass basis for this row before linking.",
+      "basis": "This generic organic purchase matches the study's scheelite flotation frother, which has a separate dose from the sulfide flotation pine oil. Cantung's 2003 site assessment names Dowfroth 250 and P-40 as historically used frothers without assigning either to this dose. The 2014 stock list names Dowfroth 250 or Polyfroth W31 and separately lists MIBC. A Quadra safety sheet filed for a different project lists 10–30% polypropylene glycol in W31 and does not identify the rest of the mixture. If that formulation were used at the archived whole-product dose, the declared glycol would account for about 0.245–0.734 g per kg of concentrate. The UVEK catalog does not supply polypropylene glycol. The technical report confirms frother addition in scheelite flotation without identifying the formulation. Establish the commercial product and its complete mass basis before linking.",
       "links": [
         {
           "consumer_id": 4986,
@@ -20997,6 +20997,8 @@
       "evidence": [
         "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf (2014 Cantung process chemical stock list)",
         "https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=112 (2014 mill flowsheet, scheelite flotation)",
+        "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Renewal%20-%20Technical%20Session%20-%20Commitments%20-%20%20Phase%201%20ESA%20Report%20-%20Feb03.pdf#page=17 (Cantung site assessment, historical frother list)",
+        "https://dnrweblink.state.co.us/DRMSSearch/0/edoc/1342984/2021-09-17_REVISION%20-%20M2014045.pdf#page=163 (Quadra Polyfroth W31 safety sheet, section 3)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 13)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
       ]
