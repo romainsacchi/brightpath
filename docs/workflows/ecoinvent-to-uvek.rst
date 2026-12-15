@@ -16548,8 +16548,8 @@ FeSi75 supply. The Brazilian alloy dose requires at least 82.5% silicon if
 it is the sole reductant, even at complete silicon utilization. Its alloy
 grade still needs confirmation. The Brazilian machinery purchase reuses
 the generic heavy-equipment link. The original study reports the iron row
-as a residue. The workbook treats it as a scrap purchase, which requires
-a separate foreground review.
+as a residue. BrightPath corrects the workbook's scrap purchase as
+described in the residue review below.
 `Ehrenberger et al., Pidgeon process, section 3.2 and Table 5 <https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf>`_,
 `Chinese industrial reductant and fluorspar grades <https://pstorage-acs-6854636.s3.amazonaws.com/3749341/es5b01860_si_003.pdf>`_,
 `Cherubini et al., Bolzano process, section 3 and Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
@@ -28697,18 +28697,19 @@ scores was a 0.89% decrease in freshwater eutrophication.
 `BAT4EVER workbook, 0.Ni row 220 <https://zenodo.org/records/12724733>`_,
 `UVEK solid fuels, regional coal storage <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
 
-The Brazilian Bolzano magnesium inventory (4678) buys 0.18 kg of
-unsorted scrap and sends 5.26 kg of inert waste to landfill per
-kilogram of magnesium. The study gives those masses for elemental
-iron and calcium silicate within wastes and says that the materials
-are mixed in slag or sludge. The two archive rows therefore need a
-joint mass balance. RIMA's later Bocaiúva assessment describes
-grinding the spent reduction mixture for agricultural use and
-lists maintenance scrap separately. An analysis of RIMA's spent
-mixture reports 3.2% iron oxide on the measured oxide basis. These
-sources establish a plausible mixed-residue route and leave the
-reference year's fate and complete mass uncertain. BrightPath
-keeps both exchanges open until those points are resolved.
+The Brazilian Bolzano magnesium inventory (4678) lists 0.18 kg of
+unsorted scrap as a purchase and 5.26 kg of inert waste for landfill
+per kilogram of magnesium. The study reports elemental iron and
+calcium silicate in mixed slag or sludge. The separate 0.70 kg
+FeSi75 purchase can account for up to about 0.175 kg of iron.
+BrightPath removes the scrap purchase from this exact record when the
+original 5.26 kg residue exchange is present. That exchange remains
+open for a treatment that accounts for the complete mixed residue,
+including the iron. RIMA's later Bocaiúva assessment describes grinding
+the spent reduction mixture for agricultural use and lists maintenance
+scrap separately. An analysis of the spent mixture reports 3.2% iron
+oxide on the measured oxide basis. The disposal route in the study's
+reference year and the full residue mass still need evidence.
 `Cherubini et al., section 3 and Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
 `RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_,
 `Minas Gerais, Bocaiúva licensing review, sections 3.1.2 and 9.2 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11>`_,

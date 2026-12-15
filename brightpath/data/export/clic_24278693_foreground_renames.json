@@ -19141,7 +19141,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -5.26,
-      "basis": "Table 2 reports calcium silicate as 5.26 kg per kg of magnesium, among residue components mixed in slag or sludge. It does not assign this mass to a landfill. RIMA's 2019 Bocaiuva review describes grinding the spent mixture and marketing or using it as a soil amendment. This later route is evidence to examine alongside residue composition, not proof of the reference year's destination. Confirm the complete residue mass and the receiving route together with the separately reported iron component before approval.",
+      "basis": "Table 2 reports calcium silicate as 5.26 kg per kg of magnesium, among residue components mixed in slag or sludge. It does not assign this mass to a landfill. RIMA's 2019 Bocaiuva review describes grinding the spent mixture and marketing or using it as a soil amendment. This later route is evidence to examine alongside residue composition, not proof of the reference year's destination. Confirm the complete residue mass and the receiving route together with the separately reported iron component before approval. Account for the 0.18 kg iron component within this joint residue review after removing its erroneous purchase. The removal does not assign a separate credit or a treatment destination.",
       "links": [
         {
           "consumer_id": 4678,
@@ -19181,7 +19181,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.18,
-      "basis": "Table 2 reports 0.18 kg of elemental iron per kg of magnesium under wastes and residues. Section 3 states that these residues are mixed in slag or sludge. RIMA's later Bocaiuva assessment distinguishes maintenance scrap from the spent reduction mixture, which it reports using as a soil amendment. An analysis of RIMA's spent mixture finds only 3.2% Fe2O3 on the reported oxide basis. The archived iron line has no verified separately recoverable mass. Treat it as a component of the residue during review and keep the purchase blocked. Confirm its joint material balance and fate with the separate 5.26 kg calcium-silicate row.",
+      "basis": "Table 2 lists 0.18 kg of iron under wastes and residues, and section 3 describes the residues as mixed in slag or sludge. It is not a scrap input. Remove the erroneous purchase only when the unchanged 5.26 kg residue exchange is present. Without that companion, retain this hold until both residue components can be reconciled.",
       "links": [
         {
           "consumer_id": 4678,
@@ -19201,7 +19201,8 @@
           "archived_comment": null,
           "runtime_code_aliases": [
             "clic-60304d89605e4c3990184d16472c48fc"
-          ]
+          ],
+          "allow_reviewed_supplier_removal": true
         }
       ],
       "evidence": [
@@ -25858,6 +25859,57 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for iron scrap, unsorted",
+        "iron scrap, unsorted",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.18,
+      "basis": "Table 2 reports this 0.18 kg as elemental iron in wastes and residues, not purchased scrap. Section 3 describes the residues as mixed in slag or sludge. The separate 0.70 kg FeSi75 input can account for up to about 0.175 kg iron before minor alloy constituents. Remove only the exact positive purchase when the archived negative 5.26 kg residue row is present. Preserve that row and the ferrosilicon input. The unresolved waste treatment must account for the iron with the mixed residue before final conversion.",
+      "links": [
+        {
+          "consumer_id": 4678,
+          "consumer_publication": 6879,
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0354",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "BR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-60304d89605e4c3990184d16472c48fc"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for inert waste, for final disposal",
+              "inert waste, for final disposal",
+              "RoW",
+              "kilogram"
+            ],
+            "archived_database": "ecoinvent-3.10-cutoff",
+            "archived_amount": -5.26,
+            "archived_comment": null
+          }
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.resconrec.2008.05.001 (Table 2)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR2_Mg_BR_Dolomite_Bolzano)",
+        "https://zenodo.org/records/24278693",
+        "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11 (2019 Bocaiuva review, section 3.1.2 and section 9.2)",
+        "https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f (Martins 2019, Table 8, sample provided by RIMA)"
+      ]
+    },
     {
       "archived_identity": [
         "market for titania slag, 85% titanium dioxide",

@@ -4457,6 +4457,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4610,
         4627,
         4632,
+        4678,
         4682,
         4684,
         4687,
@@ -4474,7 +4475,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 275
+    assert len(reviews) == 278
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4523,6 +4524,16 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             if link["consumer_id"] == 1530:
                 assert not reviewed_clic_exchange_blockers([dataset], source)
                 assert reviewed_clic_exchange_blockers([{**dataset, "exchanges": [exchange]}], source)
+            if link["consumer_id"] == 4678:
+                for code in (owner["code"], *link["runtime_code_aliases"]):
+                    bolzano = {**dataset, "code": code}
+                    (residue,) = reviewed_clic_exchange_blockers([bolzano], source)
+                    assert residue.path == "datasets[0].exchanges[1]"
+                    (scrap,) = reviewed_clic_exchange_blockers([{**bolzano, "exchanges": [exchange]}], source)
+                    assert scrap.path == "datasets[0].exchanges[0]"
+                    corrected = deepcopy(bolzano)
+                    assert prepare_clic_foregrounds([corrected], source)
+                    assert corrected["exchanges"] == [storage]
         other = {**dataset, "code": "another-dataset"}
         changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}, *required_exchanges]}
         ambiguous = {**dataset, "exchanges": [exchange, exchange.copy(), *required_exchanges]}
@@ -5631,7 +5642,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
-        (4678, 6879, [7, 8], ["does not assign this mass to a landfill", "mixed in slag or sludge"]),
         (
             4682,
             6883,
@@ -5811,7 +5821,6 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         4621: "clic-9e72de2ad9594676acb841dd66eb279c",
         4622: "clic-07b5edfdc9584f3f9140398b2da77111",
         4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
-        4678: "clic-60304d89605e4c3990184d16472c48fc",
         4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
         4735: "clic-e4a4ba5ce9ba42d2ab1fe8a7f8202ef9",
         4970: "clic-1f0302cd7c944818b9eef3228e2c3747",
