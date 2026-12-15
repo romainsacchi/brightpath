@@ -35615,6 +35615,30 @@ dry material by the time it reaches disposal.
 `Highveld 2005 annual report, water management, printed p. 36 <https://www.sec.gov/Archives/edgar/vprr/0601/06012449.pdf#page=127>`_,
 `Highveld 2013 annual report, steelworks waste table, printed p. 79 <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
 
+Glenbrook in New Zealand gives a comparison for an operating
+vanadium-bearing ironmaking plant. Its water assessment sends melter
+scrubber water and oxygen-steelmaking scrubber water to common treatment.
+It recirculates treated water and sends dewatered solids to its industrial
+landfill. That landfill also receives dry dust and other plant wastes.
+Its reported average vanadium concentration of 0.543 mg/L and the
+later annualized pumping volume of 65,000 m³ imply about 35 kg of
+vanadium per year in untreated leachate when combined as a screening
+estimate. The leachate mixes with other waters for treatment before
+discharge. Neither the annual estimate nor the reported concentrations
+identify the share from one dust stream. This comparison supports
+checking the scrubber and leachate treatment stages before reusing the
+European landfill helper for Highveld.
+`Glenbrook water assessment, sections 2.3.6 and 5.6 and Appendix C Tables 3–5 <https://www.aucklandcouncil.govt.nz/ResourceConsentDocuments/Appendix%20G%20-%20ITA%20Report%20April%202024%20updated_Optimized.pdf#page=27>`_.
+
+The reviewed Wulf helper releases about 4.11 g of chromium per dry
+kilogram of unalloyed furnace dust across surface water and long-term
+groundwater. Applied to the same solids basis as the Highveld
+ironmaking balance, that would exceed the approximately 1.7 g of
+total chromium in one kilogram of the estimated Highveld furnace
+dust. The Wulf releases therefore cannot be carried over to that
+stream. For the ladle waste, the chromium inventory itself still
+needs confirmation.
+
 South Africa's 2015 inspection found that Highveld's on-site disposal
 sites and process-water dams were unlined. The finding supports screening
 soil and groundwater exposure for an on-site scenario. It does not
