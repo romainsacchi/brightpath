@@ -6241,6 +6241,22 @@ They do not establish a dry-mass factor or receiver for Sanming.
 `Leshan rare-earth recycling assessment, industrial wastewater sludge <https://www.leshan.gov.cn/lsswszf/hpgs/88be2d690f6741199fab49ab2/f1d6f656e59d4817811f92ff0ba8b7f9.pdf#page=184>`__,
 `Fujian operator, 2020 semiannual report, industrial solid wastes <https://static.cninfo.com.cn/finalpage/2020-08-22/1208227718.PDF#page=68>`__.
 
+Sanming Jinniu operated a local cement-kiln waste service. Its
+2015 capacity was 46,000 tonnes per year across several waste
+streams, including municipal sludge and hazardous waste. The
+2017 expansion included a sludge pretreatment line. These records
+establish a local treatment option without tying the rare-earth
+design to it. A separate Guangdong kiln design puts 36,000 tonnes
+of water in its 90,000-tonne industrial-sludge input and projects
+the same coal use before and after introducing a mix of wastes.
+Applying its 40% moisture to the original sludge quantity would
+give about 1.28 kg of dry solids per tonne of oxide products.
+Neither that estimate nor the reported kiln fuel balance establishes
+the Sanming sludge's solids, drying demand or displaced fuel.
+`China Ministry of Ecology and Environment, Sanming Jinniu waste service <https://www.mee.gov.cn/home/ztbd/rdzl/sskf/kfss/fjs/dspfj/202003/t20200331_772107.shtml>`__,
+`Sanming approval, 2017 sludge pretreatment expansion <https://www.sm.gov.cn/zw/zfxxgkzdgz/zdjsxm/zcfg/202504/t20250401_2111584.htm>`__,
+`Guangdong kiln assessment, Tables 3.4-4 and 3.6-3 <https://www.enping.gov.cn/zwgk/zdlygk/hjbhxxgk/jsxmhjyxpjxx/201812/P020181224629717884917.pdf#page=137>`__.
+
 The conversion now checks the exact Fujian foreground exchange before
 it can use the generic dried-sludge mapping. It remains blocked even
 under permissive migration. The same archive-bound check applies to

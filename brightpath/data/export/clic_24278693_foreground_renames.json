@@ -17932,7 +17932,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Sanming design lists wastewater sludge as 1.17 kg of solid waste per 547 kg of oxide products, separate from low-activity, hazardous and municipal wastes, with no supplier or wet/dry qualifier. The workbook recodes the whole mass as dried sewage sludge. The related Changting design identifies a filter-pressed industrial stream for external recovery or industrial landfill. Its section 8.5.2 also includes laboratory and scrubber wastewater in addition to utility-water concentrates, and gives no moisture content for the general sludge. Do not transfer the 80 percent moisture value reported for other wastes or use a native dry brine landfill as if it had the same composition. Confirm the mass basis and receiving treatment or recovery before applying a UVEK service.",
+      "basis": "The Sanming design lists wastewater sludge as 1.17 kg of solid waste per 547 kg of oxide products, separate from low-activity, hazardous and municipal wastes, with no supplier or wet/dry qualifier. The workbook recodes the whole mass as dried sewage sludge. The related Changting design describes filter-pressed industrial sludge for recovery or industrial landfill. It includes laboratory and scrubber wastewater alongside utility-water concentrates and gives no general sludge moisture content. Sanming Jinniu offered local kiln treatment of municipal sludge and hazardous wastes. Its 2017 expansion added sludge pretreatment but neither record designates the rare-earth project as a source. An independent Guangdong kiln design uses 40 percent water for an industrial sludge scenario and reports unchanged coal across its combined waste introduction. That is not evidence for a fuel credit or for the dry mass of the rare-earth sludge. Confirm the mass basis, waste composition and receiving service before applying a UVEK treatment.",
       "links": [
         {
           "consumer_id": 4888,
@@ -17965,7 +17965,10 @@
         "https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf (section 5.3.4.1, general wastewater sludge S4)",
         "https://zenodo.org/records/24278693",
         "https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm (2018 project plan, not operational waste measurements)",
-        "https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf (section 8.5.2, general wastewater sludge classification and receiving streams)"
+        "https://sthjt.fujian.gov.cn/zwgk/ywxx/hpsp/huanpingshenpi/202611/P020261112578505471169.pdf (section 8.5.2, general wastewater sludge classification and receiving streams)",
+        "https://www.mee.gov.cn/home/ztbd/rdzl/sskf/kfss/fjs/dspfj/202003/t20200331_772107.shtml (Sanming Jinniu municipal sludge and hazardous waste pilot)",
+        "https://www.sm.gov.cn/zw/zfxxgkzdgz/zdjsxm/zcfg/202504/t20250401_2111584.htm (2017 kiln expansion and sludge pretreatment)",
+        "https://www.enping.gov.cn/zwgk/zdlygk/hjbhxxgk/jsxmhjyxpjxx/201812/P020181224629717884917.pdf#page=137 (Guangdong kiln design, Tables 3.4-4 and 3.6-3)"
       ]
     },
     {
