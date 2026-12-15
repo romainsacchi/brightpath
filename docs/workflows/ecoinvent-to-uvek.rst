@@ -27636,6 +27636,18 @@ helper therefore stays outside the scope of this exchange.
 `Jiangxi Tianbin assessment, section 2.4.1.7 and Table 2.4-6 <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271543130488.pdf#page=43>`__ and
 `TianGong sodium hydrosulfide flow <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=e7f2a00a-828e-4776-85c7-631fdaf08e66&version=00.01.005>`__.
 
+Commercial hydrated flakes are another possible form. At 70% active
+content, the archived 7.35 kg would contain 5.15 kg of active reagent
+per tonne of cobalt sulfate. If the archived mass already represents
+active reagent, the equivalent flake purchase would be 10.5 kg. A
+3.5% sodium sulfide impurity limit corresponds to at most 0.26 kg of
+sodium sulfide in a 7.35 kg flake purchase. The inventory separately
+records 12.45 kg of sodium sulfide. The commercial specifications
+leave the studied site's grade and reporting basis unresolved.
+`Quadrimex, liquid and flake grades and cobalt flotation use <https://www.quadrimex.com/wp-content/uploads/2018/03/NaHS-1.pdf#page=2>`__,
+`ZXCHEM, Chinese supplier flake specification <https://www.zxchem.com/wp-content/uploads/2025/08/TDS-SODIUM-HYDROSULFIDE-FLAKES-Cas-No-207683-19-0-zxchem-group-1.pdf#page=1>`__ and
+`Nouryon, active content and impurity limits <https://www.nouryon.com/globalassets/inriver/resources/pds-sodium-hydrosulfide-70-flakes-emeia-en.pdf#page=1>`__.
+
 The Yanacocha helper uses the reported Peruvian caustic ratio and an
 equipment-based electricity estimate. UVEK hydrogen sulfide represents
 the gas supply without a recovery credit. The model uses 95% capture
