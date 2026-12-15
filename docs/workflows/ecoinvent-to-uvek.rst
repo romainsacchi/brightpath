@@ -36895,6 +36895,23 @@ the archived material and quantity.
 `Changfeng project assessment, product balance and solid waste tables <https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=90>`_,
 `Changfeng project assessment, annual waste breakdown <https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=116>`_.
 
+The Dongyang tungsten design estimates 460 tonnes of spent liners
+and grinding balls sold for recycling each year. Its two design stages
+report 5,201 and 4,267 tonnes of 55% tungsten concentrate per year.
+Using those outputs gives about 0.088–0.108 kg of equipment scrap
+per kilogram of concentrate, at least 316 times below the archived
+quantity. Jiangxi's Maoping approval separately lists worn steel
+sold for recycling and iron-bearing material removed by magnetic
+separation. The magnetic reject goes to a recycler if recoverable
+or to underground backfill with the tailings. The two routes have
+different treatment boundaries. The original Ma study references
+one tonne of carbide, while the Furberg comparison reports values
+per kilogram. The original waste-iron row and its unit are needed
+to establish the right quantity and material for CLIC 4982.
+`Shaanxi Dongyang assessment, Table 2.6-1 and section 6.4.3 <https://sthjt.shaanxi.gov.cn/sy/gs/202203/P020241011591567437482.pdf#page=169>`_,
+`Ganzhou Maoping draft approval, operating solid wastes <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202604/c13b95527ad347818c761f7163aebae0.shtml>`_,
+`Ma et al., original study, functional unit <https://doi.org/10.1016/j.jclepro.2017.02.184>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The

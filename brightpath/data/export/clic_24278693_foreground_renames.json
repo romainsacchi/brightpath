@@ -11892,7 +11892,7 @@
       "archived_identity": ["market for scrap steel", "scrap steel", "RoW", "kilogram"],
       "archived_amount_sign": -1,
       "archived_amount": -34.06382978723405,
-      "basis": "Furberg Table S18 reports 64 kg of waste iron for every kilogram of tungsten carbide, along with 0.15 kg of iron and 0.88 kg of steel inputs. The RAWCLIC exchange preserves that ratio on a concentrate basis. Equipment wear cannot account for the reported output from those inputs alone. Dajishan sells separated scrap to steelworks. At the separate Changfeng multi-metal project, assigning all projected grinding-ball scrap to tungsten gives about 0.53 kg per kg of concentrate, versus 34.06 kg in CLIC. This is a scale comparison, not a replacement amount. Confirm whether the row is scrap, mineral residue or a quantity error before selecting treatment.",
+      "basis": "Furberg Table S18 reports 64 kg of waste iron for every kilogram of tungsten carbide, along with 0.15 kg of iron and 0.88 kg of steel inputs. The RAWCLIC exchange preserves that ratio on a concentrate basis. Equipment wear cannot account for the reported output from those inputs alone. Dajishan sells separated scrap to steelworks. At the separate Changfeng multi-metal project, assigning all projected grinding-ball scrap to tungsten gives about 0.53 kg per kg of concentrate, versus 34.06 kg in CLIC. This is a scale comparison, not a replacement amount. The Dongyang tungsten design gives 0.088–0.108 kg of discarded liners and balls per kilogram of concentrate at the two planned output rates. The Maoping approval treats worn steel and the iron-bearing magnetic reject separately. Recoverable magnetic reject can go to a recycler, while the remainder goes back underground with tailings. Confirm the material and unit in the original study before choosing a recycling handoff or treatment for this row. The original study uses one tonne of carbide as its reference unit, and the later comparison table reports values per kilogram.",
       "links": [
         {
           "consumer_id": 4982,
@@ -11914,6 +11914,9 @@
         "https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=131 (Dajishan crushing flowsheet and section 3.3.4, separate scrap sales and tailings handling)",
         "https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=90 (Changfeng tungsten product balance)",
         "https://www.luanchuan.gov.cn/uploadfiles/2024_12/1735613442_1262.pdf#page=116 (Changfeng grinding-ball waste generation)",
+        "https://sthjt.shaanxi.gov.cn/sy/gs/202203/P020241011591567437482.pdf#page=169 (Dongyang Table 2.6-1 and section 6.4.3, concentrate design output and separate steel scrap sale)",
+        "https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202604/c13b95527ad347818c761f7163aebae0.shtml (Maoping operating waste routes, separately classified worn steel and iron-bearing magnetic reject)",
+        "https://doi.org/10.1016/j.jclepro.2017.02.184 (Ma et al., original tonne-of-carbide reference unit)",
         "https://zenodo.org/records/24278693 (record 4982, publication 7183, exchange 18)"
       ]
     },
