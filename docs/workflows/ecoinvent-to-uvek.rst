@@ -42272,6 +42272,20 @@ need an oil-fired combined-cycle basis before use in CLIC 57.
 `White Rose basis of design, sections 2.2.2 and 3.6 <https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/532014/K02_Full_Chain_Basis_of_Design.pdf>`_,
 `White Rose heat and material balances, Table 2.2 <https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/532017/K23_Heat_And_material_balances.pdf#page=10>`_.
 
+Saudi Aramco's heavy-residue design estimates a 19–23% relative
+net-efficiency loss for oxy-firing with capture. At fixed fuel input,
+that is 1.23–1.30 kWh of reference electricity for each net kWh
+with capture. The workbook's 1.1 kWh purchase implies a 9.1% loss
+on the same comparison. The design follows 15 MW thermal tests on
+heavy asphalt and uses a boiler and steam turbine at scale. It
+includes separate air separation, flue-gas cleaning and CO₂
+processing. This gives an oil-specific check on the capture energy
+allowance. An inventory for CLIC 57 still needs the corresponding
+combined-cycle generation and delivered CO₂ balance.
+`Saudi Aramco, heavy-residue capture energy performance, slide 14 <https://hgeo.energy.gov/archives/cslf/sites/default/files/documents/riyadh2015/Niass-OxycombustionHeavyLiquidFuels-TG-Riyadh1115.pdf#page=14>`_,
+`Alstom, four-unit plant arrangement, slide 9 <https://hgeo.energy.gov/archives/cslf/sites/default/files/documents/riyadh2015/Ennenbach-AlstomOxycombustionTechnology-TG-Riyadh1115.pdf#page=9>`_,
+`Younes et al., oxy-firing test and scale-up study <https://doi.org/10.1016/j.egypro.2017.03.1193>`_.
+
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation
