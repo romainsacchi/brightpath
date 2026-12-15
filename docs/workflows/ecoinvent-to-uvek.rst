@@ -1637,12 +1637,26 @@ organic and inorganic rows. The public evidence identifies the pair.
 It leaves the assignment of the two equal-mass rows to be confirmed.
 The existing sodium ethyl xanthate helper represents a sodium salt in
 solution. A Liaoning design covers a granular potassium ethyl xanthate
-product, but its table reports about 212 tonnes of input versus 221
-tonnes of output, including water, for the stated annual run. The
-discrepancy and finishing utilities need to be resolved before using
-that balance. The same design makes Z-200 with a separate sodium
-thioglycolate coproduct. Its shared production and waste burdens need
-to be accounted for together.
+product. Its table reports about 212 tonnes of input versus 221
+tonnes of output, including water. The stated fresh reagents can make
+at most about 190 tonnes of active potassium ethyl xanthate, or 95%
+of the reported 200 tonnes of commercial product. A Chinese supplier
+offers grades of at least 85% and 90% active, so 200 tonnes of commercial
+product is plausible. Its remaining constituents and the source of the
+9.49-tonne mass shortfall still need to be identified. The existing
+sodium solution helper does not cover pellet drying or potassium
+hydroxide supply.
+
+The Liaoning design makes Z-200 with sodium thioglycolate as a
+coproduct. Another design, from Chongqing, reports 26,240 kg of
+32% sodium isopropyl xanthate solution per 8,295.83 kg of Z-200,
+equivalent to 1.012 kg of active precursor per kilogram of Z-200.
+That ratio provides an independent check for the production stage.
+The public report omits the detailed balance and describes shared
+gas and wastewater treatment. A future helper still needs the
+remaining feedstocks, line utilities and coproduct allocation.
+`Hefei TNJ, potassium ethyl xanthate grades and forms <https://www.tnjchem.com/uploadfile/attachment/07630a2f5f3b79149c1774da243313cf.pdf>`_,
+`Chongqing CCEC assessment, sections 3.3.4, 3.4 and 9.2 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202007/P020220809568731222128.pdf#page=67>`_.
 
 The 0.15 kg collector purchase in the Xinjiang cobalt inventory (4447)
 uses the existing delivered sodium n-butyl xanthate powder helper.

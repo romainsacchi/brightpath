@@ -12830,12 +12830,14 @@
       ],
       "archived_amount": 0.00257,
       "archived_amount_sign": 1,
-      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The potassium line inputs can yield at most about 190 tonnes of active salt for the reported 200 tonnes of commercial product. Commercial grades support that yield, but the published balance is short by 9.49 tonnes of input. The independent Chongqing design documents 1.012 kg of active sodium isopropyl xanthate per kg of Z-200 and omits its detailed balance. Establish the row assignment and complete both commercial-product inventories before converting the pair.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 22)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
         "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
-        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)",
+        "https://www.tnjchem.com/uploadfile/attachment/07630a2f5f3b79149c1774da243313cf.pdf (commercial potassium ethyl xanthate grades)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202007/P020220809568731222128.pdf#page=67 (Chongqing CCEC assessment, Z-200 precursor requirement)"
       ],
       "links": [
         {
@@ -12867,12 +12869,14 @@
       ],
       "archived_amount": 0.00257,
       "archived_amount_sign": 1,
-      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The potassium line inputs can yield at most about 190 tonnes of active salt for the reported 200 tonnes of commercial product. Commercial grades support that yield, but the published balance is short by 9.49 tonnes of input. The independent Chongqing design documents 1.012 kg of active sodium isopropyl xanthate per kg of Z-200 and omits its detailed balance. Establish the row assignment and complete both commercial-product inventories before converting the pair.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 23)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
         "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
-        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)",
+        "https://www.tnjchem.com/uploadfile/attachment/07630a2f5f3b79149c1774da243313cf.pdf (commercial potassium ethyl xanthate grades)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202007/P020220809568731222128.pdf#page=67 (Chongqing CCEC assessment, Z-200 precursor requirement)"
       ],
       "links": [
         {
