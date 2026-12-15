@@ -28401,6 +28401,31 @@ This supports a starting point for modeling the disposal service.
 The study's mass basis and the actual landfill releases still need
 verification before that service can be approved for the six records.
 
+The 2023 court decision distinguishes the condition of the sludge at
+placement from its condition after settling in the landfill. It reports
+85% water when the sludge is excavated from the settling pond and sent
+for placement, and about 70% water in samples taken after storage in
+the landfill. Boliden weighs the incoming wet load. Use the 85% case
+when screening transport per kilogram of dry solids. It gives about
+6.7 kg hauled per dry kilogram, twice the mass obtained from the
+70% in-cell measurement. The cell measurement describes later
+conditions and needs its own volume basis for infrastructure modelling.
+
+If the annual source number of 967 represents wet tonnes, it would
+correspond to about 145 dry tonnes at placement. If it represents
+dry tonnes, it would imply about 6,450 wet tonnes hauled. The 2022
+consultation projects 2,000 dry tonnes per year for the later
+expansion. It does not settle which unit the 2015 study used. In the
+earlier nine-metal screen, applying the 15% solids fraction to the
+archived mass would make the hypothetical complete-release result
+about 0.12% of the recorded water-metal ecotoxicity. If the archived
+amount were off by a factor of 1,000 on that wet basis, it would be
+about 118%. Keep both as sensitivities and retain the hold on the six
+links. The underlying unit and the receiving cell's releases remain
+open.
+`Umeå court judgment, M 2347-22, printed pp. 47–48 <https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=47>`_,
+`Boliden Deponi 16 consultation, sections 6.3 and 6.4.1 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=16>`_.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 and allocation worksheet SM-C row 6 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Rönnskär 2012 sustainability report, 2011 material balance <https://abcdocz.com/doc/2917474/h%C3%A5llbarhetsredovisning-r%C3%B6nnsk%C3%A4r-2012>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
