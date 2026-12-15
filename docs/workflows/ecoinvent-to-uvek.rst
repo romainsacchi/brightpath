@@ -39861,6 +39861,18 @@ or show whether its chromium becomes leachate or reaches the environment.
 `2012 waste table <https://www.evrazhighveld.co.za/annual_reports/EHSV%20Annual%20Report%202012.pdf#page=96>`_ and
 `2013 waste table <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
 
+The laboratory table also shows that steel slimes and steel operational
+slimes had different leachable risk ratings, even though both had a
+Type 2 rating for total inorganic content. Vanadium is listed for both
+streams, and arsenic is listed for the steel slimes. Under South
+Africa's 2013 standards, Type 2 and Type 3 waste normally call for
+Class B and Class C containment, respectively. This gives a basis for
+comparing prospective landfill designs once the CLIC waste is
+identified. The categories give neither the actual disposal site nor
+the amount of any metal released per kilogram of captured dust.
+`Schoeman, Table 3-2, total and leachable waste classifications <https://www.researchgate.net/publication/386989367_A_zero-waste_multi-criteria_decision-support_model_for_the_Iron_and_Steel_Industry_in_developing_countries_in_Southern_Africa>`_ and
+`South African landfill standards, section 4(1) <https://www.gov.za/sites/default/files/gcis_document/201409/36784rg10008gon636.pdf#page=7>`_.
+
 The vanadium pentoxide inventory (1405) uses the complete European diesel lorry
 fleet for the single road freight demand in Weber's Table S14. It
 retains the original tonne-kilometres and separate rail freight.
