@@ -30498,6 +30498,20 @@ a related impurity-removal step. The difference in process, product
 and dose leaves the identity of the CLIC reagent open.
 `Chengde ammonium metavanadate assessment, Tables 2-3-12 and 2-3-14 and Figure 2-3-7 <https://shj.chengde.gov.cn/attach/0/9e3a1ac3f7be46fea8031a3f5fdaa957.pdf#page=123>`__.
 
+Pangang documents a separate route for removing sodium from solid
+sodium polyvanadate. It lists ammonium carbonate, bicarbonate and
+oxalate as alternatives. Its claimed charge range is 0.2–0.5 kg
+of reagent per kilogram of solid feed. Combining that range with
+the example feed's 32.3% vanadium and 99% recovery gives a screening
+range of about 0.35–0.88 kg per kilogram of pure V₂O₅. The range
+describes gross charge for a different feed and route. Hebei's
+technology catalogue distinguishes conversion of sodium vanadate
+into high-purity oxide from sodium removal in the extraction tailings.
+These sources narrow the plausible treatment steps but provide no
+evidence that Zhang et al.'s 0.03 kg row uses any one of those salts.
+`Pangang patent CN104004926A, claim 5 and Table 1 <https://patents.google.com/patent/CN104004926A/zh>`__,
+`Hebei industrial technology catalogue, entry 14 <https://gxt.hebei.gov.cn/hbgyhxxht/xwzx32/tzgg83/2025042121421039462/2025010316103993747.pdf#page=5>`__.
+
 The Canadian low-case beneficiation (3882) and nickel matte (3881)
 inventories still need a treatment supplier for their separate sulfidic
 tailings exchanges. Voisey's Bay provides a Canadian example of lime
