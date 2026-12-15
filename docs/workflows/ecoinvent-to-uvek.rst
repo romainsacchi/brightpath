@@ -9273,6 +9273,24 @@ salt discharge and the dyeing-stage fibre losses still need evidence
 for the published coat before approving a helper.
 `Wuhu Fuchun feasibility study, sections 4.1 and 8.1 and Table 5-1 <https://static.cninfo.com.cn/finalpage/2021-11-17/1211602946.PDF#page=41>`_.
 
+The Zhejiang Shebiao assessment supplies a separate loose-cotton
+dyehouse balance. At design capacity, its 7,050 tonnes per year of
+incoming cotton correspond to about 14.2 g of reactive dye, 71 g
+of sodium sulfate, 35 g of sodium carbonate, 45 L of purchased water
+and 0.85 kWh of electricity per kilogram of input fibre. These
+are whole-dyehouse figures, from opening and scouring through dyeing
+and drying. They exclude the downstream knitting operation. The
+assessment reports 321,000 m³ per year sent to the sewer after
+on-site treatment, including other site wastewater. It sends about
+700 tonnes per year of wet sludge to incineration and collected
+cotton waste to recovery. The 70 tonnes of waste cotton alone exceed
+the 50-tonne difference between the stated fibre input and output.
+The assessment therefore supports the process boundary and approximate
+resource inputs, with no closed fibre balance for assigning the CLIC
+coat's losses. A UVEK helper still needs a reactive dye supply and
+a compatible wastewater route.
+`Zhejiang Shebiao assessment, sections 4.1.8–4.2.1 and Tables 4.4-2–4.4-3 <https://www.e-huafu.com/uploadfiles/2021/03/3.15%20%E7%A4%BE%E6%A0%87%E7%BA%A4%E7%BB%B4%E5%A4%87%E6%A1%88%E7%A8%BF.pdf#page=58>`__.
+
 The Wuhu design lists separate black, white and other-colour vats.
 Its annual purchase of 826.2 tonnes of dye for 31,978.8 tonnes of fibre
 is 25.8 g per kilogram of incoming fibre for the full production mix.
