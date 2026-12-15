@@ -22207,6 +22207,30 @@ The electricity drawn by the equipment and the energy for spinning
 and firing still need to be linked to finished fibre output.
 `Hunan Department of Ecology and Environment, Zerui fibre curing assessment, section 1.1.4 and Tables 1-1 and 1-2 <https://sthjt.hunan.gov.cn/xxgk/xzgs/fsxm/hfshp/slqkgk_2/202411/33490403/files/202f9cc1c1fc48e98ff02af983fec5b4.pdf#page=7>`_.
 
+Ningbo Zhongxing gives a commercial reference for second-generation
+continuous silicon carbide fibre. The 10-tonne-per-year fibre line
+passed acceptance in 2017. The company separately lists a
+40-tonne-per-year polycarbosilane line. The two capacities give no
+actual polymer consumption per kilogram of fibre. The plant also
+scaled up a separate route using metal-containing polycarbosilane,
+so company-wide material or utility totals would need a split by
+product and production line.
+
+The company's curing patent reports an absorbed dose of at least
+15 MGy for the fibre irradiation process it describes. At 15 MGy,
+the fibre absorbs about 4.17 kWh per kilogram of unfinished fibre.
+The examples also use nitrogen cooling and a separate heated
+annealing step. To calculate electricity per kilogram of saleable
+fibre, a helper would need either metered electricity per batch or
+the efficiencies from mains electricity to absorbed beam energy,
+along with the finished fibre yield.
+The public sources give no comparable plant inventory for those
+steps or for the composite stock that the CLIC foregrounds buy.
+`Ningbo Zhongxing, production lines <https://www.nbzxxc.cn/about.html>`_,
+`Ningbo Daily, 2017 production-line acceptance <https://zjnews.zjol.com.cn/zjnews/nbnews/201712/t20171219_6080949.shtml>`_,
+`Chinese Academy of Sciences, separate metal-containing precursor and fibre route <https://ipe.cas.cn/cgzh/kjdt/jsqy/202606/t20260622_8231481.html>`_,
+`Chinese patent application CN 111519423 A, paragraph 0004 and Tables 1 and 2 <https://patentimages.storage.googleapis.com/18/57/ae/daf2a264e68d27/CN111519423A.pdf#page=3>`_.
+
 Torch Electron gives a commercial-scale benchmark for the precursor.
 Its 2024 and 2025 annual reports list 13.47 and 35.07 tonnes of ceramic
 precursor production. Its 2025 environmental report gives heat and
