@@ -51704,6 +51704,20 @@ sequence and leaves the actual receiving service open.
 `Irish EPA Soltec decision, Table 3 <https://www.epa.ie/publications/licensing--permitting/waste/Art28-0092---Soltec--Final-Decision.pdf#page=11>`_,
 `UK Environment Agency, Workington acetone recovery and remaining liquid <https://assets.publishing.service.gov.uk/media/5a805699ed915d74e33f9d9e/Decision_document.pdf#page=2>`_.
 
+The University of Cagliari collection schedule lists solvent washes
+under code 07 01 04 and includes separate collection, storage and
+transport. A Cagliari-area facility's permit also lists that code
+for physico-chemical treatment of liquids. It calls for testing
+each load, determining reagent doses and checking the treated
+liquid. This gives a local treatment option to verify for the
+acetone wash in CLIC 4009. The two documents do not link the wash
+to that facility or establish its acetone removal and the fate of
+the remaining liquid. The matching waste code describes what the
+facility can consider accepting. It does not establish a treatment
+recipe for this mixture.
+`University of Cagliari collection schedule, Annex 2 <https://web.unica.it/unica/protected/20875/0/def/ref/DOC20872/#page=1>`_,
+`Province of Cagliari facility permit, physico-chemical treatment and load testing <https://www.sardegnaambiente.it/documenti/18_183_20100511111101.pdf#page=5>`_.
+
 The GENESIS pressure-vessel insulation (4314) cannot use the Swiss
 building glass wool as a same-material replacement. The original
 engineering workbook specifies alumina-silica insulation. Its mass
