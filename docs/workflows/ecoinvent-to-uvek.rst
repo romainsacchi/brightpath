@@ -14356,6 +14356,34 @@ stack evidence to separate drying and calcination in a future model.
 `Quzhou Huayou nickel expansion assessment, Table 3.7-20, dryer stack tests <https://www.huayou.com/Public/Uploads/uploadfile/files/20240312/zhouhuayou3wandunMHPxiangmubaopigaogongshigao.pdf#page=130>`_,
 `Quzhou Huayou 2025 assessment, Table 3.2-1, product capacity and output <https://www.huayou.com/Public/Uploads/uploadfile/files/20250905/zhouhuayoudianzhengjiyouseyelianxiangmugongshigao.pdf#page=104>`_.
 
+The Zhejiang Gepai design provides a separate check on the upstream
+sulfate feed. It refines crude cobalt hydroxide and reports 21,542
+tonnes of anhydrous sulfate in 40,000 tonnes of finished crystals.
+The product contains about 20.5% cobalt. At full conversion, about
+2.42 kg of those crystals supplies the cobalt for one kilogram of
+dry carbonate. The native sulfate has a different hydration basis
+and production route. The Gepai design sends the solvent-extraction
+raffinate to nickel and cobalt recovery. The reported balance routes
+1.65 of its 1.80 tonnes of cobalt per year to hydroxide and slag.
+The other 0.15 tonnes enter further wastewater treatment. That is
+about 9 mg per kilogram of dry carbonate equivalent if the sulfate
+output were all used for that purpose. It is an upstream treatment
+load in the design, without an allocation to coproducts, and gives
+no release factor for making carbonate from the sulfate.
+
+A separate chloride-route dryer design gives 10–15% free moisture
+after centrifuging and less than 3% after steam drying. Taking 3%
+as a nominal endpoint requires evaporating about 0.08–0.15 kg of
+water per kilogram of dry solids. At 100 °C the phase change alone
+takes roughly 0.18–0.33 MJ per kilogram. Plant heat also covers
+warming and losses. The design returns dust from enclosed powder
+handling to the line, without measuring a release factor. These
+estimates clarify the boundary from wet cake to dried product.
+The primary feed, final cobalt losses and route-specific treatment
+still need a single consistent balance for CLIC 3827.
+`Zhejiang Gepai assessment, Tables 5.2-5 and 5.5-5 <https://www.greatpowercn.com/data/upload/file/202206/f40baaf521151bc343121539fd13f5c8.pdf#page=92>`__,
+`Battery-grade carbonate drying design, CN112197518A, centrifuge and disc dryer <https://patents.google.com/patent/CN112197518A/zh>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
