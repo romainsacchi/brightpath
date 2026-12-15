@@ -22964,6 +22964,26 @@ disposal flows retain their original amounts.
 `RAWCLIC titanium workbook, PR1 rows 16, 32–33 and 46–51 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Luo et al., sulfate plant retrofit, section 3.4 and Table 6 <https://doi.org/10.3390/su182211518>`_.
 
+China's final engineering standard gives a fallback design inlet of
+40–70 litres per kilogram of sulfate-route pigment at pH 1–2. That
+range is close to the archived 73.4 litres. It makes a raw industrial
+inlet plausible, while leaving the actual treatment boundary open.
+The standard distinguishes acid recovery before wastewater treatment
+from neutralisation, solids separation and possible reuse afterward.
+
+The Mianzhu sulfate plant assessment reports about 32,472 m³ per day
+of production wastewater. Its on-site station neutralises and settles
+the effluent before sending it to a separate industrial park treatment
+plant. In one part of the retrofit, about 1,800 m³ per hour of cooling
+water circulates internally and 3.6 m³ per hour is withdrawn from that
+loop. That smaller flow also stays on site for reuse in scrubbing. The
+reported volume alone cannot distinguish raw inlet, internal reuse or
+transfer to the park plant. The approved titanium sponge supplier
+covers a separately specified stream and does not establish the
+pigment plant's treatment stages.
+`China titanium dioxide wastewater engineering standard HJ 1279–2023, Table 1 and sections 5.2 and 6.2.1 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202302/W020230214359330526593.pdf#page=6>`_,
+`Mianzhu sulfate pigment retrofit assessment, section 3.4.2 <https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf>`_.
+
 Applying the surveyed sulfate removal range at the archived volume
 would capture 1.31–2.04 kg of sulfate per kilogram of pigment. If all
 the captured sulfate precipitated as gypsum, it would yield 2.34–3.66
