@@ -13522,6 +13522,34 @@ mine and concentrator model.
 `Northam 2025 environmental and social data, resource consumption <https://www.northam.co.za/all-categories?catid=179&id=1572%3Aesg-data-tables-2024&task=download.send#page=15>`_,
 `USGS, platinum-group metal processing boundaries, Table 37 <https://pubs.usgs.gov/of/2011/1253/report/OF11-1253.pdf#page=95>`_.
 
+The 2024 and 2025 North UG2 results let the concentrate calculation
+focus on one ore stream. Applying the technical report's 160 g/t
+four-metal concentrate grade to each year's ore tonnage, head grade
+and recovery gives approximately 42,700 and 41,200 tonnes of dry
+PGM concentrate, respectively. That is 70.0 and 68.7 kg of milled
+ore and 9.29 and 8.59 kg of chrome concentrate per kilogram of PGM
+concentrate. The chrome spiral circuit recovers a separate product
+from the concentrator streams. Its dedicated operations belong with
+chrome concentrate before allocating shared mining and concentration.
+Allocating those shared burdens by product mass would give the PGM
+concentrate only 9.7–10.4% and is a sensitivity, not evidence for the
+appropriate split. The site revenue fractions above apply to a
+different scope.
+
+For North tailings, the 2026 report lists a 62-hectare footprint and
+77 million tonnes of maximum storage in its table, with 82 million
+tonnes of design capacity in the facility description. Both imply
+about 0.008 square metres per tonne at capacity. The approximately
+30 million tonnes placed to date give about 0.021 square metres per
+tonne using the same area. These are area-to-mass ratios. Land
+occupation requires deposition and rehabilitation timing, and
+the partial liner and return water system do not establish annual
+seepage loads. The calculation supports a North UG2 scenario but
+leaves the two concentrate credits open.
+`Northam 2025 results, North UG2 production and ore stockpiles <https://northam.co.za/downloads?catid=186&id=1607&m=0&task=download.send#page=102>`_,
+`Northam competent person's report, sections 1.8.2 and 1.8.2.1 <https://clientportal.jse.co.za/Content/JSEHotlinesItems/JSE%20Service%20Hotline%2018721%20EQM%20-%20Northam%20Prospectus%20%28Attachment%29.pdf#page=210>`_,
+`Northam 2026 sustainability report, tailings table and North facility description <https://northam.co.za/all-categories/send/189-2026/1635-sustainability-2026#page=118>`_.
+
 The Waterberg design divides filtered tailings between cemented
 underground backfill and a lined surface dry stack. A nominal
 2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
