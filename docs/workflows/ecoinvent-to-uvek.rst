@@ -19036,6 +19036,31 @@ monomer inventory through the polymer-grade product gate.
 `Canadian patent CA1275657C, Example 16 and Table VIII <https://patents.google.com/patent/CA1275657C/en#:~:text=PROCESS%20EFFICIENCY>`_,
 `US patent 9340496, purification and recovery, Examples 2–7 <https://patents.justia.com/patent/9340496>`_.
 
+The batch examples for the Vapi-type route give a separate check on
+solvent use. The tested recovery step returns 574 g of active
+isopropanol from the initial 600 g charge. A follow-up batch uses the
+recovered mixture with its 19.8% water content and gives a similar
+crude monomer yield. On the purified-product basis of the first
+batch, the recovered quantity would reduce fresh isopropanol from
+1.11 to 0.048 kg per kg of pure monomer if it were all reused.
+This concerns the main precipitation solvent. It does not give the
+net chlorobenzene losses in final purification or the recovery energy.
+Scoring four reported feedstocks with native UVEK suppliers gives
+4.91 kg CO₂-equivalent per kg before solvent reuse and 2.80 kg in
+the recovery case. This comparison excludes the recovery operation,
+acid treatment, other inputs and allocation.
+
+The same examples recover 0.423 kg of pure-acid equivalent from a
+0.619 kg liquor sample. The fresh sulfur inputs leave at most
+0.534 kg of pure sulfuric acid for the whole batch after accounting
+for sulfur in the purified and mixed-isomer products. Applying the
+sample yield to the full residual liquor would imply about 1.16 kg
+of pure acid. The sample therefore cannot establish the plant's
+acid output or justify the Vapi coproduct quantity. A monomer helper
+still needs a closed sulfur balance and the utility and waste flows
+for purification and recovery.
+`US patent 9340496, Examples 1–2, 5–7 and 15 <https://patents.justia.com/patent/9340496>`_.
+
 Jiangmen publishes a separate polysulfone line balance. It uses
 200 g/mol for bisphenol A in its calculation, while the actual
 molar mass is 228.29 g/mol. The reported 291.58 tonnes of bisphenol A
