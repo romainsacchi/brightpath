@@ -32428,6 +32428,25 @@ need to be established.
 `Xinjiang Jiutai assessment, Table 3.3-1, whole-plant power and residue output <https://qxb-img-osscache.qixin.com/qianlima/%E6%96%B0%E7%96%86%E4%B9%85%E6%B3%B0%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B84%E4%B8%87%E5%90%A8%E5%B9%B4%E7%82%AD%E9%BB%91%E7%94%9F%E4%BA%A7%E7%BA%BF%E5%8D%87%E7%BA%A7%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%8B%9F%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA-%E6%96%B0%E7%96%86%E4%B9%85%E6%B3%B0%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B84%E4%B8%87%E5%90%A8%E5%B9%B4%E7%82%AD%E9%BB%91%E7%94%9F%E4%BA%A7%E7%BA%BF%E5%8D%87%E7%BA%A7%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6-%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf#page=57>`_,
 `TianGong Shandong clinker case, precursor allocation <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=5352072d-cf61-4c27-a798-a61b70aaf95b&version=00.01.005>`_.
 
+Industrial examples confirm more than one use for recovered carbide
+slag in alumina refining. Xinfa's 2013 design uses it in caustic
+recovery and fine filtration. Wenshan's 2023 operating report describes
+its use to recover sodium from red mud. Neither gives the supplied
+slag specification for the Chinese industry-average inventory.
+The study reports 2.41 tonnes of bauxite and 25 kg of slag per tonne
+of alumina. That is about 1.04% slag relative to the reported bauxite
+mass before any moisture adjustment. The earlier Bayer patent's
+digestion examples use 5–15% dry slag relative to dry ore. The
+difference prevents using those examples to infer the study's
+moisture basis, application stage or upstream conditioning. A
+supplier inventory should stop at the recovered material's gate.
+Refinery caustic recovery, filtration and avoided lime depend on the
+receiving process and provide no basis for a supplier credit.
+`Xinfa Bayer process design, CN203159242U, claim 1 <https://patents.google.com/patent/CN203159242U/zh>`__,
+`Yunnan Aluminium 2023 environmental and social report, Wenshan operations <https://pdf.dfcfw.com/pdf/H2_AN202403271628308918_1.pdf#page=33>`__,
+`Yang et al., Figure 1 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
+`Bayer digestion and fine filtration, CN101708859B, claims 1–4 <https://patents.google.com/patent/CN101708859B/zh>`__.
+
 For actual fresh technical-grade carbide purchases, the European and
 rest-of-world cut-off markets each buy from an already reviewed producer.
 Both can use the native European plant on the same kilogram basis. Its
