@@ -14441,6 +14441,23 @@ The inherited formulation balance is still a separate question.
 `Northvolt Ett 2017 plant filing, Tables 1 and 6 <https://www.nexi.go.jp/environment/info/pdf/18-028_EIA_1.pdf#page=24>`_,
 `Chordia et al., supplementary Tables S2-5 and S7-5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_.
 
+The original process diagram shows vinylene carbonate,
+fluoroethylene carbonate and WCA-4 as separate feeds. The BAT4EVER
+workbook combines them in one 0.0938 kg purchase. That is 6.25% of
+its five ingredient amounts combined, excluding the nitrogen used
+for handling. The later Northvolt Ett expansion filing lists 3
+tonnes per day for the three additives together and 40 tonnes per
+day for the solvents and salt. This gives a 7.0% share of the
+total estimated inputs, compared with 6.25% in the earlier filing.
+The expansion again provides only an aggregate additive mass.
+Neither filing identifies WCA-4 by chemical name or gives the
+component shares. The five estimated daily purchases are not a
+measured formulation per kilogram of electrolyte. A scoped
+helper still needs the component split and corresponding supplies.
+The separate solvent approvals preserve their published amounts.
+`Northvolt Ett process diagram, Figure 13 <https://www.nexi.go.jp/environment/info/pdf/18-028_AppendixB_4.pdf#page=41>`_ and
+`Northvolt Ett expansion filing, October 2018, Table 1 <https://www.eib.org/attachments/registers/129384451.pdf#page=23>`_.
+
 The Fushun plant assessment provides a candidate route for battery-grade
 ethyl methyl carbonate. Its specification gives at least 99.95%
 purity and at most 20 ppm water. The joint plant balance includes
