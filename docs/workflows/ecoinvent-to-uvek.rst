@@ -19414,6 +19414,26 @@ still needs a closed sulfur balance and the utility and waste flows
 for purification and recovery.
 `US patent 9340496, Examples 1–2, 5–7 and 15 <https://patents.justia.com/patent/9340496>`_.
 
+The Atul operating audit gives a separate check on the monomer
+helper for CLIC 1375 and 3711. From an average 20,788 tonnes of
+monomer effluent per year, the plant returns 644 tonnes of methanol
+and 874 tonnes of monochlorobenzene to production. That is about
+31 and 42 g of recovered material per kilogram of incoming effluent,
+respectively. The methanol is separated by distillation. The
+monochlorobenzene figure also includes material regenerated from
+chlorobenzenesulfonic acid. Treat it as internal recovery in a
+candidate inventory. The audit gives no matching saleable monomer
+output or recovery energy.
+
+A later Atul expansion study lists 30 tonnes per month of DCDPS
+residue in its existing waste table, with incineration and
+co-processing as alternatives. The actual treatment split is
+unknown. The planned expansion capacity and the earlier operating
+figures have different bases. The two polysulfone purchases still
+need a matched product, utilities and treatment balance.
+`Atul operating audit, Annexure 37-b, 2013 effluent recovery <https://environmentclearance.nic.in/writereaddata/online/MinistryEAC/26122016NTE1KQIPSixMonthlyComplianceReport.pdf#page=40>`_,
+`Atul expansion study, existing hazardous waste, entry 80 <https://environmentclearance.nic.in/writereaddata/Online/TOR/20_Dec_2018_151104863U7YCHKM5Annexure-PFR.pdf#page=47>`_.
+
 Jiangmen publishes a separate polysulfone line balance. It uses
 200 g/mol for bisphenol A in its calculation, while the actual
 molar mass is 228.29 g/mol. The reported 291.58 tonnes of bisphenol A
