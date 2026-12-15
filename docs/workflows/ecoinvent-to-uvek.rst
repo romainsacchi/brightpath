@@ -23207,16 +23207,25 @@ can retain the workbook's precursor quantity without buying it again.
 UVEK has a Chinese grid and a European magnesium supplier. The latter
 would be a regional proxy for the purchased magnesium.
 
-The reported magnesium chloride mass includes moisture and impurities.
-Using the company's 2021 average sale price for that material and the
-average price of conforming sponge gives a rough 5.6% share of sales
-value for the chloride at the southern plant's output ratio. This is a
-check on joint-production allocation using company-wide prices. It is
-not an avoided-magnesium credit or a dry salt yield. The plant also
-reports magnesium-bearing and chloride-bearing waste separately from
-the saleable stream. The remaining checks are how much of those wastes
-is recovered or treated, the stage releases, and how an allocation
-would apply consistently to the separately recorded precursor input.
+The response gives two 2021 magnesium chloride quantities for the
+southern plant. The process balance reports 34,931 tonnes and the
+coproduct production table reports 33,220 tonnes. These correspond to
+4.08 and 3.88 kg per kilogram of sponge. Using company-wide average
+prices for the chloride and conforming sponge gives a 5.4–5.6% share
+of sales value across the two quantities. The price check bounds a
+possible allocation. The basis for the difference between the two
+quantities remains unverified.
+
+For the same year and plant, the waste table separately records
+0.0618 kg of magnesium-bearing waste, 0.1211 kg of chloride-bearing
+waste and 0.00181 kg of sponge finishing scrap per kilogram of sponge.
+The measured tetrachloride input contains about 2.97 kg of chlorine.
+Treating the larger reported coproduct mass and the chloride-bearing
+waste as pure dry magnesium chloride would require 3.13 kg of chlorine.
+The figures therefore constrain the gross streams and rule out that
+dry-salt assumption. The helper still needs the actual treatment or
+recovery routes, stage releases and a consistent allocation for the
+separately recorded precursor input.
 `Jinda response to the Beijing Stock Exchange, southern plant balances and power, printed pp. 116–129 and sponge prices p. 187 <https://pdf.dfcfw.com/pdf/H2_AN202506301700475622_1.pdf%3F1751312052000.pdf#page=127>`__.
 
 The Chinese titanium sponge inventory (4974) reuses the existing
