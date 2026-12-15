@@ -18682,6 +18682,22 @@ monomer scenario, once the fresh inputs, utilities and coproduct
 allocation are known. The binder mapping remains open.
 `Shandong Kaisheng environmental assessment, section 2.4.7, Tables 2-62 and 2-63 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=66>`_.
 
+The same design identifies demands of 36.5 normal cubic metres per
+hour of compressed air and 20 of nitrogen. At an illustrative 8,000
+operating hours and the stated annual design output, those would give
+0.292 and 0.160 normal cubic metres per kilogram of monomer. These are
+design scenarios. The document gives no measured usage hours or
+compressed-air delivery pressure for this line. Steam comes from a
+shared network with gas-fired and waste-heat boilers, so adding the
+network's capacity as purchased steam would overstate the burden.
+Kaisheng's 2025 annual report still describes development of the
+high-purity process as trial production. Pair the design releases
+with an operating balance before using them per kilogram of sold
+monomer. BrightPath replay confirms both CLIC resin purchases remain
+open.
+`Kaisheng environmental assessment, Table 2-62, shared utilities <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=67>`_ and
+`Kaisheng 2025 annual report, monomer research status <https://static.cninfo.com.cn/finalpage/2026-04-11/1225092318.PDF#page=22>`_.
+
 The Vapi plant's published permit tables give 2,720 kg of polymer-grade
 monomer per batch. Total input and output masses balance, but the
 reported composition does not conserve sulfur. Per kilogram of monomer,
