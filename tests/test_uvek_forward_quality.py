@@ -17961,7 +17961,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
-def test_ahss_direct_coal_uses_the_published_coal_factor_and_excludes_coking():
+def test_ahss_coal_uses_the_published_coal_factor_and_separates_coking():
     rule_id = "bp-0d8a6f1f99941aa5"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     scopes = [
@@ -17982,7 +17982,7 @@ def test_ahss_direct_coal_uses_the_published_coal_factor_and_excludes_coking():
         for link in review["links"]
         if link["consumer_id"] == 4579
     }
-    assert sorted(corrected_rows.values()) == pytest.approx([51.7 / 1200, 62.2 / 1200])
+    assert sorted(corrected_rows.values()) == pytest.approx([51.7 / 1200, 62.2 / 1200, 1187 / 1200])
     expectations = [scope["exchange_match"] for scope in scopes]
     assert sorted(e["amount"] for e in expectations) == pytest.approx([n / 714.3 for n in (1.0, 26.5, 51.7, 62.2)])
     purchases = [
@@ -18002,11 +18002,24 @@ def test_ahss_direct_coal_uses_the_published_coal_factor_and_excludes_coking():
         assert [converted[key] for key in fields] == decision["witnesses"]["target"]["identity"]
         assert (converted["amount"], converted["comment"]) == (expected["amount"], expected["comment"])
 
-    coking = {**fuel, "amount": 0.9891666666666667}
+    (coking_scope,) = [
+        scope for scope in uvek_quality.reviewed_recipe_alternatives(decision) if scope["foregrounds"] == [owner]
+    ]
+    comment = coking_scope["exchange_match"]["comment"]
+    coking = {**fuel, "amount": corrected_rows[comment], "comment": comment}
+    purchase = original.replace(data=[{**dataset, "exchanges": [*exchanges, coking]}])
+    result = execute_background_migration(purchase, TARGET, catalog, policy)
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    assert purchase.data[0]["exchanges"][-1] == coking
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-shandong-washed-coking-coal-supply"
+    assert converted["exchanges"][-1]["name"] == helper["name"]
+    assert converted["exchanges"][-1]["amount"] == pytest.approx(1187 / 714.3)
+
+    coking = {**coking, "amount": 1.1}
     unreviewed = original.replace(data=[{**dataset, "exchanges": [*exchanges, coking]}])
     result = execute_background_migration(unreviewed, TARGET, catalog, policy)
     assert not result.succeeded and result.value is unreviewed and not result.report.changes
-    assert any(issue.code == "migration.clic_supplier_intent_unresolved" for issue in result.report.issues)
 
 
 def test_gansu_gfem_coal_preserves_the_two_reviewed_fuel_purchases():

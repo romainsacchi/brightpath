@@ -31205,30 +31205,24 @@ coal factor. The two rolling amounts already use that factor and
 stay unchanged. The native delivered Chinese steam-coal mix represents
 these four raw coal purchases, without claiming a particular
 sintering or injection grade. It uses its own mines, imports, transport
-and losses. The correction applies only to the four raw coal purchases.
-Coke production still needs its quantity and
-blend reviewed separately. That row continues to block this inventory
-and the dependent advanced high-strength steel inventory.
+and losses.
 
-Row 33's 0.98917 kg of coal per kilogram of steel is the 1,187 kg
-standard-coal equivalent in the coke-production box divided by the
-natural-gas conversion factor and by 1,000. Using the table's coal
-factor instead gives 1.662 kg of coal per kilogram of steel. The
-same box lists 402 kg standard-coal equivalent of coke, corresponding
-to 0.414 kg of coke per kilogram of steel if that entry uses the same
-steel denominator. The figure gives coke as a positive number in both
-the coke-production and blast-furnace boxes. The workbook carries
-coal and electricity over from the coke-production box and has no
-separate coke, tar or coke-oven-gas exchange in this steel process.
-If the 0.414 kg were the output of the corrected coal charge, the yield
-would be about 25% by mass. Ma et al.'s Shandong inventory reports 75%,
-and a separate Chinese integrated-steel balance reports 337.3 kg of coke
-from 447.3 kg of coking coal, also about 75%. Using that yield with the
-figure's blast-furnace coke quantity alone would imply about 0.406 kg of
-coking coal per kilogram of steel. Using the coke-production figure as
-the output would imply about 0.549 kg. These are two checks on the
-reference basis. Approval still needs the roles and reference products
-of the two coke entries and the treatment of the by-products.
+Figure A2 and its caption give 1,187 kg of standard coal equivalent
+for coal entering coke production per tonne of steel ingot. Row 33
+applies the table's natural-gas factor and records 0.98917 kg. Using
+the table's coal factor gives 1.662 kg of prepared coal per kilogram
+of steel. At medium confidence, the conversion corrects this exact
+exchange and reuses the reviewed Shandong prepared-coking-coal model.
+The helper includes mining, preparation and a Chinese rail-delivery
+scenario. The original mine, blend and haul are unspecified.
+
+The source figure also gives two separate coke quantities and lists
+tar and coke oven gas. The CLIC steel workbook carries over coal
+and electricity without separate rows for those three materials.
+The conversion follows the source's stated input and denominator.
+It leaves the foreground's treatment of coke and coproducts as
+published. That limitation matters when using the result as a
+complete inventory of the steelworks.
 `RAWCLIC steel workbook, PR2_SteelAHSS_CN, rows 29–46 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,

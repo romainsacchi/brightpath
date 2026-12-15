@@ -23,6 +23,54 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for hard coal",
+        "hard coal",
+        "CN",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.6617667646647067,
+      "links": [
+        {
+          "consumer_id": 4579,
+          "consumer_publication": 6780,
+          "exchange_index": 4,
+          "runtime_code_aliases": [
+            "clic-ba32ed2eb468458786d5fbb831b2fb34"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0255",
+            "identity": [
+              "steel production and refining",
+              "steel",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.9891666666666667,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR2_SteelAHSS_CN / row 33.",
+          "supplier_identity": [
+            "market for hard coal",
+            "hard coal",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ],
+      "basis": "Figure A2 and its caption give 1,187 kg of standard coal equivalent for coal entering coke production per tonne of steel ingot. The workbook divides this by the factor for natural gas. Dividing by the published coal factor of 0.7143 kg standard coal equivalent per kg of coal and by 1,000 restores the coal mass per kilogram of steel. The separately reported coke, tar and coke oven gas do not determine the mass of this explicitly named coal input.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx",
+        "Fe_LCIs_BW_Final_v1.xlsx, PR2_SteelAHSS_CN, rows 30, 33, 35, 42 and 44",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx",
+        "RAWCLIC route supplement, ProductionRoutes_Details row 63",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx",
+        "He et al. (2020), Table A1 and Figure A2"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for diborane",
         "diborane",
         "GLO",
@@ -20550,44 +20598,6 @@
           },
           "archived_database": null,
           "archived_amount": -2.886603676972371
-        }
-      ]
-    },
-    {
-      "basis": "The separate coke-production coal row uses the study natural-gas factor rather than its coal factor. Resolve the coking stage and reported coke output basis before recalculating it, and verify a prepared coking-coal supply. Do not use the thermal coal approval for coke manufacture.",
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx",
-        "Fe_LCIs_BW_Final_v1.xlsx, PR2_SteelAHSS_CN, rows 30, 33, 35, 42 and 44",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx",
-        "RAWCLIC route supplement, ProductionRoutes_Details row 63",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx",
-        "He et al. (2020), Table A1 and Figure A2"
-      ],
-      "archived_identity": [
-        "market for hard coal",
-        "hard coal",
-        "CN",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "links": [
-        {
-          "consumer_id": 4579,
-          "consumer_publication": 6780,
-          "exchange_index": 4,
-          "runtime_code_aliases": ["clic-ba32ed2eb468458786d5fbb831b2fb34"],
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0255",
-            "identity": [
-              "steel production and refining",
-              "steel",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.9891666666666667
         }
       ]
     },

@@ -362,7 +362,11 @@ def test_shandong_coke_hard_coal_uses_only_the_scoped_coking_coal_helper():
     rule_id = "bp-0d8a6f1f99941aa5"
     recipe_id = "clic-shandong-washed-coking-coal-supply"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
-    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (scope,) = [
+        item
+        for item in audit.reviewed_recipe_alternatives(decision)
+        if item["foregrounds"][0]["code"] == "rawclic-reviewed-0260"
+    ]
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
     owner = {
         "name": "coke production, in shandong, china",
