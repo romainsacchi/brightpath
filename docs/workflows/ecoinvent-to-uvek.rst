@@ -15504,9 +15504,20 @@ gas reference conditions. Pangang reports dry filtration across the
 site's oxide and alloy outlets together. The specific exhaust volume,
 particle removal and abatement inputs are still needed. BrightPath flags
 the exchange during both the archive audit and migration.
+
+Table S3 places the exhaust after leaching, in the final oxide production
+stage. The calcium-roasting kiln trials in Pangang's patent cover the
+earlier slag roasting stage. At a separate Panzhihua plant, Pangang's
+oxide upgrade specifies bag filtration followed by an acid scrubber for
+the final calciner exhaust, with captured dust returned to the feed.
+These are leads for the type of treatment to verify at Xichang. A helper
+would need the final-stage gas volume per kilogram of oxide, filter
+and scrubber inputs if used, and the destinations of collected residues.
 `Zhang et al., Equation S3 and Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
 `Pangang annual report, Xichang air emissions <https://www.pgvt.cn/oss/pgvt/2025-06-11/userfiles/2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A_1749623193843.pdf#page=51>`_,
-`RAWCLIC vanadium workbook, PR1_V2O5_CN_CaRoasting, rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
+`RAWCLIC vanadium workbook, PR1_V2O5_CN_CaRoasting, rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`Pangang calcium-roasting patent, kiln trials <https://patents.google.com/patent/CN105154663A/zh>`_,
+`Pangang filing, Panzhihua oxide upgrade emissions controls <https://static.cninfo.com.cn/finalpage/2023-04-01/1216304062.PDF#page=107>`_.
 
 The allocated Pangang crude-steel inventory (5010) uses the same
 German bentonite quarry already approved for the generic iron-ore
