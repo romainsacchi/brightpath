@@ -26892,6 +26892,24 @@ choosing the delivered supply or reusing the active-mass helper.
 `Kalatongke concentrator assessment, Table 3.1-7 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202512/80d2f1de3e1a425dabe160e10acdf6ce/files/%E5%85%AC%E7%A4%BA%E7%A8%BF---%E5%96%80%E6%8B%89%E9%80%9A%E5%85%8B%E9%93%9C%E9%95%8D%E7%9F%BF%E9%80%89%E7%9F%BF%E4%B8%89%E6%9C%9F%E6%8A%80%E6%94%B9%E5%B7%A5%E7%A8%8B%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`__ and
 `Cobalt sulfate refining patent CN116056774A, copper removal step <https://patents.google.com/patent/CN116056774A/zh>`__.
 
+China's copper-smelting guidance also lists sodium hydrosulfide
+for precipitating metals from wastewater. This is a third possible
+point of use, alongside flotation and metal recovery. A separate
+copper–cobalt raffinate study illustrates why the reagent mass
+alone cannot identify the application. Its copper-removal tests
+used four times the theoretical molar demand. On a one-to-one
+NaHS-to-copper stoichiometric basis, the archived 7.35 kg per tonne
+of cobalt sulfate would correspond to approximately 2.08 kg of
+copper in the treated stream if the purchase were active NaHS, or
+0.67 kg if it were 32% solution. These are alternative material
+balance checks, not estimates of the Chinese plant's copper load.
+The original study's system diagram combines waste treatment with
+several processing stages and gives no copper load for this row.
+The point of use and the active-mass basis both remain unresolved.
+`China Ministry of Ecology and Environment, copper-smelting wastewater guidance, section 6.2.4 <https://www.mee.gov.cn/gkml/hbb/bgth/201506/W020150630558989304296.pdf#page=10>`__,
+`Copper–cobalt raffinate separation study, Figure 2 and section 2.1 <https://metee.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=files%2Fmetee%2Fhtmlfulltext%2Fpdf%2F2026%2F09%2F%E4%BD%8E%E9%93%9C%E8%90%83%E4%BD%99%E6%B6%B2%E7%A6%BB%E5%AD%90%E6%A2%AF%E7%BA%A7%E5%88%86%E7%A6%BB%E5%B7%A5%E8%89%BA%E5%92%8C%E6%9C%BA%E7%90%86%E7%A0%94%E7%A9%B6.pdf#page=2>`__ and
+`Zhang et al., Figure 1 <https://doi.org/10.1007/s11367-021-01925-x>`__.
+
 Record 4449 requests 2.630 kg of sulfate per kg of contained cobalt,
 which implies the 38.0% cobalt content of anhydrous sulfate. Zhang et
 al.'s Table S1 defines the product in its functional unit at 20.50%
