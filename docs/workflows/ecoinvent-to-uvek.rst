@@ -24623,6 +24623,22 @@ pigment plant's treatment stages.
 `China titanium dioxide wastewater engineering standard HJ 1279–2023, Table 1 and sections 5.2 and 6.2.1 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202302/W020230214359330526593.pdf#page=6>`_,
 `Mianzhu sulfate pigment retrofit assessment, section 3.4.2 <https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf>`_.
 
+The ministry's case 3 gives a raw treatment design of 70 litres per
+kilogram of pigment and sends digestion residue into the same
+neutralisation system as the acidic wastewater. The resulting solids
+include gypsum sludge. This establishes a plausible overlap with the
+separate digestion residue in CLIC 4967 that a helper would need to
+check before adding gypsum disposal. Case 4 instead reports separate
+on-site lime treatment before transfer to a park plant. Its raw inlet
+has 2,000–4,000 mg/L of chemical oxygen demand (COD) and its transfer
+limit is 50 mg/L. At the CLIC volume, assuming the same flow at both
+points, those concentrations give 147–294 g of COD per kilogram of
+pigment before on-site treatment and at most 3.67 g at transfer.
+These are design and limit scenarios for a mixture that also includes
+first-flush rainwater and domestic sewage. The archived volume still
+needs to be tied to a treatment stage before using either scenario.
+`Chinese Ministry of Ecology and Environment, engineering cases 3 and 4, Tables 5-9 and 5-10 and Figures 5-4 and 5-5 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=19>`__.
+
 Applying the surveyed sulfate removal range at the archived volume
 would capture 1.31–2.04 kg of sulfate per kilogram of pigment. If all
 the captured sulfate precipitated as gypsum, it would yield 2.34–3.66
