@@ -36729,6 +36729,20 @@ They cannot support a complete stockpiling inventory or a reuse credit.
 `US EPA AP-42, section 13.2.4, Table 13.2.4-1 and equation 1 <https://www.epa.gov/sites/default/files/2020-10/documents/13.2.4_aggregate_handling_and_storage_piles.pdf#page=4>`_,
 `EPA Tasmania, Bell Bay climate and Low Head observations <https://epa.tas.gov.au/Documents/Timberlink%20Australia%20Pty%20Ltd%2C%20Wood%20and%20Plastics%20Composite%20Plant%2C%20Bell%20Bay%20-%20EAR.pdf#page=9>`_.
 
+Tasmania's EPA release includes two March 2025 water samples from
+an off-site industrial estate where slag had been placed. Total
+recoverable manganese was 0.060 and 0.490 mg/L. Aluminium was
+1.27 and 1.31 mg/L. These field measurements give a separate
+comparison to the barrel tests. Combining the manganese values with
+the earlier gross rainfall estimate of 0.60–0.65 L per kilogram of
+alloy gives about 0.036–0.32 mg per kilogram in an illustrative
+case where all rainfall leaves as water at those concentrations.
+The samples are from a receiving site and give no discharge volume
+or share attributable to slag. The calculation is a sensitivity
+case. An approved stockpile helper still needs a water balance
+and releases attributable to the smelter's own stockpiles.
+`EPA Tasmania, April 2025 file note and National Measurement Institute report RN1460352 <https://epa.tas.gov.au/Documents/EPA%20RTI%20014%20-%202025-26.pdf#page=26>`_.
+
 The two Bell Bay furnace exchanges labelled as pitch buy unbaked
 Söderberg electrode paste. They use one helper at their recorded doses
 of 0.010 kg and 0.034 kg. It represents the 75% calcined anthracite and
