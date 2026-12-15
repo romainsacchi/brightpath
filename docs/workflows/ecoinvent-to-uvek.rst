@@ -14714,6 +14714,34 @@ electric-evaporation estimate. They still leave the cobalt feed,
 finishing utilities and final releases open.
 `Cobalt chloride precipitation and liquor reuse, CN106430332A, comparative example and examples 1–2 <https://patents.google.com/patent/CN106430332A/zh>`_.
 
+The tables in that filing show why liquor reuse changes more than
+the water volume. Without reuse and with one or two reuses, the
+purge sent to salt recovery is about 14.9, 10.2 and 8.6 kg per
+kilogram of dry carbonate equivalent. Total cobalt in the purge
+rises from 47 to 57 and then 92 mg/L. Using 1 kg/L as a screening
+density, those cases send about 0.70, 0.58 and 0.79 g of cobalt to
+salt recovery per kilogram of dry equivalent. The two-reuse case
+also exceeds the filing's quality criteria for cobalt in the liquor
+and calcium in the carbonate. Use one reuse as the credible
+sensitivity case. These cobalt amounts describe intermediate
+treatment loads. Final releases depend on recovery and residue
+handling.
+`Cobalt chloride precipitation and liquor reuse, CN106430332A, Tables 1–2 <https://patentimages.storage.googleapis.com/70/78/0a/4084b8f9a4da1a/CN106430332A.pdf#page=6>`__.
+
+Jiana's operating flowsheet shows two filtration and washing stages
+with hot purified water between them, followed by drying and packing.
+Its two chloride-feed patent examples charge about 1.88 and 1.98 kg
+of ammonium bicarbonate per kilogram of dry carbonate equivalent,
+assuming complete cobalt recovery. The ideal chloride reaction also
+forms about 0.37 kg of CO₂ and 0.90 kg of ammonium chloride per
+kilogram of carbonate. These are reaction amounts before any gas
+handling or liquor recovery. UVEK can supply ammonium bicarbonate.
+The catalyst purchase still needs a supported cobalt chloride feed
+and a process balance for heating, drying and recovery before this
+route can represent it.
+`Jiana flowsheet, cobalt salts, p. 2-1-1-164 <https://static.cninfo.com.cn/finalpage/2018-10-16/1205508958.PDF#page=165>`__,
+`Jiana patent CN102616865B, Examples 1–2 <https://patents.google.com/patent/CN102616865B/zh>`__.
+
 The Jinchuan assessment reports a carbonate line fed directly
 with cobalt chloride solution from its refinery. It dilutes the
 feed from 130 to 110 g of cobalt per litre and reports a 98%
