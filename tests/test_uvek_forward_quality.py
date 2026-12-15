@@ -3804,7 +3804,6 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
         "bp-65c80b9d82d02d75": "reject",  # Benzal chloride
         "bp-f0e15582d9f9a80f": "reject",  # Benzyl chloride
         "bp-591a969e924397c7": "reject",  # Chloromethyl methyl ether
-        "bp-e81eb98933e27baa": "reject",  # Cyclohexane
         "bp-3e0f3e225f01fe70": "reject",  # Nitrobenzene
         "bp-69044f667b2d941f": "reject",  # Propanal
         "bp-810ad51b391baff4": "reject",  # Sodium arsenide
@@ -22614,6 +22613,17 @@ def test_european_potassium_sulfate_preserves_product_mass_and_converts_nutrient
 @pytest.mark.parametrize(
     "rule_id,provider,provider_region,freight",
     [
+        (
+            "bp-e81eb98933e27baa",
+            "Cyclohexane, at plant",
+            "RER",
+            [
+                ("lorry", "RER", 0.1909),
+                ("rail", "RER", 0.2232),
+                ("barge tanker", "RER", 0.2511),
+                ("transoceanic tanker", "OCE", 1.26),
+            ],
+        ),
         (
             "bp-f7ad55becc12cd62",
             "Styrene, at plant",

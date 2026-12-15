@@ -47024,6 +47024,30 @@ Bayer liquor or copper anode slime.
 `ecoinvent 3.12 indium inventory
 <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/7894/documentation>`_.
 
+The global cyclohexane market uses the native benzene-hydrogenation
+plant and adds finished-product delivery. The same native plant is
+already approved for both production regions represented by the
+market. A manufacturer reports using road, rail, barge and sea
+freight. Reported 2024 imports of 625,000 tonnes were about 7% of
+estimated global consumption of 9.5 million tonnes. The helper
+uses the European Product Environmental Footprint factory-delivery
+distances for regional freight and applies the international road
+and ocean distances to that 7% as a scenario. Some of that trade
+may stay within a region. Per delivered kilogram, the weighted
+distances are 191 km by road, 223 km by rail, 251 km by barge and
+1,260 km by sea, using native freight services. The production
+model uses European feedstocks and utilities.
+
+In a supplier-only EF 3.1 screen, the delivered model scores 2.41
+versus 3.23 kg CO₂-equivalent per kilogram. Freight accounts for
+about 2% of the helper's climate score and 19% of its land use
+score. The approval is medium confidence. The trade share and
+freight distances are representative assumptions. No published
+inventory in CLIC archive 24278693 calls this exact supplier.
+`IndexBox, 2024 global cyclohexane consumption and imports <https://www.indexbox.io/blog/cyclohexane-world-market-overview-2024-2/>`_,
+`Chevron Phillips Chemical, cyclohexane transport modes <https://www.cpchem.com/what-we-do/solutions/aromatics/products/cyclohexane>`_,
+`European Commission, factory delivery distances <https://environment.ec.europa.eu/document/download/680503dc-5a19-4f6a-bb92-84d9bfc8f312_en?filename=Annexes+1+to+2.pdf&prefLang=lt#page=42>`_.
+
 The farm review retains matching cattle and pig housing, hay storage,
 milking, mowing and oil mill infrastructure. Construction and operation
 use their own reference quantities. For example, hay-store capacity is

@@ -10366,7 +10366,40 @@ def reviewed_clic_endpoints():
 
     regional_lorry = "Transport, freight, lorry, diesel, 26t gross weight, 2020, EURO-VI, regional delivery"
     long_haul_lorry = "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul"
+    cyclohexane_import_share = 0.07  # 625 kt of imports divided by 9.5 Mt of consumption, rounded.
     delivered_materials = (
+        (
+            "bp-e81eb98933e27baa",
+            "delivered-global-cyclohexane",
+            "cyclohexane",
+            "Cyclohexane, at plant",
+            "RER",
+            "an industrial customer",
+            "GLO",
+            [
+                (
+                    "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                    "RER",
+                    130 * (1 - cyclohexane_import_share) + 1000 * cyclohexane_import_share,
+                ),
+                ("Transport, freight, rail", "RER", 240 * (1 - cyclohexane_import_share)),
+                ("Transport, barge tanker", "RER", 270 * (1 - cyclohexane_import_share)),
+                ("Transport, transoceanic tanker", "OCE", 18000 * cyclohexane_import_share),
+            ],
+            (
+                EUROPEAN_FREIGHT,
+                "https://www.indexbox.io/blog/cyclohexane-world-market-overview-2024-2/",
+                "https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2024/tradeflow/Imports/partner/WLD/product/290211",
+                "https://www.cpchem.com/what-we-do/solutions/aromatics/products/cyclohexane",
+                "https://www.spglobal.com/content/dam/spglobal/ci/en/documents/products/pdf/CI_0325_Global_CEH_Cyclohexane_Abstract.pdf",
+            ),
+            "The same native benzene hydrogenation plant is already accepted for the European and rest-of-world "
+            "producer references. It supplies the same liquid with an older regional feedstock and utility mix. "
+            "Use regional supplier-to-factory freight for 93% of supply and the international road and sea "
+            "distance defaults for 7%, an illustrative share based on 2024 imports relative to consumption. "
+            "Treating that whole share as overseas may overstate ocean transport. The native bulk tanker "
+            "represents liquid freight without a chemical-specific vessel or verified trade lanes.",
+        ),
         (
             "bp-1672021adbcbcf55",
             "delivered-european-sn97cu3-solder",

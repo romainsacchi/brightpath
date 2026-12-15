@@ -648679,32 +648679,271 @@
       }
     },
     "bp-e81eb98933e27baa": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 10},"identity": ["cyclohexane production, benzene hydrogenation, liquid phase process","cyclohexane","RER","kilogram"],"inventory_sha256": "da21ab77eb9692ee22109c8fc9afea7d4e5fbcee5c7fbae0479a8c613c3f96df","metadata_sha256": "5999559ea124c6a5ebfd089f02acc79d313f2de28403bed8411c8ae83c227a41","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 15,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "cyclohexane production, benzene hydrogenation, liquid phase process",
+            "cyclohexane",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "da21ab77eb9692ee22109c8fc9afea7d4e5fbcee5c7fbae0479a8c613c3f96df",
+          "metadata_sha256": "5999559ea124c6a5ebfd089f02acc79d313f2de28403bed8411c8ae83c227a41",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 17},"identity": ["cyclohexane production, benzene hydrogenation, liquid phase process","cyclohexane","RoW","kilogram"],"inventory_sha256": "17c621d210d1813b86a56a1b6ac1396a1b1a30efd48fc7e2418b0b8a687743f3","metadata_sha256": "d62ce0358a9620057b612107263a0d083999aaae2cc904fab22b99c8df30c19a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 15,
+            "production": 1,
+            "technosphere": 17
+          },
+          "identity": [
+            "cyclohexane production, benzene hydrogenation, liquid phase process",
+            "cyclohexane",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "17c621d210d1813b86a56a1b6ac1396a1b1a30efd48fc7e2418b0b8a687743f3",
+          "metadata_sha256": "d62ce0358a9620057b612107263a0d083999aaae2cc904fab22b99c8df30c19a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, sea, container ship, heavy fuel oil",
+            "transport, freight, sea, container ship, heavy fuel oil",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
+          "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
+          "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market group for transport, freight, lorry, diesel, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
+          "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb",
+          "metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Cyclohexane, at plant",
+            "Cyclohexane, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "0cc59d39746554cd829f59408c3b01bd57fee7fada5bee5627a45f01c9ddd087",
+          "metadata_sha256": "80b70f5bed4efc180266160d488ddad1da5e360b2dd4bb6165e99157b58b97e6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d760323fb5b5641c530af82e9245e3cc1b0fc73941e352797e3d410d6c210183",
+          "metadata_sha256": "4110b1bf96522990e7cb61e97a2212909102becda8cf2d98b2cd67718541a8a8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 36,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Transport, barge tanker",
+            "Transport, barge tanker",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "ea8f5a98e8de01c045cd244a3ecb4bb59c34843401118d0fc9e1893d2c44172b",
+          "metadata_sha256": "be2856dbfeb7fb82e2b67ae361a031ed58aea2c0a38f1d92d3e32eb0a74eb2b6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 33,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Transport, transoceanic tanker",
+            "Transport, transoceanic tanker",
+            "OCE",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97",
+          "metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "chemical plant gate does not represent the delivered market",
-      "fingerprint": "347d97495a365363f3328360335ee4ce3ac73820a1076c030f25cd17f1445034",
-      "reason": "The source supplies a positive kilogram of cyclohexane delivered by road, rail, barge and sea. The native factory-gate inventory lists generic road and rail within its production boundary, with no identified trip to the buyer and no corresponding sea or barge leg. The global market also includes a rest-of-world producer not represented separately by this plant. In the freight-only EF 3.1 screen, delivery contributes 1.73% of source climate change and up to 8.82% across the 16 categories (eutrophication: terrestrial). That is not an impact-equivalence test. Reject this plant as a direct replacement for the delivered market. Existing plant-gate approvals are unchanged. A delivered alternative would need independently documented transport and applicable producer coverage, not a relabel of the plant. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 links and read-only freight sensitivity | https://support.ecoinvent.org/market-activities (Transport and Product Losses).",
+      "disposition": "keep",
+      "family": "delivered global cyclohexane",
+      "fingerprint": "197e3707f849af67bbfa5109438b8b33369e46b121d8e53e41eaeedd188c83ef",
+      "reason": "The helper supplies a delivered kilogram of cyclohexane. The same native benzene hydrogenation plant is already accepted for the European and rest-of-world producer references. It supplies the same liquid with an older regional feedstock and utility mix. Use regional supplier-to-factory freight for 93% of supply and the international road and sea distance defaults for 7%, an illustrative share based on 2024 imports relative to consumption. Treating that whole share as overseas may overstate ocean transport. The native bulk tanker represents liquid freight without a chemical-specific vessel or verified trade lanes.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cyclohexane","cyclohexane","GLO","kilogram"],"inventory_sha256": "b2d1f4a8cc7d393e644cf101464cffe7813bcd1ffde88c9da95a11f1d79f17c7","metadata_sha256": "1649783de39f07a4850b2d2e8857a71de2610e077e9b2fc4252d20bf52457e90","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 10},"identity": ["Cyclohexane, at plant","Cyclohexane, at plant","RER","kilogram"],"inventory_sha256": "0cc59d39746554cd829f59408c3b01bd57fee7fada5bee5627a45f01c9ddd087","metadata_sha256": "80b70f5bed4efc180266160d488ddad1da5e360b2dd4bb6165e99157b58b97e6","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for cyclohexane",
+            "cyclohexane",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "b2d1f4a8cc7d393e644cf101464cffe7813bcd1ffde88c9da95a11f1d79f17c7",
+          "metadata_sha256": "1649783de39f07a4850b2d2e8857a71de2610e077e9b2fc4252d20bf52457e90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
