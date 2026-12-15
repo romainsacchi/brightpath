@@ -12696,46 +12696,6 @@
     },
     {
       "archived_identity": [
-        "market for hard coal",
-        "hard coal",
-        "CN",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The workbook gives 30.13 g of hard coal per kilogram of lead and separately buys natural gas. Anhui Huabo describes coal as both a heat source and a reductant in lead-paste smelting. A Chizhou plant in the same province specifies lump anthracite for side-blown reduction and a lower-carbon coal for its separate fuming furnace. These are comparable processes, not evidence of the coal grade purchased by the archived refinery. The representative Chinese steam-coal supply has no verified equivalent grade or preparation for this purchase.",
-      "links": [
-        {
-          "consumer_id": 4625,
-          "consumer_publication": 6826,
-          "exchange_index": 1,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0301",
-            "identity": [
-              "lead production and refining, from scrap recycling in anhui, china",
-              "lead, refined",
-              "CN-AH",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-c4720fc09bbc450a9b6e963cbfbb99fa"
-          ],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.03013,
-          "archived_comment": null
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR3_Pb_CN_Anhui_Recycling, row 10)",
-        "https://zenodo.org/records/24278693 (CLIC record 4625, publication 6826)",
-        "https://doi.org/10.1007/s11367-016-1209-3 (source study for this foreground)",
-        "https://patents.google.com/patent/CN107083488A/zh (Anhui Huabo, Example 1)",
-        "https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244 (section 3.3.1.1.2, Tables 3.3-6 and 3.3-8)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for hazardous waste, for underground deposit",
         "hazardous waste, for underground deposit",
         "RoW",
@@ -17821,41 +17781,6 @@
         "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)",
         "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (section 4.1.2 and Tables 4.1-1, 4.1-4 and 4.1-5, product distinctions)",
         "https://patents.google.com/patent/US3471999A/en (claims 5–7, anthracene oil as a possible solvent in an indirect naphthalene-removal design)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for hard coal",
-        "hard coal",
-        "CN",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 1.2,
-      "basis": "Ma et al. distinguish purchased coal from coke and report total energy in coal equivalents. If the workbook electricity and coke are charged against that total on the same product basis, the remaining energy is under 2.7 MJ per kilogram of recorded coal. Confirm which portion of the coal is used as fuel and which is used as a reductant, along with the supplied coal grade and the reporting boundary. The published workbook gives neither the split nor the grade.",
-      "links": [
-        {
-          "consumer_id": 4723,
-          "consumer_publication": 6924,
-          "exchange_index": 2,
-          "runtime_code_aliases": ["clic-88811782889b4ee7b70c570ec45b6d8f"],
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0399",
-            "identity": [
-              "mining, concentration, production and refining of ferronickel",
-              "ferronickel",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR8_FeNi_CN_Smelting_Laterites, row 11)",
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-019-01600-2/MediaObjects/11367_2019_1600_MOESM1_ESM.doc (costing method and Tables S1–S3)",
-        "https://zenodo.org/records/24278693"
       ]
     },
     {

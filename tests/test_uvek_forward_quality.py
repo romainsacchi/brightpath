@@ -18057,6 +18057,44 @@ def test_gansu_gfem_coal_preserves_the_two_reviewed_fuel_purchases():
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
+@pytest.mark.parametrize(
+    "code,amount",
+    [("rawclic-reviewed-0301", 0.03013), ("rawclic-reviewed-0399", 1.2)],
+)
+def test_lead_and_ferronickel_preserve_delivered_hard_coal_purchases(code, amount):
+    rule_id = "bp-0d8a6f1f99941aa5"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = [
+        entry for entry in uvek_quality.reviewed_native_alternatives(decision) if entry["foregrounds"][0]["code"] == code
+    ]
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    coal = {
+        **rule(rule_id)["source"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+        "amount": amount,
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    for owner_code in [code, *scope["runtime_foreground_codes"]]:
+        dataset = {**identity, "code": owner_code, "exchanges": [production, coal]}
+        document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+        result = execute_background_migration(document, TARGET, provider, policy)
+        assert result.succeeded and len(result.value.data) == 1
+        converted = result.value.data[0]["exchanges"][1]
+        assert [converted[key] for key in fields] == decision["witnesses"]["target"]["identity"]
+        assert converted["amount"] == amount
+
+    other = {**dataset, "exchanges": [production, {**coal, "amount": 2 * amount}]}
+    outside = document.replace(data=[other])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 @pytest.mark.parametrize("code", ["rawclic-reviewed-0397", "rawclic-reviewed-0398"])
 def test_gansu_nickel_refining_reuses_reviewed_reagents_without_approving_mining(code):
     chemistry_id = "bp-1d21220403ae07ee"

@@ -4897,8 +4897,9 @@ open.
 The supplement distinguishes purchased coal from coke. If the archived
 electricity, coke and reported comprehensive energy use share the same
 boundary, the reported total leaves about 2.6 MJ per kilogram of the
-recorded coal. Confirm the fuel and reductant split and coal grade
-before extending the steam-coal approval. The workbook also records
+recorded coal. This comparison cannot divide the coal between fuel and
+reductant. The supplier mapping preserves the undivided purchase.
+The workbook also records
 12.67 kg of elemental nickel extraction per kilogram of alloy. At the
 supplement's 1.05% ore grade, 12.67 kg of ore would contain about
 0.133 kg of nickel. Confirm whether the original entry is on an ore or
@@ -31958,9 +31959,14 @@ formation by 55.9% across matched positive background inputs.
 `Pangang measured injection coal and furnace operation, Tables 2–4 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2024.05.017>`_.
 
 The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
-coke input. Industrial descriptions identify anthracite as a reductant
-in ferronickel production. The workbook does not distinguish reductant
-coal from any coal used as fuel. Its grade and source remain open.
+coke input. The Century Tsingshan assessment documents anthracite for
+reduction and bituminous coal for fuel in a Chinese laterite plant.
+The conversion uses the native delivered Chinese hard-coal mix at
+medium confidence for the recorded purchase. The national supply has
+its own mining, preparation and delivery assumptions. The study
+gives no split by coal use, grade or mine. The separate coke purchase
+and foreground operation are outside the supplier boundary.
+`Century Tsingshan assessment, Tables 3.1-6 and 3.1-7 <https://gdee.gd.gov.cn/attachment/0/515/515706/4132660.pdf#page=81>`_.
 
 The metallurgical silicon workbook (4929) records 2.14286 kg of coal
 alongside other carbon materials in an electric reduction furnace. A
@@ -31995,16 +32001,15 @@ excludes wastes, direct releases and unmatched inputs.
 `RAWCLIC titanium workbook, PR2_TiO2_CN_ChlorideRoute, rows 10–14 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
 `Published chloride-route titanium inventory, section 3.2 <https://www.sciencedirect.com/science/article/pii/S0959652626019293/pdf#page=9>`_.
 
-The same test does not support applying the supplier across other
-unreviewed coal uses. In the Chinese coal-production inventory (4590),
-it changes the partial water-use result by about 50% and particulate
-matter by 81%. In the Anhui secondary lead inventory (4625), it changes
-particulate matter by about 27%. The lead workbook records coal next
-to separately purchased gas, iron scrap and soda ash. A separate
-lead-recycling study reports coal as a reducing agent in this kind of
-charge. It is not evidence of the exact Anhui practice, and the available
-study abstract does not identify that coal grade or function. Do not
-assume an ordinary heating fuel for this link.
+In the Anhui secondary lead inventory (4625), the native delivered
+Chinese hard-coal mix represents the exact 30.13 g purchase at medium
+confidence. The lead workbook lists gas and iron scrap separately.
+A comparable Chinese lead-recycling inventory documents both reducing
+coal and separate electricity and gas. The UVEK model supplies unburned
+coal up to delivery. The archived refiner's grade, mine and furnace use
+are unspecified. The substitution changes the particulate-matter
+indicator by about 27% across matched positive background inputs.
+The screen excludes direct foreground emissions and unmatched links.
 `RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling rows 10–16 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Hong et al., lead refining in China <https://doi.org/10.1007/s11367-016-1209-3>`_,
 `Life-cycle inventory of secondary lead alloy from batteries, Table 1 <https://html.rhhz.net/hjkxxb/html/20170926002.htm>`_.
@@ -32021,8 +32026,8 @@ waste disposal and a separate 5.01 g for inert disposal. It identifies
 neither waste stream. The Chizhou assessment lists metal-bearing
 residues that return to a furnace and neutralisation residue sent to a
 licensed contractor. It gives no basis for assigning either archived
-row to salt-mine disposal. BrightPath and Premise flag only the exact
-coal and hazardous-waste exchanges and retain their original amounts.
+row to salt-mine disposal. The hazardous-waste exchange remains open
+at its original mass.
 `Anhui Huabo, lead-paste furnace description and Example 1 <https://patents.google.com/patent/CN107083488A/zh>`_,
 `Chizhou assessment, coal composition in Tables 3.3-6 and 3.3-8 <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244>`_,
 `Chizhou assessment, waste routes <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459>`_,
@@ -32036,7 +32041,9 @@ in mining and washing. A mine feasibility study also documents coal
 boilers at several Chinese mines, supporting steam coal as a proxy.
 The actual mine, fuel grade and end use remain unspecified. UVEK includes
 mining, preparation and delivery on its own assumptions. The purchase
-amount and direct foreground emissions stay as published. That exchange
+amount and direct foreground emissions stay as published. Across the
+matched positive background inputs, the substitution changes water use
+by about 50% and particulate matter by 81%. That exchange
 alone scores 3.63 g CO₂e per kilogram of foreground coal, compared with
 3.97 g using the original market. Its EF 3.1 water-use score falls by
 about 79%. The wastewater link remains open because the stream origin,

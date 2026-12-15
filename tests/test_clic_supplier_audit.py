@@ -5705,7 +5705,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (4621, 6822, [1, 9], ["lead concentrate and other lead-bearing", "full sulfur balance"]),
         (4622, 6823, [5], ["Confirm material identity, grade and mass basis"]),
-        (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
+        (4625, 6826, [13], ["same mass as inert waste"]),
         (4581, 6782, [1], ["two separate 0.22 t ferrous inputs"]),
         (4582, 6783, [15], ["solidification and disposal in a lined surface landfill"]),
         (
