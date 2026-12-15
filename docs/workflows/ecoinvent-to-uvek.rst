@@ -23196,6 +23196,29 @@ residues once, using one basis for the two stages.
 `Industrial Kroll technology review, sections 4 and 5 <https://doi.org/10.1080/00084433.2025.2570017>`_,
 `Osaka Titanium Technologies, Figure 6 and section 3 <https://www.jstage.jst.go.jp/article/matertrans/58/3/58_MK201634/_pdf>`_.
 
+Jinda's southern plant provides an operating example of buying the
+tetrachloride and magnesium and selling the magnesium chloride. Its
+2021 accounts report 3.973 kg of tetrachloride, 1.053 kg of purchased
+magnesium and 6.71 kWh of electricity per kilogram of sponge, with
+4.08 kg of gross magnesium chloride output. The CLIC workbook already
+provides 3.96 kg of tetrachloride per kilogram of sponge, within 0.4%
+of that operating example. A separate reduction and finishing service
+can retain the workbook's precursor quantity without buying it again.
+UVEK has a Chinese grid and a European magnesium supplier. The latter
+would be a regional proxy for the purchased magnesium.
+
+The reported magnesium chloride mass includes moisture and impurities.
+Using the company's 2021 average sale price for that material and the
+average price of conforming sponge gives a rough 5.6% share of sales
+value for the chloride at the southern plant's output ratio. This is a
+check on joint-production allocation using company-wide prices. It is
+not an avoided-magnesium credit or a dry salt yield. The plant also
+reports magnesium-bearing and chloride-bearing waste separately from
+the saleable stream. The remaining checks are how much of those wastes
+is recovered or treated, the stage releases, and how an allocation
+would apply consistently to the separately recorded precursor input.
+`Jinda response to the Beijing Stock Exchange, southern plant balances and power, printed pp. 116–129 and sponge prices p. 187 <https://pdf.dfcfw.com/pdf/H2_AN202506301700475622_1.pdf%3F1751312052000.pdf#page=127>`__.
+
 The Chinese titanium sponge inventory (4974) reuses the existing
 UVEK refinery coke and the finished graphite electrode helper. The workbook buys
 coke separately for high-titania slag production and chlorination,
