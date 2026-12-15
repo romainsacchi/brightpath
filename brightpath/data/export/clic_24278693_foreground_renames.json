@@ -16683,7 +16683,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.00021134427,
-      "basis": "Francini Table A20 separately records spent wash containing 198 g of water and 76.83 g of acetone after its modeled air releases. The published 76.9 percent allocation is already applied to the archived exchange. The workbook uses average wastewater as the proxy for this 28 percent acetone wash and the separate chiller water, but only the latter fits the reviewed ordinary wastewater approval. The wash has about 0.130 kg of theoretical oxygen demand on the allocated basis. Published acetone–water recovery scenarios provide a reboiler heat estimate, but even after modeled recovery the residual acetone could account for about 8–47 g/L of theoretical oxygen demand in the remaining wash water. Neither specialist collection nor this estimate establishes a receiving treatment plant, solvent recovery or thermal disposal for the wash. Preserve the mass-equivalent archived volume and confirm the treatment route and fate of residues before using a UVEK supplier.",
+      "basis": "Francini Table A20 separately records spent wash containing 198 g of water and 76.83 g of acetone after its modeled air releases. The published 76.9 percent allocation is already applied to the archived exchange. The workbook uses average wastewater as the proxy for this 28 percent acetone wash and the separate chiller water, but only the latter fits the reviewed ordinary wastewater approval. The wash has about 0.130 kg of theoretical oxygen demand on the allocated basis. Published acetone–water recovery scenarios provide a reboiler heat estimate, but even after modeled recovery the residual acetone could account for about 8–47 g/L of theoretical oxygen demand in the remaining wash water. Neither specialist collection nor this estimate establishes a receiving treatment plant, solvent recovery or thermal disposal for the wash. Preserve the mass-equivalent archived volume and confirm the treatment route and fate of residues before using a UVEK supplier. Veneto's permitted acetone-regeneration line requires at least 80% acetone in incoming waste. Soltec lists acetone as acceptable but separately rejects water contents above 20%. Neither line can take the published wash as described, at about 72% water. Workington demonstrates a separate recovery route for acetone-bearing production wastewater, with distillation followed by internal reuse or sewer discharge for the remaining liquid. That onsite industrial example gives no concentration, per-kilogram treatment inventory or evidence of an accepting route for this laboratory wash.",
       "links": [
         {
           "consumer_id": 4009,
@@ -16710,7 +16710,10 @@
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf#page=83 (industrial treatment of liquid hazardous waste)",
         "https://real.mtak.hu/150440/1/Sep%20Pur%20Tech%202%20columns%20published%20version.pdf#page=5 (Nemeth et al., section 3.1 and Table 3, single-column acetone recovery and reboiler heat duty)",
         "https://hero.epa.gov/reference/1622155/ (Chang et al., industrial treatment of diluted acetone and isopropanol wastewater)",
-        "Read-only comparison of exact UVEK 2025 aqueous and solvent incineration inventories."
+        "Read-only comparison of exact UVEK 2025 aqueous and solvent incineration inventories.",
+        "https://bur.regione.veneto.it/BurvServices/pubblica/stampapdfburv.aspx?date=03%2F03%2F2026&num=25#page=159 (acetone regeneration, incoming waste criteria)",
+        "https://www.epa.ie/publications/licensing--permitting/waste/Art28-0092---Soltec--Final-Decision.pdf#page=11 (Soltec, Table 3, water in incoming solvent waste)",
+        "https://assets.publishing.service.gov.uk/media/5a805699ed915d74e33f9d9e/Decision_document.pdf#page=2 (acetone-bearing wastewater distillation and residual-water routes)"
       ]
     },
     {

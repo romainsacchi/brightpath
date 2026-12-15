@@ -48627,6 +48627,22 @@ estimate but cannot establish that boundary.
 `Nemeth et al., section 3.1, section 4.1 and Table 3 <https://real.mtak.hu/150440/1/Sep%20Pur%20Tech%202%20columns%20published%20version.pdf#page=5>`_,
 `Chang et al., industrial-scale treatment of acetone and isopropanol <https://hero.epa.gov/reference/1622155/>`_.
 
+Two commercial solvent-recovery examples narrow the route for the
+acetone wash. The Veneto line requires at least 80% acetone in the
+feed. Soltec lists acetone as acceptable but rejects feeds above 20%
+water. The laboratory wash is about 72% water. Reaching the Veneto
+threshold would require removing about 90% of the water if all the
+acetone were retained. A helper could not simply assign this wash to
+one of those lines. Workington used a dedicated distillation column
+for acetone-bearing industrial wastewater, then reused the remaining
+liquid in scrubbers where possible or sent it to sewer. Its permit
+gives no feed assay, per-kilogram energy use or residual load for a
+comparable laboratory mixture. This establishes a possible treatment
+sequence and leaves the actual receiving service open.
+`Veneto acetone recovery assessment, incoming waste criteria <https://bur.regione.veneto.it/BurvServices/pubblica/stampapdfburv.aspx?date=03%2F03%2F2026&num=25#page=159>`_,
+`Irish EPA Soltec decision, Table 3 <https://www.epa.ie/publications/licensing--permitting/waste/Art28-0092---Soltec--Final-Decision.pdf#page=11>`_,
+`UK Environment Agency, Workington acetone recovery and remaining liquid <https://assets.publishing.service.gov.uk/media/5a805699ed915d74e33f9d9e/Decision_document.pdf#page=2>`_.
+
 The GENESIS pressure-vessel insulation (4314) cannot use the Swiss
 building glass wool as a same-material replacement. The original
 engineering workbook specifies alumina-silica insulation. Its mass
