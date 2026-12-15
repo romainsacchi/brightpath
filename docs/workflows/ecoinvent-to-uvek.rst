@@ -5737,18 +5737,28 @@ Their supplement gives no R-132b wastewater inventory. A patent they
 cite for this exact product describes gas scrubbing in water and
 separate washing of the organic layer. It does not quantify waste
 streams or describe their subsequent treatment. A stoichiometric check
-shows the mass could include reaction hydrogen chloride, excess
-hydrogen fluoride and residual solvent.
+for the workbook's 2.17 kg product output puts the 1.302 kg balance at
+about 0.586 kg of hydrogen chloride, 0.442 kg of excess hydrogen fluoride,
+0.057 kg of trichloroethylene and 0.217 kg of process water if the intended
+reaction is the only one and nothing is recovered. This partitions the
+paper balance. It gives no measured composition for the wastewater.
+The archived volume is consistent with rounding that balance at a
+nominal water density.
 The US EPA documents acid recovery and residual treatment as separate
 steps for related fluorocarbon processes. UVEK's semiconductor effluent
-datasets model wastewater at the receiving municipal plant. The record
-still needs confirmation of which streams were combined, any
-pretreatment and the basis for recording that mass as a wastewater volume.
+datasets model wastewater at the receiving municipal plant. The UVEK
+nitrogen trifluoride effluent service also starts after assumed lime
+neutralisation and includes the chemistry of a different production
+process. A treatment helper for R-132b would need the acid and solvent
+recovery split, the load reaching neutralisation and the resulting
+wastewater volume and solids.
 `Zhang et al., R-132b inputs and waste, workbook rows 34–44 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Hu et al., supporting information <https://doi.org/10.1021/acssuschemeng.1c05350.s001>`_,
 `Harmon, R-132b scrubbing and washing <https://patents.google.com/patent/US2399024A/en>`_,
 `US EPA, related fluorocarbon production and waste management <https://www.epa.gov/sites/production/files/2020-11/documents/perchloroethylene-trichloroethylene.pdf#page=69>`_,
 `Norphlet Chemicals, separate acid and reactant streams in a related process <https://patents.google.com/patent/US7405333B1/en>`_,
+`Jungbluth et al., nitrogen trifluoride effluent, section 15.9.6.7 <https://www.dflca.ch/inventories/Hintergrund/Jungbluth_et_al_2012-LCI-Photovoltaics_v1.1.pdf#page=217>`_,
+`UVEK 2025, nitrogen trifluoride effluent treatment inventory <https://clic.psi.ch/datasets/treatment-effluent-from-nf3-production-to-wastewater-treatment-class-3/versions/1.0.0/>`_,
 `Li et al., Chinese phosphorus pentachloride in Table S13 <https://doi.org/10.1021/es4037786>`_.
 
 The sodium hexafluorophosphate inventory uses the same packed lime and
