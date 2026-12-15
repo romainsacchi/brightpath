@@ -28269,6 +28269,31 @@ specification or purchasing record is still needed.
 `Geological Survey of Sweden, origin of chloride in groundwater <https://www.sgu.se/anvandarstod-for-geologiska-fragor/bedomningsgrunder-for-grundvatten/grundvattnets-kvalitet--oorganiska-amnen/klorid/>`_,
 `Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
 
+Both background columns of the original workbook use a sodium
+chloride proxy for the 2015 salt solution. One uses the same rock
+salt as the solid road-salt row and the other uses solution-mined
+brine. This confirms the published modelling choice. It gives no
+product assay or basis for reading the solution mass as kilograms
+of active salt.
+
+The Swedish road institute documents commercial road formulations
+of 23% sodium chloride and 36% calcium chloride. At the recorded
+Aitik dose, if it is wet solution, these give about 44 mg of
+sodium chloride or 69 mg of calcium chloride per kg of concentrate.
+The corresponding chloride-ion masses are about 27 and 44 mg.
+These are separate formulation scenarios. The calcium chloride
+used for gravel-road dust control in Karlstad is evidence of an
+application and concentration, without identifying the Aitik
+purchase. Using the whole solution mass as active sodium chloride
+would multiply the assumed 23% dose by about 4.35. Boliden's
+separate tailings disclosure describes road salt and water for
+dust control but does not give the haul-road brine composition.
+The existing UVEK approval still applies where the input is
+specified on a contained-NaCl basis.
+`Sanjuan-Delmás et al., Supplement SM-A, rows 52–53, GaBi and ecoinvent columns <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`__,
+`Swedish National Road and Transport Research Institute, report 1005, section 5.3.1 <https://www.diva-portal.org/smash/get/diva2%3A1305247/FULLTEXT02.pdf#page=69>`__,
+`Boliden, Aitik tailings disclosure, dust controls, p. 14 <https://www.boliden.com/48e731/globalassets/sustainability/sustainability-2/dam-safety/public-disclosure_aitik_2023-07-24.pdf#page=14>`__.
+
 The Swedish road trial's mixing ratios give a way to distinguish the
 mass of magnesium chloride from the mass of chloride ions. Combining
 its one part of flakes to 0.5–1 part of water with a commercial flake
