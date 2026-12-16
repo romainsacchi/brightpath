@@ -9498,6 +9498,28 @@ all of its production lines.
 `Nihong assessment, wastewater balance and Tables 3.2-11 and 3.2-12 <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=bb386f0a0058430ab750393154ae96e7.pdf#page=94>`_,
 `Published CLIC lab coat, exchange table <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
 
+The Yingshanhong design covers loose cotton, polyester and acrylic
+in a shared dyehouse. Its cotton recipe uses five litres of liquor
+per kilogram of fibre at the dye bath, followed by hot soaping and
+three ambient rinses. That is about 2.93 litres for the bath alone
+at the archived coat's fibre loading. The design water balance for
+all loose-fibre lines gives about 22 litres of gross process water
+and 19.8 litres of wastewater sent to pretreatment per kilogram of
+nominal output. Those ratios use 300 operating days and the combined
+5,000-tonne annual design capacity. They describe different scopes
+from the bath charge and include no measured cotton-only balance.
+
+The plan sends the effluent through industrial pretreatment and
+centralised treatment before splitting it between further treatment
+for reuse and discharge. The plant reports no loose-fibre production
+for 2024 at the existing site. The design does not establish actual
+freshwater withdrawal, final salt releases or treatment per kilogram
+of loose cotton. The original coat workbook confirms the fibre dyeing
+service but gives no shade, so it does not establish a bleaching or
+optical-brightening route for this purchase either.
+`Yingshanhong assessment, Table 3.1-2, Figures 4.2-2a and 4.3-1 and capacity table <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2780/site/attach/0/405dc06d0acf4fa88714311407854f37.pdf#page=93>`__,
+`Francini et al., lab coat inventory, Table A4 <https://zenodo.org/records/17348137>`__.
+
 A separate patent gives cold-pad examples for black, medium grey
 and royal blue on loose cotton. The examples mix 400 mL of dye
 solution with 100 mL of alkali solution and retain about 1.05 kg of
