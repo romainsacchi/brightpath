@@ -47329,8 +47329,9 @@ steelmaking dust. Using that route would change the specified disposal
 service and introduce a recovered product.
 The Swiss landfill screen raises both human-toxicity scores by more
 than 150% for the matched background inputs. Converting the demand to
-the Swiss landfill's wet basis does not remove that difference. Keep
-the dust link blocked until a compatible landfill can be supported.
+the Swiss landfill's wet basis does not remove that difference. The
+scoped zinc-coating helper described below uses the updated Swiss
+landfill model instead of that direct link.
 `Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`__,
 `European Commission, non-ferrous metals BREF, section 6.1.2.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676>`_,
 `DECHEMA, independent transcription of the same coating inventory, Table 4 <https://dechema.de/Forschung/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%C3%BCgbarkeit%2Bf%C3%BCr%2BTHG_neutrales%2BFliegen/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf#page=45>`_.
@@ -47754,6 +47755,21 @@ as evidence for treating captured furnace dust. Records 1407 and
 landfill and needs a dust-specific composition and release model.
 `Highveld Ti–V resource prospectus, origin and assay, pp. 4 and 8 <https://evrazhighveld.co.za/winddown/prospectuses/Ti-V%20Resource%20Prospectus%20public%20copy.pdf#page=4>`__,
 `Jangada regulatory disclosure, Fodere Witbank project <https://www.lse.co.uk/rns/investee-company-update-fodere-titanium-jpbqf36xf4it4yb.html>`__.
+
+Two further South African sources distinguish dust streams that
+could otherwise look like matches. The 2007 regulator statement
+on unlined disposal of electric-arc furnace dust refers to
+ArcelorMittal's Vereeniging plant. The same statement describes
+groundwater contamination at the separate Vanchem plant and says
+the Highveld steelworks inspection was still pending. A University
+of Pretoria assay gives 54.8% vanadium pentoxide in
+bag-filter dust from a South African ferrovanadium producer. That
+stream returns to its own ferrovanadium furnace. The assay and
+recovery route apply to that specific downstream operation. Neither
+source supplies the composition and landfill releases for the
+Highveld dust in CLIC record 1417.
+`South African environmental department, October 2007 inspection statement <https://www.gov.za/news/environmental-affairs-and-tourism-highveld-steel-environmental-compliance-inspection-04-oct>`_,
+`Vermaak, ferrovanadium process, Table 4 and Figure 7 <https://www.scribd.com/document/393928733/Ferrovanadium-pdf>`_.
 
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
