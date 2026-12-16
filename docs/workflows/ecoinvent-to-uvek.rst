@@ -32374,6 +32374,22 @@ board solder and electricity in UPR rows 597 and 598 stay separate.
 `Manufacture of ceramic substrates, section 5.1 <https://doi.org/10.1007/s11367-018-1491-3>`_,
 `Powering Silicon, appendix B.6, chip assembly and test <https://download.se.com/files?p_Doc_Ref=TLA_SERI_Powering_Silicon#page=32>`_.
 
+A Chinese factory provides a separate check on the proposed oscillator
+helper. Its 2023 certificate reports 6.76 g CO₂e per seam-sealed quartz
+oscillator from raw materials to the factory gate, with 5.60 g attributed
+to production. The certificate gives neither a part mass nor the inputs
+behind that result. The partial UVEK-based model gives 461 g CO₂e for
+the 1 g A100 part when it combines the comparable package declaration,
+the native logic wafer and the Thai crystal-unit utility estimates with
+Chinese electricity. Gold contributes 262 g and the wafer 142 g. Grid
+electricity and nitrogen alone contribute about 52 g. This places the
+uncertainty in both the package and wafer assumptions and the transfer
+of utilities between factories. A factory-gate climate score gives no
+basis for scaling those inputs or deriving water or material use. A
+helper needs a closer package and die match plus manufacturing utilities
+for that type of oscillator before this exchange can be approved.
+`China Quality Certification Centre, certificate PCF-2024-CASME-0002 <https://media.cdn.ishopastro.com/1266490737932507/media/image/ed3556821283840494167507.png>`_.
+
 The A100 main circuit board uses the native bare lead-free surface-mount
 board at the original area of 105 cm². This covers board fabrication,
 not the separately modelled components and soldering. The UVEK board
