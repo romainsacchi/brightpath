@@ -16755,6 +16755,19 @@ its return to ironmaking and the workbook gives no receiving route.
 `Measurements around the Baguanghe slag yard <https://doi.org/10.19741/j.issn.1673-4831.2022.1063>`_,
 `Pangang Research Institute, removing sodium from vanadium tailings <https://www.gtft.cn/en/article/doi/10.7513/j.issn.1004-7638.2019.01.014>`_.
 
+Pangang's 2023 flow diagram shows sodium-route tailings returning to
+the roasted feed at the water-leach stage. It gives no recycle fraction
+or net purge. The archived 5.136 kg per kilogram of vanadium pentoxide
+could therefore overstate off-site treatment if it represents gross
+tailings before recirculation. A published Pangang assay would imply
+about 270 g of sodium oxide and 79 g of elemental chromium in that
+quantity if the archived mass and assay use the same basis. These are
+solid contents, with no release rate or chromium speciation implied.
+The exact exchange stays open until the mass leaving the loop and its
+receiving operation can be established.
+`Pangang filing, sodium-route flow diagram, printed p. 1-1-36 <https://static.cninfo.com.cn/finalpage/2023-04-01/1216304065.PDF#page=36>`_,
+`Pangang extraction tailings assay, Table 1 <https://html.rhhz.net/KCBHYLY/html/ff05469f-c245-4a0e-9cbc-01560e461af2.htm>`_.
+
 The same Pangang crude-steel inventory (5010) lists 3.308 g of an
 unnamed inorganic chemical per kg of allocated vanadium slag. It
 records bentonite, fluorspar and limestone separately. The anonymous

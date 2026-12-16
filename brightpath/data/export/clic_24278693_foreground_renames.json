@@ -18332,7 +18332,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The workbook sends a residue out after vanadium extraction and records separate salt, sulfuric acid, ammonium sulfate and hydroxide inputs. Pangang reports that extracted vanadium tailings contain residual iron and vanadium and that their sodium content constrains ironmaking reuse. The local process studies show several potential recovery routes, but do not give the destination or composition for this workbook row. Confirm its treatment, moisture and sodium content before replacing the generic slag label with a receiving service.",
+      "basis": "The workbook records an outgoing residue after vanadium extraction, alongside salt, sulfuric acid, ammonium sulfate and hydroxide inputs. Pangang's sodium-route diagram shows tailings returning to the roasted feed at water leaching. The later diagram gives no recycle fraction or net purge and cannot establish whether the archived 5.13608 kg represents gross tailings or material leaving the plant. A published Pangang tailings assay reports 5.26% sodium oxide and 2.24% chromium oxide on the reported composition basis. That assay does not quantify leaching or chromium speciation. Preserve the archived amount and confirm the net receiving boundary, moisture and releases before assigning a treatment or a recovery handoff.",
       "links": [
         {
           "consumer_id": 5011,
@@ -18356,6 +18356,8 @@
       "evidence": [
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, rows 73–79)",
         "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110 (Figure B-1, separate extraction plant)",
+        "https://static.cninfo.com.cn/finalpage/2023-04-01/1216304065.PDF#page=36 (Pangang filing, sodium-route flow diagram shows tailings returning to the roasted feed at leaching)",
+        "https://html.rhhz.net/KCBHYLY/html/ff05469f-c245-4a0e-9cbc-01560e461af2.htm (Pangang extraction tailings assay, Table 1)",
         "https://www.gtft.cn/en/article/doi/10.7513/j.issn.1004-7638.2019.01.014 (Pangang research on sodium removal from vanadium leach tailings)",
         "https://www.gtft.cn/cn/article/pdf/preview/10.7513/j.issn.1004-7638.2014.01.004.pdf#page=1 (Xichang Pangang mixed-roasting trials with a tailings feed)",
         "https://zenodo.org/records/24278693"
