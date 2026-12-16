@@ -29518,6 +29518,18 @@ spread makes the choice of copper feed material to the shared
 powder helper. The regional storage dataset includes imported
 and recycled copper and its own freight.
 
+The earlier electricity comparison uses a single background purchase
+as the denominator. Adding the reported direct releases of nine
+metals to water gives a closer check of the feedstock choice. At
+fixed powder processing, switching the copper feed from primary to
+secondary changes freshwater ecotoxicity by 22.6 CTUe per kilogram
+of powder. At the recorded doses, that change is 8.3% of the Swedish
+electricity contribution alone and 6.0% of the sum of electricity
+and those direct releases in all six inventories. This comparison
+covers only those contributions. The source of the fresh powder
+and the share already circulating in the smelter remain necessary
+to choose a representative supplier.
+
 UN Comtrade estimates that Sweden imported about 1,323 tonnes of
 non-lamellar copper powder in 2015, including 769 tonnes from the UK
 and 470 from Italy. The estimated Rönnskär requirement of 102 tonnes
