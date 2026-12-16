@@ -19899,6 +19899,22 @@ monomer balance and final treatment data on the same production basis.
 `Carbon Minds, public polysulfone process description <https://www.climatiq.io/data/emission-factor/a0245178-724a-862b-a9b2-674cd77efb9b>`_,
 `NexantECA, report summary <https://www.nexanteca.com/reports/amorphous-high-temperature-engineering-thermoplastics-2021-program>`_.
 
+The US EPA reports about 5.4 million kg of chlorobenzene consumed
+for 6.8 million kg of the sulfone monomer at two US plants in 1988.
+The aggregate ratio is 0.79 kg per kg of monomer, close to the
+stoichiometric minimum of 0.78 kg. The rounded totals do not
+establish a near-perfect plant yield. Bachmann's separate model
+uses 75% yield on chlorobenzene, equivalent to about 1.05 kg per
+kg of monomer if applied to the stoichiometric requirement. At
+0.66 kg of monomer per kg of resin, those two cases imply about
+0.52 and 0.69 kg of chlorobenzene per kg of polysulfone. This
+independently bounds one material input for a sensitivity check.
+The EPA lacks plant-specific monomer procedure and emission data.
+Keep these scenarios separate from the modern solvent-recovery
+tests and from the unresolved monomer energy and waste balances.
+`US EPA, Locating and Estimating Sources of Chlorobenzenes, section 5.4 <https://19january2021snapshot.epa.gov/sites/static/files/2020-09/documents/chlorbnz.pdf#page=62>`_,
+`Bachmann, thesis Appendix A, monomer yield and inventory description <https://publications.rwth-aachen.de/record/988442/files/988442.pdf#page=175>`_.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
