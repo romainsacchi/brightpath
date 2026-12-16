@@ -36029,6 +36029,19 @@ P507 as bought.
 `Published CLIC record 4781, purchase rows <https://clic.psi.ch/datasets/separated-rare-earth-oxide-mix-100-production/versions/1.0.0/>`__,
 `Huaihua recycling design, recirculating P507 organic phase <https://www.huaihua.gov.cn/sthjj/c115426/202209/a1456bf025984f5ba0baa723915cb942/files/1151bf4c3ec0413d91bf9978203c9e56.pdf#page=81>`__.
 
+An industrial PC 88 A procurement specification requires at least
+95% purity for the same extractant. The buyer orders it by kilogram
+as a separately packaged product. This supports using the Luoyang
+95% saleable product as a formulation scenario for the Sichuan and
+cobalt purchases. At the recorded Sichuan dose it would supply
+1.90 g of active P507 per kilogram of oxides. A 100% active
+interpretation of the archived dose would instead require 2.11 g
+of that saleable product. The tender does not identify the grade
+used in those inventories. Keep their recorded product masses
+and separate carrier solvents while reviewing the remaining
+alcohol supply and wastewater treatment for a shared helper.
+`IREL industrial PC 88 A tender, bill of quantities and Annexure II A <https://irel.co.in/documents/20126/251538/IREL.%2B%288%29.pdf/b0a1dbdd-e76a-7fcb-0efa-75936c841e81#page=12>`_.
+
 Lee and Wen's Sichuan inventory lists calcium fluoride as a coproduct at
 the recorded mass and gives no assay or end use. UVEK's fluorspar product
 specifies 97% calcium fluoride, at the usual threshold for acid grade.
