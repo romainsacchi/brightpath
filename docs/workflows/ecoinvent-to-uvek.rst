@@ -6765,6 +6765,20 @@ filter cake. Sanming's mass basis and intended destination remain open.
 `Guangxi regulator, Guosheng commissioning inspection, printed p. 7 <https://sthjt.gxzf.gov.cn/zdxxgk/2949139433374353.pdf#page=7>`_,
 `Xiamen Tungsten, 2021 environmental disclosures, printed pp. 78–79 <https://static.cninfo.com.cn/finalpage/2022-03-31/1212754030.PDF#page=78>`_.
 
+Earlier Changting disclosures name Lishenghui as the receiving contractor
+for smelting and neutralization residues from the industrial-area site.
+Xiamen University separately records a collaboration with that contractor
+on soil and water conservation. The transfer record identifies a receiver
+for the comparable operating plant. It does not give the treatment
+performed on the cake, the recovered output, or its moisture.
+The Ganzhou separation design likewise lists neutralization residue
+and general wastewater sludge as separate streams and specifies lined
+temporary storage. Together these records narrow the comparison to
+managed industrial solids and leave the downstream service open.
+`Xiamen Tungsten, Changting waste receivers, 2020 interim report <https://static.cninfo.com.cn/finalpage/2020-08-22/1208227718.PDF#page=68>`_,
+`Xiamen University, Changting soil and water conservation project <https://longyan.xmu.edu.cn/info/1055/1997.htm>`_,
+`Ganzhou separation assessment notice, solid waste controls <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202502/fc2e4b6d0f7746f2b325bb239ca04632.shtml>`_.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
