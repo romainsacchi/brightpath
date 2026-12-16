@@ -31,6 +31,7 @@ from brightpath.background.uvek_quality import (
 from brightpath.migrations.engine import _canonical_unit
 from brightpath.migrations.resources import load_uvek_technosphere_resource
 from brightpath.units import normalize_unit
+from scripts.audit_clic_uvek_2025 import reviewed_helper_provenance, unreviewed_recipe_roots
 
 
 def inventory_witness(connection, database, identity):
@@ -128,6 +129,12 @@ def audit_quality(baseline_crosswalk=None):
                 suppliers.add(_identity(exchange))
         return suppliers
 
+    @cache
+    def reviewed_recipes():
+        provenance = reviewed_helper_provenance(resource)
+        unreviewed = unreviewed_recipe_roots(resource, provenance)
+        return {recipe_id for recipe_id, origin in provenance.items() if origin == "uvek_or_public"} - unreviewed
+
     records = []
     unresolved_counts = Counter({"no_candidate": 0, "multiple_candidates": 0, "reference_flow_unresolved": 0})
     for identity in sorted(catalog):
@@ -157,44 +164,47 @@ def audit_quality(baseline_crosswalk=None):
                     for witness in decision.get("dependency_witnesses", ())
                     if witness["role"] == "target"
                 }
-                if "recipe_ref" in target:
-                    recipe_id = target["recipe_ref"]
-                    target_unit = _canonical_unit(resource["recipes"][recipe_id]["unit"])
-                    target_amount = 1.0
-                    if missing := recipe_suppliers(recipe_id) - witnessed:
-                        raise ValueError(
-                            f"Helper rule {rule_id} lacks target inventory evidence for {sorted(missing)}."
-                        )
-                else:
-                    target_unit = _identity(target)[3]
-                    target_amount = _reference_amount(decision["witnesses"]["target"], rule_id)
-                expected_factor = source_amount / target_amount
-                if "mass_basis" in decision:
-                    basis = decision["mass_basis"]
-                    if (
-                        "recipe_ref" in target
-                        or identity[3] != "kilogram"
-                        or target_unit != "kilogram"
-                        or not _valid_mass_basis(basis)
+                # An alternatives-only decision never executes the stored base candidate.
+                # Its scoped alternatives still require their own reference and dependency evidence.
+                if not decision.get("alternatives_only"):
+                    if "recipe_ref" in target:
+                        recipe_id = target["recipe_ref"]
+                        target_unit = _canonical_unit(resource["recipes"][recipe_id]["unit"])
+                        target_amount = 1.0
+                        if missing := recipe_suppliers(recipe_id) - witnessed:
+                            raise ValueError(
+                                f"Helper rule {rule_id} lacks target inventory evidence for {sorted(missing)}."
+                            )
+                    else:
+                        target_unit = _identity(target)[3]
+                        target_amount = _reference_amount(decision["witnesses"]["target"], rule_id)
+                    expected_factor = source_amount / target_amount
+                    if "mass_basis" in decision:
+                        basis = decision["mass_basis"]
+                        if (
+                            "recipe_ref" in target
+                            or identity[3] != "kilogram"
+                            or target_unit != "kilogram"
+                            or not _valid_mass_basis(basis)
+                        ):
+                            raise ValueError(f"Invalid mass-basis evidence for {rule_id}.")
+                        expected_factor *= basis["source_mass_fraction"] / basis["target_mass_fraction"]
+                    if "net_energy_basis" in decision:
+                        basis = decision["net_energy_basis"]
+                        if (
+                            "recipe_ref" in target
+                            or "mass_basis" in decision
+                            or identity[3] != "cubic meter"
+                            or target_unit != "cubic meter"
+                            or not _valid_net_energy_basis(basis)
+                        ):
+                            raise ValueError(f"Invalid net-energy basis evidence for {rule_id}.")
+                        expected_factor *= basis["source_mj_per_cubic_meter"] / basis["target_mj_per_cubic_meter"]
+                    factor = rule.get("conversion_factor", 1.0)
+                    if factor * expected_factor <= 0 or (
+                        identity[3] == target_unit and not isclose(factor, expected_factor, rel_tol=1e-12)
                     ):
-                        raise ValueError(f"Invalid mass-basis evidence for {rule_id}.")
-                    expected_factor *= basis["source_mass_fraction"] / basis["target_mass_fraction"]
-                if "net_energy_basis" in decision:
-                    basis = decision["net_energy_basis"]
-                    if (
-                        "recipe_ref" in target
-                        or "mass_basis" in decision
-                        or identity[3] != "cubic meter"
-                        or target_unit != "cubic meter"
-                        or not _valid_net_energy_basis(basis)
-                    ):
-                        raise ValueError(f"Invalid net-energy basis evidence for {rule_id}.")
-                    expected_factor *= basis["source_mj_per_cubic_meter"] / basis["target_mj_per_cubic_meter"]
-                factor = rule.get("conversion_factor", 1.0)
-                if factor * expected_factor <= 0 or (
-                    identity[3] == target_unit and not isclose(factor, expected_factor, rel_tol=1e-12)
-                ):
-                    raise ValueError(f"The conversion factor for {rule_id} disagrees with its reference flows.")
+                        raise ValueError(f"The conversion factor for {rule_id} disagrees with its reference flows.")
                 for alternative in reviewed_native_alternatives(decision):
                     target_witness = alternative["target_witness"]
                     if (
@@ -205,7 +215,9 @@ def audit_quality(baseline_crosswalk=None):
                         raise ValueError(f"The native alternative for {rule_id} lacks matching reference evidence.")
                 for alternative in reviewed_recipe_alternatives(decision):
                     for owner in alternative["foregrounds"]:
-                        foreground = dict(zip(("name", "reference product", "location", "unit"), owner["identity"]))
+                        foreground = dict(
+                            zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True)
+                        )
                         foreground["code"] = owner["code"]
                         exchange = None
                         if match := alternative.get("exchange_match"):
@@ -222,8 +234,15 @@ def audit_quality(baseline_crosswalk=None):
                         )
                         if outcome != "keep":
                             raise ValueError(f"The recipe alternative for {rule_id} has stale approval evidence.")
-                    missing = recipe_suppliers(alternative["recipe_id"]) - witnessed
-                    if missing:
+                    recipe_id = alternative["recipe_id"]
+                    suppliers = recipe_suppliers(recipe_id)
+                    if unknown := suppliers - target_catalog:
+                        raise ValueError(
+                            f"Recipe alternative for {rule_id} uses unknown UVEK suppliers {sorted(unknown)}."
+                        )
+                    # Independently reviewed recipes can use exact catalog
+                    # links without a local inventory fingerprint for each input.
+                    if (missing := suppliers - witnessed) and recipe_id not in reviewed_recipes():
                         raise ValueError(f"Recipe alternative for {rule_id} lacks evidence for {sorted(missing)}.")
         after = "scoped" if scoped else candidate if disposition in ("keep", "omit") else disposition
         foregrounds = decisions[rule_id].get("foregrounds") if scoped else None

@@ -209,7 +209,12 @@ def test_every_unrestricted_reviewed_forward_rule_runs_from_the_hub_catalog():
         TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.12")
     )
     target = BackgroundContext(TechnosphereProfile("uvek", "2025", "cutoff"), BiosphereProfile("ecoinvent", "3.10"))
-    approved = {row["rule_id"] for row in audit_quality()["records"] if row["after"] in ("direct", "helper")}
+    by_rule = {row["rule_id"]: row for row in audit_quality()["records"]}
+    # A scoped native replacement and a publicly authored rail recipe must
+    # both stay outside the unrestricted cohort.
+    assert by_rule["bp-08363fa9c6584c38"]["after"] == "scoped"
+    assert by_rule["bp-8ec0a7a2e0cf3d86"]["after"] == "scoped"
+    approved = {rule_id for rule_id, row in by_rule.items() if row["after"] in ("direct", "helper")}
     selected = [
         rule
         for rule in select_profile_sign_rules(load_uvek_technosphere_resource(), source.technosphere)["replace"]

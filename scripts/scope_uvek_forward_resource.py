@@ -57,7 +57,10 @@ def _scope_once(resource, decisions, additional_recipes):
             if not base_is_recipe or (exact and exact["review"]["status"] == "verified"):
                 if exact:
                     review["profiles"] = [exact]
-                    if base_is_recipe and "target" in exact:
+                    # A foreground-only approval does not replace the stored
+                    # base recipe. The exact-profile override stays on its review entry.
+                    alternatives_only = decisions.get(rule["id"], {}).get("alternatives_only")
+                    if base_is_recipe and "target" in exact and not alternatives_only:
                         rule["target"] = exact["target"]
                 else:
                     rule["reference_flow_sign_review"] = selected_replacements[rule["id"]]["reference_flow_sign_review"]
