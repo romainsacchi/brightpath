@@ -42286,6 +42286,16 @@ and follows the water through collection, treatment or seepage.
 `South African environmental compliance report, Highveld inspection, printed p. 53 <https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65>`_,
 `US EPA, field observations at the Envirosafe landfill, printed p. 37945 <https://www.govinfo.gov/content/pkg/FR-2000-06-19/pdf/00-15392.pdf#page=14>`_.
 
+The same Highveld inspection names the material being reclaimed
+from the basic oxygen furnace disposal site as steel for reuse. It
+does not identify a recovery service for the dust or sludge. The
+later Nafasi plant at the industrial park uses residues from treating
+mine-impacted water to make fertiliser inputs. Sharing the Highveld
+site does not link that plant to the iron furnace or shaking ladle.
+Neither facility supplies a recovery route for the archived dust.
+`Highveld compliance inspection, basic oxygen furnace site, printed p. 53 <https://www.dffe.gov.za/sites/default/files/reports/research/rcsm/necer2015.16.pdf#page=65>`__,
+`Nafasi Water, feedstock for the 2026 eMalahleni plant <https://nafasiwater.com/latest-news/turning-sludge-into-value-celebrating-the-launch-of-nafasis-first-processing-plant>`__.
+
 An independent South African steelworks study of samples collected in
 2012 reports different leaching classifications for ironmaking and
 steelmaking slimes. It does not identify a sample corresponding to
