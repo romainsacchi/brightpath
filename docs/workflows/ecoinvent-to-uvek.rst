@@ -28847,6 +28847,18 @@ historical salt identity are supported.
 `Nedmag, 32% liquid and 47% flake grades <https://www.nedmag.com/products/magnesium-chloride>`_,
 `Nedmag extraction plan, sections 3.6–3.7 and Appendix 3 <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=27>`_.
 
+The Swedish trial found no clear difference in dust control between
+the tested calcium and magnesium chloride solutions. Its comparison
+of dry flakes gave a different result and cannot supply a dose factor
+for liquid brine. The report calls its recommended mixes 32% chloride.
+Using the reported flake grades and water additions gives about
+32% calcium chloride or 31% magnesium chloride by wet mass, equivalent
+to about 20% or 23% chloride ion, respectively. The distinction matters
+for any UVEK supplier measured in kilograms of active salt. The trial
+supports either liquid as a dust-control option under its test
+conditions and leaves the historical Aitik formulation unresolved.
+`Swedish gravel-road field trial, sections 8–9, mixing and performance <https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_000801_000900/Publikation_000823/Slutrapport%20Dammbindningsprov090320.pdf#page=36>`_.
+
 The same extraction plan distinguishes two kinds of brine at the well
 after dilution. Bischofite brine contains 30–32% magnesium chloride and
 less than 0.7% sodium chloride. Carnallite brine contains 22–26%
