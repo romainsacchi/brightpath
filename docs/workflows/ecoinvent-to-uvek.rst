@@ -18303,6 +18303,18 @@ benchmark, not a packaged UVEK supplier.
 `Gao et al., South China lead smelter <https://doi.org/10.1016/j.jclepro.2023.137796>`_,
 `ERASM sodium cumenesulfonate inventory package <https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/>`_.
 
+A Chinese lead electrorefining disclosure specifies two
+separate additions per tonne of lead deposited. It uses
+0.3–0.6 kg of a bone-glue and gelatin blend and 0.1–0.2 kg of
+sodium lignosulfonate. Those ranges include the 0.4 and 0.2 kg
+per tonne in the two adjacent RAWCLIC rows. This joint agreement
+makes a glue and lignosulfonate pair a concrete interpretation
+to check for the exact lead-refining recipe. The disclosure
+describes another installation and does not identify the
+historical smelter's products or their concentration. The
+dose match alone cannot justify relinking either archived row.
+`Chinese lead electrorefining additive disclosure, CN116623232A, steps S101–S102 <https://patents.google.com/patent/CN116623232A/en>`__.
+
 The Navdeep plant assessment provides a separate, product-specific batch
 balance for sodium cumenesulfonate. Its 40% liquid branch closes the reported
 mass balance after subtracting internally recovered cumene from the gross
