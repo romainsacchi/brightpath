@@ -32573,6 +32573,21 @@ is a possible scope for the beneficiation link (3882). It does
 not identify the separate waste represented by the two matte rows.
 `Falconbridge closure investigation, East Mine and Strathcona, Figures 4 and 8 <https://pdf.library.laurentian.ca/medb/conf/Sudbury99/GrdSurfWaterRemed/GASWR6.PDF>`__.
 
+The federal mineral-waste survey lists Strathcona's historical mill
+tailings as about 40% pyrrhotite and splits their destination equally
+between mine backfill and pond disposal. This describes the 1975
+operation, before the milling and disposal changes described above.
+If that split applied to the workbook's 22 kg beneficiation demand,
+11 kg would reach each route on the same mass basis. Applying a
+pond-only factor to the full amount would double the pond load in
+that scenario. Canada's pollutant inventory guidance also excludes
+tailings used as structural fill from reported disposals. Those
+disposal records cannot by themselves reconstruct the split. The
+historical scenario does not validate the workbook mass or give a
+release factor for either route.
+`Natural Resources Canada, Ontario mining wastes, Table 3, Strathcona entry <https://publications.gc.ca/collections/collection_2018/rncan-nrcan/m38-13/M38-13-76-2-eng.pdf#page=21>`__,
+`Environment and Climate Change Canada, tailings reporting exclusions <https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/publications/guidance-reporting-tailings-waste-rock.html>`__.
+
 Raglan provides independent measurements for nickel sulfide tailings.
 In column tests using samples from the Québec mine, untreated tailings
 averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
