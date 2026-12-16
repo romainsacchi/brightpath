@@ -15182,6 +15182,20 @@ independent model for that feed or a separately balanced
 hydroxide-only route.
 `CNGR phase-five retrofit assessment, Tables 5.2-1 and 5.2-5 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=139>`_.
 
+The earlier CNGR chloride-line design also uses carbonate as a feed.
+Applying the assessment's feed grades to its 15,200 tonnes of crude
+hydroxide and 1,968 tonnes of carbonate gives about 15% of the
+incoming cobalt from carbonate. That is the same share as in the
+retrofit chloride-line balance. The earlier line reports 27,000 tonnes
+of steam and 42,100 tonnes of treated water discharged per year.
+At 6,000 tonnes of cobalt in chloride output, these correspond to
+2.23 kg of steam and 3.48 kg of treated discharge per kilogram of
+eventual dry carbonate at complete downstream recovery. They cover
+upstream chloride refining only. The earlier design therefore gives
+a utility comparison, while the same circular feed dependency rules
+it out as an independent hydroxide-only supply model.
+`CNGR assessment, earlier design Table 3.6-4 and retrofit Tables 5.2-1 and 5.2-5 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=61>`_.
+
 The Lishui Ruiyun battery-recycling assessment provides an industrial
 design check on the reaction from cobalt sulfate liquor and soda ash.
 It lists 200 tonnes per year of packaged carbonate and assigns it
