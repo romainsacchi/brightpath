@@ -38518,6 +38518,21 @@ serves the same buyers. Keep the credit in record 4951 open.
 `Guizhou Redstar project notice, existing production lines <https://www.hxfz.com.cn/news_1/12.html>`__ and
 `Guizhou Redstar 2024 annual report, barium sulfate process diagram <https://static.cninfo.com.cn/finalpage/2025-04-26/1223321234.PDF#page=34>`__.
 
+Solvay's product specification documents an actual sale route for the
+carbonate coproduct. The company imported Mexican hydrated flakes
+containing 60–62% sodium sulfide for U.S. customers. On that
+specification, a 0.50 kg active credit corresponds to 0.81–0.83 kg
+of flakes. U.S. customs data for 2022 report 8.11 million kg from
+Mexico and 1.30 million kg from China under the same sodium-sulfides
+heading. The data count shipment mass and do not identify grades,
+producers, domestic supply or the destination of the CLIC coproduct.
+They show that multiple origins serve a common importing market.
+A helper still needs production and finishing data for the carbonate
+coproduct and a justified displaced supply on an active-mass basis.
+The existing dedicated-production helper remains scoped to purchases.
+`Solvay commercial sodium sulfide specification, pp. 1–2 <https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Sulfide.pdf>`_,
+`World Bank WITS / UN Comtrade, U.S. imports of sodium sulfides, HS 283010 <https://wits.worldbank.org/trade/comtrade/en/country/USA/year/2022/tradeflow/Imports/partner/ALL/product/283010>`_.
+
 The Bad Hönningen residue treatment application identifies a
 separate storage step before stabilization. It describes three
 to six months of consolidation of the carbonate-production
