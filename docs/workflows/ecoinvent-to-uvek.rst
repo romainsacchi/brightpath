@@ -35028,6 +35028,18 @@ unchanged.
 `Commercial rare-earth extractants, Table 1 <https://pubs.acs.org/doi/full/10.1021/acsomega.4c06990>`_,
 `Luoyang environmental assessment, material balance <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=113>`_.
 
+The archive lists 2 g of P507 and 10 g of kerosene separately per
+kilogram of oxide mix. The ratio describes the recorded purchases.
+The Huaihua design gives an example of a different quantity: it
+circulates a 25% P507 organic phase and treats the saline
+regeneration effluent separately. Its circulating composition
+does not justify applying a dilution factor to the 2 g of P507
+or counting the 10 g of kerosene again in a supplier model.
+The archived note still gives no active-content assay for the
+P507 as bought.
+`Published CLIC record 4781, purchase rows <https://clic.psi.ch/datasets/separated-rare-earth-oxide-mix-100-production/versions/1.0.0/>`__,
+`Huaihua recycling design, recirculating P507 organic phase <https://www.huaihua.gov.cn/sthjj/c115426/202209/a1456bf025984f5ba0baa723915cb942/files/1151bf4c3ec0413d91bf9978203c9e56.pdf#page=81>`__.
+
 Lee and Wen's Sichuan inventory lists calcium fluoride as a coproduct at
 the recorded mass and gives no assay or end use. UVEK's fluorspar product
 specifies 97% calcium fluoride, at the usual threshold for acid grade.
