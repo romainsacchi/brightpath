@@ -201,6 +201,20 @@ the cobalt carbonate supply and the foreground decisions for
 foregrounds. A group counts as converted only after all its
 blocking exchanges pass a new replay.
 
+The same dependency check distinguishes repeated exchanges from
+inventories that a single decision could complete. The aluminium
+survey's landfilled carbon-or-mix flow is open in 14 inventories
+and is reached by 22 in total. Only the Oceania and Gulf anode-paste
+inventories (4336 and 4355) have it as their sole observed blocker.
+They are the direct checks for a proposed treatment. The other
+inventories still need separate approvals even if their carbon waste
+can use that treatment. The six Rönnskär inventories share five
+open exchange questions, covering copper powder, bone glue,
+lime sludge, green liquor and discarded batteries. The exact
+same 22 inventories reach each question. Solving just one of the
+five would reduce the open exchange count without completing any
+of those dependency chains.
+
 Accepting heuristic mappings
 ----------------------------
 
