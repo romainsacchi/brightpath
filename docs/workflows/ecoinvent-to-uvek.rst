@@ -7077,6 +7077,21 @@ factor aggregates general industrial residues. It cannot provide a
 dry solids factor or destination for the separate sludge stream.
 `China Ministry of Ecology and Environment, rare-earth emissions handbook, sector 3232, printed p. 12 <https://www.mee.gov.cn/uplodfile/3232%E7%A8%80%E5%9C%9F%E9%87%91%E5%B1%9E%E5%86%B6%E7%82%BC%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=13>`__.
 
+The 2024 monitoring report for Guangxi Jinyuan, an operating
+southern ion-adsorption rare-earth separator, identifies two
+different wastewater solids. It reports 4.8 tonnes per year of
+hazardous residue from metal removal in extraction wastewater,
+sent for licensed treatment, and about 400 tonnes per year of
+mainly lime paste from neutralization, stored and sold as general
+industrial solid waste. The report describes both as below the
+applicable uranium and thorium activity threshold for radiological
+regulation. That threshold alone therefore cannot select the
+waste classification or receiver. The lime paste is the closer
+comparison if Sanming's sludge came from neutralization. The report
+does not establish Sanming's source step, solids content or buyer,
+so neither Guangxi route is sufficient to approve its treatment.
+`Guangxi Jinyuan 2024 radiation monitoring report, section 2.2 and Figure 2-2 <https://www.regcc.cn/zgxtjt/gsgg/202501/fee135bd40804e02b136cb34906de236/files/2.%E4%B8%AD%E7%A8%80%EF%BC%88%E5%B9%BF%E8%A5%BF%EF%BC%89%E9%87%91%E6%BA%90%E7%A8%80%E5%9C%9F%E6%96%B0%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%8E%AF%E5%A2%83%E8%BE%90%E5%B0%84%E7%9B%91%E6%B5%8B%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A%EF%BC%882024%E5%B9%B4%EF%BC%89.pdf.pdf>`__.
+
 The operating Changting plant reported 644.52 tonnes of neutralization
 residue and 140,513 m³ of wastewater in 2017. The plant-wide ratio of
 4.59 kg per cubic metre is about 116 times the Sanming design's reported
