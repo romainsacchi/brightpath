@@ -6983,6 +6983,19 @@ The Sanming sludge still needs its own mass basis and disposal
 route before the native landfill or another service can be used.
 `Yangtang wastewater treatment expansion assessment, section 4.6.5 <https://gzgxq.ganzhou.gov.cn/gzgxq/tzgg/202409/55682ac3036e465e931c1d020456d291/files/a81b4616b2e04fa8af075d9bae5d2418.pdf#page=172>`__.
 
+China's rare-earth emissions handbook gives a wastewater generation
+factor of 36.8 tonnes per tonne of product for non-ammonia-soap
+separation of southern ion-adsorption concentrate. Its product-count
+adjustments give 55.2 tonnes for five to nine high-purity products
+and 73.6 tonnes for ten or more. The Sanming design's 29.47 m³ per
+547 kg of oxides corresponds to about 53.9 tonnes of reported
+wastewater per tonne at an assumed water-like density. The values
+are comparable in scale, but the handbook factors describe generation
+and the Sanming table records a release. The handbook's solid-waste
+factor aggregates general industrial residues. It cannot provide a
+dry solids factor or destination for the separate sludge stream.
+`China Ministry of Ecology and Environment, rare-earth emissions handbook, sector 3232, printed p. 12 <https://www.mee.gov.cn/uplodfile/3232%E7%A8%80%E5%9C%9F%E9%87%91%E5%B1%9E%E5%86%B6%E7%82%BC%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=13>`__.
+
 The operating Changting plant reported 644.52 tonnes of neutralization
 residue and 140,513 m³ of wastewater in 2017. The plant-wide ratio of
 4.59 kg per cubic metre is about 116 times the Sanming design's reported
