@@ -15470,6 +15470,28 @@ sewer discharge would miss the recycle and the wash water. The
 examples establish no net recovery rate or separate dryer energy.
 `Cobalt carbonate precipitation patent CA2188815C, Examples 1 and 2 <https://patentimages.storage.googleapis.com/20/2f/33/194623d9e0597f/CA2188815C.pdf#page=10>`__.
 
+The Huaihua recycling design gives a separate commercial finishing
+example. It specifies 330 tonnes per year of bagged basic cobalt
+carbonate at 45% cobalt. Its process flash-dries the washed cake
+with steam-heated air and captures dust from drying and crushing.
+It sends the sulfate-rich mother liquor to ion exchange and
+multi-effect evaporation for reuse. The wash water takes a separate
+route through chemical precipitation, ion exchange and the park
+wastewater plant. The design shares these systems with other lines
+and gives no carbonate-specific utility or effluent total.
+
+Matching the 49.55% cobalt basis of the archived reagent would
+require 1.10 kg of the Huaihua product per kilogram of recorded
+carbonate. Ideal acid dissolution of the basic carbonate formula
+shown in the design would release only 0.148 kg of CO₂ on that
+cobalt-equivalent basis, compared with 0.370 kg for pure CoCO₃.
+The design gives no phase assay to establish the actual release
+from the finished powder. The product therefore supplies a useful
+finishing and treatment comparison, while the archive's reagent
+and its associated reaction still require an anhydrous carbonate
+supplier model.
+`Huaihua recycling assessment, Tables 4.2-1 and 4.6-2 and section 5.1 <https://www.huaihua.gov.cn/sthjj/c115426/202209/a1456bf025984f5ba0baa723915cb942/files/1151bf4c3ec0413d91bf9978203c9e56.pdf#page=74>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
