@@ -46495,6 +46495,28 @@ own mass balance.
 `European waste-treatment reference, Figure 5.20 and Tables 5.53–5.54 <https://emis.vito.be/sites/emis/files/pages/1125/2018/BREF_waste_treatment_versie_10-2018.pdf#page=602>`_,
 `Jacobi 2023 sustainability report, reactivation service results <https://www.jacobi.net/wp-content/uploads/2024/01/Jacobi-Sustainability-Report-2-2023.pdf#page=13>`_.
 
+Two operating plants narrow the reactivation inventory. The Shaoguan
+study reports 0.75 kg of regenerated product, 0.327 kWh of purchased
+electricity and 3.38 MJ of purchased gas per kilogram of reported spent
+feed, using 36 MJ per cubic metre for gas. The reported steam comes
+from the site's waste-heat boiler. The product includes both granular
+and powdered carbon, and the study gives no feed moisture measurement.
+The recovered mass cannot be used as a measure of carbon oxidized.
+
+The Jiangsu Shuangyou plant reactivates granular carbon only. Its
+January 2024 commissioning measurements pair daily feed on 19 and 20
+January with main-stack nitrogen oxide rates. Assuming steady feed
+over 24 hours, those samples give 0.41–0.52 g of nitrogen oxides per
+kilogram of incoming media. The stack also handles feed preparation
+and packaging exhaust. The plant sends fly ash and evaporator residue
+to licensed waste treatment and recirculates the recovered water. This
+gives a granular-carbon benchmark for the off-gas and residue boundary.
+The measurements do not isolate emissions from the CLIC filter's
+retained ammonia or its fossil carbon. The two CLIC exchanges remain
+open pending a compatible dry-feed and contaminant balance.
+`Xiang et al., Shaoguan operating quantities, Figure 2 and Table 4 <https://www.hjkxyj.org.cn/cn/article/pdf/preview/10.13198/j.issn.1001-6929.2026.01.07.pdf#page=4>`_,
+`Jiangsu Shuangyou commissioning report, sections 3.5–3.6 and Tables 9-1 and 9-7 <https://www.ehscare.com/uploads/file/20240204/2c8aa536db3bf3d0dd1705251ab247c1.pdf>`_.
+
 The wood-fired capture inventory also reuses the Volkart group's
 native European monoethanolamine and caustic soda supplies. The MEA
 purchase measures active solvent. The recorded caustic dose measures
