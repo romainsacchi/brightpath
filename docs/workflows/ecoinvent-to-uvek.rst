@@ -26571,6 +26571,24 @@ treated waste.
 `Ningxia Huayu, production capacity and stack monitoring, pages 93, 95, 102, 126 and 175 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=93>`_.
 `Pingdingshan environmental enforcement notice <https://sthjj.pds.gov.cn/contents/22459/578835.html>`_.
 
+The Ningxia Huayu waste register distinguishes the two production
+lines. It records 236.53 tonnes per year of hazardous distillation
+residue and 55.44 tonnes per year of spent nickel catalyst. The
+distillation residue goes to a receiver licensed for cement-kiln
+co-processing of distillation waste. The spent catalyst goes to
+a separate receiver. The two masses correspond to about 25.5 g per
+kilogram of nitrophenol and 9.24 g per kilogram of aminophenol if
+the lines run at their reported design capacities. These ratios
+provide scale checks because the report does not match the waste
+figures to actual production tonnage. Keep the two waste streams
+separate in any helper and verify treatment and actual throughput
+before assigning per-kilogram burdens. The register also sends
+saline nitrophenol wastewater through site treatment and then
+municipal treatment, with ethanol recovery upstream of site
+treatment for the separate aminophenol effluent.
+`Ningxia Huayu assessment, Tables 2.2-1, 2.3-2 and 2.3-3 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=118>`_,
+`Ningxia environmental authority, hazardous waste permits 50–52 <https://sthjt.nx.gov.cn/zwgk/gfgl_63361/wxfwjyxkzbfqk/202111/P020220929642726569220.pdf#page=15>`_.
+
 Direct phenol nitration avoids the missing chlorinated precursor.
 UVEK has phenol and 50% aqueous nitric acid at the plant gate. In
 Example 1 of the Rhône-Poulenc patent, the continuous feed works
