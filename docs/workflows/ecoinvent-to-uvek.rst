@@ -32841,6 +32841,14 @@ after settling. The plant reuses that water and treats domestic sewage
 separately. The comparison shows why the outlet description alone
 cannot establish a final discharge or a further treatment demand.
 Both archived volumes and the direct water releases are preserved.
+In the NRC reproduction of Table 32, the waste-to-treatment heading
+spans both outlet rows. The preceding water-emissions section ends
+with dissolved manganese. This rules out treating the two bulk outlets
+as direct water emissions based on the outlet labels. Abdelbaky's
+Table C.1 lists generic wastewater and sewage sludge, with no separate
+secondary-settling volume. Use the original plant inventory or its
+treatment flow diagram to establish the receiving service for that
+stream and determine whether the generic treatment load includes it.
 `Zhang et al., manganese inventory reproduced in NRC Canada Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
 `Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_,
 `Huaihua manganese project assessment, section 4.9.2.1 and Table 4.9-5 <https://www.huaihua.gov.cn/sthjj/c115426/202405/361ef74b0d0d403d8eaa681edab1643e/files/15a1c594fead40b48ba8808be33d46ec.pdf>`_.
