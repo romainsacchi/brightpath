@@ -5553,6 +5553,21 @@ Głogów II charge.
 `KGHM 2013 management report, anode grade and production route <https://kghm.com/sites/default/files/document-attachments/report_s_2013.pdf#page=131>`_,
 `International Copper Association via Chalmers, European anode inventory <https://cpmdatabase.cpm.chalmers.se/Scripts/sheet.asp?ActId=SM-1999-11-22-840>`_.
 
+The same-year operator accounts explicitly distinguish production
+from stock from production using purchased copper-bearing material.
+They report 146.7 kt of electrolytic copper from purchased feed across
+the company. They also attribute the increase in year-end stock volume
+mainly to preparations for the 2013 flash-furnace outage. The
+financial notes group semi-finished products and work in progress and
+give only their carrying value. None of these figures reconciles the
+two plant-level input masses to purchases or to stock withdrawals.
+For a supplier decision the relevant record is the material issued
+to each furnace route in 2012, with its grade and source. A year-end
+stock balance covers a different quantity.
+`KGHM 2012 report, inventory note <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=84>`_,
+`KGHM 2012 report, smelter production Table 6 <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139>`_,
+`KGHM 2012 report, stock build for the planned 2013 outage <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=160>`_.
+
 The operator's 2012 mining-assets report breaks out the purchased
 feed categories at each smelter. Legnica and Głogów II list
 concentrate, scrap and blister. Głogów I lists concentrate and
