@@ -31324,6 +31324,20 @@ leave all three nickel-specific links open.
 `Johnson et al., Nickel Rim tailings pore-water study <https://doi.org/10.1016/S0169-7722(99)00068-6>`_,
 `US EPA, Nickel Rim reactive barrier, section 8.3.1 <https://nepis.epa.gov/Exe/ZyPDF.cgi/30003OIO.PDF?Dockey=30003OIO.PDF#page=55>`_.
 
+The Nickel Rim field study estimates 288 m³ per year through the
+reactive barrier from the aquifer velocity, porosity and intercepted
+cross-section. It estimates about 60 to 165 days of residence on
+different paths through the barrier. The corresponding design
+calculation gives a service life of about 15 years under its carbon
+availability and iron load assumptions. This is a basis for testing
+how much treatment material a local remediation model would need.
+It gives neither the volume bypassing the barrier nor its observed
+service life. The authors' estimated flow applies to the intercepted
+plume. A finite treatment scenario based on this field case cannot
+replace the UVEK disposal model's long-term releases across the
+whole impoundment.
+`University of Waterloo, Nickel Rim field study, sections 2.4.4 and 4.3 <https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/c4453a8f-7f65-41c5-9122-99434c9e5adb/content#page=38>`_.
+
 Raglan also operates a separate nickel-recovery plant for mine
 drainage. During its 2005 campaign it treated 140–180 m³/h, with
 10–40 mg/L of nickel in the feed and about 0.15 mg/L in treated
