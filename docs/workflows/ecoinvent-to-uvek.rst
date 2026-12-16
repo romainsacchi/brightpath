@@ -30467,6 +30467,21 @@ verified feed and production route.
 `Handbook of Non-Ferrous Metal Powders, chapter 16, water atomization <https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/TEKNOLOGI%20REKAYASA%20MATERIAL%20PERTAHANAN/Handbook_of_non-ferrous_metal_powders.pdf#page=334>`_,
 `Pometon technical report, sections 2.5.2–2.5.4 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=28>`_.
 
+A 1949 Swedish technical article lists Boliden as an electrolytic
+copper powder producer. Its process review says refined copper
+anodes were common, while other configurations could use crude
+copper, scrap or granules. The paper reports 80–90% current
+efficiency and gives 0.8 V for a specific low-voltage cell design.
+Combining those figures gives a direct-current requirement of
+about 0.75–0.84 kWh per kilogram of deposited copper by Faraday's
+law. This excludes power conversion losses, pumping, washing,
+drying and other finishing. The figures are a cell-stage comparison
+for screening the electrolytic route. The article provides no
+plant-specific inventory for Boliden and does not connect that
+historical production to the powder used at Rönnskär in 2015.
+`Wranglén, Elektrolytisk utfällning av metallpulver, pp. 597–598 <https://runeberg.org/tektid/1949/0609.html>`__,
+`Electrolytic copper powder process review, p. 598 <https://runeberg.org/tektid/1949/0610.html>`__.
+
 The original Rönnskär workbook lists 0.2648 kg of copper powder per
 tonne of Aitik cathode. It records a generic inorganic chemical proxy
 in one model and no supplier in the other. The Beidouxing draft provides
