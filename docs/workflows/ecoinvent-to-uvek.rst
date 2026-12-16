@@ -52696,6 +52696,24 @@ documented distinction between organic bromopropane and aqueous
 bromide.
 `US EPA, 1-bromopropane manufacture and import boundaries, sections 2.3.1.5–2.3.1.6 <https://www.epa.gov/sites/default/files/2020-08/documents/risk_evaluation_for_1-bromopropane_n-propyl_bromide.pdf#page=85>`__.
 
+The Akshat Chem expansion proposal gives a separate treatment
+boundary for the same isomer (CAS 106-94-5). Its worst-case
+scenario lists 1.75 m³/day of process water and 2.25 m³/day of
+process effluent for n-propyl bromide. These are design flows.
+The output exceeds the added water, so the two numbers alone
+cannot give consumption or evaporation. The proposal sends
+process liquor to neutralisation and then to an external spray
+dryer, with separated sludge sent to a waste facility. It handles
+domestic and ancillary wastewater in a separate treatment line
+and lists bromide solutions for onsite recovery across several
+products. The 100 tonne monthly capacity is shared by three
+products. The report supplies neither the actual n-propyl bromide
+output on the flow basis nor its share of recovered bromide.
+This gives another plausible industrial treatment boundary for
+comparison with the Solaris reuse route. It does not support a
+generic sewer exchange or a fixed effluent quantity for the helper.
+`Gujarat SEAC minutes, Akshat Chem proposal, product schedule and sections D and G <https://environmentclearance.nic.in/writereaddata/FormB/agenda/160420228843220515-02-2022mom_compressed.pdf#page=184>`_.
+
 The Swiss and rest-of-world plant-inlet services for unpolluted
 wastewater use the native Swiss class 3 treatment with its sewer-grid
 exchange removed. The helper retains pumping, grit treatment
