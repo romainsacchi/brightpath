@@ -37148,6 +37148,20 @@ catalog has no matching sodium sulfide production entry.
 `Kandelium, site products <https://www.kandelium.com/our-company/locations>`__ and
 `Kandelium, sodium sulfide applications <https://www.kandelium.com/barium-strontium/sulfur-and-sulfide-solutions>`__.
 
+The Bad Hönningen residue treatment application identifies a
+separate storage step before stabilization. It describes three
+to six months of consolidation of the carbonate-production
+sludge on the site landfill. The combined barium and strontium
+residue entering the stabilization unit contains about 25–35%
+water. Thus one tonne of this incoming wet mixture contains
+about 0.65–0.75 tonnes of dry residue before gypsum and aggregate
+are added. The application also allows old deposits to be
+excavated and treated. These figures can check the wet basis
+of a waste service. They cannot provide fresh waste per kilogram
+of strontium carbonate, or assign the landfill occupation and
+leachate during consolidation to one carbonate product.
+`Kandelium Bad Hönningen residue treatment application, environmental assessment sections 1.4.7–1.4.8 <https://www.uvp-verbund.de/documents-ige-ng/igc_rp/beadc543-ab31-4c82-969d-10be7e7772ff/2025.03.28%20%C3%BCberarbeitete%20Antragsunterlagen%20komplett_digital_geschw%C3%A4rzt_norm.pdf>`__.
+
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
 the same dark red chromium trioxide represented by the native European
