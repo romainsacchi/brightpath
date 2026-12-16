@@ -25730,6 +25730,22 @@ to all three outgoing links.
 `Australian National Pollutant Inventory, separation circuits, Figure 3 <https://www.dcceew.gov.au/sites/default/files/documents/mineralsand.pdf#page=21>`_ and
 `RAWCLIC titanium workbook, PR4 rows 39–45 and 67–73 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
+The Namakwa operating flowsheet gives a product-specific check.
+Hot acid leaching produces effluent on the nonmagnetic zircon and
+rutile line. Ilmenite follows a separate magnetic and electrostatic
+separation line without that leach step. The equal 3.51 L/kg
+wastewater quantities in CLIC records 4976 and 4977 therefore cannot
+establish equal reagent requirements for treating those waters.
+The survey could have allocated a shared water balance across both
+products. A separate South African water report records 0.58–0.71
+million cubic metres per year of industrial return flows for Tronox
+in the Richards Bay region during 2013–2015. The figures describe
+screened and treated effluent routed to a marine outfall, without
+isolating mineral separation or the treatment before the outfall.
+They cannot provide a treatment factor per kilogram of concentrate.
+`Ledgerwood and Van der Westhuyzen, Namakwa operating flowsheet, Figure 1 <https://www.saimm.co.za/Conferences/BM2011/169-Ledgerwood.pdf#page=2>`__,
+`South African Department of Water and Sanitation, Richards Bay report, sections 2.3.3 and 4.3 <https://www.dws.gov.za/iwrp/RichardsBay/Documents/Deliverables/RB%20Recon%20requirements%20final.pdf#page=49>`__.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
