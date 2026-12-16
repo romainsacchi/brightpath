@@ -51447,6 +51447,21 @@ route to narrow the helper's treatment boundary. It leaves the
 bromine balance, treatment inputs and product-specific releases open.
 `Solaris Chemtech regulatory compliance report, July–December 2024, stack monitoring, production, Water Act item 3.4 and waste minimisation measures <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_27_May_2025_1453260201ADSReply--Solaris_c.pdf#page=24>`_.
 
+The same Solaris filing identifies drum filling for the finished
+1-bromopropane and local borehole water delivered by road tanker.
+The industrial water limit covers the site. The separately metered
+effluent transferred to Unit 1 comes from the bromine and
+hydrobromic-acid plants. It cannot be used for the 1-bromopropane
+line, whose process effluent is treated and reused on site. For a
+scale check only, applying the 14.68 m³/day permit figure to all
+184 calendar days of the reporting period and dividing by the
+819 tonnes produced gives 3.30 litres per kilogram. This assumes
+flow even in November when production was zero. It establishes
+neither the treatment volume nor the freshwater purchase. A
+delivered-product helper still needs measured flows and the drum
+mass and delivery basis.
+`Solaris regulatory filing, Water Act items 3.1–3.7 and waste minimisation measures <https://environmentclearance.nic.in/writereaddata/Online/EDS/0_0_27_May_2025_1453260201ADSReply--Solaris_c.pdf#page=30>`__.
+
 The former Xiangzhong line in Hunan reports 0.864 kg of boiler
 coal and 2.205 kg of process wastewater per kilogram of packaged
 product. That product contains about 90% bromopropane in its
