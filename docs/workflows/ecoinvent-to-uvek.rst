@@ -59,6 +59,12 @@ individually. The comparison found no lost passes. The counts of
 chains solely blocked by the Sanming, Sichuan and zirconium cases
 reported below are unchanged in this replay.
 
+The later full rerun at ``034ccd25`` confirms the same 4,532
+individual passes and 3,918 passes with foreground dependencies.
+Comparing each published record found zero gains and zero losses.
+The Siasteragi correction clears one exchange, while the record's
+other open exchanges still prevent it from passing.
+
 An earlier same-day rerun verifies the sodium hydrosulfide links for Canadian
 nickel (3884) and US tungsten (4987). Both replacements use the existing
 helper. The nickel record still needs a platinum-group concentrate
