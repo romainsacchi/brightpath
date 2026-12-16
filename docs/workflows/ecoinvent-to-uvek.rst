@@ -41684,6 +41684,23 @@ concentrate label makes their purchased kilograms equivalent.
 `Vale Base Metals asset handbook, integrated operations diagram <https://valebasemetals.com/wp-content/uploads/2026/03/2025_VBM_AssetHandbook_Final_V4_03.30.26_Digital.pdf#page=5>`__,
 `Vale annual report, section 2.3, sales of Port Colborne intermediates <https://www.sec.gov/Archives/edgar/data/917851/000129281425001137/valeform20f_2024.htm>`__.
 
+Vale's Port Colborne operating plan names the off-site product
+as platinum-group metal cake from its precious-metals refinery.
+It separates that cake from gold sand and silver sand. The Northam
+purchase agreement for a South African mine concentrate specifies
+weighing each shipment at the metallurgical complex and measuring
+moisture to calculate dry tonnes. It separately assays contained
+metals and chromium oxide and bases payment on the assayed metals.
+The published terms redact the shipment specifications. They
+support a dry product basis for that transaction and a wet mass
+basis for transport. They do not establish the basis of either
+Canadian credit. With the Waterberg design's 12% moisture as a
+sensitivity, 32 g of dry concentrate would require shipping
+36.4 g of wet concentrate. Keep the original amounts until the
+credited product and its reported mass basis can be confirmed.
+`Vale Port Colborne environmental emergency plan, process overview <https://vale.com/documents/d/guest/environmental-emergency-plan-port-colborne#page=5>`__,
+`Northam concentrate purchase agreement, sections 6–9 <https://www.sec.gov/Archives/edgar/data/1883037/000110465922100069/tm2127701d34_ex10-1.htm>`__.
+
 Both BAT4EVER formulas link to the same Canadian nickel intermediate
 at row 203. The sulfate recipe uses 3.2 kg of the intermediate and
 the class 1 recipe uses 1.8 kg. On that common input basis the
