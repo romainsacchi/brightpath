@@ -26919,7 +26919,7 @@ copper-refinery coproduct would credit primary slime for the full
 quantity and omit the storage. Confirm what the contact process sends
 out and how the author meant to account for it before using either
 candidate.
-`Roffeis et al., section 2.2.1 and Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8>`_,
+`Roffeis et al., section 2.2.1 and Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=8>`__,
 `Heraeus, production pastes accepted for precious metal refining <https://www.heraeus-precious-metals.com/dam/jcr%3Ad9513cff-e777-40fd-aedb-807aea5122af/HPM_Recycling_Brochure_230320_web.pdf#page=7>`_.
 
 Module assembly records 5.17 g of a positive copper intermediate and
