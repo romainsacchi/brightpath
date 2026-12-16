@@ -6827,6 +6827,19 @@ check for that handling.
 `XTC New Energy Materials prospectus, former company names <https://static.sse.com.cn/stock/disclosure/announcement/c/202106/000686_20210629_8YGM.pdf#page=16>`_,
 `Sanming municipal government, 2018 industrial plan, annex 2 <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm>`_.
 
+The design institute's project register identifies the full assessment
+by company, feed and capacity. It covers the Jinming line for
+10,000 tonnes of ion-adsorption rare-earth feed per year, expressed as
+rare-earth oxides. Fujian's 2015 review of the Jikou park plan covers
+the same proposed capacity. It calls for proper handling of industrial
+waste and singles out low-radioactivity residues, leaving the
+individual projects to assess their pollution controls. The public
+park review gives no disposal destination or moisture basis for the
+1.17 kg sludge row. The missing evidence is the waste table and outlet
+description in the project assessment listed by the institute.
+`BGRIMM project register, Jinming separation assessment <https://hjgc.bgrimm.com/kyly/5034.htm>`_,
+`Fujian environmental authority, 2015 Jikou plan review, annex 9 <https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202310/P020231031561552323307.pdf#page=85>`_.
+
 The Sanming cathode operator's prospectus lists a 25-tonne-per-hour
 precipitation and filter-press system. It assigns that equipment to
 its operating battery-material business. A 2026 notice for a separate
