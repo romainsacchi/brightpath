@@ -23463,6 +23463,20 @@ pending a consistent recovery, refining and treatment inventory.
 `Shandong Dongjia assessment, section 2.5.1 and Figure 2.5-1 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=a1e72b258fde44b78e12ade3995fe1b0.pdf#page=102>`__ and
 `Wei et al., crude scandium oxide purification, 2012 <https://mete.cbpt.cnki.net/portal/journal/portal/client/paper/a604b1419e63c0c8fadcd44593a328e8>`__.
 
+A separate Pangang bench study combines spent acid from titanium
+dioxide production with scandium-bearing slag. In its leach trial,
+the scandium concentration rises from 15.1 to 38.1 mg/L. At complete
+recovery, one kilogram of oxide contains about 652 g of scandium and
+would require about 17 m³ of the enriched liquor, compared with about
+43 m³ at the incoming acid concentration. These are idealized liquid
+throughput checks on different feeds, with the enriched route also
+using slag. The process diagram ends with loaded solvent and separates
+iron as ferrous sulfate crystals. A finished-oxide helper needs the
+stripping, precipitation and calcination yields, net solvent makeup
+and the fate of the separated iron and remaining liquor. Neither
+liquid throughput is an estimate of fresh water consumption.
+`Pangang spent-acid and slag study, sections 2.1–2.4 and Figure 14 <https://doi.org/10.3390/molecules29194766>`__.
+
 The Nyngan feasibility study supplies an independent benchmark for
 primary scandium production from laterite. Its design processes
 75,000 tonnes of ore per year to make 38.7 tonnes of oxide at more
