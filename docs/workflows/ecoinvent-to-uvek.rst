@@ -28286,6 +28286,21 @@ and treatment of the acrolein-bearing purge.
 `Puyang Huaxing production line acceptance tests, CN110357189A, paragraph 0060 <https://patentimages.storage.googleapis.com/70/ed/da/6c163563c11ec2/CN110357189A.pdf#page=8>`__,
 `US EPA, isolated acrolein estimate, Tables 2-5 and 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`__.
 
+The Atlas cooling-tower model closes a separate part of the physical
+balance. At the acrolein process's 3.058 kWh of rejected heat per
+kilogram, its design implies 4.80 litres of cooling-water withdrawal,
+3.63 litres lost to evaporation and drift, 1.17 litres of blowdown
+and 0.040 kWh for circulation and fans. Keep this blowdown separate
+from the 0.252 kg process purge. Union Carbide's account of its
+operating propylene-route unit describes treating acrolein-bearing
+process wastewater before further biological treatment. The same
+unit supplies downstream plants by internal pipeline. Its account
+does not quantify the purge load, treatment inputs or commercial
+loading losses that a delivered acrolein model needs.
+`Process Atlas, acrolein exchanges and wet cooling tower <https://atlas.cheme-as-code.org/lci/acrolein-1/acrolein-by-propylene-partial-oxidation-60-kt-a-concept/product/acrp/>`__,
+`Cooling tower exchanges per kWh <https://atlas.cheme-as-code.org/lci/utility-cooling-tower/cooling-tower-evaporative-25-35/product/heat-rejected/>`__,
+`Union Carbide submission to EPA, p. 3 <https://downloads.regulations.gov/EPA-HQ-OPPT-2009-0477-0065/attachment_1.pdf#page=4>`__.
+
 Theodore, Alabama gives a commercial-site check on the missing
 fugitive releases. The EPA register for facility 36590DGSSCDEGUS
 reports 15–130 lb of fugitive acrolein and 133–213 lb of stack
