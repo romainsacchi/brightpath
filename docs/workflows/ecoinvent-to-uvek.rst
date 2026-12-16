@@ -50,6 +50,15 @@ supplier check. The lead and ferronickel inventories (4625 and 4723)
 still have separate waste-treatment blockers. Every inventory that
 passed the previous run also passes this rerun.
 
+The 16 December full rerun checks all 4,731 published inventories.
+It verifies 4,532 individually and 3,918 with their foreground
+dependencies. The Taranto coke inventory (4600) now passes using the
+scoped anthracene-oil helper. This also completes the dependency chain
+for the pig-iron refining inventory (4598), which already passed
+individually. The comparison found no lost passes. The counts of
+chains solely blocked by the Sanming, Sichuan and zirconium cases
+reported below are unchanged in this replay.
+
 An earlier same-day rerun verifies the sodium hydrosulfide links for Canadian
 nickel (3884) and US tungsten (4987). Both replacements use the existing
 helper. The nickel record still needs a platinum-group concentrate
