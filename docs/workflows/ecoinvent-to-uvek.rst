@@ -24301,6 +24301,22 @@ site, so neither supplies coefficients for the shared helper.
 `Saifei restructuring notice, sections II and VI <https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=4A2230EC33B22535E86336A03BE9773F>`__,
 `Saifei aerospace site auction notice <https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=7CF27B159523D88937883A2B02ABF10D>`__.
 
+The industrial measurements for liquid silicon infiltration published
+by Narres et al. cover carbon-fibre-reinforced composites. Silicon
+infiltration accounts for more than half of their climate result and
+carbon fibre for about 30%. Those results cannot supply the missing
+continuous silicon-carbide fibre inventory. In turbine-grade SiC/SiC,
+the KIT study adds a protective fibre coating before infiltration.
+Mainzer et al. observed partial attack of uncoated SiC fibres by
+molten silicon and incomplete infiltration with a degraded coating.
+Together these studies identify a separate coating step to check in
+an aerospace stock model. They give no basis for transferring the
+carbon-fibre process totals or for treating bare commercial fibre
+as finished composite stock.
+`Narres et al., industrial carbon-fibre composite boundaries <https://doi.org/10.1111/jace.71481>`__,
+`KIT, liquid silicon infiltration for turbine components <https://publikationen.bibliothek.kit.edu/1000175556>`__,
+`Mainzer et al., results for uncoated and coated SiC fibres <https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/65872/file/1-s2.0-S0955221915302764-main.pdf#page=9>`__.
+
 Torch Electron gives a commercial-scale benchmark for the precursor.
 Its 2024 and 2025 annual reports list 13.47 and 35.07 tonnes of ceramic
 precursor production. Its 2025 environmental report gives heat and
