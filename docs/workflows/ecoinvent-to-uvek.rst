@@ -11834,6 +11834,20 @@ The published values cannot stand in for the missing collector-foil
 bath or rinse volumes in the CLIC recipes.
 `Yongjie assessment, Tables 2.3-9 and 2.3-11 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3249/site/attach/0/5af82a7204954bfd9281e9bb9ff30123.pdf#page=45>`__.
 
+The European surface-treatment draft identifies a route specific
+to aluminium. Alkaline etching can carry dissolved aluminium and
+caustic into the rinse. When the bath chemistry allows recovery, a
+separate crystalliser returns caustic to the bath and produces
+hydrated alumina solids for dewatering. As a sensitivity, every
+gram of dissolved aluminium transferred to that recovery stage
+could yield up to 2.89 g of dry aluminium hydroxide at complete
+precipitation. This is a stoichiometric check. The collector-foil
+workbook does not measure dissolved aluminium or establish that
+its cleaning bath uses this recovery route. The common review can
+reuse the treatment framework, while copper neutralisation and
+aluminium bath management still need separate balances.
+`EU-BRITE draft surface-treatment reference, section 4.2.6.5.5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2025-02/STM%20BREF_D1_%20BW-bref.pdf#page=618>`__.
+
 Yuguang's copper-foil design separates copper-bearing rinse water
 from the other metal-bearing streams. It returns the first-stage
 reverse-osmosis permeate to pure-water preparation, recirculates
