@@ -20607,6 +20607,19 @@ to check if the CLIC applications require higher purity. The lab
 figures cannot quantify an upgrade for the coproduct design above.
 `Huahao patent CN116768768B, examples 1 and 2 <https://patents.google.com/patent/CN116768768B/zh#description>`__.
 
+An independent lab example quantifies the trade-off in purifying
+the chlorinated sulfone monomer. Its 577 g of crude solid at
+98.99% assay yields 542 g at 99.86% assay. This retains about
+94.8% of the desired isomer. At the resin benchmark of 0.66 kg of
+finished monomer per kilogram of polysulfone, the trial's recovery
+would require about 0.70 kg of crude solid per kilogram of resin.
+The missing fraction in this trial is a separation loss, with no
+reported plant-scale recovery or disposal split. The trial gives
+no net solvent make-up or finishing energy. It provides a
+purification benchmark without closing the inventory for either
+archived polysulfone purchase.
+`Sulfone monomer patent US20120302795A1, Examples 1–2 <https://patents.google.com/patent/US20120302795A1/en#description>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
