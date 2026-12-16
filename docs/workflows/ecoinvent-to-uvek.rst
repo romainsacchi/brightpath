@@ -20567,6 +20567,21 @@ treatment, the unidentified additive and any direct dryer emissions.
 `Ganesh Polychem assessment, section 2.4.1 and Tables 2.12 and 2.23–2.25 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=75>`_,
 `NIST, chlorobenzene enthalpy of vaporisation <https://webbook.nist.gov/cgi/cbook.cgi?ID=C108907&Mask=44>`_.
 
+An independent patent trial uses the same three main inputs as
+Vapi. Its first example charges about 0.84 kg of chlorobenzene,
+0.60 kg of sulfur trioxide and 0.47 kg of dimethyl sulfate per kg
+of crude monomer. Its sulfur trioxide and dimethyl sulfate supply
+about 0.36 kg of elemental sulfur per kg of crude output, versus
+about 0.32 kg in the Vapi feed. The individual reagent ratios differ,
+especially for dimethyl sulfate. The trial describes sulfate recovery
+and liquor reuse before methanol recovery, with no net quantities for
+those streams. Its optional purification also adds solvent, activated
+carbon and drying without reporting the mass of purified output.
+Use this as a crude-stage feed comparison. It cannot repair Vapi's
+acid balance or supply a finished monomer inventory for the two
+resin purchases.
+`Chinese monomer patent CN105566180B, Examples 1 and 8 and mother-liquor description <https://patents.google.com/patent/CN105566180B/zh#description>`__.
+
 The fresh sulfur trioxide and dimethyl sulfate supply about 881 kg
 of sulfur per batch. Even treating the 150 kg dilute acid input as
 pure acid raises the known input to only about 930 kg. The monomer and
