@@ -9170,7 +9170,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The tungsten study identifies Alamine 336 as the extraction reagent and reports decanol and kerosene separately. The manufacturer's specification identifies a mixed C8–C10 tertiary amine. Public production examples do not establish the commercial product's feedstock or plant utilities. Keep the reagent mass and the separate solvent purchases. The generic organic basket is not a substitute for the amine.",
+      "basis": "The tungsten study identifies Alamine 336 as the extraction reagent and reports decanol and kerosene separately. The manufacturer's specification identifies a mixed C8–C10 tertiary amine. Public production examples do not establish the commercial product's feedstock or plant utilities. The study reports both fresh organic inputs and equal masses leaving as liquid organic waste. A separate tungsten process documents washing, activated-carbon polishing and recirculation, but gives no make-up rate for the studied plant. Preserve the exact reagent mass and separate solvent purchases. A supplier helper needs to cover fresh amine production. Any change for solvent reuse needs evidence and a matching foreground waste balance.",
       "links": [
         {
           "consumer_id": 4987,
@@ -9199,6 +9199,7 @@
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US row 38)",
         "https://repository.nwu.ac.za/server/api/core/bitstreams/195138da-cfd7-4958-9553-512d4b9586f7/content#page=134 (Cognis commercial product specification)",
         "https://patents.google.com/patent/EP0111861B1 (example 1, public tertiary amine production balance)",
+        "https://patents.google.com/patent/US4379126A/en (independent tungsten solvent reuse circuit and activated-carbon example)",
         "https://zenodo.org/records/24278693 (exact CLIC archive exchanges)"
       ]
     },

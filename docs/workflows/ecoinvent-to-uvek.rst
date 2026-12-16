@@ -27814,6 +27814,21 @@ separate decanol and kerosene exchanges retain their own reviews.
 `Cognis, Alamine 336 product bulletin <https://repository.nwu.ac.za/server/api/core/bitstreams/195138da-cfd7-4958-9553-512d4b9586f7/content#page=134>`_,
 `BASF, EP0111861B1, example 1 <https://patents.google.com/patent/EP0111861B1>`_.
 
+Furberg's appendix records about 0.10 kg of Alamine entering and
+the same mass leaving as liquid organic waste. It does the same
+for decanol and kerosene. An independent industrial patent shows
+that a tungsten plant can instead wash the stripped organic phase,
+polish it with activated carbon and return it to extraction. Its
+trial used 25 g of carbon per litre of loaded organic, with no
+reported solvent make-up rate for routine operation. This checks
+the treatment boundary and identifies why a recycling assumption
+would change both fresh demand and waste treatment. The archived
+purchase stays at 0.10144 kg. A supplier helper must represent fresh
+Alamine production and leave any revision to the extraction circuit
+to a separate foreground decision.
+`Furberg et al., Appendix, solvent extraction inputs and liquid organic outputs <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=11>`_ and
+`GE tungsten recovery patent, reuse circuit and activated-carbon example <https://patents.google.com/patent/US4379126A/en>`_.
+
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
