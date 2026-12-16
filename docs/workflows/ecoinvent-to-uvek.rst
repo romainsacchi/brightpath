@@ -37805,6 +37805,20 @@ catalog has no matching sodium sulfide production entry.
 `Kandelium, site products <https://www.kandelium.com/our-company/locations>`__ and
 `Kandelium, sodium sulfide applications <https://www.kandelium.com/barium-strontium/sulfur-and-sulfide-solutions>`__.
 
+Guizhou Redstar documents another commercial source of sodium sulfide.
+Its barium sulfate line has annual design capacities of 20,000 tonnes
+of barium sulfate and 10,000 tonnes of coproduct sodium sulfide.
+The process diagram separates the sodium sulfide liquor from the
+barium sulfate solids. The capacity ratio is 0.50 kg of reported
+sodium sulfide product per kilogram of barium sulfate. It gives
+neither the active Na₂S content nor actual sales. This is a candidate
+source independent of the strontium carbonate plant, with its own
+upstream burdens and coproduct allocation. A displaced-market
+helper needs those data and evidence that the recovered grade
+serves the same buyers. Keep the credit in record 4951 open.
+`Guizhou Redstar project notice, existing production lines <https://www.hxfz.com.cn/news_1/12.html>`__ and
+`Guizhou Redstar 2024 annual report, barium sulfate process diagram <https://static.cninfo.com.cn/finalpage/2025-04-26/1223321234.PDF#page=34>`__.
+
 The Bad Hönningen residue treatment application identifies a
 separate storage step before stabilization. It describes three
 to six months of consolidation of the carbonate-production
