@@ -13719,6 +13719,19 @@ establish consumption or the volumes returned to the watershed.
 `African Mineral Standards, Booysendal North UG2 certificate AMIS 0801 <https://amis.co.za/product/pgm-6e-190-19g-t-ug2-conc-za/>`_,
 `Northam 2026, Booysendal North UG2 production and ore stockpiles <https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send#page=133>`_.
 
+The mine expansion study shows why withdrawal alone cannot supply the
+missing water balance. Its South BS4 design separates return water
+and evaporation but combines seepage and water retained in the tailings
+in a single modelled term. The North tailings facility uses a different
+return-water layout. Both sources leave the North circuit's groundwater
+releases unquantified. Northam also reports five pollution-control dam
+overflows across Booysendal in 2026, with no discharge volume or
+pollutant mass in the incident summary. A concentrate helper needs
+separate evidence for water consumption and receiving-water releases.
+`Booysendal South hydrology assessment, Table 9-4 <https://minedocs.com/25/Booysendal-hydrology-assessment-full-2018.pdf#page=188>`_,
+`Northam 2026 sustainability report, water incidents <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=100>`_,
+`Northam 2026 sustainability report, North tailings water return <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=120>`_.
+
 The competent person's report gives a North UG2 product grade of
 160 g/t of the four precious metals and distinguishes dense-medium
 separation from flotation. Applying that grade as a scenario to
