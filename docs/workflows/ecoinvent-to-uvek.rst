@@ -30362,6 +30362,18 @@ No reported stream establishes the origin and fate of the full
 `Aitik permit, p. 44 <https://www.havochvatten.se/download/18.236b78771a0fcbaf3a9b5a5f/1794409744197/dom-mmd-m-3093-12-aitik-deldom-141003.pdf#page=44>`__,
 `Boliden Aitik environmental report, sections 14.2–14.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf#page=49>`__.
 
+Boliden's group waste report for 2015 describes reuse of metal-bearing
+sludge within its operations. It reports no external hazardous waste
+sent for final disposal and about 800 tonnes of non-hazardous waste
+sent for external disposal across the group. If the 19,400-tonne Aitik
+equivalent is on the same mass basis, external final disposal alone
+could account for at most about 4% of it. The group categories report
+external use, treatment and recovery together. They do not tell how
+much of Aitik's sludge stayed at the mine or identify its treatment.
+Use a site waste register or the study's source data to establish
+the stream and moisture before selecting a supplier.
+`Boliden GRI Report 2015, indicators EN23 and MM3 <https://mb.cision.com/Public/997/9931369/bfbeb32d86cd9bce.pdf#page=25>`__.
+
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. It records oily water,
 filters and contaminated soil separately. Boliden reports sending
