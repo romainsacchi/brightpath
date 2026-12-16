@@ -22568,6 +22568,27 @@ pending a consistent recovery, refining and treatment inventory.
 `Shandong Dongjia assessment, section 2.5.1 and Figure 2.5-1 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=a1e72b258fde44b78e12ade3995fe1b0.pdf#page=102>`__ and
 `Wei et al., crude scandium oxide purification, 2012 <https://mete.cbpt.cnki.net/portal/journal/portal/client/paper/a604b1419e63c0c8fadcd44593a328e8>`__.
 
+The Nyngan feasibility study supplies an independent benchmark for
+primary scandium production from laterite. Its design processes
+75,000 tonnes of ore per year to make 38.7 tonnes of oxide at more
+than 99% purity, or about 1.94 tonnes of ore per kilogram of oxide.
+The reported net leach test rate of 275 kg of sulfuric acid per
+tonne of limonite would imply about 533 kg of acid per kilogram of
+oxide if applied to all that design feed. The plant's estimated
+260 million litres of raw water per year correspond to about
+6.7 m³ per kilogram of oxide. Raw water demand includes a mix of
+sources and differs from net water consumption. The design returns
+decanted water and sends neutralised tailings to lined storage.
+
+These are primary-mine design figures. The developer was still
+updating the feasibility study in October 2026. The quantities are
+useful for checking a primary production scenario but cannot be
+transferred to the recovery of scandium from existing process
+residues. They also leave fresh extractant makeup, energy and final
+releases open on the same oxide basis.
+`Nyngan feasibility study, sections 13.3.1, 17.1–17.2 and 18.6 <https://scandiummining.com/site/assets/files/5775/feasbility_study-nyngan_scandium_project.pdf>`__,
+`Scandium International, October 2026 feasibility update <https://scandiummining.com/wp-content/uploads/2026/10/SCY-News-Release-October-26-2026.pdf>`__.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
