@@ -20703,6 +20703,22 @@ recovery burdens.
 `Ganesh Polychem assessment, dilute acid management plan, section 2.5.3 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=85>`_,
 `Indian Expert Appraisal Committee, amendment 19.4.3 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/010320173QJVQR6U19theEACMinutesofmeeting.pdf#page=61>`_.
 
+A March 2026 assessment reports that Ganesh Polychem was moving
+to a patented monomer route, with shutdowns during the change.
+Its January 2026 environmental amendment proposes replacing a
+coal boiler with a gas boiler, retaining a coal cogeneration
+boiler on standby, and changing wastewater treatment and reuse.
+The published summary gives a combined capacity for four sulfone
+product groups. At that full capacity, the proposed 14,823 tonnes
+per year of spent sulfuric acid is about 0.95 kg per kilogram of
+combined output. This ratio includes no product split or acid
+assay. It cannot reconcile the older monomer batch balance or
+support a credit for pure sulfuric acid. Use route-specific
+operating data to connect the older chemistry, current utilities
+and the final treatment or sale of residual streams.
+`ICRA, Ganesh Polychem process change, March 2026 <https://www.icra.in/Rating/GetRationalReportFilePdf?id=141450#page=1>`__,
+`Published summary of Ganesh Polychem amendment IA/GJ/IND3/565807/2026 <https://whatisdeveloping.com/p/WID-GJ-09732/industrial-project-by-m-s-ganesh-polychem-limited-chanod-valsad>`__.
+
 The Vapi tables separate 165 kg of scrubber acid from 3,195 kg
 of recovered process acid per batch. The scrubber's 150 kg acid
 input would need to be about 64.7% sulfuric acid to reach the
