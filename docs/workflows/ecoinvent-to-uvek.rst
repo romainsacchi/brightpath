@@ -30589,6 +30589,23 @@ supplier, feed and production route unresolved.
 `Makin, recycled content declaration <https://www.makin-metals.com/about-makin-metal-powders/>`_,
 `Fuheng assessment, capacity, feed and electricity, Tables 2-2 to 2-8 <https://www.fjyx.gov.cn/zwgk/hjbh/hpsp/202108/P020210820332147681171.pdf#page=8>`_.
 
+The Haoteng finishing description also gives a check on the
+denominator of the partial powder screen. Its process specifies
+4 g of antioxidant per kilogram of powder passing through mixing.
+The annual materials table lists 0.542 tonnes for the pure-copper
+line. Spread over the 1,500-tonne saleable powder capacity, that
+is only 0.36 g per kilogram. The difference could reflect partial
+processing or inconsistent reporting. It cannot establish a
+finishing exchange without the treated share of output. The same
+table gives 65 g of ammonia per kilogram on the saleable-capacity
+basis, compared with the 45 g per kilogram of gross feed used in
+the sensitivity screen. The flowsheet uses it to generate a
+reducing gas after drying, so an inventory that uses the ammonia
+input must avoid also buying the equivalent hydrogen. These
+checks rule out treating the partial screen as a complete atomized
+powder recipe for the six Rönnskär exchanges.
+`Haoteng commissioning report, Table 3.3-1 and section 3.5, steps 4–8 <https://www.kangliwei.com/attached/file/20240108/20240108142745_96031.pdf#page=20>`__.
+
 Pometon's water-atomized line uses high-purity copper granules
 as its furnace feed. It filters and cools the recirculating
 atomization water in an evaporative tower. Vacuum filtration
