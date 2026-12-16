@@ -87,6 +87,16 @@ exchange contents or establish that the inventories convert.
 `Zenodo, latest CLIC archive <https://zenodo.org/api/records/24278693/versions/latest>`_,
 `CLIC API, dataset detail endpoint <https://clic.psi.ch/api/docs/#dataset-detail>`_.
 
+A targeted rerun against the current BrightPath rules checked those 198
+records and their dependencies, for 413 inventories in total. It reproduced
+an open supplier decision or an explicit foreground review for all 391
+previously flagged exchange positions. The original 1,275 identities
+therefore still include 1,017 resolved, 23 retired by later publications,
+20 open supplier mappings and 215 open foreground reviews. Distinct
+exchange positions and supplier identities have different counts because
+one supplier can occur in several inventories or in several places
+within one inventory.
+
 Accepting heuristic mappings
 ----------------------------
 
