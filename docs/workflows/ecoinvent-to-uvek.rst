@@ -25112,6 +25112,24 @@ recovery routes, stage releases and a consistent allocation for the
 separately recorded precursor input.
 `Jinda response to the Beijing Stock Exchange, southern plant balances and power, printed pp. 116–129 and sponge prices p. 187 <https://pdf.dfcfw.com/pdf/H2_AN202506301700475622_1.pdf%3F1751312052000.pdf#page=127>`__.
 
+The Pangang balance illustrates the alternative integrated
+route on a finished-product basis. Its existing line reports
+85,511 tonnes of purified tetrachloride for 20,000 tonnes of
+specification-grade sponge and 1,150 tonnes of off-grade titanium.
+That is 4.28 kg of tetrachloride per kilogram of specification-grade
+sponge before allocation, or 4.04 kg per kilogram if both grades
+share the input equally by mass. The same balance gives 0.086 kg
+of purchased magnesium and 1.03 kg of circulating magnesium per
+kilogram of specification-grade sponge. It returns 2.98 kg of
+chlorine per kilogram to chlorination and reports about 97 mg of
+dust per kilogram from sponge finishing. The waste gas from reduction
+and magnesium electrolysis joins the chlorination scrubber. Use
+the separate finishing dust as a check, and assign shared treatment
+once across the integrated stages. The balance cannot be combined
+with the purchased-magnesium route without changing the recovery
+and coproduct accounting.
+`Pangang sponge assessment, section 2.6.1, existing 20,000-tonne material balance <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf>`__.
+
 Jinda's updated filing distinguishes the southern site, which buys
 tetrachloride and magnesium, from the integrated northern site,
 which recycles magnesium chloride to electrolysis. The southern
