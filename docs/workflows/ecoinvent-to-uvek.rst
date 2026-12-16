@@ -33529,6 +33529,28 @@ mass difference from estimated wet sludge. The Kırka concentrator's
 Samples from the concentrator dump identify two distinct solid wastes,
 clay and fines, without a split of the reported total.
 
+The Emet concentrators report about 1.5 million tonnes of ore,
+0.7 million tonnes of concentrate and 0.17 million tonnes of pond
+tailings per year. That is about 0.24 kg of reported pond tailings per
+kg of concentrate, compared with 1.14 kg of ore minus concentrate on
+the same figures. The difference shows why the ore balance alone
+cannot size pond treatment. These Emet figures do not establish the
+share of the archived three-concentrator estimate sent to ponds.
+
+At Bigadiç, a sampled solid residue assayed 15.1% boron oxide,
+equivalent to about 47 g of elemental boron per kg of sampled solid.
+The separate Çamköy study reports an average of 500 ppm boron in
+pond water and describes solids occupying about one thirteenth of
+the filled pond. That stored volume fraction does not give the solids
+content of the incoming slurry. To model the exchange, the plant
+balance needs to give the solid mass sent to the pond per kg of
+concentrate, the mass sent to other destinations, and water leaving
+the pond with its boron concentration. The assays alone give no
+boron release per kg of concentrate.
+`Savaş, Emet annual ore, concentrate and tailings quantities <https://doi.org/10.5277/ppmp160240>`__,
+`Çiftçi and Atik, Bigadiç solid residue assay, section 4 <https://dergipark.org.tr/en/download/article-file/193812#page=6>`__,
+`Yılmaz, Çamköy pond, section 1 <https://dergipark.org.tr/tr/download/article-file/587995#page=2>`__.
+
 At the Kırka Penta plants, the operator documents a conveyor and
 truck route for solid clay to an onsite dump slope. The 0.7375 kg in
 the pentahydrate inventory is an estimated remainder, so the tender
