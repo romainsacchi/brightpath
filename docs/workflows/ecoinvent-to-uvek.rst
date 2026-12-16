@@ -23706,16 +23706,19 @@ from a stock model unless the supplied material requires them.
 
 For the ceramic composite, one published laminate model uses 40%
 continuous SiC fibre and 60% matrix by mass. Its three manufacturing
-routes report different electricity ranges. Table 1 gives
-18.96–23.85 kWh/kg for chemical vapour infiltration, 42.40–66
-kWh/kg for polymer infiltration and pyrolysis, and 120.66–132.52
-kWh/kg for melt infiltration. At the UVEK European medium-voltage
-factor used for screening, electricity alone gives about 6.1–7.6,
-13.6–21.1 and 38.6–42.4 kg CO₂-equivalent per kilogram,
-respectively. These are sensitivity figures for the published
-manufacturing routes. The study draws on several background databases,
-including ecoinvent. A helper requires independent provenance for the
-individual process coefficients and must end before any work already
+routes report different electricity demands. Table 1 gives
+36 kWh/kg for chemical vapour infiltration, 18.96–23.85 kWh/kg for
+polymer infiltration and pyrolysis, and 42.40–66 kWh/kg for melt
+infiltration. The 120.66–132.52 kWh/kg range applies to a separate
+alumina–boron carbide composite. At the UVEK European medium-voltage
+factor used for screening, electricity alone gives about 11.5,
+6.1–7.6 and 13.6–21.1 kg CO₂-equivalent per kilogram of silicon-carbide
+composite for the three routes, respectively. On the combined
+GENESIS purchase basis, they correspond to about 29, 15–19 and
+34–53 kWh/kg before any adjustment for overlapping engine work.
+These figures are sensitivity checks. The study draws on several
+background databases, including ecoinvent. A helper requires independent
+provenance for each coefficient and must end before any work already
 covered by the engine inventory.
 One kilogram of native UVEK bulk silicon carbide scores about 5.1 kg
 in the same EF 3.1 climate indicator. These are partial checks, without
