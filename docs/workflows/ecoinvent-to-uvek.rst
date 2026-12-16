@@ -36877,6 +36877,24 @@ which sodium sulfide production the coproduct displaces.
 `Strontium carbonate process, sodium sulfide finishing step S600 <https://patents.google.com/patent/CN109502621A/zh>`_,
 `Low-iron sodium sulfide coproduct specification <https://patents.google.com/patent/CN101070177A/zh>`_.
 
+US EPA's industry survey reports up to 0.53 kg of sodium sulfide
+per kg of strontium carbonate, close to the archived credit of
+0.50 kg on an active basis. The range also includes plants using
+carbon dioxide for precipitation, which recover sulfur in other
+forms. It does not identify the commercial grade or displaced
+supply. Kandelium lists sodium sulfide and sodium hydrosulfide
+alongside strontium carbonate at Monterrey, while its German
+site lists elemental sulfur. The company describes markets for
+sodium sulfide in mineral flotation, water treatment and tanning,
+without identifying sales by grade or the production they displace.
+These records support retaining a carbonate-linked supply in any
+future displaced-market scenario. They give no basis for crediting
+only dedicated sodium sulfide production. The packaged UVEK 2025
+catalog has no matching sodium sulfide production entry.
+`US EPA inorganic chemical industry survey, Figure 29 and strontium coproduct quantities <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT>`__,
+`Kandelium, site products <https://www.kandelium.com/our-company/locations>`__ and
+`Kandelium, sodium sulfide applications <https://www.kandelium.com/barium-strontium/sulfur-and-sulfide-solutions>`__.
+
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
 the same dark red chromium trioxide represented by the native European
