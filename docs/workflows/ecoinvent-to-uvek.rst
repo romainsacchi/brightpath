@@ -34770,6 +34770,21 @@ services. These comparisons are for the wafer area only.
 `SafeMap, Fab 15B facility B23B6125, annual declarations for 2021 <https://safemap.tw/site/B23B6125/>`__ and
 `International Energy Agency, Energy and AI, Figure 1.14 <https://iea.blob.core.windows.net/assets/ed0483fd-aab4-4cf9-b25a-5aa362b56a2f/EnergyandAI.pdf#page=40>`__.
 
+TSMC's company-wide 2021 indicators give 25.9 kWh of energy,
+119.9 litres of reported water use and 78.9 litres of wastewater
+discharge per equivalent 300 mm wafer mask layer. The two A100
+rows together represent about 1.91 such layers when the combined
+area is scaled by 75 masks. Applying the company averages would
+give about 49 kWh of energy, 229 litres of water use and 151
+litres of discharge for the combined area. The energy figure
+differs from the IEA model's 38 kWh of electricity in scope as
+well as magnitude. Company averages combine nodes and sites.
+The water difference is not a measured net consumption for this
+wafer, and the discharge total gives no split by treatment route.
+Use the figures to check the units and scale of a wafer model
+while keeping the node-specific coefficients open.
+`TSMC 2024 Sustainability Report, unit energy, water use and wastewater tables <https://esg.tsmc.com/en-US/file/public/2024-TSMC-Sustainability-Report-e.pdf>`__.
+
 An imec wet-cleaning study provides a measured comparison for one
 part of wafer processing. It models a 28 nm wafer with 46 backside
 cleans. Scaling the two measured cleaning recipes to those 46
