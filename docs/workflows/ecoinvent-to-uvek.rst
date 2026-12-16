@@ -11796,6 +11796,21 @@ The published values cannot stand in for the missing collector-foil
 bath or rinse volumes in the CLIC recipes.
 `Yongjie assessment, Tables 2.3-9 and 2.3-11 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3249/site/attach/0/5af82a7204954bfd9281e9bb9ff30123.pdf#page=45>`__.
 
+Yuguang's copper-foil design separates copper-bearing rinse water
+from the other metal-bearing streams. It returns the first-stage
+reverse-osmosis permeate to pure-water preparation, recirculates
+second-stage permeate and sends the remaining concentrate to metal
+precipitation and filtration. The shared plant sends the dewatered
+solids to licensed hazardous-waste treatment. The stated copper-rinse
+treatment capacity of 150 m³/hour would handle about 119 litres per
+kilogram of total foil at full load for 330 days and 10,000 tonnes
+of output. This is a capacity ratio for battery and standard foil
+together. It includes neither the operating load nor the recycle
+split. The archived acid and caustic mass cannot supply those values.
+This route shows why a foil helper needs separate exchanges for the
+reused water, residual concentrate and removed metal solids.
+`Yuguang copper foil assessment, Table 2-2, section 5.2.2 and treatment capacity table <https://hbj.jiyuan.gov.cn/14196/17078/17081/17106/P020220627368803028928.pdf>`__.
+
 A treatment trial for aluminium surface finishing shows a route
 that accepts both spent baths and rinse water. It adjusts the
 mix to precipitate aluminium and then separates the filter cake
