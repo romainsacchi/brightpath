@@ -16803,6 +16803,23 @@ one operation and period.
 `IAI South America product sheet, cells I92–J92 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
 `UNIDO regional inspection, Albras carbon plant and recommended changes <https://downloads.unido.org/ot/48/06/4806080/20001-_21041.pdf>`__.
 
+The four European, African and Gulf exchanges checked here cover
+different survey columns. The European and African anode-paste
+exchanges report 0.064 and 0.340 kg per tonne of paste. The
+European and Gulf electrolysis exchanges report 1.039 and 0.0041
+kg per tonne of liquid metal. The European paste and metal
+figures cover 30.27% and 29.52% of their respective outputs. They
+cannot establish a common solids composition or treatment
+throughput. A historical US EPA study describes a plant model
+where potline and anode-bake scrubber water enter one lime
+treatment circuit. Its sludge rate is expressed per tonne of
+aluminium and varies with the lime dose. Applying that rate to
+the paste exchanges would mix the two production stages and
+their denominators. The Russian pond recipe requires evidence
+of a comparable receiving operation before it can be reused.
+`IAI Europe, Africa and GCC product sheets, row 92 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`US EPA, smelting and refining waste treatment, waste stream 20 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101S0M4.TXT>`__.
+
 The Russia and Other Europe electrolysis inventory (4352) sends
 5.536 g of scrubber sludge per kilogram of liquid aluminium to disposal.
 A medium-confidence helper represents the lined sludge pond documented
