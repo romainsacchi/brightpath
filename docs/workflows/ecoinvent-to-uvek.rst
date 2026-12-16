@@ -24061,6 +24061,20 @@ and assign shared nickel-processing inputs for a supplier model.
 `Sumitomo, Taganito recovery and Harima finishing design <https://www.smm.co.jp/en/news/release/uploaded_files/20160428en.pdf#page=2>`__,
 `Sumitomo, Taganito operating history <https://www.smm.co.jp/en/corp_info/location/overseas/>`__.
 
+Huayou's Quzhou design describes finished oxide from scandium-bearing
+residue already separated during nickel refining. The 90-tonne annual
+limit is contained scandium shared across four products. If all of it
+became pure oxide, the ceiling would be 138 tonnes of oxide per year.
+Dividing the oxide section's reported wash streams by this ceiling
+gives a screening value of about 114 litres per kilogram of oxide at
+unit water density. The reported nickel concentrations imply about
+26 g of nickel per kilogram entering treatment on the same basis.
+These are conditional treatment loads. The redacted material balance
+leaves the output corresponding to those wash streams, the reagents
+and the upstream allocation unavailable. The design therefore helps
+screen a nickel-residue route but leaves both camera links open.
+`Huayou Quzhou assessment, Tables 4.1-1 and 4.6-8 <https://www.huayou.com/Public/Uploads/uploadfile/files/20250905/zhouhuayoudianzhengjiyouseyelianxiangmugongshigao.pdf#page=170>`__.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
