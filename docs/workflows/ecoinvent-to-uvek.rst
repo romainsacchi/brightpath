@@ -26948,6 +26948,27 @@ boundary. The Namakwa report does not give the fraction of the
 global survey's water that follows this route.
 `Tronox Namakwa mineral-separation assessment, sections 2.2.2.3–2.2.2.4 <https://minedocs.com/20/Tronox-AtmosphericImpactReport-May2019.pdf#page=25>`__.
 
+The Hamilton mineral separation plant illustrates why the two water
+exchanges must be kept separate. Australia's water recycling guidelines
+document a scheme to supply the plant with up to 1,000 m³/day of
+reclaimed water made from municipal effluent. Iluka also reports
+reusing 25,000 m³ of stormwater at the plant in 2014. Neither is
+an outgoing process wastewater volume. The same annual report
+gives 68,000 m³ of measured discharge for the wider Murray Basin
+region, without isolating the separation plant.
+
+EPA Victoria separately documents the plant's sand, clay and gypsum
+residues going by road about 93 kilometres to the former Douglas mine.
+The disposal plan gives the combined quantity for these residues.
+It does not isolate the gypsum cake or quantify its associated
+liquid. The reclaimed water scheme supports the incoming water
+boundary. It gives no evidence that the outgoing zircon wastewater
+returns to municipal treatment. Keep the outgoing exchanges open.
+`Australian water recycling guidelines, Iluka case study, items 91–94 <https://www.nepc.gov.au/sites/default/files/2022-09/wq-agwr-impasmt-managing-health-environmental-risks-impact-assessment-final-200509.pdf#page=35>`_,
+`Iluka 2014 annual report, water reuse and discharge tables <https://www.iluka.com/media/jvmbhc2o/42xcmcbzncskb5.pdf#page=45>`_,
+`EPA Victoria, Hamilton mineral separation residues and Douglas disposal <https://www.epa.vic.gov.au/-/media/epa/files/publications/1626.pdf#page=1>`_,
+`Douglas disposal management plan, section 2.2.1 <https://www.iluka.com/media/avxfsxhw/hrcc-planning-permit-15-105-douglas-mine-pit-23-emp-endorsed.pdf>`_.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
