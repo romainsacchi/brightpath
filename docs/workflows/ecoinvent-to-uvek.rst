@@ -14459,6 +14459,20 @@ the delivered-concentrate boundary while leaving the CLIC credit's
 grade, moisture and plant inventory unresolved.
 `Pilanesberg–Impala concentrate treatment and sale agreement, clauses 5.5, 6.1, 7–8 and 10 <https://www.sec.gov/Archives/edgar/data/1883037/000110465922050458/filename2.htm>`_.
 
+The Crocodile River Mine gives a second commercial concentrate
+benchmark. Eastplats reports 295,088 tonnes of underground feed,
+5,146 tonnes of PGM concentrate and 82,120 wet tonnes of chrome
+concentrate for 2025. On the reported product bases, these figures
+give about 57 kg of ore and 16 kg of wet chrome concentrate per kg
+of PGM concentrate. The reported 147 g/t sums six elements and
+does not give the platinum assay required to compare it with the
+archived supplier's 87.5 g/t of platinum. The operator identifies
+Impala as the purchaser and reports earlier tailings retreatment
+separately. A helper for the underground route would need to keep
+the two feed routes separate and match utility use, tailings
+treatment and coproduct allocation to the underground outputs.
+`Eastplats 2025 results, underground feed and concentrate production tables <https://www.eastplats.com/investors/news-releases/2026/eastern-platinum-limited-reports-annual-results-for-2025-and-provides-its-targets-for-2026/>`__.
+
 Mogalakwena's annual production tables give 4.55 and 5.45 kg of
 open-pit waste rock per kg of ore milled in 2025 and 2024,
 respectively. The operator reports about 0.37 and 0.39 MJ of
