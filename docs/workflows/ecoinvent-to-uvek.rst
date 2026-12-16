@@ -23032,6 +23032,21 @@ to transfer those quantities to its plant.
 `Rio Tinto Sorel-Tracy commissioning disclosure <https://www.sec.gov/Archives/edgar/data/863064/000162828022015867/ex04d06nascandiummr.htm>`__,
 `Titanium residue recovery, WO2014110216A1, paragraphs 0055–0062 <https://patents.google.com/patent/WO2014110216A1/en>`__.
 
+The European ScaVanger design gives a distinct chloride-residue
+scenario. The study reports 60–140 mg of elemental scandium per
+litre in iron-chloride liquors. At complete recovery that implies
+4.7–10.9 m³ of liquor per kilogram of scandium oxide. This is an
+ideal feed-throughput range for the stated assays. The design sends
+the liquor remaining after scandium extraction to acid and water
+recovery, followed by niobium and vanadium recovery and separate
+residue disposal. Some comparable iron-chloride liquors are already
+sold to the chemical industry, so their use as feed does not in
+itself justify a waste-treatment credit. The design gives a route
+and material basis to screen for both cameras. Its planned output
+and pilot fluoride production do not establish oxide-line utilities,
+actual recovery or a split of shared burdens among the products.
+`Yagmurlu et al., European chloride-residue assays and Figure 1 <https://doi.org/10.3390/materproc2021005086>`__.
+
 A separate sulfate-waste-acid study uses a simulated feed
 formulated from a titanium dioxide plant's measured composition.
 It contains 10 mg of scandium per litre. Combining the reported
