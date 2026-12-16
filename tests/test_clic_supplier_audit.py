@@ -1019,6 +1019,9 @@ def test_genesis_powerplant_composite_does_not_reuse_pack_or_airframe_targets():
     assert {scope["recipe_id"] for scope in audit.reviewed_recipe_alternatives(decision)} == {
         "clic-genesis-airframe-carbon-epoxy-prepreg",
         "clic-genesis-2050-powerplant-composite-material-supply",
+        "clic-genesis-2050-pemfc-airframe-composite-and-mould",
+        "clic-genesis-2050-sofc-airframe-composite-and-mould",
+        "clic-genesis-electric-propeller-composite-material-supply",
     }
 
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
@@ -4539,6 +4542,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4434,
         4447,
         4455,
+        4496,
         4501,
         4505,
         4539,
@@ -4569,7 +4573,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 280
+    assert len(reviews) == 281
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4962,12 +4966,8 @@ def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_i
     for code in (owner["code"], *link["runtime_code_aliases"]):
         dataset = {**identity, "code": code, "exchanges": [production, *separate, total, hazardous]}
         issues = reviewed_clic_exchange_blockers([dataset], source)
-        expected_paths = (
-            {"datasets[0].exchanges[1]", "datasets[0].exchanges[3]"} if separate else {"datasets[0].exchanges[2]"}
-        )
-        assert {issue.path for issue in issues} == expected_paths
-        if separate:
-            assert any("external recycling" in issue.message for issue in issues)
+        (issue,) = issues
+        assert issue.path == f"datasets[0].exchanges[{2 + len(separate)}]"
         (change,) = prepare_clic_foregrounds([dataset], source)
         if review["corrected_amount"] == 0:
             assert dataset["exchanges"] == [production, hazardous]
@@ -4996,12 +4996,18 @@ def test_aluminium_landfill_subtracts_only_the_exact_hazardous_subtotal(record_i
 
 
 def test_europe_alumina_waste_uses_distinct_recycling_and_landfill_routes():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     ((review, link),) = [
         (r, ln) for r in proof["background_supplier_combinations"] for ln in r["links"] if ln["consumer_id"] == 4345
     ]
     decisions = audit.load_uvek_quality_review()["decisions"]
-    (recycling_scope,) = decisions["bp-0930282b4ba7e381"]["recipe_alternative"]
+    (recycling_scope,) = [
+        scope
+        for scope in decisions["bp-0930282b4ba7e381"]["recipe_alternative"]
+        if scope["recipe_id"] == "clic-european-alumina-bauxite-residue-recycling-freight"
+    ]
     (hazard_scope,) = decisions["bp-e0c46eb6a6d0891b"]["recipe_alternative"]
     owner = link["runtime_owner"]
     coords = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -5023,14 +5029,25 @@ def test_europe_alumina_waste_uses_distinct_recycling_and_landfill_routes():
     for code in (owner["code"], *link["runtime_code_aliases"]):
         dataset = {**coords, "code": code, "exchanges": [plant, total, hazard, recycling]}
         document = audit.document([dataset], context)
-        result = audit.execute_background_migration(document, audit.TARGET, provider, audit.SCREEN)
-        assert result.succeeded, result.report.to_json()
+        blocked = audit.execute_background_migration(document, audit.TARGET, provider, audit.SCREEN)
+        assert not blocked.succeeded
+        (issue,) = [issue for stage in blocked.report.stages for issue in stage.issues]
+        assert issue.code == "migration.clic_supplier_intent_unresolved"
+        assert issue.path == "datasets[0].exchanges[2]"
+        assert "hazardous portion" in issue.message
         assert document.data == [dataset]
+
+        reviewed_rows = {**dataset, "exchanges": list(dataset["exchanges"])}
+        assert prepare_clic_foregrounds([reviewed_rows], source)
+        production, remainder, held_hazard, retained_recycling = reviewed_rows["exchanges"]
+        assert held_hazard == hazard
+        cleared = audit.document([{**dataset, "exchanges": [production, remainder, retained_recycling]}], context)
+        result = audit.execute_background_migration(cleared, audit.TARGET, provider, audit.SCREEN)
+        assert result.succeeded, result.report.to_json()
         (foreground,) = [row for row in result.value.data if row["code"] == code]
         amounts = {e["reference product"]: e["amount"] for e in foreground["exchanges"] if e["type"] == "technosphere"}
         assert amounts == {
             "Disposal, inert material, 0% water, to sanitary landfill": -review["corrected_amount"],
-            "lined surface disposal of hazardous alumina refinery salt cake": -hazard["amount"],
             "road delivery of bauxite residue for external recycling": -recycling["amount"],
         }
     resource = audit.load_uvek_technosphere_resource()
