@@ -38038,6 +38038,19 @@ coproduct treatment still need evidence on a common production basis.
 `Gowda et al., Montevive operations, Table 3 <https://www.tandfonline.com/doi/pdf/10.1080/08827508.2025.2529826#page=10>`__,
 `Chongqing environmental approval, Yuantai project, pp. 2–5 <https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202506/W020250606810027985369.pdf#page=2>`__.
 
+The Escúzar flowsheet distinguishes the 60–65% celestite
+preconcentrate from the final flotation concentrate, which exceeds
+90% celestite. On a pure carbonate basis, even with full recovery,
+the reaction would require about 1.91–2.07 kg of preconcentrate or
+about 1.34–1.38 kg of final concentrate at 90–93% grade. For the LCD
+glass dose, those are about 112–122 g or 79–81 g, respectively, per
+kilogram of glass. The two quantities describe different points in
+the same ore supply. A helper that starts at the final concentrate
+gate needs to account for flotation once. The Escúzar benchmark
+cannot set the quantities of flotation reagents or replace the
+separate sodium sulfide credit in the archived supplier.
+`Mesa et al., Escúzar concentration, section 2.5.2 and Figure 8 <https://research.chalmers.se/publication/543745/file/543745_Fulltext.pdf#page=9>`__.
+
 Canada's former Point Edward plant confirms that direct conversion
 with soda ash can produce technical and chemical grades of strontium
 carbonate at industrial scale, alongside sodium sulfate. This is a
