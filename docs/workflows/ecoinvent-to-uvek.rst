@@ -22214,6 +22214,29 @@ stored on site in drums.
 `Jarrie works council report, May 2026 <https://www.cfdtframatome.fr/media/Jarrie/Com/2026/Mai/260512_CFDT_Info_CR_CSE_mai.pdf#page=1>`__ and
 `2026 French waste-management working group, appendix on Jarrie residues <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2026-03/livrable%20GT%20AMA-MC-FAVL.pdf#page=49>`__.
 
+Andra lists 3,917 m³ in stock at the end of 2024. Framatome
+reported 3,721 m³ at the end of 2022. The difference averages
+98 m³ per year over the two years, compared with the earlier estimate
+of roughly 85 m³ per year. This is a comparison of reported stocks
+and may reflect inventory revisions as well as additions. Andra
+identifies a future radium immobilisation treatment distinct from
+current drum packing and storage. The stock change therefore helps
+check the scale of interim storage, while the final treatment
+inputs and waste volume remain unverified.
+`Andra, waste family F6-8-03 <https://inventaire.andra.fr/families/colis-de-dechets-radiferes-framatome>`__,
+`Framatome, 2022 waste stock and forecast <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2024-08/2023_01_23_annexecourrier_livrable.pdf>`__.
+
+Framatome's 2025 accounts report interruptions in its local chlorine
+supply, lower output than planned and partial replacement by road
+deliveries. The later permit transfers the existing rail unloading
+station to Framatome and covers unloading, evaporation and off-gas
+treatment. For a French helper, keep chlorine supply and inbound
+freight separate from delivery of the finished sponge. Use a
+common reporting period for operating inputs, outputs and releases.
+The documents provide no measured road or rail supply shares.
+`Framatome 2025 accounts, section 1.2.6 <https://www.pappers.fr/entreprise/framatome-379041395/comptes/FRAMATOME%20-%20Comptes%20sociaux%202025%2029-04-2026.pdf#page=13>`__,
+`Isère prefecture, chlorine unloading permit, articles 1.1 and 2.4 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/lBTc7M31Db0Q2qge0b9GLVQqmMFlFsJg#page=3>`__.
+
 Utah's permit for the Ogden zirconium plant gives a different water
 route. The plant neutralises industrial wastewater and sends it to
 evaporation ponds. Its factsheet reports an average combined flow
