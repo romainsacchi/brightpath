@@ -36326,6 +36326,19 @@ fluorspar. BrightPath keeps the credit open.
 `Chinese Ministry of Environmental Protection, 2009 account of the Fangxing route <https://www.mee.gov.cn/gkml/hbb/bgth/200910/W020221216830325503960.pdf#page=26>`_,
 `Mianning Fangxing fluoride-recovery proposal, examples 1 and 2 <https://patents.google.com/patent/CN119430081A/zh>`_.
 
+The fluorspar reuse check covered all 4,731 latest published inventories.
+It found five explicitly named fluorspar purchases and one negative
+calcium chloride entry, the reviewed Sichuan credit. The Turkish and
+ferritic steel purchases passed conversion with their dependencies.
+Both hydrogen fluoride inventories also passed. The Pangang purchase
+of 97% fluorspar passes the supplier check, and its separately listed
+inorganic additive and two slags still need review. The exact calcium
+fluoride corrections for magnesium and aluminium production cover
+positive material inputs. None of these purchases establishes what the
+Sichuan coproduct displaced. Keep its positive calcium chloride
+purchase and its deferred substitution credit separate.
+`Published CLIC archive 24278693 <https://zenodo.org/records/24278693>`_.
+
 The Sichuan Jiangxi Copper patent describes why fluoride recovery
 depends on the route. Its proposed steam-roasting step sends a
 fluoride-bearing gas to react with calcium from extraction wastewater.
