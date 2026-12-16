@@ -36570,6 +36570,23 @@ do not determine what the Shandong workshop bought or the basis of
 the 7.72 cubic metres shown in its inventory.
 `Meishan coke-oven assessment, Tables 3-11, 3-16 and 3-20 <https://documents1.worldbank.org/curated/en/401871468236996446/pdf/E17000v10Meishan0CDQ0EIA0for0Phase0I.pdf#page=42>`__.
 
+Meishan's full steam balance separates 338 kg of gross demand per
+tonne of dry coke from 141 kg supplied by the steelworks power
+plant. The difference comes from the coke plant itself. A separate
+IEAGHG integrated steel model uses 150 kg of saturated steam at 9 bar
+absolute per tonne of coke. At that pressure the Shandong volume
+would imply about 100 kg per tonne, using the NIST vapour density.
+This gives a plausible scale for a vapour interpretation, but the
+IEAGHG pressure is a benchmark from another design. The Meishan
+balance also shows why an allowance for gross steam use cannot be
+treated as a purchase from a separate heat supplier. Applying the
+existing delivered-heat mapping to the Shandong row requires the
+original volume reference and confirmation of which steam supply
+crosses the foreground boundary.
+`Meishan coke-oven assessment, Table 3-20 <https://documents1.worldbank.org/curated/en/401871468236996446/pdf/E17000v10Meishan0CDQ0EIA0for0Phase0I.pdf#page=44>`_,
+`IEAGHG integrated steel mill, Table D-1 <https://ieaghg.org/publications/2013-04%20Iron%20and%20Steel%20CCS%20Study%20%28Techno-Economics%20Integrated%20Steel%20Mill%29.pdf#page=95>`_,
+`NIST saturation properties at 0.9 MPa absolute <https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2>`_.
+
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
 unburned coal per kilogram of molten iron. This reproduces
 Ma et al.'s 0.10 tonnes of coal per 0.76 tonnes of iron. The table
