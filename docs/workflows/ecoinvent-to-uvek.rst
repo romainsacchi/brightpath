@@ -16906,6 +16906,22 @@ global-average plant in the Kuipers model.
 `Chuquicamata acid plant assessment, weak-acid effluent <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=d2%2F1e%2Fc4bbb3efff4c802554a6168d1ee69494fc75>`_,
 `Potrerillos sulfur and arsenic balance, cleaning wastes <https://snifa.sma.gob.cl/General/Descargar/1125397029#page=20>`_.
 
+Hernán Videla Lira reports weak-acid flows from gas washing of
+12 and 5 m³ per hour for its two acid plants. A sample in the
+Atacama study contains about 100 g of sulfuric acid per litre.
+Applying that assay to both streams would carry about 0.56 tonnes
+of sulfur per hour in weak acid. This is a scale check using one
+assay for both plants. It is measured neither as a combined sulfur
+flow nor per kilogram of saleable acid. The Chagres balance also
+distinguishes commercial grade C acid from discarded precipitate
+and from gas-treatment sludge. These records identify additional
+outlets for sulfur or associated contaminants. A UVEK acid supply
+does not provide the service of treating the archived gases, and
+the reports do not identify which outlets or quantities belong to
+the Kuipers inventory used by CLIC.
+`Universidad de Atacama, weak-acid flows and sample analysis <https://goreatacama.gob.cl/wp-content/uploads/Universidad-de-Atacama-Soluciones-acidas-de-fundicion.pdf#page=81>`_,
+`Chilean environmental authority, Chagres acid-plant balance <https://snifa.sma.gob.cl/General/Descargar/1104349290#page=22>`__.
+
 The later Ministro Hales permit projects 275,000–280,000 tonnes
 of saleable acid per year for its revised feed mix, 15–17% below
 the earlier permitted quantity. The table pairs this projection
