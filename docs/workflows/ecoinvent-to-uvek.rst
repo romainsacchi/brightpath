@@ -147,16 +147,17 @@ approvals alone are insufficient for these five extensions.
 `CLIC archive 24278693, records 1407, 4242, 4283 and 4301 <https://zenodo.org/records/24278693>`__.
 
 The full replay finds that the two aircraft monomer purchases are the
-only cases where extending an existing scoped supplier rule could by
-itself complete a published inventory. The existing rule passes for
+only cases where an out-of-scope supplier rule is the sole observed
+blocker for a published inventory. The existing rule passes for
 13 other exchange positions. Its native supplier represents PTFE
 production, so those passes do not validate the aircraft's monomer
 input. The wafer rule passes for 63 other positions, and the relevant
 European furnace-dust rule passes for one. Neither establishes the
 fabrication or treatment boundary needed for the open positions.
 The number of existing passes therefore cannot be used as a basis to
-extend any of these approvals. The two aircraft records still have
-the largest immediate payoff among these reuse candidates.
+extend any of these approvals. A current replay of the four requested
+records and their dependencies converted five of nine inventories.
+All four requested records still have open exchanges.
 
 Across the full archive, 15 repeated foreground review questions
 cover 54 distinct exchange positions. Group rows by their recorded
