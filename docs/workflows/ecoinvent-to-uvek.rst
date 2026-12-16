@@ -20725,6 +20725,22 @@ Use the product-specific pilot balance as the starting point for
 that grade and keep both CLIC links open pending the monomer inventory.
 `Jiangmen Youju expansion, Tables 4.1-1, 4.1-3 and 4.1-4(1) <https://www.jiangmen.gov.cn/attachment/0/310/310021/3129046.pdf#page=179>`__.
 
+A separate treatment study quantifies two operations upstream of the
+sewer for the sulfoxide-to-sulfone route. Its continuous extraction
+trial reduces dissolved sulfoxide from 280 to 6 mg per kg of
+water, roughly 98% by concentration. The trial circulates about
+0.155 kg of extractant per kg of incoming water. The study routes
+the recovered organic phase back to production, so that circulation
+ratio does not measure fresh purchases. A separate stripping trial
+uses 0.08 kg of steam per kg of wastewater and reduces dissolved
+chlorobenzene from 802 to 19 mg/L. These are two different
+trial streams. The treated water still needs downstream treatment,
+including neutralisation where it carries dissolved acid or metal
+salts. These data give a way to check pretreatment once a matched
+water balance is available for the selected monomer process. The
+Kaisheng sewer volume cannot supply that balance for this route.
+`Wastewater recovery patent US20220388949A1, Examples 3–4 and description of downstream treatment <https://patents.justia.com/patent/20220388949>`__.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
