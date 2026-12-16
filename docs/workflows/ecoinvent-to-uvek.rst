@@ -37048,6 +37048,24 @@ The coal-tar credit and the positive sulfuric acid purchase are
 not part of these findings.
 `Pangang assessment, Tables 3.2-10–11 and 3.2-13–14 <https://sthjt.sc.gov.cn/sthjt/c103939/2020/5/11/566e32368aad47439da04c09a71d5532/files/4c51cd9aee694384bc1fe9277cafa1fc.pdf>`_.
 
+A Henan coke plant lists annual capacities equivalent to 13.87 kg
+of crude benzol and 1.60 kg of sulfur per tonne of coke. It sells its
+crude benzol after stripping and dewatering. A separate Shandong
+refinery reports 0.862 kg of refined benzene per kilogram of crude
+benzol, with toluene, xylenes and other coproducts. At that yield,
+the archived 11.69 kg benzene credit per tonne of coke would require
+13.55 kg of crude benzol. The Henan capacity ratio could therefore be
+consistent with that credit on a refined basis. The Pangang design
+ratio would give only about 10.39 kg of refined benzene at the same
+yield. These comparisons leave the archived product basis open. The
+catalogue has no native crude-benzol supplier, and the Henan report's
+sulfur capacity gives no purity. A qualified credit requires the
+intended product grade and confirmation of whether any refining is
+already included in the coke inventory.
+`Jingbao coke plant disclosure, process and coproduct capacities <https://www.baofeng.gov.cn/upload/files/2021/11/1915374246.pdf#page=3>`_,
+`Shandong Yuanli environmental assessment, Table 3.8-5 <https://ezs2022.wl369.com/uploadfile/2024/0604/20240604052957813.pdf#page=115>`_,
+`Chinese Ministry of Ecology and Environment, example refining boundary, Figure B.12 <https://www.mee.gov.cn/gkml/hbb/bgth/201511/W020151116438073243005.pdf>`_.
+
 Taranto's coke inventory (4600) credits ammonium sulfate by compound mass.
 The workbook's credit reconciles with the reported ammonium sulfate
 output per kilogram of coke. The operator's report confirms that the
