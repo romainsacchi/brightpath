@@ -19979,6 +19979,21 @@ dedicated treatment.
 `Zhang et al., supporting inventory workbook, inventory_chemical sheet <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
 `Published CLIC archive, records 1325 and 1328 <https://zenodo.org/records/24278693>`_.
 
+The CLIC NMVP record lists 0.653 kg of isopropyl acetate and
+0.82 litres of wastewater per kilogram of product. If just 1% of
+that ester entered the reported water, its theoretical oxygen
+demand alone would be about 16 g/L, before any treatment or other
+substances. This calculation assumes complete oxidation of the
+ester and gives no measured wastewater loading. The original
+Zhang study models a different phosphate cathode. Zhu et al.'s
+published NMVP route uses ethanol and evaporates the solvent
+before heat treatment. Neither study establishes that the archived
+ester enters the wastewater. Check whether solvent recovery,
+evaporation or a separate waste stream is already represented
+before applying an average treatment service to this exact row.
+`CLIC NMVP record, exchange table <https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/>`__,
+`Zhu et al., NMVP experimental section <https://ira.lib.polyu.edu.hk/bitstream/10397/100423/1/Zhu_Structure_Properties_Sodium.pdf#page=8>`__.
+
 The trimethylchlorosilane and TEMPO-4-sulfate foregrounds (1159 and
 1346) reuse the native Swiss class 3 wastewater service for their
 declared average treatment volumes. The silane model keeps its three
