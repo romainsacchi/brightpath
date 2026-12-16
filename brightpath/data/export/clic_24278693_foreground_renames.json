@@ -21,6 +21,7 @@
     }
   ],
   "background_supplier_corrections": [
+    {"archived_identity":["market for light fuel oil","light fuel oil","RoW","kilogram"],"archived_amount_sign":1,"basis":"Medium confidence. Shahraki et al. Table 1 identifies the exact 34.2 kg per tonne of cathode as purchased ANFO for mining. Restore the purchased blasting-material boundary for this exchange and reuse the reviewed Swiss Tovex supply as a functional production proxy at the recorded mass. The product formulation and production geography differ. The native model carries packing and upstream inputs at the plant gate. Mine delivery and on-site blasting are outside the proxy. The separate fuel exchange and foreground emissions remain independent.","links":[{"consumer_id":4496,"consumer_publication":6697,"exchange_index":5,"runtime_code_aliases":["clic-dbb8355ad64f46c0bf3de65d56a37068"],"runtime_owner":{"code":"rawclic-reviewed-0172","identity":["mining, concentration, production and refining of copper cathode, hydrometallurgical","copper, cathode","IR","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_amount":0.0342,"supplier_identity":["market for explosive, tovex","explosive, tovex","GLO","kilogram"]}],"evidence":["https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4 (Shahraki et al., Table 1)","https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR8_Cu_IR_Hydro row 14)","https://zenodo.org/records/24278693 (CLIC record 4496, publication 6697)","https://doi.org/10.1021/acs.est.2c08633 (section 3.1, independent use of Tovex as a mining ANFO proxy)"]},
     {
       "archived_identity": [
         "market for hard coal",
@@ -20268,41 +20269,6 @@
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4 (Shahraki et al., Table 1)",
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=5 (Shahraki et al., Table 2 and diesel contribution)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR8_Cu_IR_Hydro row 13)",
-        "https://zenodo.org/records/24278693 (CLIC record 4496, publication 6697)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for light fuel oil",
-        "light fuel oil",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The published amount matches the separately purchased commercial mining blasting material in Table 1, not a standalone light-fuel-oil purchase. The archive uses the same fuel-oil market for both rows. Do not approve the fuel-only model for this quantity. A reviewed background supply needs to represent the purchased industrial product separately from site operation and direct releases.",
-      "links": [
-        {
-          "consumer_id": 4496,
-          "consumer_publication": 6697,
-          "exchange_index": 5,
-          "runtime_code_aliases": ["clic-dbb8355ad64f46c0bf3de65d56a37068"],
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0172",
-            "identity": [
-              "mining, concentration, production and refining of copper cathode, hydrometallurgical",
-              "copper, cathode",
-              "IR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.0342
-        }
-      ],
-      "evidence": [
-        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4 (Shahraki et al., Table 1)",
-        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR8_Cu_IR_Hydro row 14)",
         "https://zenodo.org/records/24278693 (CLIC record 4496, publication 6697)"
       ]
     },

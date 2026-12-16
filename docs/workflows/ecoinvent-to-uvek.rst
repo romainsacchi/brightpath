@@ -17002,6 +17002,19 @@ the native plant model.
 `Foteinis et al., section 3.1 <https://doi.org/10.1021/acs.est.2c08633>`_,
 `BAT4EVER workbook, sheet 0.Co, row 34 <https://zenodo.org/records/12724733>`_.
 
+The Siasteragi copper inventory (4496) uses the same UVEK plant
+as a medium-confidence proxy for the purchased blasting material
+in exchange 5. Shahraki et al. report 34.2 kg of ANFO per tonne
+of copper cathode. The archived 0.0342 kg per kilogram of cathode
+was labelled light fuel oil. The correction preserves the mass
+and applies only to that exchange. The Swiss model provides
+production and packaging at the plant gate, with different
+formulation and geography. Mining operations and direct releases
+stay in the foreground. The separate fuel and waste exchanges
+still need review for the full inventory to convert.
+`Shahraki et al., Table 1 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4>`__,
+`Foteinis et al., section 3.1, comparison of mining supplies <https://doi.org/10.1021/acs.est.2c08633>`__.
+
 The coastal olivine inventory reuses native agricultural-machine diesel
 combustion for the quarrying activities that the study models with a
 tractor proxy. The conversion expresses the recorded fuel energy as fuel

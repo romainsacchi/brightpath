@@ -5768,10 +5768,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4496,
             6697,
-            [4, 5, 8, 9, 10],
+            [4, 8, 9, 10],
             [
                 "instead name diesel",
-                "commercial mining blasting material",
                 "heap-leach tailings",
                 "inert-landfill leachate",
                 "no petroleum refining",
@@ -9165,6 +9164,43 @@ def test_quzhou_caustic_uses_active_mass_across_version_migration():
         and any(link["consumer_id"] == 4455 for link in row["links"])
         for row in proof["open_supplier_intent_reviews"]
     )
+
+
+def test_siasteragi_uses_reviewed_blasting_material_supplier():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    ((review, link),) = [
+        (row, link)
+        for row in proof["background_supplier_corrections"]
+        for link in row["links"]
+        if link["consumer_id"] == 4496 and link["exchange_index"] == 5
+    ]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    demand = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": 0.0342,
+        "database": link["archived_database"],
+    }
+    reference = {**identity, "type": "production", "amount": 1}
+    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    target = ("Explosives, tovex, at plant", "Explosives, tovex, at plant", "CH", "kilogram")
+    for code in (owner["code"], *link["runtime_code_aliases"]):
+        dataset = {**identity, "code": code, "exchanges": [reference, demand]}
+        original = audit.document([dataset], context)
+        converted = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+        assert converted.succeeded, converted.report.to_json()
+        exchange = converted.value.data[0]["exchanges"][1]
+        assert audit._identity(exchange) == target
+        assert exchange["amount"] == demand["amount"]
+        assert original.data[0]["exchanges"][1] == demand
+
+    assert not reviewed_exchange_edits({**dataset, "code": "unrelated-owner"}, source)
+    assert not reviewed_exchange_edits({**dataset, "exchanges": [reference, {**demand, "amount": 0.04}]}, source)
 
 
 def test_genesis_reuses_unspecified_release_agent_only_for_exact_biofibre_purchases():
