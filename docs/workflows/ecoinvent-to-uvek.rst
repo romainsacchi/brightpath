@@ -48075,6 +48075,23 @@ treatment, so a helper for that exchange would need evidence on waste
 composition, conditioning and releases, without adding market freight.
 `Highveld 2011 annual report, steelworks waste tables, printed pp. 161–162 <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20And%20Vanadium%202011%20Integrated%20Annual%20Report%202012-04-16.pdf#page=166>`_.
 
+The earlier 2009 waste table gives the same distinction: the
+steelworks reported 444 tonnes of hazardous industrial solid waste
+sent off site and 1.584 million tonnes of hazardous process waste
+sent to dedicated disposal on site. The accompanying description
+identifies certificates and transporter records as the chain of
+custody for externally managed hazardous waste. The public table
+does not identify any furnace-dust consignments. The 2008 report
+also describes separate assessments for two slag disposal facilities,
+other steelworks waste sites and the Vanchem calcine facility. The
+historical reports therefore support testing an on-site route for
+process waste, but do not support assigning all collected dust to
+one facility or to external zinc recovery. A waste-stream register
+or receiving record linking the furnace and dust stream to final
+management would distinguish those scenarios.
+`Highveld 2009 annual report, waste management and disposal table, printed pp. 104–105 <https://www.sec.gov/Archives/edgar/vprr/1001/10015884.pdf#page=110>`__,
+`Highveld 2008 annual report, waste-site assessments, printed p. 82 <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20and%20Vanadium%20Annual%20Report%202008.pdf#page=84>`__.
+
 The power project assessment distinguishes wet scrubbing of the
 ironmaking furnace gas and the shaking-ladle reaction fumes from
 dry electrostatic collection of basic oxygen furnace reaction
