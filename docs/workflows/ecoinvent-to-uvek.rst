@@ -26429,6 +26429,20 @@ per 0.8 kg of 8-hydroxyquinoline from the screened acrolein inputs
 alone. The screen excludes cooling water, inhibitor and catalyst
 supply, wastewater treatment and unquantified releases.
 
+The Atlas carbon balance provides a check for implementing that
+screen as a helper. Propylene and incinerator fuel together bring in
+about 0.768 kg of carbon per kilogram of commercial product. The
+named acrolein in the product and the reported fossil CO₂ account for
+about 0.768 kg on the same basis, within 0.8 g before considering
+minor compounds, inhibitor and wastewater. Complete oxidation of
+the stated methane input alone would account for about 0.148 kg
+of the 0.525 kg of CO₂. A helper that uses a UVEK combustion service
+for this support fuel should retain only the remaining modeled
+process CO₂ and account for the service's own stack releases.
+The balance checks the major carbon flows. It cannot establish
+the fugitive inventory or the treatment of the dilute purge.
+`Process Atlas, acrolein concept version 36775e5, gate-to-gate LCI <https://atlas.cheme-as-code.org/processes/acrolein-1/#lca>`_.
+
 The Atlas calculation gives about 13 mg of acrolein per kilogram
 in controlled exhaust. At Puyang Huaxing's 4,000-tonne line,
 acceptance tests quoted in a public filing give 10 g per hour
