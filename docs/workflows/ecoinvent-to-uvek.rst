@@ -32975,6 +32975,23 @@ quantities refer to the main solutions.
 `Fab 15B water permit, T01 reagent and sludge sections <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000076335&file=A000076335.pdf&type=Link&type2=Rule&type3=CareerSewer#page=296>`_,
 `TSMC, September 2021 start of cryolite recovery at Fab 15B <https://esg.tsmc.com/zh-Hant/articles/18>`_.
 
+TSMC's 2021 report identifies a separate route for dilute
+isopropanol wastewater. In its case study covering Fab 15B and
+Fab 18A, the separated stream goes through biological treatment
+and the treated water is reused in cooling towers. TSMC reports
+682 tonnes per month diverted from the earlier distillation route
+and gives no split between the two fabs. The same case study
+reports 870 tonnes per month of hydrofluoric-acid wastewater
+avoided through acid reuse. These are reductions in liquid waste
+streams. They do not measure the solvent or acid recovered per
+wafer. The later Taichung recovery centre entered trial operation
+in 2023 and opened in 2024. Its combined sludge and solvent totals
+do not establish the destinations of the 2021 Fab 15B sludge.
+A helper using the 2021 plant balance needs period-specific waste
+routes and should count internal reuse once.
+`TSMC 2021 Sustainability Report, advanced-process wastewater case study <https://esg.tsmc.com/file/public/e-all_110.pdf#page=117>`_,
+`TSMC, Taichung recovery centre opening and treatment facilities <https://esg.tsmc.com/en-US/articles/335>`_.
+
 The same 2021 returns give a fabrication-chemical benchmark per incoming
 wafer. The reported input masses are 34.27 kg of concentrated sulfuric
 acid, 14.74 kg of hydrogen peroxide, 4.47 kg of isopropanol and 1.68 kg
