@@ -20193,6 +20193,22 @@ tests and from the unresolved monomer energy and waste balances.
 `US EPA, Locating and Estimating Sources of Chlorobenzenes, section 5.4 <https://19january2021snapshot.epa.gov/sites/static/files/2020-09/documents/chlorbnz.pdf#page=62>`_,
 `Bachmann, thesis Appendix A, monomer yield and inventory description <https://publications.rwth-aachen.de/record/988442/files/988442.pdf#page=175>`_.
 
+The Ningxia Huahao design identifies a separate source of the
+monomer as a coproduct of 4-chlorobenzenesulfonyl chloride. The
+project lists 15 tonnes per year at nominal capacity and 11.94
+tonnes in its detailed production plan, with a minimum 98% assay.
+Its reaction balance generates about 102 kg of crude sulfone and
+1,343 kg of sulfonyl chloride per batch. The reported charges are
+800 kg of commercial chlorobenzene and 2,500 kg of 98% chlorosulfonic
+acid for the joint batch. Assigning those charges to the sulfone
+alone would charge it for producing the main product. The report
+also recovers hydrochloric and sulfuric acid from the combined
+process. The crude reaction balance does not establish saleable
+monomer yield or the burden of crystallisation and drying. Use this
+as a coproduct scenario only until allocation, product-grade fit,
+and the finishing and treatment balances are supported.
+`Ningxia Huahao project assessment, product and capacity tables and Table 3.2-43 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=197>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
