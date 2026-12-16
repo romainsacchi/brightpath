@@ -20145,6 +20145,21 @@ only about 0.03 kg of salt, consistent with most leaving separately.
 A helper should account for the separate salt stream and its fate.
 The Jiangmen balance does not establish a market credit for it.
 
+The same ministry survey reports 0.54 and 1.00 g/L of total
+salts in two polysulfone facility discharges. These are outlet
+figures, compared with the report's 7–8 g/L raw purification
+wastewater benchmark. If inlet and outlet volumes were equal,
+that difference would correspond to about 86–93% less salt
+in the liquid, but the survey does not pair flows or identify
+a particular resin grade. The ministry documents evaporation
+and mechanical vapour recompression at facilities with low
+discharge concentrations. A helper can use this evidence to
+check separate salt recovery and downstream wastewater treatment.
+It cannot use the lower concentrations to drop the rest of
+the salt or to determine the recovery energy per kilogram of
+resin. The chlorinated monomer still needs its own supply.
+`China Ministry of Ecology and Environment, resin wastewater survey, section 4.1.2 and Table 2 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202603/W020260324681862567284.pdf#page=11>`__.
+
 The Jinzhou Sanfeng safety acceptance summary confirms a separate
 4,000-tonne-per-year monomer line. Its associated tanks include
 chlorobenzene, dimethyl sulfate and sulfur trioxide, which supports
