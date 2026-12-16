@@ -20222,6 +20222,28 @@ The shared reaction still needs an allocation, and the design
 leaves grade fit, finishing energy and final releases unverified.
 `Ningxia Huahao project assessment, product tables and Tables 3.2-43 and 3.2-59–60 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=212>`__.
 
+The same annual balance gives a test for allocating the joint
+inputs. Splitting by the 150 tonnes of sulfonyl chloride and
+11.94 tonnes of packaged monomer gives the monomer 7.37% of those
+burdens before assigning a share to recovered acids. This scenario
+gives 0.716 kg of active chlorobenzene and 2.20 kg of active
+chlorosulfonic acid per kg of packaged monomer. The first input
+has a native UVEK supplier and the second has a reviewed helper.
+These coefficients vary with the treatment of acid coproducts.
+Direct workup inputs remain attributable to the monomer itself.
+
+The plant design estimates 99% chloroform removal in the shared
+exhaust system. Applying that factor only to the 0.73 tonnes per
+year listed for monomer finishing gives about 0.61 g of residual
+stack chloroform per kg of packaged monomer. UVEK lists chloroform
+as both a production supply and an air flow. The estimate assumes
+the common removal efficiency applies to that stream. It does not
+allocate other solvent releases or account for treatment energy,
+recovered solvent and spent adsorbent. These parameters can support
+a sensitivity case while the operating inventory and grade fit
+remain open.
+`Ningxia Huahao project assessment, annual material balance and shared exhaust design, Tables 3.2-60 and 3.8-9 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=356>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
