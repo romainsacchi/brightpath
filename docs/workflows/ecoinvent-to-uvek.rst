@@ -32907,6 +32907,18 @@ and keep any long-term releases separate from the operating outlet.
 `Raglan restoration plan, Table 3-7 <https://gestim.mines.gouv.qc.ca/documents/001_Plan_restauration_Raglan_2018-05-15_0000046333.pdf#page=51>`__,
 `Raglan operating permit, tailings park and water-management scheme <https://www.environnement.gouv.qc.ca/programmes/prri/documents/modification-attestation-assainissement-mine-Raglan.pdf#page=58>`__.
 
+Field experiments at Raglan found an average oxygen uptake of about
+47 mol/m²/year under a 1.2 m crushed-rock cover, compared with about
+276 mol/m²/year in earlier tests on uncovered tailings. The
+approximately 83% reduction supports modelling the cover as part of
+a dry-stack treatment. The two series were measured at different
+temperatures and without matching saturation data. Oxygen uptake
+measures oxidation potential and cannot be applied as an 83%
+reduction to the UVEK nickel releases. A per-kg inventory would
+still need the deposited dry mass per covered area and the water
+and treatment balance through operation and closure.
+`Garneau, Raglan field oxygen uptake, Tables 3–4 and conclusion <https://central.bac-lac.gc.ca/.item?app=Library&id=TC-BRC-516&oclc_number=1032984755&op=pdf>`__.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
