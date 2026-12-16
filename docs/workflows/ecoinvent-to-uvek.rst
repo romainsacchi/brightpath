@@ -33549,6 +33549,18 @@ mineral supply.
 `Jiangsu Jiaweilan assessment, Tables 2-3 and 2-4 <https://www.dafeng.gov.cn/module/download/downfile.jsp?classid=0&filename=53b6d79785874804b560b272e82d5221.pdf#page=17>`_,
 `Taihua concentrator acceptance report, sections 3.3–3.4 <https://sthjj.xlgl.gov.cn/sthjj/hjgl/hpsp/xmslqk/88902c0d3e5a41a6af3781256a291fa4/P020220711431712346221.pdf#page=17>`_.
 
+Recovered calcium fluoride can also displace fluorspar in chemical
+production when its grade and physical form are suitable. In 2025
+Suzhou Dr. Tsing reported a customer trial using its crystallised
+fluorspar in hydrogen fluoride production and then making AF-1
+aluminium fluoride. The company identifies its recovered feed as
+HG-2 under GB/T 44539-2024. This gives a documented chemical-use
+route for a modern crystallised product. The historical Sichuan
+output comes from different processing and has no comparable
+product specification, so the trial cannot justify the UVEK credit.
+`Suzhou Dr. Tsing, 2025 customer trial and recovered feed grade <https://www.drtsing.com/news/493.html>`_ and
+`Chinese fluorspar specification GB/T 44539-2024 <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=EB6964C15E1172865119EBA945A8AF27>`_.
+
 Guangdong Fuyuan reports a filter cake intended for sale as smelter
 flux. Its design puts 1.471 tonnes of elemental fluorine per year
 in 5.889 tonnes of cake from cleaning the alloy electrolysis off-gas.
