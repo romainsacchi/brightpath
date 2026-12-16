@@ -9363,6 +9363,22 @@ all of its production lines.
 `Nihong assessment, wastewater balance and Tables 3.2-11 and 3.2-12 <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=bb386f0a0058430ab750393154ae96e7.pdf#page=94>`_,
 `Published CLIC lab coat, exchange table <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
 
+A separate patent gives cold-pad examples for black, medium grey
+and royal blue on loose cotton. The examples mix 400 mL of dye
+solution with 100 mL of alkali solution and retain about 1.05 kg of
+mixed liquor per kilogram of dry cotton. Assuming water-like liquor
+density, that gives about 53, 25 and 35 g of commercial dye per
+kilogram of cotton, respectively, or about 31, 15 and 21 g at the
+coat's recorded loading. These amounts describe liquor carried out
+of the padder. Fresh purchases also depend on bath turnover and
+losses. The examples use no heating during fixation, then require
+rinsing, hot soaping and drying. The original coat workbook gives no
+shade and names batch dyeing without a cold-pad recipe. This route
+provides a separate benchmark for dye demand and cannot establish
+the archived service's heat use or treatment.
+`Cold-pad loose-cotton patent CN122773640A, examples in paragraphs 0019–0029 <https://eureka.patsnap.com/patent/CN122773640A>`_,
+`Francini et al., lab coat inventory, Table A4 <https://zenodo.org/records/17348137>`_.
+
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
 39,000 tonnes of unformulated dry powder per year, its synthesis
