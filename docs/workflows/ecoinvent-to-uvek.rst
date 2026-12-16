@@ -22717,6 +22717,18 @@ Rönnskär ground-barite approval.
 `Liu et al., casting grade, section 3.3.3 <https://enfijournals.enfi.com.cn/lskyen/article/pdf/20220303#page=3>`__ and
 `CN110479955B, ground barite powder and slurry, claims 1 and 6 <https://patents.google.com/patent/CN110479955B/zh>`__.
 
+Zijin Copper documents a third option, recovering release powder
+from anode-mould wash solids. The examples yield powder containing
+98.1–99.1% barium sulfate and send the copper-rich fraction back
+to smelting. The reported liquid-to-solid ratios at the dryer
+inlet imply about 2–3 litres of water per kilogram of dry recovered
+powder. This establishes a separate drying load for a recovery
+scenario. The examples do not give the share of the total mould
+coating recovered or the corresponding fresh purchase. The NGL
+inventory gives no evidence that it used this recovery process.
+Keep the reported barium sulfate mass and its unresolved supplier.
+`Zijin Copper patent CN106244814B, examples 1–3 <https://patents.google.com/patent/CN106244814B/en#description>`__.
+
 Two European transformer inventories use medium-voltage manufacturing
 electricity from the former continental UCTE area. The scoped mapping uses
 UVEK's current ENTSO-E grid at the same delivered voltage. It includes the
