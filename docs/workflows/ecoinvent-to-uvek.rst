@@ -50911,6 +50911,22 @@ Highveld dust in CLIC record 1417.
 `South African environmental department, October 2007 inspection statement <https://www.gov.za/news/environmental-affairs-and-tourism-highveld-steel-environmental-compliance-inspection-04-oct>`_,
 `Vermaak, ferrovanadium process, Table 4 and Figure 7 <https://www.scribd.com/document/393928733/Ferrovanadium-pdf>`_.
 
+The South African regulator's 2009–10 follow-up distinguishes
+uncaptured fugitive dust and raw-gas bypasses from the dust handled
+by the secondary extraction plant. Its warning about trace-element
+leaching concerns fugitive dust after it settles. That exposure
+path cannot supply an emission factor for disposal of captured
+dust. The US EPA's comparative furnace-residue study also
+distinguishes wet residues dewatered before disposal from dry dust
+moistened for handling. Its chromium tests show variation with
+the test conditions. These boundaries matter for the direct
+landfill exchange in record 1417. Its helper needs evidence for
+the captured residue at landfill receipt and a separate leachate
+model. The regulator's atmospheric observations describe a
+different part of the steelworks inventory.
+`South African environmental compliance report 2009–10, Highveld Steel entry <https://cer.org.za/wp-content/uploads/2016/08/09-10.pdf#page=31>`__,
+`US EPA furnace residue disposal comparison, Figure 30 and section 6.1 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91016OZN.TXT>`__.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
