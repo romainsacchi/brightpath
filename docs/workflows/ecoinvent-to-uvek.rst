@@ -57372,6 +57372,26 @@ the archived wood. A targeted BrightPath audit still flags both
 the wood and ferrous waste in record 4982.
 `Dongling assessment, Table 2-7, existing site's heat supply <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201703/daofile/507315e51e8f7646e4327bfff95659f3ac978.pdf#page=45>`_.
 
+Furberg's comparison reports barren rock sent for reuse and gangue
+sent to storage on lines separate from wood, waste iron and sludge.
+The three open exchanges therefore cannot be folded into the existing
+rock or tailings links based on their scale alone. A national tungsten
+mine survey reports about 185 kg of waste rock per kilogram of
+concentrate, which shows why the archived iron amount is closer to
+mineral-residue flows than to documented equipment scrap. It does
+not identify the archived material. A Jiangxi tungsten clean-production
+disclosure attributes 20 tonnes per year of beneficiation scrap to worn
+screens, liners and rods. Xiamen Tungsten separately identifies discarded
+wooden boxes as packaging recovered from its rare-earth and materials
+sites. That gives a possible source of wood outside the recorded timber
+purchase, but supplies neither a tungsten mine wood quantity nor
+evidence for the archived treatment. The original waste rows and units
+remain the source needed to resolve the three exchanges together.
+`Furberg et al., Table S18, separate mine waste outputs <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`Yaogangxian study, national tungsten mine waste-rock intensity <https://doi.org/10.3724/j.1000-4734.2024.44.018>`_,
+`Jiangxi Ganzhong Tungsten, clean-production disclosure <https://www.jxhbjl.com/nd.jsp?_ngc=-1&fromColId=-1&id=318>`_,
+`Xiamen Tungsten 2023 sustainability report, solid waste <https://static.cninfo.com.cn/finalpage/2024-04-19/1219672905.PDF#page=56>`_.
+
 The tungsten mine inventory (4982) lists separate iron and steel inputs.
 The follow-up study uses pig iron for the iron input, which the archived
 workbook links to iron ore pellets. BrightPath restores the pig iron
