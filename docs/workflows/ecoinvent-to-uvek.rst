@@ -77,6 +77,16 @@ complete 292 chains in the current archive. Nuclear-grade zirconium
 sponge remains the only blocker in 11 chains.
 `CLIC archive 24278693 <https://zenodo.org/records/24278693>`_.
 
+On 16 December 2026, Zenodo still identified 24278693 as the latest
+archive. The public CLIC API reported the same latest publication ID
+and metadata correction timestamp as that archive for all 198 records
+with an observed open use in the original 1,275-identity review.
+The 25 records with open supplier mappings are included in that check.
+The scope is publication metadata. It does not compare published
+exchange contents or establish that the inventories convert.
+`Zenodo, latest CLIC archive <https://zenodo.org/api/records/24278693/versions/latest>`_,
+`CLIC API, dataset detail endpoint <https://clic.psi.ch/api/docs/#dataset-detail>`_.
+
 Accepting heuristic mappings
 ----------------------------
 
