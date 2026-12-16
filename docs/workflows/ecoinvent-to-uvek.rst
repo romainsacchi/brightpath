@@ -41867,6 +41867,22 @@ coverage list all arise from this one archived exchange. Resolve it
 once on the confirmed treatment basis, then check each migrated branch.
 `Schwich et al., follow-up study, sections 3.4 and 4 <https://doi.org/10.3390/met12071108>`_.
 
+The alkaline trial closest to the archived process assigns 6% of
+incoming lithium to the first carbon filter cake. It assigns another
+7% to the separate aluminium cake, 85% to the lithium product and
+2% to the remaining solution. The best hydrochloric and sulfuric
+acid trials each assign 1% of incoming lithium to the first cake.
+These are shares of lithium input, not concentrations in the cake.
+They indicate why an assay or mass balance from another leach
+cannot determine the lithium load in the archived waste. A review
+of lithium-ion plants reports 40–50% moisture in a different
+nickel–cobalt–graphite cake. Applying that moisture only as a
+sensitivity would leave 0.20–0.24 kg dry solids in the archived
+0.40 kg exchange. The lithium–sulfur cake still needs its own
+moisture, composition and destination before assigning treatment.
+`Schwich et al., comparison of three lithium balances, Figure 7 <https://www.mdpi.com/2075-4701/10/11/1513#fig_body_display_metals-10-01513-f007>`__,
+`Review of upstream lithium extraction, lithium-ion filter cake moisture <https://www.sciencedirect.com/science/article/pii/S0956053X26004496>`__.
+
 Table S38 uses the rest-of-world market for the municipal waste proxy.
 The ecoinvent 3.9 cut-off market sends most of the modeled waste to
 unsanitary landfill and open dumps. Its other routes are open burning
