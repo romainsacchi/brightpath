@@ -35881,6 +35881,20 @@ the 97% fluorspar production entry for this product family.
 `Lee and Wen, Sichuan decomposition sequence <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=6>`__,
 `Guo et al., Leshan fluoride refining trial <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`__.
 
+Two Sichuan mine designs illustrate the range of regional fluorspar
+grades that a recovered product might displace. The Dalucao
+assessment specifies 35,500 tonnes per year at 90% calcium fluoride.
+The Sanchahe approval specifies 50,400 tonnes per year at 96%.
+Both grades describe concentrate from mineral flotation. They give
+concrete regional alternatives to the UVEK 97% product, but the
+historical exchange records calcium fluoride from wet chemical
+separation. The mine designs give no basis to choose either grade
+or assign a credit to the recovered solid. A lower-grade credit still
+requires evidence of its dry grade, form and use. The archived dose
+is retained for that review.
+`Sichuan environmental authority, Dalucao design, section 3.9 and Table 3.9-2 <https://sthjt.sc.gov.cn/sthjt/c103939/2024/6/12/a55bac719b1841f186c44b314d66f33e/files/%E5%9B%9B%E5%B7%9D%E5%92%8C%E5%9C%B0%E7%9F%BF%E4%B8%9A%E5%8F%91%E5%B1%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%A4%A7%E9%99%86%E6%A7%BD%E7%A8%80%E5%9C%9F%E7%9F%BF%E7%9F%BF%E4%BA%A7%E8%B5%84%E6%BA%90%E7%BB%BC%E5%90%88%E5%88%A9%E7%94%A870%E4%B8%87%E5%90%A8%EF%BC%8F%E5%B9%B4%E9%87%87%E9%80%89%E5%B7%A5%E7%A8%8B%28%E5%85%AC%E7%A4%BA%E6%9C%AC%29.pdf>`__,
+`Sichuan environmental authority, Sanchahe approval, section I <https://sthjt.sc.gov.cn/sthjt/c103941/2023/12/29/c8ab08743d7a4b5c942aafec65b312d4/files/%E5%B7%9D%E7%8E%AF%E5%AE%A1%E6%89%B9%E3%80%942023%E3%80%95141%E5%8F%B7.pdf#page=2>`__.
+
 The Sichuan separation inventory (4781) uses the native European Euro VI
 regional diesel lorry for its positive road freight. The workbook has a
 7.5–16 tonne vehicle class and a separate Chinese rail leg. The PSI model
