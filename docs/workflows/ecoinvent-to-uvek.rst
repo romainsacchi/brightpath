@@ -14958,6 +14958,21 @@ service and does not resolve the archived foreground's ore balance.
 `Talison 2024 sustainability report, tailings and water recovery, printed pp. 22–23 <https://static1.squarespace.com/static/5c0754e24611a07f1ab91992/t/68511903a861164b37ea16de/1758102635710/Talison%2B2024%2BSustainability%2BReport%2Bv2%2BWEB.pdf#page=13>`__,
 `IGO, Greenbushes calendar-year 2024 output and grade split <https://www.igo.com.au/site/pdf/a6a396d8-555a-4fc0-9446-692fcd018011/Greenbushes-CY24-Resources-and-Reserves.pdf#page=1>`__.
 
+Pilgangoora's FY2025 operating figures give 3.78 million dry tonnes
+of ore processed and 0.755 million dry tonnes of 5.2% concentrate.
+That is about 5.01 kg of ore per kilogram of concentrate. The
+reported 71.9% lithium recovery implies an average processed feed
+grade of about 1.44% Li₂O using the rounded figures. This check uses
+processed dry ore and concentrate produced, rather than wet ore
+mined or concentrate shipped. If the same recovery held at the
+0.8–0.9% grade in the original CLIC source, a 5.2% concentrate
+would need about 8.0–9.0 kg of feed per kilogram. That comparison
+does not predict recovery from the older ore. The operation also
+produces tantalite, which would need to be accounted for in a
+whole-stage model. The similar scale of the reported 4.5 kg and
+the Pilgangoora ratio gives no basis for a supplier-only fix.
+`Pilbara Minerals FY2025 annual report, Tables 3–4 <https://minedocs.com/29/Pilbara-Minerals-AR-06302025.pdf#page=21>`_.
+
 The three cobalt acetate inventories (3827, 3842 and 3844) use the same
 negative formic acid proxy for carbonic acid. Their workbook specifies
 cobalt carbonate and gives the companion carbonic acid quantity on the
