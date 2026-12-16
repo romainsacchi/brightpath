@@ -185,6 +185,49 @@ foreground in 247 chains, but it first needs the waste type and
 treatment basis clarified. These gains are conditional on approvals
 and a successful replay.
 
+The supplier queue below lists the CLIC records that contain the open
+exchanges. A record can appear more than once when it needs different
+products. Furnace dust combines the three market geographies and the
+separate direct landfill rule for review, while keeping their treatment
+boundaries separate.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 28
+
+   * - Product or service
+     - CLIC records with open exchanges
+   * - Nuclear-grade zirconium sponge
+     - 3645
+   * - Aluminium metal-matrix and ceramic-matrix composite stock
+     - 4268, 4275, 4291
+   * - Cobalt carbonate
+     - 3827
+   * - Furnace dust treatment
+     - 1407, 1417, 5017
+   * - Tetrafluoroethylene
+     - 4283, 4301
+   * - Cyanogen chloride
+     - 3832
+   * - Nickel-mine sulfidic tailings treatment
+     - 3881, 3882, 4735
+   * - Polysulfone
+     - 1375, 3711
+   * - Platinum group metal concentrate
+     - 3880, 3884
+   * - Scandium oxide
+     - 4063, 4064
+   * - Fabricated integrated-circuit wafer
+     - 4242, two positions
+   * - Acrolein, o-aminophenol and o-nitrophenol
+     - 4055, one position per product
+   * - Cotton fibre batch dyeing
+     - 3993
+   * - Bromopropane
+     - 3925
+   * - Trifluoroacetic acid
+     - 342
+
 Grouping by the exact set of failed foregrounds also identifies
 work that needs to be done together. Of the 303 inventories that
 reach the Sanming sludge question, 247 have it as their sole
