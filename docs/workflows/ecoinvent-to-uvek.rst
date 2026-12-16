@@ -38917,6 +38917,25 @@ balance and the corresponding graphitization energy.
 `Vénissieux inspection, findings 2–4 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=6>`_,
 `Vénissieux environmental assessment opinion, pp. 7 and 17 <https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250526-ap1866-icpe-extensionindustriegraphite-venissieux-delibere.pdf#page=17>`_.
 
+The operator gives an approximate relation of 80,000 tonnes through
+the Vénissieux ovens to 49,000 tonnes of finished product sold from
+La Léchère. The ratio is 1.63 kg of oven throughput per kilogram
+sold. The operator attributes the difference to baking losses,
+machining and rejects. Do not add a second yield allowance for those
+losses when using the ratio. As a sensitivity, it converts the 2023
+Vénissieux estimate to 0.87 kg CO₂ equivalent per kilogram sold.
+The inspector's 2024 annualized main-stack dust estimate of 3.897
+tonnes gives about 0.19 g of total dust per kilogram sold on the same
+basis. Use total dust as reported. The annual estimate does not
+partition it into particle-size classes. The ratio is an operating
+benchmark, not matched sales data for either monitoring year. These
+estimates cover the baking site, without La Léchère's finishing or
+upstream materials. The plant study also records a substantial
+change in PAH releases after replacing the exhaust controls, which
+limits the use of measurements across furnace and control setups.
+`Vénissieux inspection, findings 3 and 5, pp. 8 and 13 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1fPw9bnkVxOaCSnUYaUa5vfyI0zHoBTM#page=8>`__,
+`Allard et al., Vénissieux exhaust controls and stack measurements, Figure 3 <https://www.peren-revues.fr/pollutionatmospherique/5790>`__.
+
 The La Léchère permit separates the carbon and graphite production
 lines. It lists 30,000 tonnes per year of graphitization capacity
 across two workshops, within 45,000 tonnes per year of authorized
