@@ -30340,6 +30340,22 @@ supplier, feed and production route unresolved.
 `Makin, recycled content declaration <https://www.makin-metals.com/about-makin-metal-powders/>`_,
 `Fuheng assessment, capacity, feed and electricity, Tables 2-2 to 2-8 <https://www.fjyx.gov.cn/zwgk/hjbh/hpsp/202108/P020210820332147681171.pdf#page=8>`_.
 
+Pometon's water-atomized line uses high-purity copper granules
+as its furnace feed. It filters and cools the recirculating
+atomization water in an evaporative tower. Vacuum filtration
+dewaters the powder before gas-fired fluid-bed drying. Coarse
+particles from screening are milled and screened again. This
+operating description identifies separate copper-granule
+preparation, electricity and drying fuel requirements. It also
+shows why gross atomization water and oversize particles should
+not be charged as freshwater and disposal. The published capacity
+combines several copper products and includes electrolytic powder.
+It gives no pure copper line balance or primary/recycled split
+for the granules. Use the route to define a possible supplier
+boundary for the six exchanges while leaving those quantities
+and the Rönnskär supplier open.
+`Pometon technical report, sections 2.4.1 and 2.4.2 <https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=25>`__.
+
 The six Rönnskär metal inventories use fine calcium oxide and crushed
 limestone as separate purchases. The six RAWCLIC allocations reproduce
 the two masses from the original smelter inventory. The older lime link
