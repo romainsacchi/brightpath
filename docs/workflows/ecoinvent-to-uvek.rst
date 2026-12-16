@@ -43792,6 +43792,23 @@ change the modeled treatment mix.
 `Wickerts et al., original Table S38 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
 `Wickerts et al., corrected Table S38 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_.
 
+A separate NMC111 recycling study reports 0.37–0.38 kg of graphite
+filter cake per kilogram of black mass in two flowsheets. The
+authors carry the cake as an output requiring further treatment.
+The numerical similarity to 0.40 kg per kilogram of ground
+lithium–sulfur cells does not establish the same solids basis,
+battery chemistry or receiving process.
+
+The Huaian approval for lithium iron phosphate recycling assigns
+mechanically separated anode material to external recovery. It
+requires a separate waste classification for acid-leach cake and
+keeps domestic waste collection separate from both. These examples
+support treating the first filter cake as a distinct industrial
+residue. The CLIC exchange still needs a documented receiving
+process and cake mass basis before a UVEK service can be selected.
+`Dittmer et al., NMC111 recycling inventory, Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=114797&VT=1#page=7>`_,
+`Huaian environmental approval, solid waste conditions, item 4 <https://sthjj.huaian.gov.cn/col/13403_336214/art/o/17775648/1779862805391YgMs3XLu.html>`_.
+
 The lithium-nitrate inventory still needs a wastewater treatment supplier.
 Deng et al. describe pH adjustment followed by evaporation. Their
 inventory table lists carbon dioxide as the only release. The CLIC
