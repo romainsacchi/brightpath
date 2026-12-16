@@ -41486,6 +41486,20 @@ stream before applying either specification.
 `Vale Sudbury merchant copper concentrate, product specification <https://vale.com/documents/d/guest/sudbury-concentrates>`__,
 `South African production stages and concentrate reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/documentation>`_.
 
+Vale's product-flow diagram distinguishes its sold copper
+concentrate from the precious-metal matte produced farther
+downstream. Its annual report confirms that Port Colborne sells
+platinum-group intermediates to third parties after further
+processing of residues from the nickel refinery. The South African
+product selected by the workbook leaves the concentrator before
+smelting. A buyer could use both intermediate products to source
+precious metals, but establishing displacement would require
+the payable metal contents and the additional processing each
+product needs. Neither the commercial sale nor the shared
+concentrate label makes their purchased kilograms equivalent.
+`Vale Base Metals asset handbook, integrated operations diagram <https://valebasemetals.com/wp-content/uploads/2026/03/2025_VBM_AssetHandbook_Final_V4_03.30.26_Digital.pdf#page=5>`__,
+`Vale annual report, section 2.3, sales of Port Colborne intermediates <https://www.sec.gov/Archives/edgar/data/917851/000129281425001137/valeform20f_2024.htm>`__.
+
 Both BAT4EVER formulas link to the same Canadian nickel intermediate
 at row 203. The sulfate recipe uses 3.2 kg of the intermediate and
 the class 1 recipe uses 1.8 kg. On that common input basis the
