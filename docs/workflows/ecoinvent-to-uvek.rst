@@ -33154,6 +33154,22 @@ exchange represents one of the mill streams.
 `Ontario Strathcona air approval, decision details <https://ero.ontario.ca/notice/019-3983>`__,
 `Glencore tailings facility register, Canadian nickel entries <https://www.glencore.com/.rest/api/v1/documents/static/af13892b-ecdc-4115-91ab-4703e360e6f3/2024%2BSD%2BTSFs%2Btable%2BV%2B20240726-4%2BAT-.pdf#page=5>`__.
 
+The Strathcona wastewater approval traces mine dewatering and process
+water into a shared system with oxidation, lime neutralisation and
+a polishing reservoir. It allows precipitated metal hydroxides from
+the polishing reservoir to be returned to the oxidation reservoir.
+The final monitoring point therefore represents treated water from
+several inputs. Canada's 2023 Onaping inventory reports about
+402 kg of cobalt and 19.35 tonnes of ammonia discharged to water
+across the reporting facility. These are annual site releases. The
+permit's 3.5 million tonnes per year is a maximum for mill ore
+throughput. It gives neither actual throughput nor deposited dry
+tailings mass for that reporting year. Using the permit maximum as
+a denominator would assign emissions from the shared treatment
+system to the CLIC tailings exchange without a supported allocation.
+`Ontario Strathcona water approval, works description and final monitoring point <https://www.accessenvironment.ene.gov.on.ca/instruments/4875-9TCQD5-14.pdf#page=3>`_,
+`Canada NPRI, Onaping Area 2023 releases to water <https://pollution-waste.canada.ca/sradapi/v2/npri/Details/ReportPdf?language=en&npriId=1233&reportYear=2023>`_.
+
 Raglan provides independent measurements for nickel sulfide tailings.
 In column tests using samples from the Québec mine, untreated tailings
 averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
