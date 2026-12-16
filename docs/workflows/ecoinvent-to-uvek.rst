@@ -20815,6 +20815,25 @@ nor the resin line's fresh solvent and utility balances are public
 in this assessment.
 `Youju Yichang assessment, design capacity and Tables 3.1-15–3.1-17 <https://www.china-uju.com/upload/20221121/2b47defa0810cf.pdf#page=82>`_.
 
+The Yiteng approval separates 1,500 tonnes per year of bisphenol A
+polysulfone from its polyphenylsulfone and polyethersulfone lines.
+The polysulfone feed totals imply 0.666 kg of dichlorodiphenyl
+sulfone and 0.529 kg of bisphenol A per kilogram of design output.
+The report's batch calculation labels the alkali as potassium
+carbonate. The annual feed table labels the corresponding
+0.320 kg per kilogram as sodium carbonate. Near-equimolar doses
+at the reported monomer feed would be about 0.320 kg of potassium
+carbonate or 0.246 kg of sodium carbonate. This supports the two
+monomer quantities as design checks and leaves the alkali
+identity and resulting salt balance open. The approval links
+solvent distillation residues to licensed waste treatment and
+wastewater to two successive treatment plants. It does not
+establish operating quantities for this polysulfone line or an
+upstream inventory for its purchased sulfone monomer.
+`Yiteng assessment, section 3.1.9.2 batch calculation <https://www.zhanjiang.gov.cn/attachment/0/291/291461/2244274.pdf#page=120>`__,
+`Yiteng assessment, annual resin feed totals <https://www.zhanjiang.gov.cn/attachment/0/291/291461/2244274.pdf#page=154>`__,
+`Yiteng approval, resin capacity and treatment requirements <https://www.zhanjiang.gov.cn/attachment/0/293/293147/2254689.pdf>`__.
+
 A separate monomer patent reports a 91.3% yield for the sulfoxide
 intermediate in a test with solvent and distillation-residue recovery.
 After oxidation and methanol finishing, it reaches 99.987% monomer
