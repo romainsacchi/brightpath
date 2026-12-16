@@ -27951,6 +27951,21 @@ processing and external dispatch.
 `Ningxia Jinghong public transfer filing, environmental and production licensing disclosures <https://qxb-pdf-osscache.qixin.com/AnBaseinfo/a9094ac99c502373cef71fa5c3a6b949.pdf#page=71>`__,
 `Ningxia Jinghong 2025 clean-production notice, emissions and waste table <https://www.jhchemical.com/NewsDetails/41.html>`__.
 
+In its December 2025 response to the listing review, Jinghong reports
+company-wide acrolein sales equivalent to 53.97% of production in
+2023, 65.00% in 2024 and 72.41% in January–May 2025. From 2023 to
+2024, external sales rose by 9,633.84 tonnes and internal use rose by
+1,344.77 tonnes. The expansion line alone produced 23,028.39 tonnes
+in 2024 and 11,831.37 tonnes in January–May 2025. The sales ratios
+apply to the company as a whole, so multiplying them by expansion
+line output would give an unsupported estimate of its dispatches.
+The filing confirms that the site serves both markets. A helper for
+the purchased acrolein in record 4055 still needs releases and purge
+quantities specific to acrolein production and loading, with matching
+throughput for the line or equipment that generated them.
+`Ningxia Jinghong listing review response, new-line output <https://pdf.dfcfw.com/pdf/H2_AN202512241807298063_1.pdf?1766604574000.pdf=#page=50>`__,
+`sales and internal use <https://pdf.dfcfw.com/pdf/H2_AN202512241807298063_1.pdf?1766604574000.pdf=#page=53>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
