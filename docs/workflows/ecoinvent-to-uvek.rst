@@ -31109,6 +31109,18 @@ supplier, feed and production route unresolved.
 `Makin, recycled content declaration <https://www.makin-metals.com/about-makin-metal-powders/>`_,
 `Fuheng assessment, capacity, feed and electricity, Tables 2-2 to 2-8 <https://www.fjyx.gov.cn/zwgk/hjbh/hpsp/202108/P020210820332147681171.pdf#page=8>`_.
 
+GRIPM's operating disclosure separates electrolytic copper powders
+from atomized copper-based powders. For 2017–2019, reported copper
+issued to the electrolytic category ranges from 0.978 to 1.000 kg
+per kilogram of reported output. The company explains that these
+annual totals can differ because of work in progress, other inputs
+and transfers between product lines. The atomized category also
+includes substantial tin inputs. Neither ratio is a net yield for
+saleable pure copper powder. Use these totals to check scale only.
+The six Rönnskär purchases still need evidence of the powder route
+and a balance for that route on a finished-product basis.
+`GRIPM exchange filing, section VI and product input table, printed pp. 122–123 <https://static.sse.com.cn/stock/disclosure/announcement/c/202008/000587_20200824_M9C3.pdf>`__.
+
 The Haoteng finishing description also gives a check on the
 denominator of the partial powder screen. Its process specifies
 4 g of antioxidant per kilogram of powder passing through mixing.
