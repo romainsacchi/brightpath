@@ -140,6 +140,17 @@ receiving route and a dust-specific waste model. The existing
 approvals alone are insufficient for these five extensions.
 `CLIC archive 24278693, records 1407, 4242, 4283 and 4301 <https://zenodo.org/records/24278693>`__.
 
+Across the full archive, 15 repeated foreground review questions
+cover 54 distinct exchange positions. Group rows by their recorded
+review rationale to reuse the evidence, then retain the exact
+inventory and exchange identifiers for any approval and replay.
+The foil pretreatment residue is the largest such batch by
+exchange count. One treatment question covers 12 positions in four
+foil inventories and reaches 18 published inventories. The caustic
+soda purchase already reuses a reviewed conversion. The separate
+waste entries share the unresolved rinse-water and salt balance
+described in the collector-foil review below.
+
 Remaining supplier mapping batches
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
