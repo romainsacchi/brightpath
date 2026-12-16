@@ -32209,6 +32209,30 @@ Both archived volumes and the direct water releases are preserved.
 `Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_,
 `Huaihua manganese project assessment, section 4.9.2.1 and Table 4.9-5 <https://www.huaihua.gov.cn/sthjj/c115426/202405/361ef74b0d0d403d8eaa681edab1643e/files/15a1c594fead40b48ba8808be33d46ec.pdf>`_.
 
+The Daxin mine assessment reports 37,374 m³ per year of
+leachate from an operating manganese residue facility. The
+treatment comparison gives 3.34 g/L of manganese before
+treatment and 3.10 g/L after it, with ammonia nitrogen falling
+from 271 to 114 mg/L. The retained manganese returns to the
+electrolytic plant with the water. If the archived 2.34 kg of
+tailings wastewater had this composition and the density of
+water, it would carry about 7.25 g of manganese back to
+production per kilogram of metal. This tests a reuse route.
+It does not establish the composition or destination of the
+CLIC stream.
+
+The Xiushan Sanjiaotan closure design documents another route.
+After the electrolytic plants closed, the leachate could no
+longer be returned to production. The replacement design
+provides separate precipitation, ammonia removal and sludge
+dewatering before discharge. It estimates 120,000 kWh per year.
+At full design throughput of 100 m³/day for 365 days this
+would be 3.3 kWh/m³. It is a capacity-based energy comparison,
+with no measured rate at the lower observed flows. Do not
+transfer it to the operation and reuse case as a fixed factor.
+`Daxin mining assessment, Table 3-2-9 <https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/dzhj/ksdzhj/P020241230633963259446.pdf#page=116>`__,
+`Xiushan Sanjiaotan leachate design, Tables 2.2-4–2.2-7 <https://www.cqxs.gov.cn/bm/sthjj/zwgk_77940/fdzdgknr_77942/zdxmhjyxpj/jsxmhpspqk/202408/P020240812562521574953.pdf#page=26>`__.
+
 An elemental selenium helper would omit oxidation and finishing. A
 public peroxide-route example gives a product yield and a selenium
 recycle stream, but no measured plant utilities or release inventory.
