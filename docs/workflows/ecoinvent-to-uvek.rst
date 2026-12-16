@@ -15397,6 +15397,20 @@ metal. The partial finishing screen scores 8.0–9.8 CTUe, excluding
 the direct cobalt release and residue treatment. This comparison
 shows why the feed assumption matters for freshwater ecotoxicity.
 
+The Yueyang report has an unresolved cobalt balance between the
+process diagram and the element table. The diagram lists 8.918
+tonnes of cobalt chloride and 0.618 tonnes of cobalt carbonate per
+day in the stream labelled W2-1 going to recovery. At the molecular
+weights used in the element table, those quantities carry about
+4.35 tonnes of cobalt per day, nearly 89% of the reported cobalt
+feed. The element table instead assigns almost all feed cobalt to
+the product and just 0.020 tonnes per day to treatment solids.
+The diagram does not reconcile those quantities or identify a
+matching cobalt return. Do not use the liquor composition as a
+fresh input or discharge, or the treatment-solids figure as a
+verified cobalt loss, without resolving the stream labels and recycle.
+`Yueyang assessment, Figure 3-3 and Tables 3-16 and 3-17 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=83>`__.
+
 Tengyuan's operating refinery strips cobalt with hydrochloric acid
 after separating it from nickel, then crystallises the chloride.
 Its public flowsheet confirms how the chloride supply differs from
