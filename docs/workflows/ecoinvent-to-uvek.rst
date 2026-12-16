@@ -20203,11 +20203,24 @@ Its reaction balance generates about 102 kg of crude sulfone and
 acid for the joint batch. Assigning those charges to the sulfone
 alone would charge it for producing the main product. The report
 also recovers hydrochloric and sulfuric acid from the combined
-process. The crude reaction balance does not establish saleable
-monomer yield or the burden of crystallisation and drying. Use this
-as a coproduct scenario only until allocation, product-grade fit,
-and the finishing and treatment balances are supported.
-`Ningxia Huahao project assessment, product and capacity tables and Table 3.2-43 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=197>`__.
+process. The full assessment traces the crude sulfone to about
+82.0 kg of packaged product per batch, including 81.2 kg of active
+monomer. Another 20.3 kg of monomer returns in the crystallisation
+liquor. This gives an 80% single-pass recovery of active monomer.
+It is not a net loss factor. About 146 design batches reproduce
+the planned 11.94 tonnes of product.
+
+On the packaged-product basis, the separate residue workup uses
+0.309 kg of active caustic soda and 6.09 kg of added water per
+kilogram. It sends about 8.18 kg of salt-bearing wastewater from
+that workup to treatment. The subsequent crystallisation lists
+95 kg of chloroform circulating in the mother liquor and 5 kg
+sent to exhaust treatment per batch. The latter is a load before
+treatment, not a measured air release. These figures establish
+which finishing inputs belong specifically to this coproduct.
+The shared reaction still needs an allocation, and the design
+leaves grade fit, finishing energy and final releases unverified.
+`Ningxia Huahao project assessment, product tables and Tables 3.2-43 and 3.2-59–60 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=212>`__.
 
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
