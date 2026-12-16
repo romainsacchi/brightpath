@@ -34700,6 +34700,24 @@ the A100 inventory's own loss accounting. The study excludes fab
 waste treatment and does not establish a complete UVEK helper.
 `Garcia Bardon et al., 2023 logic technology assessment, Figures 2–6 and section III <https://iedm23.mapyourshow.com/mys_shared/iedm23/handouts/28-1_Wed_13242.pdf#page=3>`_.
 
+The 75-mask count cannot be used as the number of EUV exposures.
+TSMC describes using EUV on a few layers of its N7+ process, with a
+single EUV exposure replacing four optical patterning passes for
+some critical features. REEL's tool model gives 7.5 kWh per EUV
+exposure of a 300 mm wafer, excluding facility cooling. At the
+combined A100 area, this is about 0.19 kWh per wafer-wide EUV pass
+before any further yield adjustment. Counting all 75 masks as EUV
+would assign about 14.3 kWh to that tool alone. The workbooks do
+not identify the EUV pass count or the optical, etching and deposition
+steps it displaces. ASML's imec comparison reports about 20% fewer
+total process steps in its EUV scenario, including changes outside
+lithography. An electricity adjustment based on the mask count
+alone cannot establish a match to the native UVEK fabrication
+inventory. Keep the two areas and their explicit loss accounting.
+`TSMC, N7+ patterning, second- and third-quarter 2018 investor calls <https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/chinese/2018/Q3/TSMC%203Q18%20transcript.pdf#page=12>`_,
+`REEL methodology, Table 4.3, lithography tool energy <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=56>`_,
+`ASML 2025 annual report, imec comparison of EUV and optical patterning <https://investor.asml.com/annual-reports/2025/strategy-and-stories>`_.
+
 Imec's May 2025 model results, presented by SCREEN, put N7 with
 EUV at 2.34 kWh and 4.90 L of ultrapure water per square centimetre
 of 300 mm wafer area. Applied to the original 17.98 cm², including
