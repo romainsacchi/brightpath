@@ -22203,6 +22203,20 @@ the low-hafnium feed, shared utilities and waste allocation still
 need a compatible model.
 `Jinghuan plant assessment, Tables 3.2-3–3.2-4 and Figure 3.3-1 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E6%A0%B8%E6%99%B6%E7%8E%AF%E9%94%86%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%8A%80%E6%9C%AF%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%8B%9F%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_367908079_233740911.pdf#page=49>`_.
 
+The Kaibo proposal in Guangdong separates the upstream oxide boundary
+from metal production. It plans to process 8,000 tonnes of zircon sand
+per year and sell 2,340 tonnes of zirconia, 7,100 tonnes of zirconium
+oxychloride and 90 tonnes of hafnia, alongside several other products.
+The two stated zirconia grades have different maximum hafnia contents.
+The proposal gives no grade split. Its facility-wide figures correspond
+to about 1.05 kWh of electricity, 0.36 normal cubic metres of gas and
+60 litres of fresh water per kilogram of incoming sand. The detailed
+separation balance is withheld. These figures give benchmarks for the
+joint plant. Assigning them to the zirconia alone would charge it for
+the other products, and assigning them to sponge would include a metal
+production stage that the proposal does not cover.
+`Kaibo environmental assessment, Tables 4.1-1, 4.1-3 and 4.1-15 and section 4.3.2 <https://27724846.s21i.faiusr.com/61/ABUIABA9GAAgpqblswYo1cSRiQY.pdf#page=76>`_.
+
 The SHIFT6m rear camera, front-camera proxy and light-emitting diode
 inventories (4063, 4064 and 4114) reuse the native regional molybdenum
 supply on the recorded metal-mass basis. The cameras model measured
