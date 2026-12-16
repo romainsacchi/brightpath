@@ -5156,6 +5156,21 @@ releases. They leave finishing and the net dust balance unresolved.
 `US EPA, ferroalloy industry survey, Tables VI-3 and VI-6 and Appendix G <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000YCCS.TXT>`_,
 `Conventional calcium–silicon routes, industrial energy comparison <https://www.sciencedirect.com/science/article/abs/pii/S0038092X19301525>`_.
 
+The European furnace survey groups silicon metal and calcium–silicon
+at 0.1–1.5 kg of smelting dust emitted per tonne of alloy. At the
+recorded 2 g of alloy per kilogram of ferronickel this would add
+0.2–3 mg of smelting dust per kilogram of ferronickel. This is a
+comparison across furnace types, without a particle-size split.
+The Shandan site instead reports a single monitored outlet shared
+by several alloys. It pelletizes collected dust and returns it
+to the furnace, and reports separate uses for slag. Its 44.75-tonne
+annual particulate figure is a permit limit for the whole site.
+Neither the limit nor the mass of captured dust gives an emission
+factor for calcium–silicon alone. A helper needs the net returns,
+releases and finished alloy output for a consistent supply route.
+`European non-ferrous metals reference, Table 8.12 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=878>`__,
+`Shandan alloy plant environmental disclosure, emissions and solids <https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html>`__.
+
 The Ketong commissioning report provides a check on a later stage.
 Its induction shop uses 1,555 tonnes per year of internally supplied
 calcium–silicon to make an iron-treatment additive. The shop reports
