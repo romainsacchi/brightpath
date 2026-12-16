@@ -6670,6 +6670,18 @@ wastewater sludge.
 `Ganzhou Longnan separation design, section 4.5.2.4 and Table 4.5-24 <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202309/c4c204349ba6429086989fb379c1d5a3/files/b21c3ac1a68f4c5b8dd741cf24640134.pdf#page=115>`__,
 `Survey of southern Chinese ion-adsorption rare-earth residues, section 3.2 <https://html.rhhz.net/ZGFSWS/HTML/2019-3-299.htm>`__.
 
+The Longnan Baogang Xinli approval explicitly sends sludge from
+its combined industrial wastewater plant to building-material
+manufacture. The project recycles magnet scrap. It treats high-salt
+water separately before combining the remaining liquid with other
+plant wastewater. Its high-salt pretreatment cake follows a separate
+route that depends on waste testing. This confirms that recovery as
+a raw material can apply to wastewater sludge itself. The approval
+does not identify the building product, the conditioning of the
+cake or the material it replaces. It gives no basis for assigning
+the recovery route or an avoided-product credit to Sanming.
+`Ganzhou approval for Longnan Baogang Xinli, wastewater and solid waste conditions <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202503/53b87dcf631844e692f8a2559a67e37e/files/a869b8af8c624a7abba0311f50709084.pdf#page=6>`__.
+
 The Dingnan Dahua separation design gives a more specific landfill
 comparison. It specifies 45% water in the ordinary wastewater
 neutralization cake, which contains calcium oxalate, calcium hydroxide
