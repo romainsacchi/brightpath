@@ -9687,6 +9687,20 @@ composition without evidence.
 `Cotton Incorporated, full LCA, Table 7-3 <https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=149>`_,
 `Cotton Incorporated, treatment assumptions and Table 3-15 <https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=56>`_.
 
+The report's model documentation identifies the softener as a
+fatty-acid amino compound and uses a C6 fluorocarbon for both the
+water and soil repellents. These are background modelling choices.
+The example survey form's silicone softener is a separate entry and
+does not establish that the T-shirt inventory uses silicone. Scaling
+the finishing table's 1,190 kg of incoming dyed fabric to the coat's
+0.532 kg input gives about 58 g of softener product, 13.8 g of
+water repellent and 1.4 g of soil repellent. The original coat
+inventory specifies none of those functions or grades. Use the
+survey's heat, power and water as benchmarks. Importing the whole
+recipe would add a fluorinated repellent treatment without evidence
+that it belongs in the coat's finishing service.
+`Cotton Incorporated, Annex C, finishing-agent models, and Annex D, Table 7-3 <https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=131>`__.
+
 In the Indian mill, the separate shrink-control and wrapping step
 adds 0.143 kWh, 3.36 MJ of hardwood heat and 2.5 g of polypropylene
 sheet per kilogram. Using the same UVEK supplies as the 30% active
