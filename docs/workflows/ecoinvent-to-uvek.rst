@@ -9895,6 +9895,21 @@ before an approved dyeing helper can use this scenario.
 `Zhejiang Yide exchange filing, reactive black YD-BH balance, printed p. 8-1-92 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202205/RAS_202205_00018097235CF93FE611640FBC6F8A3F.pdf#page=93>`_,
 `H-acid mother-liquor recovery assessment, 2023 operating balance, Table 3-10 <https://zhengxin-pub.cdn.bcebos.com/tender/b661fd462de3d952772985783d05044e/1.%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E7%82%B9%E5%87%BB%E9%98%85%E8%AF%BB%EF%BC%89.pdf#page=79>`_.
 
+Yide's environmental assessment independently identifies YD-BH as
+one of four dye powders made at the existing site. It reports 4,055
+tonnes of YD-BH powder in 2016. Across the four powders, 6,700 tonnes
+feed 10,000 tonnes of formulated dye, with the rest of the powder sold
+directly. The aggregate ratio of 0.67 kg of powder per kilogram of
+formulated dye cannot be assigned to YD-BH alone or used to rescale
+the published YD-BH recipe. The assessment also gives a black-dye
+scrubber outlet measurement of 2.64 g of hydrogen chloride, 1.48 g
+of aniline compounds and 0.37 g of nitrogen oxides per hour. Use
+these as monitored rates for the synthesis vent. The measurements
+give no contemporaneous output and exclude the separate spray-tower
+exhaust. A documented black-dye scenario still needs grade-specific
+formulation, utility and release totals on a common output basis.
+`Zhejiang Yide environmental assessment, Tables 1-1, 3-26 and 3-35 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=8623a95ed06a4bbdbf2433826b31cff6.pdf>`__.
+
 The Zhejiang Jinguang assessment gives matched 2018 purchases and
 output for the para ester. Per kilogram of reported product, the
 line used 1.47 kg of active chlorosulfonic acid, 0.438 kg of active
