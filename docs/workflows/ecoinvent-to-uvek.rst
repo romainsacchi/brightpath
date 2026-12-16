@@ -33294,6 +33294,21 @@ exchange represents one of the mill streams.
 `Ontario Strathcona air approval, decision details <https://ero.ontario.ca/notice/019-3983>`__,
 `Glencore tailings facility register, Canadian nickel entries <https://www.glencore.com/.rest/api/v1/documents/static/af13892b-ecdc-4115-91ab-4703e360e6f3/2024%2BSD%2BTSFs%2Btable%2BV%2B20240726-4%2BAT-.pdf#page=5>`__.
 
+The 1996 Strathcona treatment study gives a later historical split
+than the 1975 survey. Its typical daily balance for 10,000 tonnes of
+ore includes 5,000 tonnes of sand tailings for backfill, 1,500 tonnes
+of pyrrhotite tailings and 1,500 tonnes of slimes. The remaining 2,000
+tonnes are concentrate. On that reported mass basis, 62.5% of tailings
+go to backfill and the two other streams account for 18.75% each.
+If the workbook's 22 kg of beneficiation tailings followed the same
+split, 13.75 kg would go to backfill and 8.25 kg to the two other
+streams. Treating all 22 kg as impounded would charge 2.67 times that
+mass to impoundment. The treatment study gives separate acidity and
+reuse information for the mixed site water. It does not establish a
+matched water and release balance for the two waste streams or
+identify the mine and reporting period behind CLIC 3882.
+`Lakefield Research, Strathcona subaqueous deposition study, section 1 <https://mend-nedem.org/wp-content/uploads/PCA-1.pdf#page=9>`__.
+
 The Strathcona wastewater approval traces mine dewatering and process
 water into a shared system with oxidation, lime neutralisation and
 a polishing reservoir. It allows precipitated metal hydroxides from
