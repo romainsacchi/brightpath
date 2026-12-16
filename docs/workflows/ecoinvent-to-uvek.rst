@@ -26903,6 +26903,20 @@ CO₂ input is explicitly specified in the SHIFT6m file and is unchanged.
 `Fairphone 1 assessment, grouped process P4089 <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87>`_,
 `Published CLIC archive, record 4194 <https://zenodo.org/records/24278693>`__.
 
+The Fairphone report gives 0.814 g of identified material and 1.028 g
+of unidentified material for the speaker and earpiece. Their 1.842 g
+sum explains the scale of the copied inputs. Dividing the donor's
+per-group inputs by 0.001842 kg gives the observed multiplier of about
+543. Reversing that normalization on the archived 0.442 kg inductor
+effort gives 0.814 g, matching the donor's assembly-effort basis.
+The nine archived material rows also sum to 0.4425 kg on their current
+scale. This identifies a plausible kilogram-normalized audio proxy
+inside a record with a one-microphone reference. Reversing the
+normalization gives the donor group's quantities. It still leaves the
+share for one microphone and any overlap with the separately modeled
+speaker and earpiece unresolved.
+`Fairphone 1 assessment, Table 5 discussion and grouped inventory P4089 <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=36>`__.
+
 The separate SHIFT6m earpiece and speaker records (4193 and 4196)
 reproduce the Fairphone material table's copper masses exactly, but
 their background links point to mined copper concentrate. The speaker
