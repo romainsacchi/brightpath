@@ -22582,6 +22582,23 @@ exclude the long-lived radioactive residues stored separately.
 `CFDT Framatome, 2025 agreement and progress update <https://www.cfdtframatome.fr/media/Actualites/Document/2025/Novembre/Suivi_de_linteressement_2025.pdf#page=1>`_,
 `CFDT Framatome, 2024 agreement <https://www.cfdtframatome.fr/media/Actualites/Document/2024/Juin/Interessement_Avenant_2024.pdf#page=1>`_.
 
+The November 2022 inspection reports 164.5 tonnes of waste incinerated
+in 2021, compared with 126.97 tonnes in 2025. The 2021 throughput was
+about 30% higher. The earlier inspection explicitly identifies wet
+Kroll pit-cleaning sludge in the incinerator's waste handling area.
+Liquid draining from the stored waste goes to the plant's chemistry
+wastewater station. The thermal oxidiser uses natural gas, and its
+accepted waste list excludes radioactive residues. The March 2024
+inspection also confirms that the Kroll workshop's waste trays go to
+thermal treatment and that cooling water is reused internally. The
+water diagnostic omitted the wastewater stations, oxidiser and gas
+scrubbers from its breakdown. A helper needs separate exchanges for
+the wet residue treatment and the captured drainage unless one verified
+service includes both. The inspection figures give neither the wet
+sludge share nor the fuel, water or releases per kilogram treated.
+`Jarrie November 2022 inspection, findings 10, 12 and 15–16 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/mJmtTVncRb96PPeJ8j9pR1wlgKhNMdXn#page=14>`_,
+`Jarrie March 2024 inspection, findings 4–5 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/7PniJDjJkBlXDny6vOZPWXB70ULUcFzg#page=6>`_.
+
 The French disposal study treats the long-lived radioactive residues
 from chlorination and purification separately. It projects storage
 inventories of 4,595 and 1,360 tonnes respectively for 2050, with final
