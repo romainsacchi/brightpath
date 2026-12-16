@@ -49510,6 +49510,18 @@ moisture and custody of the collected solids.
 `South African Water Research Commission, NATSURV 17, section 3.2 <https://wrcwebsite.azurewebsites.net/wp-content/uploads/mdocs/TT%20705%20web.pdf#page=57>`_,
 `South African environmental compliance report 2012–13, Highveld entry <https://cer.org.za/wp-content/uploads/2013/11/NECER-2012-13.pdf#page=49>`_.
 
+Highveld's Iron Making Plant 1 prospectus still lists dry handling
+of precipitator dust as an option to investigate because of water
+and slime management. The annual report identifies both electrostatic
+precipitators and wet Venturi scrubbers at the iron plant. The fact
+that a precipitator captures particles does not establish their
+moisture at disposal. Keep the landfill scenario for record 1417
+separate from the unidentified receiving routes for records 1407 and
+5017. A solids measurement at dispatch or receipt would give a basis
+for converting the recorded waste mass to dry mass in a helper.
+`Highveld Iron Making Plant 1 prospectus, environmental considerations, printed p. 16 <https://evrazhighveld.co.za/winddown/prospectuses/IRON%20PLANT1PROSPECTUS%202018%20Jan%202018%20%28External%29.pdf#page=17>`__,
+`Highveld 2010 annual report, iron-plant emissions controls <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20Final%202010.pdf#page=157>`__.
+
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
 release change report renames it to light soda ash without an amount
