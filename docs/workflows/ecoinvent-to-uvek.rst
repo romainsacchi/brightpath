@@ -7160,6 +7160,16 @@ dry solids. TianGong's transcription of the Sanming source repeats the
 `Xiamen Tungsten, 2017 annual report, printed p. 69 <https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=4418683&stockid=600549>`__,
 `TianGong, Fujian separation inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=3517a142-304c-42d8-bd19-83ac87efe846&version=00.01.005>`__.
 
+The operating Changting plant's 2020 half-year report names a local
+contractor for both smelting residue and wastewater neutralization
+residue. It lists household waste sent to landfill and hazardous waste
+sent to licensed handlers separately. The disclosure establishes a
+separate contractor route for neutralization residue in Fujian. It gives
+neither the contractor's treatment process nor the cake solids fraction.
+For Sanming, the needed evidence is the source stream and mass basis in
+the 2015 design, followed by the planned receiver's treatment process.
+`Xiamen Tungsten, 2020 half-year report, pp. 67–68 <https://static.cninfo.com.cn/finalpage/2020-08-22/1208227718.PDF#page=67>`__.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
