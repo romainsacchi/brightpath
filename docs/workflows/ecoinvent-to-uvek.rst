@@ -29279,6 +29279,21 @@ the source's allocation and RAWCLIC's substitution.
 `South African Department of Mineral Resources, sulfur production and imports, sections 4.2 and 6.2 <https://www.dmre.gov.za/LinkClick.aspx?fileticket=VfoHOZKNa5o%3D&portalid=0#page=14>`_,
 `RAWCLIC gold and silver workbooks <https://zenodo.org/records/15075067>`_.
 
+For the Australian gold and silver credits, contemporaneous records
+identify two plausible outside supplies with different production
+routes. CSBP made acid from imported or refinery sulfur, while the
+Kalgoorlie nickel smelter made it from captured sulfur dioxide.
+WMC reports 532,103 tonnes of acid from that smelter in 2001 and
+489,568 tonnes in 2002. Most went to nickel laterite operations.
+These are observed volumes for one supplier, so they cannot be
+used as market shares or to identify the supply displaced by the
+gold sector's acid. Keep the two routes separate in any sensitivity
+comparison for CLIC 4543 and 4942. Reusing the approved plant-gate
+purchase proxy would assume an avoided mix that the study never
+specified and would bypass the question of delivery to the acid user.
+`Western Australian Government, commissioning of the Kalgoorlie acid plant <https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/WMC-Resources-Limited-commended-building-Kalgoorlie-sulphuric-acid-plant-19961004>`__,
+`WMC Resources, 2002 Form 20-F, Kalgoorlie nickel operations <https://www.sec.gov/Archives/edgar/data/1208222/000095013003003527/d20f.htm>`__.
+
 The same tables record elemental mercury as a material input. The
 reported regional mass ratios match all three allocated workbook
 exchanges. Reuse native primary liquid mercury by kilogram at the
