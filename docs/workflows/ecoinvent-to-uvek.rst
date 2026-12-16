@@ -33433,6 +33433,19 @@ quantities refer to the main solutions.
 `Fab 15B water permit, T01 reagent and sludge sections <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000076335&file=A000076335.pdf&type=Link&type2=Rule&type3=CareerSewer#page=296>`_,
 `TSMC, September 2021 start of cryolite recovery at Fab 15B <https://esg.tsmc.com/zh-Hant/articles/18>`_.
 
+The earlier Fab 15 water audit reports 2.13 mg/L of
+tetramethylammonium hydroxide in Fab 15B wastewater after on-site
+controls. It also confirms that the receiving facility was the
+science park treatment plant. Combining that concentration with
+the separately reported 2021 sewer volume gives an illustrative
+12 g per incoming wafer at the park inlet. The records cover
+different reporting periods and the concentration is not specific
+to N7. This is a treatment load, with no measured release to the
+river after park treatment. The packaged UVEK:2025 catalog has no
+named flow for this substance. A generic sewage link or a direct
+water emission would miss the documented treatment boundary.
+`Alliance for Water Stewardship, Fab 15 certification, 2020 audit, indicator 3.3.4 <https://a4ws.org/wp-content/uploads/2021/04/AWS-000249-TSMC-Taichung-Fab-15-2021-CERTIFICATION-REPORT.pdf#page=45>`__.
+
 TSMC's 2021 report identifies a separate route for dilute
 isopropanol wastewater. In its case study covering Fab 15B and
 Fab 18A, the separated stream goes through biological treatment
