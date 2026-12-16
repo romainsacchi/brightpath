@@ -27510,6 +27510,22 @@ the link blocked until the quantity and its intended stage are known.
 `Arvidsson et al., supporting Tables S4–S5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02084-3/MediaObjects/11367_2022_2084_MOESM1_ESM.pdf#page=7>`_,
 `Tenke Fungurume technical report, sections 5.2.5 and 23.2 <https://www.sec.gov/Archives/edgar/data/1377085/000120445909000571/exh991.htm>`_.
 
+The 2007 Tenke design specifies 46% solids by mass at the pipeline
+to the lined pond, after combining and neutralizing the processing
+residues. Even if the 49.56 kg archived at the mine referred to
+slurry at that concentration, it would still imply 22.8 kg of dry
+residue per kg of mined ore. Moisture alone therefore cannot explain
+the discrepancy. If the 49.56 kg instead belonged to one kilogram
+of the downstream cobalt hydroxide, the recorded 93.09 kg ore
+demand would give 0.532 kg of tailings per kg of ore. The latter
+is a check on a possible denominator error. It cannot establish
+that the archived value was calculated on that basis or distinguish
+sulfidic residue from the combined slurry. The source worksheet
+needs to identify the stage and mass basis before a treatment
+supplier can be selected.
+`Tenke Fungurume assessment, section A4.4.3 <https://www3.dfc.gov/environment/eia/tenke/Volume%20A%20ESIA%20Introduction%20and%20Project%20Description.pdf#page=195>`__,
+`BAT4EVER cobalt workbook, mining and crude hydroxide rows 112–157 <https://zenodo.org/records/12724733>`__.
+
 The BAT4EVER sulfate and carbonate recipes copy the 32% caustic soda
 solution masses from Tables 4 and 5. The quantities relative to
 kerosene or ammonium bicarbonate confirm the solution basis. The
