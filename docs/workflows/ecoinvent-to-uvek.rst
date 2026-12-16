@@ -23552,6 +23552,19 @@ supplies the whole exchange.
 `AA7075 stir-casting experiment, Figure 1 and Table 4 <https://doi.org/10.1155/2022/2381425>`_ and
 `European Commission foundry reference, executive summary on energy use <https://mepr.gov.ua/wp-content/uploads/2023/07/sf_bref_0505_1-eng.pdf#page=6>`_.
 
+A published review gives an indicative stir-casting demand of
+40–80 MJ per kilogram of metal-matrix composite. Applied to the
+19.3% metal-matrix share, it would imply 7.7–15.4 MJ per kilogram
+of the combined purchase. The review cites an A380 and fly-ash
+experiment for that range. Its worked example assumes an AA6063
+sheet with 4% silicon carbide and adds cryorolling and finishing
+separately. The public sources provide no metered inventory or
+electricity and fuel split for either GENESIS alloy. Keep the
+range as a sensitivity check and exclude cryorolling and finishing
+from a stock model unless the supplied material requires them.
+`Stir-casting and cryorolling review, Tables 3–4 <https://www.mdpi.com/2504-477x/10/2/95#sec12-jcs-10-00095>`__,
+`Chaurasiya and Singh, primary stir-casting study, abstract and data availability <https://link.springer.com/article/10.1007/s41660-023-00355-6>`__.
+
 For the ceramic composite, one published laminate model uses 40%
 continuous SiC fibre and 60% matrix by mass. Its three manufacturing
 routes report different electricity ranges. Table 1 gives
