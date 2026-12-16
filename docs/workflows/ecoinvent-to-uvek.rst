@@ -46888,6 +46888,21 @@ shows why leaving this gas out can materially affect a Chinese
 monomer proxy.
 `Wang et al., Chinese atmospheric measurements and feedstock assumptions, section 3.3 <https://research-information.bris.ac.uk/ws/portalfiles/portal/404929409/Final_clean_EST-PFC-318.pdf#page=15>`_.
 
+The 10,000 tonne/year Dongyue design routes 297.14 tonnes per year of
+PFC-318 in monomer distillation residue to the shared incinerator.
+That is 29.7 g sent for treatment per kilogram of TFE at design
+output. If the unit destroyed 99% of that specific gas, the residual
+would add about 3.0 kg CO₂-equivalent per kilogram of TFE. At 99.99%
+destruction it would add about 0.03 kg. The permit's general design
+removal target provides no measured PFC-318 destruction rate. Its
+stack forecast gives no PFC-318 result. These scenarios cover that
+waste stream alone and exclude leaks. The exact CLIC monomer purchases
+remain open pending a supported release factor and a compatible
+elementary flow in the target catalog.
+`Dongyue incinerator design, Tables 3-51 and 3-52 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=121>`_,
+`Dongyue stack forecast, Table 3-55 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=129>`_,
+`IPCC AR6, 100-year factors, Table 7.SM.7 <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_.
+
 Dongyue's affiliate also documents the delivery boundary. The two
 sites metered about 6,740 tonnes of TFE transferred by pipeline up
 to September 2024. In the first half of 2025 the affiliate used all
