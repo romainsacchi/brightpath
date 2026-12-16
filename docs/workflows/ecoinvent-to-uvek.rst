@@ -23181,6 +23181,23 @@ and processing scope have yet to be matched to Jarrie's feed.
 `Framatome, Jarrie feedstock description <https://www.framatome.com/en/implantations/jarrie/>`__,
 `Tongsheng environmental assessment, Tables 6–7 <https://public.xinmi.gov.cn/attachment/%E9%83%91%E5%B7%9E%E5%90%8C%E7%9B%9B%E6%96%B0%E6%9D%90%E6%96%99%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73000%E5%90%A8%E7%BA%B3%E7%B1%B3%E6%B0%A7%E5%8C%96%E9%86%86%E7%B2%89%E4%BD%93%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE.pdf?luc0AFZ9weqSIgQhgqDWtgrnlPbBfSLIG_uLYtKzZV_-C1H4YodRdrTqAAlo0vNiZK4XeG7NF_CRzXLKq3ipoa7OE8KAZn0W=#page=9>`_.
 
+The local industrial disclosure documents Jarrie's switch from
+zircon sand to fused zirconia and the resulting removal of on-site
+silicon tetrachloride production and storage. Model the upstream
+fusion plant separately when using current Jarrie operations.
+The IAEA reports that zircon fusion can produce silica fume for sale
+or for landfill, depending on the plant. It also documents a shift
+of radium and volatile lead and polonium radionuclides into the
+silica fume and off-gas collection system. Captured fume is a
+separate material flow from any measured stack release. The
+Tongsheng design identifies a saleable silica stream for its own
+plant. Matching Jarrie's feed still requires the fusion supplier
+or a representative route with its own coproduct destination and
+emissions. An older direct-zircon chlorination inventory would
+carry a different on-site process and coproduct.
+`Jarrie public industrial disclosure, CEZUS process change <https://www.echirolles.fr/sites/default/files/2021-03/Risques%20industriels.pdf#page=14>`__,
+`IAEA, zircon fusion residues and measured activity, sections 7.1.3 and 7.2.1 <https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1289_Web.pdf#page=92>`__.
+
 The public Nuss and Eckelman inventory is for a finished metal ingot.
 It estimates energy from titanium production and omits the detailed
 chlorination and hafnium-separation inventory. Lundberg describes these
