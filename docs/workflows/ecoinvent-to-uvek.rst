@@ -32592,6 +32592,26 @@ available by request.
 `RAWCLIC nickel workbook, PR11 rows 71 and 130 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_ and
 `Nickel Institute, 2021 nickel sulphate summary, p. 2 <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf#page=2>`_.
 
+A Canadian pyrrhotite survey gives another check on the concentrator
+and smelter boundary. The survey reports that Strathcona rejected
+about 85% of its pyrrhotite during selective flotation. Thompson
+historically sent this mineral to smelting, whereas its later stored
+tailings contained about 14% pyrrhotite on average. This difference
+shows why Canadian location and a nickel-sulfide ore description
+cannot determine the same waste composition or disposal service.
+The 85% value is the fraction of the mineral rejected at the mill.
+It cannot be used as the solids fraction or the disposal share of
+the CLIC exchange.
+
+The separate Crawford feasibility study reports low acid generation
+potential for its dunite and peridotite tailings, with 0.1% sulfur or
+less. It still flags chromium VI in some preliminary leaching tests.
+Potentially acid-generating tailings and these low-sulfur residues
+need separate checks on drainage and leaching. Crawford's results
+give no equivalent for the archived tailings treatment.
+`Rezaei et al., Canadian pyrrhotite survey, milling and inventory sections <https://doi.org/10.1080/00084433.2017.1361671>`__,
+`Crawford feasibility study, section 20.4.1 <https://wp-canadanickel-2025.s3.ca-central-1.amazonaws.com/media/2024/12/Crawford-NI-43-101-FINAL-REPORT_Nov24_R2.pdf>`__.
+
 The worldwide RAWCLIC workbook also counts both tailings rows in its
 combined nickel sulfate inventory. It calls mining, concentration and
 matte production as separate stages. Per kg of nickel sulfate it calls
