@@ -22547,6 +22547,25 @@ to transfer those quantities to its plant.
 `Rio Tinto Sorel-Tracy commissioning disclosure <https://www.sec.gov/Archives/edgar/data/863064/000162828022015867/ex04d06nascandiummr.htm>`__,
 `Titanium residue recovery, WO2014110216A1, paragraphs 0055–0062 <https://patents.google.com/patent/WO2014110216A1/en>`__.
 
+Rio Tinto's bench tests help distinguish recovery from final
+purification. The gel-resin column transfers 73% of the scandium
+from an already concentrated feed of 4.7 g Sc/L to its eluate.
+That requires about 190 L of concentrate per kilogram of oxide
+equivalent in the eluate, before precipitation and calcination
+losses. The test sends 2.7% of the feed's thorium to the scandium
+eluate and strips thorium from the loaded resin separately with
+acid. The calcined product contains about 410 mg thorium per kg.
+A second bench test with a different resin reports 56 mg/kg and
+collects scandium from the liquid passing through the column.
+
+An oxide helper based on either test must account for making the
+concentrate from the original residue and for the thorium-bearing
+streams sent to treatment. Measured thorium in the feed, process
+liquids or product does not establish a release to the environment.
+The tests reuse the resin over several cycles and give no basis for
+its plant-scale replacement rate or for final releases after treatment.
+`Rio Tinto purification patent, Examples IV and V <https://patents.google.com/patent/CA3158475A1/en#description>`__.
+
 The Shandong Dongjia assessment describes a separate 3.5-tonne-per-year
 oxide line that stopped after trial operation. Of the roughly 170,000
 tonnes of spent acid generated annually, around 160,000 tonnes went
