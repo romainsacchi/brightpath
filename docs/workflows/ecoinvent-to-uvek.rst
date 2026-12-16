@@ -11502,6 +11502,22 @@ recovery and disposal open.
 `Zhejiang Mingdao project assessment, Table 2-3a, Table 4-9 and Figure 4-1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3235/site/attach/0/c6f2bef20b814dcc94a049d8fc252ae3.pdf#page=54>`__,
 `Jianhu environmental assessment, aluminium foil chemical cleaning flow diagram <https://www.jianhu.gov.cn/module/download/downfile.jsp?classid=0&filename=ef246350cef64259a0a093eb7dad0dfc.pdf#page=35>`__.
 
+The Yongjie assessment separates a battery aluminium foil-stock
+line from the wider mill. Its design uses a potassium hydroxide
+wash and indirect steam heating. The line reports 4,625.3 tonnes
+of wastewater per year sent to the municipal sewer after on-site
+pretreatment. At the named capacity of 50,000 tonnes of foil stock,
+this gives about 0.093 litres per kilogram assuming water-like
+density. The associated sewer-bound chemical oxygen demand is
+about 4.6 mg per kilogram of stock. These are design ratios for
+the whole foil-stock line, including its rolling operations.
+The report lists 3,361 m³ of water input and separately reports
+the larger wastewater flow. Those entries do not close a water
+balance and give no isolated flow for the spent alkaline bath.
+The published values cannot stand in for the missing collector-foil
+bath or rinse volumes in the CLIC recipes.
+`Yongjie assessment, Tables 2.3-9 and 2.3-11 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3249/site/attach/0/5af82a7204954bfd9281e9bb9ff30123.pdf#page=45>`__.
+
 A treatment trial for aluminium surface finishing shows a route
 that accepts both spent baths and rinse water. It adjusts the
 mix to precipitate aluminium and then separates the filter cake
