@@ -47518,6 +47518,20 @@ process boundary and the treatment stages. It leaves the per-kilogram
 inventory unresolved.
 `Environment Agency, Hillhouse permit, Tables S3.1 and S4.2–S4.3 <https://assets.publishing.service.gov.uk/media/5a82c67ae5274a2e87dc2eb8/Application_Variation_-_Notice_of_Variation_and_Consolidation_Issued__pdf_.pdf#page=22>`_.
 
+The Environment Agency's 2026 review of Hillhouse confirms that its
+monomer distillation residues normally go to thermal treatment.
+The permit also requires reporting the hours and occasions when
+waste gas is vented through alternative points while treatment is
+unavailable. The agency found no public data that verify the
+destruction efficiency at this facility. Its separate scrubber
+removal figures concern a processing aid from polymer drying.
+Those figures cannot fill the monomer-stage emissions gap. Use the
+annual operating and outage records to check the monomer treatment
+boundary. The permit's per-tonne reporting fields for TFE and HF
+refer to tonnes of product and do not establish a monomer denominator.
+`Environment Agency, November 2026 review, section 3.5.1 <https://assets.publishing.service.gov.uk/media/6aedf99ca9bae1ad0d15b9a9/Characteristics_of_airborne_per-_and_polyfluoroalkyl_substances_emissions_from_regulated_sites_-_report.pdf#page=46>`_,
+`Hillhouse permit, Tables S4.2 and S4.3 <https://assets.publishing.service.gov.uk/media/5a82c67ae5274a2e87dc2eb8/Application_Variation_-_Notice_of_Variation_and_Consolidation_Issued__pdf_.pdf#page=37>`_.
+
 The US EPA's 2024 HFC data give reported release totals
 at facility level. The EPA assesses the HFC-23 loss limit against
 the quantity made on each production line and withholds those
