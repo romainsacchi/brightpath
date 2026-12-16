@@ -50436,6 +50436,20 @@ separate treatment and release figures for the other fluorinated gases.
 `ECETOC assessment, direct climate estimate and atmospheric fate <https://www.ecetoc.org/wp-content/uploads/2021/10/JACC-042.pdf#page=19>`_,
 `Public ILCD tetrafluoroethylene air-flow record <https://plasticseurope.lca-data.com/datasetdetail/elementaryFlow.xhtml?uuid=08a91e70-3ddc-11dd-995c-0050c2490048>`__.
 
+The Gansu Juhua assessment pairs a 105,000 tonne per year monomer
+design with a separate monomer-unit emissions forecast. Its fresh
+HCFC-22 feed is 1.86 kg per kg of monomer. The much larger recovered
+HCFC-22 circulation is internal. The forecast gives 0.134 tonnes of
+PFC-318 per year at the incinerator outlet and 0.004 tonnes from
+monomer-unit leaks. Together these are about 1.31 mg per kg at design
+output, or 0.013 kg CO₂-equivalent at the IPCC 100-year factor.
+The stack figure assumes 99% removal. The assessment separately
+lists leaks at the precursor and hexafluoropropylene units. This
+gives a consistent design scenario for the monomer step. Using it for
+the aircraft inventories still requires evidence on operating emissions
+and a way to retain the distinct fluorinated air flows in UVEK.
+`Gansu Juhua assessment, fluorine balance and printed pp. 306–307 <https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf>`__.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
