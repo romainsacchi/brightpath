@@ -47714,6 +47714,25 @@ treated waste, and a way to represent those releases.
 `Huaxia Shenzhou assessment, Table 2.3-21, superheater stacks <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6616514acbc9b8d285715404_d875fe4e95d939e2d892d238cc0f9449.pdf#page=95>`__,
 `Huaxia Shenzhou assessment, Tables 2.3-24, 2.3-27 and 2.3-30, leaks, wastewater and residues <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6616514acbc9b8d285715404_d875fe4e95d939e2d892d238cc0f9449.pdf#page=104>`__.
 
+The published atmospheric estimate for tetrafluoroethylene itself
+gives a lifetime of about 1.9 days and a direct 100-year global
+warming potential of 0.021. Applying that estimate to the Huaxia
+site-wide leak sensitivity above gives about 2.7 mg CO₂-equivalent
+per kilogram of monomer for TFE itself. The calculation does not
+cover HFC-23, other by-products or non-climate impacts. It helps
+identify which missing releases drive the climate uncertainty.
+
+The public ILCD flow for TFE uses the exact CAS number and records
+kilograms to non-urban air or from high stacks. That provides a
+reference identity for a potential catalog extension. It does not
+establish a UVEK 2025 flow or justify assigning an entire equipment
+leak to the high-stack compartment. A supplier model still needs
+the plant's allocation between monomer and polymer production and
+separate treatment and release figures for the other fluorinated gases.
+`Acerboni et al., atmospheric lifetime study <https://pure.au.dk/portal/en/publications/atmospheric-degradation-and-global-warming-potentials-of-three-pe/>`_,
+`ECETOC assessment, direct climate estimate and atmospheric fate <https://www.ecetoc.org/wp-content/uploads/2021/10/JACC-042.pdf#page=19>`_,
+`Public ILCD tetrafluoroethylene air-flow record <https://plasticseurope.lca-data.com/datasetdetail/elementaryFlow.xhtml?uuid=08a91e70-3ddc-11dd-995c-0050c2490048>`__.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
