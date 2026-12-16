@@ -41299,6 +41299,21 @@ documented waste breakdown. The exchange masses are preserved.
 `IAI North America and Europe product sheets, cells G96–H97 and K96–L97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `RAWCLIC aluminium workbook, PR3 rows 56–57 and PR4 rows 144–145 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+For Oceania alumina (4335), both rows cover 100% of the surveyed
+production. The existing correction at exchange 14 deducts
+4.461 g of hazardous waste from the 18.108 g landfill total per
+kilogram of alumina, leaving 13.647 g for the reviewed non-hazardous
+treatment. Exchange 15 retains the 4.461 g hazardous fraction.
+Its incineration label conflicts with the survey's landfill heading.
+This is now a receiving-treatment question, with no further
+subtraction needed. The same operation cannot be applied to
+unmatched survey rows. The Canadian anode-paste table reports
+a hazardous average above its total average, and the two rows
+use different reporting coverage. This comparison
+illustrates the risk of extending the correction by row label alone.
+`IAI Oceania and Canada product sheets, cells E96–F97 and G96–H97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC Oceania alumina, PR2 rows 51–52 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__.
+
 The survey methodology excludes blank responses from each row's
 production denominator. Multiplying each mean by its coverage puts
 the *reported masses* on a common regional production denominator.
