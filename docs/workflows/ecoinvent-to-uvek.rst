@@ -41314,6 +41314,24 @@ illustrates the risk of extending the correction by row label alone.
 `IAI Oceania and Canada product sheets, cells E96–F97 and G96–H97 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
 `RAWCLIC Oceania alumina, PR2 rows 51–52 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__.
 
+Two Western Australian sources narrow the landfill comparison.
+Wagerup sends certain non-process waste to its Class II landfill
+and uses a separate disposal face for solid process waste such
+as scale. Its bauxite residue has a separate storage route.
+Kwinana's 2019 licence distinguishes the Class II cell from
+other waste in the residue area and requires both clay and
+synthetic liners for cells receiving contaminated soil from
+spills. It also requires a waste register by receiving cell.
+These routes cannot be distinguished by the survey's hazardous
+label alone. For exchange 15, native UVEK red-mud disposal
+would duplicate a separately modelled residue. Its generic
+hazardous routes use incineration or underground deposit.
+Available residual-landfill operation and construction can be
+considered as components once a receiving class and the waste
+composition or a representative leachate model are established.
+`Wagerup residue management strategy, section 7.6.2 <https://aacomaua.apps.alcoa.com/australia/en/pdf/2017-wagerup-refinery-ltrms.pdf#page=40>`__,
+`Western Australian DWER, Kwinana licence L5245/1967/14, conditions G6–G7 <https://www.der.wa.gov.au/component/k2/item/download/9349_fd28273e4d4aa0a0c10e5a722be898d7#page=9>`__.
+
 The survey methodology excludes blank responses from each row's
 production denominator. Multiplying each mean by its coverage puts
 the *reported masses* on a common regional production denominator.
