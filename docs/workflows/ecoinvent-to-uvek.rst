@@ -166,11 +166,11 @@ among their observed migration branches.
   blocker. Approving any one input reduces the mapping backlog, while all
   three approvals are required for that inventory to convert.
 
-The 16 December full replay at ``c9f0f321`` verified 4,532 of 4,731
-published inventories individually and 3,918 with their full
-foreground dependencies. The exact inventory IDs in both groups
-match the 15 December run. The evidence updates between those
-revisions produced no conversion gains or regressions.
+The 16 December full replays at ``c9f0f321`` and ``618656e1``
+verified 4,532 of 4,731 published inventories individually and 3,918
+with their full foreground dependencies. The exact inventory IDs in
+both groups match the 15 December run. The evidence updates between
+those revisions produced no conversion gains or regressions.
 
 The full replay also identifies supplier reviews that could
 complete inventories on their own. The nuclear-grade zirconium sponge
