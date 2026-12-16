@@ -50124,6 +50124,19 @@ allocation unresolved.
 `Haidefu commissioning report, Tables 9.1.1 and 9.2.4 <https://oss.fjhb.org/202408/14/200846/7450/%E6%B5%B7%E5%BE%B7%E7%A6%8F%E9%98%B6%E6%AE%B5%E6%80%A7%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A-%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=141>`__ and
 `Shandong Qifu assessment, Tables 2-2 and 2-5 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_68b6a3350c81719cbf71820b_d77d1815f499327b7920d08de701f311.pdf#page=36>`__.
 
+The Shandong Huafu filing pairs 8,400 tonnes of HCFC-22 feed
+with nominal capacity of 4,000 tonnes of TFE, or 2.10 kg per kg
+of monomer. The unit had bought the feed on the market before
+the retrofit moved supply onsite. This provides a second
+production scenario at the same facility, with the upstream
+refrigerant production kept separate from the monomer stage.
+The expansion assessment lists a common vent for the monomer
+and three polymer units and a common incinerator for liquid
+residues. Neither the vent limits nor the incinerator capacity
+gives the emissions attributable to one kilogram of TFE.
+`Huafu HCFC-22 retrofit filing, project overview <https://jnepb.jinan.gov.cn/module/download/downfile.jsp?classid=0&filename=ce47571d2a9944ff9b792b2effeeb6e4.pdf#page=4>`__,
+`Jinan environmental authority, Huafu expansion, shared vents and residue treatment <https://jnepb.jinan.gov.cn/jnhbj/150/10909/15000%E5%90%A8%E5%B9%B4%E6%B0%9F%E4%BA%A7%E5%93%81%E9%A1%B9%E7%9B%AE%E5%92%8C3000%E5%90%A8%E5%B9%B4%E9%AB%98%E6%80%A7%E8%83%BD%E6%B0%9F%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE.pdf#page=2>`__.
+
 The Dordrecht site offers a separate check on the monomer-stage
 utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
 gas and 91 TJ of steam to the combined monomer unit. Dividing by
