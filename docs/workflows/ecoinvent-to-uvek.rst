@@ -48438,6 +48438,23 @@ management would distinguish those scenarios.
 `Highveld 2009 annual report, waste management and disposal table, printed pp. 104–105 <https://www.sec.gov/Archives/edgar/vprr/1001/10015884.pdf#page=110>`__,
 `Highveld 2008 annual report, waste-site assessments, printed p. 82 <https://www.evrazhighveld.co.za/annual_reports/Highveld%20Steel%20and%20Vanadium%20Annual%20Report%202008.pdf#page=84>`__.
 
+The 2009 and 2010 steelworks reports allow a check on the external
+landfill scenario for the cast-iron exchange (1407). If the CLIC
+rate of 7.27 kg of dust per tonne of cast iron applied to all of
+Highveld's reported hot metal, it would imply about 4,800 tonnes
+of dust in 2009 and 5,650 tonnes in 2010. The site's entire reported
+external hazardous solid waste was about 444 and 546 tonnes in the
+same years. Even assigning all of that external waste to the dust
+would cover less than one tenth of the estimated mass in each year.
+This screening comparison assumes the archived rate applies across
+the reported output and that both quantities use comparable mass
+bases. It makes off-site hazardous landfill alone a poor candidate
+for the complete exchange under those assumptions. The reports do
+not split the balance between internal disposal and recovery. They
+also do not establish the treatment of the separate ladle dust.
+`Highveld 2010 annual report, hot-metal production and industrial waste tables <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20Final%202010.pdf>`__,
+`Highveld 2009 annual report, waste management and disposal table <https://www.sec.gov/Archives/edgar/vprr/1001/10015884.pdf#page=110>`__.
+
 The power project assessment distinguishes wet scrubbing of the
 ironmaking furnace gas and the shaking-ladle reaction fumes from
 dry electrostatic collection of basic oxygen furnace reaction
