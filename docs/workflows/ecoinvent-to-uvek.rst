@@ -16412,6 +16412,17 @@ global-average plant in the Kuipers model.
 `Chuquicamata acid plant assessment, weak-acid effluent <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=d2%2F1e%2Fc4bbb3efff4c802554a6168d1ee69494fc75>`_,
 `Potrerillos sulfur and arsenic balance, cleaning wastes <https://snifa.sma.gob.cl/General/Descargar/1125397029#page=20>`_.
 
+The later Ministro Hales permit projects 275,000–280,000 tonnes
+of saleable acid per year for its revised feed mix, 15–17% below
+the earlier permitted quantity. The table pairs this projection
+with 110,000 tonnes of calcium arsenite sent to the existing
+Montecristo landfill and describes recirculation of treated water.
+That gives about 0.39–0.40 kg of residue per kg of saleable acid
+for the project as reported. The line treats high-arsenic feed.
+The figures are projections for that plant and cannot supply
+the gas composition or a residue coefficient for the CLIC rows.
+`Ministro Hales permit 0335/2017, section 4.3 and projected treatment outputs <https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=fe%2Fca%2F243abd41dccd32e7f5b5e4d84f0eb5a09c57>`_.
+
 Chile's 2020 stack study estimates about 600 kg of arsenic to
 air from the two Chuquicamata acid plants, 100 kg from the two
 listed Altonorte acid plants and 20 kg from the Ministro Hales
