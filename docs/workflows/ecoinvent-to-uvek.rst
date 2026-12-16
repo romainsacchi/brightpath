@@ -23048,6 +23048,28 @@ emission factor.
 `Karadimas et al., manufacturing boundary, Table 1 and section 3.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`__ and
 `Nippon Carbon environmental report, Nicalon production disclosure <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`__.
 
+An independent vapour-infiltration example specifies
+methyltrichlorosilane as a possible matrix precursor. If this route
+deposited the entire matrix at the benchmark 60% matrix fraction,
+one kilogram of combined aircraft stock would contain 0.484 kg of
+deposited matrix. The ideal reaction requires about 1.81 kg of
+precursor and generates 1.32 kg of hydrogen chloride before gas
+treatment. The precursor quantity is a minimum for the assumed
+route, excluding losses and deposition outside the product. The
+UVEK 2025 catalogue has no identified methyltrichlorosilane supplier.
+
+An industrial coating permit documents caustic scrubbers designed
+to remove at least 99% of acid emissions. Applying 99% removal and
+assuming sodium hydroxide neutralises all captured acid gives a
+stoichiometric demand of about 1.43 kg of active caustic and about
+2.10 kg of sodium chloride entering the scrubber liquor per kilogram
+of combined stock. The permit covers multiple coating vessels and
+gives no matched output or liquor discharge. These are treatment
+scenarios for vapour infiltration. They do not apply to melt
+infiltration or establish the production route for the CLIC stock.
+`Vapour infiltration reaction, EP3504353B1, paragraph 0029 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/20221005/patents/EP3504353NWB1/document.pdf#page=6>`_,
+`Michigan EGLE, Mersen coating permit, FG-SIC conditions, pp. 13–14 <https://www.egle.state.mi.us/aps/downloads/permits/finpticon/2005/7-05I.pdf#page=13>`_.
+
 Halter et al. use industrial measurements to model two different
 composites. Their liquid silicon infiltration model starts with
 carbon fibre and makes a silicon carbide matrix. Their chemical
