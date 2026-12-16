@@ -32292,6 +32292,21 @@ water-treatment route or assigning a recovery credit.
 `Bratty et al., Raglan mine drainage treatment, Figure 4 and Table 1 <https://www.imwa.info/docs/imwa_2006/0271-Bratty-BC.pdf#page=6>`_,
 `BQE Water, Raglan nickel recovery and treatment flowsheet <https://www.bqewater.com/wp-content/uploads/2020/03/BQE-csRaglan-Mar2020.pdf#page=1>`_.
 
+The Raglan project review identifies a projected 76 ha footprint for
+the filtered tailings stack at the end of Phase I. Its ditches collect
+water that has contacted the tailings and route it to a collection pond.
+A later assessment reports about 427,000 m³ per year of treated water
+at Spoon over 2020–2024. That outlet collects drainage from waste rock,
+surface infrastructure and the Anuri and Donaldson mine basins. The
+report distinguishes Spoon from the Katinniq and Zone 3 outlets.
+The Spoon volume therefore cannot set the runoff exchange for the
+Katinniq stack. A representative beneficiation helper needs the flow
+from the stack's own catchment, the split between discharge and reuse,
+and the deposited dry mass for the corresponding period. The project
+footprint alone cannot determine land occupation per kilogram either.
+`Kativik Environmental Quality Commission, Sivumut decision, section 2.1.3 <https://minedocs.com/19/RAGLAN-SIVUMUT-PROJECT-DECISION-OF-THE-Kativik%20Environmental%20Quality%20Commission-July-2017.pdf#page=8>`_,
+`Raglan assessment, 2020–2024 Spoon effluent <https://www.ree.environnement.gouv.qc.ca/dossiers/3215-10-018/3215-10-018-5.pdf#page=149>`__.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
