@@ -50018,6 +50018,21 @@ fraction the archived waste represents and where it went.
 `Doka, treatment of converter dust, section 4.20.3 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=55>`_,
 `Steelmaking dust characterisation, Table 1, samples 2 and 8 <https://www.academia.edu/130398902/Characterisation_and_Pre_Treatment_of_Steelmaking_Dusts_in_Order_to_Recover_Valuable_Products>`_.
 
+The Swiss steel inventory documents two separate assumptions for
+converter dust. Its European converter model sends 12% of the dust
+from gas cleaning to landfill, and the landfill itself uses EAF
+dust composition. The same report identifies charged scrap as a
+major source of zinc and lead in the fine dust from secondary gas
+cleaning. These are different questions for the Mapochs exchange.
+The 0.232 g recorded as demand for treatment would imply about
+1.93 g of total generated dust if it were already the 12% disposed
+fraction. If it were the total, the same scenario would send only
+0.028 g to landfill. Neither reading establishes the Highveld split,
+and applying the European fraction without checking the workbook's
+boundary could count the allocation to landfill twice. A verified
+destination and composition are still needed to reuse the helper.
+`FOEN steel and iron inventory, sections 5.5.2–5.5.3 <https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=35>`__.
+
 The soft-blowing workbook lists a basic oxygen furnace converter as
 equipment and gives separate output rows for oxygen-furnace waste,
 inert waste for final disposal, and unalloyed furnace dust. Only the
