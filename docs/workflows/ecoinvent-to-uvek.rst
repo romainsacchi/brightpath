@@ -22856,6 +22856,23 @@ to transfer those quantities to its plant.
 `Rio Tinto Sorel-Tracy commissioning disclosure <https://www.sec.gov/Archives/edgar/data/863064/000162828022015867/ex04d06nascandiummr.htm>`__,
 `Titanium residue recovery, WO2014110216A1, paragraphs 0055–0062 <https://patents.google.com/patent/WO2014110216A1/en>`__.
 
+A separate sulfate-waste-acid study uses a simulated feed
+formulated from a titanium dioxide plant's measured composition.
+It contains 10 mg of scandium per litre. Combining the reported
+extraction, washing and stripping efficiencies gives about 96.7%
+transfer to the stripping stage. At that assay, the process would
+handle about 67 m³ of waste acid per kilogram of oxide equivalent
+in the recovered stream, before final refining losses. That
+throughput is about half again as high as the 43–45 m³ in the
+published sulfate-process example. The acid already in the feed
+would amount to roughly 17 tonnes of sulfuric acid per kilogram
+of oxide equivalent. That is circulating feed chemistry, not a
+fresh acid purchase or a measured discharge. The lab study does
+not establish solvent makeup or the fate of the acid after recovery.
+A helper needs a waste-acid assay and treatment balance from the
+same production route before those quantities can be linked.
+`Selective separation study, Table 1 and sections 2.2.1 and 4 <https://www.mdpi.com/2075-4701/16/10/1122>`__.
+
 Rio Tinto's bench tests help distinguish recovery from final
 purification. The gel-resin column transfers 73% of the scandium
 from an already concentrated feed of 4.7 g Sc/L to its eluate.
