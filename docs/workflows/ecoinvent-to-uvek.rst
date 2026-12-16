@@ -122,6 +122,32 @@ receiving route and a dust-specific waste model. The existing
 approvals alone are insufficient for these five extensions.
 `CLIC archive 24278693, records 1407, 4242, 4283 and 4301 <https://zenodo.org/records/24278693>`__.
 
+Remaining supplier mapping batches
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The 20 open supplier identities occur at 28 distinct exchange positions
+in 25 CLIC inventories. Grouping them by reference product gives 17
+groups. That grouping saves duplicate review where the requested service
+also matches. Five positions reach a medium-confidence rule approved
+elsewhere, as listed above. The other 23 positions have no such rule
+among their observed migration branches.
+
+* Furnace dust contributes four identities at three positions. The cast
+  iron market exchange (1407, position 27) reaches three regional rules
+  from one archived input. The Mapochs market exchange (5017, position
+  13) shares its rest-of-world rule and needs its own dust identity and
+  receiving route. The direct landfill exchange (1417, position 56)
+  already specifies its treatment and needs a composition and release
+  model that fits the dust. The European coating approval (2041) covers
+  its own dust and does not establish these facts for Highveld.
+* One composite stock identity covers purchases in 4268, 4275 and 4291.
+  A shared helper needs the same upstream stock boundary in each case,
+  ending before the engine manufacturing steps already in the foreground.
+* The three 8-hydroxyquinoline inputs in 4055 are separate materials.
+  Its replay finds three rejected suppliers and no other observed
+  blocker. Approving any one input reduces the mapping backlog, while all
+  three approvals are required for that inventory to convert.
+
 Accepting heuristic mappings
 ----------------------------
 
