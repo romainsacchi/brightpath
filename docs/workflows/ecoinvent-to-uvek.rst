@@ -33972,6 +33972,18 @@ the avoided product.
 `Chinese Rare Earth Society, 2005–2006 industrial demonstration <https://www.cs-re.org.cn/about/a2988.html>`_,
 `Fangxing patent CN102146512B, claim 5 <https://patents.google.com/patent/CN102146512B/zh>`_.
 
+A regional example shows why a sale record alone would give incomplete
+evidence. Leshan Shenghe's polishing-powder project forecasts sales for
+reuse of 1,023 tonnes per year of calcium fluoride scrubber sediment at
+about 40% moisture. Even if every dry solid were calcium fluoride, that
+would be at most about 614 tonnes of calcium fluoride per year. At that
+moisture, 31.86 g of wet cake could contain at most 19.12 g of calcium
+fluoride. This is a downstream polishing process with a different feed
+from CLIC 4781. Its example supports checking both the wet or dry mass
+basis and the buyer's use before choosing a credit. The recorded dose
+and commercial product grade for CLIC 4781 remain separate questions.
+`Leshan Shenghe environmental assessment, section 3.6.1, solid waste <https://ssthjj.leshan.gov.cn/shbj/hpslgs/202409/c6e1291f885e4db89bc109afd73bbef1/files/194cdd3c206549b198bf4485ef21b359.pdf#page=105>`_.
+
 At the archived dose, crediting 97% UVEK fluorspar would subtract
 0.00373 kg CO₂-eq and 0.01064 CTUe of freshwater ecotoxicity per kg of
 rare earth oxides. Crediting UVEK calcium chloride at that same dose
