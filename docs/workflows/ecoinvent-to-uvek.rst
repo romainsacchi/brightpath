@@ -157,7 +157,13 @@ among their observed migration branches.
   blocker. Approving any one input reduces the mapping backlog, while all
   three approvals are required for that inventory to convert.
 
-The 15 December full replay also identifies supplier reviews that could
+The 16 December full replay at ``c9f0f321`` verified 4,532 of 4,731
+published inventories individually and 3,918 with their full
+foreground dependencies. The exact inventory IDs in both groups
+match the 15 December run. The evidence updates between those
+revisions produced no conversion gains or regressions.
+
+The full replay also identifies supplier reviews that could
 complete inventories on their own. The nuclear-grade zirconium sponge
 purchase is the last observed blocker in 11 inventories, the composite
 stock in eight, and the cobalt carbonate purchase in four. The two
@@ -167,8 +173,8 @@ Conversely, resolving all three chemical inputs together could complete
 the 8-hydroxyquinoline inventory and two downstream inventories. The
 Sanming sludge case has the largest reach because it is the sole failed
 foreground in 247 chains, but it first needs the waste type and
-treatment basis clarified. These are conditional gains from the replay
-at ``da9c8d02``.
+treatment basis clarified. These gains are conditional on approvals
+and a successful replay.
 
 Grouping by the exact set of failed foregrounds also identifies
 work that needs to be done together. Of the 303 inventories that
