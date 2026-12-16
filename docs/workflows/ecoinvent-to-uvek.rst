@@ -22531,6 +22531,20 @@ sponge model.
 `Jarrie air and incinerator inspection, findings 5 and 9 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/3g78MIZlgwzkVMBWckg6psvEv0eJxgBy#page=15>`_,
 `Andra shallow disposal study, section 3.1.3 <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2025-11/Dossier%20d%27options%20technique%20et%20de%20s%C3%BBret%C3%A9_art%2033.pdf#page=32>`_.
 
+Andra's shallow-disposal scenario assigns 13,117 m³ of
+conditioned packages to the chlorination residues and 4,270 m³
+to the purification residues. Relative to the projected waste
+masses, these are about 2.85 and 3.14 litres of package volume
+per kilogram of residue, respectively. The report treats them
+as design figures and states that final conditioning is still
+undefined. Keep each ratio with its own residue in any scenario
+comparison. Applying either one to all newly generated waste,
+or using the resulting volume as the inlet to an untreated
+waste service, would mix separate points in the disposal chain.
+The current sponge purchase still lacks matched production and
+waste quantities for the same period.
+`Andra shallow disposal study, section 3.1.3 and Table 3-1 <https://dechets-radioactifs.ecologie.gouv.fr/sites/default/files/2025-11/Dossier%20d%27options%20technique%20et%20de%20s%C3%BBret%C3%A9_art%2033.pdf#page=38>`__.
+
 The 2024 French emissions register for Jarrie reports about 1.63 million
 m³ of groundwater withdrawals and the same volume of direct discharge.
 EDF separately reports 1.4 million m³ of water reused from a neighbouring
