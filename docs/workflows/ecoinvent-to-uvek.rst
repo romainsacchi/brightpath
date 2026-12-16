@@ -3052,6 +3052,27 @@ independently bounded curing energy and saleable output.
 `Quanzhou, tooling board plant proposed environmental approval, clauses 5–6 <https://www.qzkfq.gov.cn/zwgk/xwzx/tzgg/201909/t20190920_1922101.htm>`_,
 `Zhejiang, aerospace tools assessment, Table 2-7 and Figure 2-9 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=055b359c969b4662865149ec41089a9b.pdf#page=24>`_.
 
+An Italian experiment used Blue Corintho H700 polyurethane blocks
+for a master to make a carbon-fibre mould. It describes milling and
+sealing the master as separate operations after buying the blocks.
+This supports using a tooling-board supplier for the stock purchase.
+The experiment used a different cure cycle from the fender study
+and does not establish the grade bought for the airframes.
+
+The Soliera permit identifies separate exhausts for Blue Corintho
+mixing and factory cutting. Combining the permitted flow and
+concentration gives hourly ceilings of 0.120 kg of mixing dust,
+0.030 kg of isocyanates and 1.80 kg of volatile organic compounds
+expressed as organic carbon. The cutting exhaust ceiling is
+0.124 kg of total dust per hour after filtration. These are permit
+ceilings at maximum gas flow. The permit gives plant-wide reagent
+purchases covering several products, without corresponding board
+output or measured releases. It cannot supply values per kilogram
+of board. Keep factory cutting in the supplier boundary and
+machining of the master with the airframe tooling operations.
+`Fragassa et al., section 2 and Table 1 <https://doi.org/10.5937/fmet1901048F>`__,
+`ARPAE Soliera permit, Annex ARIA, outlets 17–18 <https://apps.arpae.it/documento/DAMB2020269#page=11>`__.
+
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
 ``1. processes`` sheet includes ten electric propeller assemblies. Their
