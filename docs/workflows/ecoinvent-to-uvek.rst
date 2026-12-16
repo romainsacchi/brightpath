@@ -34669,6 +34669,26 @@ individual gas components and emissions in the full balance.
 Track the distillation wastes and purchased gas production separately.
 `Nanjing Nuoao retrofit, Tables 4.2-6 and 4.3-3 through 4.3-4 <https://qxb-img-osscache.qixin.com/qianlima/%E5%8D%97%E4%BA%AC%E8%AF%BA%E5%A5%A5%E6%96%B0%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A72%E4%B8%87%E5%90%A8%E4%B8%99%E9%86%9B%E5%92%8C10%E4%B8%87%E5%90%A8%E6%AD%A3%E4%B8%99%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%85%AC%E7%A4%BA-%E8%AF%BA%E5%A5%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF.pdf#page=160>`_.
 
+The Process Atlas concept gives a second check on those feed amounts.
+Before allocation, it uses 0.713 kg of propylene, 0.530 kg of synthesis
+gas and 0.034 kg of separate hydrogen per kg of alcohol. These agree
+within about 11% with the Nanjing screening coefficients. At Luoyang's
+alcohol dose, the concept's imported steam and electricity correspond
+to 1.63 MJ and 0.030 kWh per kg of P507 for alcohol production only.
+The concept credits internal heat integration and leaves the synthesis
+gas supply unlinked. Its utilities are an engineering scenario.
+
+Shuguang's operating disclosure locates the main gas-treatment steps
+for a coal-based supply. It sends tail gas from the low-temperature
+methanol wash to regenerative thermal oxidation. The alcohol plant
+incinerates several process vents and sends a separate degassing
+stream to a boiler as fuel. Its table gives equipment capacity and
+treatment descriptions, without measured gas composition or mass
+by product. A helper needs to account for these distinct destinations
+before using an emission factor or a fuel credit.
+`Process Atlas, 2-ethylhexanol inventory and exchange assumptions, snapshot cea8fb8 <https://atlas.cheme-as-code.org/lci/2-ethylhexanol-1/2-ethylhexanol-by-propylene-hydroformylation-aldol-condensation-and-hydrogenation-120-kt-a/product/ehp/#exchanges>`__,
+`Shuguang September prospectus, waste gas treatment, printed pp. 225–226 <https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002047_20250930_EE0E.pdf#page=226>`__.
+
 A Huachang waste transfer plan gives an operating comparison for
 the alcohol stage. It identifies about 30 tonnes of spent gas-phase
 hydrogenation catalyst per replacement at a plant reporting 80,000
