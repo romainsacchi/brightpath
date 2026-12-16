@@ -9917,6 +9917,28 @@ the archived service's heat use or treatment.
 `Cold-pad loose-cotton patent CN122773640A, examples in paragraphs 0019–0029 <https://eureka.patsnap.com/patent/CN122773640A>`_,
 `Francini et al., lab coat inventory, Table A4 <https://zenodo.org/records/17348137>`_.
 
+The Haining demonstration plant reports matched production and purchases
+for January to July 2023. Per kilogram of incoming loose cotton, the
+line bought 37.5 g of reactive dye, 90.3 g of alkali and 4.58 g of sodium
+sulfate. The coat's recorded 0.585 kg of dyeing would correspond to
+21.9 g, 52.8 g and 2.68 g if it used that line. Haining recovers a
+silicone carrier and dries the fibre under pressure. Its measured
+material inputs span pretreatment through drying. Its non-aqueous
+process and small salt purchase cannot stand in for an aqueous bath.
+
+Akesu's operating case documents a separate route for aqueous loose
+cotton dyeing. The salt-recovery unit handles a segregated bath stream
+and returns brine to dyeing. It sends the separated dye concentrate
+to precipitation. The public case gives the bath-treatment throughput
+without a matching loose-cotton throughput, reagent inventory or final
+effluent balance. The plant assessment combines wastewater from loose
+fibre and yarn dyeing. A helper still needs per-kilogram water and
+energy, a representative dye supply, and treatment for the selected
+aqueous route.
+`Haining plant acceptance report, Tables 3.1-3 and 3.1-5 and section 3.3 <https://19397977.s21i.faiusr.com/61/ABUIABA9GAAgq-O1pwYorNG30AU.pdf#page=12>`__,
+`Akesu cotton dyehouse, national cleaner-production case <https://www.ceett.org.cn/kjcg/jscg/582379916525637.shtml>`__,
+`Akesu assessment, section 3.1.8 wastewater calculations <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202108/91550ae7611943d8ae315e068c50efe1/files/%E9%98%BF%E5%85%8B%E8%8B%8F%E6%A0%87%E4%BF%A1%E7%BA%A4%E7%BB%B4%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8DX5%E5%B9%B4%E4%BA%A75000%E5%90%A8%E7%AD%92%E6%9F%93%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%EF%BC%89.pdf#page=81>`__.
+
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
 39,000 tonnes of unformulated dry powder per year, its synthesis
