@@ -15522,6 +15522,22 @@ evidence does not support approving the CLIC 3827 supplier.
 `Hanrui 2025 annual report, carbonate development project <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12095569>`_,
 `GB/T 48437–2026, section 6.2 and Tables A.1 and B.1 <https://www.998pdf.com/84854.html>`_.
 
+Hanrui's Ganzhou feasibility study separates the carbonate and oxide
+product bases. For the same nominal 2,800 tonnes of contained cobalt
+per year, it lists 6,022 tonnes of carbonate at 46.5% cobalt or
+3,810 tonnes of oxide at 73.5%. Matching the cobalt in one kilogram
+of the archived reagent would require about 1.066 kg of the planned
+carbonate. A cobalt-mass correction alone does not establish its
+carbonate content or the carbonic-acid balance of the acetate recipe.
+The flow diagram separates flash drying from calcination and sends
+precipitation filtrate to mechanical vapour recompression for ammonium
+chloride recovery, with condensate reuse. The plant-wide ammonium
+chloride figure does not identify the mass attributable to carbonate.
+These details support modelling drying and salt recovery separately
+without adding the oxide kiln. Approval still needs a compatible
+carbonate grade and a line-specific utility and liquor balance.
+`Ganzhou Hanrui feasibility study, product table and Figure 3-1 <https://static.cninfo.com.cn/finalpage/2019-11-14/1207087492.PDF#page=8>`__.
+
 The Pacific Organics assessment gives a finished carbonate line
 with a tray dryer and a separate wash-water stream. Its reaction
 specifies hydrated carbonate. The reported 1.282 kg of cobalt
