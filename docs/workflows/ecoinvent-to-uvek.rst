@@ -17362,6 +17362,24 @@ treatment helper without confirming the original gas units and
 product basis. The survey gives no exhaust flow or treatment demand.
 `Sichuan energy-standard background report, Tables 1 and 2 <https://scjgj.sc.gov.cn/scjgj/bzxx/2024/12/17/d795a58cf7e248658dccbe0b24156d41/files/DB51T3206-2024DI.pdf>`__.
 
+The two positive workbook gas amounts, 23.0125 and 21.3875 m³ per
+kilogram of oxide, reproduce the rounded Table S3 entries of 18.4
+and 17.1 when multiplied by 0.8 kg/m³. The workbook values are fixed
+numbers with no source note identifying that density. Table S3 labels
+both rows simply as gas. This establishes a plausible route from the
+study's mass column to the archived volume without confirming that the
+fuel was natural gas. Xichang's site balance separately lists recovered
+blast-furnace, coke-oven and converter gas with reported heating values
+of 3.34, 17.9 and 7.524 MJ/m³, respectively. The site totals do not
+identify the fuel in either study row. The negative exhaust amount
+would imply a separate conversion of about 49.7 MJ per unit of the
+study's reported exhaust amount. Table S3 gives no heating value for
+that row. Preserve the archived amounts while tracing the original
+fuel and exhaust units independently.
+`Zhang et al., Table S3, fuel and waste gas <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=11>`__,
+`RAWCLIC vanadium workbook, calcium-roasting rows 15, 21 and 23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`__ and
+`Xichang environmental assessment, section 2.5.1, recovered fuel gas values <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf>`__.
+
 A fuel balance gives a separate check on the exhaust quantity.
 The workbook records 21.39 m³ of natural gas for the final stage
 per kilogram of oxide. Treating that fuel as methane burned with
