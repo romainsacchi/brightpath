@@ -49940,6 +49940,23 @@ regulator reports that the installed liquid treatment did not
 effectively remove PFAS.
 `DREAL Occitanie, Salindres effluent treatment, slide 13 <https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/presentation_dreal_css_salindres_.pdf#page=13>`_.
 
+Salindres's later reverse-osmosis pilot reduced the concentration of
+trifluoroacetic acid from approximately 7 to 0.4 mg/L at one stage of
+testing. The inspection also reports that the acid carried over into
+the evaporator distillate. The concentration reduction therefore
+cannot serve as a destruction factor or close the mass balance
+without the permeate, concentrate and distillate volumes. The pilot
+handled both process effluent and drainage from old deposits. It
+cannot replace the historical production wastewater inventory.
+The earlier air-emissions verification likewise says the operator
+supplied the matching monthly acid output privately to the
+auditors. The public report cites 8–9 tonnes per day of precursor
+consumption during normal operation, which is a different mass
+basis. Together these sources identify why a French helper still
+needs matched output and release data.
+`DREAL Occitanie, December 2024 inspection, findings 5 and 6 <https://georisques.gouv.fr/webappReport/ws/installations/inspection/vIDEzHDBhgDssSoTYbakX1RApLkSa4ax#page=7>`_,
+`Salindres eighth emissions verification, checklist clarifications 2 and 3 <https://ji.unfccc.int/UserManagement/FileStorage/0Q4KYIOD23ULZBRNFXT1W9A7J6VC8G>`_.
+
 The Ningxia assessment gives separate steam figures for the acid
 line and its upstream fluorinated precursor. On its design basis of
 3,000 tonnes per year of 99.5% acid, the figures are 13.2 kg of steam
