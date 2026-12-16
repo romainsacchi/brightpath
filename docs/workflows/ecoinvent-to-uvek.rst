@@ -23416,6 +23416,19 @@ processing that can be reconciled with the engine inventory.
 `Zhongshan environmental assessment, section 4.9.5 and Table 4.9-1 <https://zsepb.zs.gov.cn/attachment/0/535/535838/2507532.pdf#page=106>`_,
 `US Department of Energy, Oak Ridge continuous fibre pilot <https://www1.eere.energy.gov/ammto/downloads/2023/peer_review/YILMAZ_AMMTO_Continuous%20Scalable%20Process%20for%20Domestic%20Production%20of%20SiC%20Fibers%20for%20Low-Cost%20CMCs.pdf>`_.
 
+Published commercial grade specifications set a boundary for
+the fibre firing scenarios. The grade comparison gives about
+1,200 °C for first-generation Nicalon and Tyranno LOX-M, above
+1,500 °C for Hi-Nicalon Type S, and above 1,700 °C for Tyranno
+SA3. Hi-Nicalon Type S uses electron irradiation for curing,
+whereas the Tyranno SA3 route uses oxygen curing. The next
+supplier check needs the grade's own curing step and firing
+throughput. The temperature differences alone give no electricity
+per kilogram. In particular, the 1,000 °C and 1,400 °C patent
+examples below do not establish the finished yield or kiln
+demand for either of the higher-temperature commercial grades.
+`Continuous silicon carbide fibre review, Table 1, commercial grades <https://www.jim.org.cn/EN/10.15541/jim20160119>`__.
+
 A dry-spinning patent provides a separate mass check. Its first
 example reports fibre yields of 58.0% and 60.7% by mass after firing
 at 1,000 and 1,400 °C, respectively. These correspond to 1.72 and
