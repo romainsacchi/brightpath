@@ -34468,6 +34468,25 @@ storage or preparation. The broad fresh-carbide mapping cannot
 represent that recovered slag.
 `Mu et al., dry-process carbide slag properties and residual carbide <https://hgxb.cip.com.cn/EN/10.11949/0438-1157.20201263>`_.
 
+The current HiQLCD Chinese production mix names the recovered slag
+explicitly. Its public description lists collection, dewatering,
+drying and classification. It covers 2023–2026 and does not give the
+reference moisture, unit-process quantities or a link to the 2013
+CLCD process used by Yang et al. A separate backfill study estimates
+18 kWh per tonne for slag drying and grinding from electricity cost.
+At the reported Bayer dose that corresponds to 0.45 kWh per tonne
+of alumina if both studies use the same mass basis. For comparison,
+reducing 35% water wet cake to 15% by thermal evaporation alone
+removes about 0.235 kg of water per incoming kilogram. At that same
+dose it would require about 13.3 MJ per tonne of alumina just to
+evaporate the water at 100 °C. The electricity estimate does not
+establish this heat input. A representative helper needs evidence
+for which of these preparation steps is required at the supplier
+gate, before the refinery mixes the slag into slurry.
+`HiQLCD, calcium carbide slag production mix and public description <https://www.hiq.earth/dataset/hiqlcd/1.5.0/cut_off/81311bf0-a886-4901-b443-8b2f1e5d9a48/calcium-carbide-slag-cut-off>`__,
+`Backfill study, GWP and cost analysis <https://doi.org/10.1038/s41598-025-86509-7>`__,
+`TianGong Shandong clinker case, reported moisture before and after pre-drying <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=zh&uuid=5352072d-cf61-4c27-a798-a61b70aaf95b&version=00.01.005>`__.
+
 For actual fresh technical-grade carbide purchases, the European and
 rest-of-world cut-off markets each buy from an already reviewed producer.
 Both can use the native European plant on the same kilogram basis. Its

@@ -18120,7 +18120,9 @@
         "https://www.eiga.eu/wp-content/uploads/2025/05/DOC143.pdf#page=6 (European Industrial Gases Association, sections 4.5 and 4.6.1, settled slurry composition and alternative dewatering)",
         "https://www.nuep.com.cn/ueditor/net/upload/file/20230406/6381637304741355274184147.pdf#page=130 (Nantong Jinpengtai, section 4.3.2.4, expected 55,000 tonnes of wet cake per year, 37% moisture, and commercial reuse)",
         "https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/201904/W020190419533061567507.pdf#page=57 (China Ministry of Ecology and Environment, filter cake at 35% moisture before the separate cement drying stage)",
-        "https://www.ccement.com/news/content/701238.html (Zibo operating project, section 3.1.1, filter pressure and observed cake moisture)"
+        "https://www.ccement.com/news/content/701238.html (Zibo operating project, section 3.1.1, filter pressure and observed cake moisture)",
+        "https://www.hiq.earth/dataset/hiqlcd/1.5.0/cut_off/81311bf0-a886-4901-b443-8b2f1e5d9a48/calcium-carbide-slag-cut-off (2023–2026 Chinese recovered slag mix includes dewatering, drying and classification. Public metadata gives neither reference moisture nor unit-process quantities or a link to the 2013 CLCD process.)",
+        "https://doi.org/10.1038/s41598-025-86509-7 (Backfill study estimates electricity for slag drying and grinding from cost. The estimate does not specify a transferable thermal drying balance.)"
       ],
       "archived_amount": 0.025
     },
