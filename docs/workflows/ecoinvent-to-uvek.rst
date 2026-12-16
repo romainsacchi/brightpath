@@ -11454,6 +11454,23 @@ recovery and disposal open.
 `Zhejiang Mingdao project assessment, Table 2-3a, Table 4-9 and Figure 4-1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3235/site/attach/0/c6f2bef20b814dcc94a049d8fc252ae3.pdf#page=54>`__,
 `Jianhu environmental assessment, aluminium foil chemical cleaning flow diagram <https://www.jianhu.gov.cn/module/download/downfile.jsp?classid=0&filename=ef246350cef64259a0a093eb7dad0dfc.pdf#page=35>`__.
 
+A treatment trial for aluminium surface finishing shows a route
+that accepts both spent baths and rinse water. It adjusts the
+mix to precipitate aluminium and then separates the filter cake
+from the liquid. In one trial the mixture contained 1.57% aluminium
+by mass. The dewatered cake had 67.2% dry solids, with aluminium
+making up 36% of those solids. If essentially all incoming
+aluminium reports to the cake, those figures imply about 65 g of
+wet cake per kilogram of mixed incoming liquid. The trial reports
+1.3 mg of residual aluminium per kilogram of clear liquid, before
+any further treatment. Its feed includes anodizing and etching
+waters from aluminium extrusion. It gives neither a cake yield
+per kilogram of battery foil nor evidence for the copper line.
+A foil treatment helper would need the incoming metal load and
+water volume to size these two outputs separately, along with
+the fate of the dissolved salts and the cake.
+`Aluminium surface treatment recovery trial, EP2017225A2, Example 1 and Table 2 <https://patents.google.com/patent/EP2017225A2/en>`__.
+
 The CLIC dry algae cultivation and corn-starch ethanol inventories
 buy urea by mass. The existing European UVEK urea supply uses nitrogen
 mass, so represent each kilogram of urea as 0.466 kg of nitrogen in
