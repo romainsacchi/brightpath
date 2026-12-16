@@ -17841,6 +17841,24 @@ balance. Identify the supplied gas and its carbon basis before
 choosing a combustion coefficient for record 4675.
 `Chinese primary magnesium emissions and reduction potential study, Tables 1 and 3 <https://mete.cbpt.cnki.net/portal/journal/portal/client/paper/c60e746bb2bc896224f8edb3d2ed77ac>`_.
 
+A northern Shaanxi technical review gives typical NOx
+concentrations of about 600, 400 and 300 mg/m³ for calcination,
+reduction and refining. Combining these with the national licensing
+guidance's estimated exhaust volumes gives 11.0 g NOx per kg of
+magnesium for calcination, 5.8–9.5 g for reduction and 0.56 g for
+refining. The reduction range comes from separate exhaust-volume
+benchmarks for higher- and lower-heating-value gas. The resulting
+17.3–21.1 g per kilogram is a screening scenario, about four to
+five times the generic factor estimate above. The two documents do
+not provide matched concentrations, exhaust volumes or control
+efficiencies for any plant in the 2019 survey. Do not apply this
+calculation as a release factor. It identifies calcination and
+reduction as the priority for checking after-control emissions.
+The provincial review also identifies acid gases from refining
+fluxes as a separate release from the combustion stacks.
+`Northern Shaanxi magnesium emissions technical review, sections 4.1 and 4.3.1.4 <https://sthjt.shaanxi.gov.cn/hd/zjdc/202009/P020241204563377175364.pdf>`__,
+`China magnesium smelting licensing background, Table 6-50 <https://www.mee.gov.cn/gkml/hbb/bgth/201708/W020170817368828709762.pdf#page=117>`__.
+
 The 2020 study also distinguishes two ways of sharing the burdens
 of producing semi-coke and its gas. Its 28 kg CO₂-equivalent result
 per kg of magnesium shares those burdens by fuel energy. Its
