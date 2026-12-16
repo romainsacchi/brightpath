@@ -28724,6 +28724,21 @@ supplier can be selected.
 `Tenke Fungurume assessment, section A4.4.3 <https://www3.dfc.gov/environment/eia/tenke/Volume%20A%20ESIA%20Introduction%20and%20Project%20Description.pdf#page=195>`__,
 `BAT4EVER cobalt workbook, mining and crude hydroxide rows 112–157 <https://zenodo.org/records/12724733>`__.
 
+Tenke's 2024 operating report provides a site-level check on the
+denominator. Its water total and reported intensity imply about
+20.3 million tonnes of processed ore. The same report gives 23.28
+million tonnes of combined tailings and 235.8 million tonnes of
+waste rock. That is roughly 1.15 kg of reported tailings and 11.6 kg
+of waste rock per kilogram of processed ore. The operator sends
+neutralised plant residues to tailings ponds. The published total
+does not distinguish sulfidic residue, clarify its moisture basis,
+or allocate the burden between copper and cobalt. It cannot supply
+a conversion factor for the 49.56 kg archived per kilogram of
+mined ore. Keep the mine waste-rock stage and the refinery residue
+stage separate.
+`Tenke Fungurume 2024 ESG report, Water and Waste Management <https://cms.tfmofficial.com/uploads/TFM_ESG_Report_2024_EN_17d46e2516.pdf#page=22>`_,
+`Tenke Fungurume, processing plant and residue handling <https://www.tfmofficial.com/en/operations/metallurgical>`_.
+
 The workbook's ore demand of 93.085 kg per kilogram of hydroxide
 reproduces the 35% cobalt content divided by the 0.47% ore grade and
 GREET's 80% recovery. This confirms the ore-to-product scaling used
