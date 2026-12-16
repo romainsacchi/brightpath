@@ -51210,6 +51210,25 @@ Neither plant report closes the Ningxia treatment or power balance.
 `Xiangzhong production-line change assessment, Table 6 and wastewater and boiler sections <https://hbj.shaoyang.gov.cn/attachment/cmsfile/syhbj/xzxk/201410/daofile/10162c3165771d65b4a4284424384667beec5.pdf#page=7>`_,
 `Jay Overseas expansion annexure, section B.2 <https://environmentclearance.nic.in/writereaddata/Online/TOR/24_Apr_2017_115033967BUZ6F15JAnnexure-ProposedTORFile.pdf#page=38>`_.
 
+Crystal Crop Protection's proposal gives a second design for the
+elemental-bromine route. Per kilogram of product, its material balance
+gives 0.513 kg of propanol, 0.684 kg of bromine and 0.068 kg of sulfur.
+Propanol demand is within about 3% of the Solaris design. The bromine
+charge in the two designs exceeds the bromine in a kilogram of pure
+product by about 34 and 75 g respectively. These differences include
+any bromine recovered or left in residues. They cannot determine a
+release factor.
+
+The Crystal Crop balance also lists 0.137 kg of sulfur dioxide per
+kilogram of product and describes caustic scrubbing. Complete
+neutralisation of that stream to sodium sulfite would consume about
+0.171 kg of active sodium hydroxide per kilogram. This is a treatment
+scenario based on the reported gas generation. The proposal gives
+no actual scrubber consumption, salt fate or post-treatment emission
+factor. Account for the sulfur stream in a helper for this route
+before using any of the reactor outputs as releases.
+`Crystal Crop Protection proposal, section 62, n-propyl bromide material balance <https://environmentclearance.nic.in/writereaddata/Online/TOR/16_Aug_2021_15110409362482858TORFile.pdf#page=104>`__.
+
 US reporting gives an independent check on losses of the finished
 chemical. The 2023 release reports list about 4,938 kg to air from
 Albemarle South and 590 kg from Lanxess Central. Fugitive emissions
