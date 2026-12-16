@@ -6810,6 +6810,20 @@ gives no moisture factor or treatment inventory for the older
 Sanming oxide design.
 `Sanming Baofu environmental assessment, section 2.8.4 and Table 2.8-6 <https://oss.fjhb.org/202404/02/113001/4731/%E5%AE%9D%E6%B0%9F%E6%96%B0%E6%9D%90%E6%96%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf>`_.
 
+A Ganzhou oxide-separation design distinguishes two operations that
+could both appear as wastewater treatment in a summary inventory.
+It recovers process liquors for reuse and plans to sell the recovered
+calcium chloride. Separately, it treats wash water, cooling and
+purification blowdown, scrubber water and laboratory wastewater before
+sending the liquid to the industrial park's treatment plant. The
+general wastewater sludge goes to segregated, lined temporary storage.
+The public notice gives no moisture fraction, sludge tonnage or final
+receiver for that stream. The much larger calcium chloride output is
+a saleable product from a separate circuit. It cannot supply the sludge
+mass or justify a disposal credit. Keep the Sanming waste treatment
+open pending an identified receiving process and solids basis.
+`Ganzhou administrative approvals bureau, separation upgrade notice, water and solid waste sections <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202502/fc2e4b6d0f7746f2b325bb239ca04632.shtml>`__.
+
 Sanming Jinniu operated a local cement-kiln waste service. Its
 2015 capacity was 46,000 tonnes per year across several waste
 streams, including municipal sludge and hazardous waste. The
