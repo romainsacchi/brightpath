@@ -6933,6 +6933,17 @@ The Sanming sludge still needs its own mass basis and disposal
 route before the native landfill or another service can be used.
 `Yangtang wastewater treatment expansion assessment, section 4.6.5 <https://gzgxq.ganzhou.gov.cn/gzgxq/tzgg/202409/55682ac3036e465e931c1d020456d291/files/a81b4616b2e04fa8af075d9bae5d2418.pdf#page=172>`__.
 
+The operating Changting plant reported 644.52 tonnes of neutralization
+residue and 140,513 m³ of wastewater in 2017. The plant-wide ratio of
+4.59 kg per cubic metre is about 116 times the Sanming design's reported
+sludge-to-wastewater ratio. The disclosures cover different waste
+definitions and give no matching solids basis. The difference rules out
+using Changting's plant-wide ratio to convert Sanming's reported mass to
+dry solids. TianGong's transcription of the Sanming source repeats the
+1.17 kg as a generic sludge output, with no treatment or solids fraction.
+`Xiamen Tungsten, 2017 annual report, printed p. 69 <https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=4418683&stockid=600549>`__,
+`TianGong, Fujian separation inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=3517a142-304c-42d8-bd19-83ac87efe846&version=00.01.005>`__.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
