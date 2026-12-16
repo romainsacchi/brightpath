@@ -31002,6 +31002,19 @@ historical production to the powder used at Rönnskär in 2015.
 `Wranglén, Elektrolytisk utfällning av metallpulver, pp. 597–598 <https://runeberg.org/tektid/1949/0609.html>`__,
 `Electrolytic copper powder process review, p. 598 <https://runeberg.org/tektid/1949/0610.html>`__.
 
+The separate Rönnskär silver-smelting study describes the copper
+powder entering silver cementation as solid copper. The reaction
+transfers it to dissolved copper while precipitating metallic silver.
+After tellurium removal, the remaining solution returns to copper
+electrolysis. The reaction requires about 0.295 kg of copper per
+kilogram of silver precipitated from solution at complete reaction.
+That relation checks the cementation step only. It cannot give the
+fresh powder purchase because the study does not quantify how much
+silver follows that route, how much powder returns unreacted, or
+where the powder added to the circuit was made. The liquor return is
+an internal copper flow and does not establish on-site powder making.
+`Rönnskär silver-smelting study, section 1.2 and Figure 2 <https://www.diva-portal.org/smash/get/diva2%3A1026231/FULLTEXT02.pdf#page=9>`__.
+
 The original Rönnskär workbook lists 0.2648 kg of copper powder per
 tonne of Aitik cathode. It records a generic inorganic chemical proxy
 in one model and no supplier in the other. The Beidouxing draft provides
