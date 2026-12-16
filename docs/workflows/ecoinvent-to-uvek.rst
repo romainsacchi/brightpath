@@ -34413,6 +34413,26 @@ fluorspar. BrightPath keeps the credit open.
 `Chinese Ministry of Environmental Protection, 2009 account of the Fangxing route <https://www.mee.gov.cn/gkml/hbb/bgth/200910/W020221216830325503960.pdf#page=26>`_,
 `Mianning Fangxing fluoride-recovery proposal, examples 1 and 2 <https://patents.google.com/patent/CN119430081A/zh>`_.
 
+The Sichuan Jiangxi Copper patent describes why fluoride recovery
+depends on the route. Its proposed steam-roasting step sends a
+fluoride-bearing gas to react with calcium from extraction wastewater.
+The patent gives recovery and leaching results but no sale-grade
+assay or buyer for that calcium fluoride. Lee and Wen instead describe
+the historical sequence of oxidation roasting, acid leaching and alkali
+conversion. The gas-recovery proposal does not supply a grade for
+that sequence.
+
+On a dry-mass sensitivity basis, applying the 80% historical-route
+estimate or the 95.05% refined Leshan trial to the archived 31.86 g
+would match the active calcium fluoride in 26.3 or 31.2 g of UVEK
+97% fluorspar, respectively. These are composition equivalents.
+Neither establishes that the product performs the same function
+or displaces any particular supply. The UVEK 2025 catalog has only
+the 97% fluorspar production entry for this product family.
+`Sichuan Jiangxi Copper patent CN109517974A, background and examples <https://patents.google.com/patent/CN109517974A/zh#description>`__,
+`Lee and Wen, Sichuan decomposition sequence <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=6>`__,
+`Guo et al., Leshan fluoride refining trial <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`__.
+
 The Sichuan separation inventory (4781) uses the native European Euro VI
 regional diesel lorry for its positive road freight. The workbook has a
 7.5–16 tonne vehicle class and a separate Chinese rail leg. The PSI model
