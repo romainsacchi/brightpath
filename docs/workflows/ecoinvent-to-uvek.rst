@@ -17380,6 +17380,22 @@ cleaning. The values do not give arsenic per kilogram of
 acid or resolve either archived inlet's sulfur balance.
 `Chilean environment ministry, arsenic standard background study, Table 3-8 <https://pras.mma.gob.cl/wp-content/uploads/2023/01/220617-Antecedentes-NPCA-Arsenico-InformeFinal-NC.pdf#page=177>`__.
 
+Operating data for the Kansanshi copper smelter give an electricity
+benchmark for a shared off-gas treatment helper. Above 3,500 tonnes
+of acid per day, the acid plant reports less than 0.10 kWh per
+kilogram of acid, with some days in the low 0.09s. This includes
+the drives for gas cleaning, acid production, cooling and effluent
+handling. At Kuipers's reported acid yield, 0.09–0.10 kWh per
+kilogram of acid would give a screening range of about 0.055–0.061
+kWh per kilogram of blister copper before allocation. The published
+Kuipers acid-plant table has no separate electricity input. The
+benchmark can check a candidate recipe once the inlet basis is known.
+It does not establish whether comparable utility demands were already
+included upstream, or how treatment burdens should be shared with
+the acid product.
+`Kansanshi operating report, electrical power consumption and Figure 3 <https://doi.org/10.17159/2411-9717/2017/v117n11a4>`_,
+`Kuipers et al., Supplement S2, acid plant inventory <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_.
+
 The separate refinery air release in CLIC 3864 also needs a source
 check before building that treatment. If its 0.228 kg is pure acid,
 it contains about 74.5 g of sulfur per kilogram of refined copper.
