@@ -22569,6 +22569,19 @@ permitted 2,200 tonnes, the rate would be 58 g per kg of sponge. The
 inspection gives neither actual sponge output nor the waste split needed
 for that allocation.
 
+The 2025 Framatome profit-sharing agreement used a Jarrie sponge
+production target of 1,485 tonnes. At that output, the recorded 2025
+incinerator throughput would give 85.5 g per kilogram if all incinerated
+waste were assigned to sponge. That is about 48% above the permitted
+capacity scenario. The 2024 agreement used a different production target
+of 1,600 tonnes. A same-year target improves the choice of sensitivity
+denominator, while the agreement and the monitoring update give no
+actual output. A production inventory still needs actual sponge output
+and the incinerated mass attributable to that output. The calculations
+exclude the long-lived radioactive residues stored separately.
+`CFDT Framatome, 2025 agreement and progress update <https://www.cfdtframatome.fr/media/Actualites/Document/2025/Novembre/Suivi_de_linteressement_2025.pdf#page=1>`_,
+`CFDT Framatome, 2024 agreement <https://www.cfdtframatome.fr/media/Actualites/Document/2024/Juin/Interessement_Avenant_2024.pdf#page=1>`_.
+
 The French disposal study treats the long-lived radioactive residues
 from chlorination and purification separately. It projects storage
 inventories of 4,595 and 1,360 tonnes respectively for 2050, with final
