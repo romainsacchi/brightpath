@@ -50034,6 +50034,23 @@ it. A helper needs the stream split before adding either salt
 recovery or treatment at the downstream plant.
 `Pangang chloride pigment assessment, section 3.5.2.2 and Tables 3.5.2-1 to 3.5.2-3 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/8/10/9419771c492f4f9c9a54a5541df0d0d7/files/a65595ed9b3d4fff94fc8d42d0de5f2e.pdf#page=139>`_.
 
+A second survey case lists 80–120 g/L of chloride at the chloride-line
+inlet and 0.324 g/L at the outlet. The survey qualifies the outlet
+value as achievable with dedicated salt recovery or by keeping the
+high-chloride stream out of the discharge through cement solidification.
+Applying those concentrations to the archived 24.6 litres as a
+sensitivity gives 1.97–2.95 kg of incoming chloride per kg of pigment
+and about 8 g at the outlet. Even the lower inlet load is more than
+eight times the chloride available from the archived make-up chlorine
+and sodium chloride inputs. The proposed Lubei expansion separately
+reports 0.332 kg of sludge shipments per kg of pigment at design
+capacity and describes potential use in cement. It gives no dry
+solids percentage for that shipment. A helper for the archived stream
+needs evidence of its particular salt and sludge routes. The surveyed
+outlet and the other plant's sludge shipments cannot close its balance.
+`Ministry of Ecology and Environment, Table 5-7 and its outlet footnote <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=17>`_,
+`Lubei feasibility report, Table 6-6 and section 8.1.5 <https://static.cninfo.com.cn/finalpage/2024-03-08/1219255640.PDF>`_.
+
 The exact European and Québec corrugated-box producers now use the
 native European mixed-fibre single-wall packaging inventory. It includes
 the corrugated board and box forming. The previous testliner target
