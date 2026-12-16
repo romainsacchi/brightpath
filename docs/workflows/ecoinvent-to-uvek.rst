@@ -50146,6 +50146,21 @@ similarly named tetrafluoroethane is a different compound.
 `2024 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_,
 `US EPA, Form R reporting instructions, section 8.9 <https://www.epa.gov/system/files/documents/2026-04/ry_2025_rfi_final_3.24.26.pdf#page=110>`_.
 
+The EPA's separate 2024 allowance-program workbook reports 16.15
+tonnes of HFC-23 generated and 0.392 kg emitted for Daikin America
+in Decatur. It lists MDA Manufacturing separately, at 155.91
+tonnes generated and 3.79 kg emitted. These figures track HFC-23
+under a different reporting program from the 2023 fluorinated-gas
+filing. Dividing emissions by HFC-23 generated compares reported
+byproduct quantities. It does not give emissions per kilogram
+of TFE or account for the separately reported equipment leaks
+of other fluorinated gases. The EPA explicitly withholds output
+of the chemical intentionally produced on each line. Keep these
+figures as evidence for a controlled HFC-23 scenario until the
+monomer output and the leak inventory can be matched by unit and
+period.
+`US EPA, 2024 HFC Data Hub, HFC-23 Emissions section and downloadable workbook <https://www.epa.gov/hfcs/hfc-data-hub-1#hfc-23-emissions>`__.
+
 Chemours reports 5.68, 9.79 and 5.43 tonnes of TFE released to air
 at Dordrecht in 2023, 2024 and 2025, respectively. The 2024 total
 was about 73% higher than in 2023, while total reported organic
