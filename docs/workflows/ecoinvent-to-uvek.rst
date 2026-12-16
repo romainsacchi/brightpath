@@ -25296,6 +25296,19 @@ retain their approved supplier and none of the reported volumes change.
 `Narngulu licence, Table 2 <https://der.wa.gov.au/component/k2/item/download/19567_ff7edba6c0347dbdc4c748af26b18199>`_,
 `Namakwa Sands wastewater sampling and neutralisation, Table 4.3 <https://citeseerx.ist.psu.edu/document?doi=145741be8ab0b09b451c7cebb16717a7e1c82144&repid=rep1&type=pdf#page=111>`_.
 
+The Narngulu barite-circuit approval quantifies one specific aqueous
+stream at 1.6–2.2 m³ per operating hour. It goes to the existing
+lined process-water dams with the other separation water. The same
+circuit separately sends 0.2 tonnes of barite byproduct per hour to
+an unlined stockpile with existing tailings for possible reprocessing.
+The approval evaluates seepage separately at the two destinations.
+It does not provide a measured environmental release or a matched
+zircon output for normalising either rate. The permitted operation
+also postdates the global survey. This comparison rules out treating
+the liquid and solids as one municipal wastewater flow and gives
+no basis for assigning that circuit to the full archived volume.
+`Western Australia, Narngulu works approval W6215/2019/1, process water and barite destinations <https://www.der.wa.gov.au/images/documents/our-work/licences-and-works-approvals/Decisions_/W6215-2019-1d.pdf#page=2>`_.
+
 The 2019 Namakwa plant report documents limestone and lime neutralisation,
 filter-press separation, dedicated mine disposal of gypsum and evaporation
 of the neutralised water. Its wet-gravity circuit instead recovers water
