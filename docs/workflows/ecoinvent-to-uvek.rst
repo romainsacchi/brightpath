@@ -9416,6 +9416,24 @@ dye scenario while leaving the original coat's dye and shade open.
 `Zhejiang Jinguang assessment, Tables 3.1-1, 3.1-2 and 3.3.1-1 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=c34245a4fdcf451cb791d8d3c4d98d60.pdf#page=37>`_,
 `Commercial para ester specification, minimum 96% grade <https://www.endorsechem.com/Vinylsulphonebase.html>`_.
 
+An Indian study of H acid and para ester production estimates that
+linking the two lines could cut wastewater generation by 26% and
+disposal of waste salt by 74%. The estimates depend on balancing
+the two production lines so they can reuse mixed acid and recover
+salt. A helper built from separate plants cannot take those
+reductions without the corresponding recovery operations and output
+balance. The scenario does not establish the fate of Jinguang's acid.
+
+Roos et al. give a separate check on dye demand. Their green
+cotton–elastane knit scenario uses 50 g of Reactive Green 19 per kg
+of finished dyed fabric. It models jet dyeing of knitted fabric and
+flags missing data for releases of the dye. The UVEK catalog has no
+matching named supplier or release flow. The workbook cannot fill
+the loose-fibre dyeing gap or justify substituting this green dye for
+the lab coat's unspecified dye.
+`Prabhu and Asolekar, integrated dye-intermediate production <https://doi.org/10.1016/j.jclepro.2022.134079>`_ and
+`Roos et al., supplementary workbook, sheets 24 and 36 <https://doi.org/10.1007/s11367-018-1537-6>`_.
+
 The separate knit finishing service uses already dyed fabric and
 finishes it with chemicals before drying. The original Cotton
 Incorporated report distinguishes knit finishing from dyeing and
