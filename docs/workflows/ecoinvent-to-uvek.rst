@@ -22550,6 +22550,19 @@ and cannot be added as if it were a material-free jacket-forming service.
 `BASF, commercial TPU cable jacket grades <https://plastics-rubber.basf.com/asiapacific/en/performance_polymers/industries/pp_electronics_and_electric/products/elastollan/cable-jackets>`_,
 `Zhejiang Huafeng assessment, section 4.5.7, Figure 4.5-2 and Table 4.5-1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/840262dbd13b44f18cfa5d924a2d4589.pdf#page=60>`_.
 
+A separate cable-jacketing test gives an example of the difference
+between base TPU and finished sheath. Its example 6 contains 70.49%
+base TPU, 6.5% high-impact polystyrene and 23% of three flame retardants,
+with 0.01% fragrance. At the CLIC dose of 130.005 kg, those shares
+would be 91.64 kg of TPU, 8.45 kg of polystyrene and 29.90 kg of flame
+retardants. The example uses two PTMEG grades and documents compounding,
+pelletising, drying and final jacketing separately. All three tested
+cables passed the cited flame test. The UVEK 2025 catalog has high-impact
+polystyrene but no exact suppliers for the three named flame retardants.
+The formulation gives a sensitivity case for the two charging stations.
+The engineering workbooks give no evidence that their sheaths use it.
+`BASF cable-sheath patent application, Tables 1b and 3 <https://patents.google.com/patent/US20250388749A1/en>`_.
+
 A published cable-sheathing formulation gives a base polymer of roughly
 33% MDI, 61% PTMEG (nominal molecular mass 1,000) and 6% 1,4-butanediol
 by input mass, before additives. This is a candidate formulation, not a
