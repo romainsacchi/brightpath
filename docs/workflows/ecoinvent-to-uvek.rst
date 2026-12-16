@@ -23659,6 +23659,20 @@ releases open on the same oxide basis.
 `Nyngan feasibility study, sections 13.3.1, 17.1–17.2 and 18.6 <https://scandiummining.com/site/assets/files/5775/feasbility_study-nyngan_scandium_project.pdf>`__,
 `Scandium International, October 2026 feasibility update <https://scandiummining.com/wp-content/uploads/2026/10/SCY-News-Release-October-26-2026.pdf>`__.
 
+Sumitomo's nickel laterite route gives a commercial example with a
+different production boundary. Its Taganito plant has a reported
+design capacity of 7.5 tonnes per year on an oxide-equivalent basis
+and began scandium recovery in 2018. Taganito supplies an intermediate
+from nickel processing. The company assigns finished oxide
+production to Harima Refinery in Japan. A model that treats the
+Philippine capacity as finished oxide would omit intermediate
+transport and final refining. The operator disclosures give no
+intermediate assay, shipment mass, finishing yield or consumption by
+production stage. Those figures are needed to connect both sites
+and assign shared nickel-processing inputs for a supplier model.
+`Sumitomo, Taganito recovery and Harima finishing design <https://www.smm.co.jp/en/news/release/uploaded_files/20160428en.pdf#page=2>`__,
+`Sumitomo, Taganito operating history <https://www.smm.co.jp/en/corp_info/location/overseas/>`__.
+
 Both SHIFT6m camera records (4063 and 4064) use zirconium dioxide
 as a proxy for measured elemental zirconium. The original author files
 already express the amount as oxide. Reuse native Australian zirconium
