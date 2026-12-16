@@ -28214,6 +28214,22 @@ supplier can be selected.
 `Tenke Fungurume assessment, section A4.4.3 <https://www3.dfc.gov/environment/eia/tenke/Volume%20A%20ESIA%20Introduction%20and%20Project%20Description.pdf#page=195>`__,
 `BAT4EVER cobalt workbook, mining and crude hydroxide rows 112–157 <https://zenodo.org/records/12724733>`__.
 
+The workbook's ore demand of 93.085 kg per kilogram of hydroxide
+reproduces the 35% cobalt content divided by the 0.47% ore grade and
+GREET's 80% recovery. This confirms the ore-to-product scaling used
+downstream. The two mining particulate rows each equal about 68.8% of
+GREET's corresponding per-kilogram-ore value. Applying that same
+multiplier to GREET's diesel gives about 0.404 MJ per kilogram of
+ore. The workbook's diesel row is 0.00190 MJ, which reproduces the
+result only after a further multiplication by the 0.0047 ore grade.
+This is a separate quantity discrepancy to confirm with the inventory
+author. Neither the ore grade nor the particulate multiplier recovers
+the basis for the recorded tailings mass. GREET's mining table does
+not report a tailings quantity. Keep the archived diesel and tailings
+amounts pending confirmation.
+`Dai et al., GREET cobalt update, Table 2 and section 3 <https://greet.anl.gov/files/update_cobalt>`__,
+`BAT4EVER cobalt workbook, 0.Co rows 117–134 and 142–157 <https://zenodo.org/records/12724733>`__.
+
 The BAT4EVER sulfate and carbonate recipes copy the 32% caustic soda
 solution masses from Tables 4 and 5. The quantities relative to
 kerosene or ammonium bicarbonate confirm the solution basis. The
