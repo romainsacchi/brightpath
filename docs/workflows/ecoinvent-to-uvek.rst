@@ -30215,6 +30215,22 @@ and does not provide a complete manufacturing inventory for a helper.
 `Andrae et al., regional iron and electricity inputs <https://doi.org/10.1021/es0709829.s001>`__,
 `Ballantyne, Table 2 and Figure 4 <https://www.ausenco.com/assets/images/Quantifying-the-Additional-Energy-Consumed-by-Ancillary-Equipment-and-Embodied-in-Grinding-Media-in-Comminution-Circuits_Grant-Ballantyne.pdf#page=5>`_.
 
+An operating report from Australia's Cadia Hill gold–copper mine
+gives 0.54 kg of steel balls and 9.3 kWh per tonne of ore for the
+SAG mill. At that wear rate, the 26,000 tonnes of iron in Andrae's
+Australian balance would correspond to about 48 million tonnes of
+SAG feed and 0.45 TWh of SAG electricity. The latter is about 34%
+of the balance's total site electricity. This is a site benchmark
+from the same broad period. It shows that grinding media are
+consistent with the scale of the regional energy balance. It does
+not identify the actual iron purchase or distinguish grinding
+balls from liners and other steel inputs. Stewart and Petrie's
+underlying process inventory is the source needed to establish
+which operations contributed to the aggregated iron row.
+`Hart et al., Cadia Hill SAG mill operating costs, Table 3 <https://www.smctesting.com/documents/mine-to-mill/Optimization%20of%20the%20Cadia%20Hill%20SAG%20Mill%20Circuit.pdf#page=9>`_,
+`Andrae et al., supporting Table S4 <https://doi.org/10.1021/es0709829.s001>`_,
+`Stewart and Petrie, regional gold-sector foreground inventories <https://doi.org/10.1016/j.jclepro.2004.08.008>`_.
+
 Stomana's declaration gives a finished-product benchmark for one
 route from scrap to electric-arc steel, rolled rounds and grinding
 balls. For a declared tonne of balls, it reports 1.18 tonnes of
