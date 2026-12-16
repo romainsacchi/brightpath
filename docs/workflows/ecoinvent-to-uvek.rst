@@ -40296,6 +40296,26 @@ information, report different incineration, solidification and landfill
 ratios at four Chinese sites. Those ratios describe the sampled sites
 and cannot determine where these two steelmaking wastes went.
 
+Chen et al.'s 2018 Shandong inventory reports 3.16 g going to
+hazardous-waste landfill per tonne of rolled steel. It lists
+hazardous-waste incineration, blast-furnace flue dust, steel slag and
+steelmaking mud separately. The rolled-steel figure corroborates a
+small residual landfill stream at a regional steelworks. Its product
+boundary covers the full production line and its waste row gives
+neither the residue composition nor the facility. It cannot establish
+that the archived blast-furnace and steelmaking residues share the
+same treatment recipe.
+
+The Swiss converter-waste landfill is composition-specific. Its
+inventory includes short-term leachate and long-term groundwater
+releases and uses a chromium(VI) assumption for steel slag. The same
+Swiss steel model uses a separate dust inventory for converter gas
+cleaning residues. A surface-landfill helper for the Shandong rows
+would need a residue category or a record of the receiving cell before
+either set of releases can be assigned.
+`Chen et al., section 3.3 and Table 1 <https://doi.org/10.1016/j.ecolind.2022.108660>`_,
+`Swiss iron and steel inventories, sections 5.5 and 6.1, Table 39 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79>`_.
+
 Hong et al. also publish a separate inventory for the landfill route.
 For one tonne of waste received, Figure 1b models 50 km of collection,
 397 kg of cement and 70 kg of lime for solidification, 1.50 tonnes of
