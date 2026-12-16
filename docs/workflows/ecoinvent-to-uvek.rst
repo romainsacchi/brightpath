@@ -29928,6 +29928,19 @@ and does not provide a complete manufacturing inventory for a helper.
 `Andrae et al., regional iron and electricity inputs <https://doi.org/10.1021/es0709829.s001>`__,
 `Ballantyne, Table 2 and Figure 4 <https://www.ausenco.com/assets/images/Quantifying-the-Additional-Energy-Consumed-by-Ancillary-Equipment-and-Embodied-in-Grinding-Media-in-Comminution-Circuits_Grant-Ballantyne.pdf#page=5>`_.
 
+Stomana's declaration gives a finished-product benchmark for one
+route from scrap to electric-arc steel, rolled rounds and grinding
+balls. For a declared tonne of balls, it reports 1.18 tonnes of
+CO₂-equivalent through the factory gate and a further 0.032 tonnes
+for delivery. Its steel slab product reports 0.506 tonnes through
+the gate. The difference includes different input requirements and
+allocation, so it cannot serve as a standalone ball-forming factor.
+The declaration uses ecoinvent background data. Use the published
+results to check the scale of a candidate only. A UVEK helper still
+needs independent manufacturing inputs and confirmation that the
+Australian and South African inventories meant finished grinding media.
+`Stomana grinding-ball declaration, manufacturing diagram, methodology and impact tables, pp. 11, 14, 25 and 28 <https://www.lemu.dk/mediacdn/20220928065324/public/media/files/miljoevaredeklarationer-epd/stomana%20industry/epd%20stomana%20kvarto%20plader%20en.pdf#page=25>`__.
+
 Two other inventories use the same pellet market. The follow-up study
 of Chinese tungsten concentrate uses pig iron for the separate iron
 input. The conversion restores that proxy for the purchase. The same
