@@ -9336,6 +9336,23 @@ treatment.
 `Aksu Huafu environmental assessment, sections 9.3.3.2–9.3.3.3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202406/dc868e4a9ff04e24abd0f75e28872056/files/%E6%96%B0%E7%96%86%E9%98%BF%E5%85%8B%E8%8B%8F%E5%8D%8E%E5%AD%9A%E7%A7%91%E6%8A%80%E5%8D%87%E7%BA%A7%E5%BB%B6%E9%93%BE%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE24.6.21%E5%85%AC%E7%A4%BA%E6%8B%9F%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf>`__,
 `Xinjiang environmental authority, approval and treatment conditions <https://sthjt.xinjiang.gov.cn/xjepd/gwwjhpyb/202409/273f104283044c238a5add8d1b586767.shtml>`__.
 
+The Shengtai assessment gives an independent loose-cotton route
+from fibre preparation through drying, separate from its knitted
+fabric line. Its flow chart specifies six litres of liquor per
+kilogram of cotton in the dye bath and in each of the three
+immediately following rinses. That gives 24 litres per kilogram
+for those four charges before accounting for reuse. The older
+line's design balance gives about 100 litres of wastewater
+generated and 68 litres sent from the site to further treatment
+per kilogram of nominal line output. Those quantities cover the
+whole line, including preparation, later washes and softening.
+The volume sent to sewer cannot represent freshwater demand or
+water discharged to the environment. The industrial example
+supports a separate loose-fibre treatment model. The coat record
+still leaves dye chemistry and the route for fibre losses open.
+`Shengtai textile assessment, Figure 3-21 <https://qxb-img-osscache.qixin.com/qianlima/%E7%BB%8D%E5%85%B4%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E6%B5%99%E6%B1%9F%E7%9B%9B%E6%B3%B0%E6%9C%8D%E8%A3%85%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A79600%E5%90%A8%E9%AB%98%E6%A1%A3%E9%92%88%E7%BB%87%E9%9D%A2%E6%96%99%E3%80%812000%E4%B8%87%E7%B1%B3%E9%AB%98%E6%A1%A3%E5%8C%96%E7%BA%A4%E8%BF%90%E5%8A%A8%E9%9D%A2%E6%96%99%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%96%87%E4%BB%B6%E7%9A%84%E5%85%AC%E7%A4%BA-%E7%9B%9B%E6%B3%B0%E6%9C%8D%E8%A3%85%E9%9B%86%E5%9B%A2%E9%9D%A2%E6%96%99%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=88>`_,
+`Shengtai textile assessment, Table 4-41 <https://qxb-img-osscache.qixin.com/qianlima/%E7%BB%8D%E5%85%B4%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E6%B5%99%E6%B1%9F%E7%9B%9B%E6%B3%B0%E6%9C%8D%E8%A3%85%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A79600%E5%90%A8%E9%AB%98%E6%A1%A3%E9%92%88%E7%BB%87%E9%9D%A2%E6%96%99%E3%80%812000%E4%B8%87%E7%B1%B3%E9%AB%98%E6%A1%A3%E5%8C%96%E7%BA%A4%E8%BF%90%E5%8A%A8%E9%9D%A2%E6%96%99%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%96%87%E4%BB%B6%E7%9A%84%E5%85%AC%E7%A4%BA-%E7%9B%9B%E6%B3%B0%E6%9C%8D%E8%A3%85%E9%9B%86%E5%9B%A2%E9%9D%A2%E6%96%99%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=161>`_.
+
 A reactive-dyeing helper also needs to account for salt. The EU
 textile reference gives 4–12 litres of liquor per kilogram of loose
 fibre in a batch autoclave. At an illustrative 8 litres per kilogram,
