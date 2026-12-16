@@ -23713,6 +23713,21 @@ steps or for the composite stock that the CLIC foregrounds buy.
 `Chinese Academy of Sciences, separate metal-containing precursor and fibre route <https://ipe.cas.cn/cgzh/kjdt/jsqy/202606/t20260622_8231481.html>`_,
 `Chinese patent application CN 111519423 A, paragraph 0004 and Tables 1 and 2 <https://patentimages.storage.googleapis.com/18/57/ae/daf2a264e68d27/CN111519423A.pdf#page=3>`_.
 
+The commercial ShinColon-II fibre has a published mass of 310 g per
+kilometre for a bundle of 1,000 filaments. A separate patent example
+finishes a 1,000-filament bundle at 2 metres per minute. Combining
+those figures gives a scale check of 37.2 g per hour per bundle.
+Under the 40% fibre scenario above, the three aircraft purchases
+would require about 2,984, 1,075 and 1,747 bundle-hours, respectively,
+before allowing for rejects. Bundle-hours describe material passing
+through the furnace and can overlap when a line runs multiple bundles.
+To derive electricity per kilogram, the furnace metering must be
+matched to the total simultaneous throughput of that same line. The
+commercial grade and patent example are separate sources, so this
+check cannot set the production rate for a specific supplier.
+`Liu et al., ShinColon-II fibre properties, section 2.1 <https://doiserbia.nb.rs/img/doi/1820-6131/2024/1820-61312401045L.pdf#page=2>`_,
+`Continuous fibre patent CN111575818B, Example 1 <https://patents.google.com/patent/CN111575818B/zh>`_.
+
 Torch Electron gives a commercial-scale benchmark for the precursor.
 Its 2024 and 2025 annual reports list 13.47 and 35.07 tonnes of ceramic
 precursor production. Its 2025 environmental report gives heat and
