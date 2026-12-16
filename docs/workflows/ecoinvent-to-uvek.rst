@@ -14483,6 +14483,21 @@ of mining and concentration before either stage can be linked alone.
 `Greenbushes technical report, Table 14-4 <https://www.sec.gov/Archives/edgar/data/915913/000091591323000037/exhibit9611231202210-k.htm>`__ and
 `Talison 2024 sustainability report, environmental performance, printed pp. 72–74 <https://static1.squarespace.com/static/5c0754e24611a07f1ab91992/t/68511903a861164b37ea16de/1758102635710/Talison%2B2024%2BSustainability%2BReport%2Bv2%2BWEB.pdf>`__.
 
+The 2024 Greenbushes totals include recovery from historical tailings.
+Talison reports 229,432 tonnes of chemical-grade concentrate from
+1.76 million tonnes of reprocessed material. That is 7.67 kg of
+historical tailings feed per kg of concentrate. The output represents
+about 17% of chemical-grade production if the two reports use the
+same calendar-year boundary and the reported 95% grade split is
+applied. The report also describes central on-site tailings storage
+and return of recovered water to the mine circuit. A replacement
+based on the site average needs to include retreatment and avoid
+assigning new open-pit mining to the historical tailings feed.
+The existing UVEK spodumene candidate omits a corresponding tailings
+service and does not resolve the archived foreground's ore balance.
+`Talison 2024 sustainability report, tailings and water recovery, printed pp. 22–23 <https://static1.squarespace.com/static/5c0754e24611a07f1ab91992/t/68511903a861164b37ea16de/1758102635710/Talison%2B2024%2BSustainability%2BReport%2Bv2%2BWEB.pdf#page=13>`__,
+`IGO, Greenbushes calendar-year 2024 output and grade split <https://www.igo.com.au/site/pdf/a6a396d8-555a-4fc0-9446-692fcd018011/Greenbushes-CY24-Resources-and-Reserves.pdf#page=1>`__.
+
 The three cobalt acetate inventories (3827, 3842 and 3844) use the same
 negative formic acid proxy for carbonic acid. Their workbook specifies
 cobalt carbonate and gives the companion carbonic acid quantity on the
