@@ -11506,6 +11506,23 @@ need their own balance for the batch residue and any receiving stream.
 `Nanjing Longxin copper foil assessment, printed pp. 87–89 <https://qxb-img-osscache.qixin.com/qianlima/2021%E5%B9%B412%E6%9C%8817%E6%97%A5%E5%8D%97%E4%BA%AC%E5%B8%82%E6%BA%A7%E6%B0%B4%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B6%E6%83%85%E5%86%B5%E5%85%AC%E7%A4%BA-%E5%85%AC%E7%A4%BA%E7%A8%BF-%E9%BE%99%E7%94%B5%E5%8D%8E%E9%91%AB%E5%8D%8E%E4%B8%9C%E6%80%BB%E9%83%A8%E5%B9%B4%E4%BA%A730000%E5%90%A8%E9%93%9C%E7%AE%94%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%281%29.pdf#page=93>`__,
 `Panjin battery copper foil assessment notice, water reuse and solid wastes <https://ldwxq.panjin.gov.cn/2021_03/09_13/content-312034.html>`__.
 
+The Gansu Defu battery copper foil expansion gives a second
+design comparison at 3,000 tonnes per year and 330 operating
+days. Its hourly water balance implies 7.92 litres of copper
+foil rinse per kilogram of output, of which about 2.14 litres
+go to the combined wastewater recovery system. Copper sulfate
+concentrate returns to the electrolyte. The diagram gives about
+5.65 litres per kilogram to the municipal sewer across all lines
+in the expansion, including the separately treated passivation
+stream. These figures count different streams. Only the copper
+rinse goes through the copper recovery system. The source uses
+electrodeposition and gives no spent bath from the Crenna
+pretreatment. This confirms that replacing the three regional waste
+rows with one average sewer link would omit the preceding
+treatment and reuse steps. The archive still needs the spent bath
+composition and receiving route for each foil type.
+`Gansu Defu expansion assessment, Figure 2-1 and Table 2-6 <https://zwfw.gansu.gov.cn/cms_files/filemanager/941678832/attach/20267/77afcbd4d4ca4168ade8461d8fe6d227.pdf#page=25>`__.
+
 The Zhejiang Mingdao assessment gives a separate aluminium foil
 cleaning comparison. Its 25,000-tonne-per-year brazing foil design
 lists 4,800 tonnes of spent alkaline wash and 36,351 tonnes of
