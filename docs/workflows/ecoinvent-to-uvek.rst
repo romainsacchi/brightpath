@@ -19595,6 +19595,22 @@ from polymer finishing.
 `Shandong Kaisheng monomer project, public disclosure of withheld data <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6527981b9b39ba442a1cfe95_1c22c8d20b74745addf101b2a722bf3b.pdf>`_,
 `Zhuhai environmental assessment, section 3.3.1 and Table 3.3-3 <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438013/3922189.pdf#page=120>`_.
 
+A later Shandong assessment summarizes the 1,000-tonne-per-year
+Kaisheng monomer line separately from the other chemical projects.
+Its design figures imply about 0.708 g of chlorobenzene released to
+air, 9.42 litres of wastewater sent to sewer and 0.194 kg of hazardous
+waste sent for treatment per kilogram of monomer at design output.
+The projected chemical oxygen demand is 4.71 g/kg at the sewer handoff
+and 0.377 g/kg after the downstream treatment plant. These are two
+points in the same treatment chain. A helper should count the
+treated release once and include the burdens of both treatment steps.
+The company's annual report lists the line as operating in 2024.
+It provides no matched actual production and utility figures, and the
+assessment gives no fresh reagent balance or hazardous waste composition
+for linking a complete monomer inventory.
+`Shandong Kaisheng assessment, sections 2.4.7.1–2.4.7.2 and Table 2-63 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=68>`_,
+`Kaisheng 2024 annual report, environmental authorisations and operating status <https://disc.static.szse.cn/disc/disk03/finalpage/2025-03-15/b7af496f-d3a4-4dee-bc5e-932e608f5a8f.PDF#page=14>`_.
+
 The operating Augusta monomer line gives an independent industrial
 boundary for this missing ingredient. It includes solvent extraction
 and crystallisation after the reactor, and ships molten or granular
