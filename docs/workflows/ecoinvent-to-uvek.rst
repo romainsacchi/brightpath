@@ -34008,6 +34008,19 @@ basis, with the die-loss boundary stated explicitly.
 `TSMC fluorinated-gas declaration, 2020 fab results <https://esg.tsmc.com/download/csr/csr_greenhouse_gas_inventory_e.pdf#page=2>`_,
 `Alliance for Water Stewardship, Fab 15 audit, sections 1.4.1 and 3.7.1 <https://a4ws.org/wp-content/uploads/2024/09/AWS-G-000005-TSMC-Taichung-Certification-Report-2024.pdf#page=23>`_.
 
+TSMC's 2022 declaration reports about 98,600 tonnes CO₂-equivalent
+of fluorinated-gas emissions for Fab 15B after abatement and a
+97.7% reduction against its calculated baseline. It reports 127
+tonnes of gas consumed for etching and wafer cleaning and 405
+tonnes for chamber cleaning. The declaration uses revised baseline
+weighting factors, so the difference from 2020 cannot be attributed
+to abatement performance alone. The 2022 figures also lack a
+matched N7 wafer output and individual post-abatement gas masses.
+This makes the year and method part of the check for any candidate
+emissions inventory. Keep the 2022 totals separate from the 2021
+wafer count and retain both archived wafer areas.
+`TSMC fluorinated-gas declaration, 2022 fab results <https://esg.tsmc.com/download/file/esg_greenhouse_gas_inventory_e.pdf#page=2>`__.
+
 CODDE documents a matching 75-mask, 7 nm configuration. In its
 example for a packaged component, the climate result rises from
 2.24 to 8.23 kg CO₂-equivalent when the configuration changes from
