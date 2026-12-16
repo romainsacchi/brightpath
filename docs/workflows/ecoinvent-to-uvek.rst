@@ -14833,6 +14833,21 @@ or net dryer energy. It cannot replace the undoped anhydrous
 carbonate requested by CLIC record 3827.
 `Basic cobalt carbonate, CN111892094A, Examples 1 and 2 <https://patents.google.com/patent/CN111892094A/en>`__.
 
+An Alfa Aesar lot labelled 99.5% on a metals basis measures 45.57%
+cobalt by product mass. Its diffraction test identifies carbonate
+as the major phase without quantifying the other phases. A separate
+EFSA assessment reports a commercial blend averaging 45.8% cobalt
+and 68.5% cobalt carbonate. Matching the cobalt in one kilogram of
+pure CoCO₃ would take about 1.08 kg of that blend. Its carbonate
+would release about 0.274 kg of CO₂ on complete acid dissolution,
+compared with 0.370 kg from pure CoCO₃. At the archived dose,
+this produces about 0.190 kg of CO₂ instead of the reviewed
+0.256 kg per kilogram of cobalt acetate. The blend is a sensitivity
+case. A helper for the archived reagent needs a production inventory
+on the carbonate basis used in the foreground reaction.
+`Alfa Aesar cobalt carbonate certificate, lot C11Z031 <https://documents.thermofisher.com/TFS-Assets/GC/certificate/Certificate-of-Analysis/042745-C11Z031.pdf#page=1>`_,
+`EFSA cobalt additives assessment, section 3.1.2 and Table 2 <https://doi.org/10.2903/j.efsa.2025.9697>`_.
+
 A Chinese cobalt-chloride precipitation example reports 30 m³ of
 mother liquor and 12.5 tonnes of steam for three-effect evaporation
 and ammonium chloride recovery per tonne of contained cobalt.
