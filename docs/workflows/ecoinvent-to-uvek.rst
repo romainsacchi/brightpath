@@ -9870,8 +9870,8 @@ They do not identify waste composition or destinations, and cannot
 stand in for the coat workbook's separate estimate of textile loss.
 `China Ministry of Ecology and Environment, textile industry factor manual 1762, p. 22 <https://www.mee.gov.cn/uplodfile/1762%E9%92%88%E7%BB%87%E6%88%96%E9%92%A9%E9%92%88%E7%BC%96%E7%BB%87%E7%89%A9%E5%8D%B0%E6%9F%93%E7%B2%BE%E5%8A%A0%E5%B7%A5%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=23>`_.
 
-An IPCC screening calculation for the coat's separately specified
-unmanaged landfill gives 0.032–0.064 kg of methane generated over the
+An IPCC open-dump sensitivity for the coat's separate disposal
+exchange gives 0.032–0.064 kg of methane generated over the
 full decay period per kilogram of discarded textile. It uses the
 default wet-textile degradable carbon content of 0.24 kg C/kg, a
 decomposed fraction of 0.5, a methane fraction of 0.5 and shallow-to-deep
@@ -9884,6 +9884,19 @@ Do not use it alone as the approved treatment mapping or substitute a
 managed site with gas or leachate collection.
 `IPCC 2006 Guidelines, Volume 5, Chapter 2, Table 2.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf#page=14>`_,
 `IPCC 2019 Refinement, Volume 5, Chapter 3, Equation 3.2 and Tables 3.0–3.1 <https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12>`_.
+
+The source activity explicitly names an unsanitary landfill. The
+published model definition describes a compacted, soil-covered site
+without a bottom liner, gas capture or leachate treatment. The model
+distinguishes this from an open dump and assigns the compacted site
+the correction factor of 1 for anaerobic disposal. Using that site
+class with the independent IPCC textile defaults above gives about
+42 g of generated methane per coat, or about 1.14 kg CO₂-equivalent
+if it all escapes. This uses the published definition to match the
+service and does not reuse the original treatment coefficients. A
+helper matching that boundary would also need cover and compaction
+inputs, land occupation and the fate of untreated leachate.
+`Doka, unsanitary-landfill model boundary, section 3 and Table 3.1 <https://www.doka.ch/02_UnsanitaryLandfillDoka2017.pdf#page=17>`__.
 
 A separate controlled digestion experiment reports about 103 litres
 of methane per kilogram of cotton volatile solids. If the whole
