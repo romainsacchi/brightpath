@@ -28954,6 +28954,15 @@ and transport route open.
 `Nedmag extraction plan, Appendix 3, typical brine composition <https://www.nedmag.nl/sites/default/files/2019-06/Nedmag%20Winningsplan%202018.pdf#page=65>`__,
 `Wibax, Piteå magnesium chloride delivery in 2021 <https://www.wibax.com/nyheter/dammbindning-for-battre-miljo/>`__.
 
+Boliden's dust assessment covers both Aitik's operations and the
+planned Liikavaara expansion. It reports routine watering and salting
+at Aitik and names magnesium chloride brine in the planned controls.
+This gives a site-specific reason to investigate magnesium chloride
+first. The historical section gives no salt assay or amount, and the
+planned-controls section cannot identify a 2015 purchase or tell
+whether it was recorded as wet solution or contained salt.
+`Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`__.
+
 The same Aitik inventory reports 63.30 g of waste sludge per kilogram
 of copper concentrate. The original authors used two background
 scenarios for this single quantity. One uses high-moisture sludge
