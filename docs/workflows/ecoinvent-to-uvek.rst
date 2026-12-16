@@ -20660,6 +20660,20 @@ monomer balance and final treatment data on the same production basis.
 `Carbon Minds, public polysulfone process description <https://www.climatiq.io/data/emission-factor/a0245178-724a-862b-a9b2-674cd77efb9b>`_,
 `NexantECA, report summary <https://www.nexanteca.com/reports/amorphous-high-temperature-engineering-thermoplastics-2021-program>`_.
 
+The UVEK catalog lists polyphenylene sulfide but has no polysulfone,
+polyethersulfone or chlorinated sulfone monomer supplier. The US EPA
+describes a different production route for polyphenylene sulfide.
+That route uses para-dichlorobenzene and a sulfide reagent. The
+published polysulfone inventory instead needs bisphenol A and the
+chlorinated sulfone monomer. The shared use of aromatic chemistry and
+the presence of sulfur in both materials do not establish a supplier
+match. Record 1375 also consumes the polysulfone as feed for chemical
+modification. A substitution based only on thermoplastic properties
+would change that foreground chemistry. Keep both resin purchases
+open and use the native bisphenol A supply only as an input to a
+future independently sourced polysulfone inventory.
+`US EPA, polyphenylene sulfide production, section 5 and Figure 5-1 <https://www.epa.gov/sites/default/files/2020-11/documents/chlorbnz.pdf#page=67>`__.
+
 The US EPA reports about 5.4 million kg of chlorobenzene consumed
 for 6.8 million kg of the sulfone monomer at two US plants in 1988.
 The aggregate ratio is 0.79 kg per kg of monomer, close to the
