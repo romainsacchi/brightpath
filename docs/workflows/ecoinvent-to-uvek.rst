@@ -170,6 +170,27 @@ foreground in 247 chains, but it first needs the waste type and
 treatment basis clarified. These are conditional gains from the replay
 at ``da9c8d02``.
 
+Grouping by the exact set of failed foregrounds also identifies
+work that needs to be done together. Of the 303 inventories that
+reach the Sanming sludge question, 247 have it as their sole
+observed blocker. Another 25 share exactly that blocker and the
+two unresolved exchanges in rare-earth oxide mix record 4781.
+Another 20 have only the two exchanges in 4781. The latter are the
+calcium chloride exchange and the phosphoric acid proxy for P507.
+If all three decisions are cleared, the three disjoint groups sum
+to 292 potentially complete inventories. The other 31 inventories
+reaching Sanming have additional observed blockers.
+
+Fourteen inventories are blocked only by the spent-solvent rows
+in the two collector-foil inventories (1221 and 1222). Review the
+six positions together and retain the distinction between a clean
+input proxy and a used wash stream. Another 13 inventories need
+the cobalt carbonate supply and the foreground decisions for
+3-aminophenylboronic acid (3913) and the baseline electrolyte
+(3927). These are archive-replay counts for exact groups of failed
+foregrounds. A group counts as converted only after all its
+blocking exchanges pass a new replay.
+
 Accepting heuristic mappings
 ----------------------------
 
