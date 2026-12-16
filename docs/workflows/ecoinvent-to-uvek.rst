@@ -97,6 +97,31 @@ exchange positions and supplier identities have different counts because
 one supplier can occur in several inventories or in several places
 within one inventory.
 
+Reuse check for existing approvals
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The same replay and the original exchange census identify 255 distinct
+CLIC positions that reach a medium- or high-confidence rule outside
+its approved scope. The same exact 3.12 supplier identity and rule
+pass for another CLIC position in 253 of these cases. BrightPath
+already records a specific foreground question for 250 of the 255
+positions. Review those questions in batches where the intended
+material or service is shared. An approval for another position
+establishes that the rule can run, while the foreground question
+determines whether it fits the new purchase.
+
+Five positions have an approved use elsewhere and no separate
+foreground question in the replay. They fall into three supplier
+decisions. The two aircraft fuel-cell exchanges (4283 and 4301)
+need the monomer boundary established for the UVEK
+tetrafluoroethylene candidate. The two A100 wafer exchanges (4242)
+use a 75-mask, 7 nm EUV process and need a compatible fabrication
+inventory before using the generic logic-wafer candidate.
+The remaining Highveld furnace-dust position (1407) needs the
+receiving route and a dust-specific waste model. The existing
+approvals alone are insufficient for these five extensions.
+`CLIC archive 24278693, records 1407, 4242, 4283 and 4301 <https://zenodo.org/records/24278693>`__.
+
 Accepting heuristic mappings
 ----------------------------
 
