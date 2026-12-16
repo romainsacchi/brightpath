@@ -51285,6 +51285,21 @@ needs matched output and release data.
 `DREAL Occitanie, December 2024 inspection, findings 5 and 6 <https://georisques.gouv.fr/webappReport/ws/installations/inspection/vIDEzHDBhgDssSoTYbakX1RApLkSa4ax#page=7>`_,
 `Salindres eighth emissions verification, checklist clarifications 2 and 3 <https://ji.unfccc.int/UserManagement/FileStorage/0Q4KYIOD23ULZBRNFXT1W9A7J6VC8G>`_.
 
+Salindres also has a time boundary for supplier selection.
+Rhodia declared cessation of activity in March 2025. Authorities
+confirmed elevated TFA concentrations in monitoring wells in
+December 2025, after production had stopped. The regional
+authority distinguishes remaining releases from rainfall
+infiltrating historical waste deposits from the former
+production wastewater. Post-closure data can inform a separate
+legacy waste model. They cannot be divided by historic acid
+output to give a manufacturing release factor. For a historical
+Salindres supplier, use production-period throughput and
+releases. A supplier intended to represent current European
+delivery needs sourcing evidence beyond that former plant.
+`Gard prefecture, February 2026 cessation order, findings and article 2 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/scLK4AGFjk3etWRxmZSO7Qq8W8kWfmRu#page=2>`__,
+`DREAL Occitanie, industrial PFAS monitoring, Salindres update <https://www.occitanie.developpement-durable.gouv.fr/la-dreal-publie-les-resultats-de-mesures-de-pfas-a26684.html>`__.
+
 The Ningxia assessment gives separate steam figures for the acid
 line and its upstream fluorinated precursor. On its design basis of
 3,000 tonnes per year of 99.5% acid, the figures are 13.2 kg of steam
