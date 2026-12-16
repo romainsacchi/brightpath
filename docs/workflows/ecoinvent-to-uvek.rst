@@ -36361,6 +36361,16 @@ details establish what the coproduct displaced.
 `Synthetic fluorspar patent AU2016241255A1, claim 1 <https://patents.google.com/patent/AU2016241255A1/en#claims>`__,
 `Lee and Wen, Table 2 and references <https://doi.org/10.1111/jiec.12491>`__.
 
+The 2025 rare-earth production standard confirms that the same
+general process can recover calcium fluoride from the alkali-conversion
+wastewater. It gives no finished grade or buyer for that material.
+East View's journal index lists the cited *Sichuan Rare Earth* as a
+quarterly of the Sichuan Rare Earth Industry Association under the
+code SCSC. The 2007 issue or equivalent plant records could establish
+the sale specification and displaced product for this credit.
+`Rare-earth production standard T/CIECCPA 073–2025, sections 4.2.1 and 4.2.5 <https://www.ttbz.org.cn/Home/PdfFileStreamGet/c3QsMTM4NTQ2#page=8>`__,
+`East View Chinese Academic Journals index, SCSC <https://www.yumpu.com/en/document/view/4805219/china-academic-journals-caj-east-view-online>`__.
+
 Two Sichuan mine designs illustrate the range of regional fluorspar
 grades that a recovered product might displace. The Dalucao
 assessment specifies 35,500 tonnes per year at 90% calcium fluoride.
