@@ -23644,6 +23644,19 @@ emission factor.
 `Karadimas et al., manufacturing boundary, Table 1 and section 3.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`__ and
 `Nippon Carbon environmental report, Nicalon production disclosure <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`__.
 
+The Shaoshan research facility notice describes a distinct boundary
+for making composite from purchased fibre preforms. Its proposed
+vapour infiltration and liquid impregnation lines share exhaust
+treatment, with alkaline scrubbing and activated-carbon adsorption.
+The notice sends spent scrubber water to hazardous-waste treatment
+and routes treated cleaning water to the industrial sewer. The
+shared quantities cover both lines, with some output reported in
+tubes and some by mass. They cannot supply per-kilogram utilities
+or treatment burdens for the aircraft stock. A helper based on
+this route would need allocated production and waste data as well
+as the separate upstream fibre supply.
+`Shaoshan silicon carbide composite research facility, proposed environmental approval <https://hns.qianlima.com/zbcontent-603118640.html>`__.
+
 An independent vapour-infiltration example specifies
 methyltrichlorosilane as a possible matrix precursor. If this route
 deposited the entire matrix at the benchmark 60% matrix fraction,
