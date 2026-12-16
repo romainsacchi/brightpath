@@ -11209,6 +11209,23 @@ need evidence of a common receiving process for these different
 liquids. Keep the twelve waste exchanges open.
 `Lingbao rolled copper foil assessment, section 3.2.3, expansion utilities and Figure 3.3-4 <https://www.lingbao.gov.cn/group1/M00/04/E1/CqDIKWbyZQuAJh-NAMVfS2wpJr4573.pdf#page=142>`_.
 
+The Nanjing Longxin plant design quantifies a separate electrodeposited
+copper-foil route. At design output it sends about 10.22 litres of foil
+rinse per kilogram of foil to on-site treatment. The design returns
+9.21 litres to pure-water preparation and sends about 1.02 litres to
+the site's combined wastewater treatment. It lists 330 mg of copper
+per litre in the raw rinse, equivalent to about 3.37 g per kilogram
+of foil entering the on-site treatment system. This is an influent
+load, not a release to water. The assessment separately inventories
+acid and alkaline baths for wire cleaning. The Panjin lithium-battery
+foil design likewise separates water reuse, return of concentrate to
+foil manufacture and copper-bearing sludge. These routes show why
+even a confirmed rinse volume would be insufficient to select a
+generic wastewater supplier. The two CLIC copper foil records still
+need their own balance for the batch residue and any receiving stream.
+`Nanjing Longxin copper foil assessment, printed pp. 87–89 <https://qxb-img-osscache.qixin.com/qianlima/2021%E5%B9%B412%E6%9C%8817%E6%97%A5%E5%8D%97%E4%BA%AC%E5%B8%82%E6%BA%A7%E6%B0%B4%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B6%E6%83%85%E5%86%B5%E5%85%AC%E7%A4%BA-%E5%85%AC%E7%A4%BA%E7%A8%BF-%E9%BE%99%E7%94%B5%E5%8D%8E%E9%91%AB%E5%8D%8E%E4%B8%9C%E6%80%BB%E9%83%A8%E5%B9%B4%E4%BA%A730000%E5%90%A8%E9%93%9C%E7%AE%94%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%281%29.pdf#page=93>`__,
+`Panjin battery copper foil assessment notice, water reuse and solid wastes <https://ldwxq.panjin.gov.cn/2021_03/09_13/content-312034.html>`__.
+
 The Zhejiang Mingdao assessment gives a separate aluminium foil
 cleaning comparison. Its 25,000-tonne-per-year brazing foil design
 lists 4,800 tonnes of spent alkaline wash and 36,351 tonnes of
