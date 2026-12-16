@@ -6327,6 +6327,18 @@ therefore cannot justify reuse of the native municipal service.
 `UNEP technology assessment, Figure 5.6 <https://ozone.unep.org/system/files/documents/TEAP-2021-Progress-report.pdf#page=76>`__ and
 `US EPA, industrial fluoride removal by lime precipitation and clarification <https://www.epa.gov/sites/default/files/2016-05/documents/eec_phase_1_dd_apr_1983.pdf#page=151>`__.
 
+The Dongyue environmental assessment gives a commercial comparison
+for a different fluorocarbon line. It reports no process wastewater
+from R-142b production and identifies chlorinated and fluorinated
+organics in the distillation residue. It sends that residue and the
+spent molecular sieves separately for licensed waste treatment.
+This illustrates why the unaccounted mass in the R-132b workbook
+cannot all be assigned to aqueous treatment. The R-142b line does
+not provide quantities for the R-132b streams. The original exchange
+still needs a split between aqueous treatment, recovery and any
+separate organic residue before a supplier can be assigned.
+`Dongyue environmental assessment, section 2.4.4, R-142b waste streams <https://epb.zibo.gov.cn/resources/public/20210514/609e33fdfd44148088e6319c.pdf#page=92>`_.
+
 The sodium hexafluorophosphate inventory uses the same packed lime and
 limestone-residue landfill proxy as the native lithium-salt inventory.
 Their lime and residue masses agree within workbook rounding. The native
