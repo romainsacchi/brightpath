@@ -44339,6 +44339,20 @@ leakage and its assigned pipeline construction by 29%. The same
 capture module also serves the lignite electricity record (48).
 A replacement must reconcile the oil host's carbon balance and the
 shared storage basis.
+
+The lignite host (48) provides a check on how the shared chain was
+used. It sends 1.063 kg of CO₂ to capture per kWh and directly reports
+55.95 g of residual fossil CO₂. Those entries divide the host's
+combustion CO₂ into 95% captured and 5% residual. The shared capture
+module has a zero electricity placeholder, while the separate storage
+record (29) buys 0.00948 kWh per kg for injection. This gives 8.01 Wh
+of injection electricity per kWh for the oil host and 10.08 Wh for
+lignite. It is separate from the host's capture allowance. A targeted
+conversion verified the lignite host and the five shared dependencies.
+Only the oil host was held, at its three generation links. This
+locates the supplier gap at the oil host. Conversion of the shared
+chain does not settle its published mass-normalisation question.
+
 `CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
 `Eurostat, residual fuel oil efficiency and emissions factor, Annex 5 <https://ec.europa.eu/eurostat/documents/d/environment/methodological_note_quarterly_ghg#page=18>`_,
 `IPCC, residual fuel oil combustion factors, Table 2.2 <https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16>`_,
