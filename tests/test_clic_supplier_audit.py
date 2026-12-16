@@ -555,6 +555,8 @@ def test_bat4ever_organometallic_proxy_does_not_reuse_the_phenylamine_approval()
 
 
 def test_polymer_production_waste_does_not_reuse_the_airport_municipal_waste_helper():
+    from collections import Counter
+
     rule_id = "bp-b5bf651194b1a5a3"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -564,7 +566,9 @@ def test_polymer_production_waste_does_not_reuse_the_airport_municipal_waste_hel
         decision["family"]
         == "non-hazardous mixed municipal waste treatment for the published GENESIS airport inventories"
     )
-    assert len(decision["foregrounds"]) == 5
+    airport_identities = Counter(tuple(owner["identity"]) for owner in decision["foregrounds"])
+    assert len(airport_identities) == 5
+    assert set(airport_identities.values()) == {2}
 
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[
