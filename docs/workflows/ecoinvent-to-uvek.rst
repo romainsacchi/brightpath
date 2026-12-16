@@ -3003,6 +3003,20 @@ They give no basis for adding either scrap amount to the archive.
 `Foundry-pattern experiment, Tables 1–3 <https://doi.org/10.1007/s40962-023-00989-9>`__ and
 `Barcelos et al., measured polyurethane machining residues, Table 5 <https://doi.org/10.5902/2179460X31540>`__.
 
+A footwear-tooling assessment reports 22 tonnes of purchased machinable
+board and 3 tonnes of offcuts from cutting and carving per year. That
+is about 14% of input mass, before any machining dust not counted
+in the offcuts. The plant sends the offcuts back to a board producer.
+The assessment describes several possible resin types without identifying
+its purchased grade. This gives another example of how conversion from
+blank stock to a shaped master depends on the tool and machining plan.
+The airframe workbook has no equivalent material balance, so the
+recorded board masses remain the basis for supplier review. Sika
+documents a polyurethane board of 700 kg/m³ specifically for master
+models, but its specification gives no formulation or factory inventory.
+`Footwear-tooling assessment, Table 2-5 and section 4.4, printed pp. 14 and 43 <https://www.qzts.gov.cn/zwgk/zfxxgkzl/bmzfxxgk/xzfwzx/zfxxgkml/202403/P020240327415559128520.pdf#page=50>`_,
+`SikaBlock M700 N model board technical data <https://industry.sika.com/content/dam/dms/deaddconst01/m/sikablock-m700-n.pdf#page=1>`_.
+
 An analysis of a commercial RenShape 5460 board found calcium
 carbonate and silica in machining debris using microscopy and
 infrared spectroscopy. The board's safety data sheet gives no
