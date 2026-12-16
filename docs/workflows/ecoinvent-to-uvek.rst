@@ -24167,6 +24167,18 @@ check cannot set the production rate for a specific supplier.
 `Liu et al., ShinColon-II fibre properties, section 2.1 <https://doiserbia.nb.rs/img/doi/1820-6131/2024/1820-61312401045L.pdf#page=2>`_,
 `Continuous fibre patent CN111575818B, Example 1 <https://patents.google.com/patent/CN111575818B/zh>`_.
 
+The review also checked Saifei's Zhenjiang plants for an alternative
+commercial fibre inventory. The court's restructuring notice describes
+a polycarbosilane production base with upstream and downstream line
+equipment spread across two sites. The subsequent auction notice
+covers the aerospace site alone. An equipment list or site total for
+that property would therefore need to be reconciled with the other
+site before it could represent the precursor-to-fibre boundary. The
+notices give no finished fibre output matched to utilities for either
+site, so neither supplies coefficients for the shared helper.
+`Saifei restructuring notice, sections II and VI <https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=4A2230EC33B22535E86336A03BE9773F>`__,
+`Saifei aerospace site auction notice <https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=7CF27B159523D88937883A2B02ABF10D>`__.
+
 Torch Electron gives a commercial-scale benchmark for the precursor.
 Its 2024 and 2025 annual reports list 13.47 and 35.07 tonnes of ceramic
 precursor production. Its 2025 environmental report gives heat and
