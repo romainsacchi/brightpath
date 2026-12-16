@@ -32385,6 +32385,20 @@ footprint alone cannot determine land occupation per kilogram either.
 `Kativik Environmental Quality Commission, Sivumut decision, section 2.1.3 <https://minedocs.com/19/RAGLAN-SIVUMUT-PROJECT-DECISION-OF-THE-Kativik%20Environmental%20Quality%20Commission-July-2017.pdf#page=8>`_,
 `Raglan assessment, 2020–2024 Spoon effluent <https://www.ree.environnement.gouv.qc.ca/dossiers/3215-10-018/3215-10-018-5.pdf#page=149>`__.
 
+The restoration plan gives a direct check on the Katinniq outlet.
+It records 0.319–0.977 million m³ of treated discharge per year
+from 1999 to 2013. The operating permit routes stack runoff through
+a dedicated collection basin and then into a mixed basin before
+lime treatment and filtration. It also lists lime-treatment sludge
+among the materials returned to the stack. These records establish
+an internal solids return and a treated surface-water discharge.
+The outlet totals cannot identify the stack's share or be added as
+freshwater withdrawal. A helper would need to model that return
+without counting the sludge as a separate off-site disposal service,
+and keep any long-term releases separate from the operating outlet.
+`Raglan restoration plan, Table 3-7 <https://gestim.mines.gouv.qc.ca/documents/001_Plan_restauration_Raglan_2018-05-15_0000046333.pdf#page=51>`__,
+`Raglan operating permit, tailings park and water-management scheme <https://www.environnement.gouv.qc.ca/programmes/prri/documents/modification-attestation-assainissement-mine-Raglan.pdf#page=58>`__.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
