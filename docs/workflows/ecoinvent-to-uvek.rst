@@ -96,6 +96,15 @@ exchange contents or establish that the inventories convert.
 `Zenodo, latest CLIC archive <https://zenodo.org/api/records/24278693/versions/latest>`_,
 `CLIC API, dataset detail endpoint <https://clic.psi.ch/api/docs/#dataset-detail>`_.
 
+The DataCite record for the archive series lists five versions. The
+most recent registered version is ``24278693``, dated 16 November
+2026. Its registered version identifier ends in ``a5e07aec4916``,
+matching the prefix of the fingerprint in the local archive manifest.
+The local ZIP also matches the SHA-256 recorded in the full replay.
+These checks identify the archive used for the coverage figures.
+`DataCite, version relationships for the CLIC archive series <https://api.datacite.org/dois/10.5281/zenodo.22850223>`__,
+`DataCite, version 24278693 metadata <https://api.datacite.org/dois/10.5281/zenodo.24278693>`__.
+
 A targeted rerun against the current BrightPath rules checked those 198
 records and their dependencies, for 413 inventories in total. It reproduced
 an open supplier decision or an explicit foreground review for all 391
