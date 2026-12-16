@@ -41796,6 +41796,17 @@ or show whether its chromium becomes leachate or reaches the environment.
 `2012 waste table <https://www.evrazhighveld.co.za/annual_reports/EHSV%20Annual%20Report%202012.pdf#page=96>`_ and
 `2013 waste table <https://www.evrazhighveld.co.za/annual_reports/Evraz%20Highveld%20Steel%20%20Annual%20Report%202013.pdf#page=80>`_.
 
+The companion waste-flow audit separates internal handling, on-site
+disposal and internal treatment for process wastes. It records 46
+on-site disposal facilities across the works and an overall recycling
+rate of 22% for process waste. Its plant-wide flow map also identifies
+double handling and mixing before disposal. These findings support
+testing an internal transfer scenario and explain why an average
+European road collection leg is a poor default. The flow map does
+not trace furnace dust from a named collector to an individual
+facility or identify the containment and leachate treatment there.
+`Schoeman et al., waste-flow audit, sections 4.1 and 4.4.1 and Table 7 <https://doi.org/10.3390/su13010091>`__.
+
 The laboratory table also shows that steel slimes and steel operational
 slimes had different leachable risk ratings, even though both had a
 Type 2 rating for total inorganic content. Vanadium is listed for both
