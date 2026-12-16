@@ -6539,6 +6539,18 @@ check for that handling.
 `XTC New Energy Materials prospectus, former company names <https://static.sse.com.cn/stock/disclosure/announcement/c/202106/000686_20210629_8YGM.pdf#page=16>`_,
 `Sanming municipal government, 2018 industrial plan, annex 2 <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/fggzhgfxwj/201809/t20180914_1202169.htm>`_.
 
+The Sanming cathode operator's prospectus lists a 25-tonne-per-hour
+precipitation and filter-press system. It assigns that equipment to
+its operating battery-material business. A 2026 notice for a separate
+solid-electrolyte project in the same industrial park requires onsite
+reuse of treated production water and sends domestic sewage to the
+park plant. These are two documented water-management boundaries at
+Jikou. Neither identifies the sludge receiver in the proposed
+rare-earth oxide design. A district-level wastewater outlet or an
+operating filter press therefore cannot establish that disposal link.
+`XTC New Energy Materials prospectus, section on Sanming environmental facilities <https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=7410437&stockid=688778>`_,
+`Sanming environmental bureau, June 2026 solid-electrolyte project notice <https://www.smsy.gov.cn/zwgk/ssthbdczl/hpxx/202606/t20260605_2214225.htm>`_.
+
 The 2026 Changting relocation assessment distinguishes filter-pressed
 industrial wastewater sludge for recovery or industrial landfill from
 low-activity residues for licensed disposal. It reports two low-activity
