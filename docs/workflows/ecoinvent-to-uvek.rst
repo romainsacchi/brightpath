@@ -31803,6 +31803,16 @@ tonnes of steel and does not allocate receipts among stockpiling,
 sintering and briquetting. The two tables therefore cannot provide an
 external share by netting the entries or dividing by 17,758 tonnes.
 
+Putting the receipts on the same output basis gives about 575, 149
+and 318 tonnes of external mill scale per million tonnes of steel
+in 2004, 2005 and 2006, respectively. Even assigning every same-year
+receipt to sintering would account for only 0.8–3.2% of the study's
+17,758-tonne residue charge. This comparison covers only the reported
+mill-scale receipts. Other imported iron-bearing residues, stock
+movements and the year represented by the study's charge are unknown.
+It rules out treating those receipts alone as the full charge.
+`Centro Studi CNI, Taranto steel production, Figure 5 <https://cni-online.it/Attach/DV12342.pdf#page=9>`__.
+
 The official remediation plan documents internal separation of
 converter slag by crushing and magnetic recovery. After screening,
 the 0–10 mm ferrous fraction goes to sintering and the 10–350 mm
