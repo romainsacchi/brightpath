@@ -40735,6 +40735,24 @@ grades that matter for the survey supply.
 `Elkem acceptance report, Tables 3-2 to 3-5 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_,
 `China aluminium cleaner production indicators, Table 10 <https://shj.chengde.gov.cn/module/download/downfile.jsp?classid=0&filename=1a2053a38d644768b6c0914a91f3429b.pdf#page=26>`_.
 
+The Other Asia cathode purchase (4365) is 5.694 g per kilogram of
+liquid aluminium. The IAI report identifies India, Kazakhstan and
+Turkey as the participating countries for the region. The cathode
+row has 25.5% coverage, equivalent to about 1.39 million tonnes of
+the sheet's prebake output. It gives no supplier-level split.
+Vedanta's Jharsuguda case documents a move through partially
+graphitized blocks to fully graphitized blocks. NALCO's December
+2020 plan separately identifies graphitized bottom blocks. These
+records make a fully graphitized block a credible candidate for
+part of the survey purchase. They give no share of purchases by
+grade, no manufacturing inventory and no basis to use the existing
+semi-graphitic helper for the region. The smelter's electricity
+savings concern the use of the block and belong outside its
+manufacturing inventory.
+`IAI 2019 report, Table 1, and workbook, Other Asia product sheet cells I4, I27 and J27 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
+`Vedanta FY 2019–20 report, Jharsuguda case <https://vedantaaluminium.com/wp-content/uploads/2021/06/Vedanta-Aluminium-Power-SDR-FY19-20.pdf#page=47>`__ and
+`NALCO procurement plan, item 27 <https://nalcoindia.com/wp-content/uploads/2020/12/Global-Tender-Enquiry-21-12-2020.pdf#page=2>`__.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
