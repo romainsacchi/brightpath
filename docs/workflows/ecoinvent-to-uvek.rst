@@ -55706,6 +55706,19 @@ separate exchange and does not inherit the soda ash approval.
 `BAT4EVER source workbook, 0.Ni rows 234, 240 and 301 and 11.EoL row 16 <https://zenodo.org/records/12724733>`_,
 `Light soda ash technical specification <https://www.tatachemicals.com/tata/sites/default/files/2025-01/tds-light-soda-ash-29072024.pdf>`_.
 
+BAT4EVER's chlorosulfonyl isocyanate inventory (CLIC record 3832,
+version 1.0.0) has one rejected supplier in the UVEK 2025 archive
+replay. The exchange requests cyanogen chloride, CAS 506-77-4. The
+candidate supplies lithium chloride. The exact UVEK 2025 catalog
+contains no cyanogen chloride or chlorocyanogen entry. Hydrogen
+cyanide and sodium cyanide are separate catalog products and cannot
+fulfil the purchase. The archive contains no foreground supplier
+for this substance either. Keep the supplier link open. An exact
+supplier dataset would clear this crosswalk blocker if its supply
+boundary and reference unit also match.
+`CLIC chlorosulfonyl isocyanate record <https://clic.psi.ch/datasets/chlorosulfonyl-isocyanate-production/versions/1.0.0/>`__,
+`OPCW Schedule 3, cyanogen chloride identity <https://www.opcw.org/chemical-weapons-convention/annexes/annex-chemicals/schedule-3>`__.
+
 The BAT4EVER LiTFSI inventory (3928) reuses the existing native
 lithium carbonate, bulk silica sand and active hydrogen fluoride
 suppliers. The published LiTFSI table reproduces all three purchases.
