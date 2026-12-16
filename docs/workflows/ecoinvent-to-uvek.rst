@@ -6894,6 +6894,20 @@ waste disclosures concern a different process.
 `Sanming January 2021 industrial status, section II <https://www.sm.gov.cn/zw/ztzl/qfwtdgzlfzcy/fxpl/202101/t20210129_1627405.htm>`_,
 `Sanming July 2021 industrial plan, rare-earth sector <https://www.sm.gov.cn/smsrmzfbgs/smsrmzf/zfxxgkml/ghjh/202107/t20210719_1685528.htm>`_.
 
+Arshi, Vahidi and Zhao identify the exact source assessment in
+reference 32. It is the 2015 BGRIMM environmental impact report for
+Sanming Jinming New Materials' separation line for 10,000 tonnes
+per year of ion-adsorption ore concentrate, expressed as rare-earth
+oxides. BGRIMM lists this assessment under the same project title.
+The relevant pages are the solid-waste balance and disposal plan for
+the separation line. Look for the solids basis of the wastewater
+sludge, its waste classification and its planned receiver. The
+published study supplement gives none of those details. A later
+assessment for the same owner's battery materials or phosphor line
+cannot answer this question.
+`Arshi, Vahidi and Zhao, reference 32 <https://www.academia.edu/85465913/Behind_the_Scenes_of_Clean_Energy_The_Environmental_Footprint_of_Rare_Earth_Products>`__ and
+`BGRIMM environmental institute, list of completed assessments <https://hjgc.bgrimm.com/kyly/5034.htm>`__.
+
 The Guangxi Guosheng separation plant gives a closer check on waste
 classification. The same engineering institute prepared its assessment
 and the Sanming design within about a year. Guangxi's commissioning
