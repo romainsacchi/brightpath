@@ -15320,6 +15320,24 @@ check while leaving the primary feed and standalone finishing
 inventory for CLIC 3827 open.
 `Lishui Ruiyun environmental assessment, section 3.2.1.7.3, product specifications and filtration wastewater <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3640/site/attach/0/48d0b7fff45c4094bfc16dbe1b232b6b.pdf#page=152>`__.
 
+A Yueyang plant design tracks cobalt carbonate through precipitation,
+washing and flash drying before converting it to cobalt oxide. The
+drying stage receives 9.882 tonnes of carbonate solids and 10 tonnes
+of water per day. It removes 9.5 tonnes of water, leaving about 4.8%
+water by mass in the material sent to the calciner. On the dry
+carbonate basis, the design uses 1.60 kg of ammonium bicarbonate
+and reports 0.372 kg of carbon dioxide in the precipitation gas
+per kg of carbonate. Keep the separate calcination gas outside
+this carbonate-stage comparison.
+
+Evaporating the reported water requires about 2.17 MJ of latent
+heat per kg of dry solids at the normal boiling point. Plant fuel
+use also depends on heating, dryer losses and heat recovery.
+The design recovers ammonium chloride and recirculates treated
+water. It makes carbonate for its own calciner and does not show
+the final drying, packaging or delivery of a commercial carbonate.
+`Yueyang plant assessment, carbonate drying in the cobalt oxide line, Figure 3-3 and Table 3-16 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=84>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
