@@ -39743,6 +39743,20 @@ capacities, not line electricity consumption. The loss rows close the
 mass balance but include more than direct air emissions. They cannot
 all be assigned to the atmosphere.
 
+The Chongqing Senqianye assessment gives a useful check on
+another graphite block label. Its product description identifies
+the 14,000-tonne block output as material for containers used in
+graphitization. It does not produce machined aluminium pot cathodes
+under that entry. The site balance combines those blocks with
+electrodes, crucibles and battery anode material. It also lists
+61,200 tonnes of petroleum coke for furnace packing separately
+from 52,000 tonnes of raw petroleum coke in the shared material
+balance. A calculation that treats both rows as block feed would
+mix two uses of coke and four products. Exclude that site balance
+as a direct cathode recipe. It offers a comparison for the
+existing graphite-container inventory, which has its own boundary.
+`Chongqing Senqianye assessment, section 2.5.1 and Table 3.3-1 <https://www.cqxs.gov.cn/bm/sthjj/zwgk_77940/fdzdgknr_77942/xzxk_167353/st_bljg/202405/W020250912531392276918.pdf#page=160>`__.
+
 The Ningping reports illustrate how much the scope can change. The
 earlier design's 30,000-tonne production mix included 5,000 tonnes of
 cathode blocks. Its material balance starts with calcined petroleum
