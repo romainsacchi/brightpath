@@ -20262,6 +20262,22 @@ Use neither mass split as a claim about the plant's actual burdens
 or as an avoided-acid credit.
 `Ningxia Huahao project assessment, batch acid composition and downstream acid uses, Table 3.2-59 and sections 3.2.9–3.3.1 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=210>`__.
 
+The Huahao assessment lists 12,000 tonnes per year of purchased
+steam across the phase II sulfonyl chloride and aluminium sulfate
+units. The process description assigns steam to concentration and
+thermal oil to the joint vacuum distillation. The monomer finishing
+description lists cooling water, chilled water and centrifugation
+without product-specific utility quantities. The shared solvent
+balance does support a heat benchmark. Vaporising the 1,498.5 kg
+of chloroform per batch at its normal boiling point would require
+about 367 MJ of latent heat before losses or useful heat recovery.
+Under the two mass-allocation scenarios above, that corresponds to
+0.33 and 0.12 MJ per kg of packaged monomer. These are estimates
+for one shared unit operation. Actual purchased heat and finishing
+electricity remain unquantified.
+`Ningxia Huahao project assessment, solvent balance and phase II steam supply <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=325>`__,
+`NIST Chemistry WebBook, chloroform phase change data <https://webbook.nist.gov/cgi/cbook.cgi?ID=C67663&Mask=4#Thermo-Phase>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
