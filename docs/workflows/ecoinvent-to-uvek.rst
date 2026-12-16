@@ -30783,6 +30783,20 @@ how the mill accounted for the exported chemicals.
 `Mäkitalo, Rönnskär cover trial and source of the dregs <https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1031700>`_,
 `Husum mill decision M 2697-21, printed pp. 66–69 <https://www.naturvardsverket.se/49e8b9/contentassets/c7ab24b94d964d8cb33d94a5afd27827/2025-02-04-mod-stockholm.pdf#page=80>`_.
 
+A Piteå logistics study identifies another possible source to check.
+The Chemrec demonstration plant was permitted to produce up to
+25,000 tonnes of green liquor per year from the neighbouring kraft
+mill's black liquor. That capacity is similar in scale to Boliden's
+earlier inbound shipment forecast. The entry that actually names
+Rönnskär as a destination in the logistics study concerns zinc
+oxide from Chemrec. The gasification studies describe green liquor
+as a recovered stream paired with fuel production and available for
+return to the mill. These records give no basis for assigning the
+Chemrec route, its coproduct burdens or a Piteå haul to the six
+archived liquid purchases.
+`Piteå hazardous-material transport study, Chemrec facility and shipments <https://www.diva-portal.org/smash/get/diva2%3A1025935/FULLTEXT02#page=33>`_,
+`IEA Bioenergy, Chemrec process and green liquor outlet <https://www.ieabioenergy.com/wp-content/uploads/2022/08/IEABio_LLBF_WP3-report_final.pdf#page=43>`__.
+
 The Rönnskär scrubber scenario puts 19 kg of sodium sulfite per
 hour into the existing treatment plant and estimates that it would
 consume 50 kg of green liquor per hour. If all the incoming sulfite
