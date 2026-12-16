@@ -985,6 +985,18 @@ reviewed foregrounds. Together those are 7,275 medium-confidence and
 references reused across decisions. Neither it nor the candidate
 counts measure CLIC conversion coverage.
 
+The 16 December audit counts 6,016 generally approved supplier
+identities and 1,585 scoped approvals. Together these are 7,296
+medium-confidence and 305 high-confidence identities. Eight additional
+medium-confidence decisions apply only to exact archived exchanges
+whose default reference-flow sign remains unresolved. One is the
+wet-sludge exchange in record 2251. Seven are rules reached by the
+waste-glass exchange in record 4101. The CLIC replay applies those
+alternatives within their approved scope. The general route audit
+and dashboard count the eight default links as unresolved. Adding
+the exact-exchange decisions gives 7,304 medium-confidence ledger
+entries. Use the archive replay to assess individual CLIC exchanges.
+
 The pre-review crosswalk at ``898ff20`` offered 24,743 direct links and
 796 helper links. Those were candidate routes, not equivalent
 confidence approvals. Reproduce today's counts with
