@@ -33914,6 +33914,19 @@ quantities refer to the main solutions.
 `Fab 15B water permit, T01 reagent and sludge sections <https://wpmis.moenv.gov.tw/WPMIS/Application/OpenPlatformDownload.ashx?f=A000076335&file=A000076335.pdf&type=Link&type2=Rule&type3=CareerSewer#page=296>`_,
 `TSMC, September 2021 start of cryolite recovery at Fab 15B <https://esg.tsmc.com/zh-Hant/articles/18>`_.
 
+Fab 15B reports that its 2022 regeneration system processed
+4,193 tonnes of hydrofluoric-acid waste liquid and produced 1,025
+tonnes of cryolite, or about 0.244 kg of product per kilogram of
+waste liquid. The figure describes the concentrated waste stream
+and does not apply to sewer flow or treatment sludge. The report
+records an end to outsourced treatment of that liquid during 2022.
+This gives a later operating scenario. Applying it to the 2021
+wafer counts would combine different operating periods. The public
+figures do not give recovery reagents, electricity or residual
+liquor on the same output basis. The two A100 wafer exchanges
+still require a finished-wafer inventory.
+`TSMC 2022 Sustainability Report, Fab 15B waste acid regeneration case study <https://esg.tsmc.com/download/file/2022_sustainabilityReport/english/e-all.pdf#page=110>`__.
+
 The earlier Fab 15 water audit reports 2.13 mg/L of
 tetramethylammonium hydroxide in Fab 15B wastewater after on-site
 controls. It also confirms that the receiving facility was the
