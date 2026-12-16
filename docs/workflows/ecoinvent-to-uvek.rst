@@ -35166,6 +35166,21 @@ basis and the buyer's use before choosing a credit. The recorded dose
 and commercial product grade for CLIC 4781 remain separate questions.
 `Leshan Shenghe environmental assessment, section 3.6.1, solid waste <https://ssthjj.leshan.gov.cn/shbj/hpslgs/202409/c6e1291f885e4db89bc109afd73bbef1/files/194cdd3c206549b198bf4485ef21b359.pdf#page=105>`_.
 
+A Sichuan metal-conversion design at Dechang lists 2.31 tonnes
+of calcium-fluoride residue from a lime scrubber for external
+recovery. It requires waste classification and gives no buyer's
+use or assay. A Guangdong metals-separation design identifies
+building-materials companies as the receivers for four calcium
+residues. Its stream called pure calcium fluoride still contains
+unreacted lime and 30% water by mass. At that moisture, the full
+31.86 g recorded in the Sichuan inventory could contain at most
+22.30 g of calcium fluoride, before allowing for any lime. The
+two examples confirm that an industrial recovery outlet and a
+chemical name do not establish the grade or the displaced supply.
+The original Sichuan credit remains open.
+`Shenghe Dechang assessment, solid waste table, printed pp. 75–76 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/4/7/8d95404b9b9f43588e000543bc331ba3/files/488c317e4fc641e5bb0b3c0626b64dd1.pdf#page=80>`__,
+`Guangsheng relocation assessment, Table 3.13-16 <https://gdee.gd.gov.cn/attachment/0/401/401054/3081864.pdf#page=166>`__.
+
 At the archived dose, crediting 97% UVEK fluorspar would subtract
 0.00373 kg CO₂-eq and 0.01064 CTUe of freshwater ecotoxicity per kg of
 rare earth oxides. Crediting UVEK calcium chloride at that same dose
