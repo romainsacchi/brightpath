@@ -26558,6 +26558,19 @@ They cannot provide a treatment factor per kilogram of concentrate.
 `Ledgerwood and Van der Westhuyzen, Namakwa operating flowsheet, Figure 1 <https://www.saimm.co.za/Conferences/BM2011/169-Ledgerwood.pdf#page=2>`__,
 `South African Department of Water and Sanitation, Richards Bay report, sections 2.3.3 and 4.3 <https://www.dws.gov.za/iwrp/RichardsBay/Documents/Deliverables/RB%20Recon%20requirements%20final.pdf#page=49>`__.
 
+The Namakwa plant report follows the acidic washwater through
+neutralisation with limestone and lime and a filter press. The
+neutralised filtrate goes to evaporation dams. The iron-bearing
+gypsum cake goes by truck to a dedicated area at West Mine. Solids
+from a separate wet-gravity thickener also enter the filter press,
+while its overflow returns to production. An industrial treatment
+helper for this route needs the acid load, the reagent split, and
+separate quantities for the filtrate and combined cake. A municipal
+sewage service would omit the reported residue handling and pond
+boundary. The Namakwa report does not give the fraction of the
+global survey's water that follows this route.
+`Tronox Namakwa mineral-separation assessment, sections 2.2.2.3–2.2.2.4 <https://minedocs.com/20/Tronox-AtmosphericImpactReport-May2019.pdf#page=25>`__.
+
 The five GENESIS airport inventories use the same positive gas volume as
 the assembled assessment. The component worksheets describe the end use
 as heating and express it in megajoules. The assembled study records a
