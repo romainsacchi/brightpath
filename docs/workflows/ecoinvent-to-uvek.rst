@@ -13770,6 +13770,20 @@ give usable concentrator benchmarks, while a complete supplier
 still needs those stages and a compatible grade and moisture basis.
 `Sibanye-Stillwater, Rustenburg technical report, sections 14.1 and 14.5 and Tables 57, 61–63 <https://www.sec.gov/Archives/edgar/data/1786909/000162828026026991/ssw_rustenburgxoperation.htm>`_.
 
+The Pilanesberg–Impala contract gives a commercial example at the
+delivery gate. It describes concentrate trucked as filter cake,
+typically at 17.5% moisture, with metal grades reported on a dry
+basis. At that moisture, one dry kilogram requires shipping 1.21 kg
+of cake. The typical grade is 62 g of platinum per dry tonne, so
+the 32 g credit would contain about 1.98 mg of platinum if the mass
+were dry, or 1.64 mg if it were wet cake. These figures illustrate
+the effect of mass basis for one contract. The archived credit uses
+a different platinum grade. The contract prices several contained
+metals and charges separately for smelting and refining. It supports
+the delivered-concentrate boundary while leaving the CLIC credit's
+grade, moisture and plant inventory unresolved.
+`Pilanesberg–Impala concentrate treatment and sale agreement, clauses 5.5, 6.1, 7–8 and 10 <https://www.sec.gov/Archives/edgar/data/1883037/000110465922050458/filename2.htm>`_.
+
 Mogalakwena's annual production tables give 4.55 and 5.45 kg of
 open-pit waste rock per kg of ore milled in 2025 and 2024,
 respectively. The operator reports about 0.37 and 0.39 MJ of
