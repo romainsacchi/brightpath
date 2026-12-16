@@ -23099,6 +23099,23 @@ would still need a compatible finishing step and an allocation for
 the zirconium-process liquor and reused acid.
 `Zibo assessment, Table 2-3, product Table 2-7(b) and Figure 2.3-8 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_675943b30e2f3689cc4b44e1_30dd02f8c1c35e019e92423464064faf.pdf#page=32>`_.
 
+Two primary mining projects give a comparison for the recovery
+routes. The Syerston feasibility study gives an average reserve
+grade of 644 mg of elemental scandium per kilogram of ore and
+88% design recovery. On that basis it would process about 1.15
+tonnes of ore per kilogram of oxide. The design neutralises
+processing waste before tailings storage. Crater Lake's separate
+hydrometallurgy design would take about 2.50 tonnes of concentrate
+per kilogram of oxide produced, before allocating any burdens to
+mixed rare-earth products. The latter figure starts after mining
+and beneficiation. Its oxide is an intermediate for alloy
+electrolysis, so the combined plant totals cannot be used at the
+oxide gate. Both studies are designs for primary production. They
+cannot fill the operating inventory for the recovered oxide that
+could represent the two CLIC purchases.
+`Sunrise Energy Metals, Syerston feasibility study, reserve and recovery tables <https://announcements.asx.com.au/asxpdf/20260303/pdf/06wzwr0cx4dr7d.pdf>`__,
+`Crater Lake preliminary economic assessment, section 17.2 and Table 17-2 <https://scandium-canada.com/wp-content/uploads/2024/02/Imperial-PEA-Ju-2022.pdf#page=184>`__.
+
 The Quzhou Huayou design recovers scandium from a nickel refinery
 residue and distinguishes finished oxide from the crude oxide,
 oxalate and hydroxide products. The four products share a capacity
