@@ -15642,6 +15642,29 @@ on the carbonate basis used in the foreground reaction.
 `Alfa Aesar cobalt carbonate certificate, lot C11Z031 <https://documents.thermofisher.com/TFS-Assets/GC/certificate/Certificate-of-Analysis/042745-C11Z031.pdf#page=1>`_,
 `EFSA cobalt additives assessment, section 3.1.2 and Table 2 <https://doi.org/10.2903/j.efsa.2025.9697>`_.
 
+A high-purity carbonate process provides a closer match for the
+finished reagent. It precipitates from cobalt sulfate, centrifuges
+the solids, washes them with hot pure water, then dries, sieves and
+packages the powder. The first two examples specify cobalt-to-
+bicarbonate molar feed ratios of 0.21 and 0.27 during crystal growth.
+These correspond to gross bicarbonate charges of about 3.17 and
+2.46 kg per kilogram of theoretical anhydrous carbonate. This
+calculation assumes full cobalt recovery and excludes the separate
+seed preparation. The examples reuse seed solids and withdraw
+supernatant but give no net bicarbonate use, mother-liquor fate or
+measured dryer energy. The gross charges are sensitivity inputs.
+
+A Guangzhou research facility assessment separately routes filter-cake
+wash water through on-site treatment and municipal treatment, and
+sends equipment wash water to an external handler. Its design gives
+5 kg of wash water per kg of filter cake, without a dry-solids basis.
+It estimates up to 50 mg/L of cobalt in the mother liquor and up to
+4 mg/L in wash streams before treatment. These concentrations describe
+separate treatment inputs. A commercial helper still needs a consistent
+balance for the finished powder, net inputs and residual liquor.
+`High-purity cobalt carbonate process, CN112897596B, Examples 1–2 <https://patents.google.com/patent/CN112897596B/en>`_,
+`Guangzhou battery-materials research assessment, carbonate bench tests, printed pp. 142–143 <https://sthjj.gz.gov.cn/attachment/7/7889/7889189/10326475.pdf#page=154>`_.
+
 A Chinese cobalt-chloride precipitation example reports 30 m³ of
 mother liquor and 12.5 tonnes of steam for three-effect evaporation
 and ammonium chloride recovery per tonne of contained cobalt.
