@@ -49625,6 +49625,18 @@ similarly named tetrafluoroethane is a different compound.
 `2024 <https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_AL/csv>`_,
 `US EPA, Form R reporting instructions, section 8.9 <https://www.epa.gov/system/files/documents/2026-04/ry_2025_rfi_final_3.24.26.pdf#page=110>`_.
 
+Chemours reports 5.68, 9.79 and 5.43 tonnes of TFE released to air
+at Dordrecht in 2023, 2024 and 2025, respectively. The 2024 total
+was about 73% higher than in 2023, while total reported organic
+fluorine compound emissions fell by about 48%. The operator also
+records a scheduled shutdown in 2024. These site figures show why
+the trend for the total group cannot be used to scale releases of
+the monomer. The disclosure pools other fluorinated gases and provides
+no matched TFE production or sales tonnage. It supports keeping a
+separate TFE air exchange in a future supplier model, with quantities
+from a compatible process and period.
+`Chemours Dordrecht, 2026 release disclosure, section 2 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2026/ontwikkeling-van-emissiereductie-chemours-versie-2026_final.pdf?rev=ebd26919cf584111b45bfd8cbfcc43f6#page=1>`__.
+
 The later Huaxia Shenzhou operating assessment distinguishes the
 commissioned 8,000-tonne monomer line from the proposed expansion.
 At nameplate output, its 2023 waste records give 44 g of distillation
