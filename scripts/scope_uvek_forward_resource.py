@@ -45,22 +45,22 @@ def _scope_once(resource, decisions, additional_recipes):
         rule = deepcopy(original)
         review = rule.get("reference_flow_sign_review", {})
         identity = tuple(rule["source"][field] for field in IDENTITY_FIELDS)
+        base_is_recipe = "recipe_ref" in rule["target"]
+        alternatives_only = decisions.get(rule["id"], {}).get("alternatives_only")
         if (
             "profiles" in review
             and rule["id"] not in historical_stock_rules
             and identity not in historical_omission_sources
+            # A scoped override does not supersede the base recipe or its review history.
+            and not (base_is_recipe and alternatives_only)
         ):
             exact = next((entry for entry in review["profiles"] if entry["source_profile"] == source), None)
-            base_is_recipe = "recipe_ref" in rule["target"]
             # Preserve the historical authority of a base helper when this rule
             # has no verified 3.12 replacement. It remains blocked at the hub.
             if not base_is_recipe or (exact and exact["review"]["status"] == "verified"):
                 if exact:
                     review["profiles"] = [exact]
-                    # A foreground-only approval does not replace the stored
-                    # base recipe. The exact-profile override stays on its review entry.
-                    alternatives_only = decisions.get(rule["id"], {}).get("alternatives_only")
-                    if base_is_recipe and "target" in exact and not alternatives_only:
+                    if base_is_recipe and "target" in exact:
                         rule["target"] = exact["target"]
                 else:
                     rule["reference_flow_sign_review"] = selected_replacements[rule["id"]]["reference_flow_sign_review"]

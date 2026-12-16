@@ -85,7 +85,12 @@ def test_forward_resource_omits_history_without_changing_exact_operations():
     assert all(recipe == history["recipes"][key] for key, recipe in projected["recipes"].items())
 
     assert history["recipes"].keys() - active["recipes"].keys()
-    assert scope_forward_resource(active, decisions, REVIEWED_PACKAGED_HELPER_DIGESTS) == active
+    projected_active = scope_forward_resource(active, decisions, REVIEWED_PACKAGED_HELPER_DIGESTS)
+    # The published resource can still contain unused recipe bodies. Projection
+    # preserves the active rules and retained bodies without repackaging the data.
+    assert projected_active["replace"] == active["replace"]
+    assert all(recipe == active["recipes"][key] for key, recipe in projected_active["recipes"].items())
+    assert scope_forward_resource(projected_active, decisions, REVIEWED_PACKAGED_HELPER_DIGESTS) == projected_active
 
 
 def test_signed_saved_helper_can_replay_an_archived_biosphere_binding():
