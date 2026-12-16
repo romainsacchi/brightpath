@@ -7080,6 +7080,32 @@ carbonate supply and a kiln inventory.
 `A100 Aloo1 laboratory results <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results/TnD_Aloo1.pdf>`_,
 `Sezer et al., strontium carbonate calcination <https://doi.org/10.1007/978-3-030-05955-2_56>`_.
 
+The measured strontium mass corresponds to 6.71 mg of pure SrO
+or 9.56 mg of pure SrCO₃. The two amounts preserve the same 5.674 mg
+of elemental strontium. If the workbook's oxide proxy is retained,
+complete calcination of that carbonate charge liberates carbonate
+carbon equivalent to 2.85 mg of CO₂ before any capture or conversion.
+The reported reaction enthalpy gives a benchmark of about 2.26 MJ
+per kilogram of SrO for the reaction alone. Heating the charge,
+evaporating moisture and running a real kiln require a separate
+energy balance.
+
+A published rotary-kiln example adds 0.10 kg of petroleum coke per
+kilogram of dry crude carbonate feed. The feed contains 0.63 kg of
+SrO equivalent per kilogram, so this is about 0.16 kg of coke per
+kilogram of potential contained oxide before losses. The kiln uses
+the coke to limit agglomeration. Carbonate carbon can leave the kiln
+as carbon monoxide, so the stoichiometric CO₂ equivalent cannot be
+entered as a measured stack release. The example gives no kiln fuel
+rate or yield of saleable oxide. In a separate carbonate purification
+example, the oxide is an intermediate that is hydrated and returned
+to carbonate using part of the kiln's recovered CO₂. Its quench water
+and CO₂ recycle belong to that purification route. Neither example
+alone closes the A100 material purchase.
+`SrO heat of reaction, thermochemical storage study <https://www.sciencedirect.com/science/article/pii/S0038092X19306024>`_,
+`Rotary-kiln calcination example, US3875298A <https://patents.google.com/patent/US3875298A/en>`_,
+`Carbonate purification example, US3743691A <https://patents.google.com/patent/US3743691A/en>`_.
+
 The workbook identifies the negative sodium sulfide demand as a credit for
 substituting the co-product. Its magnitude is close to the theoretical
 yield on a dry sodium sulfide basis. The original row gives no assay.
