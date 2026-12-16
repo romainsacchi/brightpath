@@ -20244,6 +20244,24 @@ a sensitivity case while the operating inventory and grade fit
 remain open.
 `Ningxia Huahao project assessment, annual material balance and shared exhaust design, Tables 3.2-60 and 3.8-9 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=356>`__.
 
+The Huahao design assigns the recovered acids to downstream uses
+within the site. Sulfuric acid supplies aluminium sulfate production.
+The falling-film absorber supplies hydrochloric acid for polyaluminium
+chloride. Counting the acid solutions by total weight would make the
+allocation depend on dilution. A sensitivity using active acid mass
+instead gives about 200 tonnes of sulfuric acid from the batch
+composition and 77.81 tonnes of hydrogen chloride sent to absorption
+from the shared reaction. At complete recovery of the latter, the
+monomer's share of the combined mass falls from 7.37% to 2.72%.
+The corresponding shared inputs fall to 0.264 kg of active
+chlorobenzene and 0.811 kg of active chlorosulfonic acid per kilogram
+of packaged monomer. This is a comparison of allocation choices.
+It leaves separately attributed finishing inputs at their reported
+amounts. Absorber utilities and losses still belong to acid recovery.
+Use neither mass split as a claim about the plant's actual burdens
+or as an avoided-acid credit.
+`Ningxia Huahao project assessment, batch acid composition and downstream acid uses, Table 3.2-59 and sections 3.2.9–3.3.1 <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=210>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
