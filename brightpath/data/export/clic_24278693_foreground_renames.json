@@ -11576,7 +11576,11 @@
       "evidence": [
         "https://zenodo.org/records/15075067 (RAWCLIC gold, selenium, silver and tellurium workbooks)",
         "https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001/exchanges (unallocated input and recovered outputs)",
-        "https://doi.org/10.1016/j.resconrec.2023.106875 (underlying Chinese copper waste recovery study)"
+        "https://doi.org/10.1016/j.resconrec.2023.106875 (underlying Chinese copper waste recovery study)",
+        "https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=65cd9c82-079a-5c3d-9461-5f33159575c5&version=02.01.000 (the later copper inventory revised the original Classen anode-slime composition)",
+        "https://www.sciencedirect.com/science/article/pii/S1383586625041978 (a measured raw slime with 35.9% moisture cannot supply the CLIC selenium and tellurium outputs on the received-mass basis even at complete recovery)",
+        "https://kcm.co.zm/products/anode-slimes (Nkana commercial slime grade gives a separate upper bound below the CLIC tellurium output)",
+        "https://www.palabora.co.za/Our-Activities/Our-products/Anode-slimes (Palabora product assays fall below the CLIC silver, selenium and tellurium outputs)"
       ]
     },
     {

@@ -36470,6 +36470,34 @@ together. Keep the delivered moisture basis and the grade tied to
 the same feed before using an assay to qualify the UVEK supplier.
 `Wang and Feng, Yunnan Copper pressure-leaching study, Tables 1–3 <https://www.engineering.org.cn/sscae/CN/1160099993522594726>`_.
 
+The German ProBas documentation confirms that the later copper
+inventory revised the anode-slime composition after the original
+Classen model. The older model's material name is therefore
+insufficient to infer the current feed grade. A separate leaching
+study measures 35.9% moisture in raw slime and 1.60% tellurium
+and 5.86% selenium in its dried solids. On the received-mass basis,
+that is about 10.3 kg of tellurium and 37.6 kg of selenium per tonne.
+Even at complete recovery, this sample would supply only 67% and
+83% of the respective CLIC output masses. At that moisture, a feed
+would need at least 2.39% tellurium and 7.10% selenium in its dry
+solids to support the two reported outputs. These are lower bounds
+for that moisture scenario. The actual CLIC and UVEK moisture
+bases are unresolved.
+
+Nkana publishes a commercial slime specification with tellurium
+up to 1.5%. Even read as a fraction of received mass, this gives
+at most 15 kg per tonne against 15.34 kg of contained tellurium
+reported by CLIC, before any losses. Palabora's nominal assays
+yield 4 kg tellurium, 5 kg selenium and 28.3 kg silver per tonne
+on the quoted assay basis, all below the CLIC recovery outputs.
+The commercial grades confirm that raw slime from the same
+production stage can be unsuitable for this specific recovery
+balance. Neither specification identifies the UVEK material.
+`German Environment Agency, ProBas copper concentrate metadata, revised inventory parameters <https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=en&uuid=65cd9c82-079a-5c3d-9461-5f33159575c5&version=02.01.000>`__,
+`Raw-slime moisture and dry assays, Table 1 <https://www.sciencedirect.com/science/article/pii/S1383586625041978>`__,
+`Konkola Copper Mines, Nkana product specification <https://kcm.co.zm/products/anode-slimes>`__,
+`Palabora, refinery slime assays and shipping moisture <https://www.palabora.co.za/Our-Activities/Our-products/Anode-slimes>`__.
+
 The Swedish and rest-of-world markets for anode slime from electronic
 scrap are a separate case. Each passes through one kilogram from a
 single secondary copper refinery, with no freight or losses. They now
