@@ -290,8 +290,8 @@ Australian grid. The rule keeps the purchased kWh, voltage conversion,
 network and losses, but the national mix and reference year differ.
 It does not apply to the Tasmanian alloy or named off-grid mines.
 `RAWCLIC Oceania aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
-`BAT4EVER workbook <https://zenodo.org/records/12724733>`_,
-`SHIFT6m inventory <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_.
+`BAT4EVER workbook <https://zenodo.org/records/12724733>`__,
+`SHIFT6m inventory <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__.
 
 The Australian iron concentrate inventory (4570) uses the same native
 national medium-voltage grid for all three electricity purchases. The
@@ -2058,7 +2058,7 @@ preserves the mass and delivery boundary, not the plant's water source,
 local water balance or discharge. No direct abstraction or wastewater
 exchange is added.
 `BAT4EVER workbook, 0.Ni row 40 <https://zenodo.org/records/12724733>`_,
-`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=177>`_.
+`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=177>`__.
 
 The same inventory reports 0.29 kg of mixed solvent waste. The existing
 Swiss hazardous incineration service represents the treatment specified
@@ -2068,7 +2068,7 @@ once. The listed fresh solvents total 0.149 kg and do not establish the
 waste composition. The native model's 16.5% water content is a treatment
 assumption, not a measurement of the plant's waste.
 `BAT4EVER workbook, 0.Ni rows 42–47 <https://zenodo.org/records/12724733>`_,
-`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=178>`_.
+`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=178>`__.
 
 The Indonesian mixed nickel and cobalt hydroxide inventory (3876)
 uses the native European sulfuric acid plant and packed Swiss hydrated
@@ -11819,7 +11819,7 @@ of 0.00144 cubic metres per kilogram of cathode. Reuse the existing
 Swiss class 3 sewage treatment as a proxy for the urban stream only,
 without assuming that the real Iranian facility uses Swiss treatment.
 The distinct industrial wastewater and sludge are not remapped.
-`Shahraki et al., Table 1 <https://doi.org/10.1002/ieam.4857>`_,
+`Shahraki et al., Table 1 <https://doi.org/10.1002/ieam.4857>`__,
 `RAWCLIC copper workbook, PR8_Cu_IR_Hydro rows 18–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
 The acid effluent and waste sludge are now flagged on the exact
@@ -11849,7 +11849,7 @@ radiation by 38% in the matched positive-input screen. In particular,
 the original generic market includes river-bed extraction. These
 are sensitivities to different background supply models, not
 differences in the foreground quantity or complete cathode scores.
-`Shahraki et al., Table 1 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4>`_,
+`Shahraki et al., Table 1 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4>`__,
 `RAWCLIC copper workbook, PR8_Cu_IR_Hydro row 10 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
 The LFP cathode paste (1240) uses the same N-methyl-2-pyrrolidone and
@@ -13291,7 +13291,7 @@ vehicle battery packs reuse the generic cable proxy for the masses specified
 in their bills of materials. The proxy has its own insulation and conductor
 proportions.
 `Weber et al., supporting information, Table S25 <https://doi.org/10.1021/acs.est.8b02073>`_,
-`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
 `Published CLIC archive, vehicle battery bills of materials <https://zenodo.org/records/24278693>`_.
 
 The original SHIFT6m battery model points to the Chinese ecoinvent 3.8
@@ -13554,7 +13554,7 @@ blast-furnace reference. The conversion keeps the two recorded amounts.
 The Indian steel and hydrogen freight train
 inventories reuse the low-voltage Indian grid with the same kilowatt-hours.
 UVEK supplies the local grid with its own generation and network model.
-`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
 `RAWCLIC iron and aluminium inventories <https://doi.org/10.5281/zenodo.15075067>`_,
 `Published CLIC archive, records 2670 and 4602 <https://zenodo.org/records/24278693>`_.
 
@@ -21082,7 +21082,7 @@ European tap-water supplier for the water bought to make their catalyst
 layers. The original workbooks reproduce both amounts. The 2050 anode
 row is a substitution and remains excluded from the positive water
 demand. The conversion does not add missing discharge or evaporation.
-`GENESIS PEM fuel-cell workbooks <https://zenodo.org/records/8250228>`_.
+`GENESIS PEM fuel-cell workbooks <https://zenodo.org/records/8250228>`__.
 
 The same study names plant-gate silica sand, carbon monoxide,
 monoethanolamine and unspecified ethoxylated alcohols. The UVEK
@@ -28788,7 +28788,7 @@ and ends at the plant. Finished-product freight accounts for less than 4%
 of each of the 16 EF 3.1 indicators screened for the source market.
 `RAWCLIC gold workbook, PR8 rows 17 and 20 and PR10 row 46 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
-`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_.
+`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`__.
 
 The Peruvian gold inventory (4539) also reuses native plant-gate ferric
 chloride for acid water and conventional process water treatment. The
@@ -31537,7 +31537,8 @@ correction factor or the wet or dry mass of the sludge. In particular,
 the earlier ecotoxicity bound of 0.79% would rise to 790% under a
 thousandfold increase in the sludge quantity. Keep the sludge links
 open and flag the other waste quantities for source confirmation.
-`Swedish EPA pollutant release and transfer register, Rönnskärsverken, 2015 waste transfers <https://utslappisiffror.naturvardsverket.se/sv/Sok/Anlaggningssida/?pid=4505>`_.
+`Swedish EPA pollutant release and transfer register, Rönnskärsverken, 2015 waste transfers <https://utslappisiffror.naturvardsverket.se/sv/Sok/Anlaggningssida/?pid=4505>`_,
+`Boliden Deponi 16 consultation, section 6.1.1, historic demolition waste <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=13>`_.
 
 The archive uses the same ecoinvent 3.10 sludge supplier in eight
 records. Row 109 of the published workbooks traces the exchange in CLIC records
@@ -37134,6 +37135,8 @@ justify treating the whole coal purchase as useful heat or adding
 combustion releases on top of the reported foreground inventory.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN, rows 94–112 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Junjie Li et al., separate coal washing and mining inventories, Tables 4 and 5 <https://doi.org/10.1016/j.ijggc.2020.103110>`_,
+`National Bureau of Statistics of China, energy consumption by sector, Table 7-9 <https://www.stats.gov.cn/sj/ndsj/2012/html/G0709e.htm>`_,
+`US EPA, Hebi No. 6 mine feasibility study, section 5.2 <https://19january2025snapshot.epa.gov/sites/default/files/2016-03/documents/feasibility-study-china-hebi-mine-henan-province.pdf#page=137>`_,
 `IPCC, default bituminous-coal heating value and CO2 factor, Tables 1.2 and 1.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`_.
 
 Seven Chinese metal inventories use the same native Swiss milled,
@@ -43104,7 +43107,7 @@ Its feedstocks and plant assumptions can substantially change impact
 results. The mapping preserves reagent mass, and battery-grade purity
 remains unverified.
 `RAWCLIC metal inventories <https://zenodo.org/records/15075067>`_,
-`BAT4EVER workbook <https://zenodo.org/records/12724732>`_,
+`BAT4EVER workbook <https://zenodo.org/records/12724732>`__,
 `Wickerts et al., lithium-sulfur inventories <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
 `Sutter, report 19, section 14 <https://support.ecoinvent.org/ecoinvent-version-2>`_.
 
@@ -57257,7 +57260,7 @@ of modelled equipment. The approval preserves that published proxy
 quantity. The discrepancy with the physical equipment description
 remains a question for the source inventory. Operating electricity is
 recorded separately.
-`GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
+`GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`__,
 `CLIC archive, records 4283 and 4301 <https://zenodo.org/records/24278693>`_.
 
 The German pressurized-water reactor inventory is not approved for
