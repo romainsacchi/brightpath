@@ -14146,6 +14146,20 @@ separate evidence for water consumption and receiving-water releases.
 `Northam 2026 sustainability report, water incidents <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=100>`_,
 `Northam 2026 sustainability report, North tailings water return <https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send#page=120>`_.
 
+Northam's 2021 technical report gives 160 g/t across the four
+reported precious metals and 88% recovery for the North UG2 plant.
+Using that grade with the later 2.72 g/t feed and 87.8% recovery
+gives about 67 kg of ore per kilogram of dry concentrate. This
+agrees with the certified-sample range as a check across reporting
+periods. The report gives a 17–20% discard rate for UG2 that passes
+through dense-medium separation. Applying that rate to all incoming
+ore would overstate the amount of coarse reject if some ore bypasses
+that stage. The report identifies filtration and dispatch to the
+Zondereinde smelter. A delivered-concentrate helper would include
+that transport and stop before smelting. It still needs a matched
+balance for the flotation tailings, coarse rejects and chrome output.
+`Northam competent person's report, section 1.8.2 <https://clientportal.jse.co.za/Content/JSEHotlinesItems/JSE%20Service%20Hotline%2018721%20EQM%20-%20Northam%20Prospectus%20%28Attachment%29.pdf#page=208>`__.
+
 The competent person's report gives a North UG2 product grade of
 160 g/t of the four precious metals and distinguishes dense-medium
 separation from flotation. Applying that grade as a scenario to
