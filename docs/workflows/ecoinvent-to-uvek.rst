@@ -20278,6 +20278,20 @@ electricity remain unquantified.
 `Ningxia Huahao project assessment, solvent balance and phase II steam supply <https://sycyy.yinchuan.gov.cn/xwzx/tzgg/202009/P020200901339044186726.pdf#page=325>`__,
 `NIST Chemistry WebBook, chloroform phase change data <https://webbook.nist.gov/cgi/cbook.cgi?ID=C67663&Mask=4#Thermo-Phase>`__.
 
+Huahao also discloses a separate lab route to higher-purity
+monomer. Its repeat batches replenish chlorobenzene and anhydrous
+iron(III) chloride while carrying reaction liquor forward. Based on
+the theoretical monomer output from the fresh sulfonyl chloride,
+the reported make-up corresponds to about 0.42 kg of chlorobenzene
+and 0.011 kg of anhydrous iron(III) chloride per kg of theoretical
+monomer. The higher-purity workup introduces an additional
+chloroform and ethanol recrystallisation, activated carbon and
+drying. The patent gives no net solvent consumption or isolated
+mass for that finished grade. This identifies a finishing boundary
+to check if the CLIC applications require higher purity. The lab
+figures cannot quantify an upgrade for the coproduct design above.
+`Huahao patent CN116768768B, examples 1 and 2 <https://patents.google.com/patent/CN116768768B/zh#description>`__.
+
 A Jiangmen expansion report gives 1,368 tonnes of chlorinated
 sulfone monomer for a combined 2,000 tonnes of three resin powders.
 The named product mix would consume about 1,334 tonnes at the
