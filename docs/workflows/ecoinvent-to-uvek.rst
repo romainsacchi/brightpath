@@ -48203,6 +48203,23 @@ destination before a common treatment can be considered.
 `German Environment Agency, dry furnace-dust composition, Table 4.3-5 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2443.pdf#page=115>`__ and
 `U.S. Bureau of Mines, interlaboratory assays, Table 14 <https://stacks.cdc.gov/view/cdc/201756/cdc_201756_DS1.pdf>`__.
 
+At the 7.27 g cast-iron exchange dose, the Highveld furnace balance
+implies about 12 mg of total chromium in the dust per kilogram of
+cast iron. The existing landfill helper would release about 30 mg
+of chromium VI on an all-dry basis. Even assigning all the chromium
+in the Highveld dust to leachate cannot reconcile those figures.
+Laboratory tests on six Canadian electric arc furnace dusts found
+less than 5% of chromium available to leach in two of the reported
+tests. Applying 5% to the Highveld chromium content would give
+about 0.61 mg per kilogram of cast iron as a screening scenario.
+The Canadian dusts and laboratory tests do not establish long-term
+releases from the Highveld dust. South African landfill assessments
+distinguish total chromium from chromium VI and use both solid
+composition and leach tests. Those are the assays to seek for
+the archived residue before selecting treatment.
+`Stegemann et al., leachability of six Canadian furnace dusts <https://repository.lsu.edu/geo_pubs/1831/>`__,
+`South African landfill assessment standard, sections 5–7 <https://www.gov.za/sites/default/files/gcis_document/201409/36784rg10008gon635.pdf#page=6>`__.
+
 Highveld's stockpile prospectus identifies the Elkem Ti–V resource
 as slag separated during furnace tapping and stockpiled after varying
 degrees of iron recovery. The Fodere project disclosure similarly
