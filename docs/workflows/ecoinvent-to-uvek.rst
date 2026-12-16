@@ -41111,6 +41111,19 @@ site before they can share a treatment model.
 `EGA, 2019 carbon-dust recycling <https://www.ega.ae/en/inside-ega/building-a-circular-economy/>`_,
 `Tomago Wallaroo landfill, section 6 <https://www.tomago.com.au/wp-content/uploads/2024/09/Wallaroo-pirmp.pdf#page=5>`_.
 
+Qatalum reports that more than 12,000 tonnes of bagged carbon dust
+accumulated from 2016. The site began a recovery project in 2020,
+converted the dust to fuel briquettes and reported zero carbon-dust
+landfill in 2021. The stock includes more than one year's generation.
+It cannot be treated as the Gulf survey's 2019 landfill tonnage.
+The Tiwai review identifies anode-butt crushing and shot blasting as
+sources of carbon fines and leaves the amount in its landfill open.
+It gives no split between these fines and other landfilled solids.
+These records add candidates for source tracing, but neither provides
+the composition and release factors needed for the two paste rows.
+`Qatalum 2021 sustainability report, printed p. 68 <https://www.qatalum.com/AboutUs/Sustainability/Documents/QTLM_Sustainibilty%20Report_2021_Vs%2073.pdf>`__,
+`Tiwai contaminated-site preliminary review, section 1.4 <https://www.murihikuregen.org.nz/site/assets/files/1197/tiwai_point_-_preliminary_report_-_contaminated_site.pdf#page=21>`__.
+
 Aluar's hazardous landfill assessment separately identifies
 fluoride-bearing spent-anode cleaning fines and fines from cryolite
 recovery as solids for disposal. The proposed facility uses lined
