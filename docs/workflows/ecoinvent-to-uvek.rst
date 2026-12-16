@@ -6118,6 +6118,28 @@ wastewater volume and solids.
 `UVEK 2025, nitrogen trifluoride effluent treatment inventory <https://clic.psi.ch/datasets/treatment-effluent-from-nf3-production-to-wastewater-treatment-class-3/versions/1.0.0/>`_,
 `Li et al., Chinese phosphorus pentachloride in Table S13 <https://doi.org/10.1021/es4037786>`_.
 
+A separate industrial patent for R-132b describes water scrubbing,
+alkaline scrubbing and fractionation before the isolated product
+leaves the plant. Its examples distinguish unreacted feed from
+other fluorocarbon products. This supports modelling those streams
+separately. UNEP describes a different boundary for integrated
+HFC-134a manufacture, where R-132b typically stays inside the
+reaction loop. That route cannot represent the purchased R-132b
+without a purification and recovery balance.
+
+As a sensitivity check, sending all the hydrogen fluoride and
+hydrogen chloride in the archived paper balance to lime treatment
+would require about 1.41 kg of pure hydrated lime per batch at
+stoichiometry. It could form 0.86 kg of dry calcium fluoride solids
+and 0.89 kg of dissolved calcium chloride on an anhydrous basis.
+The unrecovered chlorinated organic material would still need its
+own destination. These figures assume no acid recovery. The
+archived volume gives no load after scrubbing and recovery and
+therefore cannot justify reuse of the native municipal service.
+`R-132b production patent CN103508841A, purification boundary and Table 1 <https://patents.google.com/patent/CN103508841A/zh#description>`__,
+`UNEP technology assessment, Figure 5.6 <https://ozone.unep.org/system/files/documents/TEAP-2021-Progress-report.pdf#page=76>`__ and
+`US EPA, industrial fluoride removal by lime precipitation and clarification <https://www.epa.gov/sites/default/files/2016-05/documents/eec_phase_1_dd_apr_1983.pdf#page=151>`__.
+
 The sodium hexafluorophosphate inventory uses the same packed lime and
 limestone-residue landfill proxy as the native lithium-salt inventory.
 Their lime and residue masses agree within workbook rounding. The native
