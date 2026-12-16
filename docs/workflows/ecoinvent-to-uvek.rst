@@ -36228,6 +36228,21 @@ the 97% fluorspar production entry for this product family.
 `Lee and Wen, Sichuan decomposition sequence <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=6>`__,
 `Guo et al., Leshan fluoride refining trial <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`__.
 
+A synthetic fluorspar patent illustrates the distinction between
+the wet intermediate and the finished acid-grade product. The
+process removes silica, yields a cake at 30–50% moisture, and then
+dries and granulates it. At that moisture range, 31.86 g of cake
+would contain 15.93–22.30 g of dry solids before accounting for any
+processing losses. This is a sensitivity for a separate process.
+The historical wet or dry basis, assay and product use should be
+checked against the original source listed by Lee and Wen,
+*Analysis of hydrochloric acid leaching and separation technologies
+for Sichuan baestnasite ores*, Sichuan Rare Earth Special Quarterly
+Report 3 (2007), pp. 24–27. The UVEK credit remains open until those
+details establish what the coproduct displaced.
+`Synthetic fluorspar patent AU2016241255A1, claim 1 <https://patents.google.com/patent/AU2016241255A1/en#claims>`__,
+`Lee and Wen, Table 2 and references <https://doi.org/10.1111/jiec.12491>`__.
+
 Two Sichuan mine designs illustrate the range of regional fluorspar
 grades that a recovered product might displace. The Dalucao
 assessment specifies 35,500 tonnes per year at 90% calcium fluoride.
