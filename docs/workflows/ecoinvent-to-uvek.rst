@@ -20647,6 +20647,23 @@ from polymer finishing.
 `Shandong Kaisheng monomer project, public disclosure of withheld data <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6527981b9b39ba442a1cfe95_1c22c8d20b74745addf101b2a722bf3b.pdf>`_,
 `Zhuhai environmental assessment, section 3.3.1 and Table 3.3-3 <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438013/3922189.pdf#page=120>`_.
 
+The same Zhuhai assessment identifies the earlier monomer line and
+its commissioning report. The 3,000 tonnes per year was the allowable
+capacity of a line that switched among three products. The 2024
+modification removed the chlorinated sulfone monomer from that line,
+and the operator accepted the modification in July 2025. The later
+assessment's utility and stack data therefore cannot be normalised
+by the former nameplate capacity to model chlorinated monomer.
+The March 2020 project assessment (approval 珠环建书〔2020〕8号)
+and July 2020 acceptance report cover the relevant period. The
+operator's exchange filing also identifies a third-party energy
+report for the original resin and monomer projects, approved under
+粤节能函〔2022〕331号. The filing summarises the review and supplies
+no energy split by product. Any recovered utility figures still
+need the actual output for the chlorinated monomer campaign.
+`Zhuhai expansion assessment, section 1.1, monomer-line history <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438013/3922189.pdf#page=9>`__,
+`Youju exchange filing, energy report and review, printed p. 8-1-2-62 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202302/RAS_202302_960E161ECC8546539E4C6C896CF05F3C.pdf#page=63>`__.
+
 A later Shandong assessment summarizes the 1,000-tonne-per-year
 Kaisheng monomer line separately from the other chemical projects.
 Its design figures imply about 0.708 g of chlorobenzene released to
