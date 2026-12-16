@@ -37439,6 +37439,20 @@ trial cannot supply a yield or scale the treatment loads for CLIC 4370.
 `Liaoning industry catalogue, entries 64–65 <https://gxt.ln.gov.cn/gxt/tztg/05D346F273244AF6868166767FA2C21C/2026030415455075815.pdf#page=20>`_,
 `CN106348322B, Tables 1–3, trial charges and product assays <https://patentimages.storage.googleapis.com/8f/8b/d4/6e12edc3fa09ab/CN106348322B.pdf#page=4>`_.
 
+The Lizhong filing identifies a Chinese design for 1,000 tonnes per
+year of saleable magnesium fluoride and explicitly lists aluminium
+electrolysis as an intended use. The line reports carbon dioxide in
+the absorber gas and carbonate impurities in the centrifuge liquid.
+That supports checking a carbonate route alongside the hydroxide
+designs. The plant collects hydrogen fluoride from the line with other
+fluoride units for shared alkaline scrubbing. It also sends particulate
+gas to a shared filter and scrubber. The disclosed stack totals and
+wastewater volume cover multiple products, and the filing gives no
+line-specific feed mass or purity. The source therefore identifies a
+relevant product and treatment boundary but leaves the recipe and
+attributable releases open for CLIC 4370.
+`Lizhong exchange filing, magnesium fluoride waste streams and product use, printed pp. 1-19–1-23 and 1-108 <https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9216255&stockid=300428>`_.
+
 The RAWCLIC beryllium hydroxide and Tasmanian ferromanganese inventories
 use the same named diesel generating-set combustion service. The
 existing UVEK approval retains the purchased fuel megajoules and uses a
