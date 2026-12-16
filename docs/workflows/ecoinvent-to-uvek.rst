@@ -15736,6 +15736,26 @@ water. It makes carbonate for its own calciner and does not show
 the final drying, packaging or delivery of a commercial carbonate.
 `Yueyang plant assessment, carbonate drying in the cobalt oxide line, Figure 3-3 and Table 3-16 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=84>`__.
 
+The Chinese cobalt-salt footprint standard reports results per tonne
+of contained cobalt. Its carbonate factor is 0.495 kg of cobalt per
+kilogram of pure CoCO₃. On that basis the 0.693 kg purchase in CLIC
+3827 contains about 0.343 kg of cobalt. A climate result reported per
+tonne of cobalt must be scaled to that contained amount before
+comparison. The standard includes feed production, incoming freight
+and carbonate finishing. For shared operations it prefers separate
+measurements before allocating by contained metal mass.
+
+The standard's process carbon balance also provides a check on the
+Yueyang design. At 1.60 kg of ammonium bicarbonate per kilogram of
+dry carbonate, the reagent brings in carbon equivalent to about
+0.89 kg of CO₂. Pure CoCO₃ retains the equivalent of 0.37 kg, so
+about 0.52 kg remains before accounting for other carbon outlets.
+The reported precipitation gas is 0.372 kg. The difference needs
+a common product and carbon balance for the liquor, other outlets
+and measured gas before either figure is used in a helper.
+`GB/T 48437-2026, sections 6.2, 6.3, 7.4 and 8.4.5 and Annex A <https://www.998pdf.com/84854.html>`__,
+`Huayou, publication of the cobalt-salt footprint standard <https://www.huayou.com/news/corporate-news/780>`__.
+
 Two cobalt carbonate precipitation examples start from a soluble
 cobalt chloride feed. Their reported concentrations and flow rates
 give about 1.41 kg of sodium bicarbonate or 1.44 kg of ammonium
