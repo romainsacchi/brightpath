@@ -40544,6 +40544,22 @@ leave the material balance open for a helper.
 `China Nonferrous Metals News, Wanji 2021 operating account <https://www.cnmn.com.cn/ShowNews1.aspx?id=432652>`_,
 `Simonsen, Wanji cathode supply grades, p. 8 <https://www.simonsen.eu/wp-content/uploads/2025/10/Dynasty-Update-2007-rev-compressed-1.pdf#page=9>`_.
 
+The Chinese energy standard gives a scope check for the two Wanji
+electricity readings. Its combined graphitization and machining
+limits correspond to 3.74, 3.91 and 5.37 kWh of energy equivalent per
+kilogram of accepted machined blocks. The accounting method covers
+both operations and their share of supporting services. If all
+4.24 kWh of the annual-per-capacity estimate were assigned to those
+two operations, electricity alone would exceed the first two
+combined limits. The annual electricity covers earlier stages too,
+so that comparison cannot classify the plant or choose between the
+two readings. Likewise, the 10.09 kWh crucible-block inventory covers
+earlier operations and cannot be compared directly with this stage
+limit. The helper needs a stage split and coefficients per finished
+block. The energy limits do not supply those coefficients.
+`China National Institute of Standardization, final energy limits, Table 3 <https://www.cnis.ac.cn/ynbm/zhfy/kydt/202306/t20230606_55426.html>`__ and
+`Draft accounting method, Appendix C.4.1.3 <https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=20>`__.
+
 For the EU27 and EFTA purchase (4347), a French Senate record identifies
 Carbone Savoie as a supplier to Dunkerque and Saint-Jean-de-Maurienne.
 Regulators document a two-site route. Vénissieux bakes blocks before
