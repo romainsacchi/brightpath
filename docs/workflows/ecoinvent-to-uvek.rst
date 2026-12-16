@@ -31146,6 +31146,22 @@ leave all three nickel-specific links open.
 `Johnson et al., Nickel Rim tailings pore-water study <https://doi.org/10.1016/S0169-7722(99)00068-6>`_,
 `US EPA, Nickel Rim reactive barrier, section 8.3.1 <https://nepis.epa.gov/Exe/ZyPDF.cgi/30003OIO.PDF?Dockey=30003OIO.PDF#page=55>`_.
 
+Raglan also operates a separate nickel-recovery plant for mine
+drainage. During its 2005 campaign it treated 140–180 m³/h, with
+10–40 mg/L of nickel in the feed and about 0.15 mg/L in treated
+water. That is about 9.85–39.85 g of nickel removed per cubic
+metre at the reported concentrations. The unit returns recovered
+nickel sulfide to the concentrate stream. The earlier lime process
+generated sludge instead. Its successor's 250 kW generator rating
+at the reported flow corresponds to 1.39–1.79 kWh per cubic metre
+if fully loaded, including building heat and heat tracing. This
+is a capacity check. It gives no measured electricity or runoff
+volume attributable to each kilogram of tailings. A tailings helper
+would need to identify the receiving plant before using either
+water-treatment route or assigning a recovery credit.
+`Bratty et al., Raglan mine drainage treatment, Figure 4 and Table 1 <https://www.imwa.info/docs/imwa_2006/0271-Bratty-BC.pdf#page=6>`_,
+`BQE Water, Raglan nickel recovery and treatment flowsheet <https://www.bqewater.com/wp-content/uploads/2020/03/BQE-csRaglan-Mar2020.pdf#page=1>`_.
+
 The published Raglan production chain sends mine tailings from the
 concentrator and records slag and wastewater at the smelter. This gives
 a concrete distinction to check with the authors of the Canadian low-case
