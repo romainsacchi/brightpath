@@ -15390,6 +15390,21 @@ water. It makes carbonate for its own calciner and does not show
 the final drying, packaging or delivery of a commercial carbonate.
 `Yueyang plant assessment, carbonate drying in the cobalt oxide line, Figure 3-3 and Table 3-16 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=84>`__.
 
+Two cobalt carbonate precipitation examples start from a soluble
+cobalt chloride feed. Their reported concentrations and flow rates
+give about 1.41 kg of sodium bicarbonate or 1.44 kg of ammonium
+bicarbonate per kilogram of theoretical dry carbonate. Both feed
+about 20 litres of solution per kilogram on that basis, before
+the separate filter washing step. These are gross reactor charges
+at complete recovery, including any returned cobalt in the feed.
+The two examples recover cobalt from the filtrate and return it to
+the feed after dissolving it in hydrochloric acid. A helper for
+either route needs that recovery and a balance for the remaining
+salty liquor. Counting the gross liquid feed as freshwater use or
+sewer discharge would miss the recycle and the wash water. The
+examples establish no net recovery rate or separate dryer energy.
+`Cobalt carbonate precipitation patent CA2188815C, Examples 1 and 2 <https://patentimages.storage.googleapis.com/20/2f/33/194623d9e0597f/CA2188815C.pdf#page=10>`__.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
