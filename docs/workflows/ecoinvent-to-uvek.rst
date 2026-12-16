@@ -52702,6 +52702,20 @@ delivery needs sourcing evidence beyond that former plant.
 `Gard prefecture, February 2026 cessation order, findings and article 2 <https://www.georisques.gouv.fr/webappReport/ws/installations/document/scLK4AGFjk3etWRxmZSO7Qq8W8kWfmRu#page=2>`__,
 `DREAL Occitanie, industrial PFAS monitoring, Salindres update <https://www.occitanie.developpement-durable.gouv.fr/la-dreal-publie-les-resultats-de-mesures-de-pfas-a26684.html>`__.
 
+Solvay dates actual Salindres TFA manufacture to September 2024,
+earlier than the March 2025 cessation declaration. DREAL's 2025
+inspection reports about 9 kg of TFA per day at the shared outlet
+after manufacture had stopped, with a rain-related peak of 44 kg
+per day. Average concentration fell from 6.5 mg/L in the second
+half of 2024 to 4.5 mg/L in the inspected 2025 period. These figures
+show that outlet concentration and load depend on drainage and
+flow even after the acid line closes. A historical supplier model
+needs the production stream during operation, including its share
+of treated effluent. Using the shared 2025 outlet would assign
+post-production drainage to the purchased acid.
+`Solvay, production end dates for Salindres and the group <https://www.solvay.com/en/tfa>`__,
+`DREAL Occitanie, Salindres shared-outlet inspection, finding 3 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/aBUNicZR7WiY1caS93WKg3KRgFz9B7ap#page=10>`__.
+
 The Ningxia assessment gives separate steam figures for the acid
 line and its upstream fluorinated precursor. On its design basis of
 3,000 tonnes per year of 99.5% acid, the figures are 13.2 kg of steam
