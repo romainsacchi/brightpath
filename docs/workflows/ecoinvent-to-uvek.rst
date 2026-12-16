@@ -22856,6 +22856,29 @@ quantities as if they were measured at one site.
 `Liaoning environmental authority, Jinzhou assessment and attachments <https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/xzxkxxgk/czzj/hbzxzjxm/2025082711090271821/index.shtml>`_
 (assessment Tables 3.1-2, 3.1-13, 3.3-10 and 4.2-16).
 
+The Jinzhou design identifies 246 tonnes per year of purification
+sludge, 49 tonnes of scrubber liquor and 513 tonnes of crystallization
+residues for licensed contractors. The three categories sum to about
+808 tonnes per year across the site. Dividing by zirconium sponge
+capacity alone gives 0.404 kg per kg as a scale check before
+allocation. This is a waste transfer quantity. The assessment does
+not identify what the contractors do with the three streams. The
+zirconium reduction stage separately reports more than two
+kilograms of saleable magnesium chloride per kilogram of sponge
+capacity, before the final split between sponge grades. Its sale and
+the other coproducts need an allocation basis. Unallocated site
+totals cannot serve as the delivered sponge inventory.
+`Liaoning environmental authority, Jinzhou assessment, Tables 3.1-2, 3.2-8 and 5.6-1 <https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/xzxkxxgk/czzj/hbzxzjxm/2025082711090271821/index.shtml>`__.
+
+A French public assessment estimates 8,600 tonnes per year of
+global sponge capacity in January 2022 and puts about two thirds
+of nuclear-grade capacity in the United States and France combined.
+It identifies China, Russia and India as the other producers.
+This gives a geographic check for a future market helper.
+Capacity cannot be treated as tonnage sold, and the figures
+do not establish deliveries from the proposed Jinzhou plant.
+`French energy and materials observatory, zirconium production and supply <https://www.defense.gouv.fr/sites/default/files/aid/OSFME_R11_Les%20mati%C3%A8res%20premi%C3%A8res%20de%20la%20fili%C3%A8re%20nucl%C3%A9aire.pdf#page=19>`__.
+
 The Millersburg air filing supplies a separate US plant boundary. Its
 chemical operations diagram ends the sponge route before consolidation
 and fabrication. It distinguishes shared zirconium and hafnium
