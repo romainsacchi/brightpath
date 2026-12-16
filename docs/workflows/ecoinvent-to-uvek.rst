@@ -32852,6 +32852,20 @@ the A100 inventory's own loss accounting. The study excludes fab
 waste treatment and does not establish a complete UVEK helper.
 `Garcia Bardon et al., 2023 logic technology assessment, Figures 2–6 and section III <https://iedm23.mapyourshow.com/mys_shared/iedm23/handouts/28-1_Wed_13242.pdf#page=3>`_.
 
+Imec's May 2025 model results, presented by SCREEN, put N7 with
+EUV at 2.34 kWh and 4.90 L of ultrapure water per square centimetre
+of 300 mm wafer area. Applied to the original 17.98 cm², including
+the separately recorded loss area, this gives about 42 kWh and
+88 L of ultrapure water. The conventional N7 result on the same
+basis is about 44 kWh and 96 L. The EUV electricity result is close
+to the IEA estimate of 38 kWh and exceeds the 31 kWh of direct
+electricity in the native UVEK logic-wafer inventory. These are
+scale checks. The model reports ultrapure water used by the process,
+which still needs a separate supply and effluent balance. The slide
+gives no chemical inputs or emissions by species and does not
+establish the finished-wafer yield for these two exchanges.
+`SCREEN SEMICON Europa presentation, slide 3, imec.netzero full-process comparison <https://www.semi.org/sites/semi.org/files/2025-11/3.Reduce%20Reuse%20Recycle%20SMRE%20Solutions%20SEMICON%20Tech%20Arena.pdf#page=3>`__.
+
 The ACT model, using an earlier imec study, gives a different
 lithography comparison. Its parameters imply about 1,074 kWh for a
 300 mm conventional 7 nm wafer and 1,520 kWh with EUV. At the
