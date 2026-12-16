@@ -6917,6 +6917,22 @@ managed industrial solids and leave the downstream service open.
 `Xiamen University, Changting soil and water conservation project <https://longyan.xmu.edu.cn/info/1055/1997.htm>`_,
 `Ganzhou separation assessment notice, solid waste controls <https://spj.ganzhou.gov.cn/gzsxzsp/c105673/202502/fc2e4b6d0f7746f2b325bb239ca04632.shtml>`_.
 
+Ganzhou's Yangtang treatment design separates metal-bearing
+industrial wastewater sludge from the sludge produced in the
+remaining treatment system. At its design rate of 5,000 m³ of
+metal-bearing wastewater per day, it estimates 0.5 tonnes per day
+of pressed cake at 60% water. This is 0.10 kg of wet cake or
+0.040 kg of dry solids per cubic metre. Dividing Sanming's reported
+1.17 kg by its 29.47 m³ of wastewater also gives about 0.040 kg
+per cubic metre. The numerical match does not establish a dry
+basis: the Ganzhou rate is a design assumption for a mixed
+industrial influent, and the Sanming denominator is the full
+reported plant wastewater. The Ganzhou design also requires
+separate hazard classification before selecting a receiver.
+The Sanming sludge still needs its own mass basis and disposal
+route before the native landfill or another service can be used.
+`Yangtang wastewater treatment expansion assessment, section 4.6.5 <https://gzgxq.ganzhou.gov.cn/gzgxq/tzgg/202409/55682ac3036e465e931c1d020456d291/files/a81b4616b2e04fa8af075d9bae5d2418.pdf#page=172>`__.
+
 The Fujian review for the planned rare-earth line's industrial park
 requires industrial solids management and addresses low-activity
 residues separately. The city's later zoning rules prohibit
