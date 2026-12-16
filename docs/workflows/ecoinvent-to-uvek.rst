@@ -52339,6 +52339,19 @@ and treatment quantities on a consistent manufacturing basis.
 `US EPA, 2024 Chemical Data Reporting, Manufacture–Import Information <https://www.epa.gov/chemical-data-reporting/access-cdr-data#2024>`__,
 `Arkansas DEQ, Lanxess Central air permit, conditions 18–20 <https://adeq.state.ar.us/downloads/WebDatabases/PermitsOnline/Air/1077-AOP-R9.pdf#page=39>`__.
 
+The US EPA manufacturing review describes a separate continuous
+plant with captured vapour during bulk truck loading. Its reported
+0.09 ppm median and 0.27 ppm maximum are personal breathing-zone
+measurements. They do not provide a stack flow or a total mass
+released. The same review describes repackaging of imports from
+bulk containers into drums or bottles as a separate activity. A
+reagent supply model should count the appropriate loading and
+packaging boundary once. It should keep the manufacturing releases
+separate from losses during downstream use and retain the
+documented distinction between organic bromopropane and aqueous
+bromide.
+`US EPA, 1-bromopropane manufacture and import boundaries, sections 2.3.1.5–2.3.1.6 <https://www.epa.gov/sites/default/files/2020-08/documents/risk_evaluation_for_1-bromopropane_n-propyl_bromide.pdf#page=85>`__.
+
 The Swiss and rest-of-world plant-inlet services for unpolluted
 wastewater use the native Swiss class 3 treatment with its sewer-grid
 exchange removed. The helper retains pumping, grit treatment
