@@ -14996,6 +14996,15 @@ solid waste and air emissions for the chloride route. They do not
 establish the sulfate route's releases. The chloride route still needs
 a verified cobalt chloride supply and energy for liquor treatment
 before it can serve as a representative helper.
+The same design projects about 58 mg of stack nitrogen oxides and
+12 mg of stack sulfur dioxide per kilogram of dry carbonate from
+the flash dryer's gas combustion. These use the dryer-specific
+annual emissions and 300 days of the tabulated 9.882-tonne daily
+dry basis. They exclude the common boiler and later calcination.
+Count the burner emissions once if applying these plant estimates
+with a fuel supply. The figures describe design emissions and do
+not validate the near-minimum dryer gas demand.
+`Yueyang assessment, section 3.8.4 and flash dryer G2-1 in the air inventory <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=102>`__,
 `Yueyang assessment, Figure 3-3 and Tables 3-16 to 3-18 <https://hbj.yueyang.gov.cn/uploadfiles/202601/2026011813464149001.pdf#page=83>`_.
 
 If recovered process water approximates the water evaporated during
@@ -15499,6 +15508,21 @@ inventory and complete carbonate finishing still need support.
 `Electra 2025 Annual Information Form, refinery pilot and recovery methods <https://electrabmc.com/_resources/financials/2025/2025-AIF.pdf#page=41>`__,
 `Electra 2026 third-quarter disclosure, refinery capacity and schedule <https://www.electrabmc.com/_resources/financials/2026/Electra-MDA-Q3-2026-FINAL.pdf#page=9>`__ and
 `Ontario Environmental Registry, Cobalt Camp refinery effluent approval <https://ero.ontario.ca/notice/019-4033>`__.
+
+The Cobalt Institute's 2019 industry study gives a separate benchmark
+for heptahydrate at the plant gate. At the published 21% cobalt
+grade, each kilogram of dry CoCO₃ would need about 2.36 kg of
+crystals at complete cobalt recovery. The Institute's published
+summary corresponds to about 9.4 kg CO₂-equivalent and 696 kg of
+blue-water consumption on that feed basis, before making carbonate.
+Blue-water consumption includes the upstream supply chain and gives
+no treatment volume for the finishing stage. The represented sulfate
+production covers 9.1% of world output on a contained-cobalt basis
+and excludes Chinese refiners. The disclosed dataset is a licensed,
+aggregated model. Use the public summary as a reasonableness check
+on a separately built feed inventory.
+`Cobalt Institute, published 2019 industry results <https://www.cobaltinstitute.org/responsible-sustainable-cobalt/life-cycle-assessment/>`__,
+`Cobalt Institute LCA data, sulfate heptahydrate coverage and licence <https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?uuid=d3ff109f-e46a-43f5-9c54-416266cc8dd4&version=00.00.001>`__.
 
 The CNGR retrofit assessment gives a line-level balance for a
 cobalt chloride solution containing about 9.49% cobalt. Per
