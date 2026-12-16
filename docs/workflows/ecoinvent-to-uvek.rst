@@ -27394,6 +27394,21 @@ analysis, with distance and market share still unknown.
 `French inspection of Adisseo Les Roches, process scope and measured stack releases <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/SHUzlx2TAccFUizLCjoTWfOmGbfPr6de#page=6>`__,
 `French inspection of Stepan Voreppe, 2023 emission balance <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/6Cpr0CJdXdaZHHDkDfrImf9SXLe1UCOw#page=23>`__.
 
+Ningxia Jinghong's 2025 disclosures separate acrolein sold on the
+market from acrolein consumed in its own glutaraldehyde line.
+Its July 2025 licence lists acrolein as an intermediate, and the
+company expects external sales to fall as downstream capacity
+comes online. The clean-production notice names the external
+wastewater treatment operator and reports site totals for volatile
+organic compounds and treatment sludge. It lists a concentration
+limit for acrolein but gives no annual mass of that substance
+released. The site totals cannot be assigned to the merchant
+product. A delivered supply model still needs the product-specific
+release and purge quantities and the split between internal
+processing and external dispatch.
+`Ningxia Jinghong public transfer filing, environmental and production licensing disclosures <https://qxb-pdf-osscache.qixin.com/AnBaseinfo/a9094ac99c502373cef71fa5c3a6b949.pdf#page=71>`__,
+`Ningxia Jinghong 2025 clean-production notice, emissions and waste table <https://www.jhchemical.com/NewsDetails/41.html>`__.
+
 The Ningxia plant report confirms separate ortho-nitrophenol and
 ortho-aminophenol lines and shows where they share waste treatment.
 Two sections report different amounts of ortho-nitrophenol sent to
