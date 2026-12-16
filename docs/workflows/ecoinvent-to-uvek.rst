@@ -23333,6 +23333,27 @@ stock-to-component boundary.
 `Torch Electron 2025 environmental report, subsidiary energy figures <https://stockmc.xueqiu.com/202603/603678_20260331_33NI.pdf#page=51>`_,
 `AVIC Securities, quoted precursor-to-fibre ratio, p. 29 <https://pdf.dfcfw.com/pdf/H3_AP202501221642443149_1.pdf#page=29>`_.
 
+Torch Electron's 2023 report identifies a separate fibre-stage
+boundary for Liya Special Ceramics. The fibre operation bought
+polycarbosilane and requested that the two on-site precursor
+synthesis vents be taken out of service. Its pyrolysis and final
+firing furnaces burned methane-rich process gas before discharging
+through a shared stack. Spent alkaline water and solvent went to
+outside treatment. A helper using this route would link purchased
+precursor separately and account for post-combustion releases and
+off-site treatment. The published hydrocarbon concentration limit
+gives no emitted mass per kilogram of fibre.
+
+A separate 2026 proposal at Liya New Materials gives four nominal
+90 kW electron beams for radiation curing, or 360 kW combined.
+This is a new installation and the figures describe beam output.
+They cannot be paired with the 2023 operation's purchased precursor
+or used as mains electricity per kilogram of fibre. Actual power,
+operating throughput and a fibre-to-composite stock balance are
+still needed to use the Liya route for the three CLIC purchases.
+`Torch Electron 2023 annual report, environmental disclosures for Liya Special Ceramics <https://static.cninfo.com.cn/finalpage/2024-03-19/1219330733.PDF>`__,
+`Quanzhou proposed Liya New Materials accelerator installation, section 1 <https://www.qzts.gov.cn/zwgk/zdxxgk/hjbh/202611/t20261126_3346717.htm>`__.
+
 The Bayreuth line provides a European candidate for the continuous
 fibre supply. Fraunhofer describes a polysilane route. The Toyama
 and Hunan checks above concern polycarbosilane routes, so their
