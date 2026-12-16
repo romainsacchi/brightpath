@@ -17347,6 +17347,21 @@ and scrubber inputs if used, and the destinations of collected residues.
 `Pangang calcium-roasting patent, kiln trials <https://patents.google.com/patent/CN105154663A/zh>`_,
 `Pangang filing, Panzhihua oxide upgrade emissions controls <https://static.cninfo.com.cn/finalpage/2023-04-01/1216304062.PDF#page=107>`_.
 
+Sichuan's energy-standard survey gives a separate scale check for
+the final-stage gas row. It lists Xichang at 15,000 tonnes per year
+of vanadium pentoxide equivalent and lists a single calcium-roasting
+plant of that size in the highest feed-grade group. That group
+reports 2.86–3.00 tonnes of standard coal equivalent per tonne of
+oxide, about 84–88 MJ per kilogram. The survey covers the whole
+plant and deducts recovered heat. At an illustrative 35 MJ per cubic
+metre, the workbook's 21.39 cubic metres of final-stage gas alone
+would be about 749 MJ per kilogram. The different periods and gross
+versus net boundaries prevent a direct replacement. This discrepancy
+means the archived gas amount should not be used to size an exhaust
+treatment helper without confirming the original gas units and
+product basis. The survey gives no exhaust flow or treatment demand.
+`Sichuan energy-standard background report, Tables 1 and 2 <https://scjgj.sc.gov.cn/scjgj/bzxx/2024/12/17/d795a58cf7e248658dccbe0b24156d41/files/DB51T3206-2024DI.pdf>`__.
+
 A fuel balance gives a separate check on the exhaust quantity.
 The workbook records 21.39 m³ of natural gas for the final stage
 per kilogram of oxide. Treating that fuel as methane burned with
