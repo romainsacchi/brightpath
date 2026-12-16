@@ -24188,6 +24188,23 @@ The workbooks do not specify the actual fibre fraction, grade or
 manufacturing route.
 `European patent EP 4527875 A1, Tables 2 and 5 and paragraphs 83–85 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4527875NWA1/document.pdf#page=13>`_.
 
+The same patent shows why the fibre recipe needs a consistent yield
+through all stages. Its comparative polydimethylsilane route retains
+57.2% during precursor synthesis and 44.0% from the synthesized
+precursor through fractionation and firing. Combined, those figures
+imply about 3.97 kg of raw polymer feed per kilogram of fired fibre,
+compared with 2.84 kg of cyclic silane feed in the first example.
+Under the 40% fibre scenario, these are about 1.28 and 0.92 kg of
+upstream feed per kilogram of combined stock, respectively. These
+are different feedstocks and the figures exclude any additional
+spinning losses. The first example's 61.9% polymer spinning solution
+also implies about 1.06 kg of xylene circulated per kilogram of fired
+fibre at the 58% firing yield, assuming the green fibre is dry polymer.
+The patent gives no solvent recovery or make-up rate. A common helper
+needs those rates from its chosen fibre line before assigning solvent
+purchases or air releases.
+`US patent application US20260002292A1, Tables 2–5 and dry-spinning description <https://patents.google.com/patent/US20260002292A1/en#description>`__.
+
 The Daishan pilot design gives a utility benchmark for solid precursors
 intended for fibre and composite development. At its combined design
 output of one tonne per year of two precursor grades, the shared estimate
