@@ -31783,6 +31783,22 @@ shared helper still needs the actual waste at each stage and a
 tailings-specific mass and release balance.
 `Vale Ontario technical report, sections 15.4–15.6 and Table 17-1 <https://valebasemetals.com/wp-content/uploads/2026/06/Exhibit-96.3_Vale_TRS_Sudbury.pdf#page=205>`_.
 
+The Falconbridge closure investigation gives a second example of
+why one sulphide content cannot represent an entire Canadian
+impoundment. In the East Mine deposit, the reported sulphide
+content is at most 1% near the top and about 4% in a lower layer.
+The corresponding carbonate contents are 2–3% and about 1%.
+These layers reflect a change in milling practice that removed
+most of the pyrrhotite. At Strathcona the operator describes a
+deliberate design with pyrrhotite-rich material buried beneath
+low-sulphur tailings to restrict oxygen. A helper based on that
+design would need the separate waste fractions and the water
+balance for a covered cell. Neither the layer assays nor the
+design establish releases per kilogram of incoming tailings. This
+is a possible scope for the beneficiation link (3882). It does
+not identify the separate waste represented by the two matte rows.
+`Falconbridge closure investigation, East Mine and Strathcona, Figures 4 and 8 <https://pdf.library.laurentian.ca/medb/conf/Sudbury99/GrdSurfWaterRemed/GASWR6.PDF>`__.
+
 Raglan provides independent measurements for nickel sulfide tailings.
 In column tests using samples from the Québec mine, untreated tailings
 averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
