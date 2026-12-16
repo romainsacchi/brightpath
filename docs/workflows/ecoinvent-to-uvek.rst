@@ -23537,6 +23537,20 @@ below reporting thresholds and cannot be set to zero.
 `French emissions register, 2024, site 0006102995 <https://www.data.gouv.fr/datasets/activites-des-etablissements-du-registre-francais-des-emissions-polluantes-france-metropolitaine-et-drom-215>`_,
 `EDF 2024 registration document, water metrics <https://www.edf.fr/sites/groupe/files/2025-04/2025-04-24-edf-urd-2024.pdf#page=237>`_.
 
+The 2023 inspection identifies two water supplies at Jarrie. Most
+comes from Arkema's groundwater pumping for hydraulic containment
+of historical contamination. The other source is the drinking-water
+network. The inspection found site-level monitoring of net use but
+no breakdown by workshop or purpose. EDF reports that a new weekly
+monitoring system in 2025 helped save about 65,000 m³ at constant
+production compared with 2019. The reused water is a transfer from
+an existing pumping operation. Adding it to the registered withdrawal
+would require checking where the two facilities count that transfer.
+The French supplier scenario still needs workshop withdrawals,
+returns and saleable sponge output for a common operating period.
+`DREAL, Jarrie June 2023 inspection, finding 1 <https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/NKnq7JajGml26XkkaLa7fAS2e9aMftlH#page=4>`__,
+`EDF 2025 registration document, Jarrie water monitoring <https://www.edf.fr/sites/groupe/files/2026-04/2026-04-02-edf-urd-2025.pdf#page=188>`__.
+
 The December 2026 Jarrie permit identifies two wastewater routes for
 the expanded separation operation. Nickel-bearing streams receive
 separate pretreatment and then enter the Kroll treatment station.
