@@ -47675,6 +47675,19 @@ basis for the waste delivered to landfill.
 `South African compliance report, charging-dust collection <https://www.gov.za/sites/default/files/gcis_document/201409/national-environmental-compliance.pdf#page=25>`_,
 `Techmatic, Highveld baghouse collection installation <https://miningequipmentcompany.com/wp-content/uploads/2020/07/TECHMATIC-ENGINEERING-Catalo.pdf#page=19>`_.
 
+The South African Water Research Commission survey gives an additional
+check on where the wet furnace residues went within Highveld. It
+describes collecting process effluent and thickener underflow in dams,
+then reusing the combined water. The survey reports no intentional
+effluent release. The environmental compliance report separately records
+unauthorised disposal sites at the steelworks. These findings distinguish
+the steelworks water circuit from downstream solids disposal. Neither
+report assigns the modelled dust to a receiving site or provides
+landfill leachate data. A local treatment helper still needs the
+moisture and custody of the collected solids.
+`South African Water Research Commission, NATSURV 17, section 3.2 <https://wrcwebsite.azurewebsites.net/wp-content/uploads/mdocs/TT%20705%20web.pdf#page=57>`_,
+`South African environmental compliance report 2012–13, Highveld entry <https://cer.org.za/wp-content/uploads/2013/11/NECER-2012-13.pdf#page=49>`_.
+
 The zinc-coating study records 1 kg of light soda ash per kilogram of
 coating. The old ecoinvent market name says heptahydrate, but the
 release change report renames it to light soda ash without an amount
