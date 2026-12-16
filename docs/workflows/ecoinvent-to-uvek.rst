@@ -22852,6 +22852,20 @@ the other products, and assigning them to sponge would include a metal
 production stage that the proposal does not cover.
 `Kaibo environmental assessment, Tables 4.1-1, 4.1-3 and 4.1-15 and section 4.3.2 <https://27724846.s21i.faiusr.com/61/ABUIABA9GAAgpqblswYo1cSRiQY.pdf#page=76>`_.
 
+The Chaoyang Donggao permit notice narrows the scope of another
+Chinese source. Its project title refers to a 1,000-tonne nuclear-grade
+sponge line. The extraction upgrade itself lists annual capacity
+for 1,000 tonnes of zirconia and 20 tonnes of hafnia. Even pure
+zirconia at that capacity contains only about 740 tonnes of
+zirconium before losses. The oxide figures cannot normalize a tonne
+of delivered sponge. The USGS trade data also group unwrought
+zirconium and powders and report wrought metal separately. They do
+not give production shares for nuclear-grade sponge. A helper still
+needs a grade-specific supply basis as well as the linked separation,
+metal production and waste-treatment inventories.
+`Chaoyang County environmental notice, item 3 <https://www.cyx.gov.cn/html/CYXZF/202609/0178900272229613.html>`__,
+`USGS Mineral Commodity Summaries 2026, zirconium trade categories <https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zirconium-hafnium.pdf#page=1>`__.
+
 The SHIFT6m rear camera, front-camera proxy and light-emitting diode
 inventories (4063, 4064 and 4114) reuse the native regional molybdenum
 supply on the recorded metal-mass basis. The cameras model measured
