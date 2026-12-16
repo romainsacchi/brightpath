@@ -52424,6 +52424,16 @@ open pending evidence of which form the aircraft model represents.
 `Karakoussis et al., pressure-vessel insulation, Tables 1 and 10 <https://doi.org/10.1016/S0378-7753(01)00482-7>`_,
 `Etex microporous panels, sections 2.5, 2.6, 3.3 and 6 <https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=3>`_.
 
+The GENESIS fuel-cell engineering report confirms six stacks in the
+684 kg plant. It specifies vacuum perlite for the separate liquid-hydrogen
+tank and gives no stack enclosure insulation specification. In PNNL's
+separate aircraft concept, the preferred pressed silica panel sits inside
+the pressure shell. The alternatives add a vacuum barrier or a
+self-supporting outer shell. A material substitution would need to match
+the enclosure design as well as the material form.
+`GENESIS D2.4, sections 2.3.2 and 2.3.3 <https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5f7851668>`_,
+`PNNL vessel design comparison, sections 3.7.1–3.7.4 <https://www.pnnl.gov/main/publications/external/technical_reports/pnnl-21382.pdf#page=61>`_.
+
 A separate 2 kW fuel-cell study also documents aluminosilicate insulation
 around the stack. A SolidPower study lists glass ceramic insulation and
 uses glass wool mat as its background proxy. Neither source identifies
