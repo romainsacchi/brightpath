@@ -14248,6 +14248,22 @@ They require a comparable assay before they can be related to
 the credited kg of concentrate.
 `Haggard et al., South African platinum plant water balance, Figures 2–5 <https://scielo.org.za/scielo.php?pid=S1816-79502015000200015&script=sci_arttext>`_.
 
+Marikana's 2025 operating data give about 237, 288 and 198 g
+of platinum, palladium, rhodium and gold per tonne of reported
+concentrate for K3 UG2, EPL and K4. The corresponding ore inputs
+are about 78, 89 and 60 kg per kg of reported concentrate. Keep
+these as operating benchmarks on the stated tonnage basis. The
+plants ship thickened slurry, and the report places filtration
+and drying at the smelter. It does not give the slurry solids
+concentration for converting the product figures to a transported
+mass. At EPL the rougher tailings go through chrome recovery and
+then through another flotation circuit. Counting the rougher
+tailings as final disposal would skip both recovery stages. The
+CLIC archive and native catalog contain no matching concentrate
+supplier. The two credits still need a complete supplier on a
+compatible grade and mass basis.
+`Sibanye-Stillwater, Marikana technical report, sections 14.1–14.2 and Tables 56–58 <https://www.sec.gov/Archives/edgar/data/1786909/000162828026026991/ssw_marikanaxoperationsx.htm>`__.
+
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for
 their recorded dichloromethane purchases in perovskite coating,
