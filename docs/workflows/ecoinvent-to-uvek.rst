@@ -11561,6 +11561,19 @@ It gives no composition or operating inventory for these foil wastes.
 `FOEN, waste from chemical surface treatment of metals <https://www.bafu.admin.ch/de/klassierung-von-abfaellen-aus-der-chemischen-oberflaechenbearbeitung-von-metallen>`_,
 `Published CLIC archive, records 1221, 1222, 1258 and 1259 <https://zenodo.org/records/24278693>`_.
 
+The European surface-treatment draft describes using a spent alkaline
+stream to neutralise an acidic stream where their chemistry permits.
+It separates that step from flocculation and downstream treatment.
+For the two CLIC copper foil recipes, caustic for neutralisation is
+already a foreground purchase. A helper starting after the reaction
+would need to account for managing the salt and removed copper without
+charging the same caustic dose again. In the simplified balance above,
+0.296 kg of sodium sulfate contains about 0.200 kg of sulfate ion per
+kilogram of foil. That is a process inventory check, with no evidence
+of the share collected as solids, recovered or discharged. The
+aluminium foil recipes still need their own spent-bath boundary.
+`EU-BRITE draft surface-treatment reference, section 4.2.10.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2025-02/STM%20BREF_D1_%20BW-bref.pdf#page=760>`__.
+
 The Lingbao rolled copper foil assessment separates recirculating
 acid from the rinse after pickling. It reuses part of the spent
 acid bath in copper dissolution and sends the copper-bearing rinse
