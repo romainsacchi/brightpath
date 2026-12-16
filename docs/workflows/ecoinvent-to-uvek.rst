@@ -9689,6 +9689,17 @@ all of its production lines.
 `Nihong assessment, wastewater balance and Tables 3.2-11 and 3.2-12 <https://www.sx.gov.cn/module/download/downfile.jsp?classid=0&filename=bb386f0a0058430ab750393154ae96e7.pdf#page=94>`_,
 `Published CLIC lab coat, exchange table <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
 
+The EU textile reference gives an indicative annual water-use range
+of 13–60 litres per kilogram for loose-fibre batch dyeing. At the
+coat's 0.585 kg input, this gives 7.6–35.1 litres. The Nihong
+bath-and-rinse scenarios of 14.0–17.6 litres per coat fall within
+that range. The EU table lists bleaching and scouring separately.
+Use the batch-dyeing range to check a proposed service on the input
+mass basis. The range does not establish the coat's freshwater
+withdrawal, wastewater discharge or dye chemistry. A full-line
+water figure would still need to be split by operation before use.
+`EU textile best available techniques conclusions, Table 1.1 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32022D2508#page=21>`__.
+
 The Yingshanhong design covers loose cotton, polyester and acrylic
 in a shared dyehouse. Its cotton recipe uses five litres of liquor
 per kilogram of fibre at the dye bath, followed by hot soaping and
