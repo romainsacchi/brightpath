@@ -21192,6 +21192,17 @@ monomer balance and final treatment data on the same production basis.
 `Carbon Minds, public polysulfone process description <https://www.climatiq.io/data/emission-factor/a0245178-724a-862b-a9b2-674cd77efb9b>`_,
 `NexantECA, report summary <https://www.nexanteca.com/reports/amorphous-high-temperature-engineering-thermoplastics-2021-program>`_.
 
+The slot-die membrane study publishes a separate polysulfone table.
+Its supplement explicitly identifies those quantities as the ecoinvent
+APOS resin inventory. The study measures membrane fabrication after
+buying the resin pellets. Its measurements therefore cover a stage
+already downstream of the resin purchased in CLIC 1375 and 3711.
+The published table gives no independent resin production quantities
+for a UVEK helper. A targeted replay of these two records and their
+dependencies converted two of the four inventories and reproduced
+the rejected resin link in both requested inventories.
+`Slot-die membrane study, sections 2.1 and 2.3.3 and supplementary Table S3 <https://www.mdpi.com/2073-4360/17/17/2363>`_.
+
 The UVEK catalog lists polyphenylene sulfide but has no polysulfone,
 polyethersulfone or chlorinated sulfone monomer supplier. The US EPA
 describes a different production route for polyphenylene sulfide.
