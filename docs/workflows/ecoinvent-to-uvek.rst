@@ -15820,6 +15820,23 @@ still need a single consistent balance for CLIC 3827.
 `Zhejiang Gepai assessment, Tables 5.2-5 and 5.5-5 <https://www.greatpowercn.com/data/upload/file/202206/f40baaf521151bc343121539fd13f5c8.pdf#page=92>`__,
 `Battery-grade carbonate drying design, CN112197518A, centrifuge and disc dryer <https://patents.google.com/patent/CN112197518A/zh>`__.
 
+The same drying disclosure claims at least 99.5% direct cobalt
+recovery. If that recovery applies across the stated line, a
+kilogram of pure dry carbonate leaves up to about 2.5 g of cobalt
+outside the product on the claimed basis. The process returns
+some captured powder to production and uses a wet scrubber after
+dry filtration. The recovery claim gives no split between cobalt
+in the mother liquor, scrubber water and final stack release.
+Yantai Kaishi documents a separate recovery circuit that
+precipitates cobalt and nickel together from mother liquor and
+wash water. Its mixed carbonate illustrates a possible outlet
+for recovered metals. The stream has a different composition
+and function from the purchased cobalt carbonate in CLIC 3827.
+Use a matched liquor and solids balance before assigning final
+releases or a coproduct credit to the helper.
+`Battery-grade carbonate drying design, CN112197518A, steps S600–S800 <https://patents.google.com/patent/CN112197518A/zh#description>`__,
+`Yantai Kaishi environmental assessment, Figure 3.2-4 <https://www.yantaicash.com/Content/File_Img/yantaicash.com/wenjian/%E7%83%9F%E5%8F%B0%E5%87%AF%E5%AE%9E%E5%B7%A5%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A710000%E5%90%A8%E7%94%B5%E7%A7%AF%E9%92%B4%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf#page=33>`__.
+
 The Electra refinery design in Ontario provides a separate
 primary-feed benchmark. Its current design processes about
 18,000 tonnes of cobalt hydroxide feed to make 5,120 tonnes of
