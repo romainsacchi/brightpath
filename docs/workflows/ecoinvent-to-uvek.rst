@@ -9955,6 +9955,19 @@ aqueous route.
 `Akesu cotton dyehouse, national cleaner-production case <https://www.ceett.org.cn/kjcg/jscg/582379916525637.shtml>`__,
 `Akesu assessment, section 3.1.8 wastewater calculations <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202108/91550ae7611943d8ae315e068c50efe1/files/%E9%98%BF%E5%85%8B%E8%8B%8F%E6%A0%87%E4%BF%A1%E7%BA%A4%E7%BB%B4%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8DX5%E5%B9%B4%E4%BA%A75000%E5%90%A8%E7%AD%92%E6%9F%93%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%EF%BC%89.pdf#page=81>`__.
 
+Liu et al. report actual dye use from a Zhejiang mill making
+cotton mélange yarn. Scaling the dye and sodium sulfate to all
+incoming cotton gives 41.7 g of dye and 494 g of sodium sulfate
+per kilogram, or about 24 g and 289 g at the coat's cotton loading.
+These figures describe the mill's product mix. The study does not
+give the fraction of incoming fibre that entered the dye bath.
+The mill's total tap water includes later operations, and spinning
+alone accounts for 83% of its electricity. Use the reported dye and
+salt quantities as checks for a representative aqueous scenario.
+They give no dye-bath-only water balance or basis for transferring
+the mill's total fibre losses to the coat's dyeing service.
+`Liu et al., Table 1 and sections 3.4 and 4.1 <https://doi.org/10.1016/j.procir.2020.01.051>`__.
+
 The Zhejiang Ruihua assessment gives an upstream production check
 for one black reactive dye used on cotton. At the design output of
 39,000 tonnes of unformulated dry powder per year, its synthesis
