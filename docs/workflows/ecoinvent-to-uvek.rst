@@ -48116,6 +48116,19 @@ estimate of fluorinated releases at the same production boundary.
 `Dongyue expansion assessment, Table 3.5-1, design capacity <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=fb9c1f35cb4946538cc1d7eaf44be2a8.pdf#page=82>`_,
 `Tables 3.10-6 and 3.10-8, monomer-line leaks and wastewater <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=fb9c1f35cb4946538cc1d7eaf44be2a8.pdf#page=113>`_.
 
+The Dongyue expansion assessment assigns 1,154.3 tonnes per year of
+distillation residue to the new monomer lines, or 48.1 g per kilogram
+of monomer at design capacity. This amounts to about 117 g and 31 g
+of residue at the monomer quantities in CLIC records 4283 and 4301.
+The new lines contribute 16.8% of the 6,859.4 tonnes per year of
+liquid waste sent to the common incinerator. The remainder comes from
+existing TFE and hexafluoropropylene production. A monomer helper can
+use the new lines' residue quantity to screen treatment candidates.
+Allocating the shared fuel use, scrubber inputs and stack releases by
+liquid mass would require checking that the streams have comparable
+treatment requirements.
+`Dongyue expansion assessment, section 3.9.4.4 and Table 3.9-10 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=fb9c1f35cb4946538cc1d7eaf44be2a8.pdf#page=95>`_.
+
 The Haidefu plant's commissioning report separates the monomer
 superheater stack from a shared incinerator that takes wastes
 from monomer, feedstock and polymer production. On two monitoring
