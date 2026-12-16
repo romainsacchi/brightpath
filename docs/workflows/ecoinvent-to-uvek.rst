@@ -24214,6 +24214,19 @@ from a stock model unless the supplied material requires them.
 `Stir-casting and cryorolling review, Tables 3–4 <https://www.mdpi.com/2504-477x/10/2/95#sec12-jcs-10-00095>`__,
 `Chaurasiya and Singh, primary stir-casting study, abstract and data availability <https://link.springer.com/article/10.1007/s41660-023-00355-6>`__.
 
+The US Department of Energy reports 1.01 kWh of on-site energy per
+kilogram of primary aluminium ingot, with 21% supplied as electricity.
+As a scale check, applying this to the 19.3% metal-matrix share gives
+0.041 kWh of electricity and 0.55 MJ of fuel energy per kilogram of
+combined stock. Primary ingot casting starts from molten metal. This
+benchmark cannot quantify remelting and particle incorporation for
+Al7075–SiC or Al6082–SiC. The published Duralcan brake-disc comparison
+draws its embodied-energy values from a commercial materials database.
+Those totals include upstream material production and cannot be added
+to UVEK alloy and silicon carbide supplies as casting energy.
+`US Department of Energy, primary ingot casting and energy split, section 9.1 <https://www1.eere.energy.gov/manufacturing/resources/aluminum/pdfs/al_theoretical.pdf#page=92>`_,
+`Duralcan comparison, section 4 and Table 2 <https://www.mdpi.com/2073-4352/14/4/333>`_.
+
 For the ceramic composite, one published laminate model uses 40%
 continuous SiC fibre and 60% matrix by mass. Its three manufacturing
 routes report different electricity demands. Table 1 gives
@@ -24681,6 +24694,17 @@ grade-specific auxiliary input. It cannot supply a recipe or an
 emission factor.
 `Karadimas et al., manufacturing boundary, Table 1 and section 3.2 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`__ and
 `Nippon Carbon environmental report, Nicalon production disclosure <https://www.carbon.co.jp/english/topics/upload_pdf/topic_211215_01.pdf#page=12>`__.
+
+The Oak Ridge and Rolls-Royce study distinguishes vapour deposition
+used to coat fibres for fabric or tape from vapour infiltration used
+to densify a shaped turbine component. The two processes add different
+amounts of ceramic. Its simulations compare deposition and porosity,
+without giving plant utilities per kilogram. A fibre-coating permit
+therefore supports a coating boundary, while the earlier calculation
+for depositing the entire matrix applies only to a densification
+scenario. The GENESIS workbooks do not identify which route supplies
+their ceramic stock.
+`Oak Ridge and Rolls-Royce, composite manufacturing alternatives, abstract and section 1 <https://info.ornl.gov/sites/publications/Files/Pub127239.pdf#page=11>`_.
 
 The Shaoshan research facility notice describes a distinct boundary
 for making composite from purchased fibre preforms. Its proposed
