@@ -34157,6 +34157,27 @@ individual gas components and emissions in the full balance.
 Track the distillation wastes and purchased gas production separately.
 `Nanjing Nuoao retrofit, Tables 4.2-6 and 4.3-3 through 4.3-4 <https://qxb-img-osscache.qixin.com/qianlima/%E5%8D%97%E4%BA%AC%E8%AF%BA%E5%A5%A5%E6%96%B0%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A72%E4%B8%87%E5%90%A8%E4%B8%99%E9%86%9B%E5%92%8C10%E4%B8%87%E5%90%A8%E6%AD%A3%E4%B8%99%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E7%AC%AC%E4%BA%8C%E6%AC%A1%E5%85%AC%E7%A4%BA-%E8%AF%BA%E5%A5%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF.pdf#page=160>`_.
 
+A Huachang waste transfer plan gives an operating comparison for
+the alcohol stage. It identifies about 30 tonnes of spent gas-phase
+hydrogenation catalyst per replacement at a plant reporting 80,000
+tonnes of annual 2-ethylhexanol output. At one replacement per year
+this would give 0.375 g of spent catalyst per kilogram of alcohol.
+The plan gives no annual replacement frequency. It specifies external
+metal recovery, with copper-bearing products and slag used in bricks.
+The condensate, alcohol coproducts and gases sent to combustion have
+separate destinations in the flowsheet.
+
+The later expansion plans to produce 140,000 tonnes of octanol and
+160,000 tonnes of two aldehydes. It routes one alkaline organic water
+stream back to coal-slurry preparation. This confirms a route in which
+part of the alcohol unit's wastewater stays inside the integrated
+gas and alcohol system. The route gives no volume for that return
+or product-specific quantities for the other effluents. Treat the
+catalyst transfer scenario and the internal water return as separate
+checks when assembling a prospective P507 helper.
+`Huachang waste transfer plan, Tables 1–3 and treatment flowsheet <https://www.zjg.gov.cn/zjg/uploadfile/2d194dfc-517d-4373-8aa1-78f3700102b9/%E5%BC%A0%E5%AE%B6%E6%B8%AF%E5%B8%82%E5%8D%8E%E6%98%8C%E6%96%B0%E6%9D%90%E6%96%99%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E8%B7%A8%E7%9C%81%E8%BD%AC%E7%A7%BB%E8%87%B3%E5%B0%89%E6%B0%8F%E5%8E%BF%E5%8D%8E%E6%B3%B0%E9%87%91%E5%B1%9E%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88.pdf#page=3>`_,
+`Zhangjiagang environmental assessment notice, Huachang expansion <https://www.zjg.gov.cn/zjgszwz/jsxmhp01/202303/ac4b2a51ae304008bb1cdc697b1705bc.shtml>`_.
+
 The European Commission's Table A 27 is another example of an
 independent alcohol inventory, but its printed propylene coefficient
 of 64.6 g/kg is one tenth of the stoichiometric minimum of 646 g/kg
