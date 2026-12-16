@@ -20008,6 +20008,19 @@ net solvent makeup, final dry yield and plant energy unresolved.
 `Sulfone monomer preparation, examples 1–5 <https://patents.google.com/patent/US20220267261A1/en>`_,
 `Sulfone monomer purification, example 2 <https://patents.google.com/patent/EP4021890A1/en>`_.
 
+BASF's separate solvent-recovery trial reports 0.465 MJ of steam
+for distillation per kilogram of finished monomer. It also uses
+nitrogen stripping. The discarded distillation bottoms contain
+about 20% monomer, and the test reports losing 3.8 g of monomer
+per kilogram of production. Those figures imply about 19 g of
+bottoms per kilogram, including about 13.5 g of heptanoic acid
+at the reported 71% concentration. This estimates one waste
+stream, not the full waste balance. The energy figure is for
+distillation only and excludes other stages. Use this evidence
+for the heptanoic-acid route rather than combining it with the
+Jinhai acetic-acid oxidation and toluene finishing trials.
+`BASF monomer solvent recovery, Example 2 <https://patents.google.com/patent/EP4021888A1/en#examples>`_.
+
 A continuous monomer wastewater test used 0.08 kg of steam per
 kilogram of water for solvent stripping. The chlorobenzene concentration
 fell from 802 to 19 mg/L, a 97.6% reduction in concentration. The stripper
