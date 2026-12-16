@@ -9898,6 +9898,27 @@ helper matching that boundary would also need cover and compaction
 inputs, land occupation and the fate of untreated leachate.
 `Doka, unsanitary-landfill model boundary, section 3 and Table 3.1 <https://www.doka.ch/02_UnsanitaryLandfillDoka2017.pdf#page=17>`__.
 
+The Jericho project design gives a separate benchmark for the
+operations in that boundary. At 45.3 tonnes of waste per day, the
+design calls for 4.5 m³ of compacted cover soil and 3.1 effective
+loader hours for spreading and compacting both waste and soil.
+Allocating those operations by incoming waste mass gives about
+0.052 L of placed soil and 0.13 seconds of loader time per coat.
+These are design estimates. The report gives no metered fuel rate,
+and the loader time includes handling the cover soil already.
+
+The Al-Ekaider survey reports 30–50 cm of daily soil cover from
+within the site but says compaction was suspended after equipment
+failure. Its unlined ponds received leachate together with municipal
+and industrial wastewater. Those pond measurements therefore cannot
+establish a landfill-only discharge, and the observed cover thickness
+does not give a soil volume per kilogram without a matching waste
+layer and density. These examples support modelling cover and
+compaction separately from leachate fate. They do not yet provide a
+common operating and release inventory for the CLIC disposal helper.
+`JICA Jericho design, Tables 2.2.2-38 to 2.2.2-40 <https://openjicareport.jica.go.jp/pdf/11841582_02.pdf#page=68>`__,
+`Al-Ekaider site survey, sections A.1 and A.2 <https://www.eea.europa.eu/h2020/mehsip-ppif/jo001/reports/jo-001.1#page=5>`__.
+
 A separate controlled digestion experiment reports about 103 litres
 of methane per kilogram of cotton volatile solids. If the whole
 0.52674 kg coat were treated as volatile solids for a screening
