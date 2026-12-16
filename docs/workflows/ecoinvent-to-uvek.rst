@@ -24955,6 +24955,19 @@ unresolved exchanges as well.
 `European Commission, Bayreuth pilot and supply stages <https://cordis.europa.eu/project/id/858389/reporting>`_,
 `BJS Ceramics, commercial fibre and composite route, conference abstract p. 136 <https://ceramics.org/wp-content/uploads/2025/01/Post.1.21.ICACC25_Abstracts-4.pdf#page=136>`_.
 
+Hunan's commercial fibre disclosures distinguish the proposed grades
+and line boundaries. The province identifies an aerospace-relevant
+third-generation Zerui fibre with a boron nitride coating and a
+separate 20-tonne-per-year line for a lower-cost grade. The latter
+capacity cannot normalize energy or emissions for the coated grade.
+The review by Yilmaz et al. also identifies curing and precursor
+preparation as major fibre-production cost drivers, with different
+energy and production implications for continuous and batch lines.
+These sources narrow the supplier search to grade-specific operating
+data and preserve a separate boundary for forming the ceramic matrix.
+`Hunan provincial government, Zerui fibre grades and capacity <https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202606/t20260604_33993256.html>`__,
+`Yilmaz et al., silicon carbide fibre manufacturing review <https://doi.org/10.1016/j.compositesb.2023.111101>`__.
+
 The published chemical vapour infiltration case provides a further
 check on what a stock helper would need to cover. The manufacturing
 diagram combines infiltration, heat treatment, machining and
