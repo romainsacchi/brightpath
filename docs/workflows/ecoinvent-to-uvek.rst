@@ -9421,6 +9421,21 @@ treatment.
 `Aksu Huafu environmental assessment, sections 9.3.3.2–9.3.3.3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202406/dc868e4a9ff04e24abd0f75e28872056/files/%E6%96%B0%E7%96%86%E9%98%BF%E5%85%8B%E8%8B%8F%E5%8D%8E%E5%AD%9A%E7%A7%91%E6%8A%80%E5%8D%87%E7%BA%A7%E5%BB%B6%E9%93%BE%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE24.6.21%E5%85%AC%E7%A4%BA%E6%8B%9F%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf>`__,
 `Xinjiang environmental authority, approval and treatment conditions <https://sthjt.xinjiang.gov.cn/xjepd/gwwjhpyb/202409/273f104283044c238a5add8d1b586767.shtml>`__.
 
+The Aksu immersion process describes about five rinses at a 1:10
+liquor ratio after dyeing. That is about 50 litres of gross rinse
+water per kilogram of fibre, or 29 litres at the archived coat's
+loading, before any reuse. The rinse figure alone exceeds the upper
+end of the older European benchmark for dyeing and rinsing combined.
+Aksu's existing plant reuses lightly polluted water and steam
+condensate and treats the more polluted streams separately. Its
+reported rinse recipe therefore gives a useful high-water check for
+equipment throughput. A helper based on Aksu needs net freshwater
+and treatment volumes after the reuse split. The report also places
+fibre softening before spinning, upstream of the coat's separate knit
+finishing service. Treating the two softening steps as interchangeable
+would move a processing demand across the spinning and knitting stages.
+`Aksu Huafu environmental assessment, sections 3.4.5.1 and 3.4.6.2 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202406/dc868e4a9ff04e24abd0f75e28872056/files/%E6%96%B0%E7%96%86%E9%98%BF%E5%85%8B%E8%8B%8F%E5%8D%8E%E5%AD%9A%E7%A7%91%E6%8A%80%E5%8D%87%E7%BA%A7%E5%BB%B6%E9%93%BE%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE24.6.21%E5%85%AC%E7%A4%BA%E6%8B%9F%E6%8A%A5%E6%89%B9%E7%A8%BF.pdf#page=80>`__.
+
 The Shengtai assessment gives an independent loose-cotton route
 from fibre preparation through drying, separate from its knitted
 fabric line. Its flow chart specifies six litres of liquor per
