@@ -32136,6 +32136,22 @@ and the boundary of the on-site lime kilns.
 `ILVA steelmaking flux specifications, GEN-1 p. 8 <https://va.mite.gov.it/File/Documento/260544#page=8>`_,
 `Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_.
 
+The operator's process description identifies two places where flux
+enters sintering. Flux is mixed with ore and recovered material in the
+homogenised stockpile. Limestone and lime are also added separately
+at the drums. Appendix B-1 lists the homogenised feed on its own line
+alongside limestone and lime, without breaking down the stockpile
+composition. Applying the 2006–2007 lime shares to all three published
+flux rows and subtracting the separately reported hydrated lime would
+put 20.6–20.8 g of lime in the 42.6 g combined charge per kg of sinter.
+That calculation assumes the annual separately metered materials and
+the three study rows cover the same feeds and use the same lime mass
+basis. The operator's two-stage flow leaves both assumptions open.
+The stockpile feed breakdown, or the original study's supplier split
+for Figure 3, could distinguish a carbonate charge from a lime mix.
+`ILVA process description, sinter mix preparation, printed pp. 21–23 <https://va.mite.gov.it/File/Documento/260003>`_,
+`ILVA annual sintering charge schedule, Appendix B-1 <https://va.mite.gov.it/File/Documento/260508#page=1>`_.
+
 The 2006 and 2007 assays also give 97.2–103.0 kg of calcium oxide and
 17.85–18.40 kg of magnesium oxide per tonne of finished sinter. For a
 stoichiometric check, the archived separate limestone and hydrated lime
