@@ -9798,6 +9798,21 @@ withdrawal, wastewater discharge or dye chemistry. A full-line
 water figure would still need to be split by operation before use.
 `EU textile best available techniques conclusions, Table 1.1 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32022D2508#page=21>`__.
 
+Tests on industrial reactive dye-bath effluent recovered up to
+99% of sodium chloride in some trials and retained more than 98%
+of dye in the concentrated stream. A separate study using raw
+cotton dyeing wastewater recovered 90% of the water by forward
+osmosis, with 86% chemical oxygen demand rejection. These figures
+describe separation inside the treatment system. They do not
+measure the final outlet after brine reuse or concentrate
+treatment. A batch-dyeing helper needs to keep gross bath water
+and salt separate from fresh purchases and follow the remaining
+liquor to its actual receiving service. Using a municipal
+wastewater inventory for the entire bath would require evidence
+that it represents that saline load and receiving route.
+`Allègre et al., salt recovery using industrial dyebath samples <https://doi.org/10.1016/S0011-9164(04)00022-0>`__,
+`Sánchez-Arévalo et al., cotton wastewater recovery, Table 4 <https://pmc.ncbi.nlm.nih.gov/articles/PMC11648163/#tbl4>`__.
+
 The Yingshanhong design covers loose cotton, polyester and acrylic
 in a shared dyehouse. Its cotton recipe uses five litres of liquor
 per kilogram of fibre at the dye bath, followed by hot soaping and
