@@ -2800,7 +2800,9 @@ def test_gansu_matte_wastewater_unit_error_is_scoped_to_two_exact_exchanges():
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
         for code in [owner["code"], *link["runtime_code_aliases"]]:
             data = {**identity, "code": code, "exchanges": [unrelated, demand, other_context]}
-            assert not reviewed_clic_exchange_blockers([data], source)
+            (service_review,) = reviewed_clic_exchange_blockers([data], source)
+            assert service_review.path == "datasets[0].exchanges[1]"
+            assert "corrected volume is aggregate" in service_review.message
             (change,) = prepare_clic_foregrounds([data], source)
             assert change.path == "datasets[0].exchanges[1]"
             assert change.details["consumer_publication"] == link["consumer_publication"]
@@ -5468,7 +5470,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
-        (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
+        (4051, 6252, [5, 6], ["one kilogram of electronic-grade silicon", "one kilogram of logic chips"]),
         (4052, 6253, [9], ["have only a production exchange"]),
         (
             4058,
@@ -5573,7 +5575,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [6, 14, 15, 16, 17],
             [
                 "cathode carbon",
-                "waste alumina from electrolysis",
+                "electrolysis waste alumina",
                 "carbon or mix in row 91",
                 "scrubber sludge",
                 "IAI row 93",
@@ -5610,7 +5612,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "Equal amounts do not distinguish the two rows",
                 "separately from 12.45 kg of sodium sulfide",
                 "butylamine aerofloat",
-                "N902 formulation",
+                "N902 quantity",
                 "verified P507 supply",
                 "untreated wastewater",
             ],
