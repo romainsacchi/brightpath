@@ -51839,6 +51839,22 @@ inventory or support approving the acid supplier.
 `Ningxia assessment, product table 3.2.1-1 and steam table 3.6.3-1 <https://qxb-img-osscache.qixin.com/bid/b50cc7d352e64131c7b7787e1ccfab5b.pdf#page=138>`_,
 `Ningxia assessment, emissions table 4.10.1-24 and wastewater table 8.3.1-1 <https://qxb-img-osscache.qixin.com/bid/b50cc7d352e64131c7b7787e1ccfab5b.pdf#page=165>`_.
 
+The Zibo expansion does give a species-specific air estimate.
+At the design output of 8,000 tonnes per year, the estimated
+231 kg of trifluoroacetic acid from the main stack is about
+28.9 mg per kg of acid product. The estimate includes filling
+and tank breathing. The main stack separately reports 1,447 kg
+of the fluorinated precursor, or 181 mg per kg at the same
+design output. These are modelled outlet loads, before assigning
+any shared burdens to coproducts. They do not cover fugitive
+emissions or the precursor plant's separate vent. The report
+proposes recovering more acid from still bottoms. That recovery
+changes the residue balance and cannot be added as an emission
+reduction to the historical French process. The acid purchase
+still lacks a compatible delivered inventory and a water-release
+flow.
+`Zibo expansion assessment, section 3.1.1 and Table 3-26 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_67f787038940ec8b68717744_39bba5c96dc102b7fc7b594c74c18b3e.pdf#page=109>`__.
+
 The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
 chloride producer and the European palladium supply at regional
 storage. The ferric chloride exchange is measured as active FeCl3.
