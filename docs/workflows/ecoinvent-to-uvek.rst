@@ -32935,6 +32935,22 @@ release factor for either route.
 `Natural Resources Canada, Ontario mining wastes, Table 3, Strathcona entry <https://publications.gc.ca/collections/collection_2018/rncan-nrcan/m38-13/M38-13-76-2-eng.pdf#page=21>`__,
 `Environment and Climate Change Canada, tailings reporting exclusions <https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/publications/guidance-reporting-tailings-waste-rock.html>`__.
 
+Ontario's Strathcona mill approval identifies three tailings streams
+alongside the concentrate: pyrrhotite, coarse and fine. It includes
+the tailings fill plant within the mill's overall air-emissions
+boundary. Glencore's site register separately lists the active
+Strathcona/Onaping facility and the inactive Hardy and Longvack
+facilities. Hardy includes the historic pyrrhotite pond. The same
+register lists Raglan as an active filtered stack. These descriptions
+support different treatment scenarios for Canadian beneficiation
+tailings and confirm that historic pyrrhotite-pond results cannot
+stand in for all current mill tailings. The approval and register
+give no mass split across the three streams or their current
+destinations. They also provide no evidence that either CLIC matte
+exchange represents one of the mill streams.
+`Ontario Strathcona air approval, decision details <https://ero.ontario.ca/notice/019-3983>`__,
+`Glencore tailings facility register, Canadian nickel entries <https://www.glencore.com/.rest/api/v1/documents/static/af13892b-ecdc-4115-91ab-4703e360e6f3/2024%2BSD%2BTSFs%2Btable%2BV%2B20240726-4%2BAT-.pdf#page=5>`__.
+
 Raglan provides independent measurements for nickel sulfide tailings.
 In column tests using samples from the Québec mine, untreated tailings
 averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
