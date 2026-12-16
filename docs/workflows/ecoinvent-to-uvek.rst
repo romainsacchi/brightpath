@@ -14747,6 +14747,27 @@ added to the site withdrawal.
 `Jervois 2024 sustainability report, p. 25 <https://jervoisglobal.com/wp-content/uploads/2025/08/2024-Sustainability-Report-Final-with-Annexes-1.pdf#page=25>`_,
 `Kokkola 2024 air-quality report, Annex 4, cobalt <https://www.kokkola.fi/tiedostot/ilmanlaadun-yhteistarkkailun-vuosiraportti-2024/#page=59>`_.
 
+The Kokkola operator's process diagram locates commercial carbonate
+finishing downstream of a purchased cobalt intermediate solution
+from the Umicore refinery. The carbonate line shares that feed
+with several other product lines. The refinery capacity and
+contracted solution quantity therefore cannot serve as the dry
+carbonate output for normalising utilities.
+
+In Olen, the European Commission separately identifies cobalt
+carbonate among the refinery products. The plant permit says its
+shared physicochemical treatment removes metals but leaves
+chlorides and sulfates largely in the water, with separate recovery
+of a concentrated chloride stream. The project's detailed carbonate
+precipitation, filtration and wash-water figures describe a nickel
+carbonate intermediate on the way to nickel nitrate. They cannot
+fill the cobalt carbonate finishing balance. Both sites confirm
+commercial supply, while feed composition, dry product output and
+carbonate-line utilities and residues remain missing for a helper.
+`Jervois Finland company presentation, process diagram and product families, pp. 10–11 <https://announcements.asx.com.au/asxpdf/20220802/pdf/45cgq0h78sbyl8.pdf#page=10>`__,
+`European Commission, cobalt factsheet, EU refining <https://rmis.jrc.ec.europa.eu/uploads/CRM_2020_Factsheets_critical_Final.pdf#page=153>`__,
+`Olen permit MLAV1-2016-0297, sections 9 and 26 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=cd4c3179-4443-4c2e-961c-8311d1af9006#page=12>`__.
+
 The Guizhou refinery design gives a second route from cobalt sulfate,
 using ammonium bicarbonate. UVEK has both named reagents. The design's
 wash rate is about 7.43 kg per kilogram of dry cobalt carbonate, but
