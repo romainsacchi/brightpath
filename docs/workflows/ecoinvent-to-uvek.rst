@@ -18621,6 +18621,23 @@ The other four purchases still need their own supply models.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, row 21 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC source selection, LCI_Review&Analysis_Details, row 174 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_.
 
+The native UVEK polycarboxylate at 40% active substance is one
+candidate for the 6.84 g of Bulab 7099 per tonne of concentrate.
+Buckman's own product guides show why the trade name and function
+are insufficient to qualify it. The nearby Bulab 7029 is a polymer
+blend, whereas Bulab 7097 uses phosphinocarboxylate chemistry.
+Its other dispersants include sodium polyacrylate, acrylic
+copolymers and polymaleic acid at different active concentrations.
+Trade records identify Bulab 7099 as a liquid mixture sold as
+an antifouling dispersant. They give no active ingredients or
+strength. At a hypothetical 40% solids, the archived dose would
+contain 2.74 g of active material per tonne. Qualifying that
+UVEK supply requires composition or documented interchangeability
+for this use. The purchase remains open at its recorded mass.
+`Buckman product guides, Bulab scale inhibitors <https://www.buckman.com/wp-content/uploads/2018/04/W995H-SugarEthanol_AsiaProducts-1.pdf#page=3>`__,
+`Buckman guide, dispersant chemistries and concentration <https://www.buckman.com/wp-content/uploads/2025/03/E547H-Oil-Gas-Products.pdf#page=4>`__ and
+`Brazilian export descriptions for Bulab 7099 <https://www.volza.com/hs-codes/search/antifouling/brazil/>`__.
+
 The five dry products in the first concentrator give 72.6% anionic
 and 27.4% nonionic powder on the reported purchased-mass basis.
 BrightPath reuses the two existing powder models and keeps the
