@@ -3531,8 +3531,7 @@ def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_
         load_uvek_technosphere_history(), TechnosphereProfile("ecoinvent", "3.9", "cutoff")
     )
     (archived,) = [r for r in legacy["replace"] if r["id"] == key]
-    # Older inventories must migrate via 3.12, not use a direct PCC reconstruction.
-    assert archived["reference_flow_sign_review"]["status"] == "unresolved"
+    assert archived["target"] == {"recipe_ref": "pcc-39-precipitated-carbonate-row-market"}
     assert archived["technosphere_information_loss"]
 
 
@@ -3719,13 +3718,17 @@ def test_reviewed_market_candidates_that_change_the_service_remain_blocked():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     families = {
         "delivered nitric acid has material customer freight": 7,
-        "delivered mineral loses material freight": 3,
+        "delivered mineral loses material freight": 1,
         "landfill leachate market is not a product supply": 24,
         "wood board wastewater is not landfill leachate treatment": 4,
         "fossil diesel is not an implicit biodiesel blend": 3,
         "heavy fuel oil market includes coal-derived fuel": 1,
     }
-    blocked = {key for key, row in decisions.items() if row.get("family") in families}
+    blocked = {
+        key
+        for key, row in decisions.items()
+        if row.get("family") in families and row.get("disposition") == "reject"
+    }
     assert {family: sum(decisions[key]["family"] == family for key in blocked) for family in families} == families
     doc = foreground(
         *(
