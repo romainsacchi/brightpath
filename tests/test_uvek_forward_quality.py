@@ -3725,9 +3725,7 @@ def test_reviewed_market_candidates_that_change_the_service_remain_blocked():
         "heavy fuel oil market includes coal-derived fuel": 1,
     }
     blocked = {
-        key
-        for key, row in decisions.items()
-        if row.get("family") in families and row.get("disposition") == "reject"
+        key for key, row in decisions.items() if row.get("family") in families and row.get("disposition") == "reject"
     }
     assert {family: sum(decisions[key]["family"] == family for key in blocked) for family in families} == families
     doc = foreground(
