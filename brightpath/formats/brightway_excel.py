@@ -4,7 +4,9 @@ import json
 import math
 import numbers
 import re
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Iterable
 
 import bw2io
@@ -87,12 +89,42 @@ _PARAMETER_FIELD_ORDER = [
 ]
 
 
+_EXCEL_TEXT_LIMIT = 32_767
+_COMMENT_PARTS = "__brightpath_comment_parts__:"
+
+
+def _comment_label(part: int, total: int) -> str:
+    return "comment" if part == 1 else f"comment (continued {part} of {total})"
+
+
+def _restore_activity_comments(rows):
+    # Rejoin before stripping cells or interpreting tagged values. An ordinary
+    # metadata field named "comment (continued ...)" has no marker in column C.
+    remaining = iter(rows)
+    for row in remaining:
+        if len(row) >= 3 and row[0] == "comment" and isinstance(row[2], str) and row[2].startswith(_COMMENT_PARTS):
+            count = row[2].removeprefix(_COMMENT_PARTS)
+            if not re.fullmatch(r"[0-9]{1,7}", count) or not isinstance(row[1], str):
+                raise ValueError("Invalid BrightPath comment continuation.")
+            if not 2 <= int(count) <= len(rows):
+                raise ValueError("Invalid BrightPath comment continuation.")
+            total = int(count)
+            parts = [row[1]]
+            for index in range(2, total + 1):
+                part = next(remaining, ())
+                if len(part) < 2 or part[0] != _comment_label(index, total) or not isinstance(part[1], str):
+                    raise ValueError("Missing or invalid BrightPath comment continuation.")
+                parts.append(part[1])
+            row = ["comment", "".join(parts), None, *row[3:]]
+        yield row
+
+
 class _BrightPathExcelExtractor(ExcelExtractor):
     @classmethod
     def extract_sheet(cls, wb, name, strip=True):
-        rows = super().extract_sheet(wb, name, strip=False)
+        rows = _restore_activity_comments(super().extract_sheet(wb, name, strip=False))
         if not strip:
-            return rows
+            return list(rows)
         # Non-breaking spaces can be part of exact ecoinvent catalog keys.
         return [[cell.strip(" \t\n\r\v\f") if isinstance(cell, str) else cell for cell in row] for row in rows]
 
@@ -172,6 +204,16 @@ def _validate_explicit_context(
         raise ValueError("biosphere_profile conflicts with context.biosphere.")
 
 
+@contextmanager
+def _atomic_workbook(destination: Path):
+    # A rejected field must never replace a valid workbook with a partial one.
+    with TemporaryDirectory(prefix="brightpath-xlsx-", dir=destination.parent) as folder:
+        temporary = Path(folder) / "inventory.xlsx"
+        with xlsxwriter.Workbook(temporary) as workbook:
+            yield workbook
+        temporary.replace(destination)
+
+
 def write_brightway_excel(
     document: InventoryDocument,
     path: str | Path,
@@ -186,8 +228,7 @@ def write_brightway_excel(
     destination = destination.resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
 
-    workbook = xlsxwriter.Workbook(destination)
-    try:
+    with _atomic_workbook(destination) as workbook:
         bold = workbook.add_format({"bold": True})
         bold.set_font_size(12)
         sheet = workbook.add_worksheet(_valid_worksheet_name(document.database_name))
@@ -239,8 +280,6 @@ def write_brightway_excel(
         for activity in labelled_brightway_data(document):
             row = _write_activity(sheet, row, activity, bold)
             row += 1
-    finally:
-        workbook.close()
 
     return destination
 
@@ -280,6 +319,21 @@ def _write_activity(sheet, row: int, activity: dict, bold) -> int:
 
     fields = _ordered_fields([activity], _ACTIVITY_FIELD_ORDER, _ACTIVITY_SKIP_FIELDS)
     for field in fields:
+        if field == "comment" and isinstance(activity[field], str):
+            text = _serialize_value(activity[field], field=field)
+            if len(text) > _EXCEL_TEXT_LIMIT:
+                # The two metadata columns remain readable in BW2IO. Only
+                # BrightPath needs the part count to restore a single comment.
+                total = math.ceil(len(text) / _EXCEL_TEXT_LIMIT)
+                _write_cell(sheet, row, 2, f"{_COMMENT_PARTS}{total}")
+                for index, start in enumerate(range(0, len(text), _EXCEL_TEXT_LIMIT), 1):
+                    label = _comment_label(index, total)
+                    if index > 1 and label in activity:
+                        raise ExcelSerializationError(f"Existing activity field conflicts with {label!r}.")
+                    _write_cell(sheet, row, 0, label)
+                    _write_cell(sheet, row, 1, text[start : start + _EXCEL_TEXT_LIMIT])
+                    row += 1
+                continue
         _write_cell(sheet, row, 0, field)
         _write_cell(sheet, row, 1, activity.get(field), field=field)
         row += 1
@@ -390,6 +444,10 @@ def _write_cell(sheet, row: int, column: int, value, cell_format=None, *, field=
     elif isinstance(serialized, numbers.Real) and not isinstance(serialized, bool):
         sheet.write_number(row, column, serialized, cell_format)
     else:
+        if len(serialized) > _EXCEL_TEXT_LIMIT:
+            raise ExcelSerializationError(
+                f"Field {field or '<unknown>'!r} exceeds Excel's 32,767-character cell limit."
+            )
         sheet.write_string(row, column, serialized, cell_format)
 
 
@@ -399,10 +457,14 @@ def _serialize_value(value, *, field: str) -> str | bool | numbers.Real:
     if isinstance(value, bool):
         return value
     if isinstance(value, numbers.Real):
-        if isinstance(value, float) and not math.isfinite(value):
+        if isinstance(value, float) and (not math.isfinite(value) or field == "comment"):
             return _json_value(value, field=field)
         return value
     if isinstance(value, str):
+        # BW2IO trims cells and interprets :: as a tuple separator, even
+        # inside a workbook citation. Preserve comments and source notes.
+        if field in {"comment", "source"} and (value != value.strip() or "::" in value):
+            return _json_value(value, field=field).replace("::", r"\u003a\u003a")
         if field in {
             _PROFILE_METADATA_FIELDS["version"],
             _BIOSPHERE_METADATA_FIELDS["version"],

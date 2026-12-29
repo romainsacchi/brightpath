@@ -95,13 +95,45 @@ Excel, CSV and TSV exports include an exchange ``database`` column. Production
 and links to activities included in the document use ``database_name`` (default
 ``brightpath-inventory``). Missing external labels use the exact technosphere
 profile, for example ``ecoinvent-3.12-cutoff`` or ``uvek-2025-cutoff``, and
-``biosphere`` for elementary flows. Explicit external labels, such as
-``biosphere3``, are preserved; an exchange's input key supplies a missing label
+``biosphere`` for elementary flows. The writer preserves explicit external
+labels, such as ``biosphere3``. An exchange's input key supplies a missing label
 before the profile defaults are used. Source inventories are unchanged.
 
-These labels let Activity Browser group dependencies and map them to databases
-already installed in the receiving project. Database names can differ locally;
-select the corresponding background and biosphere databases during import.
+A partial export can point to a producer in the same foreground
+database that is absent from the file. For a technosphere input with a
+matching database label and a two-part key, the writer keeps that key
+in Brightway tuple syntax. This allows a subsequent read to recover
+the exact foreground code. During background migration a replaced
+supplier loses its old database pointer so it can receive the target
+label on export.
+
+BrightPath also preserves floating-point comments. In comments and
+source notes, it preserves surrounding whitespace and text containing
+a double colon. Tagged values distinguish workbook citations from tuples.
+These distinctions matter for archived reviews that check the exact
+comment on a purchase. Upload analysis also decodes the text before
+checking descriptions. A comment made up of spaces still counts as
+missing. A long activity comment is reassembled for the preview.
+
+The direct fossil CO₂ plausibility check uses the supplied fuel
+product or, if absent, the activity name. For example, a heat purchase
+can mention a gas boiler even though the supplier burns the gas. A
+purchase of petroleum coke does not imply petrol use. The check is an
+estimate for the receiving activity. Separate process emissions can
+also contribute to the reported CO₂.
+
+Excel limits a cell to 32,767 characters. BrightPath writes longer
+activity comments in consecutive metadata rows, with a part count
+in column C of the first row. BrightPath rejoins the parts on read.
+Other Brightway readers may show the additional parts as separate
+metadata fields. An oversized exchange comment or another field
+that cannot fit in a single cell raises a serialization error and
+leaves any existing workbook intact. CSV and TSV can carry the full
+activity comment in a single field.
+
+The labels let Activity Browser group dependencies and map them to databases
+already installed in the receiving project. Database names can differ locally.
+Select the corresponding background and biosphere databases during import.
 
 Brightway CSV and TSV
 ---------------------

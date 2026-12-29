@@ -40,6 +40,18 @@ def labelled_brightway_data(document: InventoryDocument) -> list[dict]:
                     raise ExcelSerializationError(
                         "Missing or invalid explicit binding on a carried source biosphere flow."
                     )
+            elif (
+                kind == "technosphere"
+                and _identity(exchange) not in identities
+                and isinstance(key := exchange.get("input"), (list, tuple))
+                and len(key) == 2
+                and all(isinstance(part, str) and part and "::" not in part for part in key)
+                and key[0] == exchange.get("database")
+                and key[0] in (foreground, activity.get("database"))
+            ):
+                # A partial export has no supplier row from which the importer
+                # could recover this foreground code. Use BW2IO's tuple syntax.
+                exchange["input"] = tuple(key)
             else:
                 exchange.pop("input", None)
     return data

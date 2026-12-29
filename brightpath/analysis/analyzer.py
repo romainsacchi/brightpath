@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import ast
-import csv
 import logging
-import os
 import re
 from collections import defaultdict
 from copy import deepcopy
@@ -14,7 +12,6 @@ from typing import Iterable, Optional
 
 import bw2io
 from bw2io import CSVImporter
-from bw2io.importers.excel import ExcelImporter
 
 from brightpath.adapters import default_adapter_registry
 from brightpath.background import (
@@ -34,6 +31,8 @@ from brightpath.core import (
     InventoryContext,
 )
 from brightpath.exceptions import InventoryValidationError
+from brightpath.formats.brightway_delimited import _decode_tagged_keys_and_values, _TSVImporter
+from brightpath.formats.brightway_excel import _BrightPathExcelImporter, _decode_tagged_values
 from brightpath.formats.ecospold1 import load_ecospold1
 from brightpath.formats.ecospold2 import load_ecospold2
 from brightpath.formats.ilcd import load_ilcd
@@ -120,23 +119,6 @@ class _CollectingHandler(logging.Handler):
 
     def emit(self, record: logging.LogRecord) -> None:
         self.messages.append(record.getMessage())
-
-
-class _TSVExtractor:
-    @classmethod
-    def extract(cls, filepath, encoding="utf-8-sig", sheet_name=None):
-        if sheet_name is not None:
-            raise ValueError("TSV files do not contain worksheets")
-        if not os.path.exists(filepath):
-            raise FileNotFoundError(f"Can't find file at path {filepath}")
-        with open(filepath, encoding=encoding, newline="") as handle:
-            reader = csv.reader(handle, delimiter="\t")
-            data = [row for row in reader]
-        return [os.path.basename(filepath), data]
-
-
-class _TSVImporter(CSVImporter):
-    extractor = _TSVExtractor
 
 
 def infer_source_format(path: str | Path) -> str:
@@ -1044,10 +1026,21 @@ def _simapro_profile_conflict(
 
 
 class _ParameterInventoryData(list):
-    def __init__(self, importer):
-        super().__init__(importer.data)
-        self.database_parameters = deepcopy(importer.database_parameters or [])
-        self.project_parameters = deepcopy(importer.project_parameters or [])
+    """Keep the original profile inference independent of metadata decoding."""
+
+    def __init__(self, importer, decode):
+        super().__init__(decode(importer.data))
+        self.database_parameters = decode(importer.database_parameters or [])
+        self.project_parameters = decode(importer.project_parameters or [])
+
+
+def _parsed_brightway_data(importer, decode):
+    # The format readers also decode before validation. An encoded blank
+    # comment must not become a nonempty description in the upload preview.
+    if "biosphere-2-3-categories" not in bw2io.migrations:
+        bw2io.create_core_migrations()
+    importer.apply_strategies()
+    return _ParameterInventoryData(importer, decode)
 
 
 def _load_brightway_excel_without_validation(path: Path) -> list[dict]:
@@ -1056,11 +1049,7 @@ def _load_brightway_excel_without_validation(path: Path) -> list[dict]:
     if path.suffix.lower() != ".xlsx":
         raise ValueError("Brightway Excel analysis requires a .xlsx workbook.")
 
-    importer = ExcelImporter(path)
-    if "biosphere-2-3-categories" not in bw2io.migrations:
-        bw2io.create_core_migrations()
-    importer.apply_strategies()
-    return _ParameterInventoryData(importer)
+    return _parsed_brightway_data(_BrightPathExcelImporter(path), _decode_tagged_values)
 
 
 def _load_brightway_delimited_without_validation(path: Path) -> list[dict]:
@@ -1075,10 +1064,7 @@ def _load_brightway_delimited_without_validation(path: Path) -> list[dict]:
     else:
         raise ValueError("Brightway delimited analysis requires a .csv or .tsv file.")
 
-    if "biosphere-2-3-categories" not in bw2io.migrations:
-        bw2io.create_core_migrations()
-    importer.apply_strategies()
-    return _ParameterInventoryData(importer)
+    return _parsed_brightway_data(importer, _decode_tagged_keys_and_values)
 
 
 def _build_candidates(inventory_data: list[dict]) -> list[CandidateSummary]:

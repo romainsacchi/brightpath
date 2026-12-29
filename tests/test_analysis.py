@@ -24,8 +24,8 @@ from brightpath.analysis import (
     infer_source_format,
     validate_inventory,
 )
-from brightpath.analysis.analyzer import _TSVExtractor
 from brightpath.background import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+from brightpath.formats.brightway_delimited import _TSVExtractor
 
 
 def minimal_activity(extra_exchanges=None, **overrides):
@@ -317,6 +317,41 @@ def test_analyze_brightway_excel_blocks_dataset_without_comment(tmp_path):
     assert comment_issues[0].severity == "error"
     assert comment_issues[0].code == "inventory_validation_error"
     assert comment_issues[0].path == "activity[0]"
+
+
+@pytest.mark.parametrize(
+    ("suffix", "source_format"),
+    [
+        (".xlsx", SOURCE_FORMAT_BRIGHTWAY_EXCEL),
+        (".csv", SOURCE_FORMAT_BRIGHTWAY_CSV),
+        (".tsv", SOURCE_FORMAT_BRIGHTWAY_TSV),
+    ],
+)
+def test_upload_analysis_decodes_brightway_citations_and_rejoins_long_activity_comments(tmp_path, suffix, source_format):
+    from brightpath.formats.brightway_delimited import write_brightway_delimited
+    from brightpath.formats.brightway_excel import load_brightway_excel
+
+    source = " Workbook.xlsx::Vehicle components::174 "
+    comment = "Reviewed. " * 3380 + "Citation::row 19"
+    path = make_brightway_excel(tmp_path, [minimal_activity(comment=comment, source=source)])
+    if suffix != ".xlsx":
+        path = write_brightway_delimited(load_brightway_excel(path), tmp_path / f"notes{suffix}")
+    result = analyze_inventory(path=path, source_format=source_format)
+    assert not result.file_issues
+    (candidate,) = result.candidates
+    assert candidate.description_hint == comment
+    assert candidate.source_hint == source.strip()
+    assert not candidate.issues
+
+
+@pytest.mark.parametrize(("suffix", "delimiter"), [(".csv", ","), (".tsv", "\t")])
+def test_analysis_validates_the_decoded_delimited_comment(tmp_path, suffix, delimiter):
+    path = make_brightway_delimited(tmp_path, [minimal_activity(comment="  ")], delimiter=delimiter, suffix=suffix)
+    result = analyze_inventory(path=path)
+    assert result.has_errors
+    (candidate,) = result.candidates
+    assert not candidate.description_hint
+    assert any("comment" in issue.message and issue.severity == "error" for issue in candidate.issues)
 
 
 def test_analyze_brightway_excel_surfaces_non_blocking_validation_warnings(tmp_path):
