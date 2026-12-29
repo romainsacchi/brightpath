@@ -43,6 +43,25 @@ def test_graphite_powder_precedes_coating_and_consumes_one_stage_of_crucibles():
     assert pallet["unit"] == "unit" and bag["amount"] == film["amount"] == 0.001
 
 
+def _plate_freight():
+    """CLIC 1382 records road and rail delivery separately from the resin."""
+    return [
+        {
+            "name": f"market for {product}",
+            "reference product": product,
+            "location": location,
+            "unit": "ton kilometer",
+            "type": "technosphere",
+            "amount": amount,
+            "comment": comment,
+        }
+        for product, location, amount, comment in (
+            ("transport, freight, lorry, 16-32 metric ton, diesel, EURO 5", "RER", 0.1, "Transport, lorry"),
+            ("transport, freight, train, fleet average", "Europe without Switzerland", 0.21, "Transport, train"),
+        )
+    ]
+
+
 @pytest.mark.parametrize("recipe,mass,partners", [(POWDER, 0.88, [0.14]), (ANODE, 1.325966850828729, [0.0428, 0.0855])])
 def test_graphite_service_requires_the_reviewed_use_and_retains_the_other_ingredients(recipe, mass, partners):
     decisions = load_uvek_quality_review()["decisions"]
@@ -57,6 +76,7 @@ def test_graphite_service_requires_the_reviewed_use_and_retains_the_other_ingred
     (published,) = chosen["runtime_foreground_codes"]
     assert chosen["runtime_foreground_codes"][published] == owner["code"]
     other = chosen["required_inputs"]
+    freight = _plate_freight() if recipe == POWDER else []
     if recipe == POWDER:
         # The 0.14 kg GLO binder demand is disaggregated on the way to 3.12.
         assert len({x["location"] for x in other}) == len(other) == 7
@@ -71,8 +91,9 @@ def test_graphite_service_requires_the_reviewed_use_and_retains_the_other_ingred
     provider = audit.PackageCatalogProvider()
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
 
-    def convert(code, inputs):
-        raw = [{**key, "code": code, "exchanges": [ref, *inputs]}]
+    def convert(code, inputs, *, delivery=None):
+        legs = freight if delivery is None else delivery
+        raw = [{**key, "code": code, "exchanges": [ref, *inputs, *legs]}]
         doc = audit.document(deepcopy(raw), context)
         result = audit.execute_background_migration(doc, audit.TARGET, provider, MigrationPolicy.permissive())
         assert doc.data == raw
@@ -89,7 +110,21 @@ def test_graphite_service_requires_the_reviewed_use_and_retains_the_other_ingred
         assert "clic-synthetic-graphite-crucible" in by_recipe and POWDER in by_recipe
         assert (ANODE in by_recipe) == (recipe == ANODE)
         assert parent["exchanges"][1]["input"][1] == by_recipe[recipe]["code"]
-        assert [x["amount"] for x in parent["exchanges"][1:]] == [mass, *(x["amount"] for x in other)]
+        converted = parent["exchanges"][1:]
+        assert [x["amount"] for x in converted] == [
+            mass,
+            *(x["amount"] for x in other),
+            *(x["amount"] for x in freight),
+        ]
+        if recipe == POWDER:
+            assert [x["name"] for x in converted[1:8]] == ["Polypropylene, granulate, at plant"] * 7
+            assert [x["unit"] for x in converted[8:]] == ["ton kilometer", "ton kilometer"]
+    for leg in freight:
+        incomplete = convert(published, [purchase, *other], delivery=[leg])
+        assert not incomplete.succeeded
+        blocked = [i.details for i in incomplete.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert {tuple(i["source"]) for i in blocked} == {tuple(x[field] for field in audit.FIELDS) for x in other}
+        assert all(i["disposition"] == "outside_foreground_scope" for i in blocked)
     assert not convert("another-paste", [purchase, *other]).succeeded
     assert not convert(published, [purchase, *other[:-1]]).succeeded
     assert not convert(published, [purchase, {**other[0], "amount": other[0]["amount"] * 2}, *other[1:]]).succeeded

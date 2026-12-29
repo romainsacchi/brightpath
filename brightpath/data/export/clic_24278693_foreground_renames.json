@@ -21101,7 +21101,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Medium confidence. The study's 380,000 tonnes of annual residues divided by 2,000 tonnes of cathode match the reported 190 kg of ore sludge per kg of cathode. Treat it once as the solids from the integrated mine and heap circuit. Use the same global treatment as UVEK's copper solvent extraction and electrowinning inventory. Keep the published mass and the native land and groundwater model. The source describes an oxide zone. The generic sulphide chemistry, moisture and long-term releases are uncertain. The two footprints do not justify counting the mass twice.",
+      "basis": "Medium confidence for a storage scenario. The study reports 380,000 tonnes of annual residues for 2,000 tonnes of cathode. Preserve the 190 kg per kilogram as a single mass across the oxide mine and heap. Use the 165 m mine footprint and share the 116 m lined heap with the separately measured settled sludge. Require both purchases. The split between mine and heap, local liner design and long-term water releases are unknown.",
       "links": [
         {
           "consumer_id": 4496,
@@ -21130,7 +21130,7 @@
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=7 (settling, solution reuse and two residue footprints)",
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=2 (2,000 t/year, 380,000 t/year waste, oxide ore and heap leaching)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR8_Cu_IR_Hydro, rows 17–21)",
-        "UVEK 2025, Copper, Sxx EW, at refinery (GLO), native tailings treatment for solvent extraction and electrowinning.",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=1000434M.TXT (Lisbon Valley draft EIS, heap liner design and closure cover, as an engineering proxy)",
         "https://zenodo.org/records/24278693 (CLIC 4496 publication 6697, PR8_Cu_IR_Hydro)"
       ]
     },
@@ -21142,7 +21142,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Medium confidence. Table 1 separates 5.76 kg of waste sludge per tonne of cathode from spent ore, acid effluent and sewage. Use settled process solids from extraction and electrowinning. The Lisbon Valley copper design places both separated extraction solids and cell sludge on the leach pad. Use that disposal scenario and UVEK's own copper process residue treatment for the reported mass. No petroleum refinery, second solvent loss or metal credit. Actual composition, water content, destination and releases are uncertain.",
+      "basis": "Medium confidence for a storage scenario. Table 1 separates 5.76 kg of waste sludge per tonne of cathode from spent ore, acid effluent and sewage. Keep settled extraction and electrowinning solids at their as-reported mass. The Lisbon Valley design places separated solids and cell sludge on the leach pad. Share the lined heap capacity with the separate bulk oxide residue, with both purchases required. No dry-solids conversion, separate flotation treatment, second solvent loss or metal credit. Actual destination, water content, composition and long-term releases remain unverified.",
       "links": [
         {
           "consumer_id": 4496,
@@ -21172,7 +21172,7 @@
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=3 (Figure 1, extraction and electrowinning sludges)",
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=1000434M.TXT (Lisbon Valley draft EIS, SX solids after liquid recovery and cell sludge placed on the heap)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR8_Cu_IR_Hydro, rows 17–20)",
-        "UVEK 2025, Copper, Sxx EW, at refinery (GLO), native tailings treatment for solvent extraction and electrowinning.",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=1000434M.TXT (Lisbon Valley draft EIS, heap liner design and closure cover, as an engineering proxy)",
         "https://zenodo.org/records/24278693 (CLIC 4496 publication 6697, PR8_Cu_IR_Hydro)"
       ]
     },
@@ -35577,7 +35577,7 @@
           ]
         }
       ],
-      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. This corrected quantity is kilograms of assayed cellulase protein in on-site broth at hydrolysis. Use the integrated production model for that basis only.",
       "evidence": [
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2234; Parameters B3, B4 and B12, F64)",
         "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
@@ -35622,7 +35622,7 @@
           ]
         }
       ],
-      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. This corrected quantity is kilograms of assayed cellulase protein in on-site broth at hydrolysis. Use the integrated production model for that basis only.",
       "evidence": [
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2254; Parameters B3, B4 and B12, F65)",
         "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",
@@ -35667,7 +35667,7 @@
           ]
         }
       ],
-      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. Cellulase supply remains under review.",
+      "basis": "The workbook specifies 106.73 grams of cellulase per US gallon of ethanol. The archived formula converts that dose using the workbook's Btu-to-MJ factor. Convert grams to kilograms and divide by the mass of one US gallon of ethanol. Keep the recorded allocation and the positive supplier demand. This corrected quantity is kilograms of assayed cellulase protein in on-site broth at hydrolysis. Use the integrated production model for that basis only.",
       "evidence": [
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET row 2274; Parameters B3, B4 and B12)",
         "https://www.osti.gov/servlets/purl/1824336/ (Argonne, GREET 2020 yield in Table 6)",

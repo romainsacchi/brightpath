@@ -10,6 +10,11 @@ import tarfile
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+from brightpath.background.uvek_quality import (
+    _reserved_buyer,
+    reviewed_native_alternatives,
+    reviewed_recipe_alternatives,
+)
 from brightpath.migrations.schema import intern_review
 from scripts.archive_uvek_unreferenced_reviews import refresh_forward_coverage
 from scripts.clic_38_provisional import fallbacks as older_fallbacks
@@ -545,6 +550,59 @@ def _provisional_312_endpoints():
     }
 
 
+def _experimental_cases(decisions, include_38):
+    """Only add fallbacks that cannot displace a reviewed supplier or purchase."""
+    endpoints = provisional_endpoints()
+    cases = {key: [owner] for key, owner in CASES.items()}
+    retained = {}
+    # Older snapshots lack the paired mass check. Preserve it wherever it
+    # exists, including when generating a separate experimental checkout.
+    pack, disposal = "bp-7a38e8a58e458e09", "bp-11eb77f35655db2a"
+    if not any(
+        item["recipe_id"] == "clic-sodium-nickel-chloride-battery-recovery"
+        and any("paired_input" in group for group in item.get("reviewed_purchases", ()))
+        for item in reviewed_recipe_alternatives(decisions[disposal])
+    ):
+        production, retirement = _provisional_sodium_nickel_battery()
+        cases.update({key: WORKBOOK_SODIUM_BATTERIES for key in (pack, disposal)})
+        endpoints[pack] = production
+        retained[disposal] = retirement
+    if include_38:
+        for key, (owners, endpoint) in older_fallbacks().items():
+            cases[key] = owners
+            if endpoint.get("retain_reviewed"):
+                retained[key] = endpoint
+            else:
+                endpoints[key] = endpoint
+    for key in list(cases):
+        decision = decisions[key]
+        if decision["disposition"] != "keep":
+            continue
+        # Replacing a rule would also discard its other buyers and their evidence.
+        # A retained rule may add an experimental owner only outside all existing
+        # scopes. Match either identifier so an edited buyer cannot bypass them.
+        if key in retained and decision.get("foregrounds"):
+            approvals = (decision, *reviewed_native_alternatives(decision), *reviewed_recipe_alternatives(decision))
+            cases[key] = [
+                row
+                for row in cases[key]
+                if not any(
+                    _reserved_buyer(
+                        {"code": row[0], "identity": list(row[1])},
+                        approval["foregrounds"],
+                        approval.get("runtime_foreground_codes"),
+                    )
+                    for approval in approvals
+                )
+            ]
+            if cases[key]:
+                continue
+        del cases[key]
+        endpoints.pop(key, None)
+        retained.pop(key, None)
+    return cases, endpoints, retained
+
+
 def write_experimental_resources(checkout, *, include_38=False):
     """Write a separately fingerprinted, scoped set of experimental resources."""
     root = checkout / "brightpath/data/migrations"
@@ -555,19 +613,7 @@ def write_experimental_resources(checkout, *, include_38=False):
     resource = json.loads(crosswalk.read_bytes())
     review = json.loads(quality.read_bytes())
     review["experimental"] = True
-    endpoints = provisional_endpoints()
-    cases = {key: [owner] for key, owner in CASES.items()}
-    production, retirement = _provisional_sodium_nickel_battery()
-    cases.update({key: WORKBOOK_SODIUM_BATTERIES for key in ("bp-7a38e8a58e458e09", "bp-11eb77f35655db2a")})
-    endpoints["bp-7a38e8a58e458e09"] = production
-    retained = {"bp-11eb77f35655db2a": retirement}
-    if include_38:
-        for key, (owners, endpoint) in older_fallbacks().items():
-            cases[key] = owners
-            if endpoint.get("retain_reviewed"):
-                retained[key] = endpoint
-            else:
-                endpoints[key] = endpoint
+    cases, endpoints, retained = _experimental_cases(review["decisions"], include_38)
     for endpoint in retained.values():
         if "recipe" in endpoint:
             resource["recipes"][endpoint["target"]["recipe_ref"]] = endpoint["recipe"]

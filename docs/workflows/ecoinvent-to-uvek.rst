@@ -30,7 +30,13 @@ supplier after any ecoinvent release migration.
 CLIC archive verification
 -------------------------
 
-**27 December 2026, including the reviews of chemical masses, treated water and pond land use.**
+**29 December 2026.** The functional review changed the supplies for
+:ref:`cellulase <clic-enzyme-dose>`, :ref:`metered electricity
+<clic-katanga-metered-power>` and :ref:`copper residues
+<clic-siasteragi-solids>`. It also checked :ref:`which links another buyer
+can use <clic-supplier-reuse>` and :ref:`which scores changed
+<clic-uvek-review-effects>`. The set of passing inventories is unchanged.
+
 BrightPath verified 4,730 of the 4,731 published inventories individually and
 4,724 with all their foreground dependencies. Compared with the 4,532 and
 3,918 passes before the metal and rare-earth reviews, 198 more inventories
@@ -68,8 +74,8 @@ their dependencies.
 
 The list includes 1,180 entries at 3.12 and 95 at earlier releases.
 Across all versions, **1,210 priorities have a medium- or high-confidence
-background route**. Of these, 1,191 use only medium-confidence routes,
-nine use only high-confidence routes and ten use both. Another 41
+background route**. Of these, 1,196 use only medium-confidence routes,
+four use only high-confidence routes and ten use both. Another 41
 are resolved by source corrections or existing foreground suppliers
 alone. They have no separate background confidence rating.
 
@@ -115,19 +121,18 @@ The replay with the original workbooks verified **29,033 background
 links** in those 4,413 inventories. They involve 2,457 different
 ecoinvent 3.12 suppliers. A supplier can have separate decisions for
 different uses, targets or quantities. Grouping by supplier, decision,
-target and conversion basis gives 3,700 applied mappings. These comprise
-1,736 default native mappings, 986 native alternatives restricted
-to specific purchases and 978 helper mappings. Their confidence
-ratings are 3,684 medium and 16 high. This count covers the full set
-of successful CLIC conversions, including suppliers outside the
-original priorities.
+target, conversion basis and rationale gives 3,722 applied mappings.
+These comprise 1,703 default native mappings, 1,002 native alternatives
+and 1,017 mappings through supporting processes. They have 3,711 medium
+and 11 high ratings. This count includes the reviewed purchases
+outside the original priorities.
 
 The six individually successful records that still depend on 3832
 account for 19 of those links. The 4,407 ecoinvent records with
-complete dependencies use the other 29,014. Joining those records
-with the 317 native UVEK inventories requires 657 distinct process
-helpers, 27 cut-off stock records and one additional workbook
-supplier. Each supporting dataset is included once.
+complete dependencies use the other 29,014, on 3,720 applied mappings.
+Joining those records with the 317 native UVEK inventories requires 689
+distinct process helpers, 27 cut-off stock records and one additional
+workbook supplier. Each supporting dataset is included once.
 
 The checks of :ref:`electric freight grids <clic-rail-plant-hours>`,
 :ref:`compressor insulation <clic-compressor-insulation>` and
@@ -150,23 +155,346 @@ which purchases drive the largest changes in each EF indicator.
 The :ref:`Brightway sampling checks <clic-uvek-sampling>` explain why
 some fixed exchanges need attention before a Monte Carlo calculation.
 
-When original Premise workbooks are supplied, the audit verifies two
-additional source corrections. CLIC 2833 and 2834 use 0.125 kg and
-0.07 kg of hydrogen respectively. The archived 3.9 market label
-leads to delivered 200-bar merchant gas. The verified workbook specifies
-low-pressure gaseous hydrogen. The audit uses a European reforming
-supplier at 25 bar as a medium-confidence proxy for that purchase.
-The hydrogen quantities are unchanged. The plain archive conversion
-retains the merchant route. Both audits give the same pass lists.
-The workbook check reclassifies two of the 35 priority uses of the
-3.12 merchant supplier as source corrections. Its other 33 uses
-retain the verified market link. Record whether the original
-workbooks were used when comparing results.
+CLIC 2833 and 2834 use 0.125 kg and 0.07 kg of hydrogen per kg
+of syngas and carbon monoxide respectively. The original Premise
+workbook specifies low-pressure gas for both reverse water–gas shift
+feeds. When present, the audit checks that workbook against its
+pinned hash and restores the supplier before version migration.
+Those two purchases use the European reforming producer at 3.12.
+
+Without the workbook, the archive's liquid hydrogen label migrates
+to the 3.12 merchant gas market. Two purchase-specific approvals
+use the same verified workbook evidence at the UVEK step. They
+require the exact buyer, code, signed hydrogen demand and reference
+output. Both the published code and the corresponding original
+code qualify. A change of direction, dose or reference amount
+prevents the approval. Both routes use the Swiss 25-bar reforming
+plant as a medium-confidence proxy. Neither adds 200-bar compression
+or trailer delivery. This buyer evidence cannot establish a general
+equivalence between merchant gas and hydrogen at the plant.
+
+The two audits give the same pass lists. With the workbooks, two of
+the 35 priority uses of the merchant market count as source corrections.
+The other 33 retain their individual reviews. Record which preparation
+was used when comparing the decisions.
 `Premise, original Fischer–Tropsch workbook <https://github.com/polca/premise/blob/b333de75b47bd720f57203cd12a763c3dcbb1b8f/premise/data/additional_inventories/lci-synfuels-from-FT.xlsx>`__.
 
-The counts at the top of this page apply to the current review.
-The case histories below also document earlier holds and replay
-totals so that a decision can be traced to its original evidence.
+.. _clic-supplier-reuse:
+
+Which approvals can another buyer use?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An approval for a supplier applies to its **exact** ecoinvent 3.12
+cut-off activity, reference product, location and unit. A new buyer
+can use it without reproducing a CLIC activity. A separate decision
+can still be required for a named buyer, for instance when the
+original model uses the supplier as a proxy for a different product.
+The source correction belongs to that specific purchase.
+
+**Starting from the full catalog.** Of 26,533 source identities,
+6,122 supply an unrelated buyer when the caller accepts reviewed
+heuristic mappings. These comprise 5,682 native supplies and 440
+supporting models. Another 71 require an explicit information-loss
+decision (52 native and 19 supporting models). The remaining 20,340
+comprise 1,507 buyer-specific decisions, eight unresolved default
+signs and 18,825 rejections. A rejected supplier can still occur
+in an archive where the original workbook justifies a correction.
+
+**Starting from the original list.** An independent buyer requested
+each of the 1,180 listed 3.12 identities with both positive and
+negative demand. The policy accepted heuristic mappings and kept the
+separate information-loss check. Both signs gave the same decision
+and the same signed conversion factor where applicable.
+
+.. list-table:: Outcome for a new buyer requesting the original 3.12 identity
+   :header-rows: 1
+   :widths: 64 18 18
+
+   * - Approval
+     - Before review
+     - After review
+   * - Available to a new buyer
+     - 14
+     - 123
+   * - Requires an approved buyer or purchase
+     - 1,073
+     - 964
+   * - Rejected as listed
+     - 85
+     - 85
+   * - Default sign unresolved
+     - 8
+     - 8
+
+Of the 123 reusable defaults (10.4%), **73 have no buyer exceptions**.
+The other 50 reserve separately reviewed uses or require a correction
+for specific buyers. There are 72 direct links and 51 supplied through
+helpers. The 123 include seven entries no longer used in this archive.
+For 67, all observed CLIC purchases use the general approval. Another
+47 use both general and buyer-specific approvals. P471 and P1265 use
+only exceptions in the archive.
+
+**Starting from the actual purchases.** Some archived links first need
+a source correction or a migration from an earlier release. For example,
+P178, P268, P269 and P446 reach generally approved suppliers after a
+correction. The original labels remain rejected. Among 1,116 listed
+3.12 entries with a rated route, 71 use only general approvals,
+62 use both kinds and 983 use only buyer-specific approvals.
+A further 35 resolve to foreground suppliers and five by source
+correction alone. There are 23 retired entries and P283 remains open.
+
+.. list-table:: Signed supplier purchases in the 4,724 complete inventories
+   :header-rows: 1
+   :widths: 45 16 19 20
+
+   * - Population
+     - Total
+     - General
+     - Buyer-specific
+   * - Linked to the original 3.12 list
+     - 12,475
+     - 3,859 (30.9%)
+     - 8,616 (69.1%)
+   * - Published originally against 3.12
+     - 6,407
+     - 3,646 (56.9%)
+     - 2,761 (43.1%)
+   * - All ecoinvent versions after migration to 3.12
+     - 29,014
+     - 17,581 (60.6%)
+     - 11,433 (39.4%)
+
+The populations overlap. Count each branch of a split purchase once.
+In the 3.12 list alone, 42 purchases relate to two or more priorities.
+Summing purchases by priority would give 12,578. Grouping by buyer
+and migrated exchange position gives 12,475 distinct purchases.
+A general approval at the 3.12 step can still follow a CLIC
+source review. That happens for 119 of the 17,581 general purchases,
+including 47 of the 3,859 linked to the list. Of the 17,581, 14,762
+use rules without named buyer exceptions. The shares using general
+approvals before this review were 45.7% overall and 1.9% for the list.
+
+The review established 164 additional defaults used in CLIC, comprising
+104 native suppliers and 60 recipes. Of these defaults, 109 are in the
+original 3.12 list. The evidence covers the product or service, quantity
+basis, direction and system boundary independently of the original
+buyer. For 116 there are no exceptions. The other 48 reserve
+specific buyers. For example, delivered ferric chloride uses one kg of
+active compound in 40% solution. Production includes the carrier water
+and freight carries 2.5 kg of solution. The plant-gate exceptions
+remain distinct. The mixed lithium-ion treatment service takes a
+kilogram of discarded batteries. Separate electronics, recovered
+hardware and other chemistries require their own evidence.
+
+Three examples illustrate the limits on the new supplier rules.
+
+* P671–P675 retain one kilogram of liquid nitrogen at delivery. A
+  cryogenic tanker delivers bulk liquid. Road freight for liquid
+  oxygen supplies the distance estimate. Electricity mix, transport mode
+  and haul length vary across the five regions. A gaseous or compressed
+  product would require a different service.
+* P164 retains the delivered mass of a complete NMC622 traction pack.
+  The model counts cells, cooling, controls, housing and freight.
+  A comparison by battery capacity or number of cycles needs separate
+  performance data.
+* The global conventional railway track market uses the same
+  metre-year for construction, operation and maintenance, and disposal.
+  Count all three modules once. A transport service that already
+  includes track does not require another purchase.
+
+See the
+`bulk liquid delivery description <https://www.messergroup.cn/en/supply/bulk>`__,
+`PSI vehicle study <https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf>`__
+and
+`rail infrastructure inventory <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Rail-Transport-Services-v2.0.pdf#page=18>`__.
+
+Of 2,456 exact 3.12 suppliers used in the complete inventories, 864
+use only general approvals, 61 use both and 1,531 use only restricted
+approvals. Among 3,766 direct buyers, 1,338 use only general approvals,
+2,277 use both and 151 use only restricted approvals. Another 958
+complete inventories have no direct rated purchase. They may depend
+on buyers with restricted approvals.
+
+**Following the whole supply chain.** Across the joined inventory,
+2,428 CLIC records use a restricted approval directly and another
+1,665 depend on one upstream. Together, **4,093 of 4,724** require
+at least one buyer-specific approval. Another 295 use only general
+approvals throughout the chain and 336 use no rated supplier route.
+This counts structural links, including zero quantities. It says
+nothing about the importance of a particular input to an impact score.
+The new supplier approvals remove the last direct restriction for
+660 records. Only 21 lose their last restriction across the whole
+chain. Original CLIC source corrections still require separate review.
+
+Counting just the purchases connected to the original 3.12 list,
+4,078 complete inventories depend on at least one such purchase.
+Of these, 4,016 use a buyer-specific approval somewhere in that
+part of their supply chain. A further 646 have no rated purchase
+linked to the list. Other suppliers may still have restrictions.
+
+For the 11,433 buyer-specific purchases, 6,411 require the buyer
+identity and code, 1,822 require a unique signed exchange, 3,075
+require the complete set of signed purchases and reference output,
+and 125 require companion inputs. In the first group, the same buyer
+can scale the purchase, change its sign or add a line for the same
+supplier. The caller must still check the physical meaning of the sign.
+In the other three groups, changing the quantity, direction, comment
+or formula, or duplicating the purchase, prevented reuse of the
+specific approval. An edited buyer code or name prevented reuse in
+all four groups.
+
+In a separate test with an unrelated
+buyer, 10,410 were outside scope, eight had unresolved default signs
+and 65 required acceptance of information loss. A separate general
+approval supplied the same target and factor for 136 and a different
+one for 814. None retained the special approval.
+
+A different question is whether the new buyer can obtain the **same
+numerical result at the supplier step**. Counting the 136 independent
+approvals with the same destination and factor gives 17,717 of 29,014
+purchases (61.1%). For the original 3.12 list this adds 130 purchases,
+giving 3,989 of 12,475 (32.0%). These counts assume the purchase has
+already reached its reviewed 3.12 identity and amount. A corrected
+label, sign, quantity or material balance still needs evidence.
+
+**Testing the direct purchases of a new buyer.** The 29,014 purchases
+use 2,456 distinct 3.12 supplier identities. For a buyer without a
+CLIC identity, 945 have a standard supplier-level approval and seven
+more require permission for information loss. Another 1,496 require
+a reviewed buyer and eight lack a default sign. Of the 945 with
+standard approval, CLIC uses 864 exclusively through the general
+rule, 61 both generally and with buyer-specific exceptions and 20
+exclusively through exceptions.
+
+To test each buyer's purchases together, start after source preparation
+and version migration. Copy just the ecoinvent input identities and
+signed amounts into a new inventory with a new name and product,
+using GB as its location. Omit the CLIC identifiers, comments and
+supporting evidence.
+Run the migration with heuristic mapping permitted and information
+loss blocked.
+
+* Of 3,766 buyers, 1,338 used general rules throughout their direct
+  purchases. Four of these still needed earlier source reviews.
+* For 2,413 buyers the transaction stopped. No partial changes were
+  returned. Two others obtained the same result under separate
+  general approvals.
+* For 13 buyers the transaction succeeded with a different supply.
+  The differences involve wastewater collection in 598, separately
+  modelled resin freight in 1139, 1357, 2159 and 2160, and eight
+  electronics retirements in 3717–3731 (odd IDs). The last eight
+  use a battery label for a circuit board. Removing the buyer
+  identity changes the treatment to that of a whole battery.
+
+These checks concern direct purchases after preparation. They exclude
+other inputs, earlier corrections and dependencies. A successful
+migration of the copied inputs cannot establish that the new buyer
+has the same intended use.
+
+**Where a single restriction matters.** In 401 complete inventories
+the restricted purchases throughout the chain involve just one
+distinct 3.12 supplier. For 257 that supplier is P107. The glider,
+lorry cabin and tank models use the aluminium-lithium label for a
+bulk or sheet-stock proxy, with separate fabrication. The UVEK
+aluminium-magnesium alloy fits the documented stock uses. Extending
+that approval to a buyer specifying lithium alloy would change the
+material. The three reviewed purchases therefore remain restricted.
+See the `lorry cabin <https://clic.psi.ch/datasets/cabin-for-lorry/versions/1.0.1/>`__
+and `lined hydrogen tank <https://clic.psi.ch/datasets/fuel-tank-compressed-hydrogen-gas-700bar-with-aluminium-liner/versions/1.0.1/>`__.
+
+The audit command records purchase counts in ``supplier_purchases``,
+both for individually successful conversions and for those with
+complete dependencies. To decide if a particular purchase is reusable,
+inspect the ``approval_scope``, ``confidence`` and ``matching_paths`` of
+``migration.uvek_supplier_quality_approved`` in the migration report.
+The scope ``supplier`` identifies a general approval. An older numeric
+candidate score is a matching heuristic. The applied approval has its
+own medium or high rating. The 29,014 included purchases comprise
+28,961 medium and 53 high ratings. Each of the 1,365 native and
+965 recipe alternatives in the packaged review has a separate medium
+rating. A higher rating on the default cannot raise the rating of
+an alternative. In the original 3.12 list, 1,108
+of the 1,116 entries with a rated route use medium approvals only,
+two use high approvals only and six use both.
+
+The counts above describe the current review. The case histories below
+also document earlier holds, impact comparisons and replay totals so
+that decisions can be traced to their original evidence.
+
+.. _clic-delivered-supplier-models:
+
+What changes when a supplier can serve another buyer?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For each new approval, first identify the reference output and any
+delivery, processing or treatment already included. Match the same
+quantity, sign and function in UVEK. Keep any separate source
+correction with the buyer that supplied the evidence. The following
+medium-confidence models illustrate where regional assumptions remain.
+
+**Virgin resin delivered to a converter.** P724–P729 (HDPE),
+P731–P735 (LDPE) and P738–P744 (polypropylene) each supply one
+kilogram of a single grade plus distribution. Twelve models combine
+three European plant inventories with four distribution scenarios.
+The European plant represents local production. The freight estimates
+cover domestic or regional delivery. These models exclude recycled
+resin, compounding and forming operations.
+
+* Europe uses 130 km by road, 240 km by rail and 270 km by barge.
+  See the `JRC industrial input scenario, section 4.4.7.4 <https://publications.jrc.ec.europa.eu/repository/handle/JRC125046>`__.
+* US supply uses 1,032 km, half by road and half by diesel rail.
+  The distance is 66,488 million ton-miles divided by 103,657
+  thousand tons, converted to kilometres. The
+  `US Commodity Flow Survey, Table A6 <https://www.bts.gov/sites/bts.dot.gov/files/pictures/2017%20CFS%20Final%20Data%20Report_0.pdf>`__
+  includes a wider commodity class. The mode split uses the
+  `Franklin Associates HDPE case <https://p2infohouse.org/ref/47/46191.pdf>`__.
+* For the Asian markets, 500 km by road comes from a
+  `Japanese procurement assumption, Annex D.1 <https://www.cfp-japan.jp/common/pdf_permission/001334/PA-BC-03.pdf#page=19>`__.
+  For Africa, Latin America and remaining markets, the 680 km road
+  scenario uses the `CSIR pellet study, Table 24 <https://www.csir.co.za/sites/default/files/Documents/CSIR%20PS%20LCA%20report_Final_May%202023%20update.pdf#page=109>`__.
+  Sea and rail shares, vehicle loads and local distances can differ.
+
+In the CLIC replay, 469 purchases use these delivered supplies.
+Another 184 purchases by 27 buyers retain a plant-gate model with
+separate freight. That exception requires the complete reviewed set
+of resin purchases and tonne-kilometres, including repeated lines,
+along with the reference output and buyer. Altering or removing a
+freight leg blocks the exception. For other inventories, check for
+overlap with any separate freight before using the delivered market.
+See the `PlasticsEurope plant boundary <https://plasticseurope.org/wp-content/uploads/2021/12/PlasticsEurope-Ecoprofiles-program-and-methodology_V3.0.pdf#page=4>`__.
+
+**Decarbonised process water.** The 13 regional markets each pass
+through one local plant output. Each plant and its market use the
+same model for one kilogram of water leaving treatment. The European
+inventory covers abstraction, acid, coagulant and effluent. Add
+treatment power at 350 kWh per million US gallons, using the regional
+grid and the global grid for RoW. Use a hard-water scenario with
+230 mg of lime as CaCO3 equivalent per litre of feed and 1.03 litres
+of feed per kg of product. Each mole of hydrated lime precipitates
+two moles of carbonate in the calcium bicarbonate case. Subtract
+the lime and disposal already included, then add the balance and
+freight. The wet carbonate cake contains 30% water. Hardness can
+strongly affect lime use and residue quantity. This model excludes
+deionisation and downstream distribution. See
+`IEA PVPS, Table A.2 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/Task12_Water_Footprint_PV.pdf#page=32>`__,
+`Minnesota treatment electricity, Table 10 <https://mn.gov/commerce-stat/pdfs/20210917_tap_wtp_e2market_study.pdf>`__
+and the `Joint Water Study design dose <https://cms2.revize.com/revize/mtpleasant/water/Joint%20Water%20Study%20Final%20Report%202019.pdf#page=34>`__.
+
+**Crushing.** The UVEK rock crusher covers equipment, wear,
+lubrication and incoming freight. The new model supplies the drive
+electricity once, at 650 kWh per 1,000 US short tons, or about
+0.72 Wh/kg. This is a throughput estimate for an HP400 SX.
+Ore hardness and size reduction affect the power demand. Check
+whether separate site electricity already includes crushing. See
+`ACEEE, Table 2 <https://www.aceee.org/wp-content/uploads/proceedings-1980-2020/1999/SS99_Panel1_Paper47.pdf#page=5>`__.
+
+**Two bulk chemicals.** P211 supplies a kilogram of liquid CO2
+with 200 km of road delivery. The climate indicator in CLIC 4051
+cannot use the physical supply. For the RoW sulfuric acid market,
+one kg of active acid entails freight for 1/0.98 kg of industrial
+solution, 100 km by road and 600 km by rail. Liaoning's 92.5%
+solution keeps its own reviewed transport and concentration basis.
+Neither general approval authorises an avoided-emission credit.
 
 .. _clic-uvek-link-dependencies:
 
@@ -198,24 +526,24 @@ shared users.
      - 2,613
      - 4,098
    * - Applied mappings
-     - 3,698
+     - 3,720
      - 3,766
      - 4,388
    * - Supporting datasets
-     - 685
-     - 2,184
-     - 3,894
+     - 717
+     - 2,203
+     - 3,917
 
 Each count includes an inventory only once within that scope.
 The three scopes overlap. Of the 1,251 resolved priorities, six
 source corrections leave no purchase to link and one priority,
 P189, serves only a held inventory. Of the 1,244 still in use,
 1,209 have a rated background route. The other 35 rely on
-foreground links. Two of the 3,700 applied mappings occur only
+foreground links. Two of the 3,722 applied mappings occur only
 in an inventory that depends on the open supplier.
 
 A supporting dataset can serve a CLIC inventory through another
-helper. This is the only use of 24 supporting datasets. For
+helper. This is the only use of 26 supporting datasets. For
 example, the liquid nitrogen helper supplies 127 CLIC records
 directly and 15 more through other helpers. A further 1,450
 records depend on it through the CLIC network.
@@ -224,7 +552,7 @@ For each item, identify all buyers requiring that link, including
 buyers of a helper with that input. Mark those buyers unavailable
 in a separate copy of the audit graph. Compare the resulting
 loss of complete records with the paths traced in the exported
-inventory. All 2,324 distinct nonempty sets of buyers gave the
+inventory. All 2,340 distinct nonempty sets of buyers gave the
 same result by both methods. This test assumes no replacement
 and makes no changes to the inventories.
 
@@ -234,10 +562,140 @@ through zero amounts. The structural counts include these links.
 When studying impacts, check signed quantities separately. Even
 nonzero paths can cancel when a system contains credits.
 
+.. _clic-uvek-review-effects:
+
+What changed after the functional review?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The revised supplies change EF v3.1 results by more than 10% on at
+least one indicator for **82 of the 4,724 complete inventories**.
+The count is 52 for climate change and 50 for water use. The two
+groups overlap. For example, the updated enzyme supply raises the
+climate score of one kg of sorghum ethanol in CLIC 1534 from 0.501
+to 0.693 kg CO₂e.
+
+These comparisons hold the CLIC foreground, its signed production
+amounts and the characterization methods fixed. They compare the
+reviewed UVEK system with the 28 December UVEK export. At each
+indicator, divide the change by the larger absolute score. Ignore
+pairs whose magnitudes are both at most 10⁻²⁰. This convention handles
+credits and near-zero values. Check the absolute change too. In
+CLIC 1563 the ionising radiation score changes sign, from −0.00157
+to +0.00361 kBq U-235 eq per kg of ethanol.
+
+.. list-table:: Effect of changing each group separately, including upstream purchases
+   :header-rows: 1
+   :widths: 40 15 15 15 15
+
+   * - Changed supply
+     - Inventories reached
+     - Climate over 10%
+     - Water over 10%
+     - Any over 10%
+   * - P58, US protein
+     - 32
+     - 32
+     - 8
+     - 32
+   * - P58, Brazilian preparation
+     - 6
+     - 6
+     - 4
+     - 6
+   * - P369, metered mining electricity
+     - 38
+     - 14
+     - 34
+     - 34
+   * - P796 and the associated bulk residue
+     - 3
+     - 0
+     - 0
+     - 2
+   * - Crushing
+     - 14
+     - 0
+     - 0
+     - 0
+   * - Decarbonised water
+     - 624
+     - 0
+     - 4
+     - 7
+   * - Resin delivery
+     - 694
+     - 0
+     - 0
+     - 1
+   * - All changes together
+     - 1,340
+     - 52
+     - 50
+     - 82
+
+Of 29,014 purchases, 1,340 change destination identity. Only 645
+buy a supply with different impact scores. Those purchases occur
+in 156 direct buyers. To reproduce the comparison, multiply each
+signed 3.12 purchase by the change in impact per source unit. Solve
+the foreground system for each group, including any feedback loops.
+Add each group's signed effect to the previous totals before calculating
+its relative change. For the combined case, add all effects first.
+Count a CLIC inventory once if a path with nonzero amounts leads
+to a changed unit score. The 1,340 inventories reached across all
+groups and the 1,340 changed purchase identities count different
+things. The combined change exceeds 1% for 109 inventories.
+
+Two assumptions matter when interpreting the changes.
+
+* For :ref:`mining power <clic-katanga-metered-power>`, replacing only
+  the 21% loss assumption with UVEK's two regional delivery ratios
+  reduces generation per metered kWh from 1.266 to 1.057 kWh.
+  Network equipment and releases stay fixed. The modelled climate
+  score per delivered kWh falls from 0.415 to 0.347 kg CO₂e. Of the
+  38 users, one changes by more than 10% for climate and 22 do so
+  for water. In CLIC 4515, water use falls from 41.35 to 34.60 m³
+  world equivalent deprived per kg of cathode. Neither loss estimate
+  measures the mine's actual supply.
+* For :ref:`the oxide pad <clic-siasteragi-solids>`, freshwater
+  eutrophication in CLIC 4496 falls from 0.09558 to 0.000872 kg P
+  eq per kg of cathode. More than 99.99% of this change comes from
+  the 190 kg of bulk residue. The settled sludge accounts for
+  0.00576 kg. Both use a common containment model per kg. It omits
+  unresolved site releases. The lower score provides no evidence
+  that the actual risk of pollution fell.
+
+**Sensitivity to removing buyer-specific decisions.** In a separate
+test, replace only the 814 purchases for which the standard rule
+gives a different destination or quantity factor. Keep all other
+supplies unchanged, including the cases for which a new buyer would
+be blocked. These 69 defaults would change 302 direct buyers. Via
+nonzero links their effects reach 1,988 inventories. An indicator
+changes by more than 10% in 125 of them, including 22 for climate
+and 35 for water use. For example, CLIC 1357 already accounts for
+resin delivery. Adding it again raises marine eutrophication from
+0.00145 to 0.00169 kg N eq per kg of tank. The test deliberately
+disregards published buyer evidence. Keep the scoped supply when
+interpreting the study.
+
+A separate comparison asks how well an approved UVEK supply reproduces
+the ecoinvent 3.12 background score. Of the 164 new general rules
+used here, 160 differ from ecoinvent by more than 10% on at least
+one indicator at the supplier level, 117 for climate and 155 for
+water. The approval concerns the function and reference amount.
+For a claim about impacts, check the contribution to the complete
+inventory, the sensitivity to alternative supplies and the
+characterization of releases in each database.
+
 .. _clic-uvek-supplier-effects:
 
 Which substitutions change the scores most?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The comparisons in this section use the 28 December 2026 export,
+before the supplier review described in :ref:`clic-supplier-reuse`.
+In particular, the former enzyme, mining power and Siasteragi links
+are historical comparisons. See :ref:`clic-uvek-review-effects`
+for the effects of replacing them.
 
 Start with the purchases actually made in each inventory. Of the 29,014
 rated background purchases in the joined conversion, 12,709 belong to
@@ -580,6 +1038,10 @@ same.
 Using the converted inventories in Brightway
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+The counts in this section and the following water sensitivity study
+use the 28 December 2026 export. Changes to the supporting datasets
+affect the number of exchanges and the results of sensitivity tests.
+
 **Start with fixed amounts.** A verified supplier and a successful
 fixed calculation do not establish that the sampling parameters describe
 the same quantity. In particular, check the original uncertainty fields
@@ -839,8 +1301,8 @@ the installed background and is independent of this check.
 Comparing EF v3.1 across biosphere versions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ecoinvent 3.12 reference and UVEK 2025 calculations use EF v3.1
-mapped to different versions of the biosphere. A change in the impact
+The 28 December 2026 ecoinvent 3.12 reference and UVEK 2025
+calculations use EF v3.1 mapped to different versions of the biosphere. A change in the impact
 score can come from the weight assigned to the same elementary flow.
 Check the mapping when interpreting a large difference in mineral
 resource use.
@@ -1767,14 +2229,16 @@ the supplier and its exchange paths. Caller-supplied compatibility fingerprints
 apply in addition to the packaged quality decision.
 
 Different foregrounds can need different supplies for the same background
-link. Each alternative in the quality review is bound to the exact
-foreground identity and activity code. The primary approval and
-alternatives for a source cannot cover the same foreground. A direct
-alternative records the target inventory and preserves the unit and
-reference sign convention. A recipe alternative also binds the recipe
-and its inputs. The migration report identifies the selected supplier.
-When a helper is used, its report entry and the converted exchange note
-explain the approval that applies to that foreground.
+link. A special approval requires both the full foreground identity
+and the activity code. If the code alone or the identity alone matches
+a reserved buyer, the general default cannot replace a failed exception.
+For an exchange-specific correction BrightPath checks the signed amount
+and comment, rejects an ambiguous duplicate and enforces any companion
+inputs. A review covering all the buyer's purchases of one supplier
+also checks the reference output and the complete set of lines in
+any order. Only the documented rounding of worksheet cells and
+version splits is accepted. The report identifies the selected
+approval, quantity basis and scope.
 
 The original workbook and the published CLIC archive can use different
 activity codes for the same foreground. BrightPath records both codes
@@ -1890,57 +2354,30 @@ fingerprint and reports each fallback as
    python -m scripts.prepare_clic_provisional_uvek /tmp/brightpath-clic-provisional
    PYTHONPATH="/tmp/brightpath-clic-provisional:/path/to/premise" python your_premise_run.py
 
-The fallbacks use Chinese neodymium oxide as a production proxy
-for both separated
-rare-earth oxides, and a global impoundment for Zambian sulfidic
-tailings. The casting helper uses a Czech foundry design and
-representative shell materials and waste treatments. The
-methanesulfonic acid helper uses near-stoichiometric feeds and assumed
-purification energy. Rare-earth extraction and
-allocation, casting waste destinations, acid purge, and tailings
-leaching remain major uncertainties for interpreting results.
+The generator reads the committed checkout. It preserves reviewed rules
+and their buyer exceptions. On this revision, only the two rejected
+terbium and holmium oxide markets still have experimental substitutions.
+The experimental rules use Chinese neodymium oxide as a production proxy.
+Different ore, separation, yields and allocation prevent a medium rating.
+Neither substitution is approved in the standard package or used to
+compute the CLIC results here.
 
-The same checkout adds four scoped fallbacks for records authored against
-ecoinvent 3.12. The FKM gasket and NMC955 cathode use a shared vinylidene
-fluoride model, with a separate polymerisation step for the cathode binder.
-The capacitor uses a barite-based barium carbonate model. The NMC955
-hydroxide uses native cobalt sulfate, whose cobalt feed and process differ
-from the original supply. These fallbacks retain the recorded purchases.
-The fluorochemical effluent, barium process losses, and cobalt supply chain
-are uncertain.
+Earlier exploratory runs also tried provisional tailings, casting, acid,
+fluorochemicals, battery and scooter inventories. These no longer
+replace reviewed decisions. An edited or new buyer must pass the
+ordinary purchase checks for those suppliers.
 
-The experimental checkout also includes a stationary lead-acid battery
-recipe for the CLIC capacity inventory. It combines published stationary
-UPS materials with native assembly utilities. Three scoped scooter
-links keep the glider, lifetime servicing and dismantling workloads
-separate. The native glider and maintenance models use their own waste
-routes. The dismantling helper uses the native plant's lifetime throughput
-to represent the archived mass-based workload.
+The two Premise sodium–nickel chloride capacity records use a reviewed
+pack and recovery service. The disposal exception requires equal
+purchased and retired mass at the workbook's 0.116 kWh/kg, per kWh
+of output. The two rows retain their uncertainty data. The nominal
+mass check does not establish statistical correlation. The experimental
+checkout preserves this decision when the paired review is installed.
 
-Two retained Premise capacity records require a sodium–nickel chloride
-battery. The experimental checkout links
-those exact records to a commercial pack material balance and a separate
-collection, dismantling and cell-remelting model. The proprietary
-electrolyte, plant losses and recycling utilities remain uncertain.
-
-Ten further mappings reuse the reviewed nickel sulfate, dimethyl
-carbonate, caustic soda, diesel, nylon 6, pesticide, packaging and
-wastewater supplies for specific CLIC inventories that entered the route
-from ecoinvent 3.8. The original purchase and treatment amounts remain
-in the foregrounds. The United States and rest-of-world caustic soda
-branches represent one Indonesian refinery purchase. The two coal
-hydrogen wastewater rows both represent capture-related water.
-
-Add ``--include-38`` to the experimental checkout command to enable
-the remaining scoped 3.8 fallbacks. They cover
-the manganese sulfate used for hydroxide precipitation
-in NMC111, NMC811 and NMC955,
-polyacrylamide and wastewater for tailings flotation, fibre and cement
-for backfilling, the vinylene carbonate additive, and oil-palm compost,
-fertilisers and irrigation. The collector foils use the
-:ref:`reviewed salt treatment <clic-foil-reagents>` in the ordinary route.
-`Adrianto et al., sulfidic tailings scenarios <https://doi.org/10.1016/j.scitotenv.2023.162038>`_,
-`North Sumatra oil-palm fertiliser field study <https://doi.org/10.1111/gcbb.12618>`_.
+The historical ``--include-38`` option also preserves the current medium
+reviews. In particular, it cannot add a second, lower-rated approval for
+the same flotation wastewater buyer. Both generator modes now leave the
+same two experimental substitutions.
 
 In a previous REMIND SSP2-NPi 2050 run, the all-sector preparation cleared the group
 that started from ecoinvent 3.8 with these fallbacks enabled. Premise
@@ -2489,22 +2926,29 @@ reviewed coverage and are not extended by this canonical bridge.
 Supplier review results
 -----------------------
 
-The ecoinvent 3.12 cut-off catalog contains 26,533 supplier
-identities. The UVEK 2025 review approves 5,633 generally available
-direct links and 383 generally available links through helpers.
-Another 1,671 identities have approvals restricted to reviewed
-foregrounds. These 7,687 identities comprise 7,382 medium-confidence
-and 305 high-confidence matches. The review rejects 18,838
-identities on the available evidence. For the other eight, the
-default reference-flow sign is unresolved. Each has a separate
-decision for an exact exchange in the archive.
+The ecoinvent 3.12 cut-off catalog contains 26,533 supplier identities.
+The review approves 6,193 general defaults, including 5,734 direct
+links and 459 links through helpers. Of those, 6,122 require no
+separate information-loss acceptance. A further 71 (52 direct and
+19 through helpers) carry an explicit warning about a loss of detail.
+Another 1,507 identities have approvals limited to reviewed buyers.
 
-The route tests exercise all 6,016 generally approved links. A
-separate test uses an unreviewed foreground to try the other
-20,517 identities, including the eight with unresolved default
-signs. It checks that permissive mode reports each blocked
-exchange and leaves the input untouched. The CLIC audit exercises
-the scoped decisions with their reviewed foregrounds.
+Together the 7,700 identities comprise 7,398 medium and 302 high
+ratings. Another eight have an unresolved default reference-flow sign
+and a separate medium approval for an exact archived exchange.
+That gives 7,708 retained ledger entries, including 7,406 medium.
+The remaining 18,825 identities are rejected on the available evidence.
+The quality audit checked 149,513 local inventory references, counting
+repeated uses. Each of the 1,365 native and 965 recipe alternatives
+has its own medium rating. An alternative does not inherit the grade
+of its parent decision. These counts measure approved functions.
+They do not establish identical inventories or equivalent impact scores.
+
+The route tests exercise all 6,193 general defaults and check that
+a new buyer cannot use the other 20,340 identities even in permissive
+mode. The CLIC audit exercises the restricted decisions with their
+reviewed buyers. See :ref:`clic-supplier-reuse` for the distinction
+between the catalog and the original priority list.
 
 Supplier approval and helper provenance are separate checks. The CLIC
 audit only counts a generated helper when its full recipe tree is verified
@@ -2709,8 +3153,8 @@ reviewed foregrounds. Together those are 7,275 medium-confidence and
 references reused across decisions. Neither it nor the candidate
 counts measure CLIC conversion coverage.
 
-The review including perovskite storage verified 149,109
-local inventory witnesses. It counts 6,016 generally
+The earlier review through perovskite storage verified 149,109
+local inventory witnesses. That snapshot counted 6,016 generally
 approved supplier identities (5,633 direct and 383 through helpers)
 and 1,671 scoped approvals. Together these are 7,382 medium-confidence and 305
 high-confidence identities. Eight additional
@@ -21142,12 +21586,11 @@ size, grid and network losses are a proxy for the local installations.
 Each archived air purchase, including repeated rows, keeps its volume.
 Separate oxygen and process inputs keep their own suppliers.
 
-The native European supply of decarbonised water covers 22 additional
-power, fuel fabrication, chemical and algae inventories. The approval
-covers the Swiss market rows in those inventories and preserves the
-recorded water mass. The native treatment removes carbonates and includes
-the handling of the resulting residues. Other regional purchases and
-used-water discharges remain separate exchanges.
+The original Swiss market review covered decarbonised water in
+22 additional power, fuel fabrication, chemical and algae inventories.
+The :ref:`current water model <clic-delivered-supplier-models>` keeps
+the recorded mass and adds treatment power and a residue balance.
+Used-water discharges remain separate exchanges.
 
 The existing European plant-gate hydrochloric acid inventory covers 24
 additional CLIC inventories in mineral refining, chemical synthesis,
@@ -23534,28 +23977,36 @@ The separate water and electricity exchanges stay as recorded.
 
 .. _clic-siasteragi-solids:
 
-The Siasteragi site study reports 2,000 tonnes of copper cathode
-and about 380,000 tonnes of waste per year. This supports the scale
-of the reported 190 kg ore residue per kg of cathode. The study
-describes two storage areas. It gives one ore residue mass, so the
-conversion counts that mass once.
+**P796 — two residues at Siasteragi (4496).** The cathode study
+distinguishes 190 t of bulk ore residue from 5.76 kg of process sludge
+per tonne of cathode. Its process description includes solvent extraction,
+electrowinning, settling and liquid return. The mine works an oxide zone.
+A petroleum refinery sludge service or a sulphidic flotation impoundment
+would introduce a different waste, process or release inventory.
 
-UVEK's own global solvent extraction and electrowinning inventory
-(``Copper, Sxx EW, at refinery``) sends processing residues to its
-global sulfidic tailings service. BrightPath follows this treatment
-choice for the 190 kg and keeps UVEK's land and groundwater flows.
-It keeps the separate 0.00576 kg of process sludge on its own line.
-For the latter it uses the Lisbon Valley design as an analogue.
-That project puts both settled extraction solids after liquid
-separation and the electrowinning cell sludge onto the leach pad.
-This avoids treating copper solids as petroleum refinery waste.
+The two signed purchases must occur together at the reviewed amounts
+of −190 kg and −0.00576 kg per kilogram of copper cathode. Their
+positive storage services use the masses as reported. No water content
+or conversion to dry solids is assumed. The two services share the
+capacity of a lined heap. Only the bulk stream receives the separate
+mine storage area. BrightPath counts one 165 m diameter area at the
+mine and one 116 m diameter heap over three years at 2,000 t of
+cathode per year. In each year the assumed occupation is the full
+projected area. The design assigns capacity by mass and leaves the
+mine-to-heap split of the bulk material unknown.
 
-Both decisions are medium-confidence estimates of the treatment
-service. Siasteragi works an oxide zone. The global model cannot
-establish the site's sulfide content, moisture, actual disposal
-route or metal releases. The distinction matters for toxicity
-comparisons. Neither the native copper production inventory nor
-its amount of residue replaces the CLIC foreground.
+The Lisbon Valley design provides a precedent for placing separated
+extraction solids and cell sludge on a leach pad. The scenario includes
+one 80 mil HDPE liner, a foot of clay and a three-foot cover estimate.
+UVEK supplies the liner material, film extrusion and earthmoving. A
+second sludge treatment, avoided metal recovery and new ore purchases
+would duplicate or change this service.
+
+Medium confidence covers **containment capacity and land occupation
+under this scenario**. The paper does not identify the exact disposal
+destination of the smaller stream, moisture, metal speciation, seepage
+or post-closure releases. This mapping cannot establish site-specific
+toxicity or support a conclusion of zero long-term releases.
 `Lisbon Valley draft environmental impact statement, solvent extraction solids, cell sludge and solution return <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=1000434M.TXT>`__,
 `RAWCLIC copper workbook, Australian row 22 and Siasteragi row 17 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Norgate and Haque, Table 2 <https://doi.org/10.1016/j.jclepro.2009.09.020>`_,
@@ -36361,24 +36812,43 @@ nonahydrate grade still needs plant data for crystallisation and the
 associated utilities and residues.
 `Giannetti et al., Appendix A.2.1.4 and Table A2.4 <https://www.advancesincleanerproduction.net/papers/journals/2015/2015_EIAR.pdf>`_.
 
-For the Tenke Fungurume copper and cobalt inventories, the archived
-power quantities match the allocated mine and processing demand in
-Dai et al. The copper inventory also retains the study's separate
-electrowinning demand. The mine documents a contract for power from
-the Nseke reservoir through the Katanga grid. The conversion uses
-UVEK's Brazilian reservoir generation as a proxy and keeps the
-recorded kilowatt hours. The target uses Itaipu and supplementary
-European data and ends at generation. It leaves local transmission,
-voltage transformation and occasional imports outside the proxy.
+.. _clic-katanga-metered-power:
 
-The two BAT4EVER cobalt hydroxide inventories (3848 and 3851) reuse
-this power mapping. The published electricity-to-limestone and
-electricity-to-lime ratios both match the Tenke processing inventory
-after the copper electrowinning demand is removed. The mapping keeps
-the recorded kilowatt-hours and the separate artisanal and large-scale
-ore supplies. The generation proxy leaves out the Congolese
-transmission and distribution losses assumed by Dai et al.
-The two recipes also reproduce the Tenke active sodium hydroxide
+**P369 — delivered mining electricity.** Four copper and cobalt
+inventories in the DRC (3848, 3851, 4451 and 4515) use five purchased
+quantities. The allocated electricity for hydrometallurgical processing
+matches the demand in Dai et al. The copper inventory has separate
+electrowinning power. The BAT4EVER inventories reproduce the ratios
+to limestone and lime after removing that copper-only demand. The
+mine report describes delivery through the Fungurume substation. The
+purchases therefore retain their kWh at the medium-voltage meter.
+
+The helper represents regional hydropower plus both high- and
+medium-voltage delivery stages. Dai et al. apply a 21% national
+transmission and distribution loss because plant losses were unavailable.
+In this scenario 1 kWh delivered requires 1 / 0.79 ≈ 1.266 kWh generated.
+UVEK's African network stages supply the equipment and technical
+releases. The upstream stage is sized to the input of the downstream
+network. Neither native loss multiplier is applied to generation a
+second time. For sensitivity, the two native ratios alone would imply
+about 1.057 kWh of generation per delivered kWh.
+
+Nseke, Nzilo, Koni and Mwadingusha provide a local reservoir scenario
+using 2022 generation, area, storage volume and gross evaporation
+estimates. Turbine water enters and returns in equal quantities.
+Evaporation is separate. UVEK tropical reservoir infrastructure and
+area-scaled operating emissions are proxies. The mine-specific losses,
+historical dispatch, Inga contribution and imports remain uncertain.
+The separate 2022 railway mix cannot satisfy this mine-specific
+approval. The four codes and their aliases require the reviewed signed
+purchases, including both lines in 4515.
+
+`DRC generation statistics, p. 66 <https://plan.gouv.cd/download/7845/?tmstv=1779351046&v=7846#page=66>`__,
+`reservoir storage data <https://doi.org/10.5281/zenodo.14526360>`__,
+`GRanD surface evaporation estimates <https://doi.org/10.5281/zenodo.6042127>`__,
+`Flury and Frischknecht, tropical hydropower <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=45>`__.
+
+The two BAT4EVER variants also reproduce the Tenke active sodium hydroxide
 dose relative to limestone and use the same native membrane-cell
 supplier for the recorded active mass.
 `BAT4EVER workbook, 0.Co rows 58–79 and 136–157 <https://zenodo.org/records/12724733>`_,
@@ -55960,7 +56430,8 @@ activity comments. The archive-pinned correction keeps each credit's
 negative sign and uses the existing medium-confidence UVEK grid mapping.
 Willow, forest-residue, corn-stover and sugarcane fermentation and their
 four fuel-station inventories pass with all identified dependencies. The
-switchgrass, poplar and miscanthus inventories still need cellulase.
+switchgrass, poplar and miscanthus inventories use the reviewed
+:ref:`cellulase protein supply <clic-enzyme-dose>`.
 `Premise source workbook, GREET exchanges and Parameters cells B4, B12, C23:H23, C42 and E58 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
 `Published CLIC archive, records 1454, 1468, 1475, 1483, 1490, 1503, 1510 and 1530 <https://zenodo.org/records/24278693>`_.
 
@@ -56245,131 +56716,58 @@ The conversion preserves the quantities for storage, venting and power.
 `Argonne GREET refinery inventory and fuel pathways <https://publications.anl.gov/anlpubs/2025/02/193611.pdf>`_,
 `USDA distillers grains substitution study <https://www.ers.usda.gov/media/9423/fds-11i01.pdf>`_.
 
-Nineteen US and Brazilian fermentation inventories use the generic enzyme
-supplier for cellulase. The source versions model kilograms of enzyme
-material before dilution. Fourteen dose notes cite the rate for integrated
-sugarcane ethanol. Their stored masses exceed the amounts implied by that
-rate. Five system-expansion cases closely match the separate GREET dose in
-the same report. The audit preserves the published amounts and flags the
-notes for review.
-`IEA Bioenergy Task 39, Tables 7 and 10 <https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf>`_.
+.. _clic-enzyme-dose:
 
-The three forage-sorghum dose notes give 106.73 grams per US gallon of
-ethanol. Dunn et al.'s rate of 10 grams of cellulase per kilogram of dry
-feedstock gives 9.07 kilograms per US short ton. Dividing by the
-historical GREET yield of 85 US gallons per dry short ton reproduces the
-reported dose and supports the choice of the GREET cellulase proxy.
-The workbook applies its Btu-to-megajoule factor to the 106.73 grams.
-BrightPath converts grams to kilograms and preserves the three
-allocation variants. This reduces each recorded enzyme demand by about
-5.2%. The three fermentation inventories and their fuel-station
-dependencies still need a verified cellulase supply. The studies that
-use the same 10 g/kg dose express it as assayed enzyme protein per
-kilogram of dry feedstock. The current GREET lignocellulose pretreatment
-sheet uses the protein production inventory. Together these support
-using a protein basis to evaluate a supplier for the three sorghum
-inventories. They give no equivalent conversion for the other enzyme
-dose notes.
-`Published CLIC forage-sorghum conversion <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-forage-sorghum-economic-allocation/>`_,
-`Premise workbook, GREET rows 2234, 2254 and 2274 and Parameters B3, B4 and B12 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
-`Argonne, GREET 2021 updates, section 2.1.12 and Table 6 <https://www.osti.gov/servlets/purl/1824336/>`_,
-`Dunn et al., Tables 1, S3 and S5 <https://doi.org/10.1007/s10529-012-1057-6>`_,
-`Johnson, cellulase-to-biomass loading and protein assay basis <https://doi.org/10.1002/bbb.1634>`_.
+**P58 — cellulase at hydrolysis.** The same generic enzyme production
+process represents two different quantity bases. BrightPath checks the signed demand,
+buyer output, original comment, number of purchases and exact buyer.
+Neither use establishes a general conversion between protein and liquid
+formulation, or a conversion from mass to enzyme activity.
 
-Cellulase is the last observed issue for 32 inventories in the latest
-archive audit, including 16 that use it directly. The public
-USLCI Celluclast record encodes characterized impact equivalents in
-its emissions exchanges. A UVEK helper needs a physical manufacturing
-inventory. The glucose syrup, water and carbon dioxide quantities in
-the Morales et al. supplement match the corresponding NREL hourly
-flows divided by the mass of wet fermentation broth. The table labels
-its reference unit as a kilogram of enzyme. Appendix D of the NREL design
-reports 620 kg of protein per 13,836 kg of broth for that stream in the
-simulation. Section 3.4 reports a nominal protein demand of 490 kg/h.
-It defines the protein basis by an assay which also counts inactive
-protein. The IEA comparison states that GREET models enzymes made on
-site and gives dosages without the concentration needed to convert
-product mass to assayed protein. The CLIC quantities leave finishing,
-delivery and the purchased product's protein fraction unresolved.
-`USLCI Celluclast record <https://www.lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/3dd59224-ecba-3fb1-a2c9-9c01947b08b1>`_,
-`NREL cellulase design, section 3.4 and Appendix D <https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf>`_,
-`Morales et al., supporting information, Table S.6 <https://zenodo.org/records/4491825>`_,
-`FeedPrint corn steeping and concentration, Tables 27–28 <https://edepot.wur.nl/254098>`_.
+* **Sixteen US purchases** use assayed cellulase protein. The original
+  formulas for switchgrass, miscanthus, poplar and forage sorghum use
+  106.73 g per US gallon. Dividing by 1,000, 3.785 L per gallon and
+  0.789 kg per litre gives 0.0357391 kg per kg of ethanol before
+  allocation. At 26.8 MJ per kg that is 1.334 g/MJ, consistent with the
+  GREET entry in Task 39 Table 7. The copied 0.23 g/MJ comments in 13
+  rows instead describe an integrated Brazilian route. The three
+  sorghum purchases retain the reviewed correction of the workbook's
+  erroneous Btu divisor. Allocation is applied once. The historical
+  85 US gallons per dry short ton and 10 g/kg dry feed give an
+  independent check of the dose.
+* **Three standalone Brazilian purchases** (1561–1563) use a generic
+  formulated product. The standalone VSB rate is 0.85 g/MJ. The two
+  allocated workbook rows use 29.7 MJ per kg and the energy or economic
+  share. The reviewed system-expansion case uses 26.8 MJ per kg and
+  0.02278 kg of product. Its comment also cites the integrated rate.
 
-The September 2026 Canadian Fuel LCA Model distinguishes one kilogram
-of cellulase protein from one kilogram of commercial solution at about
-20% protein. Its published cellulase, glucose and corn steep liquor
-records contain greenhouse gas totals and describe the physical inputs
-in prose. They can be used to compare climate results. Building a UVEK
-helper requires the underlying exchanges to avoid counting the
-upstream emissions twice.
+For the US process, the NREL Area 400 design supplies protein in broth
+at hydrolysis. Normalize additional inputs and the fermentation vent
+to the 490 kg/h **net** protein demand. A 10% extra production allowance
+is internal to the design. Per kilogram supplied, the model includes
+2,418 / 490 kg dry dextrose, 164 / 490 kg concentrated corn steep liquor,
+nutrients and 2,287 / 490 kg of biogenic carbon dioxide from purchased
+glucose. The integrated plant retains its net electricity, steam, water,
+wastewater and original capture assumptions. Separate electricity for a
+commercial formulation would count the wrong manufacturing boundary.
 
-The GREET1 workbook distributed with the September 2026 U.S.
-Department of Energy fuel model gives separate physical production
-inputs. Per kilogram of cellulase protein, it specifies 3.90 kg of
-glucose, 0.26 kg of corn steep liquor, 0.19 kg of ammonia and about
-9.63 kWh of electricity. The formulated-product column has different
-proportions and includes glycerin and salt. These are separate production
-inventories. The glucose stage gives starch, caustic and fuel inputs.
-The steep liquor stage gives boiler fuel and electricity and assigns
-the full upstream burden of 5.56 kg of wet corn to each kilogram of
-liquor. It provides no allocation of the crop burden to other wet-mill
-products. All three stages have a zero direct water factor. The
-published equations include upstream water consumption and leave the
-fermentation water, wastewater and direct fermentation releases
-unquantified. A helper still needs those flows and a documented
-glucose refining boundary and steep liquor solids and allocation basis.
-`U.S. Department of Energy, GREET1_2025.xlsm, Enzymes_Yeast columns F, L, R and X, WCF rows 285, 288 and 291 and Pretreatment H159 <https://www.energy.gov/documents/45zcf-greet-2026-09102026>`_.
+The Brazilian route uses the GREET formulated-product column, including
+glycerine, salt, 1.26 kg of dry dextrose and 0.18 kg of steep liquor
+per kg of product. It includes manufacturing energy with Brazilian
+electricity and a Swiss gas furnace proxy. The vent is scaled to
+glucose input. Actual supplier, moisture, water treatment, distance and
+activity are unknown. Both routes use a US wet-milling estimate for dry
+dextrose, with fuel converted to useful heat, and a concentrated steep
+liquor supply. The manufacturer and individual formulations are proxies.
 
-UVEK 2025 has maize starch and US corn at the farm. It has no dedicated
-glucose or corn steep liquor supplier. The native German starch contains
-14% water. Using its wet mass for the GREET charge of 0.94 kg gives enough
-dry starch for at most 0.90 kg of anhydrous glucose, even at complete
-conversion. If the GREET charge is dry starch, the equivalent native
-purchase would be about 1.09 kg. The workbook leaves the starch and
-glucose moisture bases unspecified. The Dunn glucose estimate leaves
-purification and concentration utilities unquantified and gives a
-starch-per-litre basis that needs verification. The newer US wet-mill
-survey uses one kilogram of dry dextrose. Its system-wide mass allocation
-assigns that kilogram 4.4 MJ of fossil fuel, 0.11 kWh of grid electricity
-and 1.51 litres of process water. This is a whole-mill inventory and
-already includes the corn milling stage. The survey also lists amylases
-and filtering carbon. A helper still needs to link those inputs and
-establish whether GREET's glucose charge is reported as dry solids.
-The public USLCI corn steep liquor record supplies
-aggregated emissions and resource use. A physical estimate could start
-from a public corn-to-steep-liquor solids yield and the separately
-reported steeping and evaporation utilities. It still needs a checked
-allocation basis and treatment of sulphur dioxide in steeping.
-Olofsson et al.
-describe an alternative enzyme process using added molasses. The
-study publishes whole-plant totals for that case. Its detailed
-workbook covers the separate case using only pretreated wood liquor
-as the main carbon source for the enzyme stage. The alternative
-still needs a separately quantified supply on the protein basis.
-`Canada Fuel LCA Model database and methodology, September 2026 <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model.html>`_,
-`Dunn et al., glucose calculation in the supporting information <https://doi.org/10.1007/s10529-012-1057-6>`_,
-`Do et al., US wet-mill survey, functional unit and allocation <https://doi.org/10.1021/acssuschemeng.4c09569>`_,
-`Do et al., US wet-mill survey, supporting Tables S3 and S5 <https://acs.figshare.com/articles/journal_contribution/Life-Cycle_Analysis_of_Ethanol_Dextrose_and_Feed_Products_from_Corn_Wet_Mills_in_the_United_States/28945462>`_,
-`NREL corn wet milling material balance, Appendix A.3 <https://www.nrel.gov/docs/fy06osti/34895.pdf>`_,
-`Lawrence Berkeley National Laboratory wet-mill utilities, Table 5 <https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-52307.pdf>`_,
-`Olofsson et al., integrated cellulase cases and additional files 1–2 <https://doi.org/10.1186/s13068-017-0733-0>`_.
-
-The U.S. EPA reports that steeping recovers solids equivalent to about
-6% of the dry corn mass and that mills concentrate the liquid to
-30–55% solids. If GREET's corn input is at 15.5% moisture and all
-recovered steep solids go to liquor, its corn-to-liquor ratio implies
-about 28% solids. The EPA also describes mills blending some liquor
-into gluten feed, so that calculation gives an upper bound under
-those assumptions. Verify the actual liquor concentration and how
-the mill divides steeping burdens between its products. Harding's
-cellulose-fed cellulase simulation documents water and effluent on a
-kilogram-of-enzyme basis, but uses a different feed and includes
-downstream separations. It provides a water-balance comparison for
-a future helper once its fermentation and finishing route is chosen.
-`U.S. EPA AP-42 corn wet milling background report, sections 2 and 4 <https://www.epa.gov/sites/default/files/2020-10/documents/b9s09-7.pdf>`_,
-`Purdue Extension, corn at standard moisture <https://www.extension.purdue.edu/extmedia/AY/AY-225.pdf#page=5>`_,
-`Harding, cellulase simulation, Table 4.4 <https://open.uct.ac.za/items/584760f5-58b9-444b-92d0-49f421d46f54>`_.
+`Pinned Premise biofuels workbook, GREET rows 53–185, 486, 1030–1161, 2234, 2254, 2274 and Pereira et al. 2019 rows 103 and 125 <https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`__,
+`IEA Bioenergy Task 39, section 4.2.1 and Tables 7 and 10 <https://www.ieabioenergy.com/wp-content/uploads/2020/11/Task-39-Phase-2.2-Ethanol-2G-Comparison-of-Biofuel-Life-Cycle-Analysis-Tools.pdf#page=27>`__,
+`Argonne, GREET 2021 updates, Table 6 <https://www.osti.gov/servlets/purl/1824336/>`__,
+`Dunn et al., enzyme loading <https://doi.org/10.1007/s10529-012-1057-6>`__,
+`Johnson, assay basis <https://doi.org/10.1002/bbb.1634>`__,
+`NREL design, section 3.4, Tables 18, 20, 30, 35 and 36 and Appendix D <https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf#page=47>`__,
+`DOE GREET1_2025, Enzymes_Yeast columns R and X and Pretreatment H159 <https://www.energy.gov/documents/45zcf-greet-2026-09102026>`__,
+`Do et al., maize wet milling and refining, Table 1 <https://doi.org/10.1021/acssuschemeng.4c09569>`__.
 
 A sensitivity check uses a representative 50%-solids fermentation
 liquor, not the more dilute feed-sale product. Subtract the steep solids
@@ -56654,10 +57052,10 @@ market and keep the total recorded active mass. The model uses European
 membrane-cell production and road and rail delivery. The four
 biomethane and synthetic-natural-gas generation inventories (1614, 2092,
 2949 and 2950) use the same generation dose as the natural-gas pair.
-They now reuse the delivered supply. Their decarbonised process-water
-purchases use the native European plant. Each source market supplies the
-output of one decarbonisation plant. UVEK uses its own lime, acid,
-coagulant, freight and waste management model. The conversion keeps the
+They now reuse the delivered supply. Their process-water purchases
+use the :ref:`regional decarbonisation models <clic-delivered-supplier-models>`.
+Each source market supplies the output of one decarbonisation plant.
+The conversion keeps the
 water mass and the separately modelled fuel and carbon capture services.
 `Published CLIC archive, electricity-generation inventories <https://zenodo.org/records/24278693>`_.
 
@@ -65352,7 +65750,9 @@ available.
 
 The infrastructure review retains the matching pump station, sanitary and
 residual landfill construction, internal company road, rock crushing
-and scrap preparation plant. Their market links remain available where
+and scrap preparation plant. Rock crushing now includes
+:ref:`drive power <clic-delivered-supplier-models>`.
+Their market links remain available where
 they mix regional versions of the same design without adding a new
 delivery step. The general road link stays open while the disposal of
 road layers and steel is checked. The direct road decommissioning
@@ -66709,8 +67109,9 @@ oil tank candidate adds delivery of the assembled tank. The multi-storey
 building and liquid-chemical tank candidates lose sorting or recycling of
 major concrete fractions at decommissioning. The 200 mm polyethylene pipe
 producer is available at the factory gate. Its market link stays blocked
-because that link includes delivery. The decarbonised-water links remain
-open while the mass basis of the treatment residue is checked.
+because that link includes delivery. The review initially held
+decarbonised water until the
+:ref:`residue balance <clic-delivered-supplier-models>` was checked.
 
 The mineral products and drilling review retains Swiss Portland clinker,
 Swiss ZN/D cement, and both conventional and CNC drilling of aluminium,
@@ -68585,9 +68986,10 @@ supply the same grade at the plant gate, but do not cover residue
 handling and operating electricity in an equivalent way. Both
 residue landfill datasets use the same 30%-water basis. This rules
 out wet versus dry mass as an explanation for the much larger
-estimated residue load modelled in the source. The direct producer
-link is rejected for unrestricted use. The separate, exact CLIC
-market approvals are unchanged.
+estimated residue load modelled in the source. The initial review
+rejected the direct plant substitution. The current
+:ref:`treatment model <clic-delivered-supplier-models>` supplies
+the additional power and accounts for lime and precipitated solids.
 `ecoinvent water-supply module <https://support.ecoinvent.org/water-supply>`_,
 `IEA PVPS regionalised water accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31>`_.
 

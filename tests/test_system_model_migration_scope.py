@@ -383,6 +383,7 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
     )
     from brightpath.migrations.resources import load_uvek_technosphere_history
     from brightpath.migrations.schema import IDENTITY_FIELDS
+    from scripts.audit_uvek_2025_quality import _approval_cases
 
     archived, active = load_uvek_technosphere_history(), load_uvek_technosphere_resource()
     source, target = UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
@@ -408,6 +409,14 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
         recipe_id for recipe_id, recipe in active["recipes"].items() if archived["recipes"].get(recipe_id) != recipe
     }
     reviewed_recipes = set()
+
+    def verify_purchase(rule, approval):
+        foreground, exchange = next(_approval_cases(approval, rule["source"]))
+        result = supplier_review(
+            active, [("replace", rule)], decisions, source, target, foreground=foreground, exchange=exchange
+        )
+        assert result == ("keep", rule["id"], approval["reason"]), rule["id"]
+
     for rule_id, new_rule in new_rules.items():
         old_rule = old_rules.get(rule_id)
         decision = decisions.get(rule_id, {})
@@ -436,9 +445,9 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
             assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}, rule_id
             assert disposition in {"keep", "outside_foreground_scope"}, (rule_id, reason)
             if disposition == "outside_foreground_scope":
-                scope = decision.get("foregrounds")
-                exchange = None
-                if not scope:
+                if decision.get("foregrounds"):
+                    verify_purchase(new_rule, decision)
+                else:
                     scoped_alternatives = (
                         *reviewed_native_alternatives(decision),
                         *reviewed_recipe_alternatives(decision),
@@ -447,47 +456,11 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                         decision.get("alternatives_only")
                         or all("exchange_match" in item for item in scoped_alternatives)
                     ), rule_id
-                    alternative = scoped_alternatives[0]
-                    scope = alternative["foregrounds"]
-                    exchange = {**new_rule["source"], "type": "technosphere"}
-                    if alternative.get("recorded_waste_demand"):
-                        exchange.update(amount=1, categories=["Waste to treatment"])
-                    exchange.update(alternative.get("exchange_match", {}))
-                owner = scope[0]
-                foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
-                if exchange is not None:
-                    foreground["exchanges"] = [exchange, *alternative.get("required_inputs", ())]
-                assert (
-                    supplier_review(
-                        active,
-                        [("replace", new_rule)],
-                        decisions,
-                        source,
-                        target,
-                        foreground=foreground,
-                        exchange=exchange,
-                    )[0]
-                    == "keep"
-                ), rule_id
+                    verify_purchase(new_rule, scoped_alternatives[0])
             if recipe:
                 reviewed_recipes.add(recipe)
             for alternative in alternatives:
-                owner = alternative["foregrounds"][0]
-                foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
-                exchange = {**new_rule["source"], **alternative.get("exchange_match", {}), "type": "technosphere"}
-                foreground["exchanges"] = [exchange, *alternative.get("required_inputs", ())]
-                assert (
-                    supplier_review(
-                        active,
-                        [("replace", new_rule)],
-                        decisions,
-                        source,
-                        target,
-                        foreground=foreground,
-                        exchange=exchange,
-                    )[0]
-                    == "keep"
-                ), rule_id
+                verify_purchase(new_rule, alternative)
                 reviewed_recipes.add(alternative["recipe_id"])
 
     # A verified root fingerprint binds its complete recipe graph, including child inputs.

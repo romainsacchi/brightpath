@@ -91,6 +91,56 @@ def _valid_net_energy_basis(basis):
     )
 
 
+def _approval_cases(approval, source, *, include_aliases=False):
+    """Reconstruct each signed purchase, including separately recorded uses of the same supplier."""
+    by_code = {code: group for group in approval.get("reviewed_purchases", ()) for code in group["codes"]}
+    aliases = defaultdict(list)
+    if include_aliases:
+        for code, original in approval.get("runtime_foreground_codes", {}).items():
+            aliases[original].append(code)
+    for owner in approval["foregrounds"]:
+        foreground = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        foreground["code"] = owner["code"]
+        group = by_code.get(owner["code"], {})
+        matches = group.get("exchanges", ())
+        if "exchange_match" in approval:
+            matches = [approval["exchange_match"]]
+        if not matches:
+            yield foreground, None
+            for code in aliases[owner["code"]]:
+                yield {**foreground, "code": code}, None
+            continue
+        demands = [
+            {**source, "type": "technosphere", **{k: v for k, v in match.items() if k != "source_split"}}
+            for match in matches
+        ]
+        if approval.get("recorded_waste_demand"):
+            for demand in demands:
+                demand["categories"] = "Waste to treatment"
+        companions = [
+            {key: value for key, value in row.items() if key not in ("credit_rule_id", "source_split")}
+            for row in approval.get("required_inputs", ())
+        ]
+        production = group.get("production_amount", approval.get("production_amount"))
+        if "paired_input" in group:
+            companions.append(dict(group["paired_input"]))
+        for leg in group.get("separate_freight", ()):
+            fields = dict(zip(("name", "reference product", "location", "unit"), leg["identity"], strict=True))
+            companions.append({**fields, "type": "technosphere", "amount": leg["amount"]})
+        if production is not None:
+            output = {**foreground, "type": "production", "amount": production}
+            if "published_product" in group:
+                output["reference product"] = group["published_product"]
+            if "published_loc" in group:
+                output.update({"loc": group["published_loc"], "uncertainty type": 1})
+            companions.append(output)
+        foreground["exchanges"] = [*demands, *companions]
+        for exchange in demands:
+            yield foreground, exchange
+            for code in aliases[owner["code"]]:
+                yield {**foreground, "code": code}, exchange
+
+
 def audit_quality(baseline_crosswalk=None):
     """Record every exact source identity and compare against a crosswalk before quality gating."""
     provider = PackageCatalogProvider()
@@ -156,9 +206,20 @@ def audit_quality(baseline_crosswalk=None):
         if len(candidates) == 1:
             operation, rule = candidates[0]
             target = rule.get("target")
-            if (disposition == "keep" or scoped) and operation == "replace":
+            scoped_sign = disposition == "unresolved" and decisions.get(rule_id, {}).get("alternatives_only")
+            if (disposition == "keep" or scoped or scoped_sign) and operation == "replace":
                 decision = decisions[rule_id]
                 source_amount = _reference_amount(decision["witnesses"]["source"], rule_id)
+                for owner in decision.get("excluded_foregrounds", ()):
+                    foreground = dict(
+                        zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True)
+                    )
+                    foreground["code"] = owner["code"]
+                    result, _, _ = supplier_review(
+                        resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, foreground=foreground
+                    )
+                    if result != OUTSIDE_FOREGROUND_SCOPE:
+                        raise ValueError(f"Rule {rule_id} accepted an excluded foreground.")
                 witnessed = {
                     tuple(witness["identity"])
                     for witness in decision.get("dependency_witnesses", ())
@@ -216,33 +277,12 @@ def audit_quality(baseline_crosswalk=None):
                         or tuple(target_witness["identity"]) not in target_catalog
                     ):
                         raise ValueError(f"The native alternative for {rule_id} lacks matching reference evidence.")
-                # Exercise the same fixed input checks as the migration, including
-                # native substitutions that depend on a second exchange.
-                paired = (
-                    entry
-                    for entry in reviewed_native_alternatives(decision)
-                    if "required_inputs" in entry or "source_split" in entry.get("exchange_match", {})
-                )
-                for alternative in (*paired, *reviewed_recipe_alternatives(decision)):
-                    for owner in alternative["foregrounds"]:
-                        foreground = dict(
-                            zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True)
-                        )
-                        foreground["code"] = owner["code"]
-                        exchange = None
-                        if match := alternative.get("exchange_match"):
-                            exchange = {**rule["source"], "type": "technosphere", **match}
-                            exchange.pop("source_split", None)
-                            companions = [
-                                {
-                                    key: value
-                                    for key, value in row.items()
-                                    if key not in ("credit_rule_id", "source_split")
-                                }
-                                for row in alternative.get("required_inputs", ())
-                            ]
-                            foreground["exchanges"] = [exchange, *companions]
-                        outcome, _, _ = supplier_review(
+                checks = list(reviewed_native_alternatives(decision))
+                if "foregrounds" in decision:
+                    checks.append(decision)
+                for alternative in (*checks, *reviewed_recipe_alternatives(decision)):
+                    for foreground, exchange in _approval_cases(alternative, rule["source"], include_aliases=True):
+                        outcome, _, why = supplier_review(
                             resource,
                             candidates,
                             decisions,
@@ -251,7 +291,7 @@ def audit_quality(baseline_crosswalk=None):
                             foreground=foreground,
                             exchange=exchange,
                         )
-                        if outcome != "keep":
+                        if outcome != "keep" or why != alternative["reason"]:
                             kind = "recipe" if "recipe_id" in alternative else "native"
                             raise ValueError(f"The {kind} alternative for {rule_id} has stale approval evidence.")
                     if "recipe_id" not in alternative:
@@ -276,6 +316,7 @@ def audit_quality(baseline_crosswalk=None):
                 "before": before,
                 "current_candidate_type": candidate,
                 "after": after,
+                "confidence": decisions[rule_id].get("confidence") if scoped or disposition == "keep" else None,
                 "reason": decisions[rule_id]["reason"] if scoped else reason,
                 "family": decisions.get(rule_id, {}).get("family"),
                 **({"foregrounds": foregrounds} if foregrounds else {}),
@@ -284,6 +325,11 @@ def audit_quality(baseline_crosswalk=None):
                     for key in (
                         "native_alternative",
                         "recipe_alternative",
+                        "supplier_evidence",
+                        "excluded_foregrounds",
+                        "preserve_base_for_other_foregrounds",
+                        "alternatives_only",
+                        "reviewed_purchases",
                         "foreground_quantity_basis",
                         "mass_basis",
                         "net_energy_basis",
@@ -316,6 +362,13 @@ def audit_quality(baseline_crosswalk=None):
         "scoped_by_confidence": dict(
             Counter(decisions[row["rule_id"]]["confidence"] for row in records if row["after"] == "scoped")
         ),
+        "alternatives_by_confidence": {
+            kind: dict(Counter(approval["confidence"] for d in decisions.values() for approval in alternatives(d)))
+            for kind, alternatives in (
+                ("native", reviewed_native_alternatives),
+                ("recipe", reviewed_recipe_alternatives),
+            )
+        },
         "records": records,
     }
 

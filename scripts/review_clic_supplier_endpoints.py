@@ -29,6 +29,7 @@ if __package__:
     )
     from scripts.review_clic_brazil_steel import reviewed_brazil_ore_endpoint, reviewed_brazil_steel_recipes
     from scripts.review_clic_pangang import reviewed_pangang_recipes
+    from scripts.review_clic_functional_equivalence import reviewed_functional_endpoints, reviewed_functional_helpers
     from scripts.review_clic_gansu_supplies import reviewed_gansu_supply_recipes
     from scripts.review_clic_polish_copper import reviewed_polish_copper_recipes
     from scripts.review_clic_calcium_silicon import reviewed_calcium_silicon_recipes, reviewed_ferronickel_alloy
@@ -84,6 +85,7 @@ else:
     )
     from review_clic_brazil_steel import reviewed_brazil_ore_endpoint, reviewed_brazil_steel_recipes
     from review_clic_pangang import reviewed_pangang_recipes
+    from review_clic_functional_equivalence import reviewed_functional_endpoints, reviewed_functional_helpers
     from review_clic_gansu_supplies import reviewed_gansu_supply_recipes
     from review_clic_polish_copper import reviewed_polish_copper_recipes
     from review_clic_calcium_silicon import reviewed_calcium_silicon_recipes, reviewed_ferronickel_alloy
@@ -1156,6 +1158,33 @@ def reviewed_flue_gas_activated_lignite():
             "rationale": reason,
             "evidence": evidence,
         },
+    }
+
+
+def reviewed_extraction_powder():
+    """Represent the documented powdered sorbent purchase separately from flue-gas cleaning."""
+    supply = reviewed_flue_gas_activated_lignite()["recipe"]
+    return {
+        **supply,
+        "name": "Powdered activated lignite for solvent extraction, at user",
+        "reference product": "powdered activated lignite",
+        "rationale": (
+            "Bailey et al. specify activated carbon powder at the recorded Bayan Obo solvent extraction dose. "
+            "Use the same European virgin powder production, grinding and delivery scenario per purchased kg. "
+            "The original granular market is a placeholder. Preserve separate effluents, emissions and waste. "
+            "This is a supply proxy. The contaminant, pore specification, adsorption performance and local "
+            "delivery route are unknown. No gas treatment or regeneration service is included."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (Bayan Obo solvent extraction, row 138)",
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344919305816-mmc1.xlsx "
+            "(Bailey et al., R1_Solvent extraction row 15, citing Lee and Wen)",
+            "https://www.rheinbraun-brennstoff.de/en/products-for-industry-and-the-environment/hokr-activated-lignite/"
+            "wastewater-treatment/ (pulverised and Super grades for water treatment)",
+            "https://publications.rwth-aachen.de/record/51834/files/3285.pdf "
+            "(Chapter 5, liquid-phase adsorption and the effect of the water matrix)",
+            *supply["evidence"],
+        ],
     }
 
 
@@ -12219,7 +12248,7 @@ def reviewed_clic_endpoints():
             "liquid carbon dioxide",
             "Carbon dioxide liquid, at plant",
             "RER",
-            "equipment filling",
+            "the bulk user",
             "RER",
             [(long_haul_lorry, "RER", 200)],
             (
@@ -12228,11 +12257,11 @@ def reviewed_clic_endpoints():
                 "https://www.ikaros.it/liquifiedco2/",
                 "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2021.639943/full",
             ),
-            "The reviewed fire-suppression inventory purchases liquid CO2 and accounts for the steel hardware "
-            "separately. The native inventory provides recovered and liquefied CO2 per kilogram. A published "
-            "regional CO2 road-delivery scenario represents bulk supply to the equipment filler. Native heavy "
-            "freight approximates a tanker; recovery, rail share and delivery conditions of the original "
-            "market differ. The recipe stops at delivery of the fluid.",
+            "The source producer and native European inventory recover and liquefy industrial gas. "
+            "The RoW market includes delivery with negligible fluid losses. Use 200 km of road freight "
+            "in a heavy lorry as a regional bulk tanker scenario. The actual grid, recovery technology, "
+            "rail share and distance vary. Limit this to physical CO2 supply. Exclude cylinders, filling "
+            "hardware, use-phase emissions, avoided emissions, carbon storage and climate-impact values.",
         ),
         (
             "bp-223d9568d3992201",
@@ -13061,20 +13090,6 @@ def reviewed_clic_endpoints():
         ],
     }
 
-    borate_acid_reason = (
-        "The two Liaoning boric-acid inventories buy sulfuric acid on a pure-acid mass basis. The native "
-        "European plant supplies the same acid and uses its own feedstocks and co-product allocation. A Dandong "
-        "boric-acid plant reports purchased 92.5% acid delivered by road. A Chinese industrial inventory uses "
-        "200 km for purchased sulfuric acid delivery. Use that regional road scenario for the full solution "
-        "mass, with native European heavy diesel freight as a tanker proxy. The CLIC inventories give no "
-        "specific supplier, route or delivery distance. Maintain the foreground acid demand and chemistry."
-    )
-    borate_acid_evidence = [
-        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx",
-        DANDONG_BORIC_ACID,
-        CHINA_SULFURIC_ACID_FREIGHT,
-        "UVEK 2025 European sulfuric acid and heavy diesel road freight inventories",
-    ]
     reviews["bp-f538bbeedc48b671"] = {
         "target": {"recipe_ref": "cutoff-stock-25e08207ecf10a8e5a62"},
         "factor": 1,
@@ -13111,36 +13126,28 @@ def reviewed_clic_endpoints():
             "Exact ecoinvent 3.12 sodium methoxide market and UVEK 2025 sodium methoxide product references",
         ],
     }
+    # Both market defaults supply active acid with the carrier in freight.
+    # The Liaoning road route and plant-only purchases have separate scopes.
+    european_acid = reviews["bp-7740a48a01851669"]
     reviews["bp-7532c17fac15ff33"] = {
-        "target": {"recipe_ref": "clic-sulfuric-acid-delivery-liaoning-borates"},
-        "factor": 1,
-        "clear_shared_loss": True,
-        "reason": borate_acid_reason,
-        "evidence": borate_acid_evidence,
-        "recipe": {
-            "name": "Sulfuric acid, delivered to a Liaoning borate plant",
-            "reference product": "sulfuric acid",
-            "location": "CN",
-            "unit": "kilogram",
-            "inputs": [
-                {
-                    **_native("Sulphuric acid, liquid, at plant", "RER", "kilogram"),
-                    "type": "technosphere",
-                    "amount": 1,
-                },
-                {
-                    **_native(
-                        "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
-                        "RER",
-                        "ton kilometer",
-                    ),
-                    "type": "technosphere",
-                    "amount": 200 / (1000 * 0.925),
-                },
-            ],
-            "rationale": borate_acid_reason,
-            "evidence": borate_acid_evidence,
-        },
+        **european_acid,
+        "reason": (
+            "Supply a kilogram of active sulfuric acid delivered to the user. The RoW market and native "
+            "European supply both measure pure H2SO4. Use industrial acid at 98% for delivery. Count one "
+            "kg of native production and 1/0.98 kg of freight over 100 km by road and 600 km by rail. "
+            "The European scenario represents a market purchase. Smelter acid allocation, sulfur sourcing "
+            "and routes differ. No conversion of solution kg to active kg is implied for an arbitrary buyer. "
+            "Keep separately reviewed plant purchases, recoveries, credits and local routes distinct."
+        ),
+        "evidence": [
+            "https://www.boliden.com/globalassets/operations/products/sulphuric-acid/sulphur-product-sheet-2018.pdf "
+            "(Boliden, sulfuric acid concentrations)",
+            "https://www.bafu.admin.ch/dam/it/sd-web/t4ePrWF0xz9r/BAFU20XY%20LCI%20Data%20Quality%20Requirements%20DQRv2.1%20.pdf#page=19 "
+            "(FOEN, European sulfuric acid freight, including carrier)",
+            "Exact 3.12 cut-off RoW market, active substance and transport. UVEK 2025 European liquid "
+            "acid, pure mass at production, and heavy diesel road and rail references.",
+            *european_acid["evidence"],
+        ],
     }
 
     acid_reason = (
@@ -13439,27 +13446,31 @@ def reviewed_clic_endpoints():
         }
     recipe_id = "clic-delivered-european-refrigerant-r134a"
     reason = (
-        "The foreground buys R134a by kilogram for European passenger cars or buses and models its air releases "
-        "separately. The source market buys virgin refrigerant and a reclaimed cut-off co-product. The recovered "
-        "product carries no processing exchanges. Represent the virgin portion with native European R134a, apply "
-        "the European Commission's one-percent reclaimed share of 2019 European supply, and transport the full "
-        "supplied kilogram using the European supplier-to-factory scenario. The share is an all-use European "
-        "estimate with incomplete 2019 reporting. Production mixes and freight differ from the global market."
+        "One kilogram of 1,1,1,2-tetrafluoroethane (R134a) delivered to a user. The global market supplies both "
+        "virgin R134a and a reclaimed cut-off co-product. Model the same two supply branches with European "
+        "production and the European Commission's one-percent all-use reclaimed share in 2019. Reclaimed fluid "
+        "serves the same specification. Keep the burden-free handoff under cut-off. Use European supplier-to-factory "
+        "freight for the entire kilogram, irrespective of the application. This regional scenario uses incomplete "
+        "2019 reporting, a lower reclaimed share than the global market and different freight modes and distances. "
+        "It does not measure the global supply mix. Exclude installation, leakage in use and end-of-life treatment. "
+        "A purchase of tetrafluoroethylene monomer or an elementary emission requires a separate correction."
     )
     evidence = [
         "Exact ecoinvent 3.12 and UVEK 2025 inventory comparison",
         EUROPEAN_F_GAS_EVALUATION,
-        ROAD_INFRASTRUCTURE_STUDY,
+        "https://www.epa.gov/section608/stationary-refrigeration-refrigerant-reclamation-requirements "
+        "(AHRI 700 refrigerant purity after reclamation)",
         EUROPEAN_FREIGHT,
     ]
     reviews["bp-6e0cbc978287095d"] = {
         "target": {"recipe_ref": recipe_id},
         "factor": 1,
         "clear_shared_loss": True,
+        "replace_recipe": True,
         "reason": reason,
         "evidence": evidence,
         "recipe": {
-            "name": "Refrigerant R134a, delivered to European passenger vehicles",
+            "name": "Refrigerant R134a, European supply, delivered to user",
             "reference product": "tetrafluoroethane, R134a",
             "location": "RER",
             "unit": "kilogram",
@@ -13497,10 +13508,10 @@ def reviewed_clic_endpoints():
     }
     recipe_id = "clic-road-construction-and-removal"
     reason = (
-        "The passenger-car and bus inventories buy road provision and road operation separately. The source road "
-        "includes construction, renewal and removal per metre-year. The native Road and Disposal, road inventories "
-        "together cover those stages on the same basis. Keep the foreground road demand and its separate maintenance "
-        "exchange. The native model uses Swiss network construction and European removal. It accounts for material "
+        "Both road suppliers behind the global market include construction, renewal and removal per metre-year. "
+        "The native Road and Disposal, road inventories together cover those stages on the same basis. "
+        "Preserve the caller's length and time allocation. Road operation and traffic are separate services. "
+        "The native model uses Swiss network construction and European removal. It accounts for material "
         "recovery and disposal differently and leaves out expenditures for recycling excavated material."
     )
     evidence = [
@@ -13514,7 +13525,7 @@ def reviewed_clic_endpoints():
         "reason": reason,
         "evidence": evidence,
         "recipe": {
-            "name": "Road construction, renewal and removal for passenger vehicles",
+            "name": "Road construction, renewal and removal per metre-year",
             "reference product": "road",
             "location": "RER",
             "unit": "meter-year",
@@ -16685,39 +16696,6 @@ def reviewed_clic_endpoints():
     }
     for rule_id in ("bp-2fc8897696d10d94", "bp-853601af224faeaf"):
         reviews[rule_id] = historical_pva_methyl_acetate
-    reviews["bp-9b6b68753c5e8cb5"] = {
-        "target": _native("Water, decarbonised, at plant", "RER", "kilogram"),
-        "factor": 1,
-        "clear_shared_loss": True,
-        "reason": (
-            "The original polyvinylbutyral inventory explicitly buys factory-gate decarbonised water and "
-            "models treatment of the used water separately. Restore the native European treatment of water "
-            "by kilogram. It includes lime, other treatment chemicals and handling of the resulting solids. "
-            "The market uses a different electricity and residual-mass model. Keep the foreground's "
-            "separate wastewater treatment after the water is used."
-        ),
-        "evidence": [
-            PVPS_CELL_INFRASTRUCTURE_AND_PASTE,
-            "Jungbluth et al. (2012), table 15.20",
-            "Exact UVEK 2025 decarbonised water and residual treatment inventories",
-        ],
-    }
-    reviews["bp-c5ad7d30b2b18c4c"] = {
-        "target": _native("Water, decarbonised, at plant", "RER", "kilogram"),
-        "factor": 1,
-        "clear_shared_loss": True,
-        "reason": (
-            "The reviewed biomethane combined-cycle inventory buys decarbonised industrial water by mass. "
-            "The source market passes through one decarbonised water producer at the plant. The native European "
-            "model provides the same treated water by kilogram, uses lime, acid and iron chloride, and includes "
-            "handling of the resulting residues. Its electricity, geography, transport and residue model differ. "
-            "Keep the foreground water mass, boiler auxiliaries and emissions as recorded."
-        ),
-        "evidence": [
-            "https://zenodo.org/records/24278693 (biomethane combined-cycle generation, record 1614)",
-            "Exact ecoinvent 3.12 cut-off market and plant and UVEK 2025 European decarbonised water reference",
-        ],
-    }
     reviews["bp-1a39c7b4c1f58b77"] = {
         "target": _native("Polyphenylene sulfide, at plant", "GLO", "kilogram"),
         "factor": 1,
@@ -17044,10 +17022,6 @@ def reviewed_clic_endpoints():
         }
     for rule_id, reason in (
         ("bp-e1f8de5b5a35b0d1", "The original micro-Si models also specify this silver stock."),
-        (
-            "bp-9b6b68753c5e8cb5",
-            "The micro-Si models use the same native decarbonised water separately from deionised water.",
-        ),
         ("bp-1bfce495104ca961", "The micro-Si models use this same original organic chemicals proxy."),
         (
             "bp-7002e6264367bba3",
@@ -19851,27 +19825,7 @@ def reviewed_clic_endpoints():
             "Exact ecoinvent 3.12 and UVEK 2025 control-unit treatment inventory structure",
         ],
     }
-    reviews["bp-023f7765de659691"] = {
-        "target": _native("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour"),
-        "factor": 1,
-        "reason": (
-            "The two RAWCLIC Tenke Fungurume hydrometallurgical inventories model purchased electricity. "
-            "The mine report identifies hydroelectric supply through the Fungurume substation and a contract "
-            "for Nseke reservoir generation. Use the existing Brazilian reservoir generation mix as a proxy "
-            "for hydroelectric supply to these inventories. Keep the positive kilowatt hours, including the "
-            "separate copper electrowinning demand. The UVEK mix uses regional reservoir and European data. "
-            "It ends at generation and leaves site delivery, transformation and occasional grid imports "
-            "outside the proxy."
-        ),
-        "evidence": [
-            "https://zenodo.org/records/15075067 (cobalt PR2 and copper PR17 workbooks)",
-            "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 3 and Appendix D)",
-            "https://minedocs.com/12/TenkeFungurume_TR_2014-07-21.pdf (sections 5.2.3 and 18.3)",
-            "https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0329/ltn20170329745.pdf (pp. 54–55)",
-            "https://www.ucmenergie-rdc.com/doc/AMI_NZILO.pdf (section 2.2, Nseke reservoir)",
-            "Exact UVEK 2025 Brazilian reservoir hydropower generation inventory",
-        ],
-    }
+    reviews.update(reviewed_functional_endpoints())
     reviews["bp-aa056a9baa1ba455"] = {
         "target": _native("Disposal, hazardous waste, 0% water, to underground deposit", "DE", "kilogram"),
         "factor": -1,
@@ -21574,7 +21528,6 @@ def _reviewed_image_tiam_endpoints():
     """Reconstruct only the materials specified by the selected CLIC inventories."""
     pelamis = "https://doi.org/10.1007/s11367-018-1504-2"
     chemical_utilities = "https://research.fs.usda.gov/download/treesearch/64106.pdf#page=84"
-    archive = "https://zenodo.org/records/24278693"
 
     def input_exchange(name, location, unit, amount):
         return {**_native(name, location, unit), "type": "technosphere", "amount": amount}
@@ -21591,40 +21544,6 @@ def _reviewed_image_tiam_endpoints():
     dmp_molar_mass = 265.40
     reviews = {}
     entries = (
-        (
-            "bp-55a841faae9fa9c8",
-            "clic-cellulase-fermentation-preparation",
-            "Cellulase preparation, at biorefinery",
-            "cellulase preparation",
-            "US",
-            [
-                input_exchange("Maize starch, at plant", "DE", "kilogram", 0.206 * 162.14 / 180.16 / 0.86),
-                input_exchange("Ammonia, liquid, at regional storehouse", "RER", "kilogram", 0.008),
-                input_exchange("Sulphur dioxide, liquid, at plant", "RER", "kilogram", 0.001),
-                input_exchange("Tap water, at user", "RER", "kilogram", 0.825),
-                input_exchange("Electricity, medium voltage, at grid", "US", "kilowatt hour", 0.271),
-                {
-                    "name": "Carbon dioxide, non-fossil",
-                    "categories": ["air"],
-                    "type": "biosphere",
-                    "unit": "kilogram",
-                    "amount": 0.165,
-                },
-            ],
-            "The two CLIC ethanol records explicitly use this exchange for cellulase. Use the published "
-            "on-site fermentation inventory per kilogram of liquid preparation, with the listed output-based "
-            "electricity interpreted as kWh/kg. Wet maize starch represents the glucose carbohydrate feed "
-            "on an anhydroglucose basis. Hydrolysis, minor nutrients, antifoam, and exact enzyme activity "
-            "are unresolved. US electricity represents the installation and the available native European "
-            "material inputs proxy regional supplies. Preserve the archived dose on the preparation basis; "
-            "the archive does not establish dry active-protein equivalence.",
-            [
-                archive + " (records 1453 and 1489, archived cellulase intent)",
-                "https://zenodo.org/records/4491825 (Morales et al., supplementary Table S.6)",
-                "https://doi.org/10.1016/j.biteb.2020.100549 (liquid-preparation reference basis)",
-                "Exact UVEK 2025 maize starch inventory, 14% water",
-            ],
-        ),
         (
             "bp-4a404acf0533fc8b",
             "clic-pelamis-xylylenediamine",
@@ -33969,8 +33888,53 @@ def reviewed_tungsten_extraction_amine():
     }
 
 
+def reviewed_liaoning_acid():
+    """Keep the 92.5% Liaoning delivery scenario available to its specific buyers."""
+    reason = (
+        "The two Liaoning boric-acid inventories buy sulfuric acid on a pure-acid mass basis. The native "
+        "European plant supplies the same acid and uses its own feedstocks and co-product allocation. A Dandong "
+        "boric-acid plant reports purchased 92.5% acid delivered by road. A Chinese industrial inventory uses "
+        "200 km for purchased sulfuric acid delivery. Use that regional road scenario for the full solution "
+        "mass, with native European heavy diesel freight as a tanker proxy. The CLIC inventories give no "
+        "specific supplier, route or delivery distance. Maintain the foreground acid demand and chemistry."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx",
+        DANDONG_BORIC_ACID,
+        CHINA_SULFURIC_ACID_FREIGHT,
+        "UVEK 2025 European sulfuric acid and heavy diesel road freight inventories",
+    ]
+    return {
+        "name": "Sulfuric acid, delivered to a Liaoning borate plant",
+        "reference product": "sulfuric acid",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            {
+                **_native("Sulphuric acid, liquid, at plant", "RER", "kilogram"),
+                "type": "technosphere",
+                "amount": 1,
+            },
+            {
+                **_native(
+                    "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+                    "RER",
+                    "ton kilometer",
+                ),
+                "type": "technosphere",
+                "amount": 200 / (1000 * 0.925),
+            },
+        ],
+        "rationale": reason,
+        "evidence": evidence,
+    }
+
+
 def reviewed_clic_helper_recipes():
     """Yield the same reviewed alternatives and their precursors for authoring and provenance checks."""
+    yield from reviewed_functional_helpers().items()
+    yield "clic-sulfuric-acid-delivery-liaoning-borates", reviewed_liaoning_acid()
+    yield "clic-bayan-obo-extraction-powder", reviewed_extraction_powder()
     yield "clic-sodium-dichromate-chromium-label", {
         "name": "Sodium dichromate for potassium salt production, corrected chromium label",
         "reference product": "sodium dichromate, anhydrous equivalent",

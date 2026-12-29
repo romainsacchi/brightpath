@@ -15,6 +15,17 @@ from scripts.compare_clic_uvek_coverage import compare_coverage
 from scripts.plan_clic_uvek_replay import plan_replay
 
 
+def independent_buyer(activity, code):
+    """Change the activity identity and code together, including its production line."""
+    buyer = deepcopy(activity)
+    buyer["code"] = code
+    buyer["name"] = f"Independent {activity['name']}"
+    for line in buyer.get("exchanges", ()):
+        if line["type"] == "production":
+            line["name"] = buyer["name"]
+    return buyer
+
+
 def coverage_report(individual, complete):
     return {
         "scope": "all",
@@ -515,7 +526,8 @@ def test_taranto_anthracene_oil_only_replaces_the_reviewed_purchase(code):
     assert converted["exchanges"][1]["amount"] == purchase["amount"]
 
     assert not migrate(owner, {**purchase, "amount": 2 * purchase["amount"]}).succeeded
-    other = migrate({**owner, "code": "unrelated-fuel-oil-buyer"}, purchase)
+    assert not migrate({**owner, "code": "edited-code"}, purchase).succeeded
+    other = migrate(independent_buyer(owner, "unrelated-fuel-oil-buyer"), purchase)
     assert other.succeeded
     (converted,) = other.value.data
     assert converted["exchanges"][1]["name"] == "Light fuel oil, at regional storage"
@@ -552,7 +564,7 @@ def test_araxa_niobium_wastewater_uses_the_reviewed_treatment_for_both_owners():
             "unit": "kilogram",
         }
         exchange = {**mapping["source"], "type": "technosphere", "amount": amount}
-        owner["exchanges"] = [exchange]
+        owner["exchanges"] = [exchange, {**owner, "type": "production", "amount": 1}]
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=owner, exchange=exchange
         ) == ("keep", rule_id)
@@ -1626,7 +1638,7 @@ def test_european_remelter_scrap_uses_native_recycling_handoff():
         "code": next(iter(scope["runtime_foreground_codes"])),
         "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
     }
-    generic_purchase = {**activity, "code": "another-remelter"}
+    generic_purchase = independent_buyer(activity, "another-remelter")
     context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     original = audit.document([activity, generic_purchase], context)
     result = audit.execute_background_migration(original, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
@@ -1665,7 +1677,7 @@ def test_other_aluminium_waste_handoff_requires_the_exact_exchange():
         "code": next(iter(scope["runtime_foreground_codes"])),
         "exchanges": [production, waste],
     }
-    other_activity = {**activity, "code": "unreviewed-landfill"}
+    other_activity = independent_buyer(activity, "unreviewed-landfill")
     provider = audit.PackageCatalogProvider()
     source = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
     result = audit.execute_background_migration(
@@ -4051,7 +4063,11 @@ def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
             "type": "technosphere",
         }
         for code in (scope["code"], *alternative["runtime_foreground_codes"]):
-            foreground = {**owner, "code": code, "exchanges": [exchange]}
+            companions = [
+                *alternative.get("required_inputs", ()),
+                {**owner, "type": "production", "amount": 1},
+            ]
+            foreground = {**owner, "code": code, "exchanges": [exchange, *companions]}
             outcome = audit.screen_uvek_supplier(
                 resource, candidates, {rule_id: decision}, set(), foreground=foreground, exchange=exchange
             )
@@ -4062,7 +4078,7 @@ def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
                 candidates,
                 {rule_id: decision},
                 set(),
-                foreground={**foreground, "exchanges": [changed]},
+                foreground={**foreground, "exchanges": [changed, *companions]},
                 exchange=changed,
             )
             assert outcome == ("outside_foreground_scope", rule_id)
@@ -4087,13 +4103,28 @@ def test_green_pressing_keeps_the_exact_recovered_carbon_input_without_disposal(
     production = {**identity, "type": "production", "amount": 1}
     provider = audit.PackageCatalogProvider()
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    (approval,) = [
+        item
+        for item in decisions["bp-cb7ad7a00d051142"]["recipe_alternative"]
+        if item["recipe_id"] == "clic-anode-recovered-carbon-at-green-mill"
+    ]
+    companions = deepcopy(approval["required_inputs"])
+    assert [(row["name"], row["amount"]) for row in companions] == [
+        ("calcined coke production", 0.75),
+        ("market for mastic asphalt", 0.15),
+        ("market group for electricity, medium voltage", 0.0736),
+        ("market for inert waste, for final disposal", -0.0167),
+    ]
+    targets = {tuple(companions[0][field] for field in audit.FIELDS)}
     for code in (owner["code"], *link["runtime_code_aliases"]):
-        activity = {**identity, "code": code, "exchanges": [production, feed]}
+        activity = {**identity, "code": code, "exchanges": [production, feed, *companions]}
         source = audit.document([activity], context)
         before = deepcopy(source.data)
-        result = audit.execute_background_migration(source, audit.TARGET, provider, audit.POLICY)
+        result = audit.execute_background_migration(source, audit.TARGET, provider, audit.POLICY, targets)
         assert result.succeeded and source.data == before
-        parent, helper = result.value.data
+        parent, *helpers = result.value.data
+        (helper,) = [row for row in helpers if row["code"] == parent["exchanges"][1]["input"][1]]
         assert helper["brightpath_conversion"]["recipe_id"] == "clic-anode-recovered-carbon-at-green-mill"
         assert [(e["type"], e["amount"]) for e in helper["exchanges"]] == [("production", 1)]
         assert any(i.code == "migration.zero_burden_supplier" for i in result.report.issues)
@@ -4104,16 +4135,24 @@ def test_green_pressing_keeps_the_exact_recovered_carbon_input_without_disposal(
         )
 
     resource = audit.load_uvek_technosphere_resource()
-    decisions = audit.load_uvek_quality_review()["decisions"]
     supplier = tuple(review["archived_identity"])
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities={supplier})[supplier]
+    for i in range(len(companions)):
+        other = {**activity, "exchanges": [production, feed, *companions[:i], *companions[i + 1 :]]}
+        assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=other, exchange=feed) == (
+            "outside_foreground_scope",
+            "bp-cb7ad7a00d051142",
+        )
     for changes in ({"amount": -0.23}, {"amount": 0.24}, {"comment": "another feed"}, {"formula": "x"}, {"loc": 0.23}):
         exchange = {**feed, **changes}
-        foreground = {**activity, "exchanges": [production, exchange]}
+        foreground = {**activity, "exchanges": [production, exchange, *companions]}
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
         ) == ("outside_foreground_scope", "bp-cb7ad7a00d051142")
-    for changed in ({**activity, "code": "unreviewed"}, {**activity, "exchanges": [production, feed, feed]}):
+    for changed in (
+        {**activity, "code": "unreviewed"},
+        {**activity, "exchanges": [production, feed, feed, *companions]},
+    ):
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=changed, exchange=feed
         ) == ("outside_foreground_scope", "bp-cb7ad7a00d051142")
@@ -4600,13 +4639,16 @@ def test_titanium_required_inputs_are_unique_fixed_and_bound_to_the_approval():
     purchase = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
     first, *others = entry["required_inputs"]
 
-    def outcome(inputs, code=owner["code"]):
+    def outcome(inputs, code=owner["code"], *, unrelated=False):
         foreground = dict(zip(audit.FIELDS, owner["identity"], strict=True), code=code, exchanges=[purchase, *inputs])
+        if unrelated:
+            foreground = independent_buyer(foreground, "another-titanium-user")
         return audit.screen_uvek_supplier(
             resource, candidates, {rule_id: decision}, set(), foreground=foreground, exchange=purchase
         )[0]
 
-    assert outcome(entry["required_inputs"]) == outcome([], "other-owner") == "keep"
+    assert outcome(entry["required_inputs"]) == outcome([], unrelated=True) == "keep"
+    assert outcome([], "other-owner") == "outside_foreground_scope"
     assert outcome(others) == "outside_foreground_scope"
     assert outcome([first, first, *others]) == "outside_foreground_scope"
     for change in ({"amount": 2}, {"formula": "x"}, {"minimum": 0}, {"comment": "another use"}, {"location": "UN"}):
@@ -5254,8 +5296,8 @@ def test_graphite_calcium_sludge_keeps_lime_freight_and_water_treatment_separate
     source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
 
-    def convert(code, rows):
-        data = [{**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, *rows]}]
+    def convert(code, rows, buyer=identity):
+        data = [{**buyer, "code": code, "exchanges": [{**buyer, "type": "production", "amount": 1}, *rows]}]
         doc = audit.document(deepcopy(data), source)
         result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
         assert doc.data == data
@@ -5277,7 +5319,8 @@ def test_graphite_calcium_sludge_keeps_lime_freight_and_water_treatment_separate
     assert not convert(owner["code"], [*rows[:-1], {**sludge, "amount": -1}]).succeeded
     assert not convert(owner["code"], [hf, hcl, nitric, lime, water, sludge]).succeeded
     assert not convert(owner["code"], [hf, hcl, nitric, {**lime, "amount": 0.41}, haul, water, sludge]).succeeded
-    ordinary = convert("other-refinery", [sludge])
+    assert not convert("edited-code", [sludge]).succeeded
+    ordinary = convert("other-refinery", [sludge], {**identity, "name": "independent oil refinery"})
     assert ordinary.succeeded
     assert ordinary.value.data[0]["exchanges"][1]["name"].startswith("Disposal, refinery sludge,")
 
@@ -5568,7 +5611,7 @@ def test_shift_foam_scrap_uses_the_documented_native_incinerator_without_a_helpe
     "code",
     ("3c15bd6d1d9955ffab04c149ea47a46b", "clic-7cb100c714ec419392048adcd2c0edfa", "unreviewed"),
 )
-def test_quinoline_ultrapure_water_scope_preserves_the_published_dose(code):
+def test_ultrapure_water_preserves_the_quinoline_dose_independently_of_buyer_code(code):
     owner = {
         "name": "8-hydroxyquinoline production",
         "reference product": "8-hydroxyquinoline",
@@ -5588,14 +5631,13 @@ def test_quinoline_ultrapure_water_scope_preserves_the_published_dose(code):
     doc = audit.document(data, context)
     result = audit.execute_background_migration(doc, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
 
-    if code == "unreviewed":
-        assert not result.succeeded and result.value is doc
-        assert "migration.uvek_supplier_quality_blocked" in {issue.code for issue in result.report.issues}
-    else:
-        assert result.succeeded, result.report.to_json()
-        (converted,) = result.value.data
-        assert converted["exchanges"][1]["name"] == "Water, ultrapure, at plant"
-        assert converted["exchanges"][1]["amount"] == 1.035
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert converted["exchanges"][1]["name"] == "Water, ultrapure, at plant"
+    assert converted["exchanges"][1]["amount"] == 1.035
+    (approval,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert approval.details["approval_scope"] == "supplier"
+    assert approval.details["confidence"] == "medium"
     assert doc.data == data
 
 
@@ -7252,11 +7294,11 @@ def test_tungsten_apt_preserves_the_solvent_solid_and_dissolved_waste_masses():
     context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
 
-    def migrate(code, exchanges):
+    def migrate(code, exchanges, buyer=identity):
         dataset = {
-            **identity,
+            **buyer,
             "code": code,
-            "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+            "exchanges": [{**buyer, "type": "production", "amount": 1}, *exchanges],
         }
         return audit.execute_background_migration(
             audit.document([dataset], context), audit.TARGET, provider, audit.POLICY
@@ -7282,7 +7324,8 @@ def test_tungsten_apt_preserves_the_solvent_solid_and_dissolved_waste_masses():
     for changed in ({**rows[-1], "comment": None}, {**rows[0], "amount": -0.1}, {**rows[-3], "amount": -1}):
         blocked = migrate(owner["code"], [changed])
         assert not blocked.succeeded and not blocked.report.changes
-    unrelated = migrate("other-owner", rows)
+    assert not migrate("edited-code", rows).succeeded
+    unrelated = migrate("other-owner", rows, {**identity, "name": "independent tungsten producer"})
     assert unrelated.succeeded
     assert all(
         item.get("brightpath_conversion", {}).get("recipe_id") != "clic-tungsten-sulfate-effluent"
@@ -8020,13 +8063,17 @@ def test_europe_alumina_waste_uses_distinct_recycling_and_landfill_routes():
     source_identity = audit._identity(hazard)
     index = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source_identity])
     changed = {**hazard, "amount": hazard["amount"] / 2}
-    for code, status in ((owner["code"], "outside_foreground_scope"), ("another-owner", "keep")):
+    for buyer, status in (
+        ({**coords, "code": owner["code"]}, "outside_foreground_scope"),
+        ({**coords, "code": "edited-code"}, "outside_foreground_scope"),
+        (independent_buyer(coords, "another-owner"), "keep"),
+    ):
         assessment = audit.screen_uvek_supplier(
             resource,
             index[source_identity],
             decisions,
             set(),
-            foreground={**coords, "code": code, "exchanges": [changed]},
+            foreground={**buyer, "exchanges": [changed]},
             exchange=changed,
         )
         assert assessment == (status, "bp-e0c46eb6a6d0891b")
@@ -9382,7 +9429,14 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-backfill-polyester-fibre",
         "clic-tailings-polyacrylamide-powder",
         "clic-virgin-granular-hard-coal-activated-carbon",
-        "clic-brazilian-cellulase-fermentation-preparation",
+        "clic-brazilian-cellulase-formulated-product",
+        "clic-us-cellulase-protein-at-hydrolysis",
+        "clic-maize-dextrose-dry-basis",
+        "clic-katanga-hydro-at-medium-voltage",
+        "clic-siasteragi-oxide-ore-storage",
+        "clic-siasteragi-settled-process-solids",
+        "clic-siasteragi-lined-heap-capacity",
+        "clic-bayan-obo-extraction-powder",
         "clic-aircraft-furnishing-flame-retardant-foam",
         "clic-charging-cable-tpu",
         "clic-airframe-polyurethane-board",
@@ -9521,24 +9575,27 @@ def test_copper_generic_organic_inputs_reuse_the_scoped_direct_uvek_mapping():
     resource = audit.load_uvek_technosphere_resource()
     rule_id = "bp-cc620f28c2eab956"
     mapping = next(rule for rule in resource["replace"] if rule["id"] == rule_id)
+    purchases = audit.load_uvek_quality_review()["decisions"][rule_id]["reviewed_purchases"]
     owners = (
         (
             "rawclic-reviewed-0148",
             "mining, concentration, production and refining of copper cathode, heap leaching, hydrometallurgical",
             "copper, cathode",
             "ZM",
+            0.0018,
         ),
         (
             "rawclic-reviewed-0176",
             "copper production, hydrometallurgical, in chile",
             "copper, cathode",
             "CL",
+            0.0026,
         ),
     )
     provider = audit.PackageCatalogProvider()
     source = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
 
-    for code, name, product, location in owners:
+    for code, name, product, location, amount in owners:
         owner = {
             "code": code,
             "name": name,
@@ -9547,7 +9604,8 @@ def test_copper_generic_organic_inputs_reuse_the_scoped_direct_uvek_mapping():
             "unit": "kilogram",
             "exchanges": [],
         }
-        source_flow = {**mapping["source"], "type": "technosphere", "amount": 2}
+        (line,) = next(group["exchanges"] for group in purchases if code in group["codes"])
+        source_flow = {**mapping["source"], "type": "technosphere", "amount": amount, "comment": line["comment"]}
         document = audit.InventoryDocument(
             data=[
                 {
@@ -9568,8 +9626,18 @@ def test_copper_generic_organic_inputs_reuse_the_scoped_direct_uvek_mapping():
         assert tuple(output[key] for key in ("name", "reference product", "location", "unit")) == tuple(
             mapping["target"][key] for key in ("name", "reference product", "location", "unit")
         )
-        assert output["amount"] == 2
+        assert output["amount"] == amount
         assert "brightpath_conversion" not in migrated
+
+        edited = deepcopy(document.data)
+        edited[0]["exchanges"][1]["amount"] = 2
+        changed = document.replace(data=edited)
+        blocked = audit.execute_background_migration(changed, audit.TARGET, provider, audit.SCREEN)
+        assert not blocked.succeeded and blocked.value is changed
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in blocked.report.issues
+        )
 
 
 def test_charging_cable_jacket_balances_polymer_and_flame_retardant():
@@ -10610,9 +10678,21 @@ def test_yanacocha_pad_uses_the_same_throughput_for_material_equipment_and_fuel(
     document = audit.document([owner], context)
     converted = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
     assert converted.succeeded and document.data == [owner]
-    (pad,) = converted.value.data
+    pad, *deliveries = converted.value.data
     edges = pad["exchanges"][1:]
-    hdpe = [e for e in edges if e["name"] == "Polyethylene, HDPE, granulate, at plant"]
+    hdpe = [e for e in edges if e["name"].startswith("HDPE granulate, delivered to converter")]
+    # The GLO split uses six markets and four delivery inventories. Each
+    # delivery supplies one kg of HDPE, with distribution counted once.
+    assert len(hdpe) == 6 and len(deliveries) == 4
+    assert {audit._identity(e) for e in hdpe} == {audit._identity(d) for d in deliveries}
+    tonne_km_per_kg = {"GLO": 0.68, "JP": 0.5, "RER": 0.13 + 0.24 + 0.27, "US": 66488 / 103657 * 1.609344}
+    assert {d["location"] for d in deliveries} == set(tonne_km_per_kg)
+    for delivery in deliveries:
+        output, polymer, *freight = delivery["exchanges"]
+        assert output["type"] == "production" and output["unit"] == "kilogram" and output["amount"] == 1
+        assert polymer["name"] == "Polyethylene, HDPE, granulate, at plant" and polymer["amount"] == 1
+        assert all(e["unit"] == "ton kilometer" for e in freight)
+        assert sum(e["amount"] for e in freight) == pytest.approx(tonne_km_per_kg[delivery["location"]])
     pad_share = 669000 / 2100000
     assert sum(e["amount"] for e in hdpe) == pytest.approx(purchases[0]["amount"] * 50 * pad_share)
     rest = [e for e in edges if e not in hdpe]
@@ -12269,9 +12349,11 @@ def test_scoped_supplier_audit_checks_amounts_after_version_market_split():
     profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     owner = {"code": "synthetic-scoped-purchase", "identity": list(audit._identity(audit.FOREGROUND))}
     gas = {**dict(zip(audit.FIELDS, source, strict=True)), "amount": 2.0, "type": "technosphere", "comment": "gas"}
-    snapshot = {**audit.FOREGROUND, "code": owner["code"], "exchanges": [gas]}
+    output = {**audit.FOREGROUND, "type": "production", "amount": 7}
+    snapshot = {**audit.FOREGROUND, "code": owner["code"], "exchanges": [gas, output]}
     original = deepcopy(snapshot)
     lifted, at_hub = audit.lift_scoped_exchanges(profile, snapshot, audit.PackageCatalogProvider())
+    assert [e for e in lifted["exchanges"] if e["type"] == "production"] == [output]
     index = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)
     children = [at_hub[0, (*source[:2], loc, source[3])][0] for loc in ("RoW", "US")]
     assert sum(exc["amount"] for exc in children) == 2.0
@@ -12283,6 +12365,7 @@ def test_scoped_supplier_audit_checks_amounts_after_version_market_split():
             {
                 "foregrounds": [owner],
                 "exchange_match": {"amount": child["amount"], "comment": "gas"},
+                "confidence": "medium",
                 "target_witness": review["witnesses"]["target"],
                 "reason": "Test-only exact split purchase",
                 "evidence": ["Synthetic foreground"],
@@ -14013,17 +14096,30 @@ def test_siasteragi_copper_keeps_fuel_and_both_solids_and_returns_acid_on_site()
         assert result.succeeded, result.report.to_json()
         mapped = [e for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"]
         assert len(mapped) == 5
-        assert [(e["name"], e["amount"]) for e in mapped[:4]] == [
+        assert [(e["name"], e["amount"]) for e in mapped[:2]] == [
             ("Diesel, fossil, at regional storage", 1.394),
             ("Explosives, tovex, at plant", 0.0342),
-            ("Disposal, sulfidic tailings, off-site", 190),
-            ("Disposal, sulfidic tailings, off-site", 0.00576),
         ]
+        helpers = {h["brightpath_conversion"]["recipe_id"]: h for h in result.value.data[1:]}
+        pad = helpers["clic-siasteragi-lined-heap-capacity"]
+        for purchase, recipe_id, amount in (
+            (mapped[2], "clic-siasteragi-oxide-ore-storage", 190),
+            (mapped[3], "clic-siasteragi-settled-process-solids", 0.00576),
+        ):
+            service = helpers[recipe_id]
+            assert audit._identity(purchase) == audit._identity(service)
+            assert purchase["amount"] == amount
+            (capacity,) = [e for e in service["exchanges"] if e["type"] == "technosphere"]
+            assert audit._identity(capacity) == audit._identity(pad)
+            assert capacity["amount"] == 1
         assert mapped[4]["name"].startswith("Sulfuric acid, delivered to Siasteragi")
         assert mapped[4]["amount"] == 11.4
 
     assert not convert(code, rows[:-1]).succeeded
     assert not convert(code, [*rows, rows[3]]).succeeded
+    for position in (2, 4):
+        assert not convert(code, rows[:position] + rows[position + 1 :]).succeeded
+        assert not convert(code, [*rows, rows[position]]).succeeded
     for i in (0, 2, 3, 4):
         changed = deepcopy(rows)
         changed[i]["amount"] *= 1.02

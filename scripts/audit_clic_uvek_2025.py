@@ -31,12 +31,14 @@ from brightpath.background.clic_preparation import (
 )
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, forward_uvek_contexts
 from brightpath.background.uvek_quality import (
+    APPROVED_CONFIDENCE,
     OUTSIDE_FOREGROUND_SCOPE,
     _identity,
     _reviewed_owner,
     load_uvek_quality_review,
     native_alternative_for_owner,
     recipe_alternative_for_owner,
+    requires_exchange_review,
     reviewed_candidates,
     reviewed_native_alternatives,
     reviewed_recipe_alternatives,
@@ -357,7 +359,6 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-backfill-polyester-fibre": "6b8bfb6708e841cbde25fe5071cde79eec4347e13af4b87b22afadf9a14f00f0",
     "clic-tailings-polyacrylamide-powder": "4d018de86ad250cfc9e1c95f0195303711f448c3d772f381ea6f2e6963211e89",
     "clic-virgin-granular-hard-coal-activated-carbon": "deb41a903de9e7e8f7372323586985d168a5fae5d9f68c6f9a0809f8af6a7cbb",
-    "clic-brazilian-cellulase-fermentation-preparation": "99a2044255217d3a6254169170af874ae85c09f58bbfd3294ea14dfcf370d909",
     "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
     "clic-araxa-furnace-graphite-electrode": "d91def938cfae3b07829d755936acb4c58c4f74218471689e78e929961d5a4e6",
     "clic-delivered-nca-hydroxide-precursor": "8710a680ca59f8cb0ceb593af2a72004aea5f57fcc972d21294403c1a56703f0",
@@ -2123,7 +2124,10 @@ def lift_scoped_exchanges(profile, snapshot, provider):
         for exc in snapshot["exchanges"]
         if exc["type"] in TECH_TYPES and _identity(exc) not in source_catalog and not inactive_zero_demand(exc)
     ]
-    return {**snapshot, "exchanges": [*lifted, *foreground]}, by_position
+    # The migration probe has a synthetic unit output. Signed doses must be
+    # checked against the buyer's actual production, even across a market split.
+    production = [exc for exc in snapshot["exchanges"] if exc["type"] == "production"]
+    return {**snapshot, "exchanges": [*lifted, *foreground, *production]}, by_position
 
 
 def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, provider, workbook_counterparts):
@@ -2151,6 +2155,47 @@ def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, 
     return {rid: row for rid, row in latest.items() if rid in selected}
 
 
+def supplier_purchase_counts(issues):
+    """Count applied purchases by their own scope and rating, including repeated supplier lines."""
+    paths = set()
+    counts = defaultdict(Counter)
+    for issue in issues:
+        if issue.code != "migration.uvek_supplier_quality_approved" or issue.details["disposition"] != "keep":
+            continue
+        scope = issue.details.get("approval_scope")
+        confidence = issue.details.get("confidence")
+        if not scope or confidence not in APPROVED_CONFIDENCE:
+            raise ValueError(f"Missing scope or unsupported supplier confidence at {issue.path}.")
+        for path in issue.details["matching_paths"]:
+            if path in paths:
+                raise ValueError(f"Duplicate UVEK supplier approval at {path}.")
+            paths.add(path)
+            counts[scope][confidence] += 1
+    return {scope: dict(ratings) for scope, ratings in counts.items()}
+
+
+def summarize_supplier_purchases(datasets, *, complete_only):
+    """Count the approved external purchases once per published buyer, without propagating upstream uses."""
+    scopes, grades = Counter(), Counter()
+    buyers = 0
+    for record in datasets.values():
+        if complete_only and not record["dependency_coverage"]["passed"]:
+            continue
+        purchases = record.get("dry_run", {}).get("supplier_purchases")
+        if purchases:
+            buyers += 1
+            for scope, counts in purchases.items():
+                scopes[scope] += sum(counts.values())
+                grades.update(counts)
+    return {
+        "direct_buyers": buyers,
+        "purchases": sum(scopes.values()),
+        "buyer_specific": sum(scopes.values()) - scopes["supplier"],
+        "by_scope": dict(scopes),
+        "by_confidence": dict(grades),
+    }
+
+
 def check_activity_code(snapshot, published_code, profile, provider, targets, original):
     """Compare a passing workbook conversion with the same inventory under its published CLIC code."""
     if not published_code:
@@ -2169,7 +2214,14 @@ def check_activity_code(snapshot, published_code, profile, provider, targets, or
 
     def approvals(run):
         return [
-            (issue.path, issue.details.get("rule_id"), issue.message)
+            (
+                issue.path,
+                issue.details.get("rule_id"),
+                issue.details.get("matching_paths"),
+                issue.details.get("approval_scope"),
+                issue.details.get("confidence"),
+                issue.message,
+            )
             for issue in run.report.issues
             if issue.code == "migration.uvek_supplier_quality_approved"
         ]
@@ -2353,14 +2405,14 @@ def main(
         if number is not None and source_context(row).technosphere != UVEK_IMPORT_SOURCE and len(candidates) == 1:
             decision = ledger.get(candidates[0][1]["id"], {})
             owner = _reviewed_owner(foreground)
-            if any(
-                owner in alternative["foregrounds"]
-                and ("exchange_match" in alternative or alternative.get("recorded_waste_demand"))
-                for alternative in supplier_alternatives(decision)
-            ):
+            if requires_exchange_review(decision, owner):
                 foreground, at_hub = scoped_exchanges(rid)
                 matching = at_hub.get((number, hub), ())
                 exchange = matching[0] if len(matching) == 1 else None
+            else:
+                # A different buyer may require a line check for this supplier.
+                # Never compare a pre-migration identity to the 3.12 reference.
+                exchange = None
         outcome, rule = screen_uvek_supplier(
             resource,
             candidates,
@@ -2437,18 +2489,16 @@ def main(
             else:
                 findings = [review_hub_supplier(hub) for hub in lifted[identity]]
             alternatives = {rule: supplier_alternatives(ledger.get(rule, {})) for _, _, rule in findings}
-            exchange_scoped = any(
-                "exchange_match" in alternative or alternative.get("recorded_waste_demand")
-                for entries in alternatives.values()
-                for alternative in entries
-            )
+            exchange_scoped = any(requires_exchange_review(ledger.get(rule, {})) for rule in alternatives)
             for rid, positions in uses.items():
                 groups = ((number, 1) for number in positions) if exchange_scoped else ((None, len(positions)),)
                 for number, count in groups:
                     reviewed = [
                         (
                             review_hub_supplier(hub, rid, number)
-                            if outcome == OUTSIDE_FOREGROUND_SCOPE or alternatives[rule]
+                            if outcome == OUTSIDE_FOREGROUND_SCOPE
+                            or alternatives[rule]
+                            or ledger.get(rule, {}).get("excluded_foregrounds")
                             else (outcome, hub, rule)
                         )
                         for outcome, hub, rule in findings
@@ -2542,6 +2592,10 @@ def main(
                 }
                 if helpers:
                     details["dry_run"]["helper_provenance"] = helpers
+                if details["dry_run"]["status"] == "migrated":
+                    counts = supplier_purchase_counts(result.report.issues)
+                    if counts:
+                        details["dry_run"]["supplier_purchases"] = counts
                 for finding in result.report.issues:
                     if finding.code == "migration.clic_published_quantities":
                         details["dry_run"]["published_quantity_warning"] = finding.message
@@ -2636,6 +2690,11 @@ def main(
         "datasets": {rid: row for rid, row in datasets_out.items() if rid in published_ids},
         "workbook_dependencies": workbook_out,
     }
+    if verify_calls and scope != "native":
+        output["supplier_purchases"] = {
+            "individual": summarize_supplier_purchases(output["datasets"], complete_only=False),
+            "with_dependencies": summarize_supplier_purchases(output["datasets"], complete_only=True),
+        }
     if cohort is not None:
         converted = (
             {rid for rid, row in output["datasets"].items() if row["dependency_coverage"]["passed"]}

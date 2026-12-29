@@ -136,7 +136,11 @@ def test_samarco_supplies_only_the_two_identified_purchases(rule_id, position, k
     decision = load_uvek_quality_review()["decisions"][rule_id]
     (approval,) = [r for r in audit.reviewed_recipe_alternatives(decision) if r["recipe_id"] == key]
     (owner,) = approval["foregrounds"]
-    assert decision["confidence"] == "medium" and owner not in decision["foregrounds"]
+    assert decision["confidence"] == approval["confidence"] == "medium"
+    if key == "clic-samarco-antiscalant":
+        assert "foregrounds" not in decision and decision["preserve_base_for_other_foregrounds"]
+    else:
+        assert owner not in decision["foregrounds"]
     (code,) = approval["runtime_foreground_codes"]
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     ((note, link),) = [

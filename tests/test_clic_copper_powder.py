@@ -69,8 +69,8 @@ def test_ronnskar_purchases_use_one_powder_helper_only_at_the_six_reviewed_doses
     ]
     decision = load_uvek_quality_review()["decisions"][RULE]
     assert decision["confidence"] == "medium"
-    generic = {fg["code"] for fg in decision["foregrounds"]}
-    assert len(generic) == 12
+    assert "foregrounds" not in decision and decision["preserve_base_for_other_foregrounds"]
+    assert decision["witnesses"]["target"]["identity"][0] == "Chemicals inorganic, at plant"
     alternatives = [scope for scope in reviewed_recipe_alternatives(decision) if scope["recipe_id"] == COPPER_POWDER]
     assert len(alternatives) == len(note["links"]) == len(BUYERS)
     purchase = dict(zip(FIELDS, note["archived_identity"], strict=True))
@@ -85,8 +85,8 @@ def test_ronnskar_purchases_use_one_powder_helper_only_at_the_six_reviewed_doses
         assert link["archived_comment"] is None
         owner = link["runtime_owner"]
         (alias,) = link["runtime_code_aliases"]
-        assert generic.isdisjoint({alias, owner["code"]})
         (scope,) = [s for s in alternatives if s["foregrounds"][0]["code"] == owner["code"]]
+        assert scope["confidence"] == "medium"
         assert len(scope["foregrounds"]) == 1
         assert scope["runtime_foreground_codes"] == {alias: owner["code"]}
         assert scope["exchange_match"] == {"amount": amount, "comment": None}
@@ -119,6 +119,15 @@ def test_ronnskar_purchases_use_one_powder_helper_only_at_the_six_reviewed_doses
         assert demand["amount"] == before["exchanges"][1]["amount"]
     assert doc.data == original
     assert execute_background_migration(result.value, target, provider, policy).value.data == result.value.data
+
+    ordinary = deepcopy(original[0])
+    ordinary["code"] = "ordinary-buyer"
+    ordinary["name"] = ordinary["exchanges"][0]["name"] = "Ordinary chemical buyer"
+    generic = execute_background_migration(doc.replace(data=[ordinary]), target, provider, policy)
+    assert generic.succeeded, generic.report.to_json()
+    (consumer,) = generic.value.data
+    assert consumer["exchanges"][1]["name"] == "Chemicals inorganic, at plant"
+    assert consumer["exchanges"][1]["amount"] == ordinary["exchanges"][1]["amount"]
 
     # Another buyer's dose and an exact duplicate must both block the entire import.
     for changes in (

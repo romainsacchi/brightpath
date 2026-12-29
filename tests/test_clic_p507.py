@@ -78,13 +78,18 @@ def test_three_p507_purchases_share_one_supply_and_reject_other_uses(version):
         (alias,) = link["runtime_code_aliases"]
         decision = decisions[key]
         assert decision["confidence"] == "medium"
-        assert {owner["code"], alias}.isdisjoint(fg["code"] for fg in decision["foregrounds"])
+        if key == "bp-1d21220403ae07ee":
+            assert "foregrounds" not in decision and decision["preserve_base_for_other_foregrounds"]
+            assert decision["witnesses"]["target"]["identity"][0] == "Chemicals inorganic, at plant"
+        else:
+            assert {owner["code"], alias}.isdisjoint(fg["code"] for fg in decision["foregrounds"])
         (scope,) = [
             entry
             for entry in reviewed_recipe_alternatives(decision)
             if entry["recipe_id"] == EXTRACTANT and entry["foregrounds"][0]["code"] == owner["code"]
         ]
         assert scope["runtime_foreground_codes"] == {alias: owner["code"]}
+        assert scope["confidence"] == "medium"
         assert scope["exchange_match"] == {"amount": amount, "comment": link["archived_comment"]}
         identity = dict(zip(FIELDS, owner["identity"], strict=True))
         purchase = dict(zip(FIELDS, note["archived_identity"], strict=True))

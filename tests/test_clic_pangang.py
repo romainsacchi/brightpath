@@ -312,7 +312,11 @@ def test_xichang_vent_requires_all_companions_and_fixed_amount_with_no_fallback_
         changed[i].update(update)
         assert not _convert("3.12", owner, _CALCIUM_OWNER[1], changed).succeeded
     # The unrelated refinery retains the signed native flare and its strict information-loss check.
-    other = _convert("3.12", owner, "ordinary-refinery", rows[-1:])
+    edited = _convert("3.12", owner, "edited-code", rows[-1:])
+    assert not edited.succeeded
+    assert any(i.code == "migration.uvek_supplier_quality_blocked" for i in edited.report.issues)
+    independent = {**owner, "identity": ["independent oil refinery", *owner["identity"][1:]]}
+    other = _convert("3.12", independent, "ordinary-refinery", rows[-1:])
     assert not other.succeeded
     assert any(i.code == "migration.technosphere_information_loss" for i in other.report.issues)
 

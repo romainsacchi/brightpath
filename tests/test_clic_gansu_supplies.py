@@ -168,6 +168,10 @@ def test_gansu_approval_binds_reported_basis_and_requires_a_positive_source(rule
         )
 
     assert checked(entry)
+    if rule_id == _CHEMICAL:
+        assert "foregrounds" not in decision
+        assert not checked(entry, {**decision, "preserve_base_for_other_foregrounds": False})
+        assert not checked(entry, {**decision, "supplier_evidence": []})
     for supply in (
         {"amount": -1, "unit": "unit"},
         {"amount": True, "unit": "meter"},

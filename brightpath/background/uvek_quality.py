@@ -22,6 +22,14 @@ REVIEW_FILE = "ecoinvent-3.12-to-uvek-2025-quality.json"
 STAGE = StageKind.BACKGROUND_MIGRATION
 OUTSIDE_FOREGROUND_SCOPE = "outside_foreground_scope"
 PROVISIONAL = "provisional"
+APPROVED_CONFIDENCE = ("medium", "high")
+
+
+def _unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate key in the UVEK supplier quality review.")
+    return fields
 
 
 @lru_cache(maxsize=1)
@@ -30,7 +38,7 @@ def load_uvek_quality_review():
     path = DATA_DIR / "migrations" / "uvek" / REVIEW_FILE
     try:
         raw = path.read_bytes()
-        payload = json.loads(raw)
+        payload = json.loads(raw, object_pairs_hook=_unique_fields)
     except (OSError, ValueError) as error:
         raise MigrationError(f"Could not load the UVEK supplier quality review {path.name}.") from error
     if not isinstance(payload, dict):
@@ -73,7 +81,7 @@ def load_uvek_quality_review():
             )
             or (
                 disposition == "keep"
-                and confidence not in ("medium", "high")
+                and confidence not in APPROVED_CONFIDENCE
                 and not (experimental and confidence == "low" and _valid_foreground_scope(foregrounds))
             )
             or (
@@ -92,12 +100,34 @@ def load_uvek_quality_review():
                 "provisional_recipe" in decision
                 and (
                     not experimental
-                    or not _valid_recipe_alternative_entry(decision["provisional_recipe"])
+                    or not _valid_recipe_alternative_entry(decision["provisional_recipe"], provisional=True)
                     or "exchange_match" in decision["provisional_recipe"]
                     or decision["provisional_recipe"]["foregrounds"] != decision.get("provisional_foregrounds")
                 )
             )
             or ("foregrounds" in decision and (disposition != "keep" or not _valid_foreground_scope(foregrounds)))
+            or (
+                "supplier_evidence" in decision
+                and (
+                    disposition != "keep"
+                    or foregrounds is not None
+                    or decision.get("alternatives_only")
+                    or not isinstance(decision["supplier_evidence"], list)
+                    or not decision["supplier_evidence"]
+                    or not all(isinstance(s, str) and s.strip() for s in decision["supplier_evidence"])
+                )
+            )
+            or not _valid_reviewed_purchases(decision, dependencies)
+            or (
+                "excluded_foregrounds" in decision
+                and (
+                    disposition != "keep"
+                    or foregrounds is not None
+                    or decision.get("alternatives_only")
+                    or not _valid_foreground_scope(decision["excluded_foregrounds"])
+                    or not decision.get("supplier_evidence")
+                )
+            )
             or (
                 "alternatives_only" in decision
                 and (
@@ -178,7 +208,9 @@ def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
             continue
         if alternative.get("recorded_waste_demand") and not _is_recorded_positive_waste(exchange):
             continue
-        if _matches_alternative_inputs(alternative, exchange, exchanges):
+        if _matches_alternative_inputs(alternative, owner, exchange, exchanges) and _matches_reviewed_purchases(
+            alternative, owner, exchange, exchanges
+        ):
             return alternative
     return None
 
@@ -186,10 +218,34 @@ def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
 def _alternative_owns(alternative, owner):
     if owner in alternative["foregrounds"]:
         return True
-    if owner is None:
+    if owner is None or not isinstance(owner.get("code"), str):
         return False
     source_code = alternative.get("runtime_foreground_codes", {}).get(owner["code"])
     return source_code is not None and {**owner, "code": source_code} in alternative["foregrounds"]
+
+
+def requires_exchange_review(decision, owner=None):
+    """Return whether the audit needs actual migrated purchases for a supplier or a particular owner."""
+    if "reviewed_purchases" in decision and (owner is None or owner in decision["foregrounds"]):
+        return True
+    return any(
+        ("exchange_match" in entry or "reviewed_purchases" in entry or entry.get("recorded_waste_demand"))
+        and (owner is None or _alternative_owns(entry, owner))
+        for entry in (*reviewed_native_alternatives(decision), *reviewed_recipe_alternatives(decision))
+    )
+
+
+def approval_scope(approval):
+    """Describe the evidence needed to reuse a selected, validated approval."""
+    if "required_inputs" in approval:
+        return "companion_inputs"
+    if "reviewed_purchases" in approval:
+        return "reviewed_purchases"
+    if "exchange_match" in approval:
+        return "exchange"
+    if approval.get("recorded_waste_demand"):
+        return "positive_waste"
+    return "foreground" if approval.get("foregrounds") else "supplier"
 
 
 def _valid_runtime_foreground_codes(alternative):
@@ -239,10 +295,219 @@ def _matches_exchange(exchange, match):
     amount = exchange.get("amount")
     return (
         exchange.get("type") == match.get("type", "technosphere")
+        and (exchange.get("formula") or None) == match.get("formula")
         and type(amount) in (int, float)
         and amount in _reviewed_amounts(match)
         and exchange.get("comment") == match.get("comment")
     )
+
+
+def _valid_reviewed_purchases(approval, dependencies=()):
+    """Each reviewed buyer code must have one complete set of signed purchases."""
+    if "reviewed_purchases" not in approval:
+        return True
+    groups = approval["reviewed_purchases"]
+    if (
+        not isinstance(groups, list)
+        or not groups
+        or not approval.get("foregrounds")
+        or {"exchange_match", "required_inputs", "runtime_foreground_codes"} & approval.keys()
+    ):
+        return False
+    products = {entry["code"]: entry["identity"][1] for entry in approval["foregrounds"]}
+    if len(products) != len(approval["foregrounds"]):
+        return False
+    optional = {"paired_input", "published_product", "published_loc", "separate_freight"}
+    seen = set()
+    for group in groups:
+        if not isinstance(group, dict) or group.keys() - optional != {
+            "codes",
+            "exchanges",
+            "production_amount",
+        }:
+            return False
+        codes, matches = group["codes"], group["exchanges"]
+        production = group["production_amount"]
+        if (
+            type(production) not in (int, float)
+            or not isfinite(production)
+            or production == 0
+            or not isinstance(codes, list)
+            or not codes
+            or not all(isinstance(code, str) and code for code in codes)
+            or len(codes) != len(set(codes))
+            or not set(codes).issubset(products)
+            or seen.intersection(codes)
+            or not isinstance(matches, list)
+            or not matches
+            or not all(_valid_exchange_match(match) for match in matches)
+        ):
+            return False
+        if "published_product" in group:
+            label = group["published_product"]
+            if not isinstance(label, str) or any(label.casefold() != products[code].casefold() for code in codes):
+                return False
+        if "published_loc" in group:
+            loc = group["published_loc"]
+            if type(loc) not in (int, float) or not isfinite(loc) or loc == production:
+                return False
+        if "separate_freight" in group:
+            if "paired_input" in group or not _valid_separate_freight(group["separate_freight"], dependencies):
+                return False
+        if "paired_input" in group:
+            # A retirement can be recognised by the corresponding purchased
+            # mass. Both rows may carry the source workbook's uncertainty.
+            pair = group["paired_input"]
+            if not (
+                len(matches) == 1
+                and matches[0]["amount"] < 0
+                and _valid_required_inputs([pair])
+                and pair["type"] == "technosphere"
+                and pair["amount"] == -matches[0]["amount"]
+                and any(
+                    witness.get("role") == "source"
+                    and witness.get("identity") == list(_identity(pair))
+                    and witness.get("reference_outputs") == [[1, True]]
+                    for witness in dependencies
+                )
+            ):
+                return False
+        seen.update(codes)
+    return seen == products.keys()
+
+
+def _valid_separate_freight(rows, dependencies):
+    """Require a positive freight service and a source witness for every separate leg."""
+    if not isinstance(rows, list) or not rows:
+        return False
+    for leg in rows:
+        if not isinstance(leg, dict) or leg.keys() != {"identity", "amount"}:
+            return False
+        identity, quantity = leg["identity"], leg["amount"]
+        if (
+            not isinstance(identity, list)
+            or len(identity) != 4
+            or not all(isinstance(value, str) and value.strip() for value in identity)
+            or identity[-1] != "ton kilometer"
+            or type(quantity) not in (int, float)
+            or not 0 < quantity < float("inf")
+            or not any(
+                ref.get("role") == "source"
+                and ref.get("identity") == identity
+                and ref.get("reference_outputs") == [[1, True]]
+                for ref in dependencies
+            )
+        ):
+            return False
+    return True
+
+
+def _matches_separate_freight(expected, exchanges):
+    """Preserve a plant-gate exception only with the complete recorded freight demand."""
+    remaining = list(expected)
+    for row in exchanges:
+        if row.get("type") not in ("technosphere", "substitution"):
+            continue
+        identity = _identity(row)
+        if identity[-1] != "ton kilometer":
+            continue
+        amount = row.get("amount")
+        if (
+            row["type"] != "technosphere"
+            or type(amount) not in (int, float)
+            or row.get("formula")
+            or row.get("uncertainty type", 0) not in (0, 1)
+            or row.get("loc", amount) != amount
+            or {"minimum", "maximum", "scale", "shape"}.intersection(row)
+        ):
+            return False
+        for i, leg in enumerate(remaining):
+            if tuple(leg["identity"]) == identity and amount in _reviewed_amounts(leg):
+                remaining.pop(i)
+                break
+        else:
+            return False
+    return not remaining
+
+
+def _matches_production(owner, exchanges, expected, group=None):
+    """Bind the signed denominator to the reviewed product, location and unit."""
+    outputs = [row for row in exchanges if row.get("type") == "production"]
+    if not owner or len(outputs) != 1:
+        return False
+    output = outputs[0]
+    group = group or {}
+    product, location, unit = _identity(output)[1:]
+    # A published spelling may differ only in case. A stale loc on a
+    # deterministic output is metadata, never an alternative denominator.
+    recorded_loc = (
+        "published_loc" in group
+        and output.get("uncertainty type") == 1
+        and type(output.get("loc")) in (int, float)
+        and output["loc"] == group["published_loc"]
+    )
+    # The owner already binds the activity name and code. A production
+    # exchange can have a different display name in the original workbook.
+    return (
+        (product == owner["identity"][1] or ("published_product" in group and product == group["published_product"]))
+        and (location, unit) == tuple(owner["identity"][2:])
+        and type(output.get("amount")) in (int, float)
+        and output["amount"] in (expected, _workbook_amount(expected))
+        and not output.get("formula")
+        and output.get("uncertainty type", 0) in (0, 1)
+        and (recorded_loc or output.get("loc", output["amount"]) == output["amount"])
+        and not {"minimum", "maximum", "scale", "shape"}.intersection(output)
+    )
+
+
+def _matches_reviewed_purchases(approval, owner, exchange, exchanges):
+    """Apply a buyer-specific correction only to the reviewed supplier lines, in any order."""
+    if "reviewed_purchases" not in approval:
+        return True
+    if owner is None or exchange is None or exchange.get("type") != "technosphere":
+        return False
+    group = next((item for item in approval["reviewed_purchases"] if owner["code"] in item["codes"]), None)
+    if not group or not _matches_production(owner, exchanges, group["production_amount"], group):
+        return False
+    if "separate_freight" in group and not _matches_separate_freight(group["separate_freight"], exchanges):
+        return False
+    expected = group["exchanges"]
+
+    def matches(candidate, match):
+        # Blank Excel comment cells may also be absent in the archive.
+        if candidate.get("comment") == "":
+            candidate = {**candidate, "comment": None}
+        return _matches_exchange(candidate, match)
+
+    if not expected or not any(matches(exchange, match) for match in expected):
+        return False
+    if pair := group.get("paired_input"):
+        paired = [
+            row
+            for row in exchanges
+            if row.get("type") in ("technosphere", "substitution") and _identity(row) == _identity(pair)
+        ]
+        if (
+            len(paired) != 1
+            or not matches(paired[0], pair)
+            or paired[0]["amount"] != -exchange["amount"]
+            or pair["unit"] != exchange.get("unit")
+        ):
+            return False
+    # Compare the complete multiset, including repeated quantities and both
+    # signs. Unrelated suppliers do not establish or invalidate this match.
+    identity = _identity(exchange)
+    remaining = list(expected)
+    for candidate in exchanges:
+        if candidate.get("type") not in ("technosphere", "substitution") or _identity(candidate) != identity:
+            continue
+        for i, match in enumerate(remaining):
+            if matches(candidate, match):
+                remaining.pop(i)
+                break
+        else:
+            return False
+    return not remaining
 
 
 def _is_recorded_positive_waste(exchange):
@@ -263,9 +528,18 @@ def _valid_native_alternative(decision):
     dependencies = decision.get("dependency_witnesses", ())
     if not all(_valid_native_alternative_entry(alternative, dependencies) for alternative in alternatives):
         return False
-    match_kinds = {"exchange_match" in entry for entry in alternatives}
-    return _alternative_scopes_are_disjoint(alternatives, decision.get("foregrounds", ())) and (
-        bool(decision.get("foregrounds")) or decision.get("alternatives_only") is True or len(match_kinds) == 1
+    return _valid_alternative_scopes(decision, alternatives)
+
+
+def _valid_alternative_scopes(decision, alternatives):
+    """Mix buyer and exchange exceptions only with an explicit disposition for other buyers."""
+    if not _alternative_scopes_are_disjoint(alternatives, decision.get("foregrounds", ())):
+        return False
+    return (
+        bool(decision.get("foregrounds"))
+        or decision.get("alternatives_only") is True
+        or len({"exchange_match" in entry for entry in alternatives}) == 1
+        or (decision.get("preserve_base_for_other_foregrounds") is True and bool(decision.get("supplier_evidence")))
     )
 
 
@@ -286,13 +560,15 @@ def _alternative_scopes_are_disjoint(alternatives, whole_foregrounds=()):
 
 
 def _valid_native_alternative_entry(alternative, dependencies=()):
-    required = {"target_witness", "foregrounds", "reason", "evidence"}
+    required = {"target_witness", "foregrounds", "reason", "evidence", "confidence"}
     bases = {"conversion_factor", "mass_basis", "recorded_energy_unit", "recorded_waste_demand"}
-    optional = bases | {"exchange_match", "runtime_foreground_codes", "required_inputs"}
+    optional = bases | {"exchange_match", "runtime_foreground_codes", "required_inputs", "reviewed_purchases"}
     if not (
         isinstance(alternative, dict)
         and required <= alternative.keys() <= required | optional
+        and alternative["confidence"] in APPROVED_CONFIDENCE
         and _valid_foreground_scope(alternative["foregrounds"])
+        and _valid_reviewed_purchases(alternative, dependencies)
         and _valid_runtime_foreground_codes(alternative)
         and isinstance(alternative["reason"], str)
         and alternative["reason"].strip()
@@ -338,8 +614,10 @@ def _valid_source_split(split, amount):
 def _valid_exchange_match(match):
     return (
         isinstance(match, dict)
-        and match.keys() in ({"comment", "amount"}, {"comment", "amount", "source_split"})
+        and match.keys()
+        in ({"comment", "amount"}, {"comment", "amount", "source_split"}, {"comment", "amount", "formula"})
         and (match["comment"] is None or (isinstance(match["comment"], str) and bool(match["comment"].strip())))
+        and ("formula" not in match or (isinstance(match["formula"], str) and bool(match["formula"].strip())))
         and type(match["amount"]) in (int, float)
         and isfinite(match["amount"])
         and match["amount"] != 0
@@ -555,7 +833,11 @@ def _valid_alternative_inputs(alternative, dependencies=()):
     )
 
 
-def _matches_alternative_inputs(alternative, exchange, exchanges):
+def _matches_alternative_inputs(alternative, owner, exchange, exchanges):
+    if "production_amount" in alternative and not _matches_production(
+        owner, exchanges, alternative["production_amount"]
+    ):
+        return False
     whole_balance = "reported_waste_mass" in alternative or _paired_credit(alternative) is not None
     if whole_balance or "reported_supply" in alternative:
         # Published quantities are per unit of product. Audit snapshots can omit production.
@@ -603,7 +885,8 @@ def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
             item
             for item in reviewed_recipe_alternatives(decision)
             if _alternative_owns(item, owner)
-            and _matches_alternative_inputs(item, exchange, exchanges)
+            and _matches_alternative_inputs(item, owner, exchange, exchanges)
+            and _matches_reviewed_purchases(item, owner, exchange, exchanges)
             and ("corrected_amount" not in item or _fixed_demand(exchange))
         ),
         None,
@@ -623,10 +906,7 @@ def _valid_recipe_alternative(decision):
     ):
         return False
     scoped = (*alternatives, *reviewed_native_alternatives(decision))
-    match_kinds = {"exchange_match" in item for item in scoped}
-    return _alternative_scopes_are_disjoint(scoped, decision.get("foregrounds", ())) and (
-        bool(decision.get("foregrounds")) or decision.get("alternatives_only") is True or len(match_kinds) == 1
-    )
+    return _valid_alternative_scopes(decision, scoped)
 
 
 def _valid_reported_supply(alternative):
@@ -649,16 +929,37 @@ def _valid_reported_supply(alternative):
     )
 
 
-def _valid_recipe_alternative_entry(alternative, dependencies=()):
+def _valid_recipe_alternative_entry(alternative, dependencies=(), *, provisional=False):
     if not isinstance(alternative, dict):
         return False
     corrections = {"corrected_amount", "reported_waste_mass"} & alternative.keys()
-    optional = {"exchange_match", "runtime_foreground_codes", "required_inputs", "reported_supply"}
+    optional = {
+        "exchange_match",
+        "runtime_foreground_codes",
+        "required_inputs",
+        "reported_supply",
+        "reviewed_purchases",
+    }
+    if "production_amount" in alternative:
+        amount = alternative["production_amount"]
+        if (
+            "required_inputs" not in alternative
+            or type(amount) not in (int, float)
+            or not isfinite(amount)
+            or not amount
+        ):
+            return False
+        optional.add("production_amount")
+    if not provisional:
+        if alternative.get("confidence") not in APPROVED_CONFIDENCE:
+            return False
+        optional.add("confidence")
     return (
         len(corrections) <= 1
         and alternative.keys() - optional - corrections
         == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
         and _valid_foreground_scope(alternative["foregrounds"])
+        and _valid_reviewed_purchases(alternative, dependencies)
         and _valid_alternative_inputs(alternative, dependencies)
         and ("reported_supply" not in alternative or _valid_reported_supply(alternative))
         and (
@@ -751,7 +1052,12 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
         and source_reference == factor == 1
         and sign_review.get("source_sign") == sign_review.get("target_sign") == 1
         and source_unit == target_unit == "kilogram"
-        and decision.get("foregrounds")
+        # A separate approval for the ordinary product may coexist with
+        # the exact count or length. It cannot stand in for that purchase.
+        and (
+            decision.get("foregrounds")
+            or (decision.get("preserve_base_for_other_foregrounds") is True and decision.get("supplier_evidence"))
+        )
         and decision["confidence"] in {"medium", "high"}
         and _valid_reported_supply(alternative)
         and recipe
@@ -860,6 +1166,20 @@ def _reviewed_owner(foreground):
     return {"code": foreground.get("code"), "identity": list(_identity(foreground))} if foreground else None
 
 
+def _reserved_buyer(owner, foregrounds, aliases=None):
+    """Block a general fallback when either identifier still points to a special buyer.
+
+    Applying the special approval still requires both the code and the full identity.
+    Editing just one must not silently turn an exception into an ordinary purchase.
+    """
+    if not owner:
+        return False
+    code = owner.get("code")
+    if aliases and isinstance(code, str):
+        code = aliases.get(code, code)
+    return any(code == entry["code"] or owner["identity"] == entry["identity"] for entry in foregrounds)
+
+
 def supplier_review(
     resource, candidates, decisions, source, target, *, foreground: Mapping | None = None, exchange=None
 ):
@@ -873,6 +1193,14 @@ def supplier_review(
     decision = decisions.get(rule_id)
     owner = _reviewed_owner(foreground)
     exchanges = foreground.get("exchanges", ()) if foreground else ()
+    if exchange is not None and _identity(exchange) != _identity(rule["source"]):
+        return OUTSIDE_FOREGROUND_SCOPE, rule_id, "The purchase does not reference the reviewed supplier."
+    if decision and _reserved_buyer(owner, decision.get("excluded_foregrounds", ())):
+        return (
+            OUTSIDE_FOREGROUND_SCOPE,
+            rule_id,
+            "This foreground uses the supplier label for a different function. Its source correction is required.",
+        )
     alternative = native_alternative_for_owner(decision or {}, owner, exchange=exchange, exchanges=exchanges)
     sign_review = rule.get("reference_flow_sign_review", {})
     # An exact exchange's native substitute uses its own target reference
@@ -932,11 +1260,10 @@ def supplier_review(
     ):
         return "stale", rule_id, "The quantity correction requires an exact foreground recipe approval."
     scoped_alternatives = (*alternatives, *recipe_alternatives)
-    exchange_only = (
-        not scope and scoped_alternatives and all("exchange_match" in entry for entry in scoped_alternatives)
-    )
     if scope or scoped_alternatives:
         if alternative:
+            if alternative.get("confidence") not in APPROVED_CONFIDENCE:
+                return "stale", rule_id, "The selected native supplier needs its own medium or high confidence review."
             outputs = witnesses["source"].get("reference_outputs")
             source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
             if (
@@ -949,6 +1276,8 @@ def supplier_review(
                 return "stale", rule_id, "The native alternative requires a verified unit basis and reference sign."
             return "keep", rule_id, alternative["reason"]
         if recipe_alternative := recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
+            if recipe_alternative.get("confidence") not in APPROVED_CONFIDENCE:
+                return "stale", rule_id, "The selected recipe needs its own medium or high confidence review."
             recovered = sign_review.get("scoped_recovered_input")
             if recovered == {"recipe_ref": recipe_alternative["recipe_id"]} and not _fixed_demand(exchange):
                 return OUTSIDE_FOREGROUND_SCOPE, rule_id, "The recovered input requires the reviewed fixed demand."
@@ -958,10 +1287,18 @@ def supplier_review(
         if decision.get("alternatives_only"):
             # None of the reviewed alternatives matched. Never use the base candidate.
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, decision["reason"]
-        if decision.get("preserve_base_for_other_foregrounds"):
-            # The original supplier remains approved, but it must not mask a
-            # changed exchange in an owner with a separately identified intent.
-            exchange_only = any(_alternative_owns(entry, owner) for entry in scoped_alternatives)
+        if any("reviewed_purchases" in item and _alternative_owns(item, owner) for item in scoped_alternatives):
+            return OUTSIDE_FOREGROUND_SCOPE, rule_id, "The reviewed supplier purchases for this buyer changed."
+        if not scope and any(
+            _reserved_buyer(owner, entry["foregrounds"], entry.get("runtime_foreground_codes"))
+            for entry in scoped_alternatives
+        ):
+            return OUTSIDE_FOREGROUND_SCOPE, rule_id, "A separate review is required for this buyer and purchase."
+        exchange_only = (
+            not scope
+            and not decision.get("preserve_base_for_other_foregrounds")
+            and all("exchange_match" in entry for entry in scoped_alternatives)
+        )
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
                 provisional_recipe = decision.get("provisional_recipe")
@@ -971,8 +1308,12 @@ def supplier_review(
                     return "stale", rule_id, "The provisional recipe changed since its scope was recorded."
                 return PROVISIONAL, rule_id, decision["provisional_reason"]
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, "This supplier approval is limited to its reviewed foregrounds."
+        if not _matches_reviewed_purchases(decision, owner, exchange, exchanges):
+            return OUTSIDE_FOREGROUND_SCOPE, rule_id, "The reviewed supplier purchases for this buyer changed."
     if disposition == "keep" and decision["confidence"] == "low":
         return PROVISIONAL, rule_id, decision["reason"]
+    if disposition == "keep" and decision.get("confidence") not in APPROVED_CONFIDENCE:
+        return "stale", rule_id, "A retained supplier requires medium or high confidence."
     return disposition, rule_id, decision["reason"]
 
 
@@ -997,6 +1338,12 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
             candidates = index.get(identity, ())
             assessment = supplier_review(resource, candidates, decisions, source, target)
             decision = decisions.get(assessment[1], {})
+            review_each_purchase = (
+                assessment[0] == OUTSIDE_FOREGROUND_SCOPE
+                or "excluded_foregrounds" in decision
+                or "native_alternative" in decision
+                or "recipe_alternative" in decision
+            )
             grouped = defaultdict(list)
             for dataset_index, exchange_index in uses:
                 dataset = data[dataset_index]
@@ -1009,10 +1356,7 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     supplier_review(
                         resource, candidates, decisions, source, target, foreground=dataset, exchange=exchange
                     )
-                    if assessment[0] == OUTSIDE_FOREGROUND_SCOPE
-                    or alternate
-                    or recipe_alternate
-                    or decision.get("preserve_base_for_other_foregrounds")
+                    if review_each_purchase
                     else assessment
                 )
                 if outcome[0] == "keep" and alternate:
@@ -1049,8 +1393,10 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):
                         selected = rule
-                        evidence = decision.get(
-                            "foreground_scope_evidence", rule.get("reference_flow_sign_review", {}).get("evidence", [])
+                        evidence = (
+                            decision.get("supplier_evidence")
+                            or decision.get("foreground_scope_evidence")
+                            or rule.get("reference_flow_sign_review", {}).get("evidence", [])
                         )
                     else:
                         selected = None
@@ -1059,15 +1405,19 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                             selected,
                             {"rationale": outcome[2], "evidence": evidence},
                         )
-                grouped[outcome, alternate is not None].append(f"datasets[{dataset_index}].exchanges[{exchange_index}]")
-            for ((disposition, rule_id, reason), uses_native_alternative), paths in grouped.items():
+                approval = alternate or recipe_alternate or decision
+                rating = approval.get("confidence") if outcome[0] == "keep" else None
+                scope = approval_scope(approval) if outcome[0] == "keep" else None
+                grouped[outcome, alternate is not None, rating, scope].append(
+                    f"datasets[{dataset_index}].exchanges[{exchange_index}]"
+                )
+            for ((disposition, rule_id, reason), uses_native_alternative, confidence, scope), paths in grouped.items():
                 accepted = disposition in ("keep", "omit")
                 provisional = disposition == PROVISIONAL
                 if provisional:
                     severity, code, confidence = Severity.WARNING, "migration.uvek_supplier_quality_provisional", "low"
                 elif accepted:
                     severity, code = Severity.INFO, "migration.uvek_supplier_quality_approved"
-                    confidence = decisions.get(rule_id, {}).get("confidence") if disposition == "keep" else None
                 else:
                     severity, code, confidence = Severity.ERROR, "migration.uvek_supplier_quality_blocked", None
                 decision = decisions.get(rule_id, {})
@@ -1078,6 +1428,8 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     "confidence": confidence,
                     "matching_paths": paths,
                 }
+                if scope:
+                    details["approval_scope"] = scope
                 if disposition == "keep" and not uses_native_alternative and "foreground_quantity_basis" in decision:
                     details["foreground_quantity_basis"] = decision["foreground_quantity_basis"]
                 issues.append(

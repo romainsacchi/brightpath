@@ -38,6 +38,56 @@ def rule(rule_id):
     return next(row for row in load_uvek_technosphere_resource()["replace"] if row["id"] == rule_id)
 
 
+def reviewed_production(approval, owner):
+    """Return the signed output against which the buyer's dose was reviewed."""
+    return next(
+        (
+            group["production_amount"]
+            for group in approval.get("reviewed_purchases", ())
+            if owner["code"] in group["codes"]
+        ),
+        1,
+    )
+
+
+def reviewed_lines(approval, owner, demand):
+    """Build the signed supplier lines declared for one approved code, in recorded order."""
+    for group in approval.get("reviewed_purchases", ()):
+        if owner["code"] in group["codes"]:
+            return [{**demand, **{k: v for k, v in line.items() if k != "source_split"}} for line in group["exchanges"]]
+    assert "reviewed_purchases" not in approval
+    return [demand]
+
+
+def recorded_purchases(rule_id, code, *, original=None):
+    """Use the actual signed lines for an approval, optionally before a version split."""
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (matches,) = [
+        group["exchanges"]
+        for approval in (
+            decision,
+            *uvek_quality.reviewed_native_alternatives(decision),
+            *uvek_quality.reviewed_recipe_alternatives(decision),
+        )
+        for group in approval.get("reviewed_purchases", ())
+        if code in group["codes"]
+    ]
+    demand = original or {**rule(rule_id)["source"], "type": "technosphere"}
+    return [
+        {
+            **demand,
+            "amount": (line["source_split"] if original else line)["amount"],
+            "comment": line["comment"],
+        }
+        for line in matches
+    ]
+
+
+def recorded_purchase(rule_id, code):
+    (purchase,) = recorded_purchases(rule_id, code)
+    return purchase
+
+
 def paired_workbook_owners(owners):
     """Check both approved codes per activity and return its original workbook entry."""
     original, published = [], []
@@ -4533,7 +4583,7 @@ def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
     cases = (
         ("bp-a45f636175b4b6da", "Anode, lithium-ion battery, graphite, at plant", "CN", 0.4011),
         ("bp-487660780788dc2f", "Separator, lithium-ion battery, at plant", "CN", 0.053655),
-        ("bp-e6c0494c59f30a9a", "Polyethylene, LDPE, granulate, at plant", "RER", 0.07329),
+        ("bp-e6c0494c59f30a9a", "LDPE granulate, delivered to converter", "US", 0.07329),
     )
     identity = {
         "name": "battery cell, li-ion supply",
@@ -4542,18 +4592,26 @@ def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
         "unit": "kilogram",
     }
     exchanges = [{**identity, "type": "production", "amount": 1}]
-    exchanges.extend({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
-    owner = {**identity, "code": "2248e649f79f5c2687f06b4fc254b503", "exchanges": exchanges}
+    code = "2248e649f79f5c2687f06b4fc254b503"
+    exchanges.append(recorded_purchase(cases[0][0], code))
+    exchanges.extend(
+        {**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases[1:]
+    )
+    owner = {**identity, "code": code, "exchanges": exchanges}
     doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
     before = deepcopy(doc.data)
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
     moved = execute_background_migration(doc, TARGET, provider, policy)
     assert moved.succeeded, moved.report.to_json()
-    (out,) = moved.value.data
-    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
-        (name, location, "kilogram", amount) for _, name, location, amount in cases
+    out, resin = moved.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:3]] == [
+        (name, location, "kilogram", amount) for _, name, location, amount in cases[:2]
     ]
+    polymer = out["exchanges"][3]
+    assert resin["brightpath_conversion"]["recipe_id"] == "delivered-ldpe-granulate-us"
+    assert resin["name"].startswith(cases[-1][1]) and polymer["input"][1] == resin["code"]
+    assert (polymer["location"], polymer["unit"], polymer["amount"]) == ("US", "kilogram", 0.07329)
     assert doc.data == before
 
     unrelated = doc.replace(data=[{**owner, "code": "unreviewed-battery-cell"}])
@@ -4563,7 +4621,7 @@ def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
         issue.details["rule_id"]
         for issue in blocked.report.issues
         if issue.details.get("disposition") == "outside_foreground_scope"
-    } == {key for key, *_ in cases}
+    } == {key for key, *_ in cases[:2]}
 
 
 @pytest.mark.parametrize(
@@ -6723,8 +6781,11 @@ def test_nanoparticle_gases_keep_mass_and_do_not_apply_to_unreviewed_foregrounds
         "unit": "kilogram",
     }
     exchanges = [
-        {**rule(rule_id)["source"], "type": "technosphere", "amount": amount, "formula": "dose"}
-        for rule_id, amount in gases
+        recorded_purchase(gases[0][0], code),
+        *(
+            {**rule(rid)["source"], "type": "technosphere", "amount": amount, "formula": "dose"}
+            for rid, amount in gases[1:]
+        ),
     ]
     data = [{**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges]}]
     document = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -6738,7 +6799,8 @@ def test_nanoparticle_gases_keep_mass_and_do_not_apply_to_unreviewed_foregrounds
         "Helium, at plant",
     ]
     assert [e["amount"] for e in mapped] == [amount for _, amount in gases]
-    assert all(e["unit"] == "kilogram" and e["formula"] == "dose" for e in mapped)
+    assert all(e["unit"] == "kilogram" for e in mapped)
+    assert [e.get("formula") for e in mapped] == [None, "dose", "dose"]
     unrelated = document.replace(data=[{**data[0], "code": "not-reviewed"}])
     refused = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
     assert not refused.succeeded and refused.value is unrelated and not refused.report.changes
@@ -6757,14 +6819,19 @@ def test_organometallic_pvdf_uses_reviewed_reagents_without_changing_the_recipe(
         ("bp-6850bc6a799c3090", 0.13, "Hydrogen production, steam methane reforming of natural gas, 25 bar"),
         ("bp-12a50a02dac97d63", 0.1, "Sodium tetrahydroborate, at plant"),
     )
+    code = "c074980cd8bb5916835fe2df8a532cb2"
     inputs = [
-        {**rule(rid)["source"], "type": "technosphere", "amount": amount, "formula": "as published"}
+        (
+            recorded_purchase(rid, code)
+            if rid == "bp-6850bc6a799c3090"
+            else {**rule(rid)["source"], "type": "technosphere", "amount": amount, "formula": "as published"}
+        )
         for rid, amount, _ in reagents
     ]
     data = [
         {
             **identity,
-            "code": "c074980cd8bb5916835fe2df8a532cb2",
+            "code": code,
             "exchanges": [{**identity, "type": "production", "amount": 1}, *inputs],
         }
     ]
@@ -6776,7 +6843,8 @@ def test_organometallic_pvdf_uses_reviewed_reagents_without_changing_the_recipe(
     assert len(result.value.data) == 1
     converted = result.value.data[0]["exchanges"][1:]
     assert [(x["name"], x["amount"]) for x in converted] == [(name, amount) for _, amount, name in reagents]
-    assert all(x["unit"] == "kilogram" and x["formula"] == "as published" for x in converted)
+    assert all(x["unit"] == "kilogram" for x in converted)
+    assert [x.get("formula") for x in converted] == ["as published", "as published", None, "as published"]
     other = document.replace(data=[{**data[0], "code": "unreviewed-pvdf"}])
     rejected = execute_background_migration(other, TARGET, provider, permissive)
     assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
@@ -6846,13 +6914,17 @@ def test_gas_phase_pvdf_restores_copper_and_reuses_only_the_reviewed_carbon_grad
             "exchanges": [
                 {**identity, "type": "production", "amount": 1},
                 *(
-                    {
-                        **rule(rule_id)["source"],
-                        "type": "technosphere",
-                        "database": "ecoinvent-3.12-cutoff",
-                        "amount": amount,
-                        "formula": "dose",
-                    }
+                    (
+                        recorded_purchase(rule_id, "ae76be8e81a05d15882c743338194025")
+                        if rule_id == "bp-f23821c38567da88"
+                        else {
+                            **rule(rule_id)["source"],
+                            "type": "technosphere",
+                            "database": "ecoinvent-3.12-cutoff",
+                            "amount": amount,
+                            "formula": "dose",
+                        }
+                    )
                     for rule_id, amount in materials
                 ),
             ],
@@ -6870,7 +6942,8 @@ def test_gas_phase_pvdf_restores_copper_and_reuses_only_the_reviewed_carbon_grad
     assert copper["name"] == "Copper, at regional storage"
     assert wax["name"] == "Paraffin, at plant"
     assert [x["amount"] for x in (carbon, copper, wax)] == [amount for _, amount in materials]
-    assert all(x["unit"] == "kilogram" and x["formula"] == "dose" for x in (carbon, copper, wax))
+    assert all(x["unit"] == "kilogram" for x in (carbon, copper, wax))
+    assert [x.get("formula") for x in (carbon, copper, wax)] == ["dose", "dose", None]
     other = document.replace(data=[{**data[0], "code": "unreviewed-pvdf"}])
     rejected = execute_background_migration(other, TARGET, provider, policy)
     assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
@@ -7437,13 +7510,14 @@ def test_salt_pond_machine_uses_public_fuel_basis_with_native_supplier():
     assert len(paired_workbook_owners(decision["foregrounds"])) == 6
     reviewed = decision["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), reviewed["identity"], strict=True))
-    demand = {**mapping["source"], "type": "technosphere", "amount": 0.5}
+    (demand,) = reviewed_lines(decision, reviewed, {**mapping["source"], "type": "technosphere"})
+    production = {**identity, "type": "production", "amount": reviewed_production(decision, reviewed)}
     original = foreground(demand).replace(
         data=[
             {
                 **identity,
                 "code": reviewed["code"],
-                "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+                "exchanges": [production, demand],
             }
         ]
     )
@@ -7453,7 +7527,11 @@ def test_salt_pond_machine_uses_public_fuel_basis_with_native_supplier():
     (exchange,) = [exchange for exchange in converted["exchanges"] if exchange["type"] == "technosphere"]
     assert exchange["name"] == "Diesel, burned in building machine, average"
     assert exchange["unit"] == "megajoule"
-    assert exchange["amount"] == pytest.approx(898.8)
+    assert exchange["amount"] == pytest.approx(demand["amount"] * 1797.6)
+    changed = {**original.data[0], "exchanges": [production, {**demand, "amount": demand["amount"] * 2}]}
+    assert not execute_background_migration(
+        original.replace(data=[changed]), TARGET, PackageCatalogProvider(), MigrationPolicy.permissive()
+    ).succeeded
     assert original.data[0]["exchanges"][1] == demand
 
 
@@ -7511,8 +7589,12 @@ def test_shift_tantalum_capacitor_uses_direct_pig_iron_and_grade_specific_powder
     resource = load_uvek_technosphere_resource()
     assert retired not in resource["recipes"]
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
-    tantalum_scopes = decisions[tantalum]["foregrounds"]
-    scopes = [scope for scope in decisions[pig_iron[1]]["foregrounds"] if scope in tantalum_scopes]
+    assert "foregrounds" not in decisions[tantalum]
+    scopes = [
+        scope
+        for scope in decisions[pig_iron[1]]["foregrounds"]
+        if scope["identity"][0].startswith("capacitor production, tantalum, for through-hole")
+    ]
     assert len(paired_workbook_owners(scopes)) == 6
     assert all(scope in decisions[pig_iron[0]]["foregrounds"] for scope in scopes)
     owner = scopes[0]
@@ -7604,21 +7686,23 @@ def test_existing_native_plant_stays_scoped_to_reviewed_clic_foreground(
     policy = MigrationPolicy.permissive()
     for scope in approval["foregrounds"]:
         identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+        purchases = reviewed_lines(approval, scope, exchange)
         document = foreground(exchange).replace(
             data=[
                 {
                     **identity,
                     "code": scope["code"],
-                    "exchanges": [{**identity, "type": "production", "amount": 1}, deepcopy(exchange)],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, *deepcopy(purchases)],
                 }
             ]
         )
         result = execute_background_migration(document, TARGET, catalog, policy)
         assert result.succeeded, result.report.to_json()
         (activity,) = result.value.data
-        converted = activity["exchanges"][1]
-        assert (converted["name"], converted["location"], converted["amount"]) == (target_name, target_location, 0.0125)
-        assert document.data[0]["exchanges"][1] == exchange
+        assert [(e["name"], e["location"], e["amount"]) for e in activity["exchanges"][1:]] == [
+            (target_name, target_location, purchase["amount"]) for purchase in purchases
+        ]
+        assert document.data[0]["exchanges"][1:] == purchases
     other = foreground(exchange)
     blocked = execute_background_migration(other, TARGET, catalog, policy)
     assert not blocked.succeeded and blocked.value is other
@@ -7753,12 +7837,13 @@ def test_nickel_hydrogen_sulfide_reuses_the_helper_only_for_reviewed_purchases()
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
     for scope in approval["foregrounds"]:
         identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
-        doc = foreground(exchange).replace(
+        purchase = recorded_purchase(rule_id, scope["code"])
+        doc = foreground(purchase).replace(
             data=[
                 {
                     **identity,
                     "code": scope["code"],
-                    "exchanges": [{**identity, "type": "production", "amount": 1}, deepcopy(exchange)],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, deepcopy(purchase)],
                 }
             ]
         )
@@ -7767,8 +7852,8 @@ def test_nickel_hydrogen_sulfide_reuses_the_helper_only_for_reviewed_purchases()
         activity, helper = result.value.data
         demand = activity["exchanges"][1]
         assert helper["brightpath_conversion"]["recipe_id"] == "clic-hydrogen-sulphide-with-refinery-sulphur"
-        assert (demand["amount"], demand["unit"], demand["name"]) == (exchange["amount"], "kilogram", helper["name"])
-        assert doc.data[0]["exchanges"][1] == exchange
+        assert (demand["amount"], demand["unit"], demand["name"]) == (purchase["amount"], "kilogram", helper["name"])
+        assert doc.data[0]["exchanges"][1] == purchase
     doc = foreground(exchange)
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc
@@ -7909,7 +7994,7 @@ def test_shehong_steam_purchase_and_sulfate_credit_preserve_signed_amounts():
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     inputs = [
         {**rule(steam)["source"], "type": "technosphere", "amount": 2},
-        {**rule(sulfate)["source"], "type": "technosphere", "amount": -3},
+        recorded_purchase(sulfate, owner["code"]),
     ]
     unreviewed = foreground(*inputs)
     reviewed = unreviewed.replace(
@@ -7924,8 +8009,9 @@ def test_shehong_steam_purchase_and_sulfate_credit_preserve_signed_amounts():
     (dataset,) = converted.value.data
     assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
         ("Heat, unspecific, in chemical plant", "megajoule", 2),
-        ("Sodium sulphate, from natural sources, at plant", "kilogram", -3),
+        ("Sodium sulphate, from natural sources, at plant", "kilogram", inputs[1]["amount"]),
     ]
+    assert inputs[1]["amount"] in (-1.92, -1.72, -2.27)
     assert reviewed.data[0]["exchanges"][1:] == inputs
 
     blocked = execute_background_migration(unreviewed, TARGET, catalog, policy)
@@ -8005,12 +8091,12 @@ def test_paired_forest_ethanol_uses_existing_caustic_soda_and_dry_wood(code, fee
         "type": "technosphere",
         "amount": 0.125,
     }
-    wood = {**rule("bp-22fb05598c337210")["source"], "type": "technosphere", "amount": 4}
     is_non_residual = feedstock != "forest residues"
+    wood = recorded_purchases("bp-22fb05598c337210", code) if is_non_residual else []
     dataset = {
         **identity,
         "code": code,
-        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase, *([wood] if is_non_residual else [])],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase, *wood],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
     doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
@@ -8026,13 +8112,24 @@ def test_paired_forest_ethanol_uses_existing_caustic_soda_and_dry_wood(code, fee
     assert all(x["unit"] == "kilogram" and x["amount"] > 0 for x in caustic)
     assert sum(x["amount"] for x in caustic) == pytest.approx(purchase["amount"])
     assert [(x["name"], x["amount"]) for x in links if x not in caustic] == (
-        [("Spruce wood, chipping and drying", wood["amount"])] if is_non_residual else []
+        [("Spruce wood, chipping and drying", 3.901221594640746)] if is_non_residual else []
     )
     assert doc.data == before
 
     outside = doc.replace(data=[{**dataset, "code": "unreviewed-forest-ethanol"}])
-    blocked = execute_background_migration(outside, TARGET, provider, policy)
-    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+    other = execute_background_migration(outside, TARGET, provider, policy)
+    if is_non_residual:
+        assert not other.succeeded and other.value is outside and not other.report.changes
+        assert any(issue.details.get("rule_id") == "bp-22fb05598c337210" for issue in other.report.issues)
+    else:
+        assert other.succeeded
+        assert other.value.data[0]["exchanges"][1:] == caustic
+        approvals = {
+            issue.details["rule_id"]: issue.details["approval_scope"]
+            for issue in other.report.issues
+            if issue.code == "migration.uvek_supplier_quality_approved"
+        }
+        assert approvals["bp-d7d358d48a007a28"] == approvals["bp-c7663e128351eb8f"] == "supplier"
 
 
 def test_sputtering_restores_factory_gate_paper_and_board_after_box_market_split():
@@ -8580,8 +8677,13 @@ def test_airframes_and_tanks_share_prepreg_and_battery_packs_use_moulded_composi
     datasets = []
     for scope in (*unique_buyers.values(), decision["foregrounds"][0]):
         identity = dict(zip(fields, scope["identity"], strict=True))
+        purchase = recorded_purchase(rule_id, scope["code"]) if scope in prepreg["foregrounds"] else demand
         datasets.append(
-            {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+            }
         )
     document = foreground(demand).replace(data=datasets)
     provider = PackageCatalogProvider()
@@ -8595,7 +8697,19 @@ def test_airframes_and_tanks_share_prepreg_and_battery_packs_use_moulded_composi
     assert len(helpers) == 2
     assert {item["exchanges"][1]["input"][1] for item in buyers} == {by_recipe[prepreg["recipe_id"]]}
     assert battery["exchanges"][1]["input"][1] == by_recipe["clic-battery-pack-moulded-carbon-fibre-composite"]
-    assert all(item["exchanges"][1]["amount"] == 2 for item in (*buyers, battery))
+    assert sorted(item["exchanges"][1]["amount"] for item in buyers) == pytest.approx(
+        [
+            29.4,
+            37.4,
+            636.9931908070932,
+            637.2892479343969,
+            639.5027372418376,
+            668.3,
+            4145.548667922652,
+            5131.987369414013,
+        ]
+    )
+    assert battery["exchanges"][1]["amount"] == 2
     assert document.data == datasets
 
     unreviewed = document.replace(data=[{**datasets[0], "code": "unreviewed-composite-buyer"}])
@@ -8613,8 +8727,8 @@ def test_bat4ever_coating_solvent_preserves_purchase_and_recovery_credit():
     )
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
-    supplier = {**rule(rule_id)["source"], "type": "technosphere"}
-    inputs = [{**supplier, "amount": 1.0}, {**supplier, "amount": -0.95}]
+    inputs = recorded_purchases(rule_id, owner["code"])
+    assert [e["amount"] for e in inputs] == [0.214, -0.2033]
     activities = [
         {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, *inputs]}
     ]
@@ -8628,8 +8742,8 @@ def test_bat4ever_coating_solvent_preserves_purchase_and_recovery_credit():
     converted, solvent = result.value.data
     assert solvent["brightpath_conversion"]["recipe_id"] == "uvek-nmp-methylamine-supplier-correction"
     assert [(e["input"][1], e["amount"]) for e in converted["exchanges"][1:]] == [
-        (solvent["code"], 1.0),
-        (solvent["code"], -0.95),
+        (solvent["code"], 0.214),
+        (solvent["code"], -0.2033),
     ]
     amines = {e["name"]: e["amount"] for e in solvent["exchanges"] if e["type"] == "technosphere"}
     assert amines["Methylamine, at plant"] == 0.32961
@@ -8664,7 +8778,11 @@ def test_fuel_station_approves_sludge_treatment_for_verified_foregrounds(sludge_
     exchanges = [
         {**identity, "type": "production", "amount": 1},
         {**rule(municipal)["source"], "type": "technosphere", "amount": -2},
-        {**rule(sludge)["source"], "type": "technosphere", "amount": 3 if sludge_is_credit else -3},
+        (
+            {**rule(sludge)["source"], "type": "technosphere", "amount": 3}
+            if sludge_is_credit
+            else recorded_purchase(sludge, station["code"])
+        ),
     ]
     document = foreground().replace(data=[{**identity, "code": station["code"], "exchanges": exchanges}])
     catalog = PackageCatalogProvider()
@@ -8682,7 +8800,7 @@ def test_fuel_station_approves_sludge_treatment_for_verified_foregrounds(sludge_
     (dataset,) = migrated.value.data
     assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
         ("Disposal, municipal solid waste, 22.9% water, to municipal incineration", "kilogram", 2),
-        ("Disposal, separator sludge, 90% water, to hazardous waste incineration", "kilogram", 3),
+        ("Disposal, separator sludge, 90% water, to hazardous waste incineration", "kilogram", -exchanges[2]["amount"]),
     ]
 
 
@@ -8692,7 +8810,7 @@ def test_station_useful_heat_and_oily_runoff_use_existing_uvek_suppliers():
     owner = decisions[heat]["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     inputs = [
-        {**rule(heat)["source"], "type": "technosphere", "amount": 2},
+        recorded_purchase(heat, owner["code"]),
         {**rule(runoff)["source"], "type": "technosphere", "amount": -3},
     ]
     outside = foreground(*inputs)
@@ -8707,7 +8825,7 @@ def test_station_useful_heat_and_oily_runoff_use_existing_uvek_suppliers():
     assert result.succeeded, result.report.to_json()
     (dataset,) = result.value.data
     assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
-        ("Heat, light fuel oil, at boiler 100kW, average", "megajoule", 2),
+        ("Heat, light fuel oil, at boiler 100kW, average", "megajoule", inputs[0]["amount"]),
         ("Treatment, rainwater mineral oil storage, to wastewater treatment, class 2", "cubic meter", 3),
     ]
     assert reviewed.data[0]["exchanges"][1:] == inputs
@@ -8727,26 +8845,23 @@ def test_hydrogen_migration_selects_each_reviewed_native_supplier():
     alternatives = uvek_quality.reviewed_native_alternatives(decision)
     assert alternatives
     suppliers = [
-        (decision["foregrounds"][0], {}, decision["witnesses"]["target"]["identity"]),
-        *(
-            (entry["foregrounds"][0], entry.get("exchange_match", {}), entry["target_witness"]["identity"])
-            for entry in alternatives
-        ),
+        (decision["foregrounds"][0], decision, decision["witnesses"]["target"]["identity"]),
+        *((entry["foregrounds"][0], entry, entry["target_witness"]["identity"]) for entry in alternatives),
     ]
     assert len({tuple(target) for _, _, target in suppliers}) >= 5
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.5}
     datasets = {}
     expected = {}
-    for scope, match, target in suppliers:
+    for scope, approval, target in suppliers:
         identity = dict(zip(fields, scope["identity"], strict=True))
         code = scope["code"]
         owner = datasets.setdefault(
             code, {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}]}
         )
-        purchase = {**demand, **match}
-        owner["exchanges"].append(purchase)
-        expected.setdefault(code, []).append((target, purchase["amount"]))
+        for purchase in reviewed_lines(approval, scope, {**demand, **approval.get("exchange_match", {})}):
+            owner["exchanges"].append(purchase)
+            expected.setdefault(code, []).append((target, purchase["amount"]))
     original = foreground(demand).replace(data=list(datasets.values()))
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
@@ -8780,8 +8895,8 @@ def test_dac_hydrogen_replacement_preserves_mass_across_release_branches():
         "location": "GLO",
         "unit": "kilogram",
         "type": "technosphere",
-        "amount": 2.5,
     }
+    (legacy_gas,) = recorded_purchases("bp-cf83bb724223e5b7", capture_fuel["code"], original=legacy_gas)
     dataset = {
         **identity,
         "code": capture_fuel["code"],
@@ -8799,7 +8914,7 @@ def test_dac_hydrogen_replacement_preserves_mass_across_release_branches():
     target = ("Hydrogen production, steam methane reforming of natural gas, 25 bar",) * 2 + ("CH", "kilogram")
     assert len(hydrogen) == 4
     assert all(tuple(exchange[field] for field in fields) == target for exchange in hydrogen)
-    assert sum(exchange["amount"] for exchange in hydrogen) == pytest.approx(2.5)
+    assert sum(exchange["amount"] for exchange in hydrogen) == pytest.approx(legacy_gas["amount"])
     assert document.data == [dataset]
 
     unrelated = document.replace(data=[{**dataset, "code": "unreviewed-hydrogen-heat-scenario"}])
@@ -8863,13 +8978,15 @@ def test_residential_pem_hydrogen_keeps_fuel_losses_and_oil_treatment_separate(o
         "unit": "kilogram",
         "type": "technosphere",
     }
+    fuel, losses = recorded_purchases("bp-cf83bb724223e5b7", owner["code"], original=gas)
+    assert 0 < losses["amount"] < fuel["amount"]
     dataset = {
         **identity,
         "code": owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**gas, "amount": 5, "comment": "fuel"},
-            {**gas, "amount": 0.05, "comment": "end-use losses"},
+            fuel,
+            losses,
             oil,
         ],
     }
@@ -8885,7 +9002,7 @@ def test_residential_pem_hydrogen_keeps_fuel_losses_and_oil_treatment_separate(o
     assert document.data == before
     (converted,) = result.value.data
     gas_target = decisions["bp-6850bc6a799c3090"]["witnesses"]["target"]["identity"]
-    for purpose, quantity in (("fuel", 5), ("end-use losses", 0.05)):
+    for purpose, quantity in ((line["comment"], line["amount"]) for line in (fuel, losses)):
         parts = [exchange for exchange in converted["exchanges"] if exchange.get("comment") == purpose]
         assert len(parts) == 4
         assert all([exchange[key] for key in fields] == gas_target for exchange in parts)
@@ -9158,7 +9275,7 @@ def test_biogas_silica_gel_follows_only_the_reviewed_drying_demand():
         "code": owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**rule(silica)["source"], "type": "technosphere", "amount": 0.1},
+            recorded_purchase(silica, owner["code"]),
         ],
     }
     document = InventoryDocument(data=[dataset], context=context)
@@ -9170,7 +9287,7 @@ def test_biogas_silica_gel_follows_only_the_reviewed_drying_demand():
     assert helper["brightpath_conversion"]["recipe_id"] == "clic-silica-gel-for-biogas-drying"
     mapped = parent["exchanges"][1]
     assert mapped["name"] == helper["name"]
-    assert (mapped["amount"], mapped["unit"]) == (0.1, "kilogram")
+    assert (mapped["amount"], mapped["unit"]) == (0.02816076567833478, "kilogram")
     (silicate,) = [
         exchange
         for exchange in helper["exchanges"]
@@ -9183,10 +9300,15 @@ def test_biogas_silica_gel_follows_only_the_reviewed_drying_demand():
     assert (release["name"], release["amount"]) == ("Particulate Matter, < 2.5 um", 0.0013)
     assert document.data == [dataset]
 
-    outside = document.replace(data=[{**dataset, "code": "unreviewed-use-of-activated-silica"}])
-    blocked = execute_background_migration(outside, TARGET, provider, policy)
-    assert not blocked.succeeded and blocked.value is outside
-    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+    output, purchase = dataset["exchanges"]
+    for changed in (
+        {**dataset, "code": "unreviewed-use-of-activated-silica"},
+        {**dataset, "exchanges": [output, {**purchase, "amount": 0.1}]},
+    ):
+        outside = document.replace(data=[changed])
+        blocked = execute_background_migration(outside, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is outside
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
 def test_battery_surface_cleaning_preserves_alkalinity_and_wastewater_volume():
@@ -9338,10 +9460,16 @@ def test_francini_recycling_recipes_follow_foreground_and_preserve_treatment_mas
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2}
     datasets = []
-    for scope in (steel["foregrounds"][0], plastic["foregrounds"][0], decision["foregrounds"][0]):
+    for approval in (steel, plastic, decision):
+        scope = approval["foregrounds"][0]
+        purchases = reviewed_lines(approval, scope, demand)
         identity = dict(zip(fields, scope["identity"], strict=True))
         datasets.append(
-            {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+            }
         )
     document = foreground(demand).replace(data=datasets)
     provider = PackageCatalogProvider()
@@ -9356,7 +9484,8 @@ def test_francini_recycling_recipes_follow_foreground_and_preserve_treatment_mas
     assert set(by_recipe) == {"clic-francini-steel-recycling-service", "clic-francini-abs-offcut-recycling"}
     for owner, scope in ((steel_owner, steel), (plastic_owner, plastic)):
         assert owner["exchanges"][1]["input"][1] == by_recipe[scope["recipe_id"]]["code"]
-        assert owner["exchanges"][1]["amount"] == 2
+        original = next(dataset for dataset in datasets if dataset["code"] == owner["code"])
+        assert owner["exchanges"][1]["amount"] == original["exchanges"][1]["amount"]
     assert [stock_owner["exchanges"][1][key] for key in fields] == decision["witnesses"]["target"]["identity"]
     assert document.data == datasets
 
@@ -9404,10 +9533,10 @@ def test_high_pressure_storage_keeps_aluminium_rolling_and_epoxy_separate():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     (owner,) = paired_workbook_owners(
         scope
-        for scope in decisions[rules[0]]["foregrounds"]
+        for scope in decisions[rules[1]]["foregrounds"]
         if scope["identity"][0] == "high pressure hydrogen storage tank"
     )
-    assert owner in decisions[rules[1]]["foregrounds"]
+    assert "foregrounds" not in decisions[rules[0]]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
     demands = [{**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rules]
@@ -9436,7 +9565,7 @@ def test_high_pressure_storage_keeps_aluminium_rolling_and_epoxy_separate():
         issue.details.get("rule_id")
         for issue in blocked.report.issues
         if issue.details.get("disposition") == uvek_quality.OUTSIDE_FOREGROUND_SCOPE
-    } == set(rules)
+    } == {rules[1]}
 
 
 def test_chaerhan_brine_preserves_active_reagent_mass_through_version_changes():
@@ -9448,8 +9577,9 @@ def test_chaerhan_brine_preserves_active_reagent_mass_through_version_changes():
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
     inputs = [
-        {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
-        for rule_id, amount in ((acid_rule, 2), (caustic_rule, 3), (salt_rule, 4))
+        recorded_purchase(acid_rule, owner["code"]),
+        {**rule(caustic_rule)["source"], "type": "technosphere", "amount": 3},
+        {**rule(salt_rule)["source"], "type": "technosphere", "amount": 4},
     ]
     dataset = {
         **identity,
@@ -9470,7 +9600,7 @@ def test_chaerhan_brine_preserves_active_reagent_mass_through_version_changes():
         demands[exchange["name"]] += exchange["amount"]
     assert demands == pytest.approx(
         {
-            "Hydrochloric acid, 30% in H2O, at plant": 2,
+            "Hydrochloric acid, 30% in H2O, at plant": 0.03034240579767532,
             "Sodium hydroxide, 50% in H2O, membrane cell, at plant": 3,
             "Ammonium chloride, at plant": 4,
         }
@@ -9876,7 +10006,7 @@ def test_a100_barium_oxide_powder_keeps_each_of_the_four_material_amounts():
     owner = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     amounts = [0.000311578947368421, 7.621052631578947e-5, 0.002736842105263158, 7.652631578947368e-5]
-    exchanges = [{**rule(rule_id)["source"], "type": "technosphere", "amount": amount} for amount in amounts]
+    exchanges = recorded_purchases(rule_id, owner["code"])
     document = InventoryDocument(
         data=[
             {
@@ -10578,13 +10708,10 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f62dd92ab7b297c6", "outside_foreground_scope", id="normal-strength-concrete-unreviewed-use"),
         pytest.param("bp-45b288aaf76baa5a", "reject", id="molten-aluminium-inert-waste-scope"),
         pytest.param("bp-1e1bc05dded30f16", "reject", id="electronics-wafer-area-different-thickness"),
-        pytest.param("bp-d9521ecfbb6552d6", "outside_foreground_scope", id="lead-free-solder-unreviewed-use"),
         pytest.param("bp-66a68dd9dc2aab4b", "reject", id="industrial-coproduct-supply-unverified"),
         pytest.param("bp-e9d800f280161641", "reject", id="tailings-market-collection-omitted"),
         pytest.param("bp-2d3f2389f8956707", "reject", id="offshore-turbine-copper-treatment-omitted"),
         pytest.param("bp-890a831792cce052", "reject", id="uranium-reference-mass-unverified"),
-        pytest.param("bp-1dcdeeb013b32a77", "outside_foreground_scope", id="inorganic-proxy-salt-versus-nitrogen-mass"),
-        pytest.param("bp-e3a420c9df6e4b09", "outside_foreground_scope", id="r134a-manufacturing-release-basis"),
         pytest.param("bp-6b53adcf9c52f648", "reject", id="skidder-waste-steel-versus-purchased-scrap"),
         pytest.param("bp-d20eeb94a98befa3", "reject", id="lime-mortar-versus-portland-cement-binder"),
         pytest.param("bp-500dc7e85f0cdb95", "reject", id="eps-recycled-content-and-delivery"),
@@ -10594,7 +10721,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
             "bp-bcce1e75e09e77c0", "outside_foreground_scope", id="high-pressure-pipe-material-unreviewed-use"
         ),
         pytest.param("bp-0b6d25635c95d5e6", "reject", id="wrong-inverter-capacity"),
-        pytest.param("bp-0d1fada13a96a314", "outside_foreground_scope", id="surface-mount-board-unreviewed-use"),
         pytest.param("bp-cfaaba11d054ec79", "reject", id="engine-production-adds-end-of-life"),
         pytest.param("bp-b6d9dc529be86e84", "reject", id="rock-mass-to-phosphorus-equivalent"),
         pytest.param("bp-2eaef702065355c8", "reject", id="recovered-slag-stock-to-steelmaking"),
@@ -10666,7 +10792,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-b740cb9f662ab94f", "outside_foreground_scope", id="protein-credit-unreviewed-use"),
         pytest.param("bp-8fa6bb43a07f3b4e", "outside_foreground_scope", id="manganese-sulfate-unreviewed-use"),
         pytest.param("bp-7b57882e271d26d2", "outside_foreground_scope", id="mixed-plastic-disposal-unreviewed-use"),
-        pytest.param("bp-34ba86add143613d", "outside_foreground_scope", id="swiss-road-construction-unreviewed-use"),
         pytest.param("bp-20eda04218234aad", "outside_foreground_scope", id="zeolite-slurry-unreviewed-use"),
         pytest.param("bp-473d497e4a30c161", "outside_foreground_scope", id="selenium-feedstock-unreviewed-use"),
         pytest.param("bp-3aedb5762ff23e68", "outside_foreground_scope", id="inert-waste-composition-unreviewed-use"),
@@ -11147,14 +11272,10 @@ def test_rail_grid_reuse_preserves_geography_and_delivered_kilowatt_hours():
         "bp-08d2535dc9b4532d": ("ZM", 1.199530654780401e-05),
         "bp-b9c6cca8bc2d06b4": ("SG", 4.009513439066823e-05),
     }
-    scope = next(
-        row
-        for row in decisions["bp-aa17a8203063bba2"]["foregrounds"]
-        if row["identity"][0] == "transport, freight train, electric"
-    )
     (singapore,) = uvek_quality.reviewed_native_alternatives(decisions["bp-b9c6cca8bc2d06b4"])
-    assert singapore["foregrounds"] == [scope]
-    assert all(scope in decisions[rid]["foregrounds"] for rid in cases if rid != "bp-b9c6cca8bc2d06b4")
+    (scope,) = singapore["foregrounds"]
+    assert scope["identity"][0] == "transport, freight train, electric"
+    assert all("foregrounds" not in decisions[rid] for rid in cases if rid != "bp-b9c6cca8bc2d06b4")
     key_fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(key_fields, scope["identity"], strict=True))
     loads = [{**rule(rid)["source"], "type": "technosphere", "amount": amount} for rid, (_, amount) in cases.items()]
@@ -12349,7 +12470,9 @@ def test_guangdong_mine_heat_reuses_native_coal_furnace_without_broadening_the_m
         for alternative, amount in zip((zinc, lead), amounts, strict=True)
         for owner in alternative["foregrounds"]
     ]
-    oil_record = make_record(decision["foregrounds"][0], 1)
+    oil_owner = decision["foregrounds"][0]
+    oil_record = make_record(oil_owner, 0.059706412)
+    assert oil_record["exchanges"][1]["amount"] == recorded_purchase(key, oil_owner["code"])["amount"]
     doc = foreground().replace(data=[*records, oil_record])
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
@@ -13221,7 +13344,13 @@ def test_carma_lignite_dismantling_uses_four_scoped_native_services():
     assert "lignite IGCC" in owner["identity"][0]
     assert all(owner in decisions[rule_id]["foregrounds"] for rule_id in services)
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    demands = [{**rule(rule_id)["source"], "type": "technosphere", "amount": -3} for rule_id in services]
+    demands = [
+        line
+        for rule_id in services
+        for line in reviewed_lines(
+            decisions[rule_id], owner, {**rule(rule_id)["source"], "type": "technosphere", "amount": -3}
+        )
+    ]
     unreviewed = foreground(*demands)
     reviewed = unreviewed.replace(
         data=[
@@ -13238,9 +13367,10 @@ def test_carma_lignite_dismantling_uses_four_scoped_native_services():
     assert result.succeeded, result.report.to_json()
     (activity,) = result.value.data
     assert [(edge["name"], edge["location"], edge["unit"], edge["amount"]) for edge in activity["exchanges"][1:]] == [
-        (service, "CH", "kilogram", 3) for service in services.values()
+        (service, "CH", "kilogram", -demand["amount"])
+        for service, demand in zip(services.values(), demands, strict=True)
     ]
-    assert all(edge["amount"] == -3 for edge in reviewed.data[0]["exchanges"][1:])
+    assert all(edge["amount"] < 0 for edge in reviewed.data[0]["exchanges"][1:])
 
     blocked = execute_background_migration(unreviewed, TARGET, catalog, policy)
     assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
@@ -13326,7 +13456,8 @@ def test_bat4ever_synthesis_preserves_the_methanol_and_urea_credits():
         if owner in entry["foregrounds"]
     )
     methanol = {**rule(methanol_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
-    urea = {**rule(urea_id)["source"], "type": "technosphere", "amount": -2}
+    urea = recorded_purchase(urea_id, owner["code"])
+    assert urea["amount"] == -0.4519979381443299
     production = {**identity, "type": "production", "amount": 1}
     dataset = {**identity, "code": owner["code"], "exchanges": [production, methanol, urea]}
     document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -13341,7 +13472,10 @@ def test_bat4ever_synthesis_preserves_the_methanol_and_urea_credits():
         "Methanol, at regional storage",
         methanol["amount"],
     )
-    assert (mapped_urea["name"], mapped_urea["amount"]) == ("Urea, as N, at regional storehouse", pytest.approx(-0.932))
+    assert (mapped_urea["name"], mapped_urea["amount"]) == (
+        "Urea, as N, at regional storehouse",
+        pytest.approx(urea["amount"] * 0.466),
+    )
     assert document.data == [dataset]
 
     different_sign = {**methanol, "amount": -methanol["amount"]}
@@ -13421,7 +13555,7 @@ def test_fujian_repository_preserves_disposal_volume_within_reviewed_scope():
 @pytest.mark.parametrize(
     "rule_id,expected_activities,expected_codes",
     (
-        ("bp-5484396eb5e79c5d", 7, 14),
+        ("bp-5484396eb5e79c5d", 6, 12),
         ("bp-6b08bbe4d92bd7c7", 1, 2),
         ("bp-6d6bd5e2524913cf", 6, 12),
         ("bp-c56f5f3c2b9a021a", 1, 2),
@@ -13439,7 +13573,7 @@ def test_dry_sulfite_keeps_salt_mass_within_reviewed_scope(rule_id, expected_act
         "code": scope["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5},
+            *recorded_purchases(rule_id, scope["code"]),
         ],
     }
     document = foreground().replace(data=[activity])
@@ -13452,7 +13586,7 @@ def test_dry_sulfite_keeps_salt_mass_within_reviewed_scope(rule_id, expected_act
         "Sulphite, at plant",
         "RER",
         "kilogram",
-        2.5,
+        activity["exchanges"][1]["amount"],
     )
 
     outside_scope = document.replace(data=[{**activity, "code": "another-dry-sulfite-user"}])
@@ -13670,7 +13804,8 @@ def test_retired_waste_graph_runs_only_the_independently_reviewed_native_alterna
     alternative = uvek_quality.reviewed_native_alternatives(decision)[0]
     owner = alternative["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    exchange = {**supplier, "type": "technosphere", "amount": -3}
+    exchange = recorded_purchase(rule_id, owner["code"])
+    assert exchange["amount"] < 0 and exchange["name"] == supplier["name"]
     row = {
         **identity,
         "code": owner["code"],
@@ -13686,7 +13821,7 @@ def test_retired_waste_graph_runs_only_the_independently_reviewed_native_alterna
     assert tuple(linked[key] for key in ("name", "reference product", "location")) == tuple(
         alternative["target_witness"]["identity"][:3]
     )
-    assert linked["amount"] == 3
+    assert linked["amount"] == -exchange["amount"]
     unreviewed = original.replace(data=[{**row, "code": "unreviewed"}])
     denied = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not denied.succeeded and denied.value is unreviewed and not denied.report.changes
@@ -13779,7 +13914,7 @@ def test_scrap_lead_battery_market_preserves_its_production_only_stock():
         owner for owner in decision["foregrounds"] if owner["identity"][0].startswith("market for battery capacity")
     )
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": -3}
+    demand = recorded_purchase(rule_id, owner["code"])
     unreviewed = foreground(demand)
     original = unreviewed.replace(
         data=[
@@ -13791,7 +13926,11 @@ def test_scrap_lead_battery_market_preserves_its_production_only_stock():
     assert result.succeeded, result.report.to_json()
     parent, stock = result.value.data
     exchange = parent["exchanges"][1]
-    assert (exchange["name"], exchange["amount"], exchange["input"][1]) == (stock["name"], -3, stock["code"])
+    assert (exchange["name"], exchange["amount"], exchange["input"][1]) == (
+        stock["name"],
+        -33.333333333333336,
+        stock["code"],
+    )
     assert stock["brightpath_conversion"]["zero_burden"]
     assert [(edge["type"], edge["amount"]) for edge in stock["exchanges"]] == [("production", 1)]
 
@@ -14094,11 +14233,6 @@ def test_crop_and_processing_scope_mismatches_stop_migration(rule_id, reason):
         ("bp-f7da9cbe7614e91b", "reject", "the native inventory uses a large car"),
         ("bp-379928c1f7622151", "reject", "2.8 million times less track construction"),
         ("bp-f5aeb58082baeff7", "reject", "omits whole-vehicle end-of-life treatment"),
-        (
-            "bp-bdf3ceb8feaee3b9",
-            "outside_foreground_scope",
-            "approval is limited to its reviewed foregrounds",
-        ),
         ("bp-37a5209663c3878e", "reject", "recalculated for ecoinvent 3.12"),
         ("bp-7191a1700e0e4e8c", "reject", "as chromium(VI) in air, groundwater and soil"),
         pytest.param("bp-2aade32e2cd5a760", "reject", "whole-vehicle treatment", id="bus-manufacture-loses-disposal"),
@@ -14279,7 +14413,7 @@ def test_brazilian_sugarcane_purchases_preserve_both_nutrient_totals():
                 "exchanges": [
                     {**identity, "type": "production", "amount": 1},
                     {**rule(n_rule)["source"], "amount": n, "type": "technosphere"},
-                    {**rule(p_rule)["source"], "amount": p, "type": "technosphere"},
+                    recorded_purchase(p_rule, owner["code"]),
                 ],
             }
         ]
@@ -14292,7 +14426,7 @@ def test_brazilian_sugarcane_purchases_preserve_both_nutrient_totals():
     _, nitrogen, phosphorus = cane["exchanges"]
     assert nitrogen["name"] == helper["name"] and nitrogen["amount"] == n
     assert phosphorus["name"] == "Single superphosphate, as P2O5, at regional storehouse"
-    assert phosphorus["amount"] == p
+    assert phosphorus["amount"] == pytest.approx(p)
     assert helper["brightpath_conversion"]["recipe_id"] == "clic-brazil-cane-straight-nitrogen"
     inputs = helper["exchanges"][1:]
     assert [e["name"] for e in inputs] == [
@@ -14429,12 +14563,13 @@ def test_clic_battery_solvents_and_sulphide_keep_reviewed_purchase_mass(rule_id,
 
     for owner in decision["foregrounds"]:
         identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        purchases = reviewed_lines(decision, owner, demand)
         original = unrelated.replace(
             data=[
                 {
                     **identity,
                     "code": owner["code"],
-                    "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
                 }
             ]
         )
@@ -14442,7 +14577,11 @@ def test_clic_battery_solvents_and_sulphide_keep_reviewed_purchase_mass(rule_id,
         assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
         parent, *helpers = result.value.data
         exchange = parent["exchanges"][1]
-        assert (exchange["location"], exchange["unit"], exchange["amount"]) == (location, "kilogram", 3)
+        assert (exchange["location"], exchange["unit"], exchange["amount"]) == (
+            location,
+            "kilogram",
+            purchases[0]["amount"],
+        )
         if recipe_id is None:
             assert not helpers
             assert exchange["name"] == target_name
@@ -14997,7 +15136,7 @@ def test_reviewed_unit_only_market_helpers_preserve_mass_and_have_no_extra_excha
             "bp-2d4ca917d5aa5740",
             2,
             "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, long haul",
-            "same emissions class",
+            "The representative vehicle exceeds the source upper limit",
         ),
         (
             "bp-680d5747b3574082",
@@ -15182,8 +15321,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
     "rule_id,amount,target,foregrounds",
     [
         ("bp-c4e4184b24112209", 2, "Aluminium alloy, AlMg3, at plant", 3),
-        ("bp-bdf3ceb8feaee3b9", -2, "Disposal, internal combustion engine, for passenger car", 128),
-        ("bp-8c81d7f44cf4e235", 2, "Battery, lithium-ion, NMC622, passenger car, delivered", 109),
         ("bp-ea388fef0102af73", 2, "Battery cell, NMC-622, at factory gate", 1),
         ("bp-cbe4882cc31a8fc2", 2, "Primary aluminium ingot with Other Asia smelter electricity, at plant", 2),
         ("bp-35c7a09fc71ff9db", -2, "Treatment, sewage, to wastewater treatment, class 2", 55),
@@ -15198,25 +15335,19 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-64d27d9b41870b7d", -2, "Disposal, municipal solid waste, 22.9% water, to sanitary landfill", 51),
         ("bp-bad5423fd503d150", -2, "Disposal, municipal solid waste, 22.9% water, to sanitary landfill", 51),
         ("bp-6501bd73396374f4", 2, "Heat, light fuel oil, at boiler 100kW, average", 51),
-        ("bp-8c3b3ceb3e9c8bef", -2, "Disposal, hard coal ash, 0% water, to residual material landfill", 10),
+        ("bp-8c3b3ceb3e9c8bef", -2, "Disposal, hard coal ash, 0% water, to residual material landfill", 8),
         ("bp-4be6319700d5ef19", 2, "Hard coal power plant", 2),
-        ("bp-8ec82825a525039d", 2, "Sulfur dioxide retained in hard-coal wet scrubbing, with gypsum disposal", 5),
+        ("bp-8ec82825a525039d", 2, "Sulfur dioxide retained in hard-coal wet scrubbing, with gypsum disposal", 3),
         ("bp-098818708c169d71", -2, "Disposal, copper, 0% water, to municipal incineration", 2),
         ("bp-402742e712341b13", -2, "Disposal, lead in car shredder residue, 0% water, to municipal incineration", 2),
         ("bp-ce5588e5e21b5ad0", -2, "Disposal, zinc in car shredder residue, 0% water, to municipal incineration", 2),
-        ("bp-c050583a8ee4b3d7", 2, "Ammonia, liquid, at regional storehouse", 44),
-        ("bp-11eb77f35655db2a", -2, "Disposal, Li-ions batteries, mixed technology", 149),
         ("bp-1240bf1e5820731a", 2, "Copper, at regional storage", 22),
         ("bp-82cb48b8f46820d5", 2, "Synthetic rubber, at plant", 57),
         ("bp-c5d34e59260d6ab0", 2, "Metal values from electric waste, in blister-copper, at converter", 19),
         ("bp-90d9ae3ee389f465", 2, "Cast iron, delivered to a European factory", 8),
-        ("bp-2be1399569d5de28", 2, "Flat glass, uncoated, at plant", 10),
-        ("bp-32d329d5cd56c9d8", 2, "Chemical plant, organics", 6),
         ("bp-76d8e69be0f742aa", 2, "Air compressor, screw-type compressor, 300 kW, at plant", 1),
         ("bp-688374518770ccba", 2, "Ceramic tiles, at regional storage", 9),
         ("bp-1979ee200d36825e", 2, "Platinum, at regional storage", 11),
-        ("bp-a50439c1a11df652", 2, "Monoethanolamine, delivered", 47),
-        ("bp-3643250abdbf0263", 2, "Ferric chloride, active mass in 40% solution, delivered", 34),
         ("bp-fa07d813e79d8e37", 2, "Hydrated lime for semi-dry scrubbing, delivered", 34),
         ("bp-9c5fc38656c5bb31", 2, "Ground limestone for wet scrubbing, delivered", 32),
         ("bp-cfeec327787c45f3", 2, "Hydrogen fluoride, at plant", 3),
@@ -15224,10 +15355,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-9ff26f9cc56aec97", 2, "Zinc, primary, at regional storage", 58),
         ("bp-4f69327dbf9d3e42", 2, "Lubricating oil, at plant", 49),
         ("bp-4b160d7ecc5a6a8c", 2, "Ethylene glycol, at plant", 15),
-        ("bp-99faa5629490252a", 2, "Printed wiring board, surface mounted, unspec., Pb free, at plant", 24),
         ("bp-3f0c7b40c4645ba2", 2, "Nylon 66, at plant", 9),
         ("bp-e6188c164a47bc97", 2, "Nylon 66, at plant", 12),
-        ("bp-a2a9c9fc60f13bd7", 2, "Printed wiring board mounting plant", 4),
         ("bp-1a39c7b4c1f58b77", 2, "Polyphenylene sulfide, at plant", 22),
         ("bp-b3e1e50ff60cbdc2", 2, "Polyurethane, rigid foam, at plant", 6),
         ("bp-7b57882e271d26d2", -2, "Disposal, plastics, mixture, 15.3% water, to municipal incineration", 5),
@@ -15243,9 +15372,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-5ceacf15388a9200", 2, "Bentonite, at processing", 14),
         ("bp-14bf816819fd5112", 2, "Propylene, at plant", 1),
         ("bp-476511d499d06401", 2, "Lignite, at mine", 8),
-        ("bp-1d21220403ae07ee", 2, "Chemicals inorganic, at plant", 114),
         ("bp-4e56f4fe21cebede", 2, "Propane, butane, at refinery", 2),
-        ("bp-cc620f28c2eab956", 2, "Chemicals organic, at plant", 106),
+        ("bp-cc620f28c2eab956", 2, "Chemicals organic, at plant", 92),
         ("bp-4e3df09f8766f52a", 2, "xx Fraction 8, from naphtha, at plant", 1),
         ("bp-07968f74bde91ad7", 2, "Diesel, burned in diesel-electric generating set", 2),
         ("bp-c6f0c708990e4109", 2, "Barite, at plant", 1),
@@ -15255,23 +15383,13 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-f3139f93a99af195", 2, "Diesel, at regional storage", 3),
         ("bp-b4be927c8639b088", 2, "Polyvinylchloride, at regional storage", 22),
         ("bp-685b410786bd034a", 2, "Polyvinylchloride, at regional storage", 21),
-        ("bp-2e95468160171f94", 2, "Polypropylene, granulate, at plant", 53),
-        ("bp-28feeb139604cb8e", 2, "Polypropylene, granulate, at plant", 51),
-        ("bp-441edc9ec2eb8247", 2, "Polypropylene, granulate, at plant", 43),
-        ("bp-5cefe08656dc1f08", 2, "Polypropylene, granulate, at plant", 42),
-        ("bp-c7a321dfc3d7235c", 2, "Polypropylene, granulate, at plant", 42),
-        ("bp-509f9817c34db38d", 2, "Polypropylene, granulate, at plant", 42),
-        ("bp-35a32a80b9b0f7f2", 2, "Polypropylene, granulate, at plant", 42),
         ("bp-49570b4c4014afaf", 2, "Flat glass, coated, at plant", 8),
         ("bp-4a1abc34c8e7476f", 2, "Magnesium, at plant", 1),
-        ("bp-2f63c1e3aad0336e", 2, "Pellets, iron, at plant", 5),
         ("bp-7ef361e0dafa8736", 2, "Phosphoric acid, industrial grade, 85% in H2O, at plant", 11),
-        ("bp-f538bbeedc48b671", 2, "Allocated cut-off stock, used vegetable cooking oil, GLO", 1),
         ("bp-4d3399f22574aeb4", 2, "Ammonium chloride, at plant", 9),
         ("bp-e82e3e6afef57143", 2, "Sodium chlorate, powder, at plant", 4),
         ("bp-a12ce1c2b439fdbf", 2, "Transformer, high voltage use, at plant", 3),
         ("bp-f0ea84b691223768", 2, "Re 460 locomotive, base vehicle and disposal", 3),
-        ("bp-11b03a904a2b8cdd", 2, "Conventional railway track, construction, maintenance and disposal", 18),
         ("bp-6046387e041ea5c2", 2, "Sodium ethyl xanthate, liquid delivered, pure equivalent", 1),
         ("bp-7380dfd0ac332f4f", 2, "Oil boiler 10kW", 3),
         ("bp-07216020d01485c5", 2, "Oil storage 3000l", 3),
@@ -15296,8 +15414,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-46b87a43a45c92f8", 2, "Synthetic gas plant", 5),
         ("bp-521cdbc6ec8f1e0d", 2, "Industrial furnace, 1MW, natural gas", 5),
         ("bp-22fb05598c337210", 2, "Spruce wood, chipping and drying", 4),
-        ("bp-d7d358d48a007a28", 2, "Sodium hydroxide, without water, in 50% solution state, delivered", 73),
-        ("bp-c7663e128351eb8f", 2, "Sodium hydroxide, without water, in 50% solution state, delivered", 68),
         ("bp-f44ccb0394f2d921", 2, "Secondary sulphur, at refinery", 2),
         ("bp-12e7a5399b37ae6a", 2, "Secondary sulphur, at refinery", 24),
         ("bp-bfe333cadde4fa6d", 2, "Magnesium oxide, at plant", 17),
@@ -15319,7 +15435,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
             1,
         ),
         ("bp-e25771265d4d36c5", 2, "Polyurethane, flexible foam, at plant", 2),
-        ("bp-0704116935e37da8", 2, "Swiss normal-strength ready-mix concrete, delivered", 5),
         ("bp-f62dd92ab7b297c6", 2, "Swiss normal-strength ready-mix concrete, delivered", 2),
         ("bp-946c9502a894e8b3", 2, "Copper, primary, at refinery", 2),
         ("bp-4b0a37360c755ca6", 2, "Bitumen sealing, at plant", 4),
@@ -15335,7 +15450,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-86d40fed1e499150", -2, "Disposal, hazardous waste, 0% water, to underground deposit", 12),
         ("bp-d8074f637b4b54f4", 2, "Neodymium oxide, at plant", 9),
         ("bp-31f1107786ba7c47", 2, "xx Praseodymium oxide, at plant", 7),
-        ("bp-3c10f9aaee8ffe42", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 19),
+        ("bp-3c10f9aaee8ffe42", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 18),
         ("bp-50d00531fead75d6", -2, "Treatment, sewage, unpolluted, to wastewater treatment, class 3", 4),
         ("bp-56d89eddd1ac15a4", 2, "Cobalt, at plant", 15),
         ("bp-0f0a53931271cedf", 2, "Carbon monoxide, CO, at plant", 4),
@@ -15348,41 +15463,31 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-9f9636dda90d67be", 2, "Transport, freight, rail", 14),
         ("bp-5f04db1b54f11344", -2, "Disposal, sulfidic tailings, off-site", 5),
         ("bp-1a7bdb91f5c42bbc", -2, "Disposal, sulfidic tailings, off-site", 2),
-        ("bp-023f7765de659691", 2, "Electricity, hydropower, at reservoir power plant", 4),
+        (
+            "bp-023f7765de659691",
+            2,
+            "Hydroelectricity for Katanga copper and cobalt processing, medium voltage, at grid",
+            4,
+        ),
         ("bp-2d2b80140d7f768a", 2, "Ammonia, liquid, at regional storehouse", 14),
         ("bp-6266394c5017e628", 2, "Hydrogen fluoride, at plant", 17),
         ("bp-2c31977a8dd582df", 2, "Magnesium, at plant", 5),
         ("bp-a9d3eaa7a7b04898", 2, "Lithium carbonate, at plant", 6),
         ("bp-282e917963656877", 2, "Lanthanum oxide, at plant", 4),
         ("bp-e9ef5ee03d6520f5", 2, "Molybdenum, at regional storage", 10),
-        ("bp-b71da2d46fa8d8de", 2, "Tantalum, powder, capacitor-grade, at regional storage", 9),
         ("bp-8ee398f404139d1f", 2, "Chromium steel 18/8, at plant", 2),
-        ("bp-8dd9eafe3bba7d6f", 2, "Hydrogen, gaseous, 200 bar, delivered to a European customer", 22),
+        ("bp-8dd9eafe3bba7d6f", 2, "Hydrogen, gaseous, 200 bar, delivered to a European customer", 20),
         ("bp-80f398e38b650c04", 2, "Hydrogen, gaseous, 200 bar, delivered to a European customer", 3),
         ("bp-c5ab702b5c32acc5", 2, "Sodium carbonate from ammonium chloride production, at plant", 2),
-        ("bp-4e46ab1a3e23dc25", 2, "Polycarbonate, at plant", 18),
-        ("bp-ff666595c742d8bf", 2, "Polycarbonate, at plant", 18),
-        ("bp-e9b2b6b6312d6dd0", 2, "Polycarbonate, at plant", 18),
-        ("bp-c5787d3324b33a1c", 2, "Electricity, low voltage, at grid", 24),
-        ("bp-9ad9f4f342f15f12", 2, "Electricity, low voltage, at grid", 10),
-        ("bp-21a8cdffff013d1f", 2, "Electricity, low voltage, at grid", 2),
         ("bp-b70ddddeca802ef5", 2, "Transoceanic freight ship", 15),
         ("bp-c21c3c6d433f3246", 2, "Maintenance, transoceanic freight ship", 6),
         ("bp-ec6cace9d071615c", 2, "Diesel, at refinery", 1),
-        ("bp-dd3e07b2dd28af80", 2, "Powdered activated lignite, for waste flue-gas cleaning, at user", 67),
+        ("bp-dd3e07b2dd28af80", 2, "Powdered activated lignite, for waste flue-gas cleaning, at user", 66),
         ("bp-5190369e8ee0e087", 2, "Lifetime hull maintenance, container ship, UVEK 2025 proxy", 9),
         ("bp-c7c88174c5f11ce8", 2, "Sodium hypochlorite, 15% in H2O, at plant", 16),
         ("bp-523c71f13c41f304", 2, "Pipeline, natural gas, high pressure distribution network", 6),
         ("bp-6bc966c9e61a4705", 2, "Pipeline, natural gas, low pressure distribution network", 6),
-        ("bp-8b0b137161accffe", 2, "Polyethylene, HDPE, granulate, at plant", 57),
-        ("bp-43885bd65975b3ae", 2, "Polyethylene, HDPE, granulate, at plant", 48),
-        ("bp-f5bb4fd2f8c87a5a", 2, "Wire drawing, copper", 18),
-        ("bp-95f6d31801263014", 2, "Polyethylene, HDPE, granulate, at plant", 45),
-        ("bp-79d5c94884fad96e", 2, "Polyethylene, HDPE, granulate, at plant", 43),
-        ("bp-6cf0d4b822fe100a", 2, "Polyethylene, HDPE, granulate, at plant", 43),
-        ("bp-5d694fe15cea6b20", 2, "Polyethylene, HDPE, granulate, at plant", 43),
         ("bp-15cba0ab8cf2223b", 2, "Polyester resin, unsaturated, at plant", 15),
-        ("bp-e04dd26659a50b64", 2, "Electronic component, passive, unspecified, at plant", 9),
         (
             "bp-88052ac3bcf5d9fe",
             2,
@@ -15397,7 +15502,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-9411900911982127", 2, "Polymethyl methacrylate, beads, at plant", 4),
         ("bp-18eeff78cb669d0c", 2, "Epoxy resin insulator (SiO2), at plant", 11),
         ("bp-31d7335a1d0c9bda", 2, "Sulphur hexafluoride, liquid, at plant", 6),
-        ("bp-898be691cfdfaa80", 2, "Structural timber, average glue mix, at plant", 8),
         ("bp-be14d433dc614a89", 2, "Sanitary ceramics, at regional storage", 5),
         ("bp-9ee5114f42cb94ba", 2, "xx Heat, natural gas, allocation exergy, at micro gas turbine 100kWe", 4),
         ("bp-4cb321111fbd1ccd", 2, "Limestone, milled, loose, at plant", 4),
@@ -15406,7 +15510,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-e9cdd018f5d75d22", 2, "Palladium, at regional storage", 25),
         ("bp-efce8280e8655065", 2, "Air compressor, screw-type compressor, 4 kW, at plant", 1),
         ("bp-106602aad5a13592", 2, "MG-silicon, at plant", 11),
-        ("bp-c291034cfcb83f1c", 2, "Liquid storage tank, chemicals, organics", 35),
         ("bp-15b87e168609b72f", 2, "Methanol, from synthetic gas, at plant", 2),
         (
             "bp-cd3e825e5c745bfd",
@@ -15444,16 +15547,9 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-8612b088a00d9a30", 2, "Cement, unspecified, at plant", 1),
         ("bp-68f1b8fe5247cd09", 2, "Rape seed IP, at farm", 1),
         ("bp-7773de411c88568e", 2, "Concrete, sole plate and foundation, at plant", 3),
-        (
-            "bp-877cc4cbfc8868c8",
-            2,
-            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
-            6,
-        ),
         ("bp-c98b9aab82eda827", 2, "Cobalt, at plant", 2),
         ("bp-919665db57ff4e83", 2, "Nickel, 99.5%, at plant", 5),
         ("bp-85c10e8456182e5a", 2, "Nickel, 99.5%, at plant", 5),
-        ("bp-8524eaa651699c01", 2, "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, long haul", 1),
         ("bp-2fc8897696d10d94", -2, "Methyl acetate, at plant", 3),
         ("bp-0cdecef35c6741e6", 2, "Sodium chloride, powder, at plant", 31),
         ("bp-3373d44a210b5187", 2, "Pig iron, at plant", 17),
@@ -15461,7 +15557,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-51fc380f01708bab", 2, "Potassium hydroxide, at regional storage", 26),
         ("bp-9860f8d2b0136d04", 2, "Facilities, chemical production", 1),
         ("bp-9995a288c793dd83", 2, "Iodine", 2),
-        ("bp-b7a1aa51acf41a9e", 2, "Limestone, crushed, for mill", 8),
         ("bp-eb7ad12f2fa498ed", -2, "Disposal, limestone residue, 5% water, to construction waste landfill", 8),
         ("bp-cdf8909801f26981", 2, "Rock wool, packed, at plant", 10),
         ("bp-2e7ddf81cc3b0901", 2, "Plywood, outdoor use, at plant", 3),
@@ -15488,13 +15583,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-5e4bb7a43763f0eb", -2, "Disposal, polyvinylfluoride, 0.2% water, to municipal incineration", 1),
         ("bp-c4d523bcaba06d16", 2, "Allocated cut-off stock, iron scrap, unsorted, GLO", 3),
         ("bp-815270d3fcbfb53b", -2, "Disposal, treatment of cables", 4),
-        ("bp-4d54ff618e5e5e23", 2, "Electricity, medium voltage, at grid", 10),
-        (
-            "bp-0e0e697c8c606fbf",
-            2,
-            "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
-            31,
-        ),
         ("bp-69265956e330a058", 2, "Hard coal briquettes, at plant", 10),
         ("bp-f6c12fce58c094e9", 2, "Heavy fuel oil, at regional storage", 15),
         ("bp-25dc5bf33df45b6a", 2, "Hard coal, at regional storage", 4),
@@ -15515,7 +15603,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-0d8a6f1f99941aa5", 2, "Hard coal supply mix", 15),
         ("bp-bf11d565cb47b1ca", 2, "Lime, hydrated, loose, at plant", 5),
         ("bp-477cf0981fb637ab", 2, "Lime, hydrated, loose, at plant", 1),
-        ("bp-7532c17fac15ff33", 2, "Sulfuric acid, delivered to a Liaoning borate plant", 34),
         ("bp-6e6dd9c98a58356d", 2, "Limestone, crushed, washed", 39),
         ("bp-e1e1fd1c04f327da", 2, "Sodium carbonate from ammonium chloride production, at plant", 36),
         ("bp-39082305d5dfda95", 2, "Electricity, high voltage, production CN, at grid", 3),
@@ -15525,37 +15612,21 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-4fdb7f9aa7160e11", 2, "Sodium hydroxide, 50% in H2O, membrane cell, at plant", 1),
         ("bp-2ff13efabe033fe6", 2, "Aluminium alloy, AlMg3, at plant", 35),
         ("bp-b043b36bd61e9dec", 2, "Electricity, medium voltage, certified electricity, at grid", 18),
-        ("bp-9631689d95e48031", 2, "Capacitor, electrolyte type, > 2cm height, at plant", 4),
-        ("bp-6a28470ccbdeb181", 2, "Printed wiring board, through-hole, lead-containing surface, at plant", 3),
         ("bp-20d1279c4fa891d8", 2, "Magnesium-alloy, AZ91, at plant", 10),
         ("bp-7694b6f0ead2001f", 2, "Iron-nickel-chromium alloy, at plant", 10),
-        ("bp-c712c8a159d0bec5", 2, "Electronics for control units", 28),
         ("bp-400fc3a6fc4f408a", 2, "Chromium steel product manufacturing, average metal working", 3),
         ("bp-04610171c203b281", -2, "Waste concrete collection and construction waste landfill", 1),
         ("bp-8be404e7d5db36be", 2, "Inverter, 500kW, at plant", 3),
         ("bp-5d17aa0c0f8191a3", 2, "Sealing tape, aluminum/PE, 50 mm wide, at plant", 1),
         ("bp-bc9c3e5459c393c4", 2, "Glued laminated timber, average glue mix, at regional storage", 1),
         ("bp-35d5814b156beee8", 2, "LCD module, at plant", 1),
-        ("bp-caa0d550d47e54ec", 2, "Inductor, ring core choke type, at plant", 14),
-        ("bp-848f2edb14b80a03", 2, "Connector, PCI bus, at plant", 15),
-        ("bp-14d8fca280d9c0bb", 2, "Capacitor, film, through-hole mounting, at plant", 14),
-        ("bp-b1b0530d12f8b303", 2, "Inductor, miniature RF chip type, MRFI, at plant", 10),
         ("bp-57e578154669cfbc", 2, "Metal values from electric waste, in blister-copper, at converter", 1),
-        ("bp-6616982eceb98971", 2, "Fan, at plant", 7),
-        ("bp-6fd62020eca3508d", 2, "Switch, toggle type, at plant", 9),
         ("bp-306e342d86e38934", 2, "Power supply unit, at plant", 1),
         ("bp-3048233792ab5feb", 2, "Transport, freight, rail", 30),
-        ("bp-c0d7c6c294f74d24", 2, "Polyethylene, LDPE, granulate, at plant", 8),
-        ("bp-e6c0494c59f30a9a", 2, "Polyethylene, LDPE, granulate, at plant", 8),
-        ("bp-dc15e7975dcb2364", 2, "Polyethylene, LDPE, granulate, at plant", 7),
-        ("bp-a4bc31958488c3a2", 2, "Polyethylene, LDPE, granulate, at plant", 7),
-        ("bp-34edf668d9203c6d", 2, "Polyethylene, LDPE, granulate, at plant", 8),
         ("bp-4d2d56eb915f5068", 2, "Carbon dioxide liquid, at plant", 2),
-        ("bp-612859ed6ea4236c", 2, "Resistor, SMD type, surface mounting, at plant", 19),
         ("bp-56f1f68f931b8c2a", -2, "Disposal, building, reinforced concrete, to final disposal", 1),
         ("bp-e1fa2902468e8014", 2, "Heat, unspecific, in chemical plant", 4),
-        ("bp-46a8f88f9ecae2d1", 2, "Heat, unspecific, in chemical plant", 8),
-        ("bp-1104956dff1c701e", 2, "Nickel, 99.5%, at plant", 88),
+        ("bp-1104956dff1c701e", 2, "Nickel, 99.5%, at plant", 87),
         ("bp-1000a6cd16a9b940", 2, "Adhesive for metals, at plant", 2),
         ("bp-78e4020f050f2da6", 2, "Ethylene vinyl acetate copolymer, at plant", 1),
         ("bp-e3089caf388e94b1", 2, "Polysulphide, sealing compound, at plant", 1),
@@ -15565,12 +15636,10 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-1025bf562a45b1ee", 2, "Battery management system", 2),
         ("bp-17683008f289d944", 2, "Electricity, medium voltage, at grid", 6),
         ("bp-2616df26f7611a3a", 2, "Soap, at plant", 2),
-        ("bp-8d83e6b7c6fd6e59", 2, "Sheet rolling, aluminium", 33),
         ("bp-50840fb5920cae64", 2, "Brass, at plant", 15),
         ("bp-38648d48f8a72d17", 2, "Transport, aircraft, freight, long-haul", 12),
         ("bp-26ab81ba3944d3c6", 2, "Brass, at plant", 10),
         ("bp-6ff0ed6b48374b39", 2, "Connector, clamp connection, at plant", 11),
-        ("bp-8282cb27172d524b", 2, "Integrated circuit, IC, logic type, at plant", 12),
         ("bp-9e162973b5043f13", 2, "Transport, transoceanic tanker", 14),
         ("bp-f0ba995aa8a02a6e", 2, "Aluminium, primary, at plant", 8),
         ("bp-6db51cce596a9ea3", 2, "Plastics processing factory", 6),
@@ -15578,7 +15647,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-6206d7098aaa1c8e", 2, "Aluminium scrap, new, at plant", 2),
         ("bp-d57552347b187336", 2, "Antimony, at refinery", 12),
         ("bp-548c151eafe8725b", 2, "Phosphorus, white, liquid, at plant", 20),
-        ("bp-d48eb25095b39fa4", 2, "Chlorine, gaseous, membrane cell, at plant", 4),
         ("bp-1d02d57e06e24b45", 2, "Nylon 6, at plant", 25),
         ("bp-a933dbe7465e00cb", 2, "Nylon 6, at plant", 17),
         ("bp-82ca8cadae025cdb", 2, "Epoxy resin, liquid, at plant", 20),
@@ -15592,7 +15660,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-6738809955ecd4d5", 2, "Graphite, battery grade, at plant", 1),
         ("bp-c63a1747fd444679", 2, "Carboxymethyl cellulose, powder, at plant", 10),
         ("bp-2149df101fadeeb2", -2, "Disposal, used mineral oil, 10% water, to hazardous waste incineration", 5),
-        ("bp-ad43c87e102ce339", 2, "Compressed air, average installation, >30kW, 7 bar gauge, at supply network", 1),
         ("bp-ab9453aea35efe0a", 2, "Metal working machine, unspecified, at plant", 1),
         ("bp-916505768d6f8a96", -2, "Copper telluride cement, from copper production", 1),
         (
@@ -15604,9 +15671,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-ca080a54d1c79f8d", 2, "Polyethylene terephthalate, granulate, amorphous, at plant", 23),
         ("bp-18d0fd79bfe6791b", 2, "Tetrafluoroethylene, at plant", 12),
         ("bp-0f9ee5b4b2da23d7", 2, "Flax straw scutching, long fibers", 2),
-        ("bp-b1f751c6264edb23", 2, "Water, ultrapure, at plant", 28),
-        ("bp-a5b388c79ed5bcac", 2, "Water, ultrapure, at plant", 7),
-        ("bp-e1c5c137f358792d", 2, "ABS granulate, delivered to a European factory", 8),
         ("bp-52d86cc45d442181", 2, "Electricity, low voltage, at grid", 18),
         (
             "bp-9e802861048fdfa7",
@@ -15628,12 +15692,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-25caf9ffefc8a1ab", 2, "Polyurethane, flexible foam, at plant", 7),
         ("bp-a0067903079f6814", 2, "Ammonium bicarbonate, at plant", 4),
         (
-            "bp-35e8d84ba4ab0fe1",
-            2,
-            "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
-            10,
-        ),
-        (
             "bp-e172491d6da0b115",
             -2,
             "Disposal, polyethylene/polypropylene products, to municipal waste incineration",
@@ -15645,13 +15703,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-cdc60d1e6f41ac5f", 2, "Concrete, exacting, with de-icing salt contact, at plant", 2),
         ("bp-23f3941f20bd917d", 2, "Pipeline, crude oil, onshore", 16),
         ("bp-f9dec7c786e7bec7", -2, "Treatment, lorry production effluent, to wastewater treatment, class 1", 2),
-        ("bp-f3e2b8a4dc2df13f", 2, "Road construction, renewal and removal for passenger vehicles", 326),
-        ("bp-34ba86add143613d", 2, "Road construction, renewal and removal for passenger vehicles", 29),
-        ("bp-a5a942eb1f77463a", -2, "Tyre wear emissions, passenger car, chromium(III)", 128),
-        ("bp-eeab173462697d8e", -2, "Tyre wear emissions, passenger car, chromium(III)", 115),
-        ("bp-c80ed69558d40dae", -2, "Brake wear emissions, passenger car, EMEP composition", 128),
-        ("bp-e4846f25fbe74153", -2, "Brake wear emissions, passenger car, EMEP composition", 115),
-        ("bp-565489cccf0b67ff", 2, "Diesel, fossil, at regional storage", 192),
         ("bp-9dba49829fbe9454", 2, "Aluminium investment casting, Alucast operating inventory", 1),
         ("bp-bd607c2b482c81a5", 2, "Methanesulfonic acid, direct methane sulfonation", 1),
         ("bp-5b716ead2db17059", 2, "Steel dry intermodal shipping container, 40-foot", 1),
@@ -15667,7 +15718,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c18af03acca016b9", 2, "Nickel sulfate from refined nickel, dry equivalent, at plant", 8),
         ("bp-7026eb5487656719", 2, "Bitumen, at refinery", 1),
         ("bp-d700fe3d29d48083", 2, "Bitumen, at refinery", 2),
-        ("bp-08d2535dc9b4532d", 2, "Electricity, medium voltage, Zambia 2022, at grid", 3),
         ("bp-fc047c72b6020ab2", 2, "Vinylene carbonate, purified battery additive", 1),
         ("bp-4535df8ba0d2a220", 2, "Cobalt sulfate", 1),
         ("bp-effadcf67d6cad91", 2, "Barium carbonate from barite, capacitor grade", 2),
@@ -15682,9 +15732,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-7a38e8a58e458e09", 2, "Sodium-nickel chloride battery pack manufacturing", 2),
         ("bp-ae632332ea38e930", 2, "xx Compost, at plant", 1),
         ("bp-afd07e4d1223d368", 2, "Irrigation, sprinkler", 1),
-        ("bp-ec3106bc66684767", 2, "Petrol, fossil, at regional storage", 80),
-        ("bp-35217cf5e68b84a0", -2, "Brake wear emissions, lorry, EMEP composition", 138),
-        ("bp-ea86145d413de309", -2, "Tyre wear emissions, lorry, chromium(III)", 138),
         (
             "bp-c1a555a5e0f3b686",
             2,
@@ -15706,20 +15753,11 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-58981d0406fe685b", -2, "Disposal, solvents mixture, 16.5% water, to hazardous waste incineration", 14),
         ("bp-aa056a9baa1ba455", -2, "Disposal, hazardous waste, 0% water, to underground deposit", 7),
         ("bp-91dd24e733bdeb2c", 2, "Glass fibre, at plant", 1),
-        ("bp-62c56bf9797d2742", 2, "Silicon, electronic grade, at plant", 2),
         ("bp-702ae5109b548b78", 2, "Acrylic varnish, 87.5% in H2O, at plant", 1),
         ("bp-5a3b5a4a13938317", 2, "Heat, from natural gas", 32),
         ("bp-eac7046535697511", -2, "Refined soybean oil, at refinery", 3),
-        ("bp-ad7ab151d7c7bcdf", 2, "Liquid carbon dioxide, delivered to equipment filling", 7),
         ("bp-223d9568d3992201", 2, "Semiconductor-grade cadmium, delivered to camera semiconductor production", 2),
         ("bp-89484aa3a547e45c", 2, "Transport, transoceanic freight ship", 7),
-        (
-            "bp-7002e6264367bba3",
-            2,
-            "Transport, freight, lorry, diesel, 26t gross weight, 2006, EURO-IV, regional delivery",
-            12,
-        ),
-        ("bp-79d515ca38792132", 2, "Transport, freight, lorry, 3.5t gross weight, fleet average", 7),
         ("bp-1386bf062baff22f", 2, "Packaging, corrugated board, mixed fibre, single wall, at plant", 33),
         ("bp-a565c3865fb33f66", 2, "EUR-flat pallet", 2),
         ("bp-533134d2fbe5ce77", 2, "Ethanol from ethylene, at plant", 8),
@@ -15744,8 +15782,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-3e43100f56430f0c", -2, "Disposal, paper, 11.2% water, to municipal incineration", 1),
         ("bp-f0e5477f0ab1a422", 2, "Folding boxboard, FBB, at plant", 4),
         ("bp-10fe25549a9e81db", 2, "Tin, at regional storage", 22),
-        ("bp-2a2c48b3e3925513", 2, "Transistor, SMD type, surface mounting, at plant", 13),
-        ("bp-c9306b1b2db40dd6", 2, "Capacitor, electrolyte type, > 2cm height, at plant", 4),
         ("bp-f9e1a731d4292455", 2, "Polyurethane, flexible foam, at plant", 1),
         ("bp-7b1b827b1f323dc2", 2, "Polyurethane, flexible foam, at plant", 1),
         ("bp-ad645069e9f31caa", 2, "Polyurethane, flexible foam, at plant", 1),
@@ -15761,8 +15797,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-8bd0de0ccb4876c7", 2, "Petroleum coke, at refinery", 4),
         ("bp-949eece289308a22", 2, "Electricity, at cogen 1MWe lean burn, allocation exergy", 1),
         ("bp-33cdedc674c8f78b", 2, "Helium, at plant", 6),
-        ("bp-76e87e8f3896d4a9", 2, "Lubricating oil, at plant", 2),
-        ("bp-4bcf22902e6261d9", -2, "Disposal, used mineral oil, 10% water, to hazardous waste incineration", 1),
         ("bp-1b31732bf2e51fb6", 2, "Sodium silicate, spray powder 80%, at plant", 1),
         ("bp-36919dbcb763358a", 2, "Sodium hydroxide, 50% in H2O, membrane cell, at plant", 1),
         ("bp-4b5463088eceb034", 2 / 0.54, "Acrylic binder, 34% in H2O, at plant", 9),
@@ -15770,13 +15804,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-9b677cd2e307d255", 2, "Diphenylether-compounds, at regional storehouse", 1),
         ("bp-92c2120012f2e193", 2, "Acetone, liquid, at plant", 18),
         ("bp-ca3e3a0e72f84388", 2, "Gold, from combined gold-silver production, at refinery", 1),
-        ("bp-9b6b68753c5e8cb5", 2, "Water, decarbonised, at plant", 30),
-        ("bp-c5ad7d30b2b18c4c", 2, "Water, decarbonised, at plant", 16),
-        ("bp-b2ae35d1623aa77f", 2, "Water, decarbonised, at plant", 12),
         ("bp-e1f8de5b5a35b0d1", 2, "Silver, at regional storage", 51),
         ("bp-aa6d5da9c1314113", 2, "Compressed air, average generation, >30kW, 7 bar gauge, at compressor", 3),
-        ("bp-813e89e197b90e26", 2, "Water, deionised, at plant", 9),
-        ("bp-603ffa52668e2ab6", 2, "Water, deionised, at plant", 70),
         ("bp-fb36b57c4751ac7d", 2, "Wafer, fabricated, for integrated circuit, logic type, at plant", 27),
         ("bp-a96c757b32d22d8a", 2, "Heat, at cogen 160kWe Jakobsberg, allocation exergy", 2),
         ("bp-4e6d79177301ae4d", -2, "Disposal, rubber, unspecified, 0% water, to municipal incineration", 2),
@@ -15790,7 +15819,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-279a08b8bbb79729", -2, "Disposal, building, fibre board, to final disposal", 1),
         ("bp-4d3fa86a4483592f", -2, "Disposal, building, polyurethane foam, to final disposal", 1),
         ("bp-4166d6c9daa85d04", -2, "Disposal, building, polyvinylchloride products, to final disposal", 1),
-        ("bp-1dcdeeb013b32a77", 2, "Chemicals inorganic, at plant", 6),
         ("bp-fe0deefded6d83bc", 2, "Hexane, at plant", 4),
         ("bp-ac0e66ba02739e93", 2, "Sodium sulphate, powder, production mix, at plant", 11),
         ("bp-5968433ef239f628", 2, "Polyols, at plant", 1),
@@ -15803,8 +15831,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-cbd4501bc374b8c7", 2, "Copper, primary, at refinery", 1),
         ("bp-8f22016b04ff5ea3", 2, "Hot rolling, steel", 1),
         ("bp-c5650845ae949c62", 2, "Wire drawing, steel", 1),
-        ("bp-6600e85513001ede", 2, "Wire drawing, copper", 1),
-        ("bp-ebd7c279dbf36002", 2, "Cadmium sulphide, semiconductor-grade, at plant", 3),
         ("bp-3aedb5762ff23e68", -2, "Disposal, inert waste, 5% water, to construction waste landfill", 11),
         ("bp-bcce1e75e09e77c0", 2, "Pipeline, natural gas, high pressure distribution network", 1),
         ("bp-6d3c19294fda3c9d", 2, "Gravel, crushed, market mix, at regional storage", 5),
@@ -15828,8 +15854,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-1c048210dbd718b0", 2, "Water, completely softened, at plant", 5),
         ("bp-aaf171f3551a358a", -2, "Disposal, waste, silicon wafer production, 0% water, to underground deposit", 1),
         ("bp-d31321e3d2e22424", -2, "Disposal, glass, 0% water, to municipal incineration", 1),
-        ("bp-0ac55c2e2b94f03e", 2, "Diode, glass-, through-hole mounting, at plant", 2),
-        ("bp-efc6fb577e7b61ae", 2, "Resistor, metal film type, through-hole mounting, at plant", 1),
         ("bp-8bd56d2892aa1834", 2, "Flux, wave soldering, at plant", 1),
         ("bp-6ba00777ba874b2d", 2, "Molybdenum, at regional storage", 1),
         ("bp-62e49214293d700c", 2, "Urea, as N, at regional storehouse", 1),
@@ -15838,10 +15862,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-4b44c923668b502f", 2, "xx Heat, natural gas, at boiler modulating >100kW", 3),
         ("bp-493c019dada5efae", 2, "Wastewater treatment plant, class 3", 1),
         ("bp-6cde7a786204aaed", -2, "Disposal, paper, 11.2% water, to municipal incineration", 1),
-        ("bp-514e743104a28b8f", 2, "Phosphoryl chloride, at plant", 8),
-        ("bp-e3a420c9df6e4b09", 2, "Refrigerant R134a, at plant", 8),
         ("bp-6afde20af2d21a7d", -2, "Treatment, PV cell production effluent, to wastewater treatment, class 3", 15),
-        ("bp-995a85c7009a9601", 2, "Calcium chloride, CaCl2, at regional storage", 12),
         ("bp-afbae319611f36db", 2, "Phosphoric acid, fertiliser grade, 70% in H2O, at plant", 7),
         ("bp-b735e6a7fd3c5bb9", 2, "Iron (III) chloride, 40% in H2O, at plant", 1),
         ("bp-806af3d6ae015bf5", 2, "Aluminium sulphate, powder, at plant", 3),
@@ -15864,7 +15885,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-bc0dfe3eb0c23828", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 5),
         ("bp-2a4d8986abf3b9c0", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 1),
         ("bp-0774c830cebfd0aa", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 1),
-        ("bp-9f7197c47047750a", 2, "Heat, unspecific, in chemical plant", 33),
         ("bp-c72d44ff0bcd02b4", 2, "Ferrous sulphate, delivered with a Japanese road freight scenario", 1),
         ("bp-b5bf651194b1a5a3", -2, "Treatment, mixed residual municipal solid waste, European 2022 mix", 5),
         ("bp-168324086066bce9", -2, "Treatment, mixed residual municipal solid waste, European 2022 mix", 1),
@@ -15878,23 +15898,18 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c48d784ebf2f5852", 2, "Acrylic acid, at plant", 1),
         ("bp-650d9e755cc074db", 2, "Isopropanol, at plant", 11),
         ("bp-6f73073a055e3259", 2, "Isopropanol, at plant", 2),
-        ("bp-c536e3fc733a22e3", 2, "Nitrogen, liquid, delivered to a European customer", 26),
         ("bp-e592b4af2986b53f", 2, "Sulphur dioxide, liquid, at plant", 3),
         ("bp-dc071fc3d9a52df4", 2, "Sulphur dioxide, liquid, at plant", 5),
         ("bp-15fd1f39ad026cbc", 2, "Nitric acid, 50% in H2O, at plant", 5),
         ("bp-365d5afb2cddee67", 2, "Ethylene carbonate, at plant", 8),
-        ("bp-374adbf07a0ef554", 2, "Polycarbonate, at plant", 5),
-        ("bp-1ab26622b3d27a56", 2, "Polycarbonate, at plant", 1),
         ("bp-80731b3f645aa9b2", -2, "Treatment, polycarbonate waste, municipal incineration proxy", 1),
         ("bp-eb59311c4e14f314", 2, "Transport, freight, rail, diesel", 1),
-        ("bp-f86b39e701278bc4", 2, "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, long haul", 1),
         (
             "bp-f017f86d53ae4242",
             2,
             "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, regional delivery",
             3,
         ),
-        ("bp-5b8c937d3fb21468", 2, "Chemical plant, organics", 75),
         ("bp-7488fb680726fd1c", 2, "Electricity, low voltage, at grid", 10),
         ("bp-8508a5fb9c6b0818", 2, "Electricity, at 100MW wind farm, onshore, 2.3MW turbines", 1),
         ("bp-808b2ad4fb7fd8be", 2, "Stibnite ore, 70% stibnite, at mine", 2),
@@ -15928,8 +15943,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-b62c29b09bdcccc5", 2, "Aniline, at plant", 4),
         ("bp-2ff421b49160c6d8", 2, "Trimethyl borate, at plant", 1),
         ("bp-1ce3ff079381332d", 2, "Cadmium, primary, at plant", 3),
-        ("bp-f1e0f62720d0e814", 2, "Electricity, medium voltage, at grid", 2),
-        ("bp-c87d2c64f3d8d973", 2, "Electricity, medium voltage, at grid", 2),
         ("bp-3cec06f29a64bf3f", 2, "Fatty alcohol, petrochemical, at plant", 1),
         ("bp-f17f75ca2fed078c", 2, "Tallow, at plant", 1),
         ("bp-f17d13262a71b19b", 2, "Fatty acids, from vegetarian oil, at plant", 4),
@@ -15948,7 +15961,6 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-e1534916663b141b", 2, "Latex, at plant", 4),
         ("bp-6f3df80c57491efd", 2, "Styrene butadiene rubber, emulsion polymerised, battery binder, at plant", 2),
         ("bp-ea15dec65fc353b2", 2, "Electricity, medium voltage, South American aluminium industry, at grid", 5),
-        ("bp-a819b95a8342323b", 2, "Electricity, medium voltage, at grid", 5),
         pytest.param("bp-4387cc32c40a194a", 2, "Heat, from natural gas", 2, id="reviewed-useful-natural-gas-heat"),
         pytest.param(
             "bp-3b6503b1ba445892", 2, "Iron (III) chloride, 40% in H2O, at plant", 2, id="nickel-active-ferric"
@@ -15994,20 +16006,15 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
     latest_reviewed = {
         "bp-5df95a4dc7805fe3",
         "bp-15a5350bb1bcdb67",
-        "bp-9631689d95e48031",
         "bp-f81d1bb7e5bd73d9",
         "bp-d79552cf92e20874",
-        "bp-a50439c1a11df652",
-        "bp-995a85c7009a9601",
         "bp-1824e49db175bc6e",
         "bp-6e3f61d03dd09ea6",
         "bp-0d8a6f1f99941aa5",
         "bp-a3e5858392a79708",
         "bp-58981d0406fe685b",
-        "bp-11eb77f35655db2a",
         "bp-ed9567d915d3e1af",
         "bp-e4d29736d626d202",
-        "bp-1d21220403ae07ee",
         "bp-13fe1162d0e820bf",
         "bp-0cdecef35c6741e6",
         "bp-bdd23386b11f2233",
@@ -16023,29 +16030,26 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         "bp-be182e9d014bc190",
         "bp-d7e693a511856ab5",
         "bp-90d9ae3ee389f465",
-        "bp-c5787d3324b33a1c",
         "bp-abc1d07ff55a5bbe",
         "bp-14c85826881a6371",
         "bp-10799085709611fb",
         "bp-de7bbb22092c2263",
         "bp-e235ec08e7729377",
-        "bp-d7d358d48a007a28",
-        "bp-c7663e128351eb8f",
         "bp-4d2d56eb915f5068",
         "bp-8fa6bb43a07f3b4e",
         "bp-c18af03acca016b9",
         "bp-d700fe3d29d48083",
-        "bp-ad7ab151d7c7bcdf",
         "bp-0c1026538ffb2de1",
     }
     owner = scope[-1] if rule_id in latest_reviewed else scope[0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchases = reviewed_lines(decision, owner, {**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
     reviewed = {
         **identity,
         "code": owner["code"],
         "exchanges": [
-            {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+            {**identity, "type": "production", "amount": reviewed_production(decision, owner)},
+            *purchases,
         ],
     }
     document = InventoryDocument(data=[reviewed], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -16056,8 +16060,12 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
     parent, *helpers = result.value.data
     demand = parent["exchanges"][1]
     source_reference_amount, _ = decision["witnesses"]["source"]["reference_outputs"][0]
-    expected_amount = -2 if amount < 0 < source_reference_amount else 2
-    assert (demand["amount"], demand["unit"]) == (expected_amount, rule(rule_id)["source"]["unit"])
+    # Each parameter supplies the signed quantity needed for two target
+    # units. Apply the same concentration factor to the actual reviewed rows.
+    expected_factor = 2 / abs(amount) / source_reference_amount
+    for original, mapped in zip(purchases, parent["exchanges"][1:], strict=True):
+        assert mapped["amount"] == pytest.approx(original["amount"] * expected_factor)
+        assert mapped["unit"] == rule(rule_id)["source"]["unit"]
     if helpers:
         (helper,) = (item for item in helpers if item["name"] == demand["name"])
         assert helper["name"].startswith(f"{target} [BrightPath UVEK conversion ")
@@ -16075,7 +16083,7 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         "name": "A different use of the same supplier",
         "exchanges": [
             {**reviewed["exchanges"][0], "name": "A different use of the same supplier"},
-            reviewed["exchanges"][1],
+            *purchases,
         ],
     }
     for outside_scope in (different_code, different_identity):
@@ -16085,8 +16093,8 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         assert not blocked.succeeded and blocked.value is batch and not blocked.report.changes
         scope_issues = [issue for issue in blocked.report.issues if issue.details.get("rule_id") == rule_id]
         assert {(issue.details["disposition"], issue.details["matching_paths"]) for issue in scope_issues} == {
-            ("keep", ("datasets[0].exchanges[1]",)),
-            ("outside_foreground_scope", ("datasets[1].exchanges[1]",)),
+            ("keep", tuple(f"datasets[0].exchanges[{j}]" for j in range(1, len(purchases) + 1))),
+            ("outside_foreground_scope", tuple(f"datasets[1].exchanges[{j}]" for j in range(1, len(purchases) + 1))),
         }
         assert all(
             "foreground_quantity_basis" not in issue.details
@@ -16547,6 +16555,8 @@ def test_recorded_positive_waste_demand_requires_scope_and_waste_category(rule_i
     }
     if match := alternative.get("exchange_match"):
         demand.update(match)
+    else:
+        (demand,) = reviewed_lines(alternative, owner, demand)
     production = {**identity, "type": "production", "amount": 1}
     dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
     document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -16565,7 +16575,7 @@ def test_recorded_positive_waste_demand_requires_scope_and_waste_category(rule_i
         {**dataset, "exchanges": [production, {**demand, "categories": ["Materials/fuels"]}]},
         {**dataset, "exchanges": [production, {**demand, "amount": -demand["amount"]}]},
     ]
-    if match:
+    if match or "reviewed_purchases" in alternative:
         unreviewed_datasets.extend(
             [
                 {**dataset, "exchanges": [production, {**demand, "amount": 2 * demand["amount"]}]},
@@ -16599,10 +16609,14 @@ def test_swiss_smr_reuses_native_reactor_operating_links_on_original_mass_basis(
         "location": "CH",
         "unit": "kilowatt hour",
     }
+    codes = ("c89e7f8a766d1fec87a635bd8cdcd7af", "clic-367ec7625ad940059c0d9952fee9b14c")
     exchanges = [{**identity, "type": "production", "amount": 1}]
     for index, key in enumerate(suppliers, start=1):
         sign = -1 if key == "bp-62002dd49882716c" else 1
-        exchanges.append({**rule(key)["source"], "type": "technosphere", "amount": sign * index * 1e-7})
+        if key in {"bp-8dd9eafe3bba7d6f", "bp-cc620f28c2eab956"}:
+            exchanges.append(recorded_purchase(key, codes[0]))
+        else:
+            exchanges.append({**rule(key)["source"], "type": "technosphere", "amount": sign * index * 1e-7})
     provider = PackageCatalogProvider()
 
     def run(code):
@@ -16612,7 +16626,7 @@ def test_swiss_smr_reuses_native_reactor_operating_links_on_original_mass_basis(
         )
         return execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
 
-    for code in ("c89e7f8a766d1fec87a635bd8cdcd7af", "clic-367ec7625ad940059c0d9952fee9b14c"):
+    for code in codes:
         result = run(code)
         assert result.succeeded, result.report.to_json()
         purchases = result.value.data[0]["exchanges"][1:]
@@ -16677,24 +16691,26 @@ def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
     assert smr_scope["identity"] == smr_runtime_scope["identity"]
     smr_amount = 1.36 * 1.73e-5
     cases = (
-        (decision["foregrounds"][0], 0.15),
-        (swiss_scope, 1.78e-5),
-        (smr_scope, smr_amount),
-        (smr_runtime_scope, smr_amount),
-        *((scope, 0.15) for scope in active_scopes),
+        decision["foregrounds"][0],
+        swiss_scope,
+        smr_scope,
+        smr_runtime_scope,
+        *active_scopes,
     )
     source = rule(rule_id)["source"]
     demands = []
-    for scope, amount in cases:
+    for scope in cases:
         identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+        purchase = (
+            {**source, "type": "technosphere", "amount": 0.15}
+            if scope in active_scopes
+            else recorded_purchase(rule_id, scope["code"])
+        )
         demands.append(
             {
                 **identity,
                 "code": scope["code"],
-                "exchanges": [
-                    {**identity, "type": "production", "amount": 1},
-                    {**source, "type": "technosphere", "amount": amount},
-                ],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
             }
         )
     document = InventoryDocument(data=demands, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -16705,7 +16721,7 @@ def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
     links = [dataset["exchanges"][1] for dataset in result.value.data]
     solution, swiss_solution, smr_solution, smr_runtime_solution, *active = links
     assert all(link["name"] == "Sodium hypochlorite, 15% in H2O, at plant" for link in links)
-    assert solution["amount"] == 0.15 and all(link["amount"] == pytest.approx(1) for link in active)
+    assert solution["amount"] == 0.0336 and all(link["amount"] == pytest.approx(1) for link in active)
     assert swiss_solution["amount"] == 1.78e-5
     assert smr_solution["amount"] == smr_runtime_solution["amount"] == smr_amount
     approved = {
@@ -16785,7 +16801,9 @@ def test_stationary_battery_cable_preserves_mass_on_the_native_length_basis(scop
     assert len(paired_workbook_owners(prior_approval["foregrounds"])) == 19
     owner = prior_approval["foregrounds"][scope_index]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.08}
+    demand = recorded_purchase(rule_id, owner["code"])
+    original_kg = 0.02 if scope_index == 0 else 75.6940387921572
+    assert demand["amount"] == original_kg
     reviewed = {
         **identity,
         "code": owner["code"],
@@ -16800,7 +16818,7 @@ def test_stationary_battery_cable_preserves_mass_on_the_native_length_basis(scop
     (converted,) = result.value.data
     linked = converted["exchanges"][1]
     assert (linked["name"], linked["unit"]) == ("Cable, three-conductor cable, at plant", "meter")
-    assert linked["amount"] == pytest.approx(2)
+    assert linked["amount"] * 1.04 == pytest.approx(original_kg)
     assert document.data == [reviewed]
 
     outside = document.replace(data=[{**reviewed, "code": "unreviewed-cable-use"}])
@@ -16860,7 +16878,7 @@ def test_francini_chiller_copper_recycling_keeps_treatment_mass_and_allocation()
     (owner,) = paired_workbook_owners(decision["foregrounds"])
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
-    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.8}
+    demand = recorded_purchase(rule_id, owner["code"])
     outside = foreground(demand)
     document = outside.replace(
         data=[
@@ -16900,7 +16918,11 @@ def test_francini_chiller_copper_recycling_keeps_treatment_mass_and_allocation()
 @pytest.mark.parametrize("rule_id", ["bp-0704116935e37da8", "bp-b0b9e570e34f4884"])
 def test_concrete_helper_reports_the_exact_supplier_approval(rule_id):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    owner = decision["foregrounds"][0]
+    if rule_id == "bp-0704116935e37da8":
+        assert "foregrounds" not in decision and decision["supplier_evidence"]
+        owner = {"code": "construction-project", "identity": ["building construction", "building", "ZA", "unit"]}
+    else:
+        owner = decision["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     original_comment = "Ready-mix demand at the construction site."
     concrete = {**rule(rule_id)["source"], "type": "technosphere", "amount": 3, "comment": original_comment}
@@ -16934,7 +16956,8 @@ def test_sorghum_ethanol_feed_credit_keeps_crude_protein_and_negative_sign():
         (entry for entry in decision["foregrounds"] if "grain sorghum" in entry["identity"][0])
     )
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    credit = {**rule(rule_id)["source"], "type": "technosphere", "amount": -0.44}
+    (credit,) = reviewed_lines(decision, owner, {**rule(rule_id)["source"], "type": "technosphere"})
+    assert credit["amount"] == -0.316871571994716
     document = InventoryDocument(
         data=[
             {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, credit]}
@@ -16950,7 +16973,7 @@ def test_sorghum_ethanol_feed_credit_keeps_crude_protein_and_negative_sign():
     meal = converted["exchanges"][1]
     assert (meal["name"], meal["location"], meal["unit"]) == ("Soybean meal, at oil mill", "US", "kilogram")
     assert meal["type"] == "technosphere"
-    assert meal["amount"] == pytest.approx(-1)
+    assert meal["amount"] == pytest.approx(-0.316871571994716 / 0.44)
 
 
 def test_nf3_wastewater_preserves_recovered_energy_signs_and_separate_infrastructure():
@@ -16959,8 +16982,8 @@ def test_nf3_wastewater_preserves_recovered_energy_signs_and_separate_infrastruc
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, scope["identity"], strict=True))
     suppliers = (
-        ("bp-d3545e95bee1e57e", -2, "Electricity from waste, at municipal waste incineration plant"),
-        ("bp-aea1107403f82694", -3, "Heat from waste, at municipal waste incineration plant"),
+        ("bp-d3545e95bee1e57e", -0.47899, "Electricity from waste, at municipal waste incineration plant"),
+        ("bp-aea1107403f82694", -2.7942, "Heat from waste, at municipal waste incineration plant"),
         ("bp-493c019dada5efae", 4, "Wastewater treatment plant, class 3"),
         ("bp-39e3b5f11c74f945", 6, "Slag compartment"),
         ("bp-c9505a8c97b2f4bc", 7, "Process-specific burdens, slag compartment"),
@@ -16971,8 +16994,11 @@ def test_nf3_wastewater_preserves_recovered_energy_signs_and_separate_infrastruc
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
             *(
-                {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+                line
                 for rule_id, amount, _ in suppliers
+                for line in reviewed_lines(
+                    decisions[rule_id], scope, {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+                )
             ),
         ],
     }
@@ -17022,17 +17048,16 @@ def test_nf3_wastewater_preserves_recovered_energy_signs_and_separate_infrastruc
 
 def test_pv_polycarbonate_mass_is_preserved_through_cutoff_disaggregation_and_uvek_migration():
     rule_ids = {"bp-4e46ab1a3e23dc25", "bp-ff666595c742d8bf", "bp-e9b2b6b6312d6dd0"}
-    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
-    (site,) = paired_workbook_owners(
-        entry
-        for entry in decisions["bp-4e46ab1a3e23dc25"]["foregrounds"]
-        if entry["identity"][0] == "electric installation, 156 kWp photovoltaic plant, at plant"
-    )
     fields = ("name", "reference product", "location", "unit")
-    identity = dict(zip(fields, site["identity"], strict=True))
+    identity = {
+        "name": "New photovoltaic installation",
+        "reference product": "installation",
+        "location": "AT",
+        "unit": "unit",
+    }
     installation = {
         **identity,
-        "code": site["code"],
+        "code": "different-pv-plant",
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
             {
@@ -17075,11 +17100,11 @@ def test_pv_polyvinyl_alcohol_keeps_reagent_masses_and_original_supply_stages():
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, scope["identity"], strict=True))
     reagents = (
-        ("methanol", 2.5, "Methanol, at regional storage", "CH"),
-        ("methyl acetate", 3, "Methyl acetate, at plant", "RER"),
+        ("methanol", 0.005, "Methanol, at regional storage", "CH"),
+        ("methyl acetate", 0.01, "Methyl acetate, at plant", "RER"),
         (
             "sodium hydroxide, without water, in 50% solution state",
-            4,
+            0.01,
             "Sodium hydroxide, 50% in H2O, production mix, at plant",
             "RER",
         ),
@@ -17102,6 +17127,10 @@ def test_pv_polyvinyl_alcohol_keeps_reagent_masses_and_original_supply_stages():
             ),
         ],
     }
+    # Carry the source purpose through both branches of the 3.7 purchase.
+    (acetate,) = recorded_purchases("bp-2fc8897696d10d94", scope["code"], original=dataset["exchanges"][2])
+    assert acetate["amount"] == 0.01
+    dataset["exchanges"][2] = acetate
     source = BackgroundContext(replace(SOURCE.technosphere, version="3.7"), BiosphereProfile("ecoinvent", "3.7"))
     document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
@@ -17241,7 +17270,7 @@ def test_clic_pipeline_keeps_helicopter_flight_hours_and_separate_cycles():
                 "location": "GLO",
                 "unit": "hour",
                 "type": "technosphere",
-                "amount": 2,
+                "amount": 26,
             },
             {
                 "name": "transport, helicopter, LTO cycle",
@@ -17249,7 +17278,7 @@ def test_clic_pipeline_keeps_helicopter_flight_hours_and_separate_cycles():
                 "location": "GLO",
                 "unit": "unit",
                 "type": "technosphere",
-                "amount": 3,
+                "amount": 10.4,
             },
         ],
     }
@@ -17261,11 +17290,11 @@ def test_clic_pipeline_keeps_helicopter_flight_hours_and_separate_cycles():
     assert result.succeeded, result.report.to_json()
     converted, helper = result.value.data
     _, cruise, cycle = converted["exchanges"]
-    assert (cruise["name"], cruise["unit"], cruise["amount"]) == (helper["name"], "hour", 2)
+    assert (cruise["name"], cruise["unit"], cruise["amount"]) == (helper["name"], "hour", 26)
     assert (cycle["name"], cycle["unit"], cycle["amount"]) == (
         "Transport, helicopter, single-engine, LTO cycle",
         "unit",
-        3,
+        10.4,
     )
     _, native = helper["exchanges"]
     assert (native["name"], native["unit"], native["amount"]) == (
@@ -17368,7 +17397,7 @@ def test_clic_cell_sorting_keeps_the_signed_aluminium_stock_handover():
         "code": scope["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": -1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": -0.5},
+            recorded_purchase(rule_id, scope["code"]),
         ],
     }
     source = BackgroundContext(replace(SOURCE.technosphere, version="3.9"), BiosphereProfile("ecoinvent", "3.9"))
@@ -17381,7 +17410,7 @@ def test_clic_cell_sorting_keeps_the_signed_aluminium_stock_handover():
     converted, stock = result.value.data
     production, handover = converted["exchanges"]
     assert production["amount"] == -1
-    assert (handover["name"], handover["amount"], handover["unit"]) == (stock["name"], -0.5, "kilogram")
+    assert (handover["name"], handover["amount"], handover["unit"]) == (stock["name"], -0.9598214285714286, "kilogram")
     (reference,) = stock["exchanges"]
     assert (reference["type"], reference["amount"]) == ("production", 1)
     assert stock["brightpath_conversion"]["recipe_id"] == "cutoff-stock-d51d28a616ca138e3db9"
@@ -17492,8 +17521,9 @@ def test_clic_flow_battery_pump_uses_separate_native_pvc_grades_and_disposal():
     (owner,) = paired_workbook_owners(decisions[disposal]["foregrounds"])
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     inputs = [
-        {**rule(key)["source"], "type": "technosphere", "amount": amount}
-        for key, amount in ((emulsion, 2), (suspension, 3), (disposal, -5))
+        {**rule(emulsion)["source"], "type": "technosphere", "amount": 2},
+        {**rule(suspension)["source"], "type": "technosphere", "amount": 3},
+        recorded_purchase(disposal, owner["code"]),
     ]
     activity = {
         **identity,
@@ -17511,7 +17541,7 @@ def test_clic_flow_battery_pump_uses_separate_native_pvc_grades_and_disposal():
     assert [(e["name"], e["amount"], e["unit"]) for e in pump["exchanges"][1:]] == [
         ("Polyvinylchloride, emulsion polymerised, at plant", 2, "kilogram"),
         ("Polyvinylchloride, suspension polymerised, at plant", 3, "kilogram"),
-        ("Disposal, building, polyvinylchloride products, to final disposal", 5, "kilogram"),
+        ("Disposal, building, polyvinylchloride products, to final disposal", 0.0124, "kilogram"),
     ]
     assert document.data == [activity]
 
@@ -17677,8 +17707,8 @@ def test_ferromolybdenum_uses_documented_pellets_and_quicklime():
     assert scope in reviews[lime]["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     inputs = [
-        {**rule(ore)["source"], "type": "technosphere", "amount": 2},
-        {**rule(lime)["source"], "type": "technosphere", "amount": 3},
+        *recorded_purchases(ore, scope["code"]),
+        *recorded_purchases(lime, scope["code"]),
     ]
     outside = foreground(*inputs)
     document = outside.replace(
@@ -17692,8 +17722,10 @@ def test_ferromolybdenum_uses_documented_pellets_and_quicklime():
     assert result.succeeded, result.report.to_json()
     (dataset,) = result.value.data
     assert [(e["name"], e["unit"], e["amount"]) for e in dataset["exchanges"][1:]] == [
-        ("Pellets, iron, at plant", "kilogram", 2),
-        ("Quicklime, milled, packed, at plant", "kilogram", 3),
+        ("Pellets, iron, at plant", "kilogram", 0.1480161290322581),
+        ("Pellets, iron, at plant", "kilogram", 0.2975806451612903),
+        ("Quicklime, milled, packed, at plant", "kilogram", 0.0382741935483871),
+        ("Quicklime, milled, packed, at plant", "kilogram", 0.07472580645161289),
     ]
     assert document.data[0]["exchanges"][1:] == inputs
     blocked = execute_background_migration(outside, TARGET, catalog, policy)
@@ -17752,8 +17784,8 @@ def test_antimony_refinery_uses_beneficiated_ore_and_dry_slag_disposal(owner_cod
     assert scope in uvek_quality.reviewed_native_alternatives(decisions[ore])[0]["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     purchases = [
-        {**rule(ore)["source"], "type": "technosphere", "amount": 2},
-        {**rule(slag)["source"], "type": "technosphere", "amount": -3},
+        recorded_purchase(ore, owner_code),
+        recorded_purchase(slag, owner_code),
     ]
     dataset = {
         **identity,
@@ -17769,8 +17801,8 @@ def test_antimony_refinery_uses_beneficiated_ore_and_dry_slag_disposal(owner_cod
     assert result.succeeded, result.report.to_json()
     (converted,) = result.value.data
     assert {(e["name"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]} == {
-        ("Iron ore, 65% Fe, at beneficiation", "kilogram", 2),
-        ("Disposal, lead smelter slag, 0% water, to residual material landfill", "kilogram", 3),
+        ("Iron ore, 65% Fe, at beneficiation", "kilogram", 0.0615),
+        ("Disposal, lead smelter slag, 0% water, to residual material landfill", "kilogram", 0.41),
     }
     assert document.data == [dataset]
 
@@ -17799,14 +17831,14 @@ def test_clic_recipes_follow_the_exact_foreground(monkeypatch, rule_id, base_rec
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
 
     def activity(scope, alternative=None):
-        selection = alternative or {}
+        selection = alternative or decision
         identity = dict(zip(fields, scope["identity"], strict=True))
         return {
             **identity,
             "code": scope["code"],
             "exchanges": [
                 {**identity, "type": "production", "amount": 1},
-                {**demand, **selection.get("exchange_match", {})},
+                *reviewed_lines(selection, scope, {**demand, **selection.get("exchange_match", {})}),
                 *(row.copy() for row in selection.get("required_inputs", ())),
             ],
         }
@@ -17867,7 +17899,7 @@ def test_araxa_split_fuels_use_fossil_machinery_and_keep_the_general_diesel_link
     identity = dict(zip(fields, reviewed["identity"], strict=True))
     production = {**identity, "type": "production", "amount": 1}
     diesel = {**rule(diesel_rule)["source"], "type": "technosphere", "amount": 4.8}
-    biodiesel = {**rule(biodiesel_rule)["source"], "type": "technosphere", "amount": 0.0056}
+    biodiesel = recorded_purchase(biodiesel_rule, reviewed["code"])
     araxa = {**identity, "code": reviewed["code"], "exchanges": [production, diesel, biodiesel]}
     other = {
         **identity,
@@ -17943,7 +17975,10 @@ def test_one_material_source_uses_the_reviewed_target_for_each_foreground(rule_i
         }
 
     plant_gate = owner(alternative["foregrounds"][0])
-    delivered = owner(decision["foregrounds"][0])
+    if rule_id == "bp-a50439c1a11df652":
+        delivered = owner({"code": "ordinary", "identity": ["Independent amine buyer", "service", "GB", "unit"]})
+    else:
+        delivered = owner(decision["foregrounds"][0])
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
     document = InventoryDocument(data=[plant_gate, delivered], context=context)
     provider = PackageCatalogProvider()
@@ -18033,11 +18068,12 @@ def test_control_board_offcuts_share_one_recipe_and_preserve_the_signed_mass():
     owners = []
     for scope in (*alternate["foregrounds"], decision["foregrounds"][0]):
         identity = dict(zip(fields, scope["identity"], strict=True))
+        purchase = recorded_purchase(rule_id, scope["code"]) if scope in alternate["foregrounds"] else waste.copy()
         owners.append(
             {
                 **identity,
                 "code": scope["code"],
-                "exchanges": [{**identity, "type": "production", "amount": 1}, waste.copy()],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
             }
         )
 
@@ -18056,8 +18092,9 @@ def test_control_board_offcuts_share_one_recipe_and_preserve_the_signed_mass():
     for board in (first, second):
         assert board["exchanges"][1]["input"][1] == helper["code"]
     assert generic["exchanges"][1]["name"] == "Disposal, plastics, mixture, 15.3% water, to municipal incineration"
-    assert [row["exchanges"][1]["amount"] for row in (first, second, generic)] == [2.5, 2.5, 2.5]
-    assert [row["exchanges"][1]["amount"] for row in document.data] == [-2.5, -2.5, -2.5]
+    origins = [row["exchanges"][1]["amount"] for row in document.data]
+    assert set(origins) == {-0.03179377013963477, -0.022255639097744338, -2.5}
+    assert [row["exchanges"][1]["amount"] for row in (first, second, generic)] == [-x for x in origins]
 
 
 def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate():
@@ -18076,11 +18113,12 @@ def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate
     owners = []
     for scope in (*paired_workbook_owners(alternate["foregrounds"]), decision["foregrounds"][0]):
         identity = dict(zip(fields, scope["identity"], strict=True))
+        purchases = reviewed_lines(decision if scope in decision["foregrounds"] else alternate, scope, demand.copy())
         owners.append(
             {
                 **identity,
                 "code": scope["code"],
-                "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
             }
         )
     (graphite_owner,) = graphite_scope["foregrounds"]
@@ -18103,7 +18141,19 @@ def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate
     assert helper["brightpath_conversion"]["recipe_id"] == "clic-anode-grade-calcined-petroleum-coke"
     assert len(paste) == 8
     assert all(row["exchanges"][1]["input"][1] == helper["code"] for row in paste)
-    assert all(row["exchanges"][1]["amount"] == 2.5 for row in [*paste, green_coke])
+    assert [row["exchanges"][1]["amount"] for row in [*paste, green_coke]] == pytest.approx(
+        [
+            0.87142209810837,
+            0.6255563991457557,
+            0.8812516086220316,
+            0.9501309027631233,
+            0.7339515394280414,
+            0.871389548703976,
+            1.407947772985325,
+            0.9915929075572539,
+            1.33,
+        ]
+    )
     assert green_coke["exchanges"][1]["name"] == "Petroleum coke, at refinery"
     assert graphite["exchanges"][1]["input"][1] == helper["code"]
     assert graphite["exchanges"][1]["amount"] == 2.03
@@ -18219,11 +18269,12 @@ def test_wet_lignite_scrubber_adds_gypsum_disposal_only_in_reviewed_foregrounds(
     owners = []
     for scope in (*paired_workbook_owners(alternate["foregrounds"]), *paired_workbook_owners(decision["foregrounds"])):
         identity = dict(zip(fields, scope["identity"], strict=True))
+        purchases = reviewed_lines(alternate if scope in alternate["foregrounds"] else decision, scope, demand.copy())
         owners.append(
             {
                 **identity,
                 "code": scope["code"],
-                "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
             }
         )
 
@@ -18243,7 +18294,9 @@ def test_wet_lignite_scrubber_adds_gypsum_disposal_only_in_reviewed_foregrounds(
     assert all(row["exchanges"][1]["input"][1] == helper["code"] for row in (first, second, third))
     for owner in native:
         assert [owner["exchanges"][1][field] for field in fields] == decision["witnesses"]["target"]["identity"]
-    assert all(row["exchanges"][1]["amount"] == demand["amount"] for row in result.value.data[:-1])
+    assert [row["exchanges"][1]["amount"] for row in result.value.data[:-1]] == [
+        row["exchanges"][1]["amount"] for row in owners
+    ]
     assert document.data == owners
 
     out_of_scope = document.replace(data=[{**owners[0], "code": "unreviewed-scrubber-user"}])
@@ -18337,16 +18390,29 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, re
         "scale": 0.1,
     }
 
-    def inventory(owner):
+    def inventory(approval):
+        owner = approval["foregrounds"][0]
+        purchases = reviewed_lines(approval, owner, demand.copy())
+        for purchase in purchases:
+            purchase["loc"] = purchase["amount"]
         identity = dict(zip(fields, owner["identity"], strict=True))
         return {
             **identity,
             "code": owner["code"],
-            "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
+            "exchanges": [
+                {**identity, "type": "production", "amount": reviewed_production(approval, owner)},
+                *purchases,
+            ],
         }
 
-    legacy = inventory(decision["foregrounds"][0])
-    collected = inventory(alternative["foregrounds"][0])
+    if rule_id == "bp-11eb77f35655db2a":
+        # A new buyer can use mixed battery treatment. Only the reviewed
+        # dismantling inventory requests the cell-free hardware service.
+        assert "foregrounds" not in decision
+        legacy = foreground(demand.copy()).data[0]
+    else:
+        legacy = inventory(decision)
+    collected = inventory(alternative)
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
     document = InventoryDocument(data=[legacy, collected], context=context)
     provider = PackageCatalogProvider()
@@ -18358,7 +18424,9 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, re
     assert [native["exchanges"][1][key] for key in fields] == decision["witnesses"]["target"]["identity"]
     assert helper["brightpath_conversion"]["recipe_id"] == alternative["recipe_id"]
     assert delivered["exchanges"][1]["input"][1] == helper["code"]
-    assert (delivered["exchanges"][1]["amount"], delivered["exchanges"][1]["loc"]) == (2, 2)
+    expected = -collected["exchanges"][1]["amount"]
+    assert expected > 0
+    assert (delivered["exchanges"][1]["amount"], delivered["exchanges"][1]["loc"]) == (expected, expected)
     assert delivered["exchanges"][1]["scale"] == 0.1
     recipe = resource["recipes"][alternative["recipe_id"]]
     inputs = {
@@ -18379,6 +18447,7 @@ def test_collected_waste_recipe_uses_the_reviewed_negative_reference(rule_id, re
             SOURCE.technosphere,
             TARGET.technosphere,
             foreground=collected,
+            exchange=collected["exchanges"][1],
         )[0]
         == "stale"
     )
@@ -18726,10 +18795,16 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     demand.update(match)
     if (rule_id, alternative_index) == ("bp-b5bf651194b1a5a3", 8):
         demand.update(amount=-0.02000865216761666, database="ecoinvent-3.12-cutoff")
+    purchases = reviewed_lines(alternative, owner, demand)
+    demand = purchases[0]
     dataset = {
         **identity,
         "code": owner["code"],
-        "exchanges": [{**identity, "type": "production", "amount": 1}, demand, *alternative.get("required_inputs", ())],
+        "exchanges": [
+            {**identity, "type": "production", "amount": reviewed_production(alternative, owner)},
+            *purchases,
+            *alternative.get("required_inputs", ()),
+        ],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
     document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
@@ -18752,7 +18827,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         ("bp-737435bee6abb0c8", 0): 0.212,
     }.get((rule_id, alternative_index))
     if expected_mass_fraction is not None:
-        assert exchange["amount"] == pytest.approx(2.5 * expected_mass_fraction)
+        assert exchange["amount"] == pytest.approx(demand["amount"] * expected_mass_fraction)
     elif rule_id == "bp-3d66dc0eab54ab0e":
         assert exchange["amount"] == pytest.approx(0.0551705914747929 * 0.35)
     elif rule_id == "bp-9dc568a9b04d1fe2":
@@ -18774,13 +18849,26 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     elif rule_id == "bp-40ab7bc99001c868" or (rule_id == "bp-48df3f130afafd5c" and alternative_index in (3, 4)):
         assert exchange["amount"] == demand["amount"] < 0
     else:
-        assert exchange["amount"] == abs(match.get("amount", 2.5))
+        assert exchange["amount"] == demand["amount"] * source_output
     assert document.data == [dataset]
 
     outside = document.replace(data=[{**dataset, "code": "unreviewed-consumer"}])
     blocked = execute_background_migration(outside, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is outside
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+    if rule_id in ("bp-89b0ace02c127879", "bp-b53187b24a160299"):
+        new_buyer = {**identity, "name": "independent water buyer", "code": "independent"}
+        new_output = {**dataset["exchanges"][0], "name": new_buyer["name"]}
+        new_buyer["exchanges"] = [new_output, *purchases]
+        general = execute_background_migration(document.replace(data=[new_buyer]), TARGET, provider, policy)
+        assert general.succeeded
+        assert [general.value.data[0]["exchanges"][1][field] for field in fields] == decision["witnesses"]["target"][
+            "identity"
+        ]
+        (approval,) = [
+            i for i in general.report.issues if i.details.get("rule_id") == rule_id and "approval_scope" in i.details
+        ]
+        assert approval.details["approval_scope"] == "supplier"
 
     if rule_id == "bp-a008009b852d2901" and alternative_index >= 3:
         assert exchange["name"] == "Chemicals organic, at plant" and exchange["amount"] == 0.0938
@@ -18910,7 +18998,8 @@ def test_compressor_uses_the_cited_insulation_mass_with_its_companion_purchases(
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     rule_id = "bp-8b0b137161accffe"
     decision = decisions[rule_id]
-    (alternative,) = uvek_quality.reviewed_native_alternatives(decision)
+    alternative, gate = uvek_quality.reviewed_native_alternatives(decision)
+    assert all(group["separate_freight"] for group in gate["reviewed_purchases"])
     material = decisions["bp-4b1f3597c3df412d"]["witnesses"]["target"]
     assert alternative["target_witness"] == material
     assert material["identity"] == ["Tube insulation, elastomere, at plant"] * 2 + ["DE", "kilogram"]
@@ -19626,11 +19715,12 @@ def test_yangtze_zinc_preserves_standard_coal_electrical_energy_basis():
     owner = electricity["foregrounds"][0]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
-    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.1229}
+    demands = recorded_purchases(rule_id, owner["code"])
+    assert len(demands) == 2 and demands[0]["comment"] != demands[1]["comment"]
     dataset = {
         **identity,
         "code": owner["code"],
-        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
     context = InventoryContext(FormatProfile("brightway_excel"), source)
@@ -19641,14 +19731,14 @@ def test_yangtze_zinc_preserves_standard_coal_electrical_energy_basis():
 
     assert result.succeeded and result.value.context.background == TARGET
     (converted,) = result.value.data
-    exchange = converted["exchanges"][1]
-    assert tuple(exchange[field] for field in fields) == (
-        "Electricity, medium voltage, at grid",
-        "Electricity, medium voltage, at grid",
-        "CN",
-        "kilowatt hour",
-    )
-    assert exchange["amount"] == pytest.approx(1)
+    for exchange, demand in zip(converted["exchanges"][1:], demands, strict=True):
+        assert tuple(exchange[field] for field in fields) == (
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CN",
+            "kilowatt hour",
+        )
+        assert exchange["amount"] == pytest.approx(demand["amount"] / 0.1229)
     assert original.data == [dataset]
 
     unreviewed = original.replace(data=[{**dataset, "code": "unreviewed-yangtze-supplier"}])
@@ -19762,10 +19852,8 @@ def test_wolff_tyres_preserve_separate_material_gas_and_wastewater_demands():
             *[{**rule(key)["source"], "type": "technosphere", "amount": 0.2} for key in material_rules],
             {**rule(gas)["source"], "type": "technosphere", "amount": 2},
             {
-                **rule(wastewater_rule)["source"],
+                **recorded_purchase(wastewater_rule, owner["code"]),
                 "name": "treatment of wastewater from lorry production, capacity 4.7E10l/year",
-                "type": "technosphere",
-                "amount": -0.05,
             },
         ],
     }
@@ -19781,7 +19869,7 @@ def test_wolff_tyres_preserve_separate_material_gas_and_wastewater_demands():
         *[decisions[key]["witnesses"]["target"]["identity"] for key in (*material_rules, gas)],
         wastewater["target_witness"]["identity"],
     ]
-    amounts = [0.2, 0.2, 0.2, 0.2, 72, 0.05]
+    amounts = [0.2, 0.2, 0.2, 0.2, 72, 0.020491803]
     for exchange, supplier, amount in zip(converted["exchanges"][1:], suppliers, amounts, strict=True):
         assert [exchange[field] for field in fields] == supplier
         assert exchange["amount"] == pytest.approx(amount)
@@ -19792,7 +19880,6 @@ def test_wolff_tyres_preserve_separate_material_gas_and_wastewater_demands():
     "rule_id,version,reference_amount,mapped_amount",
     [
         ("bp-d62a66b0595079d7", "3.10", -1, 2.5),
-        ("bp-b1f751c6264edb23", "3.10", -1, 2.5),
         ("bp-eb3de75033492a9e", "3.10", -1, 90),
         ("bp-08f2432b62895931", "3.12", 1, 2.5),
         ("bp-eb614e352957b6e3", "3.8", 1, 2.5),
@@ -19816,10 +19903,11 @@ def test_scoped_supplies_use_native_links_and_preserve_reference_sign(
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
+    purchases = reviewed_lines(decision, owner, demand)
     dataset = {
         **identity,
         "code": owner["code"],
-        "exchanges": [{**identity, "type": "production", "amount": reference_amount}, demand],
+        "exchanges": [{**identity, "type": "production", "amount": reference_amount}, *purchases],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
     document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
@@ -19829,10 +19917,11 @@ def test_scoped_supplies_use_native_links_and_preserve_reference_sign(
 
     assert migrated.succeeded
     (converted,) = migrated.value.data
-    reference, exchange = converted["exchanges"]
+    reference, *mapped = converted["exchanges"]
     assert reference["amount"] == reference_amount
-    assert [exchange[field] for field in fields] == decision["witnesses"]["target"]["identity"]
-    assert exchange["amount"] == mapped_amount
+    for exchange, raw in zip(mapped, purchases, strict=True):
+        assert [exchange[field] for field in fields] == decision["witnesses"]["target"]["identity"]
+        assert exchange["amount"] == pytest.approx(raw["amount"] * mapped_amount / demand["amount"])
 
     outside = document.replace(data=[{**dataset, "code": "unreviewed-consumer"}])
     blocked = execute_background_migration(outside, TARGET, provider, policy)
@@ -19905,16 +19994,20 @@ def test_wastewater_alternatives_scale_the_original_treatment_demand():
         "scale": 0.1,
     }
 
-    def owner(scope):
+    def owner(approval):
+        scope = approval["foregrounds"][0]
         identity = dict(zip(fields, scope["identity"], strict=True))
+        (purchase,) = reviewed_lines(approval, scope, demand.copy())
+        purchase["loc"] = purchase["amount"]
         return {
             **identity,
             "code": scope["code"],
-            "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
         }
 
-    foregrounds = [owner(alternative["foregrounds"][0]) for alternative in alternatives]
-    foregrounds.append(owner(decision["foregrounds"][0]))
+    foregrounds = [owner(approval) for approval in (*alternatives, decision)]
+    volumes = [2.5, 2.5, 2.5, 1.8649e-6]
+    assert [row["exchanges"][1]["amount"] for row in foregrounds] == [-amount for amount in volumes]
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
     document = InventoryDocument(data=foregrounds, context=context)
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
@@ -19923,10 +20016,10 @@ def test_wastewater_alternatives_scale_the_original_treatment_demand():
     assert result.succeeded
     witnesses = [alternative["target_witness"] for alternative in alternatives]
     witnesses.append(decision["witnesses"]["target"])
-    for converted, witness in zip(result.value.data, witnesses, strict=True):
+    for converted, witness, volume in zip(result.value.data, witnesses, volumes, strict=True):
         exchange = converted["exchanges"][1]
         assert [exchange[key] for key in fields] == witness["identity"]
-        assert (exchange["amount"], exchange["loc"], exchange["scale"]) == (2.5, 2.5, 0.1)
+        assert (exchange["amount"], exchange["loc"], exchange["scale"]) == (volume, volume, 0.1)
     assert document.data == foregrounds
     assert any(
         change.code == "migration.uvek_native_alternative" and change.details["factor"] == -1
@@ -19942,14 +20035,19 @@ def test_clic_preserves_each_regional_wastewater_volume(name):
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, scope["identity"], strict=True))
     markets = (swiss, "bp-abc1d07ff55a5bbe", "bp-3c10f9aaee8ffe42")
-    volumes = (0.01, 0.02, 0.03)
+    regional = recorded_purchase(markets[1], scope["code"])
+    volumes = (0.01, -regional["amount"], 0.03)
     activity = {
         **identity,
         "code": scope["code"],
         "exchanges": [
-            {**identity, "type": "production", "amount": 1},
+            {
+                **identity,
+                "type": "production",
+                "amount": reviewed_production(uvek_quality.load_uvek_quality_review()["decisions"][markets[1]], scope),
+            },
             *[
-                {**rule(key)["source"], "type": "technosphere", "amount": -volume}
+                regional if key == markets[1] else {**rule(key)["source"], "type": "technosphere", "amount": -volume}
                 for key, volume in zip(markets, volumes, strict=True)
             ],
         ],
@@ -19975,11 +20073,10 @@ def test_clic_preserves_each_regional_wastewater_volume(name):
 
 def test_clic_tyre_wear_uses_trivalent_chromium_in_the_original_compartments():
     rule_id = "bp-a5a942eb1f77463a"
-    approved = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
-    identity = dict(zip(("name", "reference product", "location", "unit"), approved["identity"], strict=True))
+    identity = {"name": "Tyre wear study", "reference product": "study", "unit": "unit", "location": "ES"}
     activity = {
         **identity,
-        "code": approved["code"],
+        "code": "any-vehicle",
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
             {**rule(rule_id)["source"], "type": "technosphere", "amount": -2},
@@ -20098,7 +20195,7 @@ def test_clic_zinc_oxide_replaces_the_native_iron_scrap_demand_with_verified_cut
         ("bp-ffaef0670fe0ba5c", "high", "RoE", 36 * 273.15 / 288.15, 4),
         ("bp-7fe8308839f735bb", "high", "Europe without Switzerland", 36 * 273.15 / 288.15, 22),
         ("bp-c05bcd27383a0d1d", "high", "US", 36 * 273.15 / 288.15, 5),
-        ("bp-e5c0f91e3ad85dad", "high", "GLO", 38.3, 27),
+        ("bp-e5c0f91e3ad85dad", "high", "GLO", 38.3, 19),
         ("bp-76fe8c58029110f6", "low", "RoW", 36, 2),
     ],
 )
@@ -20107,15 +20204,15 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
 ):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     context = SOURCE
-    scopes = decision["foregrounds"]
+    selected = decision
     if location in {"CN", "RoE"}:
-        (alternative,) = (
+        (selected,) = (
             candidate
             for candidate in uvek_quality.reviewed_native_alternatives(decision)
             if "exchange_match" not in candidate and candidate["conversion_factor"] == pytest.approx(energy_per_volume)
         )
-        scopes = alternative["foregrounds"]
         context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    scopes = selected["foregrounds"]
     assert len({tuple(scope["identity"]) for scope in scopes}) == reviewed_foregrounds
     scope = scopes[0]
     if location == "BR":
@@ -20141,12 +20238,13 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
             == "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology"
         )
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    (demand,) = reviewed_lines(selected, scope, {**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
     original = {
         **identity,
         "code": scope["code"],
         "exchanges": [
-            {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": 2},
+            {**identity, "type": "production", "amount": reviewed_production(selected, scope)},
+            demand,
         ],
     }
     document = InventoryDocument(data=[original], context=InventoryContext(FormatProfile("brightway_excel"), context))
@@ -20162,8 +20260,8 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         location,
         "megajoule",
     )
-    assert exchange["amount"] == pytest.approx(2 * energy_per_volume)
-    assert original["exchanges"][1]["unit"] == "cubic meter" and original["exchanges"][1]["amount"] == 2
+    assert exchange["amount"] == pytest.approx(demand["amount"] * energy_per_volume)
+    assert original["exchanges"][1]["unit"] == "cubic meter" and document.data == [original]
 
     other = document.replace(data=[{**original, "code": "another-gas-consumer"}])
     blocked = execute_background_migration(other, TARGET, provider, policy)
@@ -20180,16 +20278,12 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         ("bp-ffcd093245457004", 1 / 0.94, 11, 21),
         ("bp-212e20c3ed446444", 1, 7, 14),
         ("bp-369d57f3c4e633f1", 1, 6, 12),
-        ("bp-6dc688e961ea71df", 1, 3, 6),
         ("bp-89125291fb94d47e", 1, 4, 7),
         ("bp-571ade4459ecb5b2", 1, 2, 4),
         ("bp-d0e6ca1d19a58c1d", 1, 5, 10),
         ("bp-c0dbb27c3e0f6dce", 1, 6, 12),
         ("bp-d1a5414553397565", 1, 9, 18),
-        ("bp-3e5f6625beee2bab", 1, 2, 4),
-        ("bp-33120325c5f49bb0", 1, 1, 2),
         ("bp-562e18e3a3a7fd55", 1 / 43, 1, 2),
-        ("bp-1f834d1b8505de21", 1, 1, 2),
         ("bp-756beb60d3355e3a", 1, 1, 2),
         ("bp-0c0c57a5117c7033", 1, 1, 2),
         ("bp-c081f99a3da3bda4", 1, 2, 4),
@@ -20197,9 +20291,6 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         ("bp-185cd7e8965b8f82", 1, 1, 2),
         ("bp-bffc6eba947895c6", 1, 1, 2),
         ("bp-df858386f29b0d49", 1, 4, 8),
-        ("bp-02a7b829ce8d862e", 1, 8, 16),
-        ("bp-89b0ace02c127879", 1, 9, 18),
-        ("bp-55f74a52cc0c5217", 1, 8, 16),
         ("bp-f017f86d53ae4242", 1, 3, 6),
         ("bp-9a0020b7d77b76ad", 1, 1, 2),
         ("bp-2a5cc877211c099f", 1, 1, 2),
@@ -20215,12 +20306,13 @@ def test_scoped_clic_inputs_keep_the_reviewed_quantity_basis(
     owner = approved["foregrounds"][0]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
+    purchases = reviewed_lines(approved, owner, {**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
     source = {
         **identity,
         "code": owner["code"],
         "exchanges": [
-            {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": 2},
+            {**identity, "type": "production", "amount": reviewed_production(approved, owner)},
+            *purchases,
         ],
     }
     document = InventoryDocument(data=[source], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -20230,9 +20322,9 @@ def test_scoped_clic_inputs_keep_the_reviewed_quantity_basis(
 
     assert result.succeeded, result.report.to_json()
     (converted,) = result.value.data
-    demand = converted["exchanges"][1]
-    assert [demand[field] for field in fields] == approved["witnesses"]["target"]["identity"]
-    assert demand["amount"] == pytest.approx(2 * expected_factor)
+    for demand, purchase in zip(converted["exchanges"][1:], purchases, strict=True):
+        assert [demand[field] for field in fields] == approved["witnesses"]["target"]["identity"]
+        assert demand["amount"] == pytest.approx(purchase["amount"] * expected_factor)
     assert document.data == [source]
 
     outside = document.replace(data=[{**source, "code": "unreviewed-customer"}])
@@ -20325,11 +20417,12 @@ def test_clic_deep_geothermal_keeps_generator_kwh_and_refrigerant_loss(owner_ind
 
 def test_clic_nmc622_battery_delivers_one_kilogram_of_cells_and_pack_hardware():
     rule_id = "bp-8c81d7f44cf4e235"
-    approved = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
-    identity = dict(zip(("name", "reference product", "location", "unit"), approved["identity"], strict=True))
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert "foregrounds" not in decision and decision["supplier_evidence"]
+    identity = {"name": "vehicle assembly", "reference product": "vehicle", "location": "ES", "unit": "unit"}
     source = {
         **identity,
-        "code": approved["code"],
+        "code": "independent-vehicle-assembler",
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
             {**rule(rule_id)["source"], "type": "technosphere", "amount": 2},
@@ -21186,7 +21279,11 @@ def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount(
                 "code": owner["code"],
                 "exchanges": [
                     {**identity, "type": "production", "amount": 1},
-                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                    *reviewed_lines(
+                        decision if owner == us_owner else alternative,
+                        owner,
+                        {**rule(rule_id)["source"], "type": "technosphere"},
+                    ),
                 ],
             }
         )
@@ -21199,10 +21296,17 @@ def test_cellulase_uses_reviewed_regional_utilities_and_retains_purchase_amount(
         purchase = parent["exchanges"][1]
         assert purchase["amount"] == amount
         helper = by_code[purchase["input"][1]]
-        (power,) = (row for row in helper["exchanges"] if row["unit"] == "kilowatt hour")
-        (water,) = (row for row in helper["exchanges"] if row["name"].startswith("Tap water,"))
-        assert (helper["location"], power["location"], power["amount"]) == (region, region, 0.271)
-        assert (water["location"], water["amount"]) == (("BR" if region == "BR" else "RER"), 0.825)
+        assert helper["location"] == region
+        power = [row for row in helper["exchanges"] if row["unit"] == "kilowatt hour"]
+        if region == "US":
+            assert helper["reference product"] == "cellulase protein in broth"
+            assert not power
+        else:
+            assert helper["reference product"] == "formulated cellulase"
+            assert len(power) == 1 and power[0]["location"] == "BR"
+            assert power[0]["amount"] == pytest.approx(3.44 * 1055.05585262 / 907.18474 / 3.6)
+            (carrier,) = (row for row in helper["exchanges"] if row["name"].startswith("Glycerine,"))
+            assert carrier["amount"] == 0.4
 
     unreviewed = document.replace(data=[{**datasets[1], "code": "another-straw-ethanol-inventory"}])
     blocked = execute_background_migration(unreviewed, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
@@ -22000,7 +22104,7 @@ def test_published_collector_foil_preserves_caustic_and_treats_only_spent_reagen
         "location": "GLO",
         "unit": "kilogram",
         "type": "technosphere",
-        "amount": 1 / 3,
+        "amount": 0.333333333333333,
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
     rule_ids = ("bp-6e3f61d03dd09ea6", "bp-bce58f1fed0f56b1", "bp-58981d0406fe685b")
@@ -22201,7 +22305,10 @@ def test_clic_perovskite_commodity_purchases_keep_distinct_masses_and_suppliers(
         exchanges = [{**identity, "type": "production", "amount": 1}]
         expected = []
         for rule_id, masses in inputs:
-            assert owner in ledger[rule_id]["foregrounds"]
+            if rule_id == "bp-89b0ace02c127879":
+                assert "foregrounds" not in ledger[rule_id]
+            else:
+                assert owner in ledger[rule_id]["foregrounds"]
             supplier = rule(rule_id)["source"]
             if rule_id == "bp-89b512b8a1f450ab":
                 supplier = {**supplier, "name": "market for 1-butanol", "reference product": "1-butanol"}
@@ -23674,9 +23781,13 @@ def test_ronnskar_peroxide_uses_solution_mass_and_other_approved_uses_keep_activ
     fields = ("name", "reference product", "location", "unit")
     provider = PackageCatalogProvider()
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
-    for owner, expected in ((solution["foregrounds"][0], 1), (decision["foregrounds"][0], 2)):
+    for owner, factor in ((solution["foregrounds"][0], 0.5), (decision["foregrounds"][0], 1)):
         identity = dict(zip(fields, owner["identity"], strict=True))
-        demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2}
+        demand = (
+            recorded_purchase(rule_id, owner["code"])
+            if owner in solution["foregrounds"]
+            else {**rule(rule_id)["source"], "type": "technosphere", "amount": 2}
+        )
         source = foreground().replace(
             data=[
                 {
@@ -23691,7 +23802,7 @@ def test_ronnskar_peroxide_uses_solution_mass_and_other_approved_uses_keep_activ
         (converted,) = migrated.value.data
         _, reagent = converted["exchanges"]
         assert [reagent[field] for field in fields] == decision["witnesses"]["target"]["identity"]
-        assert reagent["amount"] == expected
+        assert reagent["amount"] == demand["amount"] * factor
         assert source.data[0]["exchanges"][1] == demand
 
 
@@ -23762,7 +23873,11 @@ def test_electronics_plastic_markets_share_the_collected_incineration_recipe():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     owners = []
     for rule_id in ("bp-ab1d27770658d83e", "bp-00d0820dc5481d5d"):
-        scope = decisions[rule_id]["foregrounds"][0]
+        scope = (
+            {"code": "other-electronics-buyer", "identity": ["Dismantling", "service", "CH", "unit"]}
+            if rule_id == "bp-ab1d27770658d83e"
+            else decisions[rule_id]["foregrounds"][0]
+        )
         identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
         owners.append(
             {
@@ -23808,14 +23923,11 @@ def test_clic_calcination_heat_uses_one_boiler_helper_for_all_regional_links():
     (scope,) = paired_workbook_owners(decisions[rule_ids[0]]["foregrounds"])
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, scope["identity"], strict=True))
-    demands = [
-        {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
-        for amount, rule_id in enumerate(rule_ids, start=1)
-    ]
+    demands = [recorded_purchase(rule_id, scope["code"]) for rule_id in rule_ids]
     owner = {
         **identity,
         "code": scope["code"],
-        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+        "exchanges": [{**identity, "type": "production", "amount": 7}, *demands],
     }
     document = foreground().replace(data=[owner])
     provider = PackageCatalogProvider()
@@ -24960,7 +25072,7 @@ def test_foreground_with_cutoff_stock_and_freight_keeps_the_complete_helper_grap
     rule_id = "bp-cd8dc6a127ecae94"
     scope = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
-    supplier = rule(rule_id)["source"]
+    purchase = recorded_purchase(rule_id, scope["code"])
     data = [
         {
             **identity,
@@ -24968,8 +25080,7 @@ def test_foreground_with_cutoff_stock_and_freight_keeps_the_complete_helper_grap
             "comment": "Reviewed delivered copper scrap, with its separate cut-off stock.",
             "exchanges": [
                 {**identity, "amount": 1, "type": "production"},
-                {**supplier, "amount": 4, "type": "technosphere"},
-                {**supplier, "amount": 2, "type": "technosphere"},
+                purchase,
             ],
         }
     ]
@@ -24988,11 +25099,8 @@ def test_foreground_with_cutoff_stock_and_freight_keeps_the_complete_helper_grap
     (market,) = (
         row for row in helpers if row["brightpath_conversion"]["recipe_id"] == "clic-delivered-sorted-copper-scrap"
     )
-    assert [row["name"] for row in parent["exchanges"][1:]] == [market["name"], market["name"]]
-    assert [(row["type"], row["amount"]) for row in parent["exchanges"][1:]] == [
-        ("technosphere", 4),
-        ("technosphere", 2),
-    ]
+    (mapped,) = parent["exchanges"][1:]
+    assert (mapped["name"], mapped["type"], mapped["amount"]) == (market["name"], "technosphere", purchase["amount"])
     assert stock["brightpath_conversion"]["zero_burden"]
     assert [(row["type"], row["amount"]) for row in stock["exchanges"]] == [("production", 1)]
     _, market_stock, freight = market["exchanges"]
@@ -25247,7 +25355,7 @@ def test_clic_copper_scrap_preserves_allocated_stock_and_road_delivery(index):
     assert len(scopes) == 10
     scope = scopes[index]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
-    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2}
+    demand = recorded_purchase(rule_id, scope["code"])
     dataset = {
         **identity,
         "code": scope["code"],
@@ -25261,7 +25369,7 @@ def test_clic_copper_scrap_preserves_allocated_stock_and_road_delivery(index):
     parent, *helpers = result.value.data
     (market,) = (d for d in helpers if d["brightpath_conversion"]["recipe_id"] == "clic-delivered-sorted-copper-scrap")
     (stock,) = (d for d in helpers if d["brightpath_conversion"].get("zero_burden"))
-    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (market["name"], 2)
+    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (market["name"], demand["amount"])
     assert [(e["type"], e["amount"]) for e in stock["exchanges"]] == [("production", 1)]
     _, stock_link, delivery = market["exchanges"]
     assert (stock_link["name"], stock_link["unit"], stock_link["amount"]) == (stock["name"], "kilogram", 1)
@@ -25300,19 +25408,18 @@ def test_legacy_omission_cannot_discard_an_environmental_contribution():
 @pytest.mark.parametrize(
     ("rule_id", "owner_name", "amount", "product"),
     [
-        ("bp-55a841faae9fa9c8", "miscanthus, energy allocation", 0.03331966492550165, "cellulase preparation"),
-        ("bp-55a841faae9fa9c8", "switchgrass, energy allocation", 0.03331966492550165, "cellulase preparation"),
+        ("bp-55a841faae9fa9c8", "miscanthus, energy allocation", 0.03331966492550165, "cellulase protein in broth"),
+        ("bp-55a841faae9fa9c8", "switchgrass, energy allocation", 0.03331966492550165, "cellulase protein in broth"),
         ("bp-4a404acf0533fc8b", "curing agent", 0.04, "m-xylylenediamine"),
         ("bp-e0d99723a54a3a56", "curing agent", 0.02, "2,4,6-tris(dimethylaminomethyl)phenol"),
         ("bp-6486e8e7fd39dc3e", "co-firing wood and coal power plant, 50-50", 2, "Hard coal mix, at regional storage"),
-        ("bp-7431264e8037a627", "co-firing wood and coal power plant, 80-20", 3, "Water, decarbonised, at plant"),
         (
             "bp-55a841faae9fa9c8",
             "switchgrass, with carbon capture and storage, system expansion",
             0.035739100880167025,
-            "cellulase preparation",
+            "cellulase protein in broth",
         ),
-        ("bp-55a841faae9fa9c8", "miscanthus, economic allocation", 0.030838907290352022, "cellulase preparation"),
+        ("bp-55a841faae9fa9c8", "miscanthus, economic allocation", 0.030838907290352022, "cellulase protein in broth"),
         (
             "bp-d069775c07322866",
             "sugarcane straw, system expansion",
@@ -25357,7 +25464,7 @@ def test_reviewed_foreground_purchases_preserve_quantity(rule_id, owner_name, am
         "code": owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+            *reviewed_lines(decision, owner, {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}),
         ],
     }
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
@@ -25403,14 +25510,28 @@ def test_colombian_tap_water_uses_native_delivery_with_only_the_grid_exchanged()
 
 
 def test_regional_water_candidates_do_not_fall_back_to_generic_european_supply():
+    producer = "bp-f367e882041a6d50"
+    approved = foreground({**rule(producer)["source"], "type": "technosphere", "amount": 2.25})
+    provider = PackageCatalogProvider()
+    conversion = execute_background_migration(approved, TARGET, provider, MigrationPolicy.permissive())
+    assert conversion.succeeded
+    buyer, supporting = conversion.value.data
+    assert supporting["brightpath_conversion"]["recipe_id"] == "decarbonised-water-treatment-es"
+    assert buyer["exchanges"][1]["input"][1] == supporting["code"]
+    assert buyer["exchanges"][1]["amount"] == 2.25
+    assert any(
+        row["name"] == "Electricity, medium voltage, at grid" and row["location"] == "ES"
+        for row in supporting["exchanges"]
+    )
     blocked = {
         "bp-0b74355701cc3d04": "reject",
         "bp-db195c1b804e5a53": "outside_foreground_scope",
-        "bp-f367e882041a6d50": "reject",
     }
-    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in blocked))
+    document = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in (*blocked, producer))
+    )
     before = deepcopy(document.data)
-    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    result = execute_background_migration(document, TARGET, provider, MigrationPolicy.permissive())
 
     assert not result.succeeded and result.value is document and document.data == before
     assert {
@@ -25495,7 +25616,7 @@ def test_lithium_air_pack_uses_reviewed_suppliers_without_widening_the_market_sc
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(suppliers, "outside_foreground_scope")
+    } == dict.fromkeys(suppliers.keys() - {"bp-10933fd2fb8219d9"}, "outside_foreground_scope")
 
     grade = "bp-d9aed37a6d25789d"
     pack_with_long_chain = original.replace(
@@ -26210,7 +26331,10 @@ def test_genesis_pem_load_cable_and_polyamide_preserve_reviewed_components(year)
     for owner in owners:
         keys = (cable, nylon, compressor) if year == "2050" else (cable, nylon)
         identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-        exchanges = [{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys]
+        exchanges = [
+            recorded_purchase(cable, owner["code"]),
+            *[{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys[1:]],
+        ]
         if year == "2050":
             exchanges[-1].update(amount=0.1428571428571428, comment="Input to air system manufacture.")
         production = {**identity, "type": "production", "amount": 1}
@@ -26223,7 +26347,9 @@ def test_genesis_pem_load_cable_and_polyamide_preserve_reviewed_components(year)
         act, helper = result.value.data
         assert helper["brightpath_conversion"]["recipe_id"] == "clic-genesis-pem-load-cable"
         assert act["exchanges"][1]["input"][1] == helper["code"]
-        assert act["exchanges"][1]["amount"] == 2.5
+        assert act["exchanges"][1]["amount"] == pytest.approx(
+            10.10526315789474 if year == "2040" else 5.052631578947368
+        )
         components = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
         assert components["Copper, primary, at refinery"] == pytest.approx(0.75)
         assert components["Polyethylene, HDPE, granulate, at plant"] == pytest.approx(0.25)
@@ -28032,6 +28158,14 @@ def test_native_reuse_is_bound_to_the_exact_purchase(rule_id, original_name, tar
 
     wrong_owner = {**dataset, "code": "unreviewed"}
     wrong_sign = {**dataset, "exchanges": [production, {**purchase, "amount": -purchase["amount"]}]}
+    if rule_id == "bp-c5787d3324b33a1c":
+        independent = {**wrong_owner, "name": "unrelated electricity buyer"}
+        independent["exchanges"] = [{**production, "name": independent["name"]}, purchase]
+        general = execute_background_migration(document.replace(data=[independent]), TARGET, provider, policy)
+        assert general.succeeded
+        (finding,) = [issue for issue in general.report.issues if issue.details.get("approval_scope") == "supplier"]
+        assert finding.details["rule_id"] == rule_id
+        assert mapped["location"] == general.value.data[0]["exchanges"][1]["location"] == "DE"
     for modified in (wrong_owner, wrong_sign):
         altered = document.replace(data=[modified])
         blocked = execute_background_migration(altered, TARGET, provider, policy)
