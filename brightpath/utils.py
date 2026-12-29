@@ -402,45 +402,45 @@ def _numeric_amount(value: Any) -> TypingOptional[float]:
 
 
 def _match_fossil_fuel_heuristic(exchange: dict) -> TypingOptional[FossilFuelHeuristic]:
-    reference_product = str(exchange.get("reference product") or "").strip().lower()
-    name = str(exchange.get("name") or "").strip().lower()
+    # The validation facade imports this module for the inventory checks.
+    from .validation.combustion import matches_direct_fuel
+
     for heuristic in FOSSIL_FUEL_HEURISTICS:
-        if any(pattern in reference_product for pattern in heuristic.patterns):
-            return heuristic
-        if any(
-            name.startswith(candidate)
-            for pattern in heuristic.patterns
-            for candidate in (
-                pattern,
-                f"market for {pattern}",
-                f"market group for {pattern}",
-                f"supply of {pattern}",
-                f"{pattern} production",
-            )
-        ):
+        if matches_direct_fuel(exchange, heuristic.patterns):
             return heuristic
     return None
 
 
 def _water_balance_warning(activity_ctx: str, activity: dict) -> TypingOptional[str]:
-    water_intakes: list[str] = []
-    water_releases: list[str] = []
-    for exchange in _iter_activity_exchanges(activity, exchange_type="biosphere"):
-        name_lower = str(exchange.get("name") or "").strip().lower()
-        categories = _exchange_categories(exchange)
-        if "water" not in name_lower and not any("water" in category for category in categories):
-            continue
-        if categories[:1] == ("natural resource",):
-            water_intakes.append(_exchange_label(exchange))
-        elif categories[:1] == ("water",):
-            water_releases.append(_exchange_label(exchange))
+    from .validation.water import water_flow_role
 
-    if water_intakes and not water_releases:
+    water_intakes: list[str] = []
+    intake_signs: set[bool] = set()
+    release_signs: set[bool] = set()
+    for exchange in _iter_activity_exchanges(activity, exchange_type="biosphere"):
+        role = water_flow_role(str(exchange.get("name") or ""), _exchange_categories(exchange))
+        if role is None:
+            continue
+        amount = _numeric_amount(exchange.get("amount"))
+        if not amount or not np.isfinite(amount):
+            continue
+        if role == "intake":
+            water_intakes.append(_exchange_label(exchange))
+            intake_signs.add(amount > 0)
+        else:
+            release_signs.add(amount > 0)
+
+    if water_intakes and not release_signs:
         return (
             f"{activity_ctx}: water resource intake flows were detected, but no water release flows "
             f"were found in this dataset. Detected intakes: {_format_examples(water_intakes)}. "
             "Suggested fix: Check whether a water release, evaporation flow, or retained water flow "
             "is missing, or document why the water balance is intentionally one-sided."
+        )
+    if water_intakes and intake_signs.isdisjoint(release_signs):
+        return (
+            f"{activity_ctx}: water resource intake flows and water releases have opposite signs. "
+            "Check the sign convention and any credits before interpreting water use."
         )
     return None
 

@@ -230,7 +230,7 @@ def test_inspect_brightway_inventory_warns_on_combustion_fuel_co2_mismatch():
         production_exchange(),
         technosphere_exchange(
             name="market for natural gas, high pressure",
-            reference_product="natural gas, high pressure",
+            **{"reference product": "natural gas, high pressure"},
             location="CH",
             unit="megajoule",
             amount=10.0,
@@ -254,7 +254,7 @@ def test_inspect_brightway_inventory_skips_combustion_warning_when_co2_is_consis
         production_exchange(),
         technosphere_exchange(
             name="market for natural gas, high pressure",
-            reference_product="natural gas, high pressure",
+            **{"reference product": "natural gas, high pressure"},
             location="CH",
             unit="megajoule",
             amount=10.0,
