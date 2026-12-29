@@ -34,6 +34,7 @@ from brightpath.migrations.resources import (
     load_uvek_biosphere_resource,
     load_uvek_release_resources,
     load_uvek_technosphere_resource,
+    uvek_biosphere_planning_coverage,
 )
 
 _STRICT_MIGRATION_POLICY = MigrationPolicy.strict()
@@ -888,9 +889,6 @@ def _plan_uvek_biosphere(
         # release, unit and receiving context. Its historical quality label
         # must not turn these verified correspondences into heuristic consent.
         # Unresolved physical flows remain explicit runtime errors.
-        scoped = canonical_biosphere.select_canonical_biosphere_rules(
-            resource, source_resolution.migration_series, copy_rules=False
-        )
         issues.append(
             Issue(
                 severity=Severity.INFO,
@@ -902,7 +900,7 @@ def _plan_uvek_biosphere(
                     "resource": _resource_name(resource),
                     "source_version": source_resolution.migration_series,
                     "target_version": target_resolution.migration_series,
-                    "coverage": scoped["coverage"],
+                    "coverage": uvek_biosphere_planning_coverage(resource, source_resolution.migration_series),
                 },
             )
         )

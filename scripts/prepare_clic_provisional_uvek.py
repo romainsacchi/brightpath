@@ -49,11 +49,6 @@ WORKBOOK_SODIUM_BATTERIES = (
 
 # Premise preserves each source activity code during the UVEK supplier review.
 CASES = {
-    "bp-abc1d07ff55a5bbe": (
-        "65be9a1524279f2af34afb025b8a686c",
-        ("1,2-dichloro-1,1-difluoroethane (R-132b) production", "R-132b", "RER", "kilogram"),
-        1330,
-    ),
     "bp-607f324065d6487f": (
         "clic-2b1585015ee6405985eae9df6dd95c09",
         ("holmium production, calcium reduction", "holmium", "GLO", "kilogram"),
@@ -562,16 +557,10 @@ def write_experimental_resources(checkout, *, include_38=False):
     review["experimental"] = True
     endpoints = provisional_endpoints()
     cases = {key: [owner] for key, owner in CASES.items()}
-    retained = {
-        "bp-abc1d07ff55a5bbe": {
-            "reason": "Provisionally model the archived volume as average wastewater. The underlying mass "
-            "balance does not identify the liquid phase, acid recovery or pretreatment."
-        }
-    }
     production, retirement = _provisional_sodium_nickel_battery()
     cases.update({key: WORKBOOK_SODIUM_BATTERIES for key in ("bp-7a38e8a58e458e09", "bp-11eb77f35655db2a")})
     endpoints["bp-7a38e8a58e458e09"] = production
-    retained["bp-11eb77f35655db2a"] = retirement
+    retained = {"bp-11eb77f35655db2a": retirement}
     if include_38:
         for key, (owners, endpoint) in older_fallbacks().items():
             cases[key] = owners

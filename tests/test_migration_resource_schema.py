@@ -276,6 +276,29 @@ def test_disaggregation_and_deletion_follow_ecoinvent_operations(migration_resou
         validate_migration_resource(migration_resource)
 
 
+@pytest.mark.parametrize("operation", ["replace", "disaggregate"])
+def test_approved_omission_cannot_overlap_another_operation(migration_resource, operation):
+    rule = migration_resource["replace"][0]
+    if operation == "disaggregate":
+        migration_resource["replace"].pop(0)
+        migration_resource["disaggregate"] = [{"source": rule["source"], "targets": [rule["target"]]}]
+    migration_resource["coverage"] = {}
+    migration_resource["delete"] = [
+        {
+            "id": "approved-delete",
+            "source": {**rule["source"], "name": "Independent omission"},
+            "approved_omission": True,
+            "review_ref": intern_review(migration_resource, {"rationale": "Reviewed cut-off", "evidence": ["Source"]}),
+        },
+        {"source": rule["source"]},
+    ]
+    validate_migration_resource(migration_resource)
+
+    migration_resource["delete"] = [{**migration_resource["delete"][0], "source": rule["source"]}]
+    with pytest.raises(MigrationError, match="An approved omission cannot also replace or disaggregate"):
+        validate_migration_resource(migration_resource)
+
+
 def test_exact_versions_and_unknown_metadata_survive_normalization(migration_resource):
     migration_resource["source_profiles"][0]["version"] = "3.10.1"
     migration_resource["target_profile"] = {"family": "ecoinvent", "version": "3.11.2", "system_model": "cutoff"}
@@ -427,6 +450,57 @@ def test_exact_profile_service_can_override_a_literal_default_without_mutation(m
     assert native["target"] == before["replace"][0]["target"] and native["conversion_factor"] == 0.1
     assert missing["reference_flow_sign_review"]["status"] == "unresolved"
     assert resource == before
+
+
+def test_recipe_omission_cannot_be_inherited_by_a_second_source(migration_resource):
+    resource = hybrid_profile_resource(migration_resource)
+    rule = resource["replace"][0]
+    entry = rule["reference_flow_sign_review"]["profiles"][0]
+    resource["recipes"]["profile-service"]["source_input_omissions"] = [
+        {
+            "source_profile": entry["source_profile"],
+            "source_activity": rule["source"],
+            "source_inventory_sha256": "0" * 64,
+            "original_index": 1,
+            "source_exchange": {**rule["source"], "type": "technosphere", "amount": 1},
+            "rationale": "Synthetic example of an independently reviewed omission.",
+        }
+    ]
+    validate_migration_resource(resource)
+
+    second = deepcopy(rule)
+    second["id"] = "second-source"
+    second["source"]["name"] = "Another supplier"
+    resource["replace"].append(second)
+    with pytest.raises(MigrationError, match="Recipe source omissions cannot be shared"):
+        validate_migration_resource(resource)
+
+
+def test_returned_input_requires_separate_exact_cutoff_handoff(migration_resource):
+    resource = hybrid_profile_resource(migration_resource)
+    rule = resource["replace"][0]
+    rule["review_ref"] = intern_review(resource, {"rationale": "Two roles", "evidence": ["Synthetic evidence"]})
+    entry = rule["reference_flow_sign_review"]["profiles"][0]
+    entry["conversion_factor"] = -1
+    entry["review"].update(source_sign=-1, scoped_recovered_input={"recipe_ref": "returned"})
+    handoff = resource["recipes"]["profile-service"]
+    handoff.update(inputs=[], zero_burden=True, zero_burden_reason="Recycling transfer")
+    resource["recipes"]["returned"] = {**handoff, "name": "Recovered material", "zero_burden_reason": "Return"}
+    validate_migration_resource(resource)
+
+    for field, value in (
+        ("source_sign", 1),
+        ("scoped_recovered_input", {"recipe_ref": "profile-service"}),
+        ("scoped_recovered_input", {"recipe_ref": "missing"}),
+        ("scoped_waste_handoff", {"recipe_ref": "returned"}),
+    ):
+        invalid = deepcopy(resource)
+        invalid["replace"][0]["reference_flow_sign_review"]["profiles"][0]["review"][field] = value
+        with pytest.raises(MigrationError):
+            validate_migration_resource(invalid)
+    resource["recipes"]["returned"]["unit"] = "tonne"
+    with pytest.raises(MigrationError, match="same unit"):
+        validate_migration_resource(resource)
 
 
 @pytest.mark.parametrize(

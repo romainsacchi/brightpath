@@ -1,17 +1,12 @@
 """Scoped screening substitutes for CLIC inventories that enter from ecoinvent 3.8."""
 
 ARCHIVE = "https://zenodo.org/records/24278693"
-CRENNA = "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx"
 BACKFILL = "https://doi.org/10.1016/j.scitotenv.2023.162038"
 FLOTATION = "https://clic.psi.ch/datasets/treatment-of-sulfidic-tailings-flocculation-flotation-process/"
 PALM = "https://clic.psi.ch/datasets/farming-and-supply-of-fresh-fruit-bunches-ffbs-for-palm-oil/"
 GREET = "https://afdc.energy.gov/files/u/publication/cradle_to_grave_report.pdf#page=108"
 PALM_FERTILISERS = "https://doi.org/10.1111/gcbb.12618"
 
-FOILS = (
-    ("833a5adc620142afbacfb60e9b478396", "copper collector foil, for Li-ion battery", 1221),
-    ("8bfb4c21da1b227c7216d3d25222ce7e", "aluminium collector foil, for Li-ion battery", 1222),
-)
 SULFATES = (
     ("0d99268527c69a5be285db833ded7b6f", "NMC111 hydroxide", 1218),
     ("5a4cc0809eb041f32d14ea69eca5fd08", "NMC811 hydroxide", 1228),
@@ -87,29 +82,12 @@ def fallbacks():
     acid = "Sulphuric acid, liquid, at plant"
     power = "Electricity, medium voltage, production CN, at grid"
     heat = "Heat, natural gas, at industrial furnace 1MW"
-    sewage = "Treatment, sewage, to wastewater treatment, class 3"
     kg, kwh, mj = "kilogram", "kilowatt hour", "megajoule"
-    foil_scope = _scopes((code, name, name, "GLO", record) for code, name, record in FOILS)
     sulfate_scope = _scopes((code, name, name, "GLO", record) for code, name, record in SULFATES)
     backfill = _scopes((BACKFILL_OWNER,))
     flotation = _scopes((FLOTATION_OWNER,))
     palm = _scopes((PALM_OWNER,))
-    foil = _helper(
-        "foil-rinse",
-        "Treatment of foil pretreatment residue, provisional",
-        "foil pretreatment residue",
-        "Treat the documented acid-and-caustic residue as aqueous pretreatment waste. Use one litre per "
-        "kilogram and a generic sewage plant as a screening burden. Bulk neutralisation, dissolved metals "
-        "and salt removal are unspecified.",
-        [CRENNA],
-        [(sewage, "CH", "cubic meter", 0.001)],
-        factor=-1,
-    )
     return {
-        **{
-            rule: (foil_scope, {**foil, "retain_reviewed": True})
-            for rule in ("bp-6e3f61d03dd09ea6", "bp-bce58f1fed0f56b1", "bp-58981d0406fe685b")
-        },
         "bp-8fa6bb43a07f3b4e": (
             sulfate_scope,
             _helper(

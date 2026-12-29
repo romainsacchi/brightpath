@@ -122,7 +122,18 @@ def test_live_lfp_pack_uses_reconstructed_delivery_only_for_reviewed_foregrounds
     assert unreviewed.data == source
 
     decision = load_uvek_quality_review()["decisions"][ROW["rule_id"]]
-    assert len(decision["foregrounds"]) == 2
+    # Only the locomotive has both a workbook code and a CLIC publication code.
+    codes_by_identity = {}
+    for owner in decision["foregrounds"]:
+        codes_by_identity.setdefault(tuple(owner["identity"]), set()).add(owner["code"])
+    assert len(decision["foregrounds"]) == 3 and len(codes_by_identity) == 2
+    assert {identity[0]: codes for identity, codes in codes_by_identity.items()} == {
+        "battery capacity supply, Li-ion MIX, static, ecoinvent 3.12": {"clic-e1323c8ace024f9b83ab436c05f62173"},
+        "production of locomotive, fuel cell, hydrogen": {
+            "664ef89da77ee1ee5dad042286dc51df",
+            "clic-40b6886d7b124ecb8dc57374572e2fa7",
+        },
+    }
     for owner in decision["foregrounds"]:
         fields = ("name", "reference product", "location", "unit")
         identity = dict(zip(fields, owner["identity"], strict=True))

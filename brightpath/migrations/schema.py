@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import deepcopy
 from functools import lru_cache
 from itertools import product
@@ -188,14 +188,14 @@ def _reference_factor_sign(review: dict) -> int:
     return -sign if review.get("role_conversion") == "recovery_credit" else sign
 
 
-def _validate_recipe_source_omissions(resource, recipe_id, recipe):
+def _validate_recipe_source_omissions(resource, recipe_id, recipe, owners):
     """Bind declared source losses to one verified direct cut-off correspondence."""
     seen = set()
     for omission in recipe.get("source_input_omissions", []):
         profile = omission["source_profile"]
         source = omission["source_activity"]
         exchange = omission["source_exchange"]
-        _identity(source, "technosphere")
+        source_identity = _identity(source, "technosphere")
         _identity(exchange, "technosphere")
         if (
             recipe.get("zero_burden")
@@ -211,8 +211,8 @@ def _validate_recipe_source_omissions(resource, recipe_id, recipe):
             raise MigrationError("Recipe source omissions require a nonempty exact cut-off correspondence.")
         matched = [
             rule
-            for rule in resource["replace"]
-            if all(rule["source"].get(f) == source.get(f) for f in ("name", "reference product", "location", "unit"))
+            for rule in owners
+            if _identity(rule["source"], "technosphere") == source_identity
             and any(
                 entry["source_profile"] == profile
                 and entry.get("target", rule["target"]) == {"recipe_ref": recipe_id}
@@ -222,15 +222,6 @@ def _validate_recipe_source_omissions(resource, recipe_id, recipe):
         ]
         if len(matched) != 1:
             raise MigrationError("Recipe source omission is not bound to its verified source activity/profile.")
-        owners = [
-            rule
-            for rule in resource["replace"]
-            if rule["target"] == {"recipe_ref": recipe_id}
-            or any(
-                entry.get("target") == {"recipe_ref": recipe_id}
-                for entry in rule.get("reference_flow_sign_review", {}).get("profiles", [])
-            )
-        ]
         if owners != matched:
             raise MigrationError("Recipe source omissions cannot be shared by different direct correspondences.")
         marker = (json.dumps(profile, sort_keys=True), json.dumps(source, sort_keys=True), omission["original_index"])
@@ -278,7 +269,6 @@ def validate_migration_resource(resource: dict) -> None:
             if source in operation_sources:
                 raise MigrationError(f"Duplicate {operation} source identity: {source}")
             operation_sources.add(source)
-            seen_sources.add(source)
             if "id" in rule:
                 if rule["id"] in seen_ids:
                     raise MigrationError("Duplicate migration rule identifier.")
@@ -288,6 +278,8 @@ def validate_migration_resource(resource: dict) -> None:
                 raise MigrationError("Reference-flow sign reviews apply only to technosphere replacements.")
             if sign_review.get("scoped_quantity_correction"):
                 raise MigrationError("Scoped quantity corrections require an exact profile.")
+            if sign_review.get("scoped_recovered_input"):
+                raise MigrationError("Scoped recovered inputs require an exact profile.")
             reviewed_profiles = set()
             for entry in sign_review.get("profiles", []):
                 profile = entry["source_profile"]
@@ -369,10 +361,7 @@ def validate_migration_resource(resource: dict) -> None:
                     raise MigrationError("Approved omissions apply only to explicit technosphere deletion rules.")
                 if not rule.get("id") or not review.get("rationale") or not review.get("evidence"):
                     raise MigrationError("Approved omissions require an identifier, rationale and review evidence.")
-                if any(
-                    _identity(entry["source"], axis) == source
-                    for entry in resource["replace"] + resource["disaggregate"]
-                ):
+                if source in seen_sources:
                     raise MigrationError("An approved omission cannot also replace or disaggregate the same source.")
             if (
                 rule.get("report_correspondence")
@@ -409,6 +398,7 @@ def validate_migration_resource(resource: dict) -> None:
                         _identity(target, axis)
                 if sum(target.get("allocation", 1) for target in rule["targets"]) <= 0:
                     raise MigrationError("Disaggregation needs a positive total allocation.")
+        seen_sources.update(operation_sources)
     if resource.get("quality") == "reviewed":
         for rule in resource["replace"]:
             review = rule_review(resource, rule)
@@ -431,6 +421,22 @@ def validate_migration_resource(resource: dict) -> None:
             handoff = review.get("scoped_waste_handoff")
             direct_recipe = entry.get("target", rule["target"]).get("recipe_ref")
             recipe_id = handoff["recipe_ref"] if handoff else direct_recipe
+            if recovered := review.get("scoped_recovered_input"):
+                recovered_id = recovered["recipe_ref"]
+                if (
+                    handoff
+                    or review.get("scoped_quantity_correction")
+                    or review.get("role_conversion")
+                    or review.get("source_sign") != -1
+                    or entry["source_profile"]["version"] != "3.12"
+                    or resource["target_profile"] != {"family": "uvek", "version": "2025", "system_model": "cutoff"}
+                    or direct_recipe not in zero_recipes
+                    or recovered_id == direct_recipe
+                    or recovered_id not in zero_recipes
+                    or resource["recipes"][recovered_id]["unit"] != rule["source"]["unit"]
+                ):
+                    raise MigrationError("A recovered input needs a separate signed cut-off supplier in the same unit.")
+                approved_zero_recipes.add(recovered_id)
             if not handoff and recipe_id not in zero_recipes:
                 continue
             shared_review = rule_review(resource, rule)
@@ -464,6 +470,20 @@ def validate_migration_resource(resource: dict) -> None:
                 zero_approvals[rule["id"], profile_key] = entry
     if approved_zero_recipes != zero_recipes:
         raise MigrationError("Every zero-burden recipe needs an approved direct source correspondence.")
+    omission_recipes = {
+        recipe_id for recipe_id, recipe in resource["recipes"].items() if recipe.get("source_input_omissions")
+    }
+    omission_owners = defaultdict(list)
+    if omission_recipes:
+        for rule in resource["replace"]:
+            targets = [rule["target"]]
+            targets.extend(
+                entry.get("target", rule["target"])
+                for entry in rule.get("reference_flow_sign_review", {}).get("profiles", [])
+            )
+            recipe_ids = {target["recipe_ref"] for target in targets if target.keys() == {"recipe_ref"}}
+            for recipe_id in recipe_ids & omission_recipes:
+                omission_owners[recipe_id].append(rule)
     visiting, visited = set(), set()
     zero_scopes = {}
     zero_dependencies = set(zero_recipes)
@@ -477,7 +497,7 @@ def validate_migration_resource(resource: dict) -> None:
         scopes = set()
         recipe = resource["recipes"][recipe_id]
         _identity(recipe, "technosphere")
-        _validate_recipe_source_omissions(resource, recipe_id, recipe)
+        _validate_recipe_source_omissions(resource, recipe_id, recipe, omission_owners.get(recipe_id, []))
         names = [p["name"] for p in recipe.get("parameters", [])]
         if len(names) != len(set(names)):
             raise MigrationError("Recipe parameters require unique local names.")

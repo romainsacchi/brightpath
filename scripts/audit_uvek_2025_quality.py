@@ -208,12 +208,22 @@ def audit_quality(baseline_crosswalk=None):
                 for alternative in reviewed_native_alternatives(decision):
                     target_witness = alternative["target_witness"]
                     if (
-                        native_alternative_factor(alternative, rule, source_amount) is None
+                        native_alternative_factor(
+                            alternative, rule, source_amount, dependencies=decision.get("dependency_witnesses", ())
+                        )
+                        is None
                         or _reference_amount(target_witness, rule_id) != 1
                         or tuple(target_witness["identity"]) not in target_catalog
                     ):
                         raise ValueError(f"The native alternative for {rule_id} lacks matching reference evidence.")
-                for alternative in reviewed_recipe_alternatives(decision):
+                # Exercise the same fixed input checks as the migration, including
+                # native substitutions that depend on a second exchange.
+                paired = (
+                    entry
+                    for entry in reviewed_native_alternatives(decision)
+                    if "required_inputs" in entry or "source_split" in entry.get("exchange_match", {})
+                )
+                for alternative in (*paired, *reviewed_recipe_alternatives(decision)):
                     for owner in alternative["foregrounds"]:
                         foreground = dict(
                             zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True)
@@ -221,8 +231,17 @@ def audit_quality(baseline_crosswalk=None):
                         foreground["code"] = owner["code"]
                         exchange = None
                         if match := alternative.get("exchange_match"):
-                            exchange = {**rule["source"], **match, "type": "technosphere"}
-                            foreground["exchanges"] = [exchange]
+                            exchange = {**rule["source"], "type": "technosphere", **match}
+                            exchange.pop("source_split", None)
+                            companions = [
+                                {
+                                    key: value
+                                    for key, value in row.items()
+                                    if key not in ("credit_rule_id", "source_split")
+                                }
+                                for row in alternative.get("required_inputs", ())
+                            ]
+                            foreground["exchanges"] = [exchange, *companions]
                         outcome, _, _ = supplier_review(
                             resource,
                             candidates,
@@ -233,7 +252,10 @@ def audit_quality(baseline_crosswalk=None):
                             exchange=exchange,
                         )
                         if outcome != "keep":
-                            raise ValueError(f"The recipe alternative for {rule_id} has stale approval evidence.")
+                            kind = "recipe" if "recipe_id" in alternative else "native"
+                            raise ValueError(f"The {kind} alternative for {rule_id} has stale approval evidence.")
+                    if "recipe_id" not in alternative:
+                        continue
                     recipe_id = alternative["recipe_id"]
                     suppliers = recipe_suppliers(recipe_id)
                     if unknown := suppliers - target_catalog:

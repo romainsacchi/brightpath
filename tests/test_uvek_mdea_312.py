@@ -24,8 +24,10 @@ SOURCE = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
 TARGET = TechnosphereProfile("uvek", "2025", "cutoff")
 
 
-def reviewed_consumer(amount, uncertainty=0):
-    (owner,) = load_uvek_quality_review()["decisions"][ROW["rule_id"]]["foregrounds"]
+def reviewed_consumer(amount, uncertainty, code):
+    owners = load_uvek_quality_review()["decisions"][ROW["rule_id"]]["foregrounds"]
+    assert len(owners) == 2 and owners[0]["identity"] == owners[1]["identity"]
+    (owner,) = [row for row in owners if row["code"] == code]
     identity = dict(zip(FIELDS, owner["identity"], strict=True))
     data = consumer(ROW["original_rule"]["source"], amount, uncertainty)
     data[0].update(identity, code=owner["code"])
@@ -36,8 +38,9 @@ def reviewed_consumer(amount, uncertainty=0):
 @pytest.mark.parametrize("amount", [-2.5, 2.5])
 @pytest.mark.parametrize("uncertainty", [2, 3])
 @pytest.mark.parametrize("release", ["2025", "2026"])
-def test_signed_caller_and_correct_chemical_recipes(amount, uncertainty, release):
-    data = reviewed_consumer(amount, uncertainty)
+@pytest.mark.parametrize("code", ["dcdda7957df1fd1e6b8b59a62f4a2ed4", "clic-40d8a84f36c84067b24414226bd16376"])
+def test_signed_caller_and_correct_chemical_recipes(amount, uncertainty, release, code):
+    data = reviewed_consumer(amount, uncertainty, code)
     before = deepcopy(data)
     migrated = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
         contexts("uvek", release).background, policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)

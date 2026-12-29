@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 
 from scripts.audit_clic_uvek_2025 import PASSED_STATUSES
@@ -58,6 +59,42 @@ def compare_coverage(before, after):
             "gained_ids": sorted(int(key) for key in new - old),
             "lost_ids": sorted(int(key) for key in old - new),
         }
+    if "priority_cohort" in before and "priority_cohort" in after:
+        cohorts = []
+        consumer_conversion = {}
+        for label, audit in (("before", before), ("after", after)):
+            cohort = audit["priority_cohort"]
+            statuses = {tuple(row["identity"]): row["status"] for row in cohort["identities"]}
+            if (
+                len(statuses) != len(cohort["identities"])
+                or len(statuses) != cohort["total"]
+                or dict(Counter(statuses.values())) != cohort["by_status"]
+            ):
+                raise ValueError("Priority cohort statuses do not match the identity-level results.")
+            cohorts.append(statuses)
+            if "resolved_identities_by_consumer_conversion" in cohort:
+                counts = cohort["resolved_identities_by_consumer_conversion"]
+                if (
+                    counts.keys() - {"all", "some", "none"}
+                    or any(type(count) is not int or count < 0 for count in counts.values())
+                    or sum(counts.values()) != cohort["by_status"].get("resolved", 0)
+                ):
+                    raise ValueError("Consumer conversion counts do not match the resolved supplier count.")
+                consumer_conversion[label] = counts
+        old, new = cohorts
+        if old.keys() != new.keys():
+            raise ValueError("The reports do not cover the same priority supplier identities.")
+        report["priority_cohort"] = {
+            "before": before["priority_cohort"]["by_status"],
+            "after": after["priority_cohort"]["by_status"],
+            "changed_identities": [
+                {"identity": list(identity), "before": old[identity], "after": new[identity]}
+                for identity in sorted(old)
+                if old[identity] != new[identity]
+            ],
+        }
+        if consumer_conversion:
+            report["priority_cohort"]["resolved_identities_by_consumer_conversion"] = consumer_conversion
     return report
 
 

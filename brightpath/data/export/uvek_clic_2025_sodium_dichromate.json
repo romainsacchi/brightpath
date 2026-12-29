@@ -1,0 +1,24 @@
+{
+  "native_inventory": ["Sodium dichromate, at plant","Sodium dichromate, at plant","RER","kilogram"],
+  "inventory_sha256": "be29531e31040a60170438e5af79588ec4f9f252d5e0ec7d5fd377b6b4fdad11",
+  "metadata_sha256": "3f99fc6aa2f3c403e32a0a4130158ceab925fc5be85971a6bae790c9b5acabcf",
+  "inputs": [
+    {"amount": 1.25,"categories": ["air","urban air close to ground"],"loc": 0.2231435513142098,"name": "Carbon dioxide, fossil","negative": false,"scale": 0.04765508990216251,"type": "biosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 4e-10,"loc": -21.63955656882057,"location": "RER","name": "Chemical plant, organics","negative": false,"reference product": "Chemical plant, organics","scale": 0.1311821322337456,"type": "technosphere","uncertainty type": 2,"unit": "unit"},
+    {"amount": 1.64,"loc": 0.494696241836107,"location": "GLO","name": "Chromite, ore concentrate, at beneficiation","negative": false,"reference product": "Chromite, ore concentrate, at beneficiation","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 4e-06,"categories": ["water","surface water"],"loc": -12.42921619684438,"name": "Chromium III","negative": false,"scale": 0.04765508990216251,"type": "biosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 4.7e-07,"categories": ["water","surface water"],"loc": -14.57053314224231,"name": "Chromium VI","negative": false,"scale": 0.04765508990216251,"type": "biosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 1.2,"loc": 0.1823215567939546,"location": "CH","name": "Disposal, residues Na-dichromate prod., 0% water, to residual material landfill","negative": false,"reference product": "Disposal, residues Na-dichromate prod., 0% water, to residual material landfill","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 0.18,"loc": -1.714798428091927,"location": "ENTSO-E","name": "Electricity, medium voltage, production ENTSO-E, at grid","negative": false,"reference product": "Electricity, medium voltage, production ENTSO-E, at grid","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilowatt hour"},
+    {"amount": 11.2,"loc": 2.415913778301049,"location": "CH","name": "Heat, natural gas, at industrial furnace 1MW","negative": false,"reference product": "Heat, natural gas, at industrial furnace 1MW","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "megajoule"},
+    {"amount": 12.8,"loc": 2.549445170925571,"location": "RER","name": "Heat, unspecific, in chemical plant","negative": false,"reference product": "Heat, unspecific, in chemical plant","scale": 0.09116077839697724,"type": "technosphere","uncertainty type": 2,"unit": "megajoule"},
+    {"amount": 0.65,"categories": ["air","urban air close to ground"],"loc": -0.4307829160924542,"name": "Heat, waste","negative": false,"scale": 0.04765508990216251,"type": "biosphere","uncertainty type": 2,"unit": "megajoule"},
+    {"amount": 1.21,"loc": 0.1906203596086497,"location": "CH","name": "Limestone, milled, loose, at plant","negative": false,"reference product": "Limestone, milled, loose, at plant","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 0.003,"categories": ["air","urban air close to ground"],"loc": -5.809142990314028,"name": "Particulate Matter, > 2.5 um and < 10um","negative": false,"scale": 0.04765508990216251,"type": "biosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 1.0,"loc": 0,"location": "RER","name": "Soda, powder, at plant","negative": false,"reference product": "Soda, powder, at plant","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 0.41,"loc": -0.8915981192837836,"location": "RER","name": "Sulphuric acid, liquid, at plant","negative": false,"reference product": "Sulphuric acid, liquid, at plant","scale": 0.04765508990216251,"type": "technosphere","uncertainty type": 2,"unit": "kilogram"},
+    {"amount": 0.387,"loc": -0.9493305859523552,"location": "RER","name": "Transport, freight, lorry, fleet average","negative": false,"reference product": "Transport, freight, lorry, fleet average","scale": 0.09116077839697724,"type": "technosphere","uncertainty type": 2,"unit": "ton kilometer"},
+    {"amount": 3.19,"loc": 1.160020916796753,"location": "RER","name": "Transport, freight, rail","negative": false,"reference product": "Transport, freight, rail","scale": 0.09116077839697724,"type": "technosphere","uncertainty type": 2,"unit": "ton kilometer"},
+    {"amount": 20.7,"loc": 3.030133700271323,"location": "OCE","name": "Transport, transoceanic freight ship","negative": false,"reference product": "Transport, transoceanic freight ship","scale": 0.09116077839697724,"type": "technosphere","uncertainty type": 2,"unit": "ton kilometer"}
+  ]
+}

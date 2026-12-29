@@ -22,6 +22,7 @@ from brightpath.background.forced_downgrade import apply_forced_downgrade
 from brightpath.background.local_suppliers import _attach_local_supplier_data, _local_supplier_stage
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
+    UVEK_IMPORT_TARGET,
     MigrationAxis,
     MigrationPlan,
     MigrationRouteStep,
@@ -259,11 +260,33 @@ def _execute_background_migration(
     if route and (issues := reviewed_clic_exchange_blockers(source_data, source.technosphere)):
         stages.append(StageReport(StageKind.BACKGROUND_MIGRATION, label="CLIC supplier intent", issues=issues))
         return _result(document, source, target, policy, stages, committed=False)
-    reviewed_changes = prepare_clic_foregrounds(source_data, source.technosphere) if route else ()
+    reviewed_changes = ()
+    if route:
+        reviewed_changes = prepare_clic_foregrounds(
+            source_data,
+            source.technosphere,
+            foreground_targets=foreground_targets,
+            source_biosphere=source.biosphere,
+            target=target,
+        )
     if reviewed_changes:
         stages.append(
             StageReport(
-                StageKind.BACKGROUND_MIGRATION, label="Reviewed CLIC exchange preparation", changes=reviewed_changes
+                StageKind.BACKGROUND_MIGRATION,
+                label="Reviewed CLIC exchange preparation",
+                changes=reviewed_changes,
+                issues=tuple(
+                    Issue(
+                        Severity.WARNING,
+                        change.code,
+                        change.message,
+                        change.stage,
+                        path=change.path,
+                        details=change.details,
+                    )
+                    for change in reviewed_changes
+                    if change.code == "migration.clic_published_quantities"
+                ),
             )
         )
 
@@ -628,6 +651,14 @@ def _execute_external_links(data, plan, policy, provider, foreground_targets, pr
     try:
         projected = [{"exchanges": dataset.get("exchanges", [])} for dataset in data]
         report = _execute_plan(projected, plan, policy, provider, recipe_owners=data)
+        if (
+            not report.has_errors
+            and plan.source.technosphere == UVEK_IMPORT_SOURCE
+            and plan.target.technosphere == UVEK_IMPORT_TARGET
+        ):
+            # Internal suppliers and generated helpers are still protected here.
+            # Let writers bind the migrated links to the target database.
+            _clear_external_pointers(projected, MigrationAxis.TECHNOSPHERE)
         for dataset, converted in zip(data, projected, strict=True):
             if "exchanges" in dataset:
                 dataset["exchanges"] = converted["exchanges"]
@@ -857,15 +888,18 @@ def _exact_step_link_errors(data, resource, step, provider, issues, *, source):
     if findings:
         return True
     if not source:
-        kinds = {"technosphere", "substitution"} if step.axis is MigrationAxis.TECHNOSPHERE else {"biosphere"}
-        for dataset in data:
-            for exchange in dataset.get("exchanges", ()):
-                if exchange.get("type") in kinds:
-                    # Existing pointers refer to the previous release, even
-                    # when the exchange identity itself is unchanged.
-                    exchange.pop("input", None)
-                    exchange.pop("database", None)
+        _clear_external_pointers(data, step.axis)
     return False
+
+
+def _clear_external_pointers(data, axis):
+    """Drop previous database bindings even if a supplier kept its identity."""
+    kinds = {"technosphere", "substitution"} if axis is MigrationAxis.TECHNOSPHERE else {"biosphere"}
+    for dataset in data:
+        for exchange in dataset.get("exchanges", ()):
+            if exchange.get("type") in kinds:
+                exchange.pop("input", None)
+                exchange.pop("database", None)
 
 
 def _invalid_scaling_stage(issues, losses, step_metrics, step, step_index, error):

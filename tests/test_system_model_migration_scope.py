@@ -456,7 +456,7 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                 owner = scope[0]
                 foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
                 if exchange is not None:
-                    foreground["exchanges"] = [exchange]
+                    foreground["exchanges"] = [exchange, *alternative.get("required_inputs", ())]
                 assert (
                     supplier_review(
                         active,
@@ -475,7 +475,7 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                 owner = alternative["foregrounds"][0]
                 foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
                 exchange = {**new_rule["source"], **alternative.get("exchange_match", {}), "type": "technosphere"}
-                foreground["exchanges"] = [exchange]
+                foreground["exchanges"] = [exchange, *alternative.get("required_inputs", ())]
                 assert (
                     supplier_review(
                         active,

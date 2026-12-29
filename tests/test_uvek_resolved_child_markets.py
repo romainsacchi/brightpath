@@ -117,10 +117,9 @@ def test_live_route_does_not_restore_retired_eaf_dust_market_helpers():
         inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
         with pytest.raises(MigrationError) as failure:
             inventory.migrate_background(target_context("2025"), policy=MigrationPolicy.permissive())
-        assert any(
-            issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
-            for issue in failure.value.report.issues
-        )
+        # The coating and Mapochs approvals each require their exact inventory and exchange.
+        (blocked,) = [i for i in failure.value.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert blocked.details["disposition"] == "outside_foreground_scope"
         assert inventory.data == data
 
 

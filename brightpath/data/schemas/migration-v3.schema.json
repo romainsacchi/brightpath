@@ -145,6 +145,7 @@
         "target_sign": {"type": "integer", "enum": [-1, 1]},
         "role_conversion": {"const": "recovery_credit"},
         "scoped_waste_handoff": {"$ref": "#/$defs/recipe_ref"},
+        "scoped_recovered_input": {"$ref": "#/$defs/recipe_ref"},
         "scoped_quantity_correction": {"const": true}
       },
       "allOf": [{

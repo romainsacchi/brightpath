@@ -298,7 +298,10 @@ def apply_uvek_import_recipes(
     rules = {
         identity(r["source"]): r
         for r in resource["replace"]
-        if "recipe_ref" in r["target"] and not r.get("reference_flow_sign_review", {}).get("scoped_quantity_correction")
+        if "recipe_ref" in r["target"]
+        and not (
+            {"scoped_quantity_correction", "scoped_recovered_input"} & r.get("reference_flow_sign_review", {}).keys()
+        )
     }
     foreground = set(foreground_targets) | {identity(d) for d in data}
     codes = {d.get("code") for d in data if d.get("code")}
@@ -574,7 +577,12 @@ def apply_uvek_import_recipes(
                     )
                     continue
                 _apply_technosphere_target(exchange, dict(zip(FIELDS, target, strict=True)))
+                # Native alternatives bypass the ordinary external supplier step.
+                exchange.pop("database", None)
                 exchange["unit"] = target[3]
+                if "paired_credit_rule_id" in basis:
+                    note = f"Reviewed market credit {rule_id}. {reason}"
+                    exchange["comment"] = "\n".join(filter(None, (exchange.get("comment"), note)))
                 details = {
                     "rule_id": rule_id,
                     "target": target,

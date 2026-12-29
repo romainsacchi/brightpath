@@ -9,9 +9,113 @@ from brightpath.migrations.schema import intern_review, rule_identifier
 
 if __package__:
     from scripts.archive_uvek_unreferenced_reviews import referenced_review_ids, refresh_forward_coverage
+    from scripts.clic_chemical_utilities import (
+        DRY_CHEMICAL_BASIS as LEGACY_CHEMICAL_BASIS,
+        HYPOCHLORITE_BASIS,
+        PLANT_EVIDENCE,
+        UTILITY_EVIDENCE,
+        hypochlorite_solution_mass,
+        material,
+        plant_units,
+        release,
+        utilities,
+    )
+    from scripts.review_clic_acrolein import RULE as ACROLEIN_RULE, reviewed_quinoline_acrolein
+    from scripts.review_clic_anode_storage import (
+        SERVICE as ANODE_STORAGE_SERVICE,
+        STORAGE as ANODE_STORAGE,
+        reviewed_stockpiling_endpoint,
+        reviewed_stockpiling_recipe,
+    )
+    from scripts.review_clic_brazil_steel import reviewed_brazil_ore_endpoint, reviewed_brazil_steel_recipes
+    from scripts.review_clic_pangang import reviewed_pangang_recipes
+    from scripts.review_clic_gansu_supplies import reviewed_gansu_supply_recipes
+    from scripts.review_clic_polish_copper import reviewed_polish_copper_recipes
+    from scripts.review_clic_calcium_silicon import reviewed_calcium_silicon_recipes, reviewed_ferronickel_alloy
+    from scripts.review_clic_cathode import reviewed_cathode_recipes
+    from scripts.review_clic_cobalt_carbonate import (
+        RULE as CARBONATE_RULE,
+        reviewed_acetate_carbonate,
+        reviewed_carbonate_finishing,
+    )
+    from scripts.review_clic_copper_powder import COPPER_POWDER, reviewed_copper_powder
+    from scripts.review_clic_landfill import COTTON_BURIAL, reviewed_landfill_recipes
+    from scripts.review_clic_methylchlorosilanes import RULE as SILANE_RULE, reviewed_trimethylchlorosilane
+    from scripts.review_clic_p507 import reviewed_p507_recipes
+    from scripts.review_clic_r132b import R132B_WASTE, reviewed_r132b_waste
+    from scripts.review_clic_air_filter import reviewed_air_filter_recipes, reviewed_pooled_carbon_recipes
+    from scripts.review_clic_turboprop_composites import STOCK as TURBOPROP_STOCK, reviewed_turboprop_recipes
+    from scripts.review_clic_gasket import RESIN_RULE, TRIM, reviewed_gasket_resin, reviewed_gasket_trim
+    from scripts.review_clic_graphene_oxide import OXIDE as GRAPHENE_OXIDE, reviewed_graphene_oxide
+    from scripts.review_clic_synthetic_graphite import reviewed_battery_graphite, reviewed_graphite_recipes
+    from scripts.review_clic_pvp import PVP, RULE as PVP_RULE, reviewed_pvp
+    from scripts.review_clic_samarco import RULE as SAMARCO_RULE, reviewed_collectors
+    from scripts.review_clic_solvent_wash import QAPS_SOLVENT, RAM_WASH, reviewed_qaps_solvent, reviewed_ram_wash
+    from scripts.review_clic_scandium import reviewed_scandium_endpoint
+    from scripts.review_clic_tfe import TFE, reviewed_tfe_monomer
+    from scripts.review_clic_zirconium import reviewed_zirconium_endpoint
+    from scripts.review_clic_polysulfone import RULE as PSU_RULE, reviewed_polysulfone, reviewed_polysulfone_recipes
+    from scripts.review_clic_quinoline_phenols import (
+        DIAMINE,
+        reviewed_diamine_recipe,
+        reviewed_phenol_recipes,
+        reviewed_phenol_supplies,
+    )
     from scripts.review_uvek_cutoff_stocks import stock_recipe, zero_supplier_binding
 else:
     from archive_uvek_unreferenced_reviews import referenced_review_ids, refresh_forward_coverage
+    from clic_chemical_utilities import (
+        DRY_CHEMICAL_BASIS as LEGACY_CHEMICAL_BASIS,
+        HYPOCHLORITE_BASIS,
+        PLANT_EVIDENCE,
+        UTILITY_EVIDENCE,
+        hypochlorite_solution_mass,
+        material,
+        plant_units,
+        release,
+        utilities,
+    )
+    from review_clic_acrolein import RULE as ACROLEIN_RULE, reviewed_quinoline_acrolein
+    from review_clic_anode_storage import (
+        SERVICE as ANODE_STORAGE_SERVICE,
+        STORAGE as ANODE_STORAGE,
+        reviewed_stockpiling_endpoint,
+        reviewed_stockpiling_recipe,
+    )
+    from review_clic_brazil_steel import reviewed_brazil_ore_endpoint, reviewed_brazil_steel_recipes
+    from review_clic_pangang import reviewed_pangang_recipes
+    from review_clic_gansu_supplies import reviewed_gansu_supply_recipes
+    from review_clic_polish_copper import reviewed_polish_copper_recipes
+    from review_clic_calcium_silicon import reviewed_calcium_silicon_recipes, reviewed_ferronickel_alloy
+    from review_clic_cathode import reviewed_cathode_recipes
+    from review_clic_cobalt_carbonate import (
+        RULE as CARBONATE_RULE,
+        reviewed_acetate_carbonate,
+        reviewed_carbonate_finishing,
+    )
+    from review_clic_copper_powder import COPPER_POWDER, reviewed_copper_powder
+    from review_clic_landfill import COTTON_BURIAL, reviewed_landfill_recipes
+    from review_clic_methylchlorosilanes import RULE as SILANE_RULE, reviewed_trimethylchlorosilane
+    from review_clic_p507 import reviewed_p507_recipes
+    from review_clic_r132b import R132B_WASTE, reviewed_r132b_waste
+    from review_clic_air_filter import reviewed_air_filter_recipes, reviewed_pooled_carbon_recipes
+    from review_clic_turboprop_composites import STOCK as TURBOPROP_STOCK, reviewed_turboprop_recipes
+    from review_clic_gasket import RESIN_RULE, TRIM, reviewed_gasket_resin, reviewed_gasket_trim
+    from review_clic_graphene_oxide import OXIDE as GRAPHENE_OXIDE, reviewed_graphene_oxide
+    from review_clic_synthetic_graphite import reviewed_battery_graphite, reviewed_graphite_recipes
+    from review_clic_pvp import PVP, RULE as PVP_RULE, reviewed_pvp
+    from review_clic_samarco import RULE as SAMARCO_RULE, reviewed_collectors
+    from review_clic_solvent_wash import QAPS_SOLVENT, RAM_WASH, reviewed_qaps_solvent, reviewed_ram_wash
+    from review_clic_scandium import reviewed_scandium_endpoint
+    from review_clic_tfe import TFE, reviewed_tfe_monomer
+    from review_clic_zirconium import reviewed_zirconium_endpoint
+    from review_clic_polysulfone import RULE as PSU_RULE, reviewed_polysulfone, reviewed_polysulfone_recipes
+    from review_clic_quinoline_phenols import (
+        DIAMINE,
+        reviewed_diamine_recipe,
+        reviewed_phenol_recipes,
+        reviewed_phenol_supplies,
+    )
     from review_uvek_cutoff_stocks import stock_recipe, zero_supplier_binding
 
 CLIC_24278693_SHA256 = "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6"
@@ -25,13 +129,9 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
-    ("bp-b415c79ef3395000", 4983): (
-        "RAWCLIC W_LCIs_BW_Final_v2, PR1_WC_CN row 53, and CLIC record 4983 both list 0.06041 kg "
-        "of ammonium sulfate per kilogram of tungsten carbide. Furberg Table S18, Chinese "
-        "hydrometallurgy column citing Ma et al., instead lists 0.060 kg of 17% ammonium sulfide. "
-        "The adjacent ammonium chloride and calcium carbonate quantities also match to published "
-        "precision. Confirm whether sulfate was an intentional proxy or a foreground error. "
-        "The nitrogen-basis sulfate mapping cannot represent sulfide solution. Preserve the published row."
+    ("bp-434f170fb4106a3a", 1407): (
+        "The original Weber provider selects direct rest-of-world treatment. Do not reuse the "
+        "European zinc-coating market, its collection haul or the native dust at 15.4% moisture."
     ),
     **dict.fromkeys(
         ((rule_id, 3970) for rule_id in ("bp-a9d3eaa7a7b04898", "bp-c18af03acca016b9", "bp-8fa6bb43a07f3b4e")),
@@ -98,32 +198,12 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The native diaphragm- and mercury-cell ozone depletion scores are nearly identical. Do not reuse "
         "the Mountain Pass or small wastewater purchase approval without a separate supply review.",
     ),
-    ("bp-1a7bdb91f5c42bbc", 4734): (
-        "The nickel concentrator names generic sulfidic tailings, but the exact source treatment explicitly "
-        "excludes nickel tailings from its recommended scope. The UVEK generic impoundment uses a different "
-        "leaching model. At the archived waste mass, the substitution changes freshwater ecotoxicity by about "
-        "19.7 times the score of the matched positive background inputs, not the complete foreground score. "
-        "Confirm the deposited waste basis and nickel-specific treatment before approving; retain the separate "
-        "process-specific inert landfill and other waste entries."
-    ),
     ("bp-e41074853f6bdec9", 4735): (
         "The matte workbook's larger 12 bar demand needs evidence of its compressor and supply boundary. "
         "Reusing the European average small-installation network changed the matched positive-input "
         "metals and minerals resource-use score by about 28 percent at the archived dose. "
         "The direct and waste flows are excluded, and four positive inputs did not match in the screen. "
         "The exact mine and hydrometallurgical approvals do not cover this exchange."
-    ),
-    ("bp-7532c17fac15ff33", 3881): (
-        "The BAT4EVER workbook credits recovered acid, separately from its minor air release. Sudbury's "
-        "merchant acid is sold in North America. The European plant-gate supplier materially changes the "
-        "avoided-production score and does not represent that market. Confirm the displaced supply and "
-        "whether the recorded product mass is active acid before approving the credit."
-    ),
-    ("bp-7532c17fac15ff33", 4735): (
-        "The RAWCLIC workbook credits 0.78125 kg of acid and also reports 0.77930 kg to agricultural soil "
-        "plus 0.00190 kg to air per kilogram of matte. The reported releases nearly equal the credit. "
-        "Establish whether these are separate physical streams and verify the displaced supply before "
-        "approving a credit. Keep the signed credit and the two releases unchanged in the archive."
     ),
     ("bp-ed9567d915d3e1af", 3881): (
         "Do not reuse the small-charge refinery-gate approval for the larger BAT4EVER purchase. "
@@ -132,26 +212,9 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "the larger BAT4EVER term remains a foreground review question."
     ),
     ("bp-7532c17fac15ff33", 4496): (
-        "Shahraki et al. Table 1 confirms 11.4 kg of sulfuric acid per kilogram of cathode but does not "
-        "identify the purchased concentration or supply route. Source-market freight contributes up to "
-        "41 percent of a screened EF 3.1 score. A direct European plant-gate substitution changes the "
-        "matched positive-input scores by up to 138 percent. Confirm the acid basis and procurement "
-        "boundary before extending the existing approval."
-    ),
-    ("bp-48a25254b225ab37", 5017): (
-        "The Mapochs source names unalloyed EAF dust. The exact source treatment models nearly dry dust, "
-        "while the native candidate assumes 15.4% water. Its arsenic release to surface water drives a large "
-        "toxicity difference that does not come from collection freight. Establish the dust moisture and "
-        "regional leaching basis before extending the landfill approval."
-    ),
-    ("bp-cc620f28c2eab956", 4512): (
-        "The TianGong transcription of the Zhang et al. copper inventory identifies two separate inputs, "
-        "gelatin and thiourea. Both doses match the RAWCLIC rows under the same scaling as hydrated lime, "
-        "limestone and sodium silicate. The native organic chemical basket does not represent either "
-        "refining reagent. The published thiourea LCI uses a direct sulfide release and hazardous-waste "
-        "incineration, whereas the Ningxia design uses gas treatment and sends filter solids to cement. "
-        "The EU gelatin energy and wastewater ranges apply to pig-skin feed, not to dry gelatin output. "
-        "Keep the two doses separate and require consistent reagent-specific inventories."
+        "Keep the exact 11.4 kg purchase on the reviewed Siasteragi acid delivery route. "
+        "Its separate 0.57 kg return loop does not justify another acid supply or use of the "
+        "plant-gate supplier without distribution."
     ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
@@ -191,25 +254,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "supply bulk powder for ceramic synthesis, without a particle specification or a documented finishing "
         "stage for this filler. Establish the powder basis before reusing that approval."
     ),
-    ("bp-454fe7a83cbaa613", 4604): (
-        "The German workbook assigns two separate outgoing masses to one basic oxygen furnace slag market. "
-        "Its route table gives no furnace type. Identify each residue and confirm disposal or recovery before "
-        "choosing a UVEK service. The native slag at plant is a product, with a different reference function."
-    ),
-    ("bp-519426444e5f99e5", 4604): (
-        "The German steelmaking inventory reports a refinery-sludge disposal proxy without identifying the "
-        "steelmaking residue, moisture basis or receiving treatment. Confirm these before selecting a service."
-    ),
-    **dict.fromkeys(
-        (
-            (rule, rid)
-            for rule in ("bp-bce58f1fed0f56b1", "bp-6e3f61d03dd09ea6", "bp-58981d0406fe685b")
-            for rid in (1221, 1222, 1258, 1259)
-        ),
-        "The spent-solvent label represents combined acid and caustic pretreatment waste. The published mass "
-        "balance does not establish rinse volume, spent-bath chemistry, metals removal or the receiving service. "
-        "The retired neutralisation helper assumed unpolluted municipal wastewater treatment without that evidence.",
-    ),
     **dict.fromkeys(
         (
             (rule, 1415)
@@ -218,11 +262,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The archived regional solvent and mineral-oil waste quantities each sum to about 56% of the cited "
         "Weber Table S10 batch total on the published output basis. Confirm the adopted distribution and "
         "quantity before extending the existing hazardous waste treatments.",
-    ),
-    ("bp-abc1d07ff55a5bbe", 1325): (
-        "The archived NMVP precursor lists a wastewater volume alongside several acids and solvents. The cited "
-        "source workbook gives a different phosphate cathode formulation. Identify which residual stream the "
-        "volume covers and how the process separates or treats solvents before extending the sewage approval."
     ),
     ("bp-abc1d07ff55a5bbe", 1328): (
         "The NaPBA recipe records sodium chloride in a separate municipal-waste exchange and an unspecified "
@@ -270,11 +309,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The Qinghai gold workbook lists a generic incineration row separately from landfill and wastewater. "
         "Establish what waste it covers and whether it includes cyanide-process residue needing special treatment."
     ),
-    **dict.fromkeys(
-        (("bp-11eb77f35655db2a", rid) for rid in (4505, 4632, 4923, 4944, 4959, 5032)),
-        "The original Rönnskär table lists mixed discarded batteries including lead batteries. The archived "
-        "lithium-ion proxy needs a documented sorting or treatment mix for that waste stream.",
-    ),
     ("bp-c56f5f3c2b9a021a", 4991): (
         "Syrrakou et al. Table 1 identifies the tungsten reagent as sodium sulfide at the archived dose. "
         "Bianco used the nonahydrate in a later model. Confirm the original active-mass basis and find a "
@@ -286,31 +320,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "is the separate ethyl methyl carbonate ingredient modeled with a dimethyl carbonate proxy. Confirm "
         "an ethyl methyl carbonate supply before approving the remaining row. The formulation mass imbalance "
         "is a separate foreground question.",
-    ),
-    ("bp-0aaf462b149fd2fc", 4370): (
-        "Yang et al. identify magnesium fluoride as the electrolyte additive. The TianGong transcription "
-        "confirms the published dose. The archived magnesium sulfate label needs a separate verified magnesium "
-        "fluoride supplier."
-    ),
-    ("bp-0cbbd373574b3465", 4781): (
-        "The positive calcium chloride purchase has its own approval. The remaining row is a substitution credit "
-        "for recovered calcium fluoride and needs the displaced grade and mass basis."
-    ),
-    ("bp-7ef361e0dafa8736", 4781): (
-        "Lee and Wen Table 2 and the RAWCLIC source workbook use modified phosphoric acid as a proxy for "
-        "P507 extractant. The native 85% acid approval covers actual phosphoric acid purchases, "
-        "not this organophosphorus extractant. The Luoyang design provides a production material balance, "
-        "but the exact UVEK catalog has no verified supply for its two main feedstocks. The published dose "
-        "does not establish the purchased formulation. Keep the amount and separate kerosene purchase unchanged."
-    ),
-    ("bp-6d6bd5e2524913cf", 4951): (
-        "The published RAWCLIC Sr workbook (PR1_SrCO3_GLO, rows 27 and 33) specifies a 0.5 kg substitution "
-        "credit against the global sodium sulfide market per kilogram of strontium carbonate. The market "
-        "reference is active sodium sulfide and includes supply from primary reduction and strontium "
-        "carbonate coproducts. A virgin reduction proxy based on UNIDO's 60–62% product, normalized to "
-        "active sulfide, substantially reduces the freshwater ecotoxicity credit in the EF 3.1 comparison. "
-        "The displaced mix or a justified alternative and the recovered product specification remain open. "
-        "The positive Rönnskär sodium sulfite approval does not represent this credit."
     ),
     ("bp-c18af03acca016b9", 3890): (
         "In BAT4EVER 1.Cathode materials rows 85, 98 and 148, the NMC811 process buys 1.54 kg of nickel "
@@ -344,12 +353,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "energy basis once before conversion to UVEK net megajoules.",
     ),
     **dict.fromkeys(
-        (("bp-1d21220403ae07ee", rid) for rid in (4332, 4338, 4343, 4348, 4353, 4357, 4361, 4366)),
-        "The RAWCLIC quantity matches the IAI alloy-additives row in the regional ingot casting inventory. "
-        "The survey reports the combined alloy-additive mass without a composition. "
-        "The generic inorganic-chemical model does not establish a suitable alloy-additive supply.",
-    ),
-    **dict.fromkeys(
         (("bp-1d21220403ae07ee", rid) for rid in (4406, 4409)),
         "Türkbay et al. Table S2 identifies nonionic polyacrylamide at the reported flocculant mass. "
         "The generic inorganic chemical basket does not cover the named polymer.",
@@ -372,11 +375,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The HOK filtration grades have about 300 m²/g surface area and 9% ash. "
         "This use needs evidence for a high-purity carbon carrier for palladium."
     ),
-    ("bp-dd3e07b2dd28af80", 4602): (
-        "The Indian steel workbook buys granular activated carbon and gives no end use. "
-        "The current powdered sorbent approval is for flue-gas cleaning. Identify the use and the required "
-        "sorbent form or establish an independent granular supplier."
-    ),
     **dict.fromkeys(
         (
             (rule, rid)
@@ -392,19 +390,9 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "magnesium oxide in the supply chain. Confirm the material and quantity basis for row 73."
     ),
     **dict.fromkeys(
-        (("bp-cc620f28c2eab956", rid) for rid in (4505, 4632, 4923, 4944, 4959, 5032)),
-        "The six allocations retain the bone-glue mass from Rönnskär's primary smelter inventory, SM-B row 64. "
-        "The commodity organics approval covers generic allowances. This purchase needs a verified "
-        "collagen-based adhesive supply or an independently supported proxy.",
-    ),
-    **dict.fromkeys(
         (("bp-ed9567d915d3e1af", rid) for rid in (4330, 4336, 4341, 4346, 4351, 4355, 4359, 4364)),
         "The IAI survey records calcined coke for anode paste. The existing refinery approval covers green "
         "petroleum coke. These inventories need an anode-grade calcination stage on the same purchased mass basis.",
-    ),
-    ("bp-12e7a5399b37ae6a", 4591): (
-        "The coke workbook credits a negative sulfur exchange. The existing refinery coproduct approval covers "
-        "positive elemental sulfur purchases. Establish the quality and quantity basis of the displaced product."
     ),
     ("bp-0281677fb9d20241", 4559): (
         "The synthetic graphite coating uses coal-tar pitch. The coke-plant tar approval covers crude tar "
@@ -430,33 +418,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The existing European power-plant proxy and the Italian generic coal mix both rely heavily on Russian coal. "
         "Verify a delivered coking-coal mix from period-appropriate imports before applying a scoped approval.",
     ),
-    **dict.fromkeys(
-        ((rule, rid) for rule in ("bp-6e3f61d03dd09ea6", "bp-58981d0406fe685b") for rid in (1221, 1222, 1258, 1259)),
-        "Crenna's collector-foil tables use the spent-solvent market for the caustic and acid pretreatment "
-        "residue. Establish the alkalinity, salt content and receiving treatment before reusing incineration.",
-    ),
-    **dict.fromkeys(
-        (
-            (rule, 1203)
-            for rule in (
-                "bp-bad5423fd503d150",
-                "bp-36935fcb496acfd3",
-                "bp-0460c70592f60770",
-                "bp-1e572a24c4c85844",
-                "bp-64d27d9b41870b7d",
-                "bp-7664f1609c9684c2",
-                "bp-302e3e90194d0d8e",
-            )
-        ),
-        "Wickerts et al., section S3.13.5 and Table S38 describe carbon-rich filter cake from battery leaching. "
-        "The municipal waste proxy needs evidence that the receiving treatment accepts this industrial residue.",
-    ),
-    ("bp-64d27d9b41870b7d", 4377): (
-        "The RAWCLIC recycling workbook reports 0.21 kg of mixed waste per kg of secondary ingot. "
-        "Comparable Chinese sources distinguish first dross, off-grade metal and ash after metal recovery. "
-        "Their dross quantities cannot account for the full stream. Establish its composition and receiving "
-        "treatments before linking it to any household waste or single industrial disposal service."
-    ),
     ("bp-1c1655bacef211d9", 4935): (
         "A related published silica-sand inventory selects packed milled lime at a different dose. Establish "
         "which lime form and supply apply to the archived US magnetic-separation route."
@@ -465,11 +426,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The lead-concentrate workbook and archive both give a positive waste rubber exchange. Its magnitude is "
         "about 70% of the rubber purchase, matching the pattern of three related zinc concentrates that record a "
         "negative waste demand. Confirm the intended direction before applying the treatment mapping."
-    ),
-    ("bp-5c29c14c8825b76f", 4982): (
-        "The tungsten concentrate workbook records 24.57 kg of untreated wood disposal per kilogram of "
-        "concentrate alongside a separate particleboard input below 0.001 cubic metre. Confirm the origin "
-        "and quantity basis of this waste stream before reusing a wood-treatment approval."
     ),
     ("bp-c4d523bcaba06d16", 5006): (
         "The original study reports recovered iron slag as an output. The workbook buys the same mass as iron scrap."
@@ -505,13 +461,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-0d8a6f1f99941aa5", 1412): (
         "Zhang et al.'s sinter inventory lists hard coal and petroleum coke separately. "
         "The hard coal needs a documented use and grade, including whether it is low-volatile fuel in the sinter bed."
-    ),
-    ("bp-439a18b149445111", 3913): (
-        "The archived workbook uses the p-phenylenediamine supplier as a proxy for lithium- or magnesium-based "
-        "organometallic reagents. The medium-confidence aniline substitution is scoped to phenylamine in the "
-        "Jiangxi zinc-concentration foreground. Same mass units do not establish the same chemical function. "
-        "Keep this use outside that approval until a target for the intended reagent or evidence validating the "
-        "proxy is available."
     ),
     **dict.fromkeys(
         (("bp-b5bf651194b1a5a3", rid) for rid in (4125, 4126)),
@@ -551,11 +500,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-3c10f9aaee8ffe42", 1159): "The archived wastewater splits do not reconcile with cooling water.",
     ("bp-3c10f9aaee8ffe42", 1165): "This is a lithium nitrate synthesis stream, with no matching cooling-water flow.",
     ("bp-3c10f9aaee8ffe42", 2005): "Flotation effluent has no documented residual composition or receiving treatment.",
-    ("bp-1a7bdb91f5c42bbc", 4392): (
-        "The RAWCLIC beryllium resource row and stored tailings mass need a reconciled basis. "
-        "The Delta permit documents on-site pond seepage and recovery. The workbook lists overburden separately. "
-        "Confirm the waste basis before reusing generic sulfidic impoundment."
-    ),
     **dict.fromkeys(
         ((rule, 3706) for rule in ("bp-3e43100f56430f0c", "bp-5c29c14c8825b76f")),
         "Each archived packaging waste demand exceeds the ABB declaration's aggregate installation recycling "
@@ -571,40 +515,26 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "conventional treatment. Brine recovery needs separate treatment inputs and reagent accounting."
     ),
     **dict.fromkeys(
-        (("bp-3c10f9aaee8ffe42", rid) for rid in (4976, 4977, 5038)),
-        "Gediga et al. Table 2 identifies the smaller row as incoming wastewater and the larger as effluent. "
-        "The incoming row needs a supply decision. The outgoing row still needs evidence about receiving treatment.",
-    ),
-    **dict.fromkeys(
-        (("bp-3c10f9aaee8ffe42", rid) for rid in (4975, 5037)),
-        "The only archived wastewater quantity matches an input to mining and concentration in Gediga et al. Table 2. "
-        "Establish the incoming water supply and treatment boundary before converting it.",
-    ),
-    ("bp-3c10f9aaee8ffe42", 4590): (
-        "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 107, confirms the wastewater volume. "
-        "The table does not identify the stream, its condition at discharge, or the receiving treatment."
-    ),
-    **dict.fromkeys(
         (("bp-3c10f9aaee8ffe42", rid) for rid in (4587, 4593)),
         "The sinter workbook gives no stream origin. Wet cleaning and cooling water need different treatment.",
     ),
     **dict.fromkeys(
         (("bp-58981d0406fe685b", rid) for rid in (3854, 3857)),
-        "The workbook uses this row to balance input and output mass. "
-        "The composition and receiving treatment of the carbonate residue remain unverified.",
+        "Only the complete dry carbonate balance can use salt recovery. The arithmetic mass difference "
+        "does not identify a solvent for incineration.",
+    ),
+    ("bp-1a8ff64b231266fb", 4804): (
+        "Marx et al., Table S12, report Mountain Pass process steam in MJ. The exact quantity and companion "
+        "flows identify this energy demand. Do not apply the mass-based steam factor to this foreground."
     ),
     ("bp-8b0b137161accffe", 4240): (
-        "Appendix 10 specifies a factory in pieces. The reviewed factory alternative only covers the archived placeholder."
+        "The compressor needs elastomeric insulation by mass. Table A.49 of the cited inventory and its "
+        "companion inputs identify the archived HDPE placeholder. This exclusion prevents fallback to bulk HDPE."
     ),
-    ("bp-1a8ff64b231266fb", 4584): "The Shandong coke steam amount needs confirmation of its unit and reference basis.",
     (
         "bp-7800445b89bff35e",
         4710,
     ): "The nickel oxide reduction balance needs coal with a documented dry carbon basis. The native storage proxy was reviewed for sintering fuel.",
-    **dict.fromkeys(
-        (("bp-1240bf1e5820731a", rid) for rid in (4507, 4509)),
-        "The remaining copper-anode-labelled exchange supplies a semi-finished product of unspecified grade. The flash furnace blister-copper exchange has its own approval.",
-    ),
     **dict.fromkeys(
         (("bp-b70ddddeca802ef5", rid) for rid in range(2688, 2697)),
         "The freight-ship construction proxy omits engine and electronics coverage documented for this vessel.",
@@ -718,6 +648,11 @@ EC_VERSION_39 = "https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf"
 ACRYLIC_BINDER_WET_BASIS = "https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/6866"
 ACRYLIC_BINDER_DRY_BASIS = "https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf"
 DRY_CHEMICAL_BASIS = "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf"
+ACETIC_ACID_BASIS = (
+    "https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_"
+    "Life_Cycle_Inventories_of_Chemicals "
+    "(Swiss chemical inventories, sections 2.4.1.1 and 2.4.1.2, active acid in the 98% grade)"
+)
 PASSENGER_ENGINE_STUDY = "https://www.empa.ch/documents/56122/458579/LCA-Mobilitaetsvergleich_Bericht.pdf"
 VEHICLE_INVENTORY_STUDY = "https://zenodo.org/records/7788737"
 TWO_WHEELER_MANUFACTURING = "https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf"
@@ -834,6 +769,49 @@ def _clic_profile_review(decision):
             "source_sign": -1 if decision["factor"] < 0 else 1,
             "target_sign": 1,
         },
+    }
+
+
+def reviewed_carma_oil_power():
+    """Reproduce the unabated plant-gate purchase for the European CCS proxy in CLIC 57."""
+    # Eurostat, 2013, electricity-only main producers plus autoproducers, fuel oil (O4680).
+    # Convert fuel-specific gross output to net using each area's combustible plant ratio.
+    # TJ / GWh has the same numerical value as MJ / kWh.
+    fuel_tj = 210_983.84 + 6634.10
+    net_gwh = 22_207.605 * (740_402.233 / 798_482.272) + 509 * (220_439 / 230_877)
+    return {
+        "name": "Electricity, heavy fuel oil, European power plant, before capture",
+        "reference product": "electricity, high voltage",
+        "location": "RER",
+        "unit": "kilowatt hour",
+        "inputs": [
+            {
+                **_native("Heavy fuel oil, burned in power plant", "RER", "megajoule"),
+                "type": "technosphere",
+                "amount": fuel_tj / net_gwh,
+            }
+        ],
+        "rationale": (
+            "CARMA uses ordinary oil generation as a proxy in a European capture scenario. The later regional "
+            "splits represent one purchase. Use the UVEK European plant, including fuel, infrastructure, "
+            "combustion and waste handling. Estimate net efficiency from European fuel-oil generation in the "
+            "study publication year. The net-to-gross ratio covers all combustible fuels. Leave the energy "
+            "penalty, capture, reported leakage and storage in CLIC. The leakage row may repeat residual "
+            "stack emissions. This supply does not validate the capture design or individual country plants."
+        ),
+        "evidence": [
+            "https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-"
+            "200km-storage-1000m/versions/1.0.1/ (RER proxy and regional split)",
+            "https://doi.org/10.1016/j.ijggc.2013.03.003 (study scope and year)",
+            "Eurostat 2013, EU27_2020 and UK, O4680, main and autoproducer electricity-only plants",
+            "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=en "
+            "(TJ, TI_EHG_MAPE_E and TI_EHG_APE_E)",
+            "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table?lang=en "
+            "(GWh, GEP_MAPE and GEP_APE)",
+            "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_peh/default/table?lang=en "
+            "(GWh, ELC, TOTAL, CF, NEP and GEP)",
+            "UVEK 2025, European heavy fuel oil burned in power plant, input energy and linked 500 MW plant",
+        ],
     }
 
 
@@ -2050,6 +2028,30 @@ def reviewed_zambian_electricity():
     }
 
 
+def _brazil_medium_voltage_inputs(generation):
+    # Scale the native high-voltage flows by demand from the medium-voltage network.
+    high_voltage = 1.01440974018227
+    generated = high_voltage * 1.04101990784618
+    return [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            *((name, region, "kilowatt hour", share * generated) for name, region, share in generation),
+            ("Transmission network, electricity, high voltage", "CH", "kilometer", 6.82e-09 * high_voltage),
+            ("Transmission network, electricity, medium voltage", "CH", "kilometer", 1.86e-08),
+            ("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram", 1.1169e-07),
+        )
+    ] + [
+        {"name": name, "type": "biosphere", "categories": [compartment], "unit": unit, "amount": amount}
+        for name, compartment, unit, amount in (
+            ("Heat, waste", "soil", "megajoule", 0.0046789 * high_voltage + 0.011879),
+            ("Heat, waste", "air", "megajoule", 0.088899 * high_voltage + 0.014519),
+            ("Dinitrogen monoxide", "air", "kilogram", 5e-06 * high_voltage),
+            ("Ozone", "air", "kilogram", 4.5e-06 * high_voltage),
+            ("Sulfur hexafluoride", "air", "kilogram", 1.1169e-07),
+        )
+    ]
+
+
 def reviewed_south_american_aluminium_electricity():
     """Return the published IAI regional power mix delivered at medium voltage."""
     recipe_id = "clic-south-american-aluminium-medium-voltage"
@@ -2073,9 +2075,6 @@ def reviewed_south_american_aluminium_electricity():
         "(Futaleufú supply to Aluar)",
         "Exact UVEK 2025 generation proxies and Brazilian high- and medium-voltage delivery inventories",
     ]
-    # Scale the native high-voltage flows by demand from the medium-voltage network.
-    high_voltage = 1.01440974018227
-    generated = high_voltage * 1.04101990784618
     return {
         "target": {"recipe_ref": recipe_id},
         "factor": 1,
@@ -2087,26 +2086,12 @@ def reviewed_south_american_aluminium_electricity():
             "reference product": "electricity, medium voltage, aluminium industry",
             "location": "IAI Area, South America",
             "unit": "kilowatt hour",
-            "inputs": [
-                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
-                for name, location, unit, amount in (
-                    ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", 0.8 * generated),
-                    ("Electricity, from natural gas", "US", "kilowatt hour", 0.2 * generated),
-                    ("Transmission network, electricity, high voltage", "CH", "kilometer", 6.82e-09 * high_voltage),
-                    ("Transmission network, electricity, medium voltage", "CH", "kilometer", 1.86e-08),
-                    ("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram", 1.1169e-07),
+            "inputs": _brazil_medium_voltage_inputs(
+                (
+                    ("Electricity, hydropower, at reservoir power plant", "BR", 0.8),
+                    ("Electricity, from natural gas", "US", 0.2),
                 )
-            ]
-            + [
-                {"name": name, "type": "biosphere", "categories": [compartment], "unit": unit, "amount": amount}
-                for name, compartment, unit, amount in (
-                    ("Heat, waste", "soil", "megajoule", 0.0046789 * high_voltage + 0.011879),
-                    ("Heat, waste", "air", "megajoule", 0.088899 * high_voltage + 0.014519),
-                    ("Dinitrogen monoxide", "air", "kilogram", 5e-06 * high_voltage),
-                    ("Ozone", "air", "kilogram", 4.5e-06 * high_voltage),
-                    ("Sulfur hexafluoride", "air", "kilogram", 1.1169e-07),
-                )
-            ],
+            ),
             "rationale": reason,
             "evidence": evidence,
         },
@@ -2124,8 +2109,9 @@ def reviewed_recycled_hdpe_for_lorry_battery():
         "scenario for delivery of one kilogram of pellets. Use the European survey's measured tap "
         "water supply instead of treating the U.S. net water consumption as withdrawal. Represent "
         "reported effluent loads directly, with BOD5 as the oxygen-demand proxy, and use European "
-        "incineration for the survey's sorting and reclamation wastes. Use named compound inputs "
-        "on their active bases and native chemical proxies for the unspecified auxiliaries. "
+        "incineration for the survey's sorting and reclamation wastes. Preserve the active NaOCl dose "
+        "when converting 12.5% bleach to kilograms of 15% solution. Caustic soda and peroxide use "
+        "active mass. Use native chemical proxies for the unspecified auxiliaries. "
         "The starting resin is at the recycling cut-off. No virgin HDPE production, recovery credit "
         "or battery casing fabrication is included. The archive gives no supplier, grade or route. "
         "The mix represents generic recycled pellets following the stated material choice."
@@ -2134,6 +2120,7 @@ def reviewed_recycled_hdpe_for_lorry_battery():
         "https://zenodo.org/records/24278693 (lorry lead-acid battery, publication 5528)",
         "https://www.polyart.com/wp-content/uploads/2020/07/2018-APR-Recycled-Resin-Report.pdf "
         "(Franklin Associates, Table 2-5, physical reclaimer inventory)",
+        HYPOCHLORITE_BASIS,
         "https://cedelft.eu/wp-content/uploads/sites/2/2024/10/CE_Delft_230408_OBBOTEC-SPEX_carbon_footprint_assessment_Def.pdf "
         "(CE Delft, Table 3, collection and sorting per tonne of sorted HDPE)",
         "https://nexus.openlca.org/ws/files/38593 (PRIMUS HDPE gate-to-gate, Table 1, tap water)",
@@ -2169,7 +2156,7 @@ def reviewed_recycled_hdpe_for_lorry_battery():
         ("Aluminium sulphate, powder, at plant", "RER", "kilogram", 0.00027),
         ("Iron (III) chloride, 40% in H2O, at plant", "CH", "kilogram", 0.0000043),
         ("Hydrogen peroxide, 50% in H2O, at plant", "RER", "kilogram", 0.000000029 * 0.35),
-        ("Sodium hypochlorite, 15% in H2O, at plant", "RER", "kilogram", 0.00014 * 0.125),
+        ("Sodium hypochlorite, 15% in H2O, at plant", "RER", "kilogram", hypochlorite_solution_mass(0.00014, 0.125)),
         ("Chemicals inorganic, at plant", "GLO", "kilogram", 0.000047),
         ("Chemicals organic, at plant", "GLO", "kilogram", 0.0000089),
         ("Disposal, polyethylene, 0.4% water, to municipal incineration", "CH", "kilogram", 0.010 * sorted_bales),
@@ -2364,6 +2351,87 @@ def _passenger_brake_wear_inputs():
         }
         for name, amount in sorted(amounts.items())
     ]
+
+
+def _lab_coat_processing():
+    """Keep cotton dyeing, finishing and disposal as three distinct services."""
+    evidence = [
+        "https://zenodo.org/records/17348137 (Francini et al., Table A4, cotton and processing services)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101LXA9.TXT (US EPA, sections 3.4.5.2 and 3.4.7.2, "
+        "land-destined knit offcuts and dry screened fibre)",
+        "https://www.bafu.admin.ch/dam/it/sd-web/t4ePrWF0xz9r/BAFU20XY%20LCI%20Data%20Quality%20Requirements%20DQRv2.1%20.pdf"
+        "#page=20 (FOEN Table 4.4, residual waste haul)",
+    ]
+
+    def scraps(kg):
+        return [
+            material(
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average", kg * 50 / 1000, unit="ton kilometer"
+            ),
+            {"recipe": COTTON_BURIAL, "amount": kg},
+        ]
+
+    # Cotton Incorporated Table 7-3: scale to a kg of incoming dyed fabric. Standalone knit finishing only.
+    fabric = 1190
+    finish = {
+        "name": "Wet finishing and drying of dyed cotton knit",
+        "reference product": "knit cotton finishing, incoming fabric",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": [
+            material("Acetic acid, 98% in H2O, at plant", 0.367 / fabric),
+            material("Chemicals organic, at plant", (130 * 0.20 + (30.8 + 3.14) * 0.30 + 4.04 + 0.376) / fabric, "GLO"),
+            material("Water, deionised, at plant", (19300 - 1190) / fabric, "CH"),
+            material("Electricity, low voltage, at grid", 1780 / 3.6 / fabric, "GLO", "kilowatt hour"),
+            material("Heat, at hard coal industrial furnace 1-10MW", 2250 / fabric, unit="megajoule"),
+            material("Heat, heavy fuel oil, at industrial furnace 1MW", 0.903 / fabric, unit="megajoule"),
+            material("Heat, natural gas, at industrial furnace 1MW", (13000 + 3020) / fabric, "CH", "megajoule"),
+            material("Diesel, burned in building machine, average", 0.145 * 43 / fabric, "CH", "megajoule"),
+            material("Steam, for chemical processes, at plant", 682 / fabric),
+            material("Treatment, sewage, to wastewater treatment, class 3", 12000 / 1000 / fabric, "CH", "cubic meter"),
+            release("Water", 6170 / 1000 / fabric, ("air",), "cubic meter"),
+            *scraps(4 / 1000),
+        ],
+        "rationale": (
+            "Use the global mill survey for finishing already dyed knit fabric, including drying. Represent "
+            "softener and repellent solids with generic organic chemicals, using 20% and 30% solids. Count minor "
+            "finishes at full product mass. Formulations and specific fluorinated or antimicrobial releases are "
+            "unknown. Use gas heat for LPG, diesel machinery for on-site fuel, and Swiss sewage treatment for the "
+            "reported effluent. Net out recirculated water. Do not add regulatory discharge limits as emissions. "
+            "Use the EPA offcut rate and a 50 km haul to the same type of landfill as the discarded coat."
+        ),
+        "evidence": [
+            *evidence,
+            "https://resource.cottoninc.com/LCA/2016-LCA-Full-Report-Update.pdf#page=149 "
+            "(Cotton Incorporated, Tables 7-3 and 3-15, knit finishing and wastewater)",
+            "https://p2infohouse.org/ref/31/30590.pdf (Nostadt and Zyschka, softener emulsions at 15–25% solids)",
+            "https://starchemglobal.com/wp-content/uploads/2021/02/StarPel-FC-2655-TDS.pdf (repellent, 29–31% solids)",
+            "IPCC 2006, volume 2, table 1.2 (diesel heating value)",
+            "UVEK 2025 industrial heat, steam, chemicals, electricity, water, sewage treatment and freight",
+        ],
+    }
+    dye = {
+        "name": "Batch dyeing of cotton fibre with pretreatment and drying",
+        "reference product": "cotton fibre dyeing, incoming fibre",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": [material("Textile refinement, cotton", 1, "GLO"), *scraps(9 / 1000)],
+        "rationale": (
+            "Use the native service for bleaching, washing, dyeing, drying and wastewater treatment. "
+            "It excludes cotton supply and final softening. Fabric and yarn processing approximate loose fibre. "
+            "Salt, auxiliaries, heat and interstage freight reflect the native mix. Use the EPA dry screened fibre "
+            "rate and a 50 km haul to the same type of landfill as the discarded coat. Actual loss rates are unknown."
+        ),
+        "evidence": [
+            *evidence,
+            "https://iinas.org/app/uploads/2022/03/2002_cotton.pdf (Wiegmann, sections 3.3 and 5.3, Tables 10–13)",
+            "UVEK 2025 Textile refinement, cotton (GLO), including auxiliary, dyeing and sewage inputs",
+        ],
+    }
+    return {
+        "bp-fc75eba888c9bf32": ("clic-francini-cotton-dyeing", dye),
+        "bp-28c7b95964b6b9bd": ("clic-francini-knit-finishing", finish),
+    }
 
 
 def reviewed_francini_polyethylene_recycling():
@@ -2614,6 +2682,1585 @@ def _reviewed_sugarcane_np():
             ),
             "evidence": evidence,
         },
+    }
+
+
+def _delivered_chemical_inputs(producer, location, concentration):
+    """Charge one kg of active supply and move the full solution mass using JRC table 5."""
+    freight = (
+        ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", 100),
+        ("Transport, freight, rail", 600),
+    )
+    return [
+        {**_native(producer, location, "kilogram"), "type": "technosphere", "amount": 1},
+        *(
+            {
+                **_native(name, "RER", "ton kilometer"),
+                "type": "technosphere",
+                "amount": distance / (1000 * concentration),
+            }
+            for name, distance in freight
+        ),
+    ]
+
+
+def reviewed_ferrous_chloride():
+    """Model recovered ferrous chloride for the NaPBA ferrocyanide step only."""
+    return {
+        "name": "Ferrous chloride from steel pickling liquor, delivered",
+        "reference product": "iron(II) chloride, active mass in 26.3% solution",
+        "location": "RER",
+        "unit": "kilogram",
+        "inputs": _delivered_chemical_inputs("Iron sulphate, at plant", "RER", 0.263),
+        "rationale": (
+            "The ferrocyanide process accepts liquor from hydrochloric acid pickling of steel. Use the native "
+            "steel by-product process to represent recovery per kg of active salt. It charges equipment and "
+            "electricity only. No sulfate enters the cathode. The liquor carries its own water. Use the patent's "
+            "26.3% example for freight and the European inorganic chemical scenario for delivery. The actual "
+            "filtration demand, solution strength and route are unknown. Exclude crystallisation and steelmaking."
+        ),
+        "evidence": [
+            "UVEK 2025 Iron sulphate, at plant (RER), steel by-product processing and European freight",
+            "https://patents.google.com/patent/US3695833A/en (Wiedeman et al., column 6, feed and example)",
+            "https://www.salzgitter-flachstahl.de/fileadmin/footage/MEDIA/gesellschaften/szfg/"
+            "informationsmaterial/sicherheitsdatenblaetter/Deu/eisen_II_chlorid_loesung.pdf#page=10 "
+            "(Salzgitter Flachstahl, recovery, filtration and bulk shipment of iron dichloride solution)",
+            CHEMICAL_DELIVERY,
+        ],
+    }
+
+
+def _genesis_bulk_concentrate():
+    """Represent one already allocated kg of joint mine and mill output for the GENESIS battery."""
+    # Brunswick made bulk and separate concentrates in the same mill.
+    # Normalize its bulk assay by representative separate grades. Use a
+    # single kg of the two allocated UVEK outputs in total. Their inputs
+    # already include mining, beneficiation and sulfidic tailings.
+    zinc, lead = 0.332 / 0.52, 0.198 / 0.55
+    recipe = {
+        "name": "Bulk lead-zinc concentrate, joint mining and flotation proxy, at beneficiation",
+        "reference product": "bulk lead-zinc concentrate, mine and mill proxy",
+        "unit": "kilogram",
+        "location": "GLO",
+        "inputs": [
+            material("Zinc concentrate, at beneficiation", zinc / (zinc + lead), "GLO"),
+            material("Lead concentrate, at beneficiation", lead / (zinc + lead), "GLO"),
+        ],
+        "rationale": (
+            "Only CLIC 4276, exchange 24. Keep the workbook's allocated concentrate mass for germanium. "
+            "Use one kilogram of joint mining and flotation burdens, split across UVEK's two co-products. "
+            "The split uses the Brunswick bulk assay and representative separate grades of 52% zinc and 55% "
+            "lead. Include the native tailings treatment once. Leave chlorine and electricity in the pack. "
+            "Medium confidence. This estimates the upstream work. It does not certify an ore grade, physical "
+            "blend or germanium yield. Separate flotation, allocation, backfill and leaching can differ. "
+            "No smelting, external delivery or second allocation."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 24)",
+            "https://zenodo.org/records/8250228 (GENESIS, Battery Li-S rows 60 and 71–74, allocated concentrate)",
+            "https://journals.lib.unb.ca/index.php/GC/article/view/3740 (Goldie and Tredger, pp. 161–162, "
+            "Brunswick bulk concentrate, 33.2% Zn and 19.8% Pb, Table 1)",
+            "https://newworldres.com/wp-content/uploads/EnhancedScopingStudyAntlerCopperProject02May23.pdf#page=9 "
+            "(Antler, section 2.4, separate flotation grades, 52–55% zinc and about 55% lead)",
+            "https://www.canadianminingjournal.com/featured-article/"
+            "zinc-division-a-solid-foundation-brunswick-mine-and-mill/ "
+            "(Brunswick, four co-products from differential flotation, paste fill and impoundment)",
+            "https://members.zinc.org/wp-content/uploads/sites/28/2014/12/IZA_-_2014_LCA_Report.pdf#page=13 "
+            "(International Zinc Association, Table 2-2 and section 3.2, mining and beneficiation)",
+            "UVEK 2025, global joint sulfide mining and beneficiation suppliers, allocated inputs, resources "
+            "and off-site sulfidic tailings. Reference masses checked in the local catalog.",
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-genesis-bulk-lead-zinc-concentrate"},
+        "factor": 1,
+        "reason": "Only the GENESIS battery uses this joint mine and mill proxy for an allocated bulk purchase.",
+        "evidence": recipe["evidence"][:4],
+        "recipe": recipe,
+    }
+
+
+def _shift_audio_balance():
+    """Supply the rest of one Fairphone audio pair after the two separate magnet purchases in CLIC 4052."""
+    # Joshi et al., Tables 1–2, milligrams. The two speaker rare earths are
+    # already supplied separately. Leave the earpiece's own Nd in the bill.
+    pair = 1330 + 510
+    separate = 50 + 10
+    balance = pair - separate
+    metals = [
+        ("Zinc, primary, at regional storage", 172.9 + 74.817, "RER"),
+        ("Pig iron, at plant", 152.95 + 249.9, "GLO"),
+        ("Copper, at regional storage", 27.93 + 47.838, "RER"),
+        ("Neodymium oxide, at plant", 4.9164, "CN"),
+        ("Cobalt, at plant", 2.6068, "GLO"),
+        ("xx Samarium europium gadolinium concentrate, 94% rare earth oxide, at plant", 1.7689, "CN"),
+        ("Chromium, at regional storage", 49.47, "RER"),
+        ("Nickel, 99.5%, at plant", 11.067, "GLO"),
+    ]
+    identified = separate + sum(mass for _, mass, _ in metals)
+    recipe = {
+        "name": "Earpiece and speaker, excluding separately supplied magnet oxides, delivered",
+        "reference product": "earpiece and speaker, balance after magnet oxide purchases",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            *(material(name, mass / balance, location) for name, mass, location in metals),
+            material("Electronic component, passive, unspecified, at plant", (pair - identified) / balance, "GLO"),
+            material("Production efforts, inductors", identified / balance, "GLO"),
+            material(
+                "Transport, freight, lorry, 3.5t gross weight, fleet average",
+                40 / 1000 * pair / balance,
+                "RER",
+                "ton kilometer",
+            ),
+        ],
+        "rationale": (
+            "CLIC 4052 only. The author uses a Fairphone speaker and earpiece as a microphone proxy. "
+            "One 1.33 g speaker and one 0.51 g earpiece leave 1.78 g after the 50 mg and 10 mg oxide purchases "
+            "in the parent. They replace the speaker's Nd and Pr allowances. Keep the earpiece Nd. "
+            "Use the public study's mass proxies for iron, rare earths and unidentified passive parts. "
+            "At the revised composition, 796.1641 mg of identified material and 983.8359 mg of unspecified "
+            "parts make up the balance. Assembly is a service for all 856.1641 mg of identified material. "
+            "Allow one 40 km light truck delivery of the whole pair within the city. This Chinese parcel "
+            "average and the European truck are proxies. Exclude the downstream shipment of the microphone. "
+            "The actual microphone design, magnet alloy, packaging, component origins and delivery route are unknown."
+        ),
+        "evidence": [
+            "https://doi.org/10.1088/1755-1315/795/1/012028 (Joshi et al., Tables 1 and 2, counts and masses)",
+            "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=36 "
+            "(Güvendik, Fraunhofer analysis, Table 5, use of passive parts and assembly service)",
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m, 9dd8f82f, 798cd68d, bec9fa77 and 127b702d)",
+            "https://www.oeko.de/oekodoc/1375/2012-010-en.pdf#page=47 "
+            "(section 4.4 and Table 25, independent 50 and 10 mg estimates for one speaker magnet)",
+            "https://doi.org/10.1038/s44284-025-00300-3 (Li et al., intra-city delivery distance and vehicle class)",
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-shift-audio-balance"},
+        "factor": 1,
+        "reason": "Only the reviewed CLIC 4052 pair, excluding the two separate speaker magnet purchases.",
+        "evidence": recipe["evidence"][:3],
+        "recipe": recipe,
+    }
+
+
+def _a100_quartz_crystal():
+    """Model the two-terminal quartz component in the A100 workbook at the Chinese plant gate."""
+    # The HC49/U declaration gives 972 mg. Its rounded constituent rows add to 972.425 mg.
+    # Normalise the bill of materials, keeping one assembly cycle per nominal gram.
+    base = 12.70 / 12.35 / 972.425
+    cap = 12.49 / 12.35 / 972.425
+    blank = 12.87 / 12.35 / 972.425
+    quartz = 11 * blank
+    # Hosonic, 2022–24. Electricity for the main sites per kg of nominal 1 g parts.
+    power = (2007.10 + 2131.65 + 2455.35) * 1e4 / ((12.35 + 11.74 + 14.44) * 1e8) * 1000
+    # Yajing, Figure 5-1 and Table 5-2. Share two ethanol dips per crystal
+    # and one per transistor base. Filter and reuse the bath. Replace evaporation only.
+    lots = 106_000_000 / 1000
+    share = 2 * 106 / (2 * 106 + 11)
+    ethanol = 57 * share / lots
+    vapour = (8.38 + 1.14) * share / lots
+    rinse = 600 / lots
+    other_water = (0.3 + 50 * share) / lots
+    effluent = rinse + other_water
+    # UVEK's hydraulic treatment uses 0.028 kWh/m³. Include that power only once.
+    power += 75 * quartz - 0.028 * effluent
+    water = ("water", "surface water")
+    return {
+        "name": "Quartz crystal resonator, two leads, metal case, at plant",
+        "reference product": "quartz crystal resonator, metal case",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            material("Silica sand, at plant", quartz, "DE"),
+            material("Steel, low-alloyed, at plant", (324.7 + 0.195 + 40.1) * base),
+            material("Molybdenum, at regional storage", 0.130 * base),
+            material("Glass tube, borosilicate, at plant", 9 * base, "DE"),
+            material("Nickel, 99.5%, at plant", ((1 + 3.2 + 21.5 + 0.2) * base + (93.8 + 3.7) * cap) / 0.995, "GLO"),
+            material("Copper, at regional storage", 9.9 * base + 286.7 * cap),
+            material("Zinc, primary, at regional storage", 4.9 * base + 140.8 * cap),
+            material("Cobalt, at plant", 12.6 * base, "GLO"),
+            material("Tin, at regional storage", 0.5 * base),
+            material("Silver, at regional storage", 0.6 * blank + 6.3 * base),
+            material("Epoxy resin, liquid, at plant", 1.6 * base),
+            material("Sheet rolling, steel", 326 * base),
+            material("Sheet rolling, copper", 18 * base + 525 * cap),
+            material("Wire drawing, steel", 75 * base),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", 1000 * rinse, "CN"),
+            material("Tap water, water balance according to MoeK 2013, at user", 1000 * other_water, "CN"),
+            material("Ethanol from ethylene, at plant", ethanol),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", effluent, "CH", "cubic meter"),
+            material("Process-specific burdens, hazardous waste incineration plant", effluent * 2000 / 1264.85, "CH"),
+            material("Hazardous waste incineration plant", effluent * 2000 / 1264.85 / 800_000_000, "CH", "unit"),
+            release("Heat, waste", power * 3.6, ("air",), "megajoule"),
+            release("Ethanol", vapour),
+            release("Carbon dioxide, fossil", (ethanol - vapour) * 2 * 44.01 / 46.07),
+            release("Water", effluent, water, "cubic meter"),
+            release("COD, Chemical Oxygen Demand", effluent * 0.050, water),
+            release("Ammonium", effluent * 0.005 * 18 / 14, water),
+            release("Phosphorus", effluent * 0.0005, water),
+            release("Suspended solids, unspecified", effluent * 0.010, water),
+        ],
+        "rationale": (
+            "CLIC 4242 only. Model the nominal 1 g metal quartz component as a passive resonator. UPR row 597 "
+            "records two solder joints and CLIC specifies a passive purchase. Use a 972 mg metal crystal as a "
+            "composition proxy, with the same case family available for surface mounting. Include blank growth, "
+            "metal forming, electrodes, bonding, cleaning, vacuum sealing, testing and wastewater. Keep soldering "
+            "and board power separate. Apply Chinese component losses without recycling credits. Plant electricity "
+            "includes most blank fabrication. Replace evaporated ethanol by its active mass. Use net quartz "
+            "in the blanks, with growth power separate. The "
+            "exact case, cutting losses, alloying, plating baths, site utilities, sludge fate and releases are "
+            "uncertain. Exclude delivery, an active clock chip and any claim about the actual board part number."
+        ),
+        "evidence": [
+            "https://www.jauch.com/downloadfile/5ef33bffe10fea3b26e1342a7a9d38903/hc49_series_material_declaration.pdf "
+            "(HC49/U, constituent masses)",
+            ETHYLENE_HYDRATION_LCI,
+            LEGACY_CHEMICAL_MASS_BASIS,
+            "https://www.jauch.com/downloadfile/57fde310dc672_fb07b3afdc2dfd986c0c/hc49u-smc.pdf "
+            "(metal surface-mount variant, two pads)",
+            "https://static.sse.com.cn/stock/disclosure/announcement/c/202506/001644_20250630_KCUO.pdf "
+            "(Hosonic, PDF pp. 85–86, 118–119 and 131, resonators, oscillators, production and electricity)",
+            "https://static.sse.com.cn/stock/disclosure/announcement/c/202307/001644_20230721_HMAA.pdf#page=389 "
+            "(Hosonic, pp. 389–390, base, cap and blank use per finished part in 2022)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2432/"
+            "site/attach/0/f353d38c03d2491b9f99ba0b8b48a6b0.pdf "
+            "(Zhejiang Yajing, Tables 1-1 to 1-3, Fig. 5-1, Tables 5-2, 5-3 and 5-7, two leads, cleaning, "
+            "vacuum sealing, solvent capture, industrial effluent and sludge)",
+            "https://news.21dianyuan.com/detail/5263.html (Huang, crystal growth, 75 kWh/kg of synthetic quartz)",
+            "https://www.jauch.com/blog/en/quartz-production-process-from-quartz-block-to-quartz-blank/ "
+            "(seed reuse, cutting and lapping)",
+            "https://www.pcbway.com/helpcenter/design_instruction/"
+            "How_to_Distinguish_between_Active_Crystal_Oscillator_and_Passive_Crystal_Oscillator_.html "
+            "(two terminals and external clock circuit)",
+            "UVEK 2025, metal forming, Chinese process water and power, hydraulic treatment and hazardous waste "
+            "plant operation and capacity. Use hazardous treatment service only as the sludge composition is unknown.",
+        ],
+    }
+
+
+def _siping_biomass_steam():
+    """Supply one MJ of useful steam for the Siping amine production line."""
+    fuel = 1 / 0.80
+    briquettes = fuel / 16.8
+    boiler = briquettes / 7980
+    # The balance in Fig. 3-4 covers all steam users. Scale to actual fuel use.
+    purge = 3600 * boiler / 1000
+    power = 0.0047222 * fuel + 0.06423 * briquettes
+    # UVEK baling supplies straw energy and diesel but omits diesel CO2 and crop uptake.
+    # Assign the carbon of the minor combustion products to the same biomass.
+    methane = fuel * 30e-6
+    monoxide = fuel * 0.00020289
+    uptake = fuel * 0.100
+    # Use the normal stack mass rates in Table 2-35. Scale only particle-bound
+    # trace metals from the UVEK boiler by the ratio of collected-outlet dust.
+    dust = 0.101 * boiler
+    trace = dust / (4.7903e-5 + 2e-6)
+    return {
+        "name": "Process steam for amine production, biomass boiler",
+        "reference product": "heat in process steam for amine production",
+        "unit": "megajoule",
+        "location": "CN",
+        "inputs": [
+            material("Straw bales | baling of straw", fuel, unit="megajoule"),
+            material("Diesel, burned in agricultural machine", 0.002 * briquettes, "CH"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, regional delivery",
+                (1.5 + 1) * 0.050 * briquettes,
+                unit="ton kilometer",
+            ),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Furnace, wood chips, mixed, 5000kW", 6.3704e-10 * fuel, "CH", "unit"),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", 12960 * boiler, "CN"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", purge, "CH", "cubic meter"),
+            release("Water", 9360 * boiler / 1000, ("air",), "cubic meter"),
+            release("Water", purge, ("water", "surface water"), "cubic meter"),
+            release("Carbon dioxide, fossil", fuel * 0.000234 * 3.1193),
+            release("Carbon dioxide, in air", uptake, ("natural resource", "in air")),
+            release("Carbon dioxide, non-fossil", uptake - methane * 44 / 16 - monoxide * 44 / 28),
+            release("Methane, non-fossil", methane),
+            release("Dinitrogen monoxide", fuel * 4e-6),
+            release("Carbon monoxide, non-fossil", monoxide),
+            release("NMVOC, non-methane volatile organic compounds", 3.8202e-6 * fuel),
+            release("Ammonia", 2e-6 * fuel),
+            release("Sulfur dioxide", 4.309 * boiler),
+            release("Nitrogen oxides", 6.514 * boiler),
+            release("Particulate Matter, < 2.5 um", dust),
+            release("Arsenic ion", 1e-9 * trace),
+            release("Cadmium II", 1.3e-8 * trace),
+            release("Copper ion", 2.2e-8 * trace),
+            release("Lead II", 2.7e-8 * trace),
+            release("Nickel II", 6e-9 * trace),
+            release("Zinc II", 3e-7 * trace),
+            release("Mercury II", 6e-10 * fuel),
+            release("Heat, waste", fuel + 3.6 * power, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "For the Siping amine design only. Use its boiler fuel, water, filtered dust, SO2 and NOx data. "
+            "Assume local corn straw briquettes and 80% efficiency. Charge collection, preparation, delivery "
+            "and boiler operation. Treat straw as a residue at the field. The plant sells the ash, with no "
+            "credit here. Fuel type, efficiency, trace emissions and boiler electricity are estimates. "
+            "Use the higher dust concentration as a sensitivity check."
+        ),
+        "evidence": [
+            "https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=132 "
+            "(Siping, 7,980 t of fuel p. 115, Table 2-35, ash p. 134, Fig. 3-4 and Table 3-12)",
+            "https://www.dpcleantech.com/waste-to-energy-projects-and-solutions/liaoyuan-china "
+            "(corn straw for steam in Jilin, regional analogue)",
+            "https://html.rhhz.net/hjkxxb/html/20170101001.htm "
+            "(Hebei, sections 3.2.1 to 3.2.3 and Table 2, straw quantity, distances, briquetting inputs, heat and efficiency)",
+            "https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=19 "
+            "(IPCC 2006, Vol. 2, Table 2.3, other primary solid biomass)",
+            "UVEK 2025, RER straw baling and Swiss agricultural diesel combustion. "
+            "Swiss 5000 kW mixed industrial wood chips for capacity, power, CO, NMVOC, ammonia and trace metals.",
+        ],
+    }
+
+
+def _booysendal_concentrate():
+    """Represent the two BAT4EVER credits at the South African smelter gate, per dry kg."""
+    # Booysendal, FY2024. Sales include third-party concentrate. Value only
+    # own output at the 2023–25 mean realised rates (R thousand per 4E oz
+    # or per tonne of chrome). Deduct separate chrome processing at the split.
+    pgm = 511_340 * (
+        (19_240_376 - 1_480_558) / (416_336 + 54_220)
+        + (15_985_860 - 2_198_932) / (483_639 + 52_317)
+        + (16_140_428 - 1_968_723) / (467_630 + 75_342)
+    )
+    chrome = 743_072 * (
+        (1_480_558 - 39_219) / 612_867 + (2_198_932 - 52_217) / 743_072 + (1_968_723 - 91_832) / 735_706
+    )
+    share = pgm / (pgm + chrome)
+    # Use both certified Pt assays of the North UG2 concentrate as the
+    # grade proxy for the site's combined production. No purchased ounces.
+    tonnes = 299_703 * 31.1034768 / ((88.54 + 86.94) / 2)
+    per_tonne = share / tonnes
+    per_kg = per_tonne / 1000
+    ore = 6_834_988
+    mill = (ore - 411_976) * per_tonne
+    # Attribute the plant power of the dedicated chrome circuit to chrome
+    # using its share of concentrator costs. Shafts supply both circuits.
+    power = (157_077 + 211_574 * 1_312_011 / (1_312_011 + 52_217)) * per_tonne
+    diesel = 9056 * 0.845 * per_tonne
+    energy = diesel / 0.023364
+    oil = 9174 * 0.874 * per_tonne - energy * 0.000514
+    explosives = 13_084 * per_tonne
+    # Separate metals from gangue. All six precious metals and the base
+    # metals report to the PGM route. Use ore grades for Cu and Ni and
+    # assign the chrome circuit the Cr outside the flotation product.
+    merensky = 499_879 + 124_470
+    ug2 = ore - merensky
+    metals = {
+        name: oz * 31.1034768 / 1e6 / 0.867
+        for name, oz in (
+            ("Platinum", 299_703),
+            ("Palladium", 156_965),
+            ("Rhodium", 50_095),
+            ("Gold", 4577),
+            ("Ruthenium", 82_651),
+            ("Iridium", 18_544),
+        )
+    }
+    metals["Nickel"] = 0.00218 * merensky + 0.00084 * ug2
+    metals["Copper"] = 0.00096 * merensky + 0.00011 * ug2
+    chromium = (0.001 * merensky + 0.221 * ug2) * 104 / 152
+    gangue = (ore - fsum(metals.values()) - chromium) * per_tonne
+    # Industrial grinding-media proxy and a separate allowance for dense
+    # medium losses. Only the screened fraction passes through that circuit.
+    balls = mill * 0.00056
+    ferrochrome = balls * 0.12 / 0.68
+    medium = 411_976 / 0.185 * 0.00015 * per_tonne
+    # Waterberg reagent design in g/t of grind feed. Adapt Takalani's
+    # liquid collector on an equal-mole basis with the isobutyl feed.
+    collector = mill * 115e-6 * 144.2 / 172.26
+    depressant = mill * 416e-6
+    frother = mill * 175e-6
+    coagulant = mill * 200e-6
+    flocculant = mill * 25e-6
+    # Match UVEK underground mine capital per 20 Mt of ore. Supply the
+    # equipment directly because the native mine embeds generic land use.
+    mine = ore * per_tonne / 20e9
+    site = 804 * 10_000 * per_kg
+    ponds = (62 + 68) * 10_000 * per_kg
+    # Use external water once. Estimate seepage separately from retained
+    # water. The two South African concentrators in Haggard Appendix B
+    # used 1,650 + 2,952 ML raw water with 281 ML seepage at the dam.
+    seepage = (825 + 129 + 1278) * 1000 * per_kg * 281 / (1650 + 2952)
+    # Controlled crushing, screening and one transfer, kg per tonne.
+    pm = ore * per_kg
+    # Keep delivery of wet cake outside the allocation. The hazardous
+    # landfill proxy already includes 50 km of the 283 km collection leg.
+    supplies = explosives + oil + balls + medium * 0.8 + depressant + frother + coagulant + flocculant
+    haul = 423.5 / 0.85 + 200 * supplies + 400 * mill * 130 / 400_000
+    haul += (1561 * 35 + 944 * (283 - 50)) * per_tonne
+    rock = ("natural resource", "in ground")
+    land = ("natural resource", "land")
+    water = ("natural resource", "in water")
+    aquifer = ("water", "ground-")
+    recipe = {
+        "name": "Platinum group metal concentrate, underground mine and flotation, delivered to smelter",
+        "reference product": "platinum group metal concentrate",
+        "unit": "kilogram",
+        "location": "ZA",
+        "inputs": [
+            *(release(name, mass / tonnes, rock) for name, mass in metals.items()),
+            release("Chromium", 0.0187, rock),
+            release("Gangue", gangue, rock),
+            material("Building, hall", 12_500 * mine, "CH", "square meter"),
+            material("Building, multi-storey", 275_000 * mine, unit="cubic meter"),
+            material("Conveyor belt, at plant", 600 * mine, unit="meter"),
+            material("Industrial machine, heavy, unspecified, at plant", 850_000 * mine),
+            release("Occupation, mineral extraction site", site - ponds, land, "square meter-year"),
+            release("Occupation, dump site", ponds, land, "square meter-year"),
+            release("Transformation, from unknown", site / 25, land, "square meter"),
+            release("Transformation, to mineral extraction site", (site - ponds) / 25, land, "square meter"),
+            release("Transformation, to dump site", ponds / 25, land, "square meter"),
+            material("Electricity, medium voltage, at grid", power + collector * 0.59 / 3.6, "ZA", "kilowatt hour"),
+            material("Electricity, production mix photovoltaic, at plant", 1793 * per_tonne, "ZA", "kilowatt hour"),
+            material("Diesel, burned in building machine, average", energy, "CH", "megajoule"),
+            material("Lubricating oil, at plant", oil),
+            material("Explosives, tovex, at plant", explosives, "CH"),
+            release("Carbon dioxide, fossil", explosives * 0.17),
+            release("Carbon monoxide, fossil", explosives * 0.012),
+            release("Nitrogen oxides", explosives * 0.0002),
+            release("Particulate Matter, < 2.5 um", pm * (0.00005 + 0.000025 + 0.0000065)),
+            release("Particulate Matter, > 2.5 um and < 10um", pm * (0.00022 + 0.000345 + 0.0000165)),
+            release("Particulate Matter, > 10 um", pm * (0.00033 + 0.00073 + 0.000047)),
+            material("Steel, electric, unalloyed, at plant", balls - ferrochrome + 0.8 * medium, "CH"),
+            material("Ferrochromium, high-carbon, 68% Cr, at plant", ferrochrome, "GLO"),
+            material("Hot rolling, steel", balls),
+            {"recipe": "clic-ferrosilicon-75-chinese-procurement", "amount": medium * 0.2},
+            material("Carbon disulfide, at plant", collector * 0.53, "GLO"),
+            material("Isobutanol, at plant", collector * 0.32 * 74.12 / 46.07),
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", collector * 0.28),
+            material("Nitrogen, liquid, at plant", collector * 22 * 1.25 / 1000),
+            material("Carboxymethyl cellulose, powder, at plant", depressant),
+            material("Propylene glycol, liquid, at plant", frother),
+            material("Chemicals organic, at plant", coagulant, "GLO"),
+            {"recipe": "clic-tailings-polyacrylamide-powder", "amount": flocculant},
+            material(
+                "Tap water, water balance according to MoeK 2013, at user", 825_000 * per_tonne + 1.58 * collector, "ZA"
+            ),
+            release("Water, river", 1_278_000 * per_kg, water, "cubic meter"),
+            release("Water, well, in ground", 129_000 * per_kg, water, "cubic meter"),
+            release("Water", seepage, aquifer, "cubic meter"),
+            release("Sulfate", seepage * 0.450, aquifer),
+            release("Nitrate", seepage * 0.063 * 62 / 14, aquifer),
+            release("Ammonium", seepage * 0.0005 * 18 / 14, aquifer),
+            material("Disposal, municipal solid waste, 22.9% water, to sanitary landfill", 1561 * per_tonne, "CH"),
+            {"recipe": "clic-hazardous-mineral-landfill", "amount": 944 * per_tonne},
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+                haul / 1000,
+                unit="ton kilometer",
+            ),
+        ],
+        "rationale": (
+            "One dry kg of South African flotation concentrate delivered as wet filter cake. The two Canadian "
+            "credits name this avoided market. Keep both negative quantities. Use Booysendal FY2024 mine and "
+            "plant totals with the North UG2 certified assay as a grade proxy. Price the mine's own output at "
+            "three years of realised concentrate prices. Remove separate chrome processing before sharing "
+            "site burdens by value. Include mining, flotation, waste handling and road delivery. The site footprint "
+            "and utilities cover coarse rejects and land-deposited tailings. No second tailings plant or smelting. "
+            "The assay is one sample. Moisture, reagent use, equipment, disposal and groundwater losses are "
+            "scenarios, not measured properties of the Canadian coproduct or a South African national average."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER, 0.Ni A182 and A429, negative kg of the ZA market)",
+            "https://northam.co.za/downloads?catid=186&id=1607&m=0&task=download.send "
+            "(Booysendal performance, FY2023–25 sales, costs, ore, own output, land, power and water)",
+            "https://amis.co.za/wp-content/uploads/AMIS0801-Certificate.pdf "
+            "(North UG2 concentrate, Pt by NiS and Pb collection, Cr by fusion and dry basis in Appendix 6)",
+            "https://www.northam.co.za/all-categories?catid=179&id=1572%3Aesg-data-tables-2024&task=download.send "
+            "(Northam ESG 2025, Booysendal 2024 column, resource consumption and waste)",
+            "https://northam.co.za/downloads?catid=186&id=1600&m=0&task=download.send "
+            "(Booysendal concentrators and delivery, note 22, Merensky and UG2 base metal grades)",
+            "https://ipa-news.com/assets/pdfs/ipa-pgm-carbon-footprint-guidance-document-october-2023.pdf "
+            "(section 6, value allocation at flotation and multi-year pricing)",
+            "https://northam.co.za/downloads?catid=189&id=1635&m=0&task=download.send "
+            "(tailings facilities, North and South footprints, linings and return water)",
+            "https://northam.co.za/downloads?catid=189&id=1630&m=0&task=download.send "
+            "(Booysendal mine life and destination, UG2 tonnage includes dense-medium separation)",
+            "https://minedocs.com/25/Booysendal-hydrology-assessment-full-2018.pdf "
+            "(section 0.2.1, off-site waste destinations, Table 9-4, drainage and water held in tailings)",
+            "https://www.northam.co.za/all-categories?catid=170&id=1520%3Acdp-water-security-response-2023&task=download.send "
+            "(Northam, no deliberate mine effluent discharge under ordinary operation)",
+            "https://hdl.handle.net/10539/20128 (Haggard, Appendix B, pp. 95 and 104, seepage and raw intake)",
+            "https://www.shangoni.co.za/wp-content/uploads/ARM-TWO-20-02-10_IWWMP_FINAL.pdf "
+            "(Two Rivers 2020, section 4.5.5, calibrated sulfate source and seepage sensitivity)",
+            "https://www.imwa.info/docs/imwa_2018/IMWA2018_Skinner_733.pdf "
+            "(Skinner, UG2 and Merensky tailings, Figures 3 and 5, Eastern Limb median nitrogen concentrations)",
+            "https://s27.q4cdn.com/928713426/files/doc_downloads/2022/02/Waterberg-DFS-Full-Final-Report-October-4-2019.pdf "
+            "(Waterberg study, reagent rates, delivery and thickening, Tables 17-18 to 17-23)",
+            "https://open.uct.ac.za/server/api/core/bitstreams/80bfc837-7adf-4c4f-bdce-b2cc4dc82595/content "
+            "(Takalani, Table 14, liquid collector foreground services per pure equivalent)",
+            "https://repository.up.ac.za/server/api/core/bitstreams/89222830-51b4-4a75-9c79-7bc7679f2745/content "
+            "(Vos, Table 5.3, Impala high-chrome grinding media)",
+            "https://www.saimm.co.za/Journal/v089n06p157.pdf#page=11 (dense medium loss per tonne screened)",
+            "https://clientportal.jse.co.za/Content/JSEHotlinesItems/JSE%20Service%20Hotline%2018721%20EQM%20"
+            "-%20Northam%20Prospectus%20%28Attachment%29.pdf#page=209 (North UG2, dense medium discard and filtration)",
+            "https://www.saimm.co.za/FullJournal/SAIMM-202102-Feb.pdf#page=33 (15% ferrosilicon from steel and 75% alloy)",
+            "https://www.epa.gov/sites/default/files/2020-10/documents/c11s1902.pdf (AP-42, Table 11.19.2-1, controlled dust)",
+            "https://www.dcceew.gov.au/sites/default/files/documents/explosives-detonation-and-firing-ranges.pdf#page=15 "
+            "(NPI, Table 7, CO and emulsion NOx)",
+            "https://www.firstmininggold.com/_resources/environmental-assessment/appendices/Appendix-I-1_GHG-Assessment.pdf?v=040209#page=19 "
+            "(Springpole, emulsion CO2 estimate)",
+            "https://www.dffe.gov.za/sites/default/files/Pdf-Files/guidelines-and-policies/technicalguidelinesformrvofemissionsbyindustry_0.pdf "
+            "(South African GHG guidance, Annexure D, diesel density)",
+            "https://pistonpower.co.za/hydraulic-power/ (hydraulic oil density at 15 degrees Celsius)",
+            "https://www.saimm.co.za/Conferences/Pyro2006/029_Mortimer.pdf#page=2 (filter cake transport moisture range)",
+            "https://www.rome2rio.com/s/Lydenburg/Thabazimbi (423.5 km road proxy between mining districts)",
+            "https://www.rome2rio.com/s/Lydenburg/Springs (283 km proxy to hazardous disposal)",
+            "https://www.enviroserv.co.za/services/landfill-management/landfill-management (Holfontein, class A)",
+            "UVEK 2025, Non-ferrous metal mine, underground (capital only), and Diesel, burned in building machine, "
+            "average (diesel and embedded lubricant).",
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-booysendal-pgm-concentrate"},
+        "factor": 1,
+        "reason": "Only the two reviewed BAT4EVER credits for delivered concentrate. Preserve the signed kilograms.",
+        "evidence": recipe["evidence"][:6],
+        "recipe": recipe,
+    }
+
+
+def _spiro_trifluoroacetic_acid():
+    """Supply the commercial acid purchase for the printed Spiro-OMeTAD cell."""
+    # Feiyuan 2025 acid expansion + 2026 precursor case 1. In tonnes, MWh or GJ per year.
+    # No parallel operation of the old line and no simultaneous sale of the acyl chloride.
+    output = 8000
+    precursor = 14_000
+    coproducts = (26_546 + 22_817.42) * 80 + 300 * 4400 + 4400 * 200 + 2000 * 2500 + 8789.53 * 70 / 98 * 555
+    share = output * 29_200 / (output * 29_200 + coproducts)
+    scale = share / output
+    # The precursor feed table is withheld. Bound caustic by available chlorine,
+    # residual alkali and the sodium salts in the wash. Take PCE as the balance
+    # of trucked goods. HF, lime and the intermediate use pipelines.
+    caustic = 4400 * (0.05 * 80 / 70.906 + 0.0055) + 40 * (135.819 / 58.44 + 2.871 / 41.99 + 4.628 / 74.44) + 2.098
+    chlorine = 5641.716
+    catalyst = 79.2
+    antimony = 8.55 / 5
+    inbound = 50_801 - 26_546 - 300 - 4400
+    pce = inbound - chlorine - catalyst - antimony - caustic / 0.30
+    # Use the site's steam split. Recovered heat carries no additional fuel.
+    heat = 207_297.80 + 77_537.4
+    power = 7910.30 + 10_590.9 + 0.05 * chlorine
+    refrigerant = (3600 + 2 * 240 + 2 * 400) * 4.186 / 3600 * 0.23
+    leak = 0.02 * refrigerant
+    # Acid and precursor vents. Represent unidentified organics by the main
+    # intermediate in each unit. Hydrolyse acyl and sulfuryl chlorides in air.
+    acyl = 5.890 - 1.795 - 2.632
+    acid_air = 0.231 + 1.795 + acyl * 114.02 / 132.47
+    feed_air = 1.447 + 0.082 + 2.632
+    other_vapour = 2.94 - 1.48 - 0.14
+    # Treat halogenated still bottoms and condensate. Bound the organic cut
+    # by conservation of C2 units. Keep the wash salt and adsorbent separate.
+    acid_residue = (precursor * 0.995 - feed_air - 13.04) * 114.02 / 187.38
+    acid_residue -= output * 0.998 + acid_air + 27.231 * 114.02 / 136
+    halocarbon = (pce - 1.488) * 187.38 / 165.83 - precursor - 0.482 - 0.00101 - 0.14 - other_vapour
+    halocarbon -= 1.038 * 187.38 / 152.93 + 1.058 * 187.38 / 170.92
+    wet = 591.19 + 287.20 + 26.21 + 35
+    # GFL operating proxy for thermal treatment. The Feiyuan incinerator
+    # supplies a stack proxy only. Actual offsite treatment is undisclosed.
+    kiln = wet / 78_270
+    scrubber = 25_840 * 0.47 * kiln
+    power += 163_172 * kiln
+    steam = 23_535 * kiln
+    hf_loss = 0.006 * wet / 362.62
+    hcl_loss = 0.080 * wet / 362.62
+    co = 0.099 * wet / 362.62
+    burnt = acid_residue / 114.02 + halocarbon / 187.38
+    fluoride = 3 * burnt - hf_loss / 20.006
+    chloride = 3 * halocarbon / 187.38 - hcl_loss / 36.46 - scrubber / 40
+    lime = (fluoride + chloride) * 74.092 / 2
+    dry = fluoride * 78.074 / 2 + chloride * 110.978 / 2 + scrubber * 58.44 / 40
+    # Sludge, spent catalysts and salts from both lines. Dry the wet salt
+    # to the reported solids content. Model the carbon as a single pass.
+    moisture = 208.69 - 166.95
+    dry += 6.20 + 79.26 + 38.07 / 5 + 93.97 + 166.95 + 17.90
+    lime += 19.438 * 74.092 / 110.978 + (1.299 + 0.072) * 74.092 / 38 + 0.107
+    peroxide = 1.5 * 0.029
+    carbon = 65.21 + 2 + 10
+    mixed = 78.25 + 2 + 10 + 1 + 1 + 0.01 + 11 / 5 + 1.55
+    inbound += 6183.25 + 83 + 3.2 + 178.33 + carbon + 11 / 5
+    drum = 20.7 / 250
+    recipe = {
+        "name": "Trifluoroacetic acid for printed perovskite cells, delivered",
+        "reference product": "trifluoroacetic acid, 99.8%",
+        "unit": "kilogram",
+        "location": "DE",
+        "inputs": [
+            material("Tetrachloroethylene, at plant", pce * scale, "WEU"),
+            material("Hydrogen fluoride, at plant", 4677.747 * scale, "GLO"),
+            material("Chlorine, gaseous, membrane cell, at plant", (chlorine + catalyst * 106.36 / 133.34) * scale),
+            material("Aluminium, primary, at plant", catalyst * 26.98 / 133.34 * scale),
+            material("Antimony, at refinery", antimony * scale, "CN"),
+            material("Sulphur trioxide, at plant", (6183.25 + 83 * 80.06 / 116.52) * scale),
+            material(
+                "Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant",
+                (4.92 + 83 * 36.46 / 116.52) * scale,
+            ),
+            material("Mercury, liquid, at plant", 3.2 * 200.59 / 296.65 * scale, "GLO"),
+            material("Sulphuric acid, liquid, at plant", 3.2 * 2 * 98.08 / 296.65 * scale),
+            material(
+                "Sodium hydroxide, 50% in H2O, membrane cell, at plant", (caustic + 178.33 * 0.30 + scrubber) * scale
+            ),
+            material("Nitrogen, liquid, at plant", (23 + 40) * 7.2 * 1.2506 * scale),
+            material("Refrigerant R134a, at plant", (refrigerant / 25 + leak) * scale),
+            material("Diesel, burned in building machine, average", 7 * 42.652 * scale, "CH", "megajoule"),
+            material("Electricity, medium voltage, at grid", power * scale, "CN", "kilowatt hour"),
+            material("Heat, from natural gas", heat * 85.78 / 177.78 * scale, "CN", "megajoule"),
+            material("Heat, hard coal, at cogen, allocation exergy", heat * 30 / 177.78 * scale, "CN", "megajoule"),
+            material(
+                "Tap water, water balance according to MoeK 2013, at user", (132_276 - 1900.09 + 24_831) * scale, "CN"
+            ),
+            material(
+                "Water, deionised, water balance according to MoeK 2013, at plant",
+                (1425.07 + 28_008 + steam) * scale,
+                "CN",
+            ),
+            material(
+                "Chemical plant, organics",
+                share * (plant_units(output) + precursor / output * plant_units(precursor)),
+                unit="unit",
+            ),
+            material(
+                "Treatment, sewage, to wastewater treatment, class 3",
+                (1317.72 + 2127.53) * scale / 1000,
+                "CH",
+                "cubic meter",
+            ),
+            material(
+                "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+                7200 * scale / 1000,
+                "CH",
+                "cubic meter",
+            ),
+            material("Polystyrene, general purpose, GPPS, at plant", 11 / 5 * scale),
+            material("Hydrogen peroxide, 50% in H2O, at plant", peroxide * scale),
+            material("Iron scrap, at plant", peroxide / 5 * scale),
+            material("Lime, hydrated, loose, at plant", lime * scale, "CH"),
+            {"recipe": "clic-virgin-granular-hard-coal-activated-carbon-plant", "amount": carbon * scale},
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": mixed * scale},
+            material("Process-specific burdens, hazardous waste incineration plant", wet * scale, "CH"),
+            material("Hazardous waste incineration plant", wet * scale / (20_000_000 * 40), "CH", "unit"),
+            material(
+                "Natural gas, burned in industrial furnace 1MW",
+                (11_181 * 48 * kiln - 0.2 * wet) * scale,
+                "CH",
+                "megajoule",
+            ),
+            material(
+                "Heat, natural gas, at industrial furnace 1MW",
+                (3.27 * moisture + 2.75 * steam) * scale,
+                "CH",
+                "megajoule",
+            ),
+            material("Disposal, hazardous waste, 0% water, to underground deposit", dry * scale, "DE"),
+            material("Steel sheet, uncoated, recycling share 2000 (37% Rec.)", drum, "CH"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                (0.060 * inbound + 0.100 * (dry + wet)) * scale + 1 + drum,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", 18 * (1 + drum), "OCE", "ton kilometer"),
+            release("Trifluoroacetic acid", acid_air * scale),
+            release("Tetrachloroethylene", 1.488 * scale),
+            release(
+                "1,1,2-Trichloro-1,2,2-trifluoroethane", (feed_air + 0.482 + 0.00101 + 0.14 + other_vapour) * scale
+            ),
+            release("2,2-Dichloro-1,1,1-trifluoroethane", 1.038 * scale),
+            release("1,2-Dichloro-1,1,2,2-tetrafluoroethane", 1.058 * scale),
+            release("Pentafluoroethane", leak / 2 * scale),
+            release("1,1,1-Trifluoroethane", leak / 2 * scale),
+            release(
+                "Hydrochloric acid",
+                (0.967 + 0.362 + 0.071 + (acyl / 132.47 + 0.004 / 134.97) * 36.46 + hcl_loss) * scale,
+            ),
+            release("Hydrogen fluoride", (0.152 + hf_loss) * scale),
+            release("Sulfuric acid", (0.152 + 0.002 * 98.08 / 134.97) * scale),
+            release("Chlorine", 0.25 * scale),
+            release("Ammonia", 0.035 * scale),
+            release("Hydrogen sulfide", 0.000089 * scale),
+            release("Antimony ion", 0.0023 * scale),
+            release("Sulfur dioxide", 3.2 * 64.07 / 296.65 * scale),
+            release("Carbon monoxide, fossil", co * scale),
+            release("Carbon dioxide, fossil", (2 * burnt - co / 28.01) * 44.01 * scale),
+            release("Water", (108_000 + 21_600 + moisture) * scale / 1000, ("air",), "cubic meter"),
+            release("Water", 7200 * scale / 1000, ("water", "surface water"), "cubic meter"),
+            release("Heat, waste", 3.6 * power * scale, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "For CLIC 342 only, deliver 1 kg of commercial acid to Germany in a 250 kg drum. "
+            "Use the two linked Chinese design inventories, including precursor production, controls and waste. "
+            "Assign 94.1% of joint burdens by indicative sales value. No credit for the internal acid chloride. "
+            "Estimate tetrachloroethylene from trucked mass, caustic from wash and bleach, and steam by site supply. "
+            "Use European proxies for several chemicals and treatment. Keep the mass of R113a under the available "
+            "R113 isomer, which overstates its climate effect. Use the main intermediates for unsplit vapour. "
+            "The actual source, gas losses, catalyst supply and contracted disposal are uncertain. "
+            "The design sends fluorinated wash salt to hazardous waste. It provides no measured TFA release to water."
+        ),
+        "evidence": [
+            "https://doi.org/10.1016/j.solmat.2015.02.013 (Espinosa et al., printed perovskite cell)",
+            "https://doczz.net/doc/7303343/e-component (supplement, Table S3, acid and bromine rows before A24)",
+            "https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/"
+            "doc_67f787038940ec8b68717744_39bba5c96dc102b7fc7b594c74c18b3e.pdf "
+            "(Feiyuan 2025, Tables 3-3, 3-26, 3-27, 3-34 to 3-36, 5-73 and 7-3, sections 3.6, 3.10 and 5.9)",
+            "https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/"
+            "doc_69cb892cc57810dabdc7ab04_837e9c6066e9cd92c50b52b395a85c44.pdf "
+            "(Feiyuan 2026, case 1, sections 2.2, 3.2, 3.4, 3.6, 3.10, 5.1 and 5.9, Tables 2-29 and 6.3-1)",
+            "https://www.chemall.com.cn/news/show-226784.html (TFA price proxy)",
+            "https://finance.sina.com.cn/money/future/nyzx/2025-08-24/doc-infnatsf8466463.shtml (sulfuryl chloride)",
+            "https://finance.sina.com.cn/money/future/nyzx/2025-09-25/doc-infrtcec8534088.shtml (31% HCl)",
+            "https://nenghua.m.mysteel.com/a/25092416/35451DD52019CB17_abc.html (sulfuric acid range)",
+            "https://www.chemicalbook.com/PriceInfo_751116.htm (40% HF)",
+            "https://www.chemall.com.cn/news/show-227859.html (sodium hypochlorite)",
+            "https://prtr-es.miteco.gob.es/Data/images/BREF_Chlor_alkali_2014.pdf#page=95 (section 3.3.4.5, chlorine liquefaction)",
+            "https://www.epa.gov/sites/default/files/2014-09/documents/chlorosulfonic_acid.pdf (promoter)",
+            "https://www.epa.gov/sites/production/files/2015-10/documents/mercury-rpt-to-congress-export-ban.pdf (mercuric sulfate)",
+            "https://assets.publishing.service.gov.uk/media/5a7cd2d640f0b6629523c07b/str-p200-e-e.pdf (aluminium chloride)",
+            "https://www.umweltbundesamt.de/sites/default/files/medien/5750/publikationen/"
+            "2021-05-06_texte_73-2021_persistent_degradation_products.pdf (trifluoroacetyl chloride hydrolysis)",
+            "https://hpvchemicals.oecd.org/ui/handler.axd?id=1b0f4416-b564-4805-82cc-c4c39ddc9674 (sulfuryl chloride)",
+            "https://ozone.unep.org/avoided-co2e/gwp100-sap-report-2022 (R113a and R113, different climate effects)",
+            "https://repository.library.noaa.gov/view/noaa/22139/noaa_22139_DS1.pdf#page=8 (R113a ozone depletion)",
+            "https://www.epa.gov/sites/default/files/documents/Energy_and_Global_Warming_Impacts_of_HFC_Refrigerants.pdf#page=76 "
+            "(chiller charge)",
+            "https://www.epa.gov/sites/default/files/2019-09/documents/nonco2_methodology_report.pdf#page=159 (R507A)",
+            "https://cdm.unfccc.int/Reference/catalogue/document?doc_id=000004199 (chiller loss)",
+            "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202001/W020200115499138284843.pdf (HJ 1095-2020, 6.4.9)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/QS6TUTMCQT4D68HAMKUX41I4OYNK28 "
+            "(GFL second monitoring report, Appendix 1, thermal treatment utilities)",
+            "https://doi.org/10.3390/en12101927 (drying heat)",
+            "https://www.cphi-online.com/product/trifluoroacetic-acid-tfa/ (pack size)",
+            "https://www.sdpack.fr/en/un-tight-head-drums/1299-216l-steel-drum-tight-head-bungs-un-1a1"
+            "-grey-3009027506417.html (indicative drum mass)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+            "(European footprint method, international freight defaults)",
+            *PLANT_EVIDENCE,
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-spiro-trifluoroacetic-acid"},
+        "factor": 1,
+        "reason": "Only for the Spiro-OMeTAD reagent purchase. Preserve the delivered kilograms.",
+        "evidence": recipe["evidence"][:4],
+        "recipe": recipe,
+    }
+
+
+def _spiro_tert_butylamine():
+    # Per kg of commercial amine. Wanhua's amination balance represents
+    # a European plant with the same reaction. The actual supplier is unknown.
+    output = 30_000
+    feed = 24_300 / output
+    # Isolate isobutene from an allocated share of the mixed C4 stream
+    # through an MTBE loop. Return methanol internally without a credit.
+    unit = feed / 6250
+    ether = 9915.8919 * unit
+    methanol = ether * 32 / 88 - 3540.87 * 0.995537929 * unit
+    light_carbon = 89.1489 * unit * (0.423930148 * 48 / 56 + 0.576069852 * 24 / 46)
+    heavy_carbon = 31.493 * unit * (0.60 * 60 / 88 + 0.40 * 48 / 56)
+    steam = 1.15 * ether + 5 * feed + 129_600 / output
+    # Water at 7 and -20 degrees is chilled at a separate utility station.
+    # Allow a 5 K temperature rise on both loops, with COP of 5 and 2.
+    chill = (1_800_000 / 5 + 360_000 / 2) * 4.186 * 5 / 3600 / output
+    cooling = 17.5 * ether + 186 * feed + 8_640_000 / output
+    deionised = 21_960 / output + 44.4018 * unit
+    wastewater = (21_960 + 3100) / output + 48.781 * unit
+    # Process wash W1-1 and shutdown cleaning W1-2. Use the higher
+    # design flow for the water service and Table 4.3-42 for the load.
+    cod = (12.08 * 7200 - 8717 * 0.05) / 1000 / output
+    fenton = 360 * (1 - 0.05) / 1000 / output
+    peroxide = fenton * 34 / 16
+    iron = peroxide / 34 / 15 * 151.91
+    sludge = cod * 0.33
+    power = 0.035 * ether + 0.0174 * feed + 25_200 / output + chill
+    services = utilities(
+        annual=20_000,
+        power=power + max(0, 0.95 * cod - 0.9 * wastewater / 1000),
+        heat=0,
+        cooling=cooling,
+        fresh=3100 / output,
+        wastewater=wastewater,
+        nitrogen=2_167_000 / 1000 / output,
+        region="BE",
+    )
+    services[1] = material("Steam, for chemical processes, at plant", steam)
+    services[4]["amount"] += feed * plant_units(110_000)
+    catalyst = 10 / output + 0.375 * unit
+    # Thermal destruction of the two purges. Use their chemical loads
+    # before abatement, not the entire vent mass or double-counted nitrogen.
+    hours = 7200 / (output * 1000)
+    carbon = hours * ((80.18 + 3.51) * 48 / 56 + 14.05 * 48 / 73 + 3.51 * 48 / 74)
+    organics = hours * (80.18 + 14.05 + 3.51 + 3.51)
+    # Approximate dry gas at 25% excess air for C4H8, C4H11N, C4H10O and NH3.
+    moles = (80.18 + 3.51) / 56
+    oxygen = 6 * moles + 6.75 * 14.05 / 73 + 6 * 3.51 / 74 + 0.75 * 68.08 / 17
+    flue = 22.414 * (carbon / 12 + hours * ((1.25 / 0.21 - 1) * oxygen + (14.05 / 73 + 68.08 / 17) / 2))
+    flue += 22.414 * 1315 / 28 / output
+    co = 27e-6 * flue
+    # Account for the carbon already in UVEK's average hazardous residue.
+    wet = (500 / output + sludge) / 0.75
+    oxidised = carbon * 0.9999 + light_carbon + heavy_carbon + (500 / output) * 48 / 56
+    oxidised += (cod + fenton) * 12 / 48
+    drum = 20.7 / 135
+    freight = (1 + drum) / 1000
+    return {
+        "name": "Tert-butylamine for Spiro-OMeTAD synthesis, delivered",
+        "reference product": "tert-butylamine",
+        "location": "DE",
+        "unit": "kilogram",
+        "inputs": [
+            material("Butene, mixed, at plant", ether * 56 / 88),
+            material("Methanol, at plant", methanol, "GLO"),
+            material("Ammonia, liquid, at regional storehouse", 7500 / output),
+            material("Zeolite, powder, at plant", catalyst),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", deionised, "BE"),
+            material(
+                "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+                2560 / output,
+                unit="cubic meter",
+            ),
+            *services,
+            material("Hydrogen peroxide, 50% in H2O, at plant", peroxide),
+            material("Iron sulphate, at plant", iron),
+            material("Disposal, hazardous waste, 0% water, to underground deposit", catalyst + iron * 107 / 151.91, "DE"),
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": wet + 5 / output},
+            material("Steel sheet, uncoated, recycling share 2000 (37% Rec.)", drum, "CH"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                130 * freight + 0.100 * (catalyst + iron * 107 / 151.91),
+                unit="ton kilometer",
+            ),
+            material("Transport, freight, rail", 240 * freight, unit="ton kilometer"),
+            material("Transport, barge", 270 * freight, unit="ton kilometer"),
+            release("Carbon dioxide, fossil", oxidised * 44 / 12 - co * 44 / 28 - wet * 1.5085),
+            release("Carbon monoxide, fossil", co),
+            release("Nitrogen oxides", 130e-6 * flue),
+            release("Ammonia", hours * 68.08 * 0.0001),
+            release("NMVOC, non-methane volatile organic compounds", 1.85 / output + organics * 0.0001),
+            release("COD, Chemical Oxygen Demand", (8717 + 360) * 0.05 / 1000 / output, ("water", "surface water")),
+            release("Heat, waste", services[0]["amount"] * 3.6, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "For the two A18 reactions in CLIC 342, use commercial tert-butylamine from direct amination. "
+            "Allocate mixed butenes by mass, isolate the isobutene and recycle methanol. Transfer the published "
+            "reactor and waste balances to a European plant. Include steam, chilled and cooling water, treatment, "
+            "a steel drum and delivery to Germany. Give no recovered heat or material credits. The site, C4 "
+            "separation, heat integration, cooling, vent treatment and packaging are proxies. The foreground "
+            "ammonia credit belongs to the phosphine synthesis. Keep it separate from amination feed."
+        ),
+        "evidence": [
+            "https://doi.org/10.1016/j.solmat.2015.02.013 (Espinosa et al., Table S3, A18)",
+            "https://www.milieuinfo.be/dms/d/d/workspace/SpacesStore/5240f4e5-5816-449f-a501"
+            "-73754c3dcbd3/4638273048%20Definitief%20project-MER%20BASF-site%20Actualisatie%20kaderdeel%"
+            "202021%20Bijlage%201%20.pdf#page=4 (BASF Antwerp, F400, 20,000 t/year, direct amination)",
+            "https://video.ceultimate.com/100009_2007175034/附件1_万华化学集团股份有限公司特种异丁烯衍生物环境影响报告书征求意见稿.pdf"
+            " (Wanhua, draft assessment, Tables 4.1-12, 4.3-6 through 4.3-13, 4.3-41 to 4.3-43, "
+            "4.4-1 and section 4.6, commercial grade, feed, utilities, vents, effluent and residues)",
+            "https://publications.evonik.com/en/media/press-releases/corporate/evonik-starts-up"
+            "-new-isobutene-plant-in-antwerp-105256.html (Antwerp merchant isobutene via MTBE, 110,000 t/year)",
+            "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAIS/assets.files/dow"
+            "nload_1/refining/c4-part-ii_eprints.pdf (Thyssenkrupp, Table 3, MTBE synthesis midpoints)",
+            "https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700319/Refining"
+            "%20Processes%20Handbook%202011.pdf#page=197 "
+            "(Saipem, ether cracking and methanol recovery, separate from synthesis)",
+            "https://raw.githubusercontent.com/ChemE-as-Code/process-library/147b2e556f090af3690f60ad8bde6ba5cdd536af/"
+            "processes/isobutene-1/lca/dataset.yaml (MTBE cracking material flows only, concept design adapted "
+            "from ChemE-as-Code, TU Delft, © 2026 Artur Schweidtmann, CC BY 4.0)",
+            "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2017_06_NSW_IndustrialRefrigerationGuide.pdf"
+            "#page=85 (chiller performance range, temperatures and load differ)",
+            "https://eur-lex.europa.eu/eli/dec_impl/2022/2427/oj/eng (Table 1.4, thermal oxidation, NOx and CO)",
+            "https://doi.org/10.1016/j.jhazmat.2009.03.002 (peroxide and iron dosing analogue)",
+            "https://www.sciencedirect.com/science/article/pii/S0048969718307277 (power per kg COD removed)",
+            "https://epawebapp.epa.ie/licences/lic_eDMS/090151b2800649d8.pdf#page=9 (activated sludge yield)",
+            "https://products.basf.com/global/en/ci/30652364 (European tert-butylamine in 135 kg steel drums)",
+            "https://www.sdpack.fr/en/un-tight-head-drums/1299-216l-steel-drum-tight-head-bungs-un-1a1"
+            "-grey-3009027506417.html (indicative 216 L drum mass)",
+            EUROPEAN_FREIGHT + " (European supply distances)",
+            "UVEK 2025, RER mixed butenes including isobutene, commercial ammonia, steam and Swiss hazardous "
+            "waste incineration. Deduct its fossil CO2 when applying the carbon balance.",
+            *UTILITY_EVIDENCE[1:],
+        ],
+    }
+
+
+def _bat4ever_methylpyrrolidine():
+    """Deliver one kg of the amine identified by the BAT4EVER workbook."""
+    output = 300
+    joint = 2 * output
+    # Allocate actual hydrogen demand by reaction water. Exclude the spare output.
+    hydrogen = 37.81 * 67.02 / (67.02 + 76.57)
+    reformer = hydrogen / output / 123.142
+    methanol = 707.489 * reformer
+    losses = 0.216 + 0.6131 + 0.0141396
+    monoxide = ((707.489 * 0.99 - losses) / 32.04 - 902.160 / 44.01) * 28.01
+    # Estimate fresh lactam by closing D05 against product, stills, vapour
+    # before controls and fugitives. Count the condensate only once.
+    stills = 2.96 + 75.4
+    purge = 0.56 / (0.2109 + 0.0357)
+    vent = 1.24 + purge * (0.4306 + 0.3148) + 16.86
+    precursor = (output + stills + vent + 0.702 / 2 - hydrogen) / output
+    # The shared line runs for equal hours at equal output. Apply the reported
+    # utility totals, including hydrogen production and purification, once.
+    process = 574 / joint / 1000
+    clean = (510 / joint + 60 * reformer) / 1000
+    tap = (2592 + 600 + 150 + 5 + 37.5) / joint + 463.2 * reformer
+    vapour = (2082 + 180 + 30 + 1 + 7.5) / joint + (33.022 + 0.756) * reformer
+    # Use the measured design load and the warm-water discharge limits.
+    cod = 0.494 / joint - 0.050 * process
+    nitrogen = 0.0186 / joint
+    sludge = 0.33 * cod
+    acid = process * 10 ** (10.5 - 14) * 36.46
+    power = 1300 / joint + process * (0.9 - 0.028)
+    # Normalise the wet liquids to the 25% water in the UVEK treatment.
+    # The condensate contains approximately the organics captured at 80%
+    # removal plus the water leaving the desorbers. Keep all collection.
+    condensate = 38 * 16.86 / (16.86 + 19.27)
+    solids = (stills - 49.86 + 0.80 * 1.24) / output + sludge
+    excess = (stills + condensate) / output + sludge / 0.25 - solids / 0.75
+    carbon = (0.4 - 0.216 * 0.90) * reformer
+    waste = solids / 0.75 + 0.4 * reformer + (0.02 + 0.2 + 0.1) / joint
+    oil = (5 / 3 + 0.08) / joint
+    copper = 2.4 / 10 / output
+    oxide = 2.0 / 10 * reformer
+    sieve = (10.8 / joint + 10 * reformer) / 10
+    drum = 20.7 / 160
+    inbound = precursor + methanol + oil + copper + oxide + sieve + carbon + acid / 0.30 + drum
+    river = ("water", "surface water")
+    return {
+        "name": "N-methylpyrrolidine for ionic liquid production, delivered",
+        "reference product": "N-methylpyrrolidine, synthesis grade",
+        "unit": "kilogram",
+        "location": "DE",
+        "inputs": [
+            {"recipe": "uvek-nmp-methylamine-supplier-correction", "amount": precursor},
+            material("Methanol, at plant", methanol, "GLO"),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            {"recipe": "clic-siping-biomass-steam", "amount": 32000 / joint},
+            material("Tap water, water balance according to MoeK 2013, at user", tap, "CN"),
+            material("Copper, primary, at refinery", copper, "GLO"),
+            material("Copper oxide, at plant", oxide),
+            material("Zeolite, powder, at plant", sieve),
+            material("Lubricating oil, at plant", oil),
+            material(
+                "Chemical plant, organics", plant_units(joint) + hydrogen / output * plant_units(123.142), unit="unit"
+            ),
+            material("Hydrochloric acid, 30% in H2O, at plant", acid),
+            material(
+                "Treatment, sewage, unpolluted, to wastewater treatment, class 3", process + clean, "CH", "cubic meter"
+            ),
+            {"recipe": "clic-virgin-granular-hard-coal-activated-carbon-plant", "amount": carbon},
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": waste},
+            material("Disposal, used mineral oil, 10% water, to hazardous waste incineration", oil, "CH"),
+            material("Heat, natural gas, at CHP power plant", excess * 2.5, "CN", "megajoule"),
+            material("Steel sheet, uncoated, recycling share 2000 (37% Rec.)", drum, "CH"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.060 * inbound + (1 + drum) + 0.100 * (excess + oil + copper + oxide + sieve),
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", 18 * (1 + drum), "OCE", "ton kilometer"),
+            release("Carbon dioxide, fossil", 902.160 * reformer + cod * 5 * 44 / 224 - sludge * 1.5085 / 0.75),
+            release("Carbon monoxide, fossil", monoxide * reformer),
+            release("Methanol", (losses - 0.216 * 0.90) * reformer),
+            release("Hydrogen", (129.456 - 123.142) * reformer + purge * 0.4306 / output),
+            release("Methane, fossil", purge * 0.3148 / output),
+            release("NMVOC, non-methane volatile organic compounds", 0.0744 / output + (0.702 + 0.1) / joint),
+            release("Dinitrogen monoxide", nitrogen * 0.016 * 44 / 28, ("air",)),
+            release("Water", (vapour + excess) / 1000, ("air",), "cubic meter"),
+            release("Water", process + clean, river, "cubic meter"),
+            release("COD, Chemical Oxygen Demand", process * 0.050 + 0.026 / joint + 0.003 * reformer, river),
+            release("BOD5, Biological Oxygen Demand", process * 0.010, river),
+            release("Ammonium", process * 0.005 * 18 / 14, river),
+            release("Nitrogen", process * 0.010, river),
+            release("Suspended solids, unspecified", (process + clean) * 0.010, river),
+            release("Heat, waste", power * 3.6, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "The BAT4EVER workbook names the purchased amine. N-methyl-2-pyrrolidone is its precursor. "
+            "Estimate fresh precursor from the D05 balance, split hydrogen by reaction water and share utilities "
+            "by equal production hours. Include methanol reforming, catalyst and sieve replacement, air controls, "
+            "liquid treatment, distillation waste, drum and delivery to Germany. Give no recovery credits. "
+            "Actual sourcing, utility split, liquid composition, trace releases and treatment remain uncertain. "
+            "Keep laboratory electricity and the separate bromopropane purchase in the foreground."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER, 6.Electrolyte B4 and I19)",
+            "https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=339 "
+            "(Siping, D05 identity and route, Tables 3-5 to 3-8, Fig. 3-2, Tables 3-12 and 3-15)",
+            "https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/202505/P020250526509926402362.pdf#page=177 "
+            "(Siping, vents and residues pp. 177–189, wastewater Table 5-22, CO2 and electricity pp. 302–304)",
+            "https://www.rsc.org/suppdata/d2/cy/d2cy00581f/d2cy00581f1.pdf#page=5 "
+            "(Gao et al., Tables S3 and S4, independent precursor check)",
+            "https://sthjt.jl.gov.cn/ztzl/sgszl/xzxkxx/202601/t20260129_3550714.html "
+            "(Tengyue permit 2204210120, HW06 and HW11 incineration)",
+            "https://epawebapp.epa.ie/licences/lic_eDMS/090151b2800649d8.pdf#page=9 (activated sludge yield)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=39 "
+            "(Tables 6.8 and 6.8a, industrial treatment)",
+            "https://products.basf.com/global/en/ci/n-methylpyrrolidine (160 kg steel drum)",
+            "https://www.sdpack.fr/en/un-tight-head-drums/1299-216l-steel-drum-tight-head-bungs-un-1a1"
+            "-grey-3009027506417.html (SD Pack, indicative 216 L drum mass)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+            "(European footprint method, international freight defaults)",
+            "UVEK 2025, corrected European precursor, Chinese grid, hazardous incineration and hydraulic service. "
+            "Use copper, copper oxide, zeolite and lubricating oil as catalyst, sieve and oil proxies.",
+            *UTILITY_EVIDENCE[3:],
+        ],
+    }
+
+
+def _ionic_liquid_bromopropane():
+    """Model the delivered reagent purchased for the BAT4EVER laboratory formulation."""
+    # Ningxia Haitai SCZZ102, 2,000 t/year. Omit the internally recycled acid.
+    output = 2000
+    propanol = 1015.92 / output
+    acid = 2814.48 / output
+    active = acid * 0.48
+    dryer = 18.81 / output
+    # Shared electricity and services per saleable tonne, cooling by the line's steam demand.
+    site = 12082.17 + 1908.16
+    steam = 1266 / output
+    cooling = steam / 14770
+    washing = (628.16 + 800 + 3960 + 858) / site
+    purge = 5616 * cooling
+    effluent = 1798.22 / output
+    treatment = effluent + (502.53 + 640 + 1188 + 390) / site
+    # Preserve the larger, compound-specific bromide load. Neutralise it once, remove
+    # the organics and send the salt to the industrial park's high-salinity treatment.
+    acid_loss = 0.389495 * acid / 12072.01
+    neutralised = 37.18 / output + acid_loss * (1 - 0.70 * 0.05)
+    caustic = neutralised * 40 / 80.91
+    salt = neutralised * 102.89 / 80.91 + purge * 0.001353 + (treatment - effluent) * 0.0007
+    # HJ 1095-2020 section 6.4.9, mass ratios 1.5 to COD and 5 to ferrous iron.
+    cod = (1798.22 * 4.308 / output + (640 * 20 + 1188 * 3.2 + 390 * 5.33105) / site) / 1000
+    peroxide = 1.5 * cod
+    iron = peroxide / 5
+    # Add dry iron hydroxide to the reported biological sludge. Allow for heating and
+    # evaporation of the water above the native waste treatment's moisture content.
+    sludge = 67.07 * treatment / 12863.88
+    deposit = salt + iron * 106.87 / 55.845
+    # Restrict the stack to the three SCZZ102 sources plus propanol tank breathing.
+    # The plant total includes two vents on a different production line.
+    bromopropane = (1.2793 + 0.7055 + 0.4703) / output
+    alcohol = (1.5897 + 0.034335) / output
+    captured = (bromopropane + alcohol) * 0.70 * 0.90
+    carbon = captured / 0.52
+    incineration = (26.45 + 19.76) / output + carbon + captured + sludge * 0.20 / 0.75
+    # Project electricity covers onsite controls. Add only external treatment
+    # and upstream acid utilities. Charge 55 kWh/m³ on concentrated brine only.
+    brine = salt / 45
+    park = (treatment + purge) / 1000
+    cooler = active * 0.4106 / 10_000
+    power = 11632.4 / site + active * 0.00308 + cooler * 193.97 + park * (0.9 - 0.028 + 1.5) + brine * 55
+    heat = steam * 2.5 + active * 0.058 * 3.6 + sludge * (1 - 0.20 / 0.75) * 2.5
+    # Allocate total tower water by steam use, subtract the line's own condensate return.
+    fresh = washing + 37440 * cooling + 0.30 * steam
+    vapour = fresh - (treatment - effluent) - purge + 0.75 / output + sludge * (1 - 0.20 / 0.75)
+    drum = 20.7 / 250
+    inbound = propanol + acid + dryer + 2 * (caustic + peroxide) + iron + carbon + drum
+    recipe = {
+        "name": "1-bromopropane for ionic liquid production, delivered",
+        "reference product": "1-bromopropane, synthesis grade",
+        "unit": "kilogram",
+        "location": "DE",
+        "inputs": [
+            material("1-propanol, at plant", propanol),
+            material("Magnesium sulphate, at plant", dryer),
+            material("Bromine, at plant", acid * 1600 / 3375),
+            material("Hydrogen production, steam methane reforming of natural gas, 25 bar", acid * 20 / 3375, "CH"),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", acid * 1755 / 3375, "CN"),
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", caustic),
+            material("Hydrogen peroxide, 50% in H2O, at plant", peroxide),
+            material("Iron scrap, at plant", iron),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Heat, hard coal, at cogen, allocation exergy", heat, "CN", "megajoule"),
+            material("Tap water, water balance according to MoeK 2013, at user", fresh + cooler * 17883.56, "CN"),
+            material("Chemical plant, organics", plant_units(site) + acid * plant_units(5000), unit="unit"),
+            material(
+                "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+                park + cooler * 5875.05 / 1000,
+                "CH",
+                "cubic meter",
+            ),
+            material("Disposal, hazardous waste, 0% water, to underground deposit", deposit, "DE"),
+            {"recipe": "clic-virgin-granular-hard-coal-activated-carbon-plant", "amount": carbon},
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": incineration},
+            material("Steel sheet, uncoated, recycling share 2000 (37% Rec.)", drum, "CH"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.060 * inbound + (1 + drum) + 0.100 * deposit,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", 18 * (1 + drum), "OCE", "ton kilometer"),
+            release("Bromopropane", bromopropane * 0.70 * 0.10, ("air",)),
+            release("Propanol", alcohol * 0.70 * 0.10),
+            release("NMVOC, non-methane volatile organic compounds", (0.3283 + 0.0083) * 7.2 / site),
+            release("Carbon dioxide, fossil", (1.88 * 3 / 60.1 + 0.47 * 6 / 102.17) * 44.01 / output),
+            release("Water", (vapour + cooler * 12008.503) / 1000, ("air",), "cubic meter"),
+            release("Water", cooler * 5875.05 / 1000, ("water", "surface water"), "cubic meter"),
+            release("Heat, waste", 3.6 * power, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "For BAT4EVER only, supply 1 kg of reagent in a 250 kg drum from a Chinese plant to Germany. "
+            "Use the published fresh inputs and steam. Allocate common electricity by saleable mass. "
+            "Model upstream acid, vapour controls, hazardous waste, biological and chemical treatment and "
+            "concentration for reuse. Use the higher reported salt load and contain dry salt and iron sludge. "
+            "The actual supplier and utility split are unknown. UVEK chemicals and waste services use "
+            "European proxies. The drum excludes coating and end of life. Delivery uses default overseas freight. "
+            "Leave laboratory losses and the amine purchase to the foreground."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER, 6.Electrolyte B4 and rows 19–20)",
+            "https://doi.org/10.1002/cssc.201902054 (Simonetti et al., experimental section, reagent identity)",
+            "https://www.mdpi.com/2313-0105/11/11/428 (BAT4EVER, propyl pyrrolidinium electrolyte from IoLiTec)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96"
+            "%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%8"
+            "3%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%"
+            "E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85"
+            "%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=110 "
+            "(Ningxia Haitai 2022, SCZZ102, Tables 3.2.2-1 and 3.2.2-4, annual water balance, "
+            "utilities pp. 48–50, site balance section 3.6, air and waste section 3.7, treatment section 8.3)",
+            "https://environmentclearance.nic.in/writereaddata/Online/TOR/"
+            "28_Apr_2016_145410670TEQXOY18Additionalattachment.pdf#page=115 (Neogen, section 10.1 and capacity table)",
+            "https://atlas.cheme-as-code.org/processes/hydrogen-bromide-1/ "
+            "(Utility estimates adapted per active kg from ChemE-as-Code, Artur Schweidtmann, CC BY 4.0)",
+            "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/202001/W020200115499138284843.pdf ("
+            "HJ 1095-2020, section 6.4.9)",
+            "https://nx.people.com.cn/n2/2023/0517/c407413-40419573.html (Yuanyanghu mixed salt production, 2023)",
+            "https://www.nxhbfwpt.com/bids/show.php?itemid=83 (Ningdong sludge and mixed salt disposal, 2025)",
+            "https://www.membranes.com.cn/xingyedongtai/gongyexinwen/2016-06-07/25724.html (Ningxia ev"
+            "aporator feed proxy, 45 kg/m³)",
+            "https://gyscl.magtechjournal.com/CN/10.19965/j.cnki.iwt.2022-0532 (40–70 kWh per tonne, m"
+            "echanical vapour recompression)",
+            "https://eta-publications.lbl.gov/sites/default/files/appendix_1_review_final_2019.pdf#pag"
+            "e=34 (brackish reverse osmosis power range)",
+            "https://sthjt.nx.gov.cn/zwgk/gfgl_63361/wxfwjyxkzbfqk/202111/P020220929642726569220.pdf#page=4 "
+            "(local hazardous waste capacity, incineration and secure disposal)",
+            "https://icl-industrialproducts.com/products/1-bromopropane/ (ICL, 250 kg in a 216 L steel drum)",
+            "https://www.sdpack.fr/en/un-tight-head-drums/1299-216l-steel-drum-tight-head-bungs-un-1a1"
+            "-grey-3009027506417.html "
+            "(SD Pack, indicative 216 L drum mass)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+            "(European footprint method, international freight defaults)",
+            *UTILITY_EVIDENCE[1:],
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-bat4ever-bromopropane"},
+        "factor": 1,
+        "reason": "Only for BAT4EVER's reagent purchase. Preserve the delivered kilograms.",
+        "evidence": recipe["evidence"][:4],
+        "recipe": recipe,
+    }
+
+
+def _manganese_potassium_dichromate():
+    """Supply the potassium salt used in the Chinese electrolytic manganese inventory."""
+    # Minfeng, 2019, Table 10.4-10 and section 3.5, per kg at 2,000 t/year.
+    # Anhydrous equivalent in the liquor. The potash supplier sells kg K2O equivalent.
+    sodium = 1.3905 * 0.64
+    potash = 0.515 * 0.98 * 94.196 / (2 * 74.551)
+    day = 300 / 2_000_000
+    residue = 67.6 / 2000
+    dry = 49.5 / 2000
+    # Allocate collected leachate by mass. Allow another five full-flow years
+    # for the ten-year decline after closure, in addition to 13 operating years.
+    fraction = 67.6 / 100730 * (13 + 5) / 13
+    leachate = 120 * 365 / 2_000_000 * fraction
+    treatment = (2.144 + 2.19) * day + leachate
+    # W12 is already reduced in salt washing. Only W11 and the landfill
+    # collection require ferrous reduction before hydroxide precipitation.
+    washed = 7.224 * day
+    reduced = 0.00216 * day + 0.176e-3 * leachate
+    total = washed + 0.00216 * day + 0.291e-3 * leachate
+    sulfite = 1.5 * washed * 126.04 / 51.996
+    acid = (2 * washed + 3.5 * reduced) * 98.079 / 51.996
+    caustic = (3 * total + 9 * reduced) * 40 / 51.996
+    iron = 3 * reduced * 151.91 / 51.996 + 0.29 * 0.85 * residue
+    # Pozin p. 610, solution feed. Minfeng Tables 2.3-9 and 8.4-2 for
+    # wet residue treatment. Use the boiler's steam-to-coal ratio.
+    steam = 5.2 + 0.1 * residue * 25 / 4.5
+    heat = steam * 2.5 * (25 + 18.3) / 49.3
+    power = 0.30 + 0.066 * residue + 0.9 * treatment
+    # Approximate condenser duty from recovered condensate only.
+    # Add tower circulation separately and treat only cooling blowdown.
+    cooling = 2.148 * day * 1000 * 2.257 * 1000 / (4.186 * 10)
+    utilities_rows = utilities(
+        annual=2_000,
+        power=power,
+        heat=heat,
+        cooling=cooling,
+        fresh=3.936 * day * 1000 + 0.13 * residue,
+        wastewater=0,
+        drying=0.369 * day * 1000,
+    )
+    road = 0.174 * (1 + 0.515 + 0.001 + iron / 0.85 + acid / 0.98 + caustic / 0.50 + sulfite)
+    recipe = {
+        "name": "Potassium dichromate for electrolytic manganese, delivered",
+        "reference product": "potassium dichromate, technical grade",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            {"recipe": "clic-sodium-dichromate-chromium-label", "amount": sodium},
+            material("Potassium chloride, as K2O, at regional storehouse", potash),
+            material("Aluminium sulphate, powder, at plant", 0.001 * 0.99),
+            material("Sulphite, at plant", sulfite),
+            material("Sulphuric acid, liquid, at plant", acid),
+            material("Iron sulphate, at plant", iron),
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", caustic),
+            material("Process-specific burdens, residual material landfill", residue, "CH"),
+            material("Residual material landfill facility", dry / 1240 / 300_000, "CH", "unit"),
+            material("Transport, freight, lorry, 32t-40t gross weight, fleet average", road, unit="ton kilometer"),
+            *utilities_rows,
+            release("Chromium VI", 0.00014 * 24 * day / 2.27),
+            release("Heat, waste", 3.6 * power, ("air",), "megajoule"),
+        ],
+        "rationale": (
+            "Use the Minfeng line including salt cleaning, internal wastewater treatment, wet reduction and "
+            "lined disposal. Assign all burdens to dichromate without credit for wet salt or recycled sludge. "
+            "Use active sodium dichromate and potash as K2O. The European precursor includes its own ore "
+            "residue and approximates the internal feed. Use a published liquid-feed utility proxy, Chinese "
+            "coal heat for boiler and imported steam and no fuel for recovered heat. Estimate salt washing "
+            "and treatment chemicals from the design chromium loads. Assume the wet residue rates are per "
+            "tonne as received. Use Swiss landfill operations with the site's dry density. Collect leachate "
+            "and recycle treated water under normal operation. No measured lifetime release is available. "
+            "Treat the mist as chromic acid equivalent. Exclude packaging and downstream manganese production."
+        ),
+        "evidence": [
+            "https://open-science.canada.ca/server/api/core/bitstreams/"
+            "d707b140-107a-408a-9d0c-eeb47995b89a/content#page=83 (NRC, Table 32, potassium dichromate)",
+            "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201907/"
+            "P020250703332495266998.pdf#page=141 "
+            "(Chongqing Minfeng, salt recovery, W11, W12, S4 and Table 10.4-10)",
+            "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201911/"
+            "P020250703343557700910.pdf#page=84 "
+            "(Minfeng, Fig. 2.2-1, Tables 2.3-9, 3.3-1, 8.2-1 and 8.4-2, G22, pp. 76, 119, 276, 306 and 338)",
+            "https://djvu.online/file/8nNo5Pkt28GnH "
+            "(Pozin, Technology of Mineral Salts, Part 1, 1974, p. 610, liquid-feed steam and power)",
+            "https://www.mee.gov.cn/image20010518/5646.pdf#page=5 "
+            "(HJ/T 29-1999, chromium VI to chromic acid mist reporting factor)",
+            "https://xxgk.mot.gov.cn/2020/jigou/zhghs/202006/t20200630_3321334.html "
+            "(Chinese Ministry of Transport, 2019 road freight survey, annual average haul of 174 km)",
+            "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=247 "
+            "(Abdelbaky, Appendix A.3, Table 1.1, comparison with modeled potassium salt)",
+            "https://burondt.ru/files/TextEtk/EtkDocsFile3254.pdf#page=377 "
+            "(ITS 19-2024, section 19.2.6 and Tables 19.2, 19.3 and 19.11, crystal-feed sensitivity only)",
+            *UTILITY_EVIDENCE,
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-manganese-potassium-dichromate"},
+        "factor": 1,
+        "reason": "Only for the published potassium dichromate dose in Chinese manganese refining.",
+        "evidence": recipe["evidence"][:3],
+        "recipe": recipe,
+    }
+
+
+def _manganese_selenium_dioxide():
+    """Supply the oxide used in the Chinese electrolytic manganese inventory."""
+    # Xinhuang 2019, Tables 4.2-2 to 4.2-4, 4.4-1, 4.5-1, 4.6-2 to 4.7-2.
+    # Stop at the collected oxide. Keep the contained Se in the raw feed,
+    # including the 23 t left in furnace residue. Count no recovered metal twice.
+    output = 1423
+    feed = 1028.5 / output
+    # Joint Kaldo recovery. Attribute the public batch by value, using
+    # RAWCLIC prices, before adding the separate oxide line.
+    value = 1.60 * 51793.135 + 37.90 * 672.13 + 45.53 * 26.88 + 22.98 * 67.28
+    batch = feed * 26.88 / value
+    oxygen = 450 / output
+    wash = 160 / 1000
+    caustic = 20 / output
+    solids = (57 + 80 * wash) / output
+    # Allocate the plant's electricity by installed furnace duty and the
+    # evaporator's water load. Small motors follow the same split.
+    furnaces = (2 + 11) * 40
+    line = 1800000 * (furnaces + wash * 52) / (furnaces + 250 + 52) / (1000 * output)
+    power = line + 11324.88 / 3.6 * batch
+    # Use the reported outlet rates. The small captured oxide stream goes
+    # through reduction and returns to preheating, not into saleable output.
+    hours = 7200 / (1000 * output)
+    oxide = 100 * 60e-6 * hours
+    captured = 100 * 0.003 * 0.98 * hours
+    reductant = captured * 792.5 * 0.80 / output
+    # One regional road trip for oxide, wet feed, other oxidation
+    # inputs and the acid used to leach the slime.
+    road = 0.174 * (1 + 1206 / output + oxygen + caustic * 2 + reductant / 0.80 + 39.62 * batch / 0.925)
+    recipe = {
+        "name": "Selenium dioxide for electrolytic manganese, delivered",
+        "reference product": "selenium dioxide, technical grade",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Anode slime, silver and tellurium containing, primary copper production", 1000 * batch, "GLO"),
+            material("Sulphuric acid, liquid, at plant", 39.62 * batch),
+            material("Silica sand, at plant", 48.98 * batch, "DE"),
+            material("Sodium carbonate from ammonium chloride production, at plant", 55.99 * batch, "GLO"),
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", 716.65 * batch + caustic),
+            material("Hydrochloric acid, 30% in H2O, at plant", 32.32 * batch),
+            material("Nitric acid, 50% in H2O, at plant", 8.51 * 0.5 * batch),
+            material("Sodium chlorate, powder, at plant", 1.7 * batch),
+            material("Ammonium chloride, at plant", 0.06 * batch, "GLO"),
+            {"recipe": "clic-kaldo-slag-recovery-receipt", "amount": 480.35 * batch},
+            release("Carbon dioxide, fossil", 1119.98 * batch, ("air",)),
+            release(
+                "Water, unspecified natural origin", 1.14581 * batch, ("natural resource", "in ground"), "cubic meter"
+            ),
+            material("Oxygen, liquid, at plant", oxygen),
+            material("Tap water, water balance according to MoeK 2013, at user", 200 / output - caustic, "CN"),
+            material("Chemicals inorganic, at plant", reductant, "GLO"),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Chemical plant, organics", plant_units(output), unit="unit"),
+            material("Transport, freight, lorry, 32t-40t gross weight, fleet average", road, unit="ton kilometer"),
+            {"recipe": "clic-chinese-industrial-hazardous-waste-landfill", "amount": solids},
+            release("Heat, waste", 3.6 * power, ("air",), "megajoule"),
+            release("Water", 40 / (output * 1000), ("air",), "cubic meter"),
+            release("Sulfur dioxide", 0.0072 * hours),
+            release("Hydrochloric acid", 0.0075 * hours),
+            release("Selenium IV", 0.009 * hours + oxide * 78.971 / 110.969),
+        ],
+        "rationale": (
+            "Use the 2019 Xinhuang design through electric oxidation, condensation and gas cleaning. "
+            "Contained selenium and stage yields imply about 99.3% oxide. Use the Chinese Kaldo process "
+            "for the upstream feed, sharing the raw slime, plant inputs and outputs by metal value. "
+            "Use the reported gold yield and count selenium as contained metal. The UVEK slime is a "
+            "burden proxy with unknown composition. Use active reagent masses and halve the listed 50% "
+            "nitric solution. Assign oxide power by equipment capacity and a generic inorganic input to "
+            "the small scrubber recovery step. Use selenium IV for stack selenium including preheat dust. "
+            "Assume collected furnace slag and the scrubber share of evaporator salts go to a lined cell. "
+            "Reuse condensate without credit. The plant, delivery distances, treatment and releases are "
+            "scenarios. Exclude packaging, downstream refining of collected oxide and manganese production."
+        ),
+        "evidence": [
+            "https://open-science.canada.ca/server/api/core/bitstreams/"
+            "d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 "
+            "(NRC, Table 32, selenium dioxide for manganese)",
+            "https://www.huaihua.gov.cn/sthjj/c115426/201912/bdd0b4e2aef648c19d23b2580f4a66f9/files/"
+            "0ad623e23204445dbd17f027a0cc7eb6.pdf#page=52 "
+            "(Xinhuang 2019 design, Tables 4.2-2 to 4.2-4, 4.4-1, 4.5-1, 4.6-2, 4.6-3, 4.7-1 and 4.7-2)",
+            "https://zb.jlbkjt.com/shengchanfuliaolei/5926.html "
+            "(Jingxi manganese purchase, section 2.2, at least 98% oxide)",
+            "https://gdee.gd.gov.cn/attachment/0/505/505665/4038004.pdf#page=72 "
+            "(Qingyuan, 261-045-25, selenium slag for landfill if recovery and other treatments are unsuitable)",
+            "https://xxgk.mot.gov.cn/2020/jigou/zhghs/202006/t20200630_3321334.html "
+            "(Chinese Ministry of Transport, 2019 road freight survey, annual average haul of 174 km)",
+            "https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001/exchanges "
+            "(TianGong Data Working Group, joint batch at the Chinese smelter, before allocation)",
+            "https://doi.org/10.1016/j.resconrec.2023.106875 (Zhang et al., anode slime recovery)",
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc2.xlsx "
+            "(Lai et al., 2013–2023 metal prices, Au 59, Ag 63, Se 43 and Te 38)",
+            "https://zenodo.org/records/15075067 (RAWCLIC selenium, PR3_Se_CN_CuSlime, allocation and reagent basis)",
+            "https://files.dandong.gov.cn/files/ueditor/DDHBJ/jsp/upload/file/20240723/1721700306561025842.pdf "
+            "(Dandong, 92.5% sulfuric acid for freight only)",
+            *PLANT_EVIDENCE,
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-manganese-selenium-dioxide"},
+        "factor": 1,
+        "reason": "Only for the published selenium dioxide purchase in Chinese manganese refining.",
+        "evidence": recipe["evidence"][:3],
+        "recipe": recipe,
+    }
+
+
+def _strontium_carbonate():
+    """Supply the A100's measured Sr as the archived carbonate proxy."""
+    # Table S17 specifies the grade of the product. Its 80% recovery is
+    # already built into the inputs. The GPU row already includes its loss.
+    product = 147.63 / (87.62 * 0.95)
+    ore = 1.64 * product
+    coke = 6.14 * product
+    soda = 0.85 * product
+    mine = ore / 14_641_000  # Montevive 2021, Table 3, high-grade stream only
+    diesel = 5111 * 35.7 * mine
+    lubricant = 165 * 0.87 * mine - diesel * 0.000514  # net of UVEK machine operation
+    # Qinglong's industrial grade excludes reducing coal. Apply site
+    # energy shares to the process total and group minor diesel with gas.
+    energy = product * 0.28871 * 29.3076
+    share = energy / (4772.18 + 13416.06 + 3140.62 + 8.74)
+    # Water in 12.5% SrS liquor, 20% soda solution and auxiliary discharge.
+    leach = product * 0.95 * 119.68 / 147.63 * (1 / 0.125 - 1)
+    liquor = leach + soda * (1 / 0.2 - 1)
+    drying = product * (0.95 / 0.60 - 1)
+    effluent = 2.6 * product / 1000
+    # Assume unrecovered sulfate, gangue less the product impurity and coke ash are landfilled.
+    residue = ore * (0.90 * 0.20 + 0.10) - product * 0.05 + coke / 28.6 * 0.10
+    freight = (ore + coke / 28.6 + soda + product) / 1000
+    recipe = {
+        "name": "Strontium in 95% strontium carbonate for electronics, delivered",
+        "reference product": "strontium, contained in 95% strontium carbonate",
+        "unit": "kilogram",
+        "location": "GLO",
+        "inputs": [
+            release("Strontium", ore * 0.90 * 87.62 / 183.68, ("natural resource", "in ground")),
+            material("Diesel, burned in building machine, average", diesel, "CH", "megajoule"),
+            material("Lubricating oil, at plant", lubricant),
+            material("Electricity, medium voltage, at grid", 1576 * mine, "ES", "kilowatt hour"),
+            material("Tap water, water balance according to MoeK 2013, at user", 199_000 * mine),
+            material("Blasting", 803 * mine),
+            material("Steel, converter, low-alloyed, at plant", 587 * mine),
+            material("Hot rolling, steel", 587 * mine),
+            material("Synthetic rubber, at plant", 10 * mine),
+            material("Chemicals inorganic, at plant", 16 * mine, "GLO"),
+            material("Polyethylene, HDPE, granulate, at plant", 8 * mine),
+            material("Disposal, municipal solid waste, 22.9% water, to municipal incineration", 56 * mine, "CH"),
+            material("Disposal, hazardous waste, 25% water, to hazardous waste incineration", 89 * mine, "CH"),
+            material(
+                "Transport, freight, lorry, fleet average", (0.30 * 803 + 0.15 * (56 + 89)) * mine, unit="ton kilometer"
+            ),
+            material("Hard coal coke, at plant", coke, unit="megajoule"),
+            material("Sodium carbonate from ammonium chloride production, at plant", soda, "GLO"),
+            release("Carbon dioxide, fossil", 0.71 * product, ("air",)),
+            material(
+                "Electricity, medium voltage, at grid", 4772.18 * share / 3.6 - 0.028 * effluent, "CN", "kilowatt hour"
+            ),
+            material("Hard coal, burned in industrial furnace 1-10MW", 13416.06 * share, unit="megajoule"),
+            material("Natural gas, burned in industrial furnace 1MW", (3140.62 + 8.74) * share, "CH", "megajoule"),
+            material("Chemical plant, organics", product * plant_units(45_000), unit="unit"),
+            release(
+                "Water, unspecified natural origin",
+                liquor / 1000 + effluent,
+                ("natural resource", "in water"),
+                "cubic meter",
+            ),
+            release("Water", drying / 1000, ("air",), "cubic meter"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", effluent, "CH", "cubic meter"),
+            release("Water", effluent, ("water", "surface water"), "cubic meter"),
+            material("Process-specific burdens, residual material landfill", residue, "CH"),
+            material("Residual material landfill facility", residue / 480_000_000, "CH", "unit"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                130 * freight,
+                unit="ton kilometer",
+            ),
+            material("Transport, freight, rail", 240 * freight, unit="ton kilometer"),
+            material("Transport, barge", 270 * freight, unit="ton kilometer"),
+        ],
+        "rationale": (
+            "Only CLIC 4242, exchange 209. One kg of measured strontium requires about 1.774 kg of the 95% "
+            "carbonate chosen to represent the archived purchase. Keep the manufacturing loss in the GPU row. "
+            "Use high-grade celestite mining, coke reduction, leaching, precipitation with soda ash, drying, "
+            "residue disposal and regional delivery. Assign all burdens to carbonate as in Table S17. Dilute "
+            "sodium sulfide leaves with the remaining liquor, without a credit or further concentration. "
+            "The sample cannot establish chemical form. Exclude oxide firing and electronic-grade purification. "
+            "The mine, plant utilities, water, residue and freight are proxies. Mine land and infrastructure, "
+            "site-specific pollutant releases, packaging and a particular trading route remain unknown."
+        ),
+        "evidence": [
+            "https://doi.org/10.1371/journal.pone.0101298.s001 (Nuss and Eckelman, Table S17, grade, yield, "
+            "reductant, soda, process CO2 and allocation. Use the table grade over the conflicting narrative.)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=1633-05-2 (strontium carbonate)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=7440-24-6&Units=SI (strontium)",
+            "https://research.chalmers.se/publication/548058/file/548058_Fulltext.pdf#page=10 "
+            "(Gowda et al., Table 3 and Appendix C, 2021 high-grade ore, mine quantities and freight only)",
+            "https://www.climatechangeauthority.gov.au/sites/default/files/2020-06/Target-Progress-Review/Transport-Greenhouse-Gas-Emissions-Projections-2013-2050/Transport%20greenhouse%20gas%20emissions%20projections%202013%20-%202050.pdf#page=101 (Table A-6, diesel lower heating value)",
+            "https://www.liebherr.com/shared/media/corporate/documents/brochures/services/lubricants/tds/"
+            "hydraulic_oils_1/hydraulic_1/liebherr-tds-hydraulic-37-en.pdf (lubricant density proxy)",
+            "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/sphzbaxx/202508/t20250828_14944446.html "
+            "(Qinglong, sections III and IV, industrial-grade energy excluding reductant and site fuel mix)",
+            "https://sthjj.cq.gov.cn/stj_qbxt/qbxt_ffsl/202604/W020260421811316942011.pdf#page=2 "
+            "(Qinglong production capacity only)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1005N9Y.TXT (EPA, Fig. 3-64, liquor and filter cake)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20014IKW.TXT (EPA, p. 104, residue disposal and sulfide)",
+            "https://southernionics.com/wp-content/uploads/2022/10/SS-420-Soda-Ash-LCT-20-Solution.pdf "
+            "(illustrative soda concentration, make up on site)",
+            "https://www.mee.gov.cn/gkml/hbb/bgth/201001/W020100126362519893190.pdf "
+            "(strontium salt industry survey, sections 3.3 and 4.2.2, wastewater volume proxy)",
+            EUROPEAN_FREIGHT + " (PEF regional non-packaging freight for bulk inputs and carbonate)",
+            *PLANT_EVIDENCE,
+            "UVEK 2025, machine lubricant, hydraulic treatment power and residual material landfill capacity.",
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-a100-strontium-carbonate"},
+        "factor": 1,
+        "reason": "Only for the A100 elemental Sr measurement represented by a carbonate purchase.",
+        "evidence": recipe["evidence"][:3],
+        "recipe": recipe,
+    }
+
+
+def _copper_barite():
+    """Supply ground barium sulfate for the single NGL scrap copper purchase."""
+    # Battelle, ground barite, pp. 19–23. Start after mining and washing.
+    # A net ton is 2,000 lb. Treat the fuel equivalent as gross Btu.
+    short_ton = 907.18474
+    power = (16.52 + 8.9) / short_ton
+    gas = 418 * 1.05505585262 * 0.90 / short_ton
+    balls = 0.146 / 2000
+    # EPA controlled grinding, classification, drying and silo losses,
+    # kg per metric tonne. Replace the mass lost to air.
+    dust = (0.0202 + 0.0112 + 0.0134 + 0.0055) / 1000
+    pm10 = (0.0169 + 0.0052 + 0.0073 + 0.0008) / 1000
+    fine = (0.006 + 0.002 + 0.0042 + 0.0003) / 1000
+    bag = 0.17 / 25
+    recipe = {
+        "name": "Barium sulfate, ground barite for copper casting, delivered",
+        "reference product": "barium sulfate, natural powder",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            material("Barite, at plant", 1 + dust),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Natural gas, burned in industrial furnace 1MW", gas, "CH", "megajoule"),
+            material("Steel, electric, low-alloyed, at plant", balls, "CH"),
+            material("Hot rolling, steel", balls),
+            material("Kraft paper, unbleached, at plant", bag),
+            material("Transport, freight, lorry, fleet average", 0.177 * (1 + bag), unit="ton kilometer"),
+            release("Particulate Matter, < 2.5 um", fine, ("air",)),
+            release("Particulate Matter, > 2.5 um and < 10um", pm10 - fine, ("air",)),
+            release("Particulate Matter, > 10 um", dust - pm10, ("air",)),
+        ],
+        "rationale": (
+            "Only CLIC 4477, exchange 7. The matching NGL inventory records barium sulfate as mineral mass. "
+            "Sand, limestone, electricity and the sulfate quantity match the workbook. Keep the full 60.3 kg "
+            "per tonne of copper. This unusually high dose needs checking with the authors. Medium confidence "
+            "in the supply proxy only. Use natural powder sold for anode mould release. Add grinding, drying, "
+            "dust, a sack and road freight to UVEK mining. Leave slurry preparation and casting at the smelter. "
+            "The grade, route, milling duty and delivery are estimates. Precipitated sulfate and actual barium "
+            "sulfide fall outside this approval."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx "
+            "(PR3_Cu_CN_Recycling_Scrap, rows 20–31)",
+            "https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges "
+            "(TianGong, NGL inventory, 60.3 kg of sulfate per 1,000 kg refined copper)",
+            "https://www.tiangong.earth/en/flow/08a91e70-3ddc-11dd-97dc-0050c2490048@03.00.004 "
+            "(CAS 7727-43-7, mass of a mineral resource)",
+            "https://adousa.net/products/casting-moulding-releasing (natural barite for copper anode moulds)",
+            "https://enfijournals.enfi.com.cn/lskyen/article/pdf/20220303#page=3 "
+            "(Liu et al., section 2.4, powder and on-site mixing)",
+            "https://cdn.thomasnet.com/ccp/01308479/47578.pdf (ExBAR W 400, natural powder fineness and purity)",
+            "https://stacks.cdc.gov/view/cdc/206934/cdc_206934_DS1.pdf#page=37 "
+            "(Battelle 96-75, Missouri grinding and drying inputs per net ton, pp. 19–23)",
+            "https://www.epa.gov/sites/default/files/2016-03/documents/stationaryemissions_3_2016.pdf "
+            "(US EPA, section 3.3, natural gas gross to net heat)",
+            "https://www.industry.gov.au/sites/default/files/adc/public-record/569_-_011_-_verification_report_-"
+            "_australian_industry_-_commonwealth_steel_pty_ltd_trading_as_molycop.pdf#page=8 "
+            "(Molycop, section 2.1.1, steel and hot forming)",
+            "https://19january2021snapshot.epa.gov/sites/static/files/2020-12/documents/b11s1902.pdf "
+            "(US EPA, Tables 8, 10 and 12, controlled pulverized mineral processing)",
+            "https://xm-chemical.en.made-in-china.com/product/ewHtFQAugEVh/"
+            "China-Ximi-Group-Natural-Barium-Sulphate-Raw-Material-"
+            "for-Filler-in-Masterbatch-Baso4-Barytes-Powder-Barite.html "
+            "(XiMi natural barium sulfate, 25 kg multi-layer paper bag option)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=5 "
+            "(Indunor, p. 9, 170 g per 25 kg powder sack, mass only. The reported sack is polyethylene.)",
+            "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321334.html (China mean road haul, 177 km)",
+            "UVEK 2025, Barite, at plant, RER, formula BaSO4. Mining estimate without a stated finished grade.",
+        ],
+    }
+    return {
+        "target": {"recipe_ref": "clic-copper-anode-ground-barite"},
+        "factor": 1,
+        "reason": "Only for NGL copper. The matching inventory specifies barium sulfate in place of sulfide.",
+        "evidence": recipe["evidence"][:5],
+        "recipe": recipe,
     }
 
 
@@ -4939,6 +6586,20 @@ def reviewed_clic_endpoints():
                 "https://zenodo.org/records/24278693 (wheat-straw fermentation, record 1577)",
                 "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC104483/kj1a28349enn.pdf (Table 277)",
                 "Exact ecoinvent 3.12 and UVEK 2025 MgSO4 references and delivery screening",
+            ],
+        },
+        "bp-6f58476b963abe8c": {
+            "target": _native("Hydrochloric acid, 30% in H2O, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The RoW market and the European plant measure active HCl in a 30% aqueous solution. Preserve "
+                "the signed kilograms. Existing purchases retain their plant-gate boundary. The paired BAT4EVER "
+                "market credit adds distribution of the solution under its own exact approval."
+            ),
+            "evidence": [
+                "ecoinvent 3.12 cut-off, RoW hydrochloric acid market, product basis and reference output",
+                "UVEK 2025, European hydrochloric acid production, active mass and positive reference",
+                "https://zenodo.org/records/12724733 (0.Precursors, row 213)",
             ],
         },
         "bp-46185417341f0cf5": {
@@ -11191,6 +12852,71 @@ def reviewed_clic_endpoints():
             },
         }
 
+    aerofloat = reviewed_cobalt_aerofloat()
+    reviews["bp-336a5547b52f008b"] = {
+        "target": {"recipe_ref": "clic-cobalt-aerofloat"},
+        "factor": 1,
+        "reason": "Only the reviewed Xinjiang cobalt purchase represents a flotation collector. "
+        "It uses the salt powder at the plant gate and has separate foreground freight. "
+        "The helper cannot supply standalone amine or replace a material credit.",
+        "evidence": aerofloat["evidence"][:6],
+        "recipe": aerofloat,
+    }
+    scandium_id, scandium = reviewed_scandium_endpoint()
+    reviews[scandium_id] = scandium
+    reviews["bp-a08487b5f690cd53"] = _genesis_bulk_concentrate()
+    reviews[ANODE_STORAGE_SERVICE] = reviewed_stockpiling_endpoint()
+    reviews["bp-3f030a58f9249064"] = reviewed_brazil_ore_endpoint()
+    composite = dict(reviewed_turboprop_recipes())[TURBOPROP_STOCK]
+    reviews["bp-7be5d12b415de5cd"] = {
+        "target": {"recipe_ref": TURBOPROP_STOCK},
+        "factor": 1,
+        "reason": "Only the combined GENESIS stock purchases in 4268, 4275 and 4291 qualify.",
+        "evidence": composite["evidence"][:3],
+        "recipe": composite,
+    }
+    reviews["bp-22e60b8e0c869956"] = _shift_audio_balance()
+    sludge = reviewed_landfill_recipes()["clic-tungsten-sewage-sludge"]
+    reviews["bp-ca8f02834fe6f67e"] = {
+        "target": {"recipe_ref": "clic-tungsten-sewage-sludge"},
+        "factor": -1,
+        "reason": "Only the reviewed CLIC 4982 sewage sludge, excluding the separate sewage treatment service.",
+        "evidence": sludge["evidence"][:3],
+        "recipe": sludge,
+    }
+    reviews["bp-9ec925b0abf8b87b"] = _booysendal_concentrate()
+    reviews["bp-e169a6696e998f98"] = _spiro_trifluoroacetic_acid()
+    reviews["bp-4903e32dd3b5328f"] = _ionic_liquid_bromopropane()
+    reviews["bp-cf58139492981231"] = _manganese_potassium_dichromate()
+    reviews["bp-132f83bc266fe035"] = _manganese_selenium_dioxide()
+    reviews["bp-6f29558113ea1cf7"] = _strontium_carbonate()
+    reviews["bp-fe875fa143011dc8"] = _copper_barite()
+    reviews[SAMARCO_RULE] = reviewed_collectors()
+    reviews[RESIN_RULE] = reviewed_gasket_resin()
+    reviews[PVP_RULE] = {
+        "target": _native("Polyvinylchloride, emulsion polymerised, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "reason": (
+            "Both reference products supply one positive kilogram. Preserve the existing PVC uses. "
+            "Only the GENESIS lithium-sulfur composite buys PVP under this proxy."
+        ),
+        "evidence": [
+            "CLIC 24278693, emulsion PVC purchases and GENESIS record 4276",
+            "UVEK 2025 and ecoinvent 3.12 cut-off reference outputs for emulsion PVC",
+        ],
+    }
+    reviews[SILANE_RULE] = reviewed_trimethylchlorosilane()
+    zirconium_id, zirconium = reviewed_zirconium_endpoint()
+    reviews[zirconium_id] = zirconium
+    ferrous = reviewed_ferrous_chloride()
+    reviews["bp-251230091fa821f7"] = {
+        "target": {"recipe_ref": "clic-napba-ferrous-chloride"},
+        "factor": 1,
+        "reason": "The NaPBA precursor purchases ferrous chloride on an active mass basis. "
+        "The helper supplies the same positive reference product. The separate ferric salt stays distinct.",
+        "evidence": ferrous["evidence"],
+        "recipe": ferrous,
+    }
     chemical_markets = (
         (
             "bp-a50439c1a11df652",
@@ -11260,14 +12986,6 @@ def reviewed_clic_endpoints():
             CHEMICAL_DELIVERY,
             *references,
         ]
-        # JRC table 5, per declared kilogram of active substance.
-        freight = (
-            (
-                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
-                100,
-            ),
-            ("Transport, freight, rail", 600),
-        )
         reviews[rule_id] = {
             "target": {"recipe_ref": recipe_id},
             "factor": 1,
@@ -11279,21 +12997,7 @@ def reviewed_clic_endpoints():
                 "reference product": product,
                 "location": "RER",
                 "unit": "kilogram",
-                "inputs": [
-                    {
-                        **_native(producer, producer_location, "kilogram"),
-                        "type": "technosphere",
-                        "amount": 1,
-                    },
-                    *(
-                        {
-                            **_native(name, "RER", "ton kilometer"),
-                            "type": "technosphere",
-                            "amount": distance / (1000 * concentration),
-                        }
-                        for name, distance in freight
-                    ),
-                ],
+                "inputs": _delivered_chemical_inputs(producer, producer_location, concentration),
                 "rationale": reason,
                 "evidence": evidence,
             },
@@ -17562,6 +19266,14 @@ def reviewed_clic_endpoints():
                 "Exact UVEK 2025 European 7.5 tonne Euro VI regional freight",
             ],
         }
+    for rule_id, (recipe_id, recipe) in _lab_coat_processing().items():
+        reviews[rule_id] = {
+            "target": {"recipe_ref": recipe_id},
+            "factor": 1,
+            "reason": recipe["rationale"],
+            "evidence": recipe["evidence"],
+            "recipe": recipe,
+        }
     lab_coat_evidence = [
         "https://zenodo.org/records/17348137 (LCI_equipment, Table A4, rows 41–42)",
         "https://zenodo.org/records/24278693 (lab coat record 3993)",
@@ -18407,18 +20119,7 @@ def reviewed_clic_endpoints():
         "https://zenodo.org/records/24278693 (records 1215, 1219, 1225, 1231 and 3642, original anode material roles)",
         "Exact UVEK 2025 factory-gate reference products and production inventories",
     ]
-    reviews["bp-82479bd5f6b8b893"] = {
-        "target": _native("Graphite, battery grade, at plant", "CN", "kilogram"),
-        "factor": 1,
-        "clear_shared_loss": True,
-        "reason": (
-            "The Crenna cells and engineering NMC955 paste explicitly use dry synthetic battery graphite. "
-            "Reuse the native Chinese coke-based battery graphite inventory at the plant. Keep the recorded "
-            "graphite mass, separate silicon and binder where present, and electrode processing. UVEK uses "
-            "its own production model and ends before finished graphite delivery."
-        ),
-        "evidence": anode_supplies,
-    }
+    reviews["bp-82479bd5f6b8b893"] = reviewed_battery_graphite(anode_supplies)
     reviews["bp-e1534916663b141b"] = {
         "target": _native("Latex, at plant", "RER", "kilogram"),
         "factor": 1,
@@ -19293,6 +20994,11 @@ def reviewed_clic_endpoints():
         "Only the standalone sheet-forming recipe is approved for the reviewed GENESIS exchanges.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive forming-service reference outputs"],
     }
+    reviews["bp-bef8d713152f0c82"] = reviewed_ferronickel_alloy()
+    reviews[ACROLEIN_RULE] = reviewed_quinoline_acrolein()
+    reviews.update(reviewed_phenol_supplies())
+    reviews[PSU_RULE] = reviewed_polysulfone()
+    reviews[CARBONATE_RULE] = reviewed_acetate_carbonate()
     return reviews
 
 
@@ -20373,14 +22079,15 @@ def _reviewed_premise_cathode_and_electrolyte():
         "The oxidic and sulfidic solid-state cells require NMC811 active powder. Use the published "
         "80:10:10 mixed-hydroxide recipe and lithium hydroxide calcination. Reuse dry-equivalent nickel "
         "sulfate and represent dry manganese sulfate by oxygen-assisted dissolution of native manganese. "
-        "Use the native cobalt sulfate model. Convert the dry caustic demand to 50% solution and use the "
+        "Use the native cobalt sulfate model. Keep dry NaOH in active kilograms and use the "
         "published precipitation heat and calcination electricity. Preserve the purchased oxide mass. "
         "The model ends at the plant gate and gives no sodium sulfate credit. Purges, treatment and "
         "finished-product market transport remain unresolved."
     )
     nmc811_evidence = [
         f"{archive} (CLIC records 3737 and 3738, NMC811 oxide by kilogram)",
-        "https://theses.newcastle.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=187 (Tables B.26 and B.27)",
+        "https://theses.ncl.ac.uk/jspui/bitstream/10443/5954/1/BaarsJ2022.pdf#page=187 (Tables B.26 and B.27)",
+        LEGACY_CHEMICAL_BASIS,
         "https://greet.anl.gov/files/update_bom_cm (Dai et al., industrial cathode inventory)",
         "https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc05122c (industrial manganese sulfate routes)",
     ]
@@ -20391,7 +22098,7 @@ def _reviewed_premise_cathode_and_electrolyte():
         ("Sulphuric acid, liquid, at plant", "RER", "kilogram", manganese_sulfate_kmol * 98.079),
         ("Oxygen, liquid, at plant", "RER", "kilogram", manganese_sulfate_kmol * 16),
         ("Cobalt sulfate", "GLO", "kilogram", precursor_mass * 0.17),
-        ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", precursor_mass * 0.88 / 0.50),
+        ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", precursor_mass * 0.88),
         ("Ammonia, liquid, at regional storehouse", "RER", "kilogram", precursor_mass * 0.00605),
         ("Lithium hydroxide, at plant", "GLO", "kilogram", 0.25),
         ("Water, decarbonised, at plant", "RER", "kilogram", precursor_mass * 0.638),
@@ -21135,7 +22842,7 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
             "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
             "RER",
             "kilogram",
-            0.890 * precursor_kg / 0.50,
+            0.890 * precursor_kg,
         ),
         (
             "Ammonia, liquid, at regional storehouse",
@@ -21234,7 +22941,8 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
     )
     evidence = [
         "https://zenodo.org/records/24278693 (record 3640, rated battery mix)",
-        "https://greet.anl.gov/files/bom_lib_2020 (Winjobi et al., Tables 5–8)",
+        "https://greet.anl.gov/files/bom_lib_2020#page=10 (Winjobi et al., Tables 5–8, 48% liquor and dry NaOH)",
+        LEGACY_CHEMICAL_BASIS,
         "https://greet.anl.gov/files/update_bom_cm (Dai et al., Tables 5, 7 and 8)",
         "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13594/MediaObjects/44498_2025_2901008_MOESM2_ESM.xlsx"
         " (Degen et al., NMC532 material and factory sheets)",
@@ -21268,7 +22976,7 @@ def _reviewed_static_nmc_pack(chemistry, *, factory_cell=False):
             "https://zenodo.org/records/24278693 (record 1267, kilogram of Chinese factory cells)",
             *evidence[1:-1],
         ]
-    reason += " Convert the published dry NaOH requirement to the native 50% solution mass."
+    reason += " Both Argonne and UVEK count active sodium hydroxide. The carrier water is included in the supply."
     return {
         "new_source": {
             "name": market_name,
@@ -21301,7 +23009,7 @@ def _reviewed_nmc811_cell_market():
         "positive mass. Reuse the public Argonne graphite-anode NMC811 cell balance and reviewed native UVEK "
         "sulfate inputs, cell materials and manufacturing utilities. Preserve the original kilograms, capacity "
         "and replacement assumptions, pack hardware, and separately modelled transport and end-of-life exchanges. "
-        "Convert the published dry sodium hydroxide dose to the native 50% solution mass. The model represents a "
+        "Keep the dry NaOH dose because the UVEK supplier counts active mass. The model represents a "
         "Chinese factory proxy, with generic graphite, binder, collector, casing and electrolyte choices. Its "
         "form factor and cell-specific energy are not a measurement of the Mercedes, Tesla or stationary cells. "
         "The rest-of-pack models remain separate. The stationary cases model their own international component "
@@ -21981,17 +23689,22 @@ def _reviewed_taycan_thermal_paste():
 
 def _reviewed_sodium_sulfide_purchases():
     """Supply active sodium sulfide to reviewed mineral-processing purchasers."""
-    reason = (
-        "The reviewed workbooks purchase sodium sulfide for mineral beneficiation or refining. Retain each "
-        "positive quantity on the active sodium sulfide basis of the original market. Represent virgin "
-        "production using the UNIDO industrial material and fuel inventory for commercial flakes, normalized "
-        "to the midpoint active content of 61 percent. Use native sodium sulfate, Chinese mine coal and "
-        "industrial heating oil. Estimate direct reaction carbon dioxide on the stoichiometric carbon basis. "
+    production = (
+        "Represent virgin sodium sulfide production using the UNIDO industrial material and fuel inventory "
+        "for commercial flakes, normalized to the midpoint active content of 61 percent. Use native sodium "
+        "sulfate, Chinese mine coal and industrial heating oil. Model the net reduction to carbon dioxide with "
+        "two moles of carbon per mole of active salt. The carbon monoxide route and subsequent oxidation can "
+        "give a higher release. "
         "Treatment of process water and solid residues, trace releases, local energy, actual salt grade and "
         "delivered freight remain uncertain. Industrial monitoring documents water recirculation and residual "
         "air emissions, but does not give a water or emission balance for the UNIDO facility. The model "
         "represents one primary production route at the plant gate. The global source market also includes "
-        "coproduct supply. This approval applies to the six verified purchases and adds no substitution credit."
+        "coproduct supply."
+    )
+    reason = (
+        "The reviewed workbooks purchase sodium sulfide for mineral beneficiation or refining. Retain each "
+        "positive quantity on the active sodium sulfide basis of the original market. "
+        f"{production} This approval applies to the six verified purchases and adds no substitution credit."
     )
     evidence = [
         "https://downloads.unido.org/ot/46/88/4688141/00001-10000_03657.pdf#page=64 "
@@ -22036,9 +23749,47 @@ def _reviewed_sodium_sulfide_purchases():
                     "amount": 2 * 44.009 / 78.046,
                 }
             ],
-            "rationale": reason,
+            "rationale": production,
             "evidence": evidence,
         },
+    }
+
+
+def reviewed_strontium_sulfide_credit():
+    """Apply RAWCLIC's substitution method to the one signed carbonate coproduct."""
+    supply = _reviewed_sodium_sulfide_purchases()
+    return {
+        "recipe_id": supply["recipe_id"],
+        "exchange_match": {
+            "amount": -0.5,
+            "comment": (
+                "B11: source negative credit retained; displaced-product equivalence and quality remain subject "
+                "to review. Published row candidate(s): Sr_LCIs_BW_Final_v1.xlsx / PR1_SrCO3_GLO / row 33."
+            ),
+        },
+        "reason": (
+            "Keep the published credit of 0.50 kg active sodium sulfide per kg of strontium carbonate. "
+            "RAWCLIC specifies substitution of non-metal coproducts when a single-output alternative exists. "
+            "The 95% carbonate output and 80% yield in Nuss and Eckelman Table S17 reproduce the 0.85 kg "
+            "soda ash input and 0.50 kg dry Na2S output. The adjacent 90% description fails both checks. "
+            "Solvay reports 60–62% hydrated flakes from this route. Assume the recovered material displaces "
+            "the same active mass of UNIDO's 60–62% dedicated product at the plant gate. The actual buyer, "
+            "assay, impurity limits and delivery are unknown. Do not add recovery burdens to the foreground. "
+            "The archived global market includes sulfide from strontium carbonate itself. Excluding this "
+            "coproduct supply changes the net EF 3.1 freshwater ecotoxicity of the screened carbonate chain "
+            "from negative to positive. This scenario does not estimate the global market mix."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (PR1_SrCO3_GLO rows 27 and 30–34)",
+            "https://zenodo.org/records/24278693 (CLIC 4951, publication 7152, position 3)",
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc1.pdf#page=5 "
+            "(Lai et al., sections 4–5, non-metal coproducts and Table S2, Na2S)",
+            "https://doi.org/10.1007/s11367-015-1022-4 (Santero and Hendry, section 3.2.1, system expansion)",
+            "https://doi.org/10.1371/journal.pone.0101298.s001 (Table S17, carbonate output and active coproduct)",
+            "https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Sulfide.pdf#page=2 "
+            "(commercial hydrated flakes from strontium sulfide and soda ash)",
+            supply["evidence"][0],
+        ],
     }
 
 
@@ -22443,7 +24194,12 @@ def _reviewed_mineral_sand_reclaimed_water():
                     ),
                     ("Iron (III) chloride, 40% in H2O, at plant", "CH", "kilogram", 0.005 * 0.40 * sand_filter_feed),
                     ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", 0.0045 * 0.28),
-                    ("Sodium hypochlorite, 15% in H2O, at plant", "RER", "kilogram", 0.0014 * 0.12 / 0.15),
+                    (
+                        "Sodium hypochlorite, 15% in H2O, at plant",
+                        "RER",
+                        "kilogram",
+                        hypochlorite_solution_mass(0.0014, 0.12),
+                    ),
                 )
             ],
             "rationale": reason,
@@ -23368,6 +25124,18 @@ def reviewed_gabon_rail_grid():
     )
 
 
+# Native hard coal power plant construction represents a 10% / 90% mix
+# of 100 MW and 500 MW reference plants.
+_RAIL_COAL_PLANT_MW = 0.1 * 100 + 0.9 * 500
+
+
+def _rail_plant_units(generation_kwh: float, capacity_mw: float) -> float:
+    """Allocate plant construction over 150,000 equivalent full-load hours."""
+    # The country balance has already been divided by the electricity sent
+    # to the grid. The numerator is now kWh per kWh delivered.
+    return generation_kwh / (capacity_mw * 1_000 * 150_000)
+
+
 def reviewed_mauritius_rail_grid():
     """Represent the main island's grid using fuel-specific sales and public generation."""
     hydro, oil, kerosene, utility_pv = 128.3, 1_491.6, 2.2, 6.5
@@ -23398,12 +25166,12 @@ def reviewed_mauritius_rail_grid():
             ("Transport, transoceanic freight ship", "OCE", "ton kilometer", coal_mass * 2.8),
             ("Transport, transoceanic tanker", "OCE", "ton kilometer", (oil_mass + jet_mj / 43.8) * 4.7),
             ("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer", coal_mass * 0.035),
-            ("Hard coal power plant", "RER", "unit", scale * coal * 1e9 / (100e6 * 150_000)),
+            ("Hard coal power plant", "RER", "unit", _rail_plant_units(scale * coal, _RAIL_COAL_PLANT_MW)),
             (
                 "Diesel-electric generating set production 10MW",
                 "RER",
                 "unit",
-                scale * (oil + kerosene) * 1e9 / (10e6 * 150_000),
+                _rail_plant_units(scale * (oil + kerosene), 10),
             ),
             ("Water, decarbonised, at plant", "RER", "kilogram", 0.15 * coal_mj + 0.01 * oil_mj),
         )
@@ -23440,7 +25208,9 @@ def reviewed_mauritius_rail_grid():
         "Keep measured exports of coal, bagasse, solar, wind and landfill-gas electricity separate. "
         "Use local fuel intensities and fossil CO2 factors for coal and utility oil generation with native "
         "South African coal, a European refinery proxy for Indian fuel and estimated ship and coal road routes. "
-        "Use native technology proxies for plant equipment, non-CO2 stack emissions and auxiliary water. "
+        "Use native technology proxies for non-CO2 stack emissions and auxiliary water. Allocate plant "
+        "construction over 150,000 full-load hours, using the native coal capacity mix (460 MW on average) "
+        "and a 10 MW generator for oil and kerosene. Generator use and lifetime are estimates. "
         "Coal SO2 assumes the published fuel sulfur is released, not measured abatement. Heat rejection "
         "is assigned to air, and actual cooling-water volumes and the net ash treatment balance are not "
         "established. Use allocated Brazilian sugarcane cogeneration for delivered bagasse electricity, "
@@ -23448,6 +25218,9 @@ def reviewed_mauritius_rail_grid():
         "contribution. Subtract an estimated commercial share from CEB system losses and apportion the "
         "remaining loss by native South African voltage-stage ratios.",
         [
+            "UVEK 2025 Hard coal power plant, RER (10% at 100 MW and 90% at 500 MW), "
+            "and Hard coal, burned in power plant (150,000 equivalent full-load hours)",
+            "UVEK 2025 Diesel-electric generating set production 10MW, RER (rated output)",
             "https://data.govmu.org/dataset/electricity-exported-central-electricity-board (2022 IPP exports by fuel)",
             "https://statsmauritius.govmu.org/Documents/Statistics/ESI/2023/EI1722/Energy_Water_Yr22_060623.pdf#page=19 "
             "(Tables 8–9, public generation and exported electricity)",
@@ -23732,7 +25505,7 @@ def reviewed_dprk_rail_grid():
             ("Hard coal, at mine", "CN", "kilogram", hard_kg),
             ("Lignite, at mine", "RER", "kilogram", brown_kg),
             ("Heavy fuel oil, at regional storage", "RER", "kilogram", oil_kg),
-            ("Hard coal power plant", "RER", "unit", steam / (100e6 * 150_000) * 1e9),
+            ("Hard coal power plant", "RER", "unit", _rail_plant_units(steam, _RAIL_COAL_PLANT_MW)),
             ("Reservoir hydropower plant", "BR", "unit", scale * hydro_net * 8.888888889e-14),
             ("Electricity, production mix photovoltaic, at plant", "CN", "kilowatt hour", solar * scale),
         )
@@ -23768,13 +25541,17 @@ def reviewed_dprk_rail_grid():
         "the small other-renewables category. The literature disagrees on the size of historical thermal "
         "generation, and fuel estimates should not be read as independent efficiency measurements. The helper "
         "represents pooled domestic grid supply, not an assertion that all regional grids were interconnected. "
-        "Use regional native mining and capital proxies. Apply energy-industry stack defaults, with illustrative "
+        "Use regional native mining and capital proxies. Allocate thermal generation equipment over "
+        "150,000 full-load hours at the mean capacity of the native coal plant mix (460 MW). "
+        "This approximates the whole steam fleet. Apply energy-industry stack defaults, with illustrative "
         "sulfur, particulate, nitrogen oxide and cooling parameters in the absence of verified fleet measurements. "
         "Estimate water and land from known reservoirs and shared use, not a generic hydro generation process. "
         "Reservoir methane uses a mature cool-temperate screening factor, with no credit for sequestration. "
         "The local evaporative loss is not measured. The published loss estimate is distributed across voltage "
         "stages as a physical-loss scenario, not as a validated breakdown.",
         [
+            "UVEK 2025 Hard coal power plant, RER (10% at 100 MW and 90% at 500 MW), "
+            "and Hard coal, burned in power plant (150,000 equivalent full-load hours)",
             "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pgl.pdf#page=35 (UN grid and fuel estimates)",
             "https://www.38north.org/2023/03/north-koreas-energy-sector-defining-the-landscape/ (historical uncertainty)",
             "https://iea.blob.core.windows.net/assets/2144706e-a521-4353-a9c0-2ff3b170669f/"
@@ -26343,6 +28120,105 @@ def reviewed_genesis_sheet_thermoforming():
     }
 
 
+def _latin_american_coal_yard_flows():
+    return [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            # Direct handling inventory from native UVEK Hard coal, at regional storage (RLA).
+            ("Arsenic ion", ("water", "ground-"), "kilogram", 4e-11),
+            ("BOD5, Biological Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
+            ("COD, Chemical Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
+            ("Cadmium II", ("water", "ground-"), "kilogram", 1e-11),
+            ("Chloride", ("water", "ground-"), "kilogram", 2e-6),
+            ("Chromium VI", ("water", "ground-"), "kilogram", 2e-10),
+            ("Copper ion", ("water", "ground-"), "kilogram", 1e-9),
+            ("Heat, waste", ("air", "non-urban air or from high stacks"), "megajoule", 0.0259),
+            ("Iron ion", ("water", "ground-"), "kilogram", 2e-9),
+            ("Lead II", ("water", "ground-"), "kilogram", 2e-10),
+            ("Manganese II", ("water", "ground-"), "kilogram", 2e-7),
+            ("Nickel II", ("water", "ground-"), "kilogram", 4e-10),
+            ("Occupation, industrial area", ("natural resource", "land"), "square meter-year", 0.001),
+            ("Particulate Matter, > 10 um", ("air", "non-urban air or from high stacks"), "kilogram", 0.002),
+            ("Selenium IV", ("water", "ground-"), "kilogram", 2e-10),
+            ("Solids, inorganic", ("water", "ground-"), "kilogram", 1e-5),
+            ("Sulfate", ("water", "ground-"), "kilogram", 4e-5),
+            ("Suspended solids, unspecified", ("water", "ground-"), "kilogram", 0.0001),
+            ("Tin ion", ("water", "ground-"), "kilogram", 2e-10),
+            ("Transformation, from unknown", ("natural resource", "land"), "square meter", 1e-5),
+            ("Transformation, to industrial area", ("natural resource", "land"), "square meter", 1e-5),
+        )
+    ]
+
+
+def reviewed_brazil_steel_coal_delivery():
+    """Supply the single hard-coal purchase in the Brazilian crude-steel inventory."""
+    # CSN 2018, million tonnes. Finished coke bought from other plants is a separate product.
+    injection = 0.483 / 2.11
+    coking = 1 - injection
+    # Mine proxy, share, export rail km, one-way sea km to Itaguaí (SeaRoute 1.6.2).
+    origins = (
+        ("US", coking * 0.480, 800, 8_942),  # Hampton Roads
+        ("AU", coking * 0.468 + injection * 0.154, 200, 16_630),  # Hay Point
+        ("ZA", coking * 0.032, 912, 9_729),  # Mozambique via Nacala
+        ("RLA", coking * 0.020, 200, 7_237),  # Colombia via Puerto Bolívar
+        ("RU", injection * 0.846, 4_000, 12_131),  # Kuzbass via Ust-Luga
+    )
+    rail = 109 + fsum(share * km for _, share, km, _ in origins)
+    sea = fsum(share * km for _, share, _, km in origins)
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            *(("Hard coal, at mine", area, "kilogram", share) for area, share, _, _ in origins),
+            ("Transport, freight, rail, diesel", "US", "ton kilometer", rail / 1_000),
+            ("Transport, transoceanic freight ship", "OCE", "ton kilometer", sea / 1_000),
+        )
+    ]
+    generation = (("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", 1),)
+    inputs.extend({**row, "amount": row["amount"] * 0.0072} for row in _brazil_medium_voltage_inputs(generation))
+    inputs.extend(_latin_american_coal_yard_flows())
+    reason = (
+        "The Brazilian crude-steel row buys hard coal by mass. Keep all three migrated shares as one unburned "
+        "supply. Use CSN's 2018 coking and injection purchases as a regional proxy. UVEK mines include preparation "
+        "without distinguishing grades. South Africa represents Mozambique and Latin America represents Colombia. "
+        "Add export rail, one-way ocean freight, 109 km of inland rail and the Latin American storage inventory. "
+        "Use CSN's run-of-river plants as a proxy for renewable yard power with Brazilian grid losses. The actual "
+        "mine, grade, moisture and route are unknown. Leave coking, combustion and releases in the foreground. "
+        "The reported carbon releases still need a separate balance check."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR, row 56)",
+        "https://s3.amazonaws.com/mz-filemanager/29633c00-23f7-4765-9594-926012179477/"
+        "5d33ccdb-2667-49c8-8b6f-71f5918a21de_CSN_20F_2019_EN.pdf (CSN 2018, pp. 31–32 and 43, "
+        "coal origins by use, electricity and delivery from Itaguaí to Presidente Vargas)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf "
+        "(Table 3.6, US, Australian and Colombian rail proxies)",
+        "https://www.afdb.org/en/documents/document/project-brief-multinational-nacala-rail-and-port-project-86774 "
+        "(Moatize to Nacala)",
+        "https://www.osw.waw.pl/en/publikacje/osw-commentary/2025-04-23/"
+        "russian-coal-global-market-difficulties-and-weak-prospects (Kuzbass to Ust-Luga)",
+        "https://pypi.org/project/searoute/1.6.2/ (representative export ports to Itaguaí)",
+        "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/452/2021/10/"
+        "Relato-Integrado-Grupo-CSN-2020.pdf#page=86 (CSN Mineração renewable supply, 2020 proxy)",
+        "https://www.engie.com.br/en/usinas/ita-hydroelectric-power-plant/ (Itá run-of-river reservoir)",
+        "https://uhe-igarapava.com.br/assets/img/downloads/Cartilha.pdf#page=7 (Igarapava run-of-river reservoir)",
+        "UVEK 2025 regional hard coal mines, Latin American yard power and releases, Brazilian grid and freight",
+    ]
+    return {
+        "recipe_id": "clic-brazil-steel-hard-coal",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Hard coal, coking and injection mix, delivered to Brazilian steelworks",
+            "reference product": "hard coal",
+            "location": "BR",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_chile_copper_coal_delivery():
     """Model the 1998 delivered coal proxy used by the Chilean copper foreground."""
     rla_yard_kwh = 0.0072  # UVEK regional-storage handling
@@ -26386,33 +28262,7 @@ def reviewed_chile_copper_coal_delivery():
             ("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH", "kilowatt hour", grid_kwh * biomass),
         )
     ]
-    inputs += [
-        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
-        for name, categories, unit, amount in (
-            # Direct handling inventory from native UVEK Hard coal, at regional storage (RLA).
-            ("Arsenic ion", ("water", "ground-"), "kilogram", 4e-11),
-            ("BOD5, Biological Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
-            ("COD, Chemical Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
-            ("Cadmium II", ("water", "ground-"), "kilogram", 1e-11),
-            ("Chloride", ("water", "ground-"), "kilogram", 2e-6),
-            ("Chromium VI", ("water", "ground-"), "kilogram", 2e-10),
-            ("Copper ion", ("water", "ground-"), "kilogram", 1e-9),
-            ("Heat, waste", ("air", "non-urban air or from high stacks"), "megajoule", 0.0259),
-            ("Iron ion", ("water", "ground-"), "kilogram", 2e-9),
-            ("Lead II", ("water", "ground-"), "kilogram", 2e-10),
-            ("Manganese II", ("water", "ground-"), "kilogram", 2e-7),
-            ("Nickel II", ("water", "ground-"), "kilogram", 4e-10),
-            ("Occupation, industrial area", ("natural resource", "land"), "square meter-year", 0.001),
-            ("Particulate Matter, > 10 um", ("air", "non-urban air or from high stacks"), "kilogram", 0.002),
-            ("Selenium IV", ("water", "ground-"), "kilogram", 2e-10),
-            ("Solids, inorganic", ("water", "ground-"), "kilogram", 1e-5),
-            ("Sulfate", ("water", "ground-"), "kilogram", 4e-5),
-            ("Suspended solids, unspecified", ("water", "ground-"), "kilogram", 0.0001),
-            ("Tin ion", ("water", "ground-"), "kilogram", 2e-10),
-            ("Transformation, from unknown", ("natural resource", "land"), "square meter", 1e-5),
-            ("Transformation, to industrial area", ("natural resource", "land"), "square meter", 1e-5),
-        )
-    ]
+    inputs.extend(_latin_american_coal_yard_flows())
     reason = (
         "The two Chilean copper purchases come from one national 1998 furnace scenario, not recorded Japanese or Korean "
         "procurement. Apply the same delivered industrial hard-coal proxy to all version-split shares and retain their masses. "
@@ -26817,7 +28667,7 @@ def _reviewed_guangdong_copper_sulfate():
         "Use Tongling's oxygen leach, crystallization and drying design for bagged pentahydrate. The on-site "
         "cuttings are made from high-purity copper, represented by native primary refined copper and a separate "
         "remelting power allowance. Use line-specific materials, water, filter residue and controlled stack "
-        "emissions, not the gross releases. Allow stoichiometric caustic for captured acid and send the reported "
+        "emissions, not the gross releases. Use active NaOH for the captured acid and send the reported "
         "wastewater volumes to native treatment. The paper report does not meter line energy. Model electricity "
         "from comparable casting, pumping, centrifuging, ventilation and finishing equipment, and steam heat "
         "from a partial-load hot-air scenario. European input, waste treatment and freight technologies are "
@@ -26837,6 +28687,7 @@ def _reviewed_guangdong_copper_sulfate():
         "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf "
         "(generic chemical distribution scenario, 100 km road plus 600 km rail)",
     ]
+    evidence.append(LEGACY_CHEMICAL_BASIS)
     finished = 2_400_000  # kg/year, line output
     copper, acid_solution, oxygen, deionised = (1_000 * tonnes / finished for tonnes in (607.8, 962.4, 160, 691.44))
     gas_flow, annual_hours = 15_000, 7_200  # DA004 design flow and exposure time
@@ -26867,7 +28718,7 @@ def _reviewed_guangdong_copper_sulfate():
                 "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
                 "RER",
                 "kilogram",
-                acid_captured * (2 * 40 / 98.08) / 0.5,
+                acid_captured * (2 * 40 / 98.08),
             ),
             ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", electricity),
             ("Heat, hard coal, at cogen, allocation exergy", "CN", "megajoule", heat),
@@ -28052,7 +29903,9 @@ def reviewed_clic_recipe_alternatives():
                         "amount": 1,
                     },
                     {
-                        **_native("Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"),
+                        **_native(
+                            "Transport, freight, lorry, 16t-32t gross weight, fleet average", "CH", "ton kilometer"
+                        ),
                         "type": "technosphere",
                         "amount": 50 / 1_000,
                     },
@@ -28064,10 +29917,14 @@ def reviewed_clic_recipe_alternatives():
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
         ("bp-d047e80fee36b0c8", 3985): _reviewed_tesla_nca_cell(),
         ("bp-0983209c5d8a55bf", 4559): _reviewed_graphite_delivered_box(),
-        **dict.fromkeys(
-            ((rid, 4498) for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")),
-            reviewed_chile_copper_coal_delivery(),
-        ),
+        **{
+            (rid, owner): delivery
+            for owner, delivery in (
+                (4498, reviewed_chile_copper_coal_delivery()),
+                (4576, reviewed_brazil_steel_coal_delivery()),
+            )
+            for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
+        },
         **dict.fromkeys(
             (("bp-375f0e7086f58d48", owner) for owner in (4283, 4301)),
             reviewed_genesis_sheet_thermoforming(),
@@ -28125,7 +29982,12 @@ def reviewed_clic_recipe_alternatives():
                     for name, location, unit, amount in (
                         ("Carbon fiber production, fiber drying and sizing", "RER", "kilogram", 0.65),
                         ("Epoxy resin, liquid, at plant", "RER", "kilogram", 0.35),
-                        ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", 40 / 3.6),
+                        (
+                            "Electricity, medium voltage, production ENTSO-E, at grid",
+                            "ENTSO-E",
+                            "kilowatt hour",
+                            40 / 3.6,
+                        ),
                     )
                 ],
                 "rationale": airframe_prepreg_reason,
@@ -28466,12 +30328,3745 @@ def _remove_replaced_recipes(resource, candidates):
         }
 
 
+def reviewed_cobalt_collector_pair():
+    """Supply the two equal-mass flotation purchases in Xinjiang PR1, rows 22 and 23."""
+    # Hengbang Tables 2.2-17 and 3.3-1. Scale the ethyl line by moles of
+    # finished salt. Change only the cation, with equal moles of hydroxide.
+    # The nominal synthesis tonnage includes moisture removed before sale.
+    pellets = 0.5 * 144.19 / 160.30 * 6000 / 5371.422
+    potash = pellets * 0.242 * 0.985 * 56.106 / 40
+    evaporation = potash * (1 / 0.50 - 1 / 0.905)
+    # CN110563621B, example 1. Split the joint stage by active mass.
+    # Exclude the water and salt in the thioglycolate stream. Only the
+    # upper phase needs the final acid wash and packaging.
+    batch = 0.5 * 0.9611 / (14.38 * 0.9611 + 55.64 * 0.1966)
+    joint = 14.38 * batch
+    powder = 18.59 * batch
+    amine = 6.76 * 0.70 * batch
+    # Ethanol amination. Mass allocation across the three saleable
+    # amines. Treat the small methane purge as flared biogenic carbon.
+    line = amine / (1572.78 + 1970.81 + 461.947)
+    combustion = 103.171 * 0.873993145 * 44.01 / 16.043
+    oxidation = 2395.21 * 0.000419122 * 2 * 44.01 / 46.069
+    # Hengbang's sodium pellet expansion includes drying and abatement.
+    # The isopropyl precursor is powder, so use Ji'an site power and
+    # cooling with the Hengbang charge per tonne before granulation.
+    expansion = 0.5 / 27735.992
+    exhaust = expansion + powder / 30000
+    powder_power = powder * 1097 * 7200 / 30_000_000
+    spray = powder * ((125.8 - 16.2) * 300 - 290.2 - 1718.7 - 1090.3 - 503.92) / 30000
+    tower = powder * 1200 * 300 / 30000 * 4.186 * 10 / 36_000_000
+    # Z-200 site utilities. Reclaimed process water stays within the
+    # site. Cooling losses and spray water use are separate from those
+    # at the ethylamine plant. Pumps are in the site power estimates.
+    zplant = joint / 10_000
+    site = joint / (48000 + 10000 + 10000 + 5000 + 4000)
+    vapour = 59400 * expansion + 12008.503 * tower + (11088 + 660) * zplant
+    waste = spray - (17883.56 - 5875.05) * tower + (60 + 1232) * zplant + 9 / 20000
+    heat = (2792.2 - 83.74) / 1000
+    services = utilities(
+        annual=32044,
+        power=10000 * expansion + powder_power + 24000 * site + 128.4 * line,
+        heat=heat * (11301.84 * expansion + 237.6 * zplant + evaporation) + (5229.8 + 2164.6) * line * 3.6,
+        cooling=8218.2 * line * 3600 / (4.186 * 10),
+        fresh=(70449 - 363) * expansion + spray + (12320 + 720) * zplant,
+        wastewater=waste + 2395.21 * line,
+        drying=vapour,
+    )
+    plant = 0.5 * plant_units(27735.992) + powder * plant_units(30000)
+    plant += joint * plant_units(10000) + amine * plant_units(32044)
+    drum = 0.5 * 9.5 / 200 / 0.997
+    box = 0.5 / 850
+    return {
+        "name": "Potassium ethyl xanthate and Z-200, equal masses, for cobalt flotation, at plant",
+        "reference product": "potassium ethyl xanthate and Z-200, equal masses",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material(
+                "Ethanol, 99.7% in H2O, from biomass, at distillation", pellets * 0.299 * 0.92 + line * 4850, "CN"
+            ),
+            material("Potassium hydroxide, at regional storage", potash),
+            material("Carbon disulfide, at plant", (pellets * 0.4599 + powder * 0.43379) * 0.99, "GLO"),
+            material("Isopropanol, at plant", powder * 0.33904 * 0.997),
+            {"recipe": "clic-caustic-soda-96-percent-flakes", "amount": powder * 0.22807 * 0.985 / 0.96},
+            material("xx Chloroacetic acid, at plant", batch * 9.5 * 0.99),
+            material("Soda, powder, at plant", batch * 5.9 * 0.998),
+            material("Ammonia, liquid, at regional storehouse", line * 1132.21),
+            material("SMR NG, 25 bar", line * 21.7138 * 120, "CH", "megajoule"),
+            material("Water, completely softened, at plant", line * 500),
+            material("Hydrochloric acid, 30% in H2O, at plant", 0.5 * 10 * 0.31 / 10000),
+            material("Phosphoric acid, industrial grade, 85% in H2O, at plant", zplant * 0.85),
+            material("Hydrogen peroxide, 50% in H2O, at plant", 950 * 0.275 * site),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", (20 + 5) * 0.30 * site),
+            material("Charcoal, at plant", 33.293 * exhaust, "GLO"),
+            material(
+                "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+                39.488 * exhaust + 2 * zplant,
+                "CH",
+            ),
+            material("Polypropylene, granulate, at plant", 2 * box / 0.976),
+            material("Polyethylene, LDPE, granulate, at plant", 0.5 * box / 0.976),
+            material("Extrusion, plastic film", 2.5 * box / 0.976),
+            material("Plywood, indoor use, at regional storage", 30 * box, "CH"),
+            material("Polyethylene, HDPE, granulate, at plant", drum),
+            material("xx Blow moulding", drum),
+            material("Chemical plant, organics", plant, unit="unit"),
+            *(item for item in services if item["name"] != "Chemical plant, organics"),
+            release("Carbon dioxide, fossil", batch * 9.5 * 0.99 * 44.01 / (2 * 94.50)),
+            release("Carbon dioxide, non-fossil", line * (combustion + oxidation)),
+            release("Carbon disulfide", 3.34 * exhaust),
+            release("Carbon disulfide", 0.00854 * exhaust, ("air", "urban air close to ground")),
+            release("NMVOC, non-methane volatile organic compounds", 2.0149 * exhaust + (6.17 - 1.63) * site),
+            release(
+                "NMVOC, non-methane volatile organic compounds", 0.06146 * exhaust, ("air", "urban air close to ground")
+            ),
+            release("Particulate Matter, < 2.5 um", 0.692 * exhaust + 3.36 * site),
+            release("Particulate Matter, < 2.5 um", 0.087 * exhaust, ("air", "urban air close to ground")),
+        ],
+        "rationale": (
+            "Supply two separate 0.5 kg purchases per kg of this basket. No mixing step is implied. "
+            "Model dried potassium ethyl xanthate from the sodium ethyl line with potassium hydroxide "
+            "flakes and equal moles of finished salt. For Z-200 use sodium isopropyl xanthate powder, "
+            "chloroacetic acid, soda and ethylamine. Split shared production by dry active mass with "
+            "sodium thioglycolate. Give no recovery credits. Include packaging and keep the separate "
+            "freight in the cobalt inventory. The plants, grades, allocations, power, steam, treatment "
+            "and losses are representative estimates. Regional inputs, Chinese biomass ethanol, coal "
+            "steam, charcoal for adsorbent and treated powder exhaust are proxies. Exclude mine use."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang, rows 10, 22 and 23)",
+            "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 "
+            "(two distinct 2.57 kg collector inputs and separate freight)",
+            "https://doi.org/10.1007/s11367-021-01925-x (Xinjiang baseline, Table S4)",
+            "https://patents.google.com/patent/CN110563621B/zh (example 1, Z-200 synthesis, phase masses and assays)",
+            "https://hbj.yantai.gov.cn/cms_files/jcms1/web168/site/attach/0/5089a927b6d74166ad4f06fad304f344.pdf "
+            "(Hengbang, Tables 2.2-1, 2.2-8, 2.2-17 to 2.2-19, 3.3-1, 3.3-4, 3.6-4, 3.8-15 and 3.11-2, "
+            "sections 2.7.7.4, 3.6 and 3.14.2. Feed per synthesis tonne, grades, drying yield, site services and releases)",
+            "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41 "
+            "(Ji'an, Table 2.6.1.1-3 and sections 2.7 and 2.10, powder route and site utilities)",
+            "https://raw.githubusercontent.com/ChemE-as-Code/process-library/147b2e556f090af3690f60ad8bde6ba5cdd536af/processes/ethylamines-1/lca/inventory.csv "
+            "(Foreground operation adapted by mass allocation from ChemE-as-Code, Process Intelligence Research, "
+            "Delft University of Technology, © 2026 Artur Schweidtmann, CC BY 4.0. See dataset.yaml, S25 and S27.)",
+            "https://www.tnjchem.com/uploadfile/attachment/07630a2f5f3b79149c1774da243313cf.pdf (grades and 850 kg box)",
+            "https://www.flexchemicals.com.br/pdf/flexitanks.pdf#page=10 (bulk bag tare proxy)",
+            "https://en.aotongchem.cn/product/O-Isopropyl-N-Ethyl-Thionocarbamate-37.html (200 kg plastic drum)",
+            "https://www.yinghua-ibc-tank.com/200L-Top-Closed-Plastic-Drum-pd520684068.html (9.5 kg HDPE tare proxy)",
+            "https://www.oxychem.com/siteassets/documents/stewardship/potassium-hydroxide-product-stewardship-summary.pdf "
+            "(concentration of liquid potash to solid flakes)",
+            "UVEK 2025, active reagent masses, dry ethanol, 120 MJ per kg of hydrogen, film and blow moulding yields.",
+            *UTILITY_EVIDENCE[1:],
+        ],
+    }
+
+
+def reviewed_cobalt_n902():
+    """Estimate one kg of commercial N902 for the Xinjiang copper removal step."""
+    # 5.7 g Cu per litre with 100 ml of reagent. Two aldoxime molecules
+    # per Cu. Approximate the modifier by the volume ratio in M5640.
+    active = 5.7 * 2 * 263.38 / 63.546 / 96
+    batch = active / 659.2
+    concentrate = 778 * batch
+    ester = active / 1.6 * 0.945 / 0.96
+    carrier = 1 - concentrate - ester
+    # Luoyang Figure 3-17. Fresh inputs after solvent recovery. Use
+    # reported stream volumes and the design removal of dissolved solids
+    # because the two reported site totals for salts disagree.
+    line = concentrate / 2500
+    copper = concentrate / 10000
+    condensate = line * (8228.5 + 14641.7) * 97929.4 / 102529.6
+    salts = line * (8228.5 * 0.076362 + 14641.7 * 0.082705) * 0.99
+    lime = batch * (115.3 + 59.9) / 36.46 * 74.09 / 2
+    methanol = (26.3548 + 197.0182) * 0.6247 / 416.444
+    toluene = (3.214 + 10.2848 + 16.07) * 0.8269 / 55.1264
+    # Alkylation with recovered phenol. Include a second nonene in
+    # the 1.5% dialkylate. Allocate all propylene to the trimer.
+    phenolic = batch * 700
+    phenol = phenolic * (0.985 / 220.35 + 0.015 / 346.6) * 94.11
+    nonene = phenolic - phenol
+    paraform = batch * 360 * 0.95 / 0.96
+    # Hydroxylamine hydrochloride. CN110436425A example 1. Charge only
+    # ketone makeup. Recover excess ammonia after stripping.
+    salt = batch * 210 * 0.995
+    moles = salt / 69.49 / 0.96
+    peroxide = moles * 72.11 / 4.5 * 21.25 * 0.10
+    dilute = peroxide * (1 / 0.10 - 1 / 0.50)
+    strip = peroxide * 9 + moles * 72.11 / 4.5 * 8.35 * 0.72
+    # Mass allocation between TXIB and the monoester, then between
+    # the two butyraldehydes. Synthesis gas on an equimolar basis.
+    aldehyde = 1.16 * ester
+    co = aldehyde * 0.439 * 28.01 / (28.01 + 2.016)
+    hydrogen = aldehyde * (0.439 + 0.0014) - co
+    excess = 0.594 * aldehyde * 3 / 42.081 + co / 28.01 - 4 * aldehyde / 72.11
+    wash = ester * 0.9 * 8000 / 30000
+    # Luoyang power includes onsite evaporation and treatment. Keep
+    # returned condensate internal. Include the separately reported
+    # shared municipal intake and residual offsite treatment.
+    reactions = phenolic + salt
+    power = concentrate * 5960.52 / 6000 + nonene * 0.024 + paraform * 0.30
+    steam = copper * 87.5 * 330 + nonene * 0.9 + phenolic * 4.45 + paraform * 5 + salt * 4.12 + strip
+    cooling = nonene * 5.2 + paraform * (25 + 88) + strip * 2257 / (4.186 * 10)
+    services = utilities(
+        annual=10000,
+        power=power + reactions * 2.85 / 3.6 + ester * 0.20 + aldehyde * 30.86 / 267.5,
+        heat=(steam + ester * 4 + aldehyde * 672 / 267.5) * 2.5,
+        cooling=cooling + reactions * 400 + ester * 180,
+        fresh=concentrate * 64581 / 60000 + paraform * 0.18 + dilute + wash,
+        wastewater=wash + strip + paraform * (2.8 + 0.18 - 1),
+        nitrogen=reactions * 0.23,
+    )
+    # Count cooling vapour and blowdown in the existing service
+    # model. Approximate the TXIB aids by 32% caustic and sulphuric
+    # acid and the spent liquids by the excess aldehyde mass.
+    oxo = reviewed_p507_recipes()["clic-oxo-2-ethylhexanol-cn"]["evidence"]
+    # Use a light composite drum with a 3 kg liner. The archived
+    # kerosene for the extraction circuit is outside this boundary.
+    liner = 3 / 195 / 0.997
+    barrel = (20.8 - 3) / 195
+    ground = ("air", "urban air close to ground")
+    return {
+        "name": "N902 copper extractant, commercial grade, at plant",
+        "reference product": "N902 copper extractant, about 49% active",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Phenol, at plant", phenol),
+            material("Propylene, at plant", nonene * 1.21 + aldehyde * 0.594),
+            material("Formaldehyde, production mix, at plant", paraform * 2.8 * 0.37),
+            material("Magnesium, at plant", 40 * batch),
+            material("Methanol, at plant", 3 * batch, "GLO"),
+            material("Toluene, liquid, at plant", 10.2 * batch),
+            material(
+                "Sodium hydroxide, 50% in H2O, production mix, at plant", 364.6 * 0.48 * batch + ester * 0.03 * 0.32
+            ),
+            material("Ammonia, liquid, at regional storehouse", moles * 17.031),
+            material("Hydrogen peroxide, 50% in H2O, at plant", peroxide),
+            material("Methyl ethyl ketone, at plant", moles * 72.11 * 0.05),
+            material("Hydrochloric acid, 30% in H2O, at plant", moles * 1.2 * 36.46),
+            material("Carbon monoxide, CO, at plant", co),
+            material("SMR NG, 25 bar", hydrogen * 120, "CH", "megajoule"),
+            material("Rhodium, at regional storage", aldehyde * 1e-9),
+            material(
+                "Compressed air, average generation, >30kW, 6 bar gauge, at compressor",
+                ester * 0.08 + aldehyde * 2.4 / 267.5,
+                unit="cubic meter",
+            ),
+            material("Sulphuric acid, liquid, at plant", ester * (0.035 * 0.98 + 0.01)),
+            material("Kerosene, at refinery", carrier),
+            material("Steel, low-alloyed, at plant", barrel),
+            material("Sheet rolling, steel", barrel),
+            material("Polyethylene, HDPE, granulate, at plant", liner),
+            material("xx Blow moulding", liner),
+            material("Lime, hydrated, loose, at plant", lime, "CH"),
+            material("Process-specific burdens, residual material landfill", salts, "CH"),
+            material("Residual material landfill facility", salts / 480_000_000, "CH", "unit"),
+            material(
+                "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+                38.2 * batch + concentrate * (3518 + 178) / 60000 + aldehyde - ester,
+                "CH",
+            ),
+            material("Treatment, sewage, to wastewater treatment, class 1", condensate / 1000, "CH", "cubic meter"),
+            *services,
+            release("Carbon dioxide, fossil", excess * 44.01),
+            release("Hydrogen", 3.3 * batch),
+            release("Methanol", methanol * line),
+            release("Toluene", toluene * line),
+            release("Formaldehyde", 39.2108 * 0.1097 / 73.1024 * line),
+            release("Methanol", 0.0538 * copper, ground),
+            release("Toluene", 0.0588 * copper, ground),
+        ],
+        "rationale": (
+            "For one kg of commercial N902, use about 581 g of Luoyang aldoxime concentrate, 303 g of ester "
+            "modifier and 116 g of carrier. Infer the active fraction from copper loading. The modifier and "
+            "hydrocarbon approximate a comparable M5640 formulation. Include fresh feedstocks, upstream "
+            "chemical production, Chinese plant services, treated releases, waste management and a lined drum. "
+            "Use European reagents and Swiss waste services where needed. Reuse solvents and internal acid "
+            "without credits. Exclude use, delivery and the separate working dilution. The formulation, "
+            "precursor plants, utility splits, waste destinations and packaging are estimates."
+        ),
+        "evidence": [
+            "https://www.lschemical.net/pd.jsp?id=619 (N902, 5.5–5.9 g Cu per litre at 10% by volume, density and 195 kg drum)",
+            "https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=149 "
+            "(Luoyang Sannuo, Figures 3-1, 3-17, 3-18 and 3-26, Tables 3-6, 3-11, 3-21, 3-27, 3-29, 3-33 to 3-35)",
+            "https://journal-n.scnu.edu.cn/cn/article/pdf/preview/hnsfdxxbzrkxb-694.pdf#page=2 "
+            "(N902 active ingredient, comparison to M5640 and separate working dilution)",
+            "https://www.sciencedirect.com/science/article/pii/S0892687519305205 (M5640 aldoxime to TXIB volume ratio)",
+            "https://patents.google.com/patent/WO2004028964A1/en (M5640 modified aldoxime, concentration check)",
+            "https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71066420 (TXIB specific gravity)",
+            "https://patentimages.storage.googleapis.com/53/76/73/a018f7ebd9301b/CN101913994B.pdf#page=3 "
+            "(phenol recovery and dialkylate content)",
+            "https://public-inspection.federalregister.gov/2025-17975.pdf#page=76 (propylene per kg nonene)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf#page=206 "
+            "(EU refinery reference, Table 3.76, propene oligomerisation utility proxy)",
+            "https://www.aldehydesindia.in/img/Para-Formaldehyde.pdf#page=11 (96% paraformaldehyde, feed and utilities)",
+            "https://patents.google.com/patent/CN110436425A/zh (hydroxylamine hydrochloride, example 1)",
+            "https://eureka.patsnap.com/patent/CN122704858A (conventional reactive workup steam estimate, comparative example 1)",
+            "https://www.jldot.com/article_news.php?id=89 (Jilin, sections 2.3 and 3, joint ester design, 8000 h per year)",
+            "https://www.dynai.com/Public/userfiles/files/2021%E5%B9%B4%E5%BA%A6%E5%BE%B7%E7%BA%B3%E5%8C%96%E5%B7%A5"
+            "%E6%BB%A8%E6%B5%B7%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E8%87%AA%E8%A1%8C%E7%9B%91%E6%B5%8B%E6%96%B9%E6%A1%88.pdf#page=13 "
+            "(32% caustic proxy for aldehyde condensation)",
+            *[ref for ref in oxo if any(term in ref for term in ("Nanjing", "Changqingqiao", "rhodium losses"))],
+            "https://www.industrialpackaging.ie/wp-content/uploads/2025/04/datasheet-schuetz-poly-composite-drum-csf-en.pdf#page=1 "
+            "(206 litre composite drum proxy)",
+            "https://abmproceedings.com.br/en/article/download-pdf/recuperacao-de-cobre-do-licor-de-minerio-limonitico-atraves-da-tecnica-de-extracao-por-solventes#page=3 (copper loading stoichiometry)",
+            "UVEK 2025, active reagent masses, 120 MJ/kg hydrogen, blow moulding yield and residual landfill capacity.",
+            *UTILITY_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_cobalt_hydrosulfide():
+    """Deliver a representative Chinese solution per kg of active sodium hydrosulfide."""
+    # Same public absorption model as the Yanacocha and US tungsten
+    # supplies. Keep the solution water and freight off the active mass.
+    strength = 0.43
+    caustic = 106 / 149.5
+    # Tianbin reports three-stage absorption followed by further gas cleaning.
+    # Count all residual gas as an upper bound on emissions before polishing.
+    capture = 0.999
+    gas = 34.08 / 56.06 / capture
+    water = 1 / strength - 1 - caustic - 18.015 / 56.06
+    cooling = 8.15 * 4.184 / 56.06 / 2.26
+    return {
+        "name": "Sodium hydrosulfide in solution, Chinese proxy, delivered, as active NaHS",
+        "reference product": "sodium hydrosulfide",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            material("Hydrogen sulphide, H2S, at plant", gas),
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", caustic),
+            material("Water, decarbonised, at plant", water + cooling),
+            material("Electricity, medium voltage, at grid", 0.13, "CN", "kilowatt hour"),
+            material(
+                "Transport, freight, lorry, 32t-40t gross weight, fleet average",
+                0.174 / strength,
+                unit="ton kilometer",
+            ),
+            release("Hydrogen sulfide", gas * (1 - capture), ("air",)),
+        ],
+        "rationale": (
+            "Deliver one kg of active NaHS in a 43% industrial solution. A Chinese supplier offers this grade. "
+            "Adapt the Peruvian absorption and cooling balance to Chinese electricity. Use the full UVEK gas "
+            "supply without a refinery credit. A comparable Chinese flotation reagent plant reports 99.9% "
+            "capture. Treat the balance before further cleaning as an upper bound on air emissions. Estimate "
+            "evaporative cooling and use the Chinese annual average road haul for the solution. "
+            "European feedstocks and truck, grade, distance, gas losses and plant technology are proxies. "
+            "Exclude packaging, use and site releases."
+        ),
+        "evidence": [
+            "https://www.jjhrt.cn/wp-content/uploads/2023/02/%E5%B7%A5%E4%B8%9A%E7%A1%AB%E6%B0%A2%E5%8C%96"
+            "%E9%92%A0%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%EF%BC%88GBT23937-2020%EF%BC%89.pdf#page=3 "
+            "(GB/T 23937-2020, sections 1, 3 and 4, grades and uses)",
+            "https://www.jjhrt.cn/portfolio_page/sodium-hydrosulfide-liquid/ (Jiujiang Huirong, Chinese product listing)",
+            "https://openchemicalengineeringjournal.com/VOLUME/13/PAGE/46/FULLTEXT/ "
+            "(Reátegui-Romero et al., sections 3.6 and 3.7, mass and cooling balance)",
+            "Jiangxi Tianbin New Materials, 13000 t/y flotation reagents, GAAP[2025]0666, section 2.4.1.7, "
+            "p. 42 (saleable liquid NaHS, 99.9% capture before polishing)",
+            "https://www.bionomicind.com/pdf/Bionomic-NaSH-Production-Systems.pdf "
+            "(Bionomic, NaHS systems, 20 to 45% solution, up to 99.99% conversion)",
+            "https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=a482ded5449b4269b65d2270978334e8.pdf#page=72 "
+            "(Zibo Hengxing, section 3.7.3.2, over 99% removal in another Chinese plant design)",
+            "https://gestionrepo.unmsm.edu.pe/items/97a55060-7ea6-4183-b53d-003728563e43 (Table 52, equipment power)",
+            "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321334.html "
+            "(Chinese Ministry of Transport, 2019 road freight survey, annual average haul of 174 km)",
+        ],
+    }
+
+
+def reviewed_cobalt_aerofloat():
+    """Supply one kg of powdered flotation collector for RAWCLIC cobalt, PR1 row 31."""
+    # Ji'an, Table 2.6.1.2-2. Move the balance to the normal isomer
+    # specified by YS/T 278. Both alcohols have the same molecular mass.
+    # Charge the collector all acid synthesis and the ammonia that
+    # finishes the salt. Water and the rest of the ammonia go to the
+    # separately sold sulfide solution. No avoided-product credit.
+    alcohol = 0.573
+    precursor = 0.430
+    gas = 0.0007
+    retained = 0.7073 - 0.5729
+    ammonia = 0.1321 - retained * 34.062 / 68.143
+    # Site electrical demand includes chilling, gas abatement and tower
+    # circulation. Add no second charge for pumps or fans. Split non-
+    # domestic water into product water, cooling losses and wash water.
+    power = 1097 * 7200 / 30_000_000
+    circulation = 1200 * 300 / 30_000
+    process_water = (290.2 + 1718.7 + 1090.3 + 503.92) / 30_000
+    site_water = (125.8 - 16.2) * 300 / 30_000 - process_water
+    tower = circulation * 4.186 * 10 / 36_000_000
+    wash = site_water - tower * 17883.56
+    vapour = tower * 12008.503
+    # Xinhuan, 10,000 t/y ordinary product. Use the precursor's formula
+    # for the elemental split. The operating purchases add to 1 kg/kg
+    # but their P:S ratio does not close. Allow for the named residues.
+    line = precursor / 10_000
+    phosphorus = precursor * 2 * 30.974 / 222.27
+    sulfur = precursor - phosphorus
+    # Approximate the spent alkali sludge as dry trisodium phosphate.
+    phosphorus += (0.30 * 2 / 222.27 + 0.151 * 2 / 141.94 + 2 / 163.94) * 30.974 * line
+    sulfur += (0.30 * 5 / 222.27 + 0.36 / 64.066 + 0.044 / 34.081) * 32.065 * line
+    # Tables 5.4-3 to 5.4-5. Use the internally balanced treatment
+    # batch, including the vent scrubber. Send the stabilised mineral
+    # fraction to cement production at cut-off without displacement.
+    caustic = 1.50 + 2 * 3 * 40 / 163.94 + 80 * ((0.23 - 0.005) / 34.081 + (0.03 - 0.009) / 98.08)
+    sludge = (2 + (0.23 - 0.005) * 126.04 / 34.081 + (0.03 - 0.009) * 142.04 / 98.08) * line
+    # Split the published gross heat estimate into steam for melting
+    # sulphur and electrical heating. Allow for reaction heat rejection.
+    steam = sulfur * (0.710 * (130 - 25) + 1.73 / 0.032065) / 0.75 / 1000
+    electric_heat = precursor * 0.315 - steam
+    cooling = (precursor * 364 / 0.44454 + 750 * (steam + electric_heat)) / (4.186 * 10)
+    motors = 2 * 15 + 3 + 6 * 1.1 + 4 + 4 * 3
+    services = utilities(
+        annual=10_000,
+        power=power + electric_heat / 3.6 + motors * 7200 * line / 1000,
+        heat=steam,
+        cooling=cooling,
+        fresh=site_water + 4 * line,
+        wastewater=wash + tower * 5875.05,
+        drying=vapour,
+    )
+
+    return {
+        "name": "Ammonium dibutyl dithiophosphate powder, for cobalt flotation, at plant",
+        "reference product": "ammonium dibutyl dithiophosphate powder",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("1-butanol, propylene hydroformylation, at plant", alcohol),
+            material("Ammonia, liquid, at regional storehouse", ammonia),
+            material("Phosphorus, white, liquid, at plant", phosphorus),
+            material("Secondary sulphur, at refinery", sulfur),
+            material("Limestone, milled, loose, at plant", 28.5 * line, "CH"),
+            material("Lime, hydrated, loose, at plant", 2.30 * line, "CH"),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic * line),
+            material("Sulphuric acid, liquid, at plant", 32.34 * line),
+            material("Process-specific burdens, residual material landfill", sludge, "CH"),
+            material("Residual material landfill facility", sludge / 480_000_000, "CH", "unit"),
+            material("Polypropylene, granulate, at plant", 0.046 / 25 / 0.976),
+            material("Polyethylene, LDPE, granulate, at plant", 0.020 / 25 / 0.976),
+            material("Extrusion, plastic film", 0.066 / 25 / 0.976),
+            material("Hydrogen peroxide, 50% in H2O, at plant", 60 / 30_000 * 0.5),
+            material("Chemical plant, organics", plant_units(3000) + precursor * plant_units(10_000), unit="unit"),
+            *(item for item in services if item["name"] != "Chemical plant, organics"),
+            release("Hydrogen sulfide", gas + (0.044 + 0.005) * line),
+            release("Sulfur dioxide", 0.36 * line),
+            release("Sulfuric acid", 0.009 * line),
+            release("Carbon dioxide, fossil", 12.54 * line),
+            release("Particulate Matter, < 2.5 um", 0.151 * line),
+        ],
+        "rationale": (
+            "Supply one kg of the flotation powder at the plant gate. Use the normal butyl isomer in the "
+            "Chinese standard and the equal-mass isobutyl plant as a process proxy. Include phosphorus "
+            "pentasulfide production, scrubbers, mineral residue stabilisation, packaging and shared utilities. "
+            "Assign absorber water and ammonia to the sold sulfide solution. Give no recovery credits. "
+            "Count mixed collector gas as hydrogen sulfide and precursor dust as fine particles. The actual "
+            "isomer, loads, precursor composition, gas losses, packaging and waste destinations are uncertain. "
+            "Retain the separate freight purchase in the cobalt inventory."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang, rows 10 and 31)",
+            "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 "
+            "(Xinjiang inventory, butylamine aerofloat, separate freight)",
+            "https://doi.org/10.12068/j.issn.1005-3026.2016.02.024 (Chinese and English collector names)",
+            "https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436860316785077822422.pdf#page=37 "
+            "(concentrator reagent description, item 3, ammonium dibutyl dithiophosphate)",
+            "https://img.antpedia.com/standard/files/pdfs_ora/CN-YS/c85/YS_T%20278-2011_3750.pdf#page=3 "
+            "(YS/T 278-2011, Tables 1 and 2, normal butyl salt and assay)",
+            "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=41 "
+            "(Ji'an Tianzhuo, Tables 2.4.2-3, 2.6.1.2-2 and 2.7.3-1, sections 2.7.1 and 2.10, isobutyl analogue)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=49 "
+            "(Xinhuan, Tables 3.3-1 to 3.3-4, 3.3-10 and 5.4-3 to 5.4-5, sections 5.5 and 5.6)",
+            "https://odr.chalmers.se/server/api/core/bitstreams/5c286da8-2db9-40d9-8b76-d3d860f99b75/content#page=106 "
+            "(Table C2.10, screening heat requirement for phosphorus pentasulfide)",
+            "https://www.winter.group.shef.ac.uk/webelements/sulfur/thermochemistry.html (sulfur fusion enthalpy)",
+            "https://chemister.ru/Databases/Chemdatabase/properties-en.php?dbid=1&id=5118 (solid P4S10 formation enthalpy)",
+            "https://www.cxrdmachine.com/product/jacketed-reactor/ (1,000 L agitator motor proxy)",
+            "https://www.xifappwovenbag.com/showroom/ammonium-chloride-99-5-with-25kg-packing.html (lined salt sack)",
+            "UVEK 2025, film extrusion yield, active reagent convention and residual landfill capacity.",
+            *UTILITY_EVIDENCE[1:],
+        ],
+    }
+
+
+def reviewed_ammonium_sulfide():
+    """Supply one kilogram of 17% ammonium sulfide solution for the Chinese tungsten inventory."""
+    # Ji'an Table 2.6.1.2-1. Only the No. 25 line assigns both NH3 and
+    # water entirely to gas absorption. The collector, residue and joint
+    # waste gas leave 31.6 t of retained H2S for 354 t of solution.
+    retained = 354 - 32.2 - 290.2
+    # Use the published compound assay. Count the entire 0.4 t of mixed
+    # waste gas as lost H2S for a conservative scenario.
+    reacted = 0.17 * 34.081 / 68.141
+    scale = reacted / retained
+    ammonia = 32.2 * scale
+    loss = 0.4 * scale
+    water = 1 - reacted - ammonia
+    # Shared vacuum and gas handling at rated power, apportioned by
+    # finished mass across the workshop. Both product pumps are dedicated.
+    strength = 354 * scale
+    shared = 3 * 7.5 + 3 * 3 + 2 * 11 + 22 + 2 * 30 + 6.3 + 4
+    power = 7200 / 1000 * (2 * 2.2 / 3000 + shared / (5300 + 3000)) * strength
+    # Heat of mixing liquid NH3 in water, then H2S(g) + NH3(aq) to
+    # NH4+(aq) and HS-(aq). Size cooling using dilute-solution enthalpies.
+    heat = ammonia * 343.8 * 2.326 + reacted / 0.034081 * (132.5 + 17.7 - 80.83 - 20.2)
+    services = utilities(
+        annual=3000 / strength, power=power, heat=0, cooling=heat / (4.186 * 10), fresh=water, wastewater=0
+    )
+    return {
+        "name": "Ammonium sulfide solution, 17%, delivered for tungsten refining",
+        "reference product": "ammonium sulfide solution, 17%",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Ammonia, liquid, at regional storehouse", ammonia),
+            material("Hydrogen sulphide, H2S, at plant", reacted + loss),
+            *(item for item in services if item["amount"]),
+            material(
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                3200.1 / 14.8 / 1000,
+                unit="ton kilometer",
+            ),
+            release("Hydrogen sulfide", loss),
+        ],
+        "rationale": (
+            "Supply one kg of solution at 17% diammonium sulfide equivalent. Use the Ji'an No. 25 absorption "
+            "balance and dilute to the purchased grade. Charge the full native gas supply instead of allocating "
+            "flotation reagent production or crediting recovered gas. Keep the small ammonia excess in solution. "
+            "Count the entire line's waste gas as hydrogen sulfide to air for a conservative loss case. "
+            "Include cooling, plant, pumps, shared gas handling and bulk delivery at the Jiangxi road average. "
+            "The actual gas source, emissions, utility loads, package and route are unknown."
+        ),
+        "evidence": [
+            "https://patentimages.storage.googleapis.com/4d/5a/ab/193ae2883fed0f/CN1631527A.pdf#page=8 (Example 2, 17% diammonium sulfide solution)",
+            "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=39 "
+            "(Ji'an Tianzhuo, Table 2.4.2-6, Table and Figure 2.6.1.2-1, workshop 102 in Table 2.8.1-1 and section 2.10)",
+            "https://inyoprocess.com/images/chem_appl/dilution_aqua_ammonia.pdf#page=4 (heat of solution at 10% ammonia)",
+            "https://hyperphysics.gsu.edu/hbase/Tables/therprop6.html (standard formation enthalpies of NH3(aq), H2S(g) and HS-(aq))",
+            "https://sinhainstitute.com/Education/FoothillCollege/Chem1B/Lab/Standard%20Thermo%20Data%20CRC%20%28aq%20ions%29%20copy.pdf#page=1 "
+            "(CRC Handbook, aqueous ammonium ion formation enthalpy)",
+            "https://www.sse.com.cn/disclosure/bond/announcement/corporate/c/2644525366653047.pdf#page=9 "
+            "(Table 2, 2015 Jiangxi road freight work and tonnage)",
+            "UVEK 2025, European ammonia and dedicated hydrogen sulfide supply, Chinese grid and water.",
+            *UTILITY_EVIDENCE[1:],
+        ],
+    }
+
+
+def reviewed_flotation_pine_oils():
+    """Model two deliveries of pine oil made from a kraft mill coproduct."""
+    # PCNZ, per kg of the two saleable finishing cuts. Allocate by mass
+    # separately at the pulp mill, first still and finishing line. Beta
+    # pinene leaves after the first still and bears no finishing expense.
+    products = 160 + 65
+    pinene = (1000 - 30 - 100 - 550) / products
+    crude = pinene * 1000 / (1000 - 30 - 100)
+    mill = crude / (1 + 12 * 0.85 / 1000)
+    # Estimate duties from (1 + reflux) times each distillate, in MJ.
+    # Redistil the intermediate cut and count the pinene recycle only
+    # in the finishing duty. Use limonene for the dipentene fraction.
+    alpha, beta, oil, dipentene = 42.5 / 136.234, 46 / 136.234, 54 / 154.25, 39.4 / 136.234
+    first = crude * (0.03 * 31 * alpha + 0.32 * 23 * alpha + 0.20 * 31 * (alpha + 2 * beta) / 3 + 0.55 * 8.5 * beta)
+    recycle = 55 / (30 + 10)
+    # Estimate four parts returned per part drawn off for finishing.
+    last = 5 * (recycle * alpha + (160 * oil + 65 * dipentene) / products)
+    sensible = (1.2 * crude + pinene + recycle) * 125 * 249.4 / 136.234 / 1000
+    heat = first + last + sensible
+    # Independent makeup and purge estimates per kg of fresh finishing
+    # feed. Evaporate neutralised wash liquor and contain the dry salts.
+    acid, soda, caustic = 0.003 * pinene, 0.020 * pinene, 0.0005 * pinene
+    wash = 80 / 1600 * pinene
+    carbonate = acid / 97.994
+    salts = soda + caustic + acid - carbonate * (44.01 + 18.015)
+    # Charge all sulfur to the heads incinerator. Use the median of
+    # the four reported mills and oxidise the scrubber solids to gypsum.
+    sulfur = crude * (8516 + 11822) / 2e6
+    captured = sulfur * 0.95 / 32.065
+    hydration = 160 * 0.90 / products * 18.015 / 154.25
+    # Charge the full generated VOC rate to air and burn the remaining residue.
+    vent = pinene * 1.6 / 1600
+    residue = crude - 1 + hydration - vent
+    drum = 18.1 / 180
+    # Deqing reports 1,000 tonnes/year of combined finished products.
+    # PCNZ gives a yield per 1,000 tonnes of feed, with no time basis.
+    services = dict(
+        annual=1000,
+        power=0.334 + 0.046 * (wash + salts),
+        heat=0,
+        cooling=heat * 1000 / (4.186 * 10),
+        fresh=wash + hydration + captured * 18.015,
+        wastewater=wash + carbonate * 18.015,
+    )
+    for country, grade, km in (("CN", 50, 450), ("CA", 65, 2840)):
+        # Commercial blends of the 90% cut and dipentene. Allocate the
+        # joint line by kg sold, with no displaced-product credit.
+        freight = (
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average"
+            if country == "CN"
+            else "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul"
+        )
+        yield f"clic-flotation-pine-oil-{country.lower()}", {
+            "name": f"Pine oil, {grade}% terpene alcohols, delivered for flotation",
+            "reference product": f"pine oil, {grade}% terpene alcohols",
+            "location": country,
+            "unit": "kilogram",
+            "inputs": [
+                material("Sulphate pulp, unbleached, at plant", mill),
+                material("Phosphoric acid, industrial grade, 85% in H2O, at plant", acid),
+                material("Soda, powder, at plant", soda),
+                material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic),
+                material("Heat, unspecific, in chemical plant", heat, unit="megajoule"),
+                *(item for item in utilities(region=country, **services) if item["amount"]),
+                material("Disposal, hazardous waste, 0% water, to underground deposit", salts, "DE"),
+                material("Process-specific burdens, hazardous waste incineration plant", residue, "CH"),
+                material("Hazardous waste incineration plant", residue / 800_000_000, "CH", "unit"),
+                material("Lime, hydrated, loose, at plant", captured * 74.09, "CH"),
+                material("Disposal, gypsum, 19.4% water, to sanitary landfill", captured * 172.17, "CH"),
+                release("Carbon dioxide, non-fossil", (residue - sulfur) * 10 * 44.01 / 136.234),
+                release("Carbon dioxide, fossil", carbonate * 44.01),
+                release("Sulfur dioxide", (sulfur / 32.065 - captured) * 64.066),
+                release("NMVOC, non-methane volatile organic compounds", vent),
+                material("Steel sheet, uncoated, recycling share 2000 (37% Rec.)", drum, "CH"),
+                material(freight, (1 + drum) * km / 1000, unit="ton kilometer"),
+            ],
+            "rationale": (
+                f"Blend {grade / 90:.3f} kg of the 90% cut with the balance of dipentene. "
+                "The two cuts share finishing burdens by mass, so their proportions do not change the joint burden per kg. "
+                "Allocate unbleached pulp production by mass to crude sulfate turpentine, then separate beta pinene "
+                "before charging hydration and redistillation to the remaining products. Use recovered phosphoric acid, "
+                "alkaline wash, residue incineration without energy credit and a steel drum. "
+                f"Use regional power and water and {km} km of road freight including packaging. "
+                "The grade, kraft route, European pulping and heat proxies, utilities, emissions, treatment and package "
+                "are representative assumptions. Use the reported 1,000 t/year Deqing total for the plant scale. The actual supplier is unknown."
+            ),
+            "evidence": [
+                "https://nzic.org.nz/unsecure_files/book/4F.pdf (NZIC, Turpentine Production and Processing, "
+                "steps 1–4, kraft recovery, reflux, recycle, hydration and saleable cuts)",
+                "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC112989/jrc_europeanmarket_biochemicals_online.pdf#page=115 "
+                "(JRC, wood turpentine process and joint outputs)",
+                "https://img.perfumerflavorist.com/files/base/allured/all/document/2016/04/pf.7803.pdf "
+                "(Derfer, commercial grade range and dipentene from hydration)",
+                "https://www.tennantsdistribution.com/LinkClick.aspx?fileticket=NrIis0h1jKI%3D&portalid=0#page=3 "
+                "(Tennants, 2014 Pine Oil 65, section 3.2, 90% cut and dipentene blend)",
+                "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 "
+                "(Deqing Shangpin, sections 2.1–2.2 and Table 2.2-2, annual output and chemical makeup. Figure 2.2-7 is a separate purge and vent scenario.)",
+                "https://digilib.uns.ac.id/dokumen/abstrak/115198/Prarancangan-Pabrik-%CE%B1-Terpineol-dengan-Proses-Hidrasi-Terpentin-Kapasitas-5000-TonTahun "
+                "(UNS, independent designed terpineol line, electricity benchmark only)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C80568&Mask=4 (NIST, alpha pinene, 335 K)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C127913&Mask=4 (NIST, beta pinene, 305 K)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C98555&Mask=4 (NIST, alpha terpineol, 340 K)",
+                "https://webbook.nist.gov/cgi/cbook.cgi?ID=C138863&Mask=6 (NIST, limonene, vaporisation and heat capacity)",
+                "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/legacy/interpretations/Interpretation%20Files/2016/150209.pdf "
+                "(four mills, sulfur content of crude sulfate turpentine)",
+                "https://www.epa.gov/sites/default/files/2021-05/documents/wet_and_dry_scrubbers_section_5_chapter_1_control_cost_manual_7th_edition.pdf "
+                "(EPA, wet lime scrubbing and oxidation)",
+                "https://www.xny365.com/huanbao/article-21190.html (mechanical vapour recompression, electricity per tonne)",
+                "https://img.antpedia.com/standard/files/pdfs_ora/CN-YS/5b7/YS_T%2032-2011_3750.pdf#page=3 "
+                "(YS/T 32-2011, acid-treated turpentine frother and 180 kg steel drum)",
+                "https://img.uline.com/is/content/uline/TS-25832pdf#page=4 (steel drum tare proxy)",
+                *(
+                    [
+                        "https://www.ruchang.net/index/product-frother-pine.html (No. 2 for graphite, minimum 50% terpene alcohols)",
+                        "https://www.chinatme.com/ims/userfiles/file/1ddf7919-c4d7-4801-a0c2-88616006d949.pdf#page=4 "
+                        "(Chinese turpentine handbook, kraft route to terpineol and predominance of tapped gum)",
+                        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels, Table 5, reagent freight)",
+                    ]
+                    if country == "CN"
+                    else [
+                        "https://www.lawter.com/files/pinechem/Pinechem540.pdf (Pinechem 540, ore flotation, 65–70% terpene alcohols)",
+                        "https://www.911metallurgist.com/wp-content/uploads/2016/07/Flotation_Frothers.pdf#page=4 (commercial ore frothers)",
+                        "https://yukoninfo.com/virtualwatson/files/basic-html/page5.html (Edmonton to Watson Lake)",
+                        "https://north-american-tungsten.com/i/pdf/Tech-Report-CanTung-Mine-Northwest.pdf#page=25 (mine access)",
+                    ]
+                ),
+                "UVEK 2025, unbleached kraft pulp, chemical plant heat, incineration operation and plant lifetime, "
+                "gypsum and dry salt disposal, grid, packaging and freight.",
+                *UTILITY_EVIDENCE[1:],
+            ],
+        }
+
+
+def reviewed_cantung_quebracho():
+    """Supply a kilogram of sulfited quebracho powder for the Cantung flotation circuit."""
+    # Dry extract plus a 6% charge of 95% bisulfite, on untreated dry solids.
+    # The existing solution recipe takes kilograms of active NaHSO3.
+    dry_extract = 0.92 / (1 + 0.06 * 0.95)
+    bisulfite = 0.92 - dry_extract
+    logs = 199683 / 51383
+    dry_wood = logs / 1.12
+    spent = dry_wood - dry_extract
+
+    # Heat the wet feed to 120 C. Allow for condensate returned at 60 C
+    # from double-effect concentration (10 to 50% solids). Finish only
+    # the extract: raise the liquor to 130 C and dry the sulfited feed.
+    evaporated = dry_extract * (1 / 0.10 - 1 / 0.50)
+    returned = evaporated * 0.9
+    water = spent + dry_extract + evaporated
+    extraction = (4.186 * (water * 100 - returned * 40) + dry_wood * 1.5 * 100) / 1000
+    concentration = evaporated * 0.6 * 2.257
+    solution = bisulfite / 0.38
+    sulfitation = (dry_extract * 2 * 3 * 70 + solution * 4.186 * 110) / 1000
+    drying = dry_extract + solution - bisulfite - 0.08
+    dryer_energy = drying * 4.87
+    heat = extraction + concentration + sulfitation + dryer_energy * 27 / 28
+
+    # Only the share of the residue required to raise process steam
+    # returns to the powder. Allocate upstream joint work by dry mass
+    # and cogeneration by the Indunor steam share, with no power credit.
+    fuel = heat * 1.10 / (0.70 * 19.96)
+    steam_wood = fuel * 0.74
+    allocated = dry_extract + steam_wood
+    volume = allocated / 1020
+    combustion = steam_wood * 2 * 1700 * 4.184 / 1000
+    # UVEK's generator includes Swiss fuel delivery. Cancel the three
+    # embedded purchases only, retaining equipment, releases and ash.
+    # Wet spent wood releases more biogenic carbon per MJ of net heat.
+    wet_correction = steam_wood * 0.50 * 44 / 12 - combustion * 0.0984
+    makeup = allocated * (1 - 0.12) + (evaporated - returned)
+    bag = 0.17 / 25
+    road = (allocated * 1.12 * 150 + (1 + bag) * (1000 + 1945 + 306)) / 1000
+    power = allocated * 0.13 + dryer_energy / 28 / 3.6
+    yield "clic-cantung-quebracho-powder", {
+        "name": "Quebracho extract, sulfited powder, delivered for flotation",
+        "reference product": "quebracho extract, sulfited powder",
+        "location": "CA",
+        "unit": "kilogram",
+        "inputs": [
+            release("Wood, hard, standing", volume, ("natural resource", "biotic"), "cubic meter"),
+            release("Carbon dioxide, in air", allocated * 0.5 * 44 / 12, ("natural resource", "in air")),
+            release(
+                "Energy, gross calorific value, in biomass",
+                allocated * 19.96,
+                ("natural resource", "biotic"),
+                "megajoule",
+            ),
+            release(
+                "Occupation, forest, extensive",
+                volume * 80 * 10000 / 60,
+                ("natural resource", "land"),
+                "square meter-year",
+            ),
+            # UVEK 2025 labels both machine hours as years. The 2026
+            # correspondence confirms the one-to-one change to hours.
+            material("Power sawing, without catalytic converter", volume / 4.1, unit="year"),
+            material("Skidding", volume / 9.4, unit="year"),
+            material("Wood chipping, industrial residual wood, stationary electric chipper", allocated),
+            material("Electricity, medium voltage, at grid", power, "AR", "kilowatt hour"),
+            material("Tap water, at user", makeup),
+            material("Chemical plant, organics", plant_units(25000), unit="unit"),
+            {"recipe": "clic-sodium-bisulfite-solution-delivered", "amount": bisulfite},
+            material("xxx Wood chips, burned in cogen 6400kWth, emission control", combustion, "CH", "megajoule"),
+            material("Wood chips, hardwood, wet, measured as dry mass, at sawmill", -combustion * 0.01927, "CH"),
+            material("Wood chips, softwood, wet, measured as dry mass, at sawmill", -combustion * 0.03504, "CH"),
+            material(
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+                -combustion * 0.00479,
+                "CH",
+                "ton kilometer",
+            ),
+            release("Carbon dioxide, non-fossil", wet_correction),
+            release("Water", (steam_wood + drying + evaporated - returned) / 1000, ("air",), "cubic meter"),
+            material("Packaging film, LDPE, at plant", bag),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, fleet average, long haul",
+                road,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", (1 + bag) * 16.075, "OCE", "ton kilometer"),
+        ],
+        "rationale": (
+            "Supply 1 kg of commercial powder at 8% moisture and 72% tannin. Model red quebracho harvested in "
+            "the Argentine Chaco, chipped, milled, extracted with hot water, concentrated, sulfited and spray dried. "
+            "Allocate common inputs by dry mass. Charge the extract for the steam share of spent wood burned "
+            "on site. The three negative inputs remove only the generator's own purchased chips and their haul. "
+            "Keep its stack and ash burdens and adjust biogenic CO2 for the wet fuel. Include Argentine grid "
+            "power, packaging and a route via Buenos Aires, Vancouver and Watson Lake. Assume a managed forest "
+            "with stable carbon stocks, 12% wood moisture on dry mass and 90% condensate reuse. The wood yield, "
+            "plant loads, utility proxies, bisulfite dose and distances are estimates. No furfural process, "
+            "electricity credit, measured land conversion, basin sludge or concentrate transport is included."
+        ),
+        "evidence": [
+            "https://lwb-registry-867.s3.ca-central-1.amazonaws.com/Documents/MV2002L2-0019/MV2002L2-0019%20-%20NATCL%20-%20Spill%20Contingency%20Plan%20-%20Mar30-14.pdf#page=198 "
+            "(Cantung spill response and Tupasol ATO sheet, 90–95% sulfited extract from La Escondida)",
+            "https://pp.bme.hu/ch/article/download/44850/24725#page=7 (Byrne et al., section 2.1 and Table 1, grade and sodium bisulfite)",
+            "https://tesiunamdocumentos.dgb.unam.mx/ppt1997/0168379/0168379.pdf#page=30 (UNAM, sulfitation on dry extract, experimental method and conclusion 1)",
+            "https://cdi.mecon.gob.ar/bases/docelec/ml1160.pdf#page=310 (Argentina, Chaco supply and output, pp. 310 and 410)",
+            "https://cdi.mecon.gob.ar/greenstone/collect/rea/index/assoc/HASHef2b.dir/doc.pdf#page=50 (Revista de Economía Argentina, extraction at 120 C, liquor, double effect and heat from wet residue)",
+            "https://fcf.unse.edu.ar/wp-content/uploads/2014/07/sd-54-Introduccion-a-las-industrias-forestales-LUDUE%C3%91A-2025.pdf#page=104 "
+            "(UNSE, chapter IX, concentration, drying, residual wood and Indunor capacity)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (Indunor, another powder at this site. Physical operations, bags and allocation only)",
+            "https://www.tropicaltimber.info/es/specie/quebracho-colorado-schinopsis-spp/ (ITTO, basic density and air-dry reference)",
+            "https://redaf.org.ar/wp-content/uploads/2008/10/ampliacion-de-tierras-de-la-comunidad-wichi-lote-27.pdf#page=33 (Formosa, Table 15, mixed harvest by volume)",
+            "https://fcf.unse.edu.ar/archivos/quebracho/q6_07.pdf (regional felling and tractor extraction rates)",
+            "https://oulurepo.oulu.fi/bitstream/handle/10024/35757/isbn978-952-62-0719-3.pdf#page=23 (Table 1, hardwood mill analogue)",
+            "https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-II_13.pdf#page=5 (single and multiple effect evaporation)",
+            "https://doi.org/10.1081/DRT-200047665 (Baker and McKenzie, industrial spray dryers)",
+            "https://www1.eere.energy.gov/ba/pba/pdfs/direct_fire_bio.pdf#page=5 (DOE, 50% moisture stoker and dry fuel energy)",
+            "https://19january2021snapshot.epa.gov/sites/static/files/2015-08/documents/biomass_combined_heat_and_power_chp_catalog_of_technologies_122.pdf#page=76 (EPA Table 6-2, power to heat ratio)",
+            "https://cdn.forestresearch.gov.uk/2022/02/fcrp018-3.pdf#page=131 (oven-dry timber carbon fraction)",
+            "https://navo24.com/references/shipping-routes/sea/buenos-aires-to-vancouver/ (representative sea distance)",
+            "https://www.rome2rio.com/s/Vancouver-BC-Canada/Watson-Lake (road distance)",
+            "https://www.iti.gov.nt.ca/sites/iti/files/mineraldeposites2-nocrops.pdf#page=123 (Watson Lake to Cantung)",
+            "UVEK 2025, forestry services, generator chip inputs, freight and biogenic CO2 per MJ, grid, LDPE and shipping.",
+            *UTILITY_EVIDENCE[-2:],
+        ],
+    }
+
+
+def reviewed_carbide_slag():
+    """Supply wet acetylene residue per kg of dry solids for the Chinese Bayer process."""
+    # A 500 m² press with 10 m³ of chambers. Assume 10 dry t/cycle, 6,000 cycles/year for 20 years.
+    press = 46_994 / (10_000 * 6_000 * 20)
+    dry_output = 2_344_000  # Xiyao receiving pit, kg dry solids/year
+    return {
+        "name": "Carbide slag, recovered from acetylene production, wet filter cake, at plant",
+        "reference product": "carbide slag, wet filter cake, measured as dry mass",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Electricity, medium voltage, at grid", 2.70 / 1_000, "CN", "kilowatt hour"),
+            material("Tap water, water balance according to MoeK 2013, at user", 0.35, "CN"),
+            material("Facilities, chemical production", press),
+            material("Disposal, facilities, chemical production", press),
+            release("Acetylene", 72 / dry_output, ("air",)),
+            release("Hydrogen sulfide", 0.06 / dry_output, ("air",)),
+            release("Phosphine", 0.04 / dry_output, ("air",)),
+        ],
+        "rationale": (
+            "Supply 1 kg dry solids as wet filter cake. Take the residue at the acetylene plant under cut-off. "
+            "Include releases from the receiving pit, settling, pressing and filtrate return. Use a filter press "
+            "benchmark for pumps, compression and washing. Count all wash water as fresh. Allocate a 46,994 kg "
+            "press over 10 dry tonnes per cycle, 6,000 cycles per year and 20 years. The press lifetime, load, "
+            "utilities and gas losses are estimates. Exclude shared civil works, upstream carbide production, "
+            "artificial drying, freight and preparation of the slurry inside the refinery. Give no lime credit. "
+            "The dry accounting basis follows Chinese industry and purchasing practice. The study gives neither "
+            "a moisture basis nor an effective lime assay."
+        ),
+        "evidence": [
+            "https://doi.org/10.1016/S1003-6326(19)65086-7 (Yang et al., Figure 1 and sections 2–3, Chinese industry average and transport exclusion)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9 row 28, alumina)",
+            "https://www.cciac.org.cn/html/article/2016-4/15067.html (Chinese industry statistics for 2012, dry mass)",
+            "https://www.zjky.cn/upload/file/2015/11/25/7b04022c99f2471baf440a4b970c6fce.pdf#page=7 (Zijin, section 11.4, moisture correction and dry billing for a different buyer)",
+            "https://m.fx361.com/news/2015/0222/12791001.html (Chinese chlor-alkali survey, wet process predominant in 2013)",
+            "https://patents.google.com/patent/CN101708859B/zh (wet PVC residue, refinery slurry preparation, examples 1–3)",
+            "https://www.caco3.net/news/show.php?itemid=5645 (Shaanxi Beiyuan wet residue, Table 1, dry hydroxide assay)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202009/c7d6720e57e3417b9c309bf11dbaffe5/files/%E6%96%B0%E7%96%86%E5%B8%8C%E7%BF%B1%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%89%B9%E7%A7%8D%E6%B0%94%E4%BD%93%E7%94%9F%E4%BA%A7%EF%BC%88%E5%85%AC%E7%A4%BA%E7%89%88%EF%BC%89.pdf"
+            " (Xiyao EIA, sections 3.4.2.2 and 3.4.5, receiving pit gas estimates, dry output and water reuse)",
+            "https://www.ccement.com/news/content/701764.html (Zibo press, section 2.1.1, area, volume and moisture)",
+            "https://papers.acg.uwa.edu.au/d/2455_01_Chinchankar/01_Chinchankar.pdf#page=10 (Table 2 and section 2.6.4, filter press benchmarks per dry tonne)",
+            "https://img2.tradewheel.com/uploads/company/brochure/449261/5ffbb3a142893-attachment.pdf (500 m² filter press with 10 m³ chambers, equipment mass)",
+        ],
+    }
+
+
+def reviewed_recovered_chlorine():
+    """Model a kilogram of chlorine for on-site chlorination from the Chinese Kroll salt loop."""
+    # Jinda's three complete operating years (2023–2025). The electricity
+    # table reports 10,000 kWh and the production table metric tonnes.
+    chlorine = (58_534.45, 61_326.54, 63_190.93)
+    electricity = (24_548.85, 26_618.16, 26_664.22)
+    shares = (0.0489, 0.0429, 0.0158)
+    tonnes = sum(chlorine)
+    power = 10 * sum(kwh * share for kwh, share in zip(electricity, shares, strict=True)) / tonnes
+    joint = sum(mass * share for mass, share in zip(chlorine, shares, strict=True)) / tonnes
+
+    # Zunyi Tables 4.1-3, 4.1-10 and 4.2-4, Figure 4.2-4. Assign the
+    # drying acid, gas treatment and residual emissions to chlorine alone.
+    gas = 1 / 56_000
+    cell = joint * gas
+    cooling = 9 * 365 * cell / 1000
+    caustic = ((6.65 - 0.33) * 80 / 70.90 + (10.64 - 0.53) * 40 / 36.46) * gas
+    acid = 680 * 0.98 * gas
+    anode = 50 * cell
+    lining = 100 * cell
+    chloride = 220 * 0.94 * cell
+    # Salt residues from the cell. Refining slag belongs to magnesium.
+    # Use the measured salt fraction in CN104651621B, paragraph 32.
+    residue = 3000 * cell
+    salts = residue * (0.065 + 0.22 + 0.47)
+    mineral = residue - salts + lining
+    inbound = 680 * gas + caustic / 0.32 + anode + lining + 220 * cell
+    return {
+        "name": "Chlorine, recovered by magnesium chloride electrolysis, at chlorination unit",
+        "reference product": "recovered chlorine for titanium tetrachloride production",
+        "unit": "kilogram",
+        "location": "CN",
+        "inputs": [
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Calcium chloride, CaCl2, at plant", chloride),
+            {"recipe": "clic-araxa-furnace-graphite-electrode", "amount": anode},
+            material("Refractory, basic, packed, at plant", lining, "DE"),
+            material("Sulphuric acid, liquid, at plant", acid),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic),
+            release("Water, river", cooling, ("natural resource", "in water"), "cubic meter"),
+            release("Water", cooling, ("air",), "cubic meter"),
+            release("Heat, waste", power * 3.6, unit="megajoule"),
+            release("Chlorine", 0.33 * gas),
+            release("Hydrochloric acid", 0.53 * gas),
+            release("Chlorine", 0.14 * gas, ("air",)),
+            release("Hydrochloric acid", 0.22 * gas, ("air",)),
+            material("Disposal, salt tailings potash mining, 0% water, to residual material landfill", salts, "CH"),
+            material("Process-specific burdens, residual material landfill", mineral, "CH"),
+            material("Residual material landfill facility", mineral / 480_000_000, "CH", "unit"),
+            material(
+                "Transport, freight, lorry, fleet average",
+                inbound * 73_950.2 / 403.4 / 1000 + (salts + mineral) * 0.05,
+                unit="ton kilometer",
+            ),
+        ],
+        "rationale": (
+            "Receive spent magnesium chloride from titanium sponge production at cut-off. Use the Chinese plant's "
+            "metered division electricity, including gas cleaning and compression, split by year using the reported "
+            "relative values of chlorine and magnesium. Apply the production-weighted share to cell materials, "
+            "cooling and salt residues. Charge drying acid, two-stage gas washing and air emissions to chlorine. "
+            "The second plant's consumables, emissions, salt disposal, anode grade, freight and lining are proxies. "
+            "Give no credit for spent acid or hypochlorite. End at the on-site gas pipe. Exclude virgin chlorine, "
+            "liquefaction, external delivery, sponge production, pigment production and shared site construction."
+        ),
+        "evidence": [
+            "https://pdf.dfcfw.com/pdf/H2_AN202606171823631590_1.pdf#page=124 (Jinda northern plant electricity, "
+            "2023–2025)",
+            "https://pdf.dfcfw.com/pdf/H2_AN202606171823631493_1.pdf#page=67 (Jinda product quantities, waste and "
+            "gas controls on PDF pages 67–68 and 91–93)",
+            "https://pdf.dfcfw.com/pdf/H2_AN202606171823631550_1.pdf#page=218 (annual joint costs, pricing basis "
+            "and production on PDF pages 211 and 214–215)",
+            "https://pdf.dfcfw.com/pdf/H2_AN202511281789975843_1.pdf#page=125 (multipolar cells, acid cleaning and "
+            "on-site piping)",
+            "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=85 (Zunyi "
+            "assessment, Tables 4.1-3, 4.1-8, 4.1-10 and 4.2-4, Figure 4.2-4, sections 4.2 and 4.6)",
+            "https://patents.google.com/patent/CN104651621B/en (Pangang, magnesium electrolysis slag assay, "
+            "paragraph 32)",
+            "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html (domestic road tonne-km and tonnes)",
+            "https://doi.org/10.1007/s11367-016-1228-0 (Hong et al., Figure 1b, waste haul only)",
+            "UVEK 2025, residual landfill operation and facility, salt tailings for the soluble fraction only.",
+        ],
+    }
+
+
+_TITANIUM_BREF = "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf"
+_TITANIUM_STEAM = "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906704 (NIST steam tables, 2.69 MJ/kg)"
+_TITANIUM_WATER = (
+    "https://www.lomonbillions.com/ueditor/jsp/upload/file/20200519/1589851630763009763.pdf "
+    "(Xiangyang rutile pigment assessment, Table 2.3-4, pp. 134–135, evaporative losses)"
+)
+
+
+def reviewed_sulfate_pigment_processing():
+    """Convert customer-supplied ilmenite into one kg of dry pigment with acid neutralisation."""
+    # Share common costs with copperas and gypsum. Huiyun's three-year
+    # revenue figures exclude the separate acid plant and its products.
+    pigment = 72_739.06 + 81_407.12 + 88_692.81
+    copperas = 617.23 + 843.24 + 1551.61
+    gypsum = 121.33 + 1150.96 + 1838.87
+    share = pigment / (pigment + copperas + gypsum)
+    # Grimsby reports chalk and lime together. Use the gypsum unit's
+    # carbonate release to estimate the chalk fraction of the charge.
+    chalk = 0.616 * 100.09 / 44.01
+    power = 1.9 + 1.3 + 1.0
+    steam = 5.5 + 8.5 + (2.3 - 1.0)
+    gas = 0.778 / 0.056
+    intake = 100.4 / 1000
+    evaporation = (863.28 + 1442.28 + 7201.36) / 1e6
+    # Table 3.50 reports kg/tonne. Total sulphate includes the free acid.
+    # Represent the Humber outfall as coastal and use half the lead limit.
+    effluent = (
+        ("Sulfate", 591),
+        ("Iron ion", 136),
+        ("Suspended solids, unspecified", 59),
+        ("Titanium ion", 6),
+        ("Manganese II", 7),
+        ("Vanadium V", 0.20),
+        ("Zinc II", 0.18),
+        ("Chromium III", 0.08),
+        ("Lead II", 0.009 / 2),
+        ("Copper ion", 0.020),
+        ("Nickel II", 0.013),
+        ("Arsenic ion", 0.001),
+        ("Cadmium II", 0.0004),
+        ("Mercury II", 0.00003),
+    )
+    inputs = [
+        material("Sulphuric acid, liquid, at plant", 4 * 0.94),
+        material("Limestone, milled, loose, at plant", chalk, "CH"),
+        material("Lime, hydrated, loose, at plant", 2.700 - chalk, "CH"),
+        material("Iron scrap, at plant", 0.150),
+        material("Aluminium sulphate, powder, at plant", 0.021),
+        material("Hydrogen peroxide, 50% in H2O, at plant", 0.012 * 0.50),
+        material("Calcium chloride, CaCl2, at plant", 0.015),
+        material("Sodium hydroxide, 50% in H2O, production mix, at plant", 0.090),
+        material("Aluminium hydroxide, at plant", 0.030),
+        material("Electricity, medium voltage, at grid", power / 3.6, "GB", "kilowatt hour"),
+        material("Steam, for chemical processes, at plant", steam / 2.69),
+        material("Natural gas, low pressure, at consumer", gas, "GB", "megajoule"),
+        material("Chemical plant, organics", plant_units(80_000), unit="unit"),
+        release("Water, unspecified natural origin", intake, ("natural resource", "in water"), "cubic meter"),
+        release("Water", evaporation, ("air",), "cubic meter"),
+        release("Water", intake - evaporation, ("water", "ocean"), "cubic meter"),
+        *(release(name, mass / 1000, ("water", "ocean")) for name, mass in effluent),
+        release("Heat, waste", power + 0.98 * gas, unit="megajoule"),
+        release("Carbon dioxide, fossil", 0.778 + 0.616),
+        release("Methane, fossil", gas * 6e-6),
+        release("Dinitrogen monoxide", gas * 3.833e-8),
+        release("Sulfur dioxide", 0.0047),
+        release("Nitrogen oxides", 0.0005),
+        release("Hydrochloric acid", 8 / (6_130_000 / intake)),
+        release("Particulate Matter, < 2.5 um", 0.0007),
+        material("Disposal, gypsum, 19.4% water, to sanitary landfill", 0.819, "CH"),
+        material("xx Disposal, residue from TiO2 prod. SO4, 30% water, to residual material landfill", 0.348, "CH"),
+        material("Process-specific burdens, residual material landfill", 0.055, "CH"),
+        material("Residual material landfill facility", 0.055 / 480_000_000, "CH", "unit"),
+        material("Disposal, hazardous waste, 25% water, to hazardous waste incineration", 0.007, "CH"),
+    ]
+    return {
+        "name": "Titanium dioxide pigment, sulfate processing of supplied ilmenite, at plant",
+        "reference product": "sulfate pigment processing",
+        "unit": "kilogram",
+        "location": "GB",
+        "inputs": [{**row, "amount": row["amount"] * share} for row in inputs],
+        "rationale": (
+            "Start at ilmenite milling. Include digestion with imported acid at an assumed 94%, iron removal, "
+            "calcination, finishing, neutralisation and disposal. Apply the three-year pigment revenue share from "
+            "a sulfate producer to the processing inventory. Leave the separate CLIC mineral supply unchanged. "
+            "Use Grimsby's 2002 process and fuel emissions. UVEK supplies electricity, steam and the gas before "
+            "combustion. Count only discarded gypsum and give no avoided-product credit. European reagent and "
+            "utility splits, gas firing, water loss, coastal discharge, metal forms, fine dust, plant life, waste "
+            "routes and the sales split are proxies. Exclude minor additives without doses, further processing "
+            "of coproducts and external freight."
+        ),
+        "evidence": [
+            _TITANIUM_BREF + "#page=206 (European Commission LVIC-S, Figure 3.6 and Table 3.50, Grimsby 2002)",
+            _TITANIUM_BREF
+            + "#page=196 (Tables 3.35–3.40 and 3.49, sections 3.3.2.10 and 3.4, reagent and utility basis)",
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=6606599&stockid=300891 "
+            "(Huiyun prospectus, pp. 1-1-289–290, 2017–2019 pigment, ferrous sulfate and gypsum revenue)",
+            "https://paperzz.com/doc/6945178/the-carbon-footprint-of-titanium-dioxide-pigment "
+            "(TDMA, coproduct allocation by economic value)",
+            "https://aei.pitt.edu/45318/1/A7062.pdf#page=180 (Grimsby ilmenite route and Humber discharge)",
+            "https://www.huntsman.com/investors/financials/sec-filings/content/0001047469-03-022271/a2113315zs-4.htm "
+            "(2003 filing, Grimsby capacity)",
+            _TITANIUM_WATER,
+            _TITANIUM_STEAM,
+            "UVEK 2025, 1 MW industrial gas furnace for combustion factors and heat, Swiss disposal proxies.",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_chloride_pigment_processing():
+    """Process supplied natural rutile to one kg of dry pigment, recycling chlorine on site."""
+    # EU averages include indirect recycling on some lines. Pair the
+    # lower chlorine and lime rates with the higher grade natural feed.
+    chlorine = 0.114
+    hcl = (0.10 + 0.0037) / 1000
+    stack = 0.003 / 1000
+    chloride = chlorine - stack - hcl * 35.45 / 36.46
+    # The 2002 purge proxy also serves exported tetrachloride. Allocate
+    # its share by contained Ti before using it on the pigment line.
+    nitrogen = 0.539 / (1 + 0.110 * 79.866 / 189.68)
+    power = 2.3 + 2.6 + 1.7
+    steam = 2.4 + 6.9
+    gas = 3.2 + 5.7
+    intake = (21.49 + 11.0) / 1000
+    evaporation = 2460.709 / 1e6
+    # Use the survey for individually reported effluent metals and
+    # Greatham 2002 for the species grouped under other metals.
+    effluent = (
+        ("Iron ion", 2.3),
+        ("Mercury II", 8.56e-6),
+        ("Cadmium II", 5.76e-5),
+        ("Titanium ion", 0.6),
+        ("Manganese II", 0.5),
+        ("Vanadium V", 0.02),
+        ("Chromium III", 0.002),
+        ("Zinc II", 0.005),
+        ("Nickel II", 0.001),
+        ("Copper ion", 0.001),
+        ("Suspended solids, unspecified", 4.64),
+    )
+    return {
+        "name": "Titanium dioxide pigment, chloride processing of supplied rutile, at plant",
+        "reference product": "chloride pigment processing",
+        "unit": "kilogram",
+        "location": "RER",
+        "inputs": [
+            material("Petroleum coke, at refinery", 0.366),
+            material("Chlorine, gaseous, membrane cell, at plant", chlorine),
+            material("Quicklime, milled, loose, at plant", 0.091, "CH"),
+            material("Lubricating oil, at plant", 0.005),
+            material("Oxygen, liquid, at plant", 0.467),
+            material("Nitrogen, liquid, at plant", nitrogen),
+            material("Silica sand, at plant", 0.049, "DE"),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", 0.104 * 0.50),
+            material("Electricity, medium voltage, at grid", power / 3.6, unit="kilowatt hour"),
+            material("Steam, for chemical processes, at plant", steam / 2.69),
+            material("Natural gas, low pressure, at consumer", gas, unit="megajoule"),
+            material("Chemical plant, organics", plant_units(465_000 / 5), unit="unit"),
+            release("Water, unspecified natural origin", intake, ("natural resource", "in water"), "cubic meter"),
+            release("Water", evaporation, ("air",), "cubic meter"),
+            release("Water", intake - evaporation, ("water", "ocean"), "cubic meter"),
+            release("Chloride", chloride, ("water", "ocean")),
+            *(release(name, mass / 1000, ("water", "ocean")) for name, mass in effluent),
+            release("Heat, waste", power + 0.98 * gas, unit="megajoule"),
+            # Table 3.19 includes the chlorination off-gas burner.
+            # Only finishing gas needs an additional CO2 term.
+            release("Carbon dioxide, fossil", 0.923 + 5.7 * 0.056),
+            release("Methane, fossil", gas * 6e-6),
+            release("Dinitrogen monoxide", gas * 3.833e-8),
+            release("Carbon monoxide, fossil", 0.159),
+            release("Carbonyl sulfide", 0.00239, ("air",)),
+            release("Chlorine", stack),
+            release("Hydrochloric acid", hcl),
+            release("Sulfur dioxide", (1.14 + 0.14) / 1000),
+            release("Nitrogen oxides", (0.008 + 0.10 + 0.020) / 1000),
+            release("Particulate Matter, < 2.5 um", (0.002 + 0.158) / 1000),
+            material(
+                "xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill", 0.200 / 0.44, "CH"
+            ),
+        ],
+        "rationale": (
+            "Use the European survey from chlorination through purification, oxidation, finishing and effluent "
+            "treatment. The CLIC foreground supplies natural rutile. Match its grade to low chlorine make-up and lime "
+            "use. Return oxidation chlorine internally, decompose hypochlorite and send residual chloride to the "
+            "coastal outfall. Assume mineral oil, sand scouring, 50% caustic solution, nitrogen purge and lime "
+            "neutralisation. Treat the rutile-route waste estimate as dry solids. Use Swiss wet residue disposal. "
+            "The survey includes older indirect recovery, mixed ores and start-up emissions. Gas supplies, drying "
+            "losses, trace metal forms, fine dust, plant capacity and life are proxies. Omit minor finishing agents "
+            "without doses, export credits and external freight. No sale or separate purchase of tetrachloride."
+        ),
+        "evidence": [
+            _TITANIUM_BREF + "#page=159 (European Commission LVIC-S, Tables 3.5 and 3.8–3.29, Figure 3.3, "
+            "sections 3.2.2, 3.2.3 and 3.4.2.1)",
+            "https://www-pub.iaea.org/MTCD/Publications/PDF/TRS419_web.pdf#page=164 "
+            "(IAEA TRS 419, chloride process waste per tonne of pigment with rutile feed)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (section 7, neutralised spray vessel solids)",
+            _TITANIUM_WATER,
+            _TITANIUM_STEAM,
+            "UVEK 2025, industrial gas furnace factors, liquid gas supplies and chloride process disposal.",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_kroll_processing():
+    """Split an integrated Kroll plant at the purified tetrachloride hand-off."""
+    # Jinda's 3.96 kg/kg design ratio is also the ratio in both CLIC
+    # publications. Gao Table 2 separates the three electricity loads.
+    precursor = 3.96
+    power = 20 * 2.55 / (2.55 + 4.85 + 14.5)
+    sponge = 20 - power
+    # NIMS p. 39, tonnes per 500 t of sponge. Allow for the shortfall
+    # between reported cell outputs and the chlorine in its inputs.
+    recovered = 1940 * 70.90 / 95.21 + 37 - 125
+    chlorine = (1592 - recovered) / 500
+    coke = 165 / 500
+    residue = 0.330
+    # Keep magnesium losses and chloride salts in the recovery stage.
+    # Use the low end of HJ 983 for the cell, and Gao for reduction.
+    cell_slag = 0.080
+    salt = cell_slag * (0.065 + 0.22 + 0.47)
+    solid = cell_slag - salt + 0.093 + 100 / 20_000
+    # Scale Zunyi's purification and tank controls to a kg of TiCl4.
+    # Count only net chlorine in the external streams of the whole loop.
+    cl = (0.08 + 0.08) / 83_700
+    hcl = (0.12 + 0.16) / 83_700
+    cell_cl = (0.33 + 0.14) / 20_000
+    cell_hcl = (0.53 + 0.22) / 20_000
+    losses = precursor * (cl + hcl * 35.45 / 36.46) + cell_cl + cell_hcl * 35.45 / 36.46
+    # Residual chlorine to recovered acid and high-salt liquor. No
+    # avoided production. Credit neither stream against virgin purchases.
+    acid = 0.513 * 0.20
+    acid_chlorine = acid * 35.45 / 36.46
+    bound = residue * 0.187 + cell_slag * 0.065 * 70.90 / 95.21
+    liquor = (chlorine - losses - bound - acid_chlorine) / (0.0965 * 35.45 / 74.44 + 0.0763 * 35.45 / 58.44)
+    # Derive caustic as active NaOH from all sodium salts and free
+    # alkali in Pangang W8-2. The recovery step releases the carbonate.
+    caustic = liquor * (40 * (0.0965 / 74.44 + 0.0763 / 58.44 + 2 * 0.0197 / 105.99 + 2 * 0.004 / 126.04) + 0.0133)
+    carbonate = liquor * 0.0197 * 44.01 / 105.99
+    water = liquor * (1 - 0.0965 - 0.0763 - 0.0197 - 0.0133 - 0.004) + acid * 4 - caustic
+    # Use Zunyi's circulating systems for evaporation only. The
+    # separate liquor treatment accounts for its own condensate.
+    cooling = 84 * 365 / (83_700 * 1000)
+    cell_cooling = 9 * 365 / (20_000 * 1000)
+    evidence = [
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_854 (Kogi, section 3.1 and abstract, Japanese power "
+        "and carbon balance)",
+        "https://doi.org/10.1016/j.jclepro.2017.09.240 (Gao et al., Table 2, stage electricity shares, make-up "
+        "magnesium, reduction residue and recovered acid)",
+        "https://pdf.dfcfw.com/pdf/H2_AN202606171823631590_1.pdf#page=120 (Jinda, 2025 reduction ratio, plant "
+        "power and output)",
+        "https://www.jstage.jst.go.jp/article/matertrans/58/3/58_MK201634/_pdf (Osaka Titanium, sections 2–3, "
+        "recovery loop and finishing)",
+        "https://sthj.guizhou.gov.cn/zwgk/zdlyxx/hjpj/jsxmslgs/202502/P020250221347566355527.pdf#page=85 "
+        "(Zunyi, sections 4.1 and 4.2, consumables, releases and cooling)",
+        "https://circular-industries.net/download/2531/ (NIMS, pp. 37–39, integrated Kroll balance)",
+        "https://patents.google.com/patent/CN104651621B/en (Pangang, paragraph 32, salt slag assay)",
+        "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wrfzjszc/201812/W020181204315090471649.pdf#page=44 (HJ "
+        "983–2018, Appendix B, electrolysis slag)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT (EPA, sections 7.2.2–7.2.3, dry chlorination "
+        "sludge and chloride assay)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48"
+        "c78f4ffdd699dbf214.pdf#page=230 (Pangang W8-2, spent caustic composition)",
+    ]
+    return {
+        "clic-rutile-tetrachloride-processing": {
+            "name": "Titanium tetrachloride, chlorination and purification of supplied rutile, at plant",
+            "reference product": "titanium tetrachloride processing",
+            "unit": "kilogram",
+            "location": "JP",
+            "inputs": [
+                material("Electricity, medium voltage, at grid", power / precursor, "JP", "kilowatt hour"),
+                material("Petroleum coke, at refinery", coke / precursor),
+                material("Chlorine, gaseous, membrane cell, at plant", chlorine / precursor),
+                material("Lubricating oil, at plant", 0.005 * 79.866 / 189.68),
+                material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic / precursor),
+                material("Chemical plant, organics", plant_units(12_000) * (power / 20) / precursor, unit="unit"),
+                release(
+                    "Water, river",
+                    cooling + water / (1000 * precursor),
+                    ("natural resource", "in water"),
+                    "cubic meter",
+                ),
+                release("Water", cooling, ("air",), "cubic meter"),
+                release("Heat, waste", 3.6 * power / precursor, unit="megajoule"),
+                release("Carbon dioxide, fossil", (0.75 - carbonate) / precursor),
+                release("Carbon monoxide, fossil", 0.27 / precursor),
+                release("Chlorine", cl),
+                release("Hydrochloric acid", hcl),
+                material(
+                    "xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill",
+                    residue / 0.44 / precursor,
+                    "CH",
+                ),
+                {"recipe": "clic-kroll-scrubber-liquor-salt-recovery", "amount": liquor / 1000 / precursor},
+            ],
+            "rationale": (
+                "Start with the foreground rutile and end at purified tetrachloride. Use the chlorination and refining "
+                "share of integrated Japanese power. Model coke, fresh chlorine after internal recovery, oil for vanadium "
+                "removal, distillation, cooling and gas washing. Estimate caustic and salt recovery from the residual "
+                "chlorine balance after acid recovery, sludge and air losses. Deduct captured carbonate from stack carbon. "
+                "Assume the carbon monoxide leaves without further oxidation. The oil dose, Chinese scrubbing and "
+                "cooling data, US residue, Swiss disposal and capacity scaling are proxies. No ore, pigment oxidation, "
+                "market delivery, magnesium electrolysis or credit for recovered acid, salts or water."
+            ),
+            "evidence": [
+                *evidence,
+                _TITANIUM_BREF + "#page=160 (Table 3.12, mineral oil for tetrachloride purification)",
+                "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (section 7, chloride residue disposal proxy)",
+                *PLANT_EVIDENCE,
+            ],
+        },
+        "clic-kroll-sponge-processing": {
+            "name": "Titanium sponge, reduction and finishing of supplied tetrachloride, at plant",
+            "reference product": "titanium sponge processing",
+            "unit": "kilogram",
+            "location": "JP",
+            "inputs": [
+                material("Electricity, medium voltage, at grid", sponge, "JP", "kilowatt hour"),
+                material("Magnesium, at plant", 0.041),
+                material("Argon, liquid, at plant", 209_335 * 1.784 / 20_000_000),
+                material("Calcium chloride, CaCl2, at plant", 220 * 0.94 / 20_000),
+                material("Sodium chloride, powder, at plant", cell_slag * 0.22),
+                material("Potassium chloride, as K2O, at regional storehouse", cell_slag * 0.47 * 0.60),
+                material("Sulphuric acid, liquid, at plant", 680 * 0.98 / 20_000),
+                {"recipe": "clic-araxa-furnace-graphite-electrode", "amount": 50 / 20_000},
+                material("Refractory, basic, packed, at plant", 100 / 20_000, "DE"),
+                material("Chemical plant, organics", plant_units(12_000) * (sponge / 20), unit="unit"),
+                release("Water, river", cell_cooling, ("natural resource", "in water"), "cubic meter"),
+                release("Water", cell_cooling, ("air",), "cubic meter"),
+                release("Heat, waste", 3.6 * sponge, unit="megajoule"),
+                release("Chlorine", cell_cl),
+                release("Hydrochloric acid", cell_hcl),
+                release("Particulate Matter, < 2.5 um", 0.02 / 1000, ("air",)),
+                material("Disposal, salt tailings potash mining, 0% water, to residual material landfill", salt, "CH"),
+                material("Process-specific burdens, residual material landfill", solid, "CH"),
+                material("Residual material landfill facility", solid / 480_000_000, "CH", "unit"),
+            ],
+            "rationale": (
+                "Reduce the separately supplied tetrachloride under argon, vacuum distil, crush and sort sponge. "
+                "Assign magnesium chloride electrolysis and chlorine drying here once. Return both products internally. "
+                "The paired chlorination service covers shared gas washing and net chlorine. Use integrated Japanese "
+                "power with Chinese stage shares, net magnesium purchase, purge, cell and cooling proxies. Treat the "
+                "reported argon as normal gas volume. Separate soluble salt from mineral waste. The residue split, "
+                "electrode and refractory grades, infrastructure and Swiss disposal are estimates. No purchased "
+                "tetrachloride, ore processing, remelting, alloying or delivery."
+            ),
+            "evidence": [
+                *evidence,
+                "UVEK 2025, KCl as 60% K2O, bulk magnesium and Swiss landfill proxies.",
+                *PLANT_EVIDENCE,
+            ],
+        },
+    }
+
+
+def reviewed_pangang_concentrate():
+    """Allocate one joint mine and smelter operation to a kilogram of iron concentrate."""
+    # Liao S1–S2: one kilogram of titanium concentrate also yields ten
+    # kilograms of iron concentrate. The smelter processes only the former.
+    ore = 23.32
+    iron = 10
+    smelt = 600_000
+    slag = 330_000 / smelt
+    metal = 170_000 / smelt
+    # Anning's 2017–19 realised 55% concentrate prices and Lomon Billions'
+    # joint high-slag/pig-iron project prices (yuan/t). No avoided products.
+    price = (330.91 + 246.86 + 340.53) / 3
+    share = price / (iron * price + slag * 5100 + metal * 1533)
+
+    # MMAC, October 2007, Pangang. Mine power per tonne moved includes
+    # stripping. The iron mill reports power and make-up per tonne fed.
+    # Gao Table 1 adds secondary magnetic separation and flotation.
+    power = (ore * ((1 + 1.99) * 1.47 + 26.63) + 182) / 1000
+    water = ore * 0.62
+    # Replace Gao's secondary-stage diesel with the unburned auxiliary
+    # collector in the Panzhihua trial (Fig. 2 and Table 9).
+    flotation = 1 / 0.2226
+    diesel = ore * 4.81e-4 + iron * 8.64e-6 + 63.756 / smelt
+    # Pangang also removes a small sulfur-cobalt fraction from the
+    # desulfurisation stream. No separate sales value is assumed for it.
+    tailings = ore - iron - 1 - 20_000 / 520_000
+    pond = tailings * 3.5e6 / 180e9
+    land = ("natural resource", "land")
+    ground = ("natural resource", "in ground")
+    titanium = 0.1025 * 47.867 / 79.866
+    vanadium = 0.0032 * 2 * 50.9415 / 181.88
+
+    # Meililin Table 4.1-6 and section 7.7. Net grid purchase excludes
+    # power from recovered furnace gas. The separate air plant supplies
+    # both gases at a minimum of 0.6 MPa. Use Hebei low-pressure equivalents.
+    grid = 899_271_100 / (1000 * smelt)
+    gas = (49_104_000 * 0.171 + 148_500) / (1000 * smelt)
+    power += gas * 0.531
+    cooling = gas * 768_000 / (24 * 30_000)
+    process = 10_897.4 * 330 / smelt
+
+    # MEE 0810: open pit and magnetic iron concentration with bag
+    # filters. Meililin 4.3-15 to 17: gas engines and tapping vs handling.
+    thermal = (1.74 + 6.68 + 1.4) / smelt
+    dust = (ore * 0.014 + iron * 1.71 * 0.05) / 1000 + 76.69 / smelt - thermal
+    # Approximate size fractions from UVEK's iron mine and electric steel.
+    inputs = [
+        release("Iron", ore * 0.318, ground),
+        release("Titanium", ore * titanium, ground),
+        release("Vanadium", ore * vanadium, ground),
+        release("Gangue", ore * (1 - 0.318 - titanium - vanadium), ground),
+        material("Blasting", ore * 1409.77 / 10_000_000),
+        material("Mine, iron", ore * 8.3333e-13, "GLO", "unit"),
+        material("Recultivation, iron mine", ore * 1.7006e-6, "GLO", "square meter"),
+        release("Occupation, mineral extraction site", ore * 0.00012, land, "square meter-year"),
+        release("Transformation, from unknown", ore * 2.1258e-6 + pond, land, "square meter"),
+        release("Transformation, to mineral extraction site", ore * 2.1258e-6, land, "square meter"),
+        release("Transformation, to dump site", pond, land, "square meter"),
+        release("Occupation, dump site", pond * 50, land, "square meter-year"),
+        material("Steel, low-alloyed, at plant", ore * (0.93 + 0.10) / 1000),
+        material("Sulphuric acid, liquid, at plant", flotation * (0.8 + 1.4) / 1000),
+        {"recipe": "clic-fankou-delivered-sodium-butyl-xanthate-powder", "amount": flotation * 0.0002},
+        material("Soap, at plant", flotation * 0.0024),
+        material("Diesel, at refinery", flotation * 0.0011),
+        material("Natural gas, burned in industrial furnace 1MW", 0.000177 * 36, "CH", "megajoule"),
+        material("Transport, freight, lorry, fleet average", 80 / 1000, unit="ton kilometer"),
+        material("Electric arc furnace converter", (slag + metal) / (500_000_000 * 50), unit="unit"),
+        material("Hard coal coke, at plant", 66_000 * 28.6 / smelt, "GLO", "megajoule"),
+        {"recipe": "clic-araxa-furnace-graphite-electrode", "amount": 4950 / smelt},
+        material("Ammonia, steam reforming, liquid, at plant", 209 * 0.20 / smelt),
+        material("Quicklime, milled, packed, at plant", 117 / smelt, "CH"),
+        {"recipe": "clic-tailings-polyacrylamide-powder", "amount": 30 / smelt},
+        material("Refractory, basic, packed, at plant", 500 / smelt, "DE"),
+        material("Lubricating oil, at plant", (88 + 47) / smelt),
+        material("Disposal, used mineral oil, 10% water, to hazardous waste incineration", 50 / smelt, "CH"),
+        material("Diesel, burned in building machine, average", diesel * 42.652, "CH", "megajoule"),
+        material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+        material("Electricity, high voltage, at grid", grid, "CN", "kilowatt hour"),
+        release("Heat, waste", (power + grid) * 3.6, unit="megajoule"),
+        release("Water, unspecified natural origin", water / 1000, ("natural resource", "in water"), "cubic meter"),
+        material("Tap water, water balance according to MoeK 2013, at user", process + cooling, "CN"),
+        release("Water", (process + cooling * 576 / 768) / 1000, ("air",), "cubic meter"),
+        release("Carbon dioxide, fossil", (188_892 + 18_131.85) / smelt),
+        release("Sulfur dioxide", 23.59 / smelt),
+        release("Nitrogen oxides", 44.96 / smelt),
+        release("Ammonia", 4.08 / smelt),
+        release("Particulate Matter, < 2.5 um", dust * 0.05 + thermal * 0.425),
+        release("Particulate Matter, > 2.5 um and < 10um", dust * 0.45 + thermal * 0.425),
+        release("Particulate Matter, > 10 um", dust * 0.50 + thermal * 0.15),
+    ]
+    return {
+        "name": "Iron ore concentrate, vanadium-bearing, joint mine and titanium slag operation, at plant",
+        "reference product": "iron ore concentrate",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [{**item, "amount": item["amount"] * share} for item in inputs],
+        "rationale": (
+            "Supply one kg of vanadium-bearing iron concentrate for Zhang's pellet and sinter. Liao's 23.32 kg ore "
+            "lot gives 10 kg of iron concentrate and 1 kg of titanium concentrate. Only the titanium stream travels "
+            "80 km for smelting. Share mining, separation, tailings storage, slag production and direct releases among "
+            "the iron concentrate, slag and pig iron by their estimated sales value. Use Meililin's 47.52% feed and "
+            "85% slag design to avoid the excessive titanium recovery implied by combining Liao's two feed bases. "
+            "Use local mill make-up, recirculation and historical pond area. Keep rock on site. No wastewater outfall "
+            "or credit for recovered materials is assumed. Prices, furnace performance and dust controls are regional "
+            "proxies. This does not establish the actual furnace, historical allocation or long-term tailings releases."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-012-0429-4 (Liao et al., Tables S1–S2 and transport to the slag plant)",
+            "https://patentimages.storage.googleapis.com/0f/e3/ab/c25fe7d3e3b3af/CN107448776A.pdf#page=4 "
+            "(Pangang, paragraph 23, Midi iron concentrate specification)",
+            "https://www.mmac.org.cn/UploadFile/NewsFile/kten_upload_2013-05-28-14-16-03.pdf#page=35 "
+            "(October 2007 Pangang open pit and beneficiation figures, pp. 35–36, 39 and 41)",
+            "https://doi.org/10.1016/j.jclepro.2017.09.240 (Gao et al., Table 1, mining fuel and secondary separation)",
+            "https://doi.org/10.3390/min7010013 (Figure 2, section 3.2 and Table 9, Panzhihua flotation)",
+            "https://artefacts-discovery.researcher.life/full_text_files/DA-2/63/6301cd92811a3674b1a895e27c8c0d42/"
+            "full_text/bZMEaW4T8kmqTKs4r0vaiVyWBoJFA88qrDL7t253EOI%3D.pdf#page=5 (Figure 6, butyl xanthate)",
+            "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=4827 (Pangang flotation, 2012 outputs)",
+            "https://static.cninfo.com.cn/finalpage/2015-04-29/1200935576.PDF#page=37 "
+            "(Pangang water reuse and the rainy season exception)",
+            "https://www.csm.org.cn/col/col6322/art/2023/art_28f5cc03e9574b858b1726f00204bdcb.html "
+            "(Majiatian footprint, operation and closure)",
+            "https://www.sciencedirect.com/science/article/pii/S0048969723036914 (Majiatian deposited mass)",
+            "https://www.mee.gov.cn/uplodfile/0810%E9%93%81%E7%9F%BF%E9%87%87%E9%80%89%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=8 "
+            "(MEE 0810, Tables 1–3, mine and magnetic mill dust)",
+            "https://sthjt.sc.gov.cn/sthjt/c103939/2024/5/6/d0b106a437764cfe948192e20bc2e86f/files/%E5%85%AC%E7%A4%BA%E6%9C%AC.pdf#page=134 "
+            "(Meililin, Tables 4.1-6–7, 4.3-15–17 and 4.4-1–5, sections 4.1.4 and 7.7, plant balances and emissions)",
+            "https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13 "
+            "(Hebei air separation survey, Tables 2–3, low-pressure nitrogen and oxygen)",
+            "https://img.zjw.cn/u/cms/www/202409/24163210or1i.pdf#page=255 (Qujing air plant, section 3.3.5.8, water)",
+            "https://static.cninfo.com.cn/finalpage/2020-03-17/1207377169.PDF#page=144 "
+            "(Anning, realised prices for vanadium-bearing concentrate, 55% iron)",
+            "https://static.cninfo.com.cn/finalpage/2020-09-30/1208513729.PDF#page=93 "
+            "(Lomon Billions, slag market quotations and paired slag and pig iron prices)",
+            "UVEK 2025, Iron ore, 46% Fe, at mine (land, restoration, mine equipment and dust split), Steel, electric, "
+            "low-alloyed, at plant (thermal dust split), Electric arc furnace converter (throughput), Hard coal coke, "
+            "at plant (energy basis) and Natural gas, high pressure, at consumer (net heating value).",
+        ],
+    }
+
+
+def reviewed_spodumene_ore():
+    """Complete BAT4EVER's combined mine and mill per kg of dry ore charged."""
+    # Kelly Table 4 gives fuel, water and two reagents for the whole
+    # operation. Use one kg of concentrate here, then divide by its ore.
+    ore = 4.5
+    rock = ore * (14 - 2) / 2
+    # Table 14-4, chemical grade plant 2. Weight 2022 and the first
+    # half of 2023 by ore processed, not shipments or mine production.
+    grade = (1_999_006 * 0.0196 + 1_037_617 * 0.0218) / 3_036_623
+    mineral = ore * grade / 0.0803
+    ground = ("natural resource", "in ground")
+    land = ("natural resource", "land")
+    # Khakmardan Table 2. Scale the explosive use by rock moved.
+    # Figure 2 already includes the waste dumps and tailings ponds.
+    explosives = (ore + rock) * 0.00475 / (4.11 + 9.33)
+    # Greenbushes S2-only 2028 study. Controlled fugitive dust in
+    # kg/year divided by kg of material moved. Keep the bins disjoint.
+    moved = (ore + rock) / 22e9
+    balls = 0.0156
+    dense_medium = 0.000484
+    inputs = [
+        release("Spodumene", mineral, ground),
+        release("Gangue", ore - mineral, ground),
+        release("Basalt", rock, ground),
+        material("Explosives, tovex, at plant", explosives, "CH"),
+        release("Carbon dioxide, fossil", explosives * 0.17),
+        release("Carbon monoxide, fossil", explosives * 0.012),
+        release("Nitrogen oxides", explosives * 0.0002),
+        release("Particulate Matter, < 2.5 um", moved * 282_068),
+        release("Particulate Matter, > 2.5 um and < 10um", moved * (1_880_448 - 282_068)),
+        release("Particulate Matter, > 10 um", moved * (4_317_994 - 1_880_448)),
+        material("Steel, electric, low-alloyed, at plant", balls, "CH"),
+        material("Hot rolling, steel", balls),
+        material("Fatty acids, from vegetarian oil, at plant", 0.0022),
+        material("Propylene glycol, liquid, at plant", 0.00022),
+        {"recipe": "clic-tailings-polyacrylamide-powder", "amount": 0.000245},
+        {"recipe": "clic-ferrosilicon-75-chinese-procurement", "amount": dense_medium * 0.15 / 0.75},
+        material("Steel, electric, unalloyed, at plant", dense_medium * 0.80, "CH"),
+        material("Industrial machine, heavy, unspecified, at plant", ore * 0.000231),
+        material("Conveyor belt, at plant", 3.91e-7, unit="meter"),
+        material("Building, hall", (0.309 + 1.2) / 1e6, "CH", "square meter"),
+        material("Building, multi-storey", (4.36 + 22) / 1e6, unit="cubic meter"),
+        release("Occupation, mineral extraction site", 4.06e-3, land, "square meter-year"),
+        release("Occupation, industrial area", 5.54e-3, land, "square meter-year"),
+        release("Transformation, from forest, unspecified", (0.188 + 0.064) / 1000, land, "square meter"),
+        release("Transformation, to mineral extraction site", 0.188e-3, land, "square meter"),
+        release("Transformation, to industrial area", 0.064e-3, land, "square meter"),
+    ]
+    return {
+        "name": "Spodumene ore, Australian mine and concentration inputs excluding foreground purchases",
+        "reference product": "spodumene ore, mine and mill complement",
+        "location": "AU",
+        "unit": "kilogram",
+        "inputs": [{**item, "amount": item["amount"] / ore} for item in inputs],
+        "rationale": (
+            "One kg of the 4.5 kg ore charge for one kg of concentrate in CLIC 3870. Use a Greenbushes proxy. "
+            "The published low grade cannot supply the lithium in the product. The plant processed 4.49 kg of "
+            "ore per kg of concentrate at 2.04% lithium oxide in the feed and about 6% in concentrate. "
+            "Include mining materials, wear steel, flotation, dewatering, dust and the site footprint including "
+            "on-site storage of 27 kg of rock and 3.5 kg of dry residues per kg of concentrate. Keep the combined "
+            "diesel, fresh water, soda ash and dispersant in the foreground. No additional grid power, disposal "
+            "or recovery credit. The feed grade, powder, steel forming, plant equipment, dust and land are estimates. "
+            "No site-specific long-term runoff or closure inventory."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/12724733/files/bat4everDB.xlsx (0.Li rows 4–17, 33 and 133)",
+            "https://doi.org/10.1016/j.resconrec.2021.105762 (Kelly et al., section 3.1, Tables 4–5 and supplement Table S.7)",
+            "https://www.sec.gov/Archives/edgar/data/915913/000091591324000016/exhibit9611231202310-k.htm "
+            "(Greenbushes, Table 14-4 and sections 15.3–15.4, feed, concentrate and on-site storage)",
+            "https://pubs.usgs.gov/bul/1027g/report.pdf#page=13 (USGS, pure spodumene lithium oxide content)",
+            "https://doi.org/10.1016/j.jclepro.2025.145123 (Khakmardan et al., Table 2, Figure 2 and sections "
+            "2.2.1–2.2.2 and 2.2.5–2.2.6, materials, site area and infrastructure)",
+            "https://www.epa.wa.gov.au/sites/default/files/Referral_Documentation/Appendix%20AF%20-%20S2_WRL_Air_Quality_Assessment.pdf#page=33 "
+            "(Talison, Tables 4-1 and 4-4, S2 only, 2028, fugitive dust)",
+            "https://www.dcceew.gov.au/sites/default/files/documents/explosives-detonation-and-firing-ranges.pdf#page=15 "
+            "(Australia NPI, Table 7, average CO and water gel emulsion NOx)",
+            "https://www.firstmininggold.com/_resources/environmental-assessment/appendices/Appendix-I-1_GHG-Assessment.pdf?v=040209#page=19 "
+            "(Springpole, supplier estimate of carbon dioxide for emulsion)",
+            "https://www.industry.gov.au/sites/default/files/adc/public-record/569_-_011_-_verification_report_-_australian_industry_-_commonwealth_steel_pty_ltd_trading_as_molycop.pdf#page=8 "
+            "(Molycop Australia, section 2.1.1, electric steel and hot forming of grinding media)",
+            "https://www.wbrl.co.uk/atomised-ferro-silicon/atomised-ferro-silicon-15 "
+            "(Westbrook, dense medium from 75% ferrosilicon and steel)",
+            "https://www.epa.wa.gov.au/sites/default/files/Referral_Documentation/Supporting%20Report.pdf#page=91 "
+            "(Talison, waste rock and tailings geochemistry)",
+            "UVEK 2025, Spodumene, at plant, heavy equipment only. Use native explosive supply before detonation.",
+        ],
+    }
+
+
+def reviewed_genesis_lithium_recovery(*, lithium_air):
+    """Keep the allocated wet stage after mechanical separation in GENESIS."""
+    # Power per kg entering the separator, including compressed air.
+    if lithium_air:
+        chemistry = "lithium-air"
+        mechanical = (1.02 + 54.263) / 2266.63
+        residue = (
+            "Remove the inert residue because the aircraft separately sends the combined unrecovered "
+            "solids to landfill. "
+        )
+        worksheets = "2050 PEMFC and SOFC, rows 91–93 and 104–110"
+        engineering = "Li-air, EoL rows 224–234, separated fractions and carbon reuse"
+    else:
+        chemistry = "lithium-sulfur"
+        mechanical = (1.3 + 70.686) / 2492.84
+        residue = (
+            "Keep the plant's own residue treatment because the separate slag row covers only copper and "
+            "aluminium recovery. The workbook leaves the actual fate of the other concentrate solids unspecified. "
+            "This proxy cannot establish their hazard or final destination. Pyrolysis and sulfur dioxide remain "
+            "in the aircraft inventory. "
+        )
+        worksheets = "2040 GT and PEMFC, rows 90–95, 106–108 and 120–126"
+        engineering = "Li-S, EoL tables D and E, thermal step, separate metal and active fractions"
+    inputs = [
+        material("Disposal, Li-ions batteries, hydrometallurgical", 1, "GLO"),
+        material("Transport, freight, lorry, fleet average", -0.5, "RER", "ton kilometer"),
+        material("Disposal, paper, 11.2% water, to municipal incineration", -0.065, "CH"),
+        material("Disposal, plastics, mixture, 15.3% water, to municipal incineration", -0.065, "CH"),
+        material("Electricity, medium voltage, production ENTSO-E, at grid", -mechanical, "ENTSO-E", "kilowatt hour"),
+        release("Heat, waste", -3.6 * mechanical, ("air", "urban air close to ground"), "megajoule"),
+    ]
+    if lithium_air:
+        inputs.insert(4, material("Disposal, inert waste, 5% water, to construction waste landfill", -0.202, "CH"))
+    return {
+        "name": f"Lithium recovery, wet treatment of separated {chemistry} concentrate, allocated service",
+        "reference product": f"allocated hydrometallurgical treatment, {chemistry} concentrate",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": inputs,
+        "rationale": (
+            "One kg of the wet treatment service already allocated to lithium by GENESIS. The workbook uses "
+            "the lithium and cobalt salt outputs from the Recupyl reference plant to split the treatment burden. "
+            "Use the recorded quantity once. UVEK assigns all burdens to disposal. Remove its collection trip and "
+            "paper and plastic sorting waste because the input is already separated. "
+            f"{residue}"
+            "Keep gypsum from neutralisation, chemicals, water, infrastructure and process emissions. Estimate "
+            "the mechanical share of the combined 0.14 kWh from the published separator and compressed air demand "
+            "per kg of modules and subtract the corresponding waste heat. The power split and use of a conventional "
+            "cell process for this future chemistry are uncertain. No additional metal processing or recycling credit."
+        ),
+        "evidence": [
+            f"https://doi.org/10.5281/zenodo.8250228 (GENESIS battery end of life, {worksheets})",
+            f"https://doi.org/10.5281/zenodo.8155003 (GENESIS {engineering})",
+            "https://doi.org/10.1016/j.jclepro.2023.140314 (Thonemann et al., section 2.3.4.2, "
+            "battery dismantling and separation, future recovery assumptions)",
+            "https://alpiba.org/dwn/int_erm_reino_unido_2006.pdf#page=76 "
+            "(Fisher et al. 2006, Figure 1.4 and Table 2.27, Recupyl plant inputs, salt outputs and wastes)",
+            "https://doi.org/10.1111/jiec.13021 (Mohr et al., supporting information 1, pp. 9–12, "
+            "Table S1.6, separation of nonferrous metals and cell plastics, limits of extrapolation)",
+            "UVEK 2025, Disposal, Li-ions batteries, hydrometallurgical (GLO), full disposal allocation, "
+            "Fisher plant data, added freight, residual waste destinations and heat balance.",
+        ],
+    }
+
+
+def reviewed_pidgeon_fuel():
+    """Return one MJ of fuel used in the 2019 Chinese Pidgeon production mix."""
+    # IMA 2020, Tables 1, 2 and 4. Each column describes a different
+    # group of plants. Only the last group calcines with powdered coal.
+    weights = [tonnes / 968_500 for tonnes in (62_500, 619_700, 211_300, 75_000)]
+    volumes = [
+        (1.30 + 3.00 + 0.50) * weights[0],
+        (5.80 + 6.50 + 0.95) * weights[1],
+        (4.82 + 7.76 + 0.80) * weights[2],
+        (1.20 + 0.11) * weights[3],
+    ]
+    energy = [v * lhv for v, lhv in zip(volumes, (16.35, 8.14, 5.39, 36.63), strict=True)]
+    coal_mj = (27.811 - 0.30 * 3.6) * weights[3]
+    total = sum(energy) + coal_mj
+    # IMA 2013, Tables 4 and 7. Pass through CO2 and oxidise CO, CH4
+    # and ethylene-equivalent hydrocarbons at 298.15 K and one atmosphere.
+    composition = (
+        (0.035, 0.145, 0.240, 0.023),
+        (0.026, 0.106, 0.142, 0.004),
+        (0.050, 0.275, 0.022, 0.003),
+        (0.005, 0.002, 0.920, 0.040),
+    )
+    gas_co2 = sum(
+        v * (co2 + 0.97 * (co + methane + 2 * ethylene)) * 44.01 / 24.4654
+        for v, (co2, co, methane, ethylene) in zip(volumes, composition, strict=True)
+    )
+    coal_co2 = coal_mj * 0.02618 * 0.93 * 44 / 12
+    calcination_co2 = 10.5 * 0.98 * 0.478
+    # The gasifier recycles the softener reject as cooling make-up.
+    gasifier_days = volumes[2] * 330 / 124_410_000
+    oven = energy[0] + energy[1]
+    # IMA localises both coal and power. Cancel only the purchases in
+    # UVEK 2025's allocated gas. Chinese delivered coal includes transport.
+    inputs = [
+        material("Coke oven gas, at plant", oven, "GLO", "megajoule"),
+        material("Hard coal mix, at regional storage", -oven * 0.04726, "UCTE"),
+        material("Transport, freight, rail", -oven * 0.0024384, "RER", "ton kilometer"),
+        material(
+            "Electricity, medium voltage, production ENTSO-E, at grid", -oven * 0.0016747, "ENTSO-E", "kilowatt hour"
+        ),
+        material("Electricity, medium voltage, production CN, at grid", oven * 0.0016747, "CN", "kilowatt hour"),
+        material("Natural gas, high pressure, at consumer", energy[3], "CN", "megajoule"),
+        material("Hard coal supply mix", 0.30 * volumes[2] + 1.40 * weights[3] + oven * 0.04726, "CN"),
+        material("Tap water, water balance according to MoeK 2013, at user", 48_750 * gasifier_days, "CN"),
+        release("Water", 15 * gasifier_days, ("air",), "cubic meter"),
+        release("Carbon dioxide, fossil", gas_co2 + coal_co2 + calcination_co2),
+        release("Nitrogen oxides", 0.02531),
+        release("Sulfur dioxide", 0.01075 * 0.10),
+        release("Particulate Matter, > 2.5 um and < 10um", 0.04389 * 0.01),
+    ]
+    for row in inputs:
+        row["amount"] /= total
+    return {
+        "name": "Pidgeon process, fuel supply, firing and calcination, at plant",
+        "reference product": "fuel used in magnesium production and refining",
+        "location": "CN",
+        "unit": "megajoule",
+        "inputs": inputs,
+        "rationale": (
+            "One MJ of the production-weighted fuel demand for Chinese Pidgeon magnesium in 2019. "
+            "The complete batch uses 95.5963 MJ per kg magnesium. Include fuel supply and site releases "
+            "from calcination, reduction and refining. Follow IMA in using allocated coke oven gas for "
+            "semi-coke gas on an energy basis, keeping the separate compositions for combustion. "
+            "The three negative inputs remove European coal, rail and power from the gas supply. "
+            "Replace them with Chinese coal including delivery, and Chinese electricity. "
+            "Model on-site producer gas with Chinese delivered coal and proxy make-up water. "
+            "Count its carbon once at firing. Include calcination of 10.5 kg dolomite at 98% purity. "
+            "The linked inventories supply the dolomite, electricity and other materials separately. "
+            "Assume bag filtration, lime scrubbing and no NOx removal. Use coarse PM10 as a proxy for "
+            "residual dust. Gas composition, water use, controls and the global coke oven proxy are uncertain. "
+            "Exclude separate gasifier auxiliaries, recovered tar credits and residue treatment."
+        ),
+        "evidence": [
+            "https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf "
+            "(IMA 2020, section 3.1.2 and Tables 1, 2 and 4, production and stage demands)",
+            "https://elib.dlr.de/87332/1/2013-12_IMA_LCA-Study_Report_Part-I-and-II_incl-summary.pdf "
+            "(IMA 2013, chapter 3, Tables 4, 5 and 7, gas supply, composition and oxidation)",
+            "UVEK 2025, Coke oven gas, at plant (GLO), energy allocation and coal, rail and power inputs. "
+            "Hard coal supply mix (CN) includes delivery.",
+            "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201311/W020190905508186169308.pdf "
+            "(China magnesium GHG guide, equation 7 and Table 2.1, dolomite and bituminous coal)",
+            "https://www.ym.gov.cn/u/cms/ymxzfxxgk/202008/28103434n7lw.pdf "
+            "(Yunnan gas station, gas output and water balance, water proxy only)",
+            "https://www.mee.gov.cn/uplodfile/3217%E9%95%81%E5%86%B6%E7%82%BC%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf "
+            "(China MEE, sector 3217, Pidgeon process, uncontrolled emissions and control efficiencies)",
+            "https://sthjt.shaanxi.gov.cn/hd/zjdc/202009/P020241204563377175364.pdf "
+            "(Shaanxi magnesium plant survey, sections 4.2 and 4.3 and Table 7.1-1, controls and dust)",
+        ],
+    }
+
+
+def reviewed_ammonia_liquid_co2():
+    """Model the displaced liquid co-product at a US ammonia plant gate."""
+    # Khimteco's second stage at 90% utilization. Design utility
+    # estimates cover the whole site, including cooling auxiliaries.
+    output = 90_000_000
+    # Danish Energy Agency Table 5: 0.26 kWh/kg rejected, half to a
+    # cooling tower. Convert the load to kg circulated for a 10 K rise.
+    inputs = utilities(
+        annual=100_000,
+        power=0,
+        heat=8_000_000 / output,
+        cooling=0.26 * 0.5 * 3600 / (4.186 * 10),
+        fresh=0,
+        wastewater=0,
+        region="US",
+    )
+    for row in inputs:
+        if row["name"] == "Electricity, medium voltage, at grid":
+            row["amount"] = 13_150_000 / output
+    inputs.append(release("Carbon dioxide, fossil", 0.01 / 0.99))
+    return {
+        "name": "Liquid carbon dioxide, from ammonia off-gas, at plant",
+        "reference product": "liquid carbon dioxide, from ammonia off-gas",
+        "location": "US",
+        "unit": "kilogram",
+        "inputs": inputs,
+        "rationale": (
+            "One kg of liquid CO2 displaced at the plant gate in the US corn ethanol reuse case. "
+            "Ammonia plants supply the original market and the CLIC description specifies liquid. "
+            "The Augusta plant sells this co-product. Treat the concentrated gas leaving ammonia production "
+            "as unburdened and add purification, drying, compression, liquefaction and plant utilities once. "
+            "Use the Khimteco design at 90,000 tonnes per year with US electricity, heat and water. "
+            "Include its building heat allowance, a cooling tower for half the rejected heat and an estimated "
+            "1% purge of the gas feed. All site electricity includes the cooling auxiliaries. "
+            "The actual displaced producer, scrubber losses, filter changes and coolant losses are unknown. "
+            "Exclude delivery, end use, avoided venting and any carbon storage credit."
+        ),
+        "evidence": [
+            "https://epd.georgia.gov/document/document/tv-719223-draft/download#page=4 "
+            "(Georgia EPD, PCS Augusta, ammonia regenerator gas, liquefaction and sale to Airgas)",
+            "https://www.osti.gov/servlets/purl/2405038 "
+            "(NETL US merchant carbon dioxide baseline, section 3.2.1 and Appendix C, incremental processing only)",
+            "https://ji.unfccc.int/UserManagement/FileStorage/1WOIJ76W5CK7DMK1ZTYILDWX7VXO0O "
+            "(Khimteco, Figure A.4-5, Tables B.1-1 and B.1-2, 2011 design output, power and heat allowance)",
+            "https://ens.dk/media/4258/download "
+            "(Danish Energy Agency, Table 5 and chapter 411, cooling split and electricity check)",
+            "https://ens.dk/sites/ens.dk/files/Analyser/version_02_-_technology_data_catalogue_for_industrial_process_heat_and_cc.pdf#page=137 "
+            "(Danish Energy Agency, version 2, liquefaction purge, 1% of input)",
+            *UTILITY_EVIDENCE[1:3],
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_magnesium_fluoride():
+    """Supply the dry electrolyte additive in RAWCLIC PR9 row 52, per kg sold."""
+    # Zhejiang Xinhuan, Tables 5.3-4, 5.3-8, 5.3-9 and 5.6-2. W3-1 in
+    # the wastewater table identifies the excess reagent as hydroxide.
+    batch = 832.13
+    acid_solution = 1340 / batch
+    powder = 781 / batch
+    liquor = 1197.99 / batch
+    fluoride = liquor * 35e-6
+    dust = 0.02 / batch
+    vent = 0.27 / batch
+    salt = 830.27 / batch + dust + fluoride * 62.302 / (2 * 18.9985)
+    acid = salt * 2 * 20.006 / 62.302 + vent
+    hydroxide = salt * 58.319 / 62.302 + 0.31 / batch
+
+    # Precipitate and wash the hydroxide. DD290862A5 example 1 gives
+    # the liquor strength, reactor productivity and retained cake liquid.
+    sulfate = hydroxide * 120.366 / 58.319
+    caustic = hydroxide * 2 * 39.997 / 58.319
+    recovered = hydroxide * 142.04 / 58.319
+    cake_water = powder * 0.47 / 0.78
+    # Use four cake volumes for countercurrent washing. Recover the
+    # evaporator condensate for washing and preparing 25% sulfate solution.
+    condensate = 3 * sulfate + caustic + 4 * cake_water - cake_water
+    surplus = caustic - cake_water
+    evaporated = cake_water + 90.59 / batch
+    # Three-effect salt recovery at 8 t/h, slurry agitation at 1.75 kW/m³,
+    # mechanical separation, and 20 kW per 100 kg/h of dryer evaporation.
+    mixing = 1.75 * (recovered / 25 + 3 * 6 / batch)
+    power = mixing + 75 / 8000 * condensate + 0.0027 * (powder + 1) + 0.2 * evaporated
+    warm = (4 * sulfate + 2 * caustic) * 3.5 * (85 - 20) / 1000
+    heat = warm + 0.45 * 2.1 * condensate + 6 * evaporated
+    cooling = 78 / 8 * condensate + salt * 120 / 62.302 / 0.04186
+    services = utilities(
+        annual=250.48,
+        power=power,
+        heat=heat,
+        cooling=cooling,
+        fresh=acid_solution - acid,
+        wastewater=liquor + surplus,
+        drying=evaporated,
+    )
+
+    # Tables 5.6-1 to 5.6-3 and 8.1-2. Allocate shared tank losses by
+    # acid consumption and the five tonnes of sludge by centrifuge flow.
+    handling = (0.004 + 0.012) * acid_solution / 1516.64
+    captured = vent * 0.95 + 0.014 * acid_solution / 1516.64
+    sludge = 5 * liquor / (1012.93 + 360.58 + 282.10)
+    lime = fluoride * 1.25 * 74.09 / 18.9985
+    bag = 0.17 / 25
+    return {
+        "name": "Magnesium fluoride, dry electrolyte additive, at plant",
+        "reference product": "magnesium fluoride, for aluminium electrolysis",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Magnesium sulphate, at plant", sulfate),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic),
+            material("Hydrogen fluoride, at plant", acid + handling + 0.014 * acid_solution / 1516.64, "GLO"),
+            material("Potassium hydroxide, at regional storage", captured * 56.106 / 20.006),
+            material("Lime, hydrated, loose, at plant", lime, "CH"),
+            material("Aluminium sulphate, powder, at plant", 0.0002 * liquor),
+            {"recipe": "clic-tailings-polyacrylamide-powder", "amount": 1e-6 * liquor},
+            material("Process-specific burdens, residual material landfill", sludge, "CH"),
+            material("Residual material landfill facility", sludge / 480_000_000, "CH", "unit"),
+            material("Packaging film, LDPE, at plant", bag * (powder + 1)),
+            material("Disposal, polyethylene, 0.4% water, to municipal incineration", bag * powder, "CH"),
+            *services,
+            release("Hydrogen fluoride", vent * 0.05),
+            release("Hydrogen fluoride", handling, ("air",)),
+            release("Particulate Matter, > 2.5 um and < 10um", dust, ("air",)),
+            release("Fluoride", fluoride * 0.1 * 0.55, ("water", "surface water")),
+            release("COD, Chemical Oxygen Demand", liquor * 400e-6 * 0.65 * 0.65 * 0.2, ("water", "surface water")),
+        ],
+        "rationale": (
+            "Make 1 kg of dry magnesium fluoride at a Chinese plant. Start with magnesium sulfate and active "
+            "caustic soda. Filter, wash and dry the hydroxide. Concentrate the sodium sulfate liquor, reuse the "
+            "condensate and give no salt credit. Neutralise the hydroxide with aqueous hydrogen fluoride. Use "
+            "Zhejiang's saleable batch, not the theoretical yield. Balance the nominal 40% acid and 99.5% "
+            "hydroxide assays against product, dust, captured gas, vent and liquid. Include flash drying, "
+            "packaging, cooling, gas scrubbing, lime and aluminium salt treatment, residual sludge placement "
+            "and wastewater handling. Scrubber liquor stays on site. Assume no additional fluoride removal "
+            "off site. Utility loads, reagent doses, packaging, dust size, sludge destination and European "
+            "feedstocks are proxies. Exclude delivery and any claim of certified impurity limits."
+        ),
+        "evidence": [
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4 (Yang et al., section 3, electrolyte additive)",
+            "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=a9d48d92-9954-4e9f-bedd-87540cf3b111&version=00.01.005 (magnesium fluoride dose)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9 row 52)",
+            "https://www.cnmn.com.cn/ALbook.pdf#page=43 (sulfate route for aluminium electrolyte additive)",
+            "https://patents.google.com/patent/CN108285161A/zh (background, magnesium sulfate route via washed intermediate)",
+            "https://patents.google.com/patent/CN101119931B/zh (example 1, sulfate precipitation, washing, 99.5% hydroxide and sodium sulfate recovery)",
+            "https://patents.google.com/patent/DD290862A5/de (example 1 and claim 1, reactor and filter sizing)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=75 (Zhejiang Xinhuan, Tables 4.1-2, 4.3-1, 5.3-1 to 5.3-9, 5.6-1 to 5.6-3 and 8.1-2)",
+            "https://www.pingquan.gov.cn/main/file/uploads/file/20150703/1435894144326_%E5%B9%B3%E6%B3%89%E9%95%BF%E5%9F%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B43.3%E4%B8%87%E5%90%A8%E9%AB%98%E7%BA%AF%E6%B0%9F%E7%9B%90%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=108 (Pingquan, Figure 3-26 and Table 3-57, independent feed cross-check)",
+            "https://patents.google.com/patent/CN111943245A/zh (Table 5, electrolyte additive composition)",
+            "https://sthjt.hunan.gov.cn/uploadfiles/201412/20141215090643127.pdf#page=72 (Hunan Haina, three-effect sodium sulfate recovery and condensate reuse)",
+            "https://aaltodoc.aalto.fi/bitstreams/a60f23d1-e6d7-42da-afe2-d7657b72184e/download#page=43 (flash dryer heat range)",
+            "https://www.qishigz.com/proinfo/30.html (flash dryer evaporation and installed power)",
+            "https://www.academia.edu/37151834/Chemical_Engineering_Design_Principles_Practice_and_Economics_of_Plant_and_Process_Design (Towler and Sinnott, Table 15.5, slurry agitation)",
+            "https://papers.acg.uwa.edu.au/d/2455_01_Chinchankar/01_Chinchankar.pdf#page=10 (filter press power benchmark)",
+            "https://www.ttbz.org.cn/upload/file/20251128/6389993388105070701479875.pdf#page=6 (sections 5.4 and 5.5, lime and flocculant ranges)",
+            "https://www.gdgooven.com/document9/3450.html (GB 50013-2018, section 9.7.5, aluminium dose cross-check)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (powder bag proxy only)",
+            "UVEK 2025, residual landfill facility and service capacity, active mass of caustic soda and hydrogen fluoride.",
+            *UTILITY_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_ronnskar_green_liquor():
+    """Replace the recovered liquor withdrawn from a Nordic kraft mill, per kg delivered."""
+    # Magnusson, Table 8. Midpoints per wet kg, using the alkali salts as
+    # sodium equivalents. Potassium replaces sodium on an equal-mole basis.
+    carbonate, sulfide, hydroxide = 0.120, 0.045, 0.0135
+    sulfate, thiosulfate, chloride, potassium = 0.008, 0.0055, 0.0055, 0.010
+    sulfur = sulfide / 78.04 + sulfate / 142.04 + 2 * thiosulfate / 158.11
+    sodium = (
+        2 * carbonate / 105.99
+        + 2 * sulfide / 78.04
+        + hydroxide / 40
+        + 2 * sulfate / 142.04
+        + 2 * thiosulfate / 158.11
+        + chloride / 58.44
+        - potassium / 39.10
+    )
+    # Replace sulfur first, then add just the missing sodium as active NaOH.
+    caustic = (sodium - 2 * sulfur) * 40
+    salts = carbonate + sulfide + hydroxide + sulfate + thiosulfate + chloride + potassium * (1 - 22.99 / 39.10)
+    water = 1 - salts
+    # Charge the sulfide reduction duty and warm the replacement water.
+    # Recover the water in 50% lye as condensate in a six-effect evaporator.
+    heat = 12.9 * sulfide + water * 0.00418 * (90 - 15) + caustic * 2.1 / (6 * 0.85)
+    volume = 1 / 1170
+    dregs = (2.5 - 0.035) * volume / 0.75
+    pumping = 9.81 * 30 / (0.65 * 3_600_000)
+    return {
+        "name": "Green liquor, recovered from kraft pulping, delivered to smelter",
+        "reference product": "green liquor, wet, for metal precipitation",
+        "location": "SE",
+        "unit": "kilogram",
+        "inputs": [
+            material("Sodium sulphate, powder, production mix, at plant", sulfur * 142.04),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic),
+            material("Tap water, at user", water - caustic + dregs * 0.25),
+            material("Heat, mixed chips from industry, at furnace 5000kW", heat, "CH", "megajoule"),
+            material("Electricity, medium voltage, at grid", pumping, "SE", "kilowatt hour"),
+            material("Disposal, green liquor dregs, 25% water, to residual material landfill", dregs, "CH"),
+            material("Transport, freight, lorry, fleet average", 120 / 1000, "RER", "ton kilometer"),
+        ],
+        "rationale": (
+            "Deliver 1 kg of wet kraft liquor, including about 45 g of sodium sulfide for precipitation. "
+            "Hold pulp output and mill purges fixed. Replace exported sulfur and sodium with the two makeup "
+            "chemicals used in UVEK unbleached kraft pulp. Count potassium and chloride as mill impurities. "
+            "Charge the liquor for reduction heat, water, evaporation of the lye carrier, transfer and "
+            "clarification residue. Assume a 30 m pump head at 65% efficiency and a regional 120 km road trip. "
+            "Exclude pulp production, downstream lime causticizing and treatment at the smelter. "
+            "The mill, assay, purge response, actual energy source and route are unknown. Swiss wood heat "
+            "and dregs treatment stand in for Swedish services. No credit for other mill products."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-021-02018-5 (Supplement SM-B, rows 56 and 61, and SM-C, row 6)",
+            "https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf (Rönnskär assessment, sections 5.3.5 and 5.5.3)",
+            "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär metal output sheets, rows 71 and 76)",
+            "https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38 (Magnusson, Table 8, regional liquor composition)",
+            "https://publications.lib.chalmers.se/records/fulltext/213987/213987.pdf#page=47 (Lundberg, Table 12, kraft-mill sodium and sulfur balance)",
+            "https://odr.chalmers.se/bitstreams/e5b32501-9bfc-4beb-8d4c-14fd4f099e9c/download#page=29 (Södra Cell Värö mill balance, sections 4.1–4.2)",
+            "https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf#page=19 (Rönnskär process water treatment, section 2.2.2)",
+            "https://www.nib.int/loan/boliden-mineral-ab-22739 (nearby pulp mills for later operations)",
+            "https://repositum.tuwien.at/bitstream/20.500.12708/177622/1/Gegenhuber%20Lukas%20-%202023%20-%20Development%20Implementation%20and%20Validation%20of%20a%20Kraft...pdf#page=29 (Gegenhuber, sulfide formation heat, Na2SO4 reference)",
+            "https://www.valmet.com/globalassets/media/downloads/white-papers/power-and-recovery/evaporator_recovery_boiler_energy_whitepaper.pdf#page=6 (Valmet, Table 1, steam economy)",
+            "https://odr.chalmers.se/server/api/core/bitstreams/d52dafe4-2860-4f0c-ae50-2d7ee079fd25/content#page=30 (mill liquor temperature)",
+            "https://energiforsk.se/media/34287/2025-1095-reference-mill-for-bleached-kraft-market-pulp.pdf#page=46 (Energiforsk, sections 3.8.2 and 3.15, purges and separation before causticizing)",
+            "https://www.rome2rio.com/s/Skellefte%C3%A5/Pite%C3%A5 (northern road distance benchmark)",
+            "https://www.rome2rio.com/sv/s/Skelleftehamn/Ume%C3%A5 (southern road distance benchmark)",
+            "UVEK 2025, Sulphate pulp, unbleached, at plant, active NaOH basis and green liquor dregs disposal.",
+        ],
+    }
+
+
+def reviewed_ronnskar_bone_glue():
+    """Supply one kilogram of dry technical bone glue for the six smelter allocations."""
+    # Fresh bones: 46% water, 19% protein, 20% minerals and 15% fat.
+    # Recover 16% glue (12% moisture) and 12.5% fat. Close the mineral
+    # balance with steamed meal at 7% moisture, 7% protein and 1% fat.
+    bones = 1 / 0.16
+    meal = bones * 0.20 / 0.85
+    share = 0.88 / (0.88 + bones * 0.125 + meal * 0.93)
+    raw = bones * share
+    pig = raw * 0.04  # European PEF allocation ratio per kg of food-grade pig bones.
+    grain, soy = 2.31 * pig, 0.29 * pig
+    abattoir = pig * 0.754  # carcass mass
+    slaughter_water = abattoir * 2.1
+    power = pig * 0.20 + (grain + soy) * 0.015 + abattoir * 0.137
+    gas_heat = abattoir * 0.0287 * 35.8
+    truck = (grain * 50 + soy * 850 + pig * 80 + raw * 80) / 1000
+
+    # Hot wash and six pressure cycles. Approximate equal wash water and
+    # bone masses. Apply the shared fraction only until the liquor separates.
+    wash = (0.837 + 3.349 * 0.46 + 4.18) * raw * (85 - 15) / 1000
+    chips = raw * (1 - 0.46 - 0.125) / 0.9
+    extraction = 6 * 1500 / 2300 * chips * 4.18 * (134 - 15) / 1000
+    # Concentrate 10% extract to 40% in three effects, then dry to 88%.
+    steam = (0.88 / 0.10 - 0.88 / 0.40) * 2.1 / (3 * 0.85)
+    dried = 0.88 / 0.40 - 1
+    heat = gas_heat + wash + extraction + steam + 5.75 * dried
+
+    # Table 5, plant 5. Check the implied feed load against 3–4 g COD/L.
+    protein_loss = bones * 0.19 - 0.88 - meal * 0.07
+    fat_loss = bones * (0.15 - 0.125) - meal * 0.01
+    water = 0.2 * share
+    cod_removed = (1.5 * protein_loss + 2.8 * fat_loss) * share - water * 0.08
+    nitrogen = protein_loss * share / 5.55
+    polishing = water * 0.03
+    sludge = (0.33 * cod_removed + water * 0.01) / 0.25
+    aeration = 0.9 * cod_removed + 3 * (nitrogen - 0.025 * water)
+    fresh = (grain + soy) * 2.75 + slaughter_water + water * 1000 + dried + sludge * 0.75
+    bag = 0.17 / 25
+    river = ("water", "surface water")
+    return {
+        "name": "Bone glue, technical grade, delivered to smelter",
+        "reference product": "bone glue, dry",
+        "location": "SE",
+        "unit": "kilogram",
+        "inputs": [
+            material("Barley grains IP, at farm", grain, "CH"),
+            material("Soybean meal, at oil mill", soy, "BR"),
+            material("Transport, transoceanic freight ship", soy * 9.98, "OCE", "ton kilometer"),
+            material("Transport, freight, lorry, fleet average", truck + 2.235 * (1 + bag), unit="ton kilometer"),
+            material("Heat, light fuel oil, at industrial furnace 1MW", pig * 0.24, unit="megajoule"),
+            material("Heat, natural gas, at industrial furnace 1MW", heat, "CH", "megajoule"),
+            material(
+                "Electricity, medium voltage, at grid", power + 0.25 + aeration - 0.028 * water, "NL", "kilowatt hour"
+            ),
+            material("Tap water, at user", fresh),
+            material("Kraft paper, unbleached, at plant", bag),
+            material(
+                "Treatment, sewage, to wastewater treatment, class 3", slaughter_water / 1000, "CH", "cubic meter"
+            ),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", water, "CH", "cubic meter"),
+            material("Aluminium sulphate, powder, at plant", polishing),
+            material("Disposal, raw sewage sludge, to municipal incineration", sludge, "CH"),
+            release("Methane, non-fossil", pig * 0.026, ("air",)),
+            release("Dinitrogen monoxide", pig * 0.000414 + nitrogen * 0.016 * 44 / 28, ("air",)),
+            release("Ammonia", pig * 0.008, ("air",)),
+            release("Water", dried / 1000, ("air",), "cubic meter"),
+            release("Water", water, river, "cubic meter"),
+            release("COD, Chemical Oxygen Demand", water * 0.080, river),
+            release("BOD5, Biological Oxygen Demand", water * 0.025, river),
+            release("Ammonium", water * 0.020 * 18 / 14, river),
+            release("Nitrogen", water * 0.005, river),
+            release("Phosphorus", water * 0.0015, river),
+            release("Suspended solids, unspecified", water * 0.070, river),
+        ],
+        "rationale": (
+            "Use food-grade pig bones as a European proxy for technical glue used in copper electrolysis. "
+            "Include the bones' economic share of feed, rearing and slaughter. Use Dutch farm quantities, "
+            "Swiss barley and Brazilian soy meal equivalents. Leave manure at storage without a fertilizer credit. "
+            "Split the bones, washing, pressure extraction and joint effluent treatment by dry output mass "
+            "among glue, fat and meal. Charge the glue for all finishing, line electricity, the paper sack and "
+            "delivery to northern Sweden. Reuse evaporator condensate. Use the UVEK hydraulic service with "
+            "separate aeration, polishing, wet sludge incineration and measured industrial effluent ranges. "
+            "The species, production site and freight are unknown. Technical glue yield, heat, waste treatment "
+            "and allocation are estimates. Exclude edible gelatin refining, bag disposal and smelter operations."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-021-02018-5 (SM-B, row 64, bone glue)",
+            "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 79)",
+            "https://efpra.eu/wp-content/uploads/2025/05/CASE_STUDY_15_25.pdf#page=2 (Sonac Vuren, porcine bone proteins for copper electrolysis)",
+            "https://amstelproducts.nl/product/bone-glue/ (technical bone glue and 25 kg bags)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC115959/jrc115959_pef_method-online.pdf#page=91 (European PEF, economic allocation at pig slaughter)",
+            "https://dcapub.au.dk/djfpdf/djfhus82ny.pdf#page=39 (Dalgaard et al., Tables 1, A2 and A3, Dutch feed equivalents, farm emissions, transport and carcass proxy)",
+            "https://research.wur.nl/en/publications/data-analyses-of-energy-use-in-3-feed-factories/ (pig feed power)",
+            "https://www.mestverwaarding.nl/storage/article/files/2019/02/5c62e6c16ab2e.pdf#page=196 (IRPP BREF, drinking water per kg feed)",
+            "https://www.fao.org/4/X6114E/x6114e04.htm (FAO, Dutch slaughter and meat processing energy)",
+            "https://eur-lex.europa.eu/eli/dec_impl/2023/2749/2023-12-18/eng (pig wastewater per tonne of carcass)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=416 (section 4.5, fresh bone composition, hot wash and pressure cycles)",
+            "https://patents.google.com/patent/US2881158A/en (conventional yields and dry coproducts)",
+            "https://www.survivorlibrary.com/library/glue_gelatine_and_their_allied_products_1905.pdf#page=143 (fresh bones, glue and fat yields)",
+            "https://www.labudde.com/wp-content/uploads/Bone-Meal-Steamed.pdf (steamed meal moisture and protein limits)",
+            "https://static1.squarespace.com/static/5af9b413cc8fed278df72546/t/64b43d6941b11305e351213a/1689533811141/05-BVMA-WEB.pdf#page=3 (bone glue manufacture, liquor strengths and dry glue moisture)",
+            "https://portal.tpu.ru/SHARED/a/ANDREEVMV/academic/avtomatika_ees/Tab1/Spravochnic_Faybisovich.pdf#page=55 (Faybisovich, specific electricity per tonne of bone glue)",
+            "https://essentialoil.wu.ac.th/wp-content/uploads/2019/07/Introduction-to-Food-Engineering-Fourth-Edition.pdf#page=281 (fresh food heat capacity, equation 4.2)",
+            "https://www.valmet.com/globalassets/media/downloads/white-papers/power-and-recovery/evaporator_recovery_boiler_energy_whitepaper.pdf#page=6 (steam economy per effect)",
+            "https://www.teknologisk.dk/_root/media/41447_IDS%20market%20analysis%20and%20potential%20for%20energy%20recovery_distribution.pdf#page=8 (tunnel dryer heat per kg water)",
+            "https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=18 (Tables 5 and 6, industrial bone glue plant 5 and nutrient ranges)",
+            "https://uis.brage.unit.no/uis-xmlui/bitstream/handle/11250/2458275/Akhtar_Ayesha.pdf?isAllowed=y&sequence=4#page=24 (theoretical oxygen demand of fats and proteins)",
+            "https://www.fao.org/4/i3089e/i3089e.pdf#page=56 (nitrogen conversion for gelatin)",
+            "https://www.mdpi.com/1996-1073/19/6/1502 (conventional activated sludge electricity)",
+            "https://your.kingcounty.gov/dnrp/library/wastewater/resourcerecovery/techassess/equiptesting/WaterReuseDemo/Primary-Tertiary_FuzzyFilter_0602.pdf#page=63 (Table 19, polishing dose and solids)",
+            "https://epawebapp.epa.ie/licences/lic_eDMS/090151b2800649d8.pdf#page=9 (activated sludge solids yield proxy)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20007U77.TXT (section 14.4.5, cake solids)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=39 (Tables 6.8 and 6.8a, aerobic industrial treatment)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (sack mass proxy)",
+            "https://www.rome2rio.com/s/Netherlands/Skellefte%C3%A5 (road distance proxy)",
+        ],
+    }
+
+
+def reviewed_ronnskar_discarded_batteries():
+    """Collect and sort one kilogram of mixed batteries from the six Rönnskär allocations."""
+    # Swedish EPA, 2015 collected tonnes. Omit suppressed cells. Put the
+    # 1.5 t of other portables with the largest portable fraction.
+    total = 35_353.2
+    lead = (370.1 + 5.0 + 11_317 + 20_371.3) / total
+    alkaline = (2_477.4 + 1.5) / total
+    nicd = (180.8 + 118.2) / total
+    nimh = (248.7 + 5.2) / total
+    lithium = (180.4 + 4.5) / total
+    button = 73.1 / total
+
+    # ERM Tables 2.9, 2.26, 2.29 and 2.31. Scale the plant flows per
+    # kg of incoming batteries. Leave collection in the two UVEK services.
+    bin_mass = 0.00125
+    road = 0.018 * (1 - nimh - lithium + bin_mass) + 1.125 * alkaline + 1.10 * nicd + 1.89 * button
+    wash = 0.00047
+    # Use 23% aqueous KOH and neutralise it with sulphuric acid before discharge.
+    alkali = 0.0448 * 0.23 * nicd
+    sulfate = alkali * 96.06 / (2 * 56.11)
+    water = 1.4 * alkaline + 0.24 * nicd
+    drain = (water + 0.0448 * nicd - alkali + alkali * 18.015 / 56.11) / 1000
+    power = 0.0024 + 1.69 * alkaline + 1.545 * nicd + 0.075 * button + drain * (0.9 - 0.028)
+    # Treat the reported fuel mixture as LPG. Add combustion carbon
+    # once. Use Table 2.12 for the alkaline fraction, with PE for plastics.
+    oil = 0.058 * alkaline
+    lpg = 0.006 * alkaline + 0.1706 * nicd
+    co = alkaline * 0.00052
+    fossil = (0.037 + 0.022 * 12 / 14) * alkaline * 44 / 12 - co * 44 / 28
+    fuel = oil * 43 * 0.0741 + lpg * 47.3 * 0.0631
+    # Mercury capture in button-cell distillation and sulphide disposal.
+    captured = 0.00396 * button
+    sulfur = captured * 32.06 / 200.59
+    river = ("water", "surface water")
+    return {
+        "name": "Collection, sorting and treatment of mixed discarded batteries",
+        "reference product": "mixed battery waste treatment",
+        "location": "SE",
+        "unit": "kilogram",
+        "inputs": [
+            {
+                "recipe": "cutoff-stock-4ad52fbcfd6f4fb69273",
+                "amount": -lead,
+                "zero_burden_supplier": {
+                    "rule_id": "bp-fd388b98397b9994",
+                    "source_profile": {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"},
+                    "profile_review_sha256": "8b30beeb7e3778875d0973211e8486908c6e3e2ce8601f0671d145e274268efa",
+                },
+            },
+            material("Disposal, NiMH batteries", nimh, "GLO"),
+            material("Disposal, Li-ions batteries, mixed technology", lithium, "GLO"),
+            material("Transport, freight, lorry, fleet average", road, unit="ton kilometer"),
+            material("Polyethylene, HDPE, granulate, at plant", bin_mass),
+            material("Injection moulding", bin_mass),
+            material("Disposal, polyethylene, 0.4% water, to municipal incineration", bin_mass / 0.996, "CH"),
+            material("Diesel, burned in building machine, average", 0.00017 * 36, "CH", "megajoule"),
+            material("Electricity, medium voltage, at grid", power, "SE", "kilowatt hour"),
+            material("Light fuel oil, at regional storage", oil),
+            material("Propane, butane, at refinery", lpg),
+            material("Carbon black, at plant", 0.00167 * nicd + 0.000003 * button, "GLO"),
+            material("Tap water, at user", wash + water),
+            material("Sulphuric acid, liquid, at plant", sulfate * 98.079 / 96.06),
+            material("Nitrogen, liquid, at plant", 0.000188 * button),
+            material("Oxygen, liquid, at plant", 0.000214 * button),
+            material("Secondary sulphur, at refinery", sulfur),
+            material("Treatment, sewage, to wastewater treatment, class 3", wash / 1000, "CH", "cubic meter"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", drain, "CH", "cubic meter"),
+            material("Disposal, inert waste, 5% water, to construction waste landfill", alkaline * 0.146 / 0.95, "CH"),
+            material("Disposal, plastics, mixture, 15.3% water, to sanitary landfill", nicd * 0.147 / 0.847, "CH"),
+            material("Disposal, hazardous waste, 0% water, to underground deposit", captured + sulfur, "DE"),
+            release("Carbon dioxide, fossil", fuel + fossil),
+            release("Carbon dioxide, non-fossil", 0.01 * alkaline * 6 * 44 / 162),
+            release("Carbon monoxide, fossil", co),
+            release("Dinitrogen monoxide", 0.00082 * alkaline),
+            release("Hydrochloric acid", 4e-7 * alkaline),
+            release("Hydrogen fluoride", 4e-7 * alkaline),
+            release("Cadmium II", 6e-9 * alkaline + 6.82e-7 * nicd),
+            release("Mercury II", 1e-9 * alkaline + 5.82e-7 * nicd + 4e-5 * button),
+            release("Lead II", 8e-8 * alkaline),
+            release("Zinc II", 2e-7 * alkaline),
+            release("Nitrogen oxides", 0.00047 * nicd),
+            release("Sulfur dioxide", 1e-6 * alkaline + 0.000016 * nicd),
+            release("NMVOC, non-methane volatile organic compounds", 0.001003 * nicd),
+            release("Particulate Matter, < 2.5 um", 1e-6 * alkaline + 1e-5 * nicd),
+            release("Water", drain, river, "cubic meter"),
+            release("Chloride", 0.044 * alkaline, river),
+            release("Potassium I", 0.05 * alkaline + alkali * 39.10 / 56.11, river),
+            release("Sulfate", sulfate, river),
+            release("Fluoride", 1.8e-7 * alkaline, river),
+            release("Cyanide", 1e-11 * alkaline, river),
+            # Mean pass-through from six chemical and biological treatment plants.
+            # Split the combined nickel and cadmium discharge equally by mass.
+            release("Cadmium II", (6e-12 * alkaline + 3.1e-8 * nicd) * 0.322, river),
+            release("Nickel II", 3.1e-8 * nicd * 0.672, river),
+            release("Mercury II", 3e-12 * alkaline * 0.31, river),
+            release("Zinc II", (3.5e-10 * alkaline + 1e-8 * nicd) * 0.19, river),
+        ],
+        "rationale": (
+            "Use the 2015 Swedish collection mix for the smelter's mixed batteries including lead. "
+            "Sort locally. Pass sorted lead batteries to the reviewed input-free scrap stock without a credit. "
+            "Secondary lead production belongs to the next use. Use native treatment for nickel-metal hydride "
+            "and the lithium group. Use public plant data for thermal recovery of alkaline and nickel-cadmium "
+            "cells and mercury distillation from buttons. Stop at the recoverable metal fractions. "
+            "Include air emissions, neutralisation, sewer treatment and solid residues. Site shares, "
+            "suppliers, residue routes, metal retention and haul distances are estimates. "
+            "Use the published waste mass unchanged. The original waste table may have a unit error."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-021-02018-5 (SM-B, row 35, mixed batteries including lead)",
+            "https://zenodo.org/records/15075067 (RAWCLIC Rönnskär workbooks, row 106)",
+            "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0309/MI0309T03/ (2015 collected tonnes)",
+            "https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=87 (permit, condition 13 and section 4.2.6.2)",
+            "https://publications.lib.chalmers.se/records/fulltext/76CCC0565B7609E6546FB53D39C13127.pdf#page=20 (section 3.7, Swedish recycling routes)",
+            "https://support.ecoinvent.org/system-models (recyclable materials in the cut-off model)",
+            "https://ec.europa.eu/environment/pdf/waste/batteries/batteries_directive_report.pdf#page=75 (positive value of spent lead batteries)",
+            "https://insynsverige.se/documentHandler.ashx?did=1893072#page=51 (Stockholm waste plan, thermal recovery)",
+            "https://alpiba.org/dwn/int_erm_reino_unido_2006.pdf#page=64 (ERM for Defra, G&P, Batrec, SNAM and Indaver plant flows, Tables 2.9, 2.12, 2.26, 2.29 and 2.31)",
+            "https://www.el-kretsen.se/atervinning-av-batterier (sorting button cells and lithium types)",
+            "https://www.remondis-qr.de/en/plant-technology/ (button cell separation, mercury stabilisation and disposal)",
+            "https://nceempoweringsafety.com/wp-content/uploads/MSDS-NICD-SAFT.pdf#page=3 (Saft, 18–28% KOH)",
+            "https://pages.kemira.com/rs/784-UGU-140/images/kemira-water-handbook-about-water-treatment-2020.pdf#page=52 (six municipal plants, removal of Cd, Ni, Hg and Zn)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf#page=18 (fuel energy)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (industrial fuel CO2)",
+            "https://eur-lex.europa.eu/eli/dir/2009/33/oj/eng (diesel energy per litre)",
+            "https://www.lansstyrelsen.se/download/18.8cd5a1b19362fb4fc23abf/1732539866255/L%C3%A4nstransportplan%202004-2015.pdf#page=47 (Skelleftehamn to Skellefteå)",
+            "https://ruttplanerare.se/skelleftea/goteborg (domestic treatment distance proxy)",
+            "https://avstanden.com/rutt-fran-skelleftea-till-oskarshamn (nickel-cadmium treatment distance proxy)",
+            "https://avstanden.com/rutt-fran-skelleftea-till-malmo (Swedish leg towards Lübeck)",
+            "https://www.distancesfrom.com/se/directions-from-Malm-to-Lbeck-Germany-via-6000-Kolding/DirectionHistory/42575009.aspx (road haul via Kolding)",
+        ],
+    }
+
+
+def reviewed_sofc_insulation():
+    """Supply one kilogram of pressed microporous insulation for the GENESIS stack enclosure."""
+    # EP 0194870, unmodified control. Henan Jingwei handles a different dry mix.
+    # Use only the pressing line, with collected fines and trimmings returned.
+    panel_tonnes = 11_500 - 0.148 - 1.452
+    charge = 11_500 / panel_tonnes
+    silica = charge * 1890 / 3000
+    rutile = charge * 960 / 3000
+    fibre = charge * 150 / 3000
+    # Allocate both silica processes by sales value. Convert the price
+    # of 30% acid to a pure basis for comparison with German HCl.
+    acid_price = 200 / 0.30
+    german = 0.5 * silica * 20_000 / (20_000 + 2.399 * acid_price)
+    chinese = 0.5 * silica * 20_000 / (20_000 + 7.5 * 0.30 * acid_price)
+    reforming = 0.066 * german
+    # Jiangxi Black Cat, annual purchases in Tables 6-1 and 13-2.
+    # Use the seasonal freshwater rates, excluding recirculated water.
+    steam = 6000 / 3000 * (2756.1 - 670.38) / 1000 * chinese
+    water = (3 + 6) / 2 * 8000 / 3000 * chinese
+    drainage = 10 * 330 / 3000 * chinese
+    vapour = water - drainage - 7.5 * 0.70 * chinese
+    grit = 0.0133 * german + 3 * 8000 / 3_000_000 * chinese
+    # Midpoints of the EU glass BREF. Return the spinning losses to the
+    # melt. Allow electricity for mixing, pressing, cutting and packing.
+    finishing = 250_000 / (1000 * panel_tonnes)
+    ancillary = (11.5 / 0.75 / 3.6 * fibre + finishing) / 2
+    german_power = 5.68 / 3.6 * german
+    chinese_power = 7_500_000 / 3_000_000 * chinese + (0.9 - 0.028) * drainage / 1000
+    # Ship uncoated stock with removable film. Use a standard 600 x 500 mm
+    # panel, 25 mm thick. The pressure vessel and fitting are excluded.
+    wrap = 2 * (0.6 * 0.5 + (0.6 + 0.5) * 0.025) * 19e-6 * 922 / (0.6 * 0.5 * 0.025 * 280)
+    film = wrap / 0.976
+    paper = silica * 0.17 / 10
+    china_road = (3 + 0.4) * chinese + (charge + paper) / 2
+    europe = (charge + paper + 1 + wrap) / 2
+    overseas = (1 + wrap) / 2
+    return {
+        "name": "Microporous insulation, pressed silica with aluminosilicate fibre, delivered",
+        "reference product": "microporous insulation for fuel cell enclosure",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": [
+            material("Silicon tetrachloride, at plant", 2.79 * german + 3 * chinese, "DE"),
+            material("Methanol, at plant", 5.30 * reforming, "GLO"),
+            material(
+                "Hydrogen production, steam methane reforming of natural gas, 25 bar", 1.5 * 0.08988 * chinese, "CH"
+            ),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", 0.24 * german + 0.4 * 0.30 * chinese),
+            material("Nitrogen, liquid, at plant", 0.01 * 1.2506 * chinese),
+            material(
+                "Compressed air, average generation, >30kW, 7 bar gauge, at compressor",
+                3.01 * chinese,
+                unit="cubic meter",
+            ),
+            material("Natural gas, high pressure, at consumer", 4.15 * german, "DE", "megajoule"),
+            material("Heat, hard coal, at cogen, allocation exergy", steam, "CN", "megajoule"),
+            material("Electricity, medium voltage, at grid", german_power, "DE", "kilowatt hour"),
+            material("Electricity, medium voltage, at grid", chinese_power + ancillary, "CN", "kilowatt hour"),
+            material("Electricity, medium voltage, at grid", ancillary, unit="kilowatt hour"),
+            material("Tap water, water balance according to MoeK 2013, at user", 2.98 * reforming, "DE"),
+            material("Tap water, water balance according to MoeK 2013, at user", water, "CN"),
+            material(
+                "Treatment, sewage, unpolluted, to wastewater treatment, class 3", drainage / 1000, "CH", "cubic meter"
+            ),
+            material("Disposal, inert material, 0% water, to sanitary landfill", grit, "CH"),
+            material("Chemical plant, organics", (german + chinese) * plant_units(3000), unit="unit"),
+            release("Carbon dioxide, fossil", 7.28 * reforming + 0.23 * german),
+            release("Hydrochloric acid", 6.4e-7 * german),
+            release("Heat, waste", (german_power + chinese_power + 2 * ancillary) * 3.6 + steam, unit="megajoule"),
+            release("Water", vapour / 1000, ("air",), "cubic meter"),
+            release("Water", drainage / 1000, ("water", "surface water"), "cubic meter"),
+            material("Titanium dioxide, chloride process, at plant", rutile),
+            material("Aluminium oxide, at plant", fibre / 2),
+            material("Silica sand, at plant", fibre / 2, "DE"),
+            material("Natural gas, burned in industrial furnace 1MW", 6.5 * fibre, "CH", "megajoule"),
+            release("Particulate Matter, < 2.5 um", 0.148 / panel_tonnes),
+            release("Particulate Matter, > 2.5 um and < 10um", 1.452 / panel_tonnes, ("air",)),
+            material("Kraft paper, unbleached, at plant", paper),
+            material("Polyethylene, LDPE, granulate, at plant", film),
+            material("Extrusion, plastic film", film),
+            material(
+                "Transport, freight, lorry, fleet average",
+                0.161 * german + china_road * 73_950.2 / 403.4 / 1000,
+                unit="ton kilometer",
+            ),
+            material(
+                "Transport, freight, rail", 0.721 * german + 1.367 * reforming + 0.240 * europe, unit="ton kilometer"
+            ),
+            material("Transport, barge", 0.270 * europe, unit="ton kilometer"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.130 * europe + overseas,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", 18 * overseas, "OCE", "ton kilometer"),
+        ],
+        "rationale": (
+            "Supply the insulation only. GENESIS describes alumina-silica insulation. Its stack shares match the "
+            "midpoints of published ranges for a design with microporous insulation. Model a pressed core with "
+            "630 g fumed silica, 320 g fine rutile and 50 g aluminosilicate fibre per kg. Use separate European and "
+            "Chinese silica routes, half each, with sales-value allocation to recovered acid and no displacement. "
+            "Allow for fibre melting, pressing, dust losses, removable packaging and delivery. The actual grade, "
+            "cover, plants, acid values, energy, dust sizes and delivery distances are unknown. German silicon "
+            "tetrachloride represents the polysilicon coproduct in both regions. Exclude the shell, stack assembly, "
+            "operation and end of life."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/8155003 (GENESIS long-term SOFC, Manufacturing rows 14, 42–46, 71–72, "
+            "98–105, 185–186, 378–379 and 406)",
+            "https://zenodo.org/records/8250228 (GENESIS SOFC-bat pressure vessel input, all three published models)",
+            "https://zenodo.org/records/24278693 (CLIC 4314, publication 6515, exchange 7)",
+            "https://doi.org/10.1016/j.energy.2018.06.139 (Mehmeti et al., case cited in GENESIS, reference 25)",
+            "https://doi.org/10.1016/j.ijhydene.2011.10.060 (Staffell et al., Table 5 and supplementary Tables 9 "
+            "and 14, stack materials and insulation)",
+            "https://www.energy.gov/sites/default/files/2014/03/f9/sofc_for_aircraft_pnnl_2012.pdf#page=58 (PNNL, "
+            "sections 3.7.1–3.7.4, aircraft pressure shell comparison)",
+            "https://patents.google.com/patent/EP0194870B1/en (control in Example 1, binder-free powder blend and "
+            "pressing)",
+            "https://www.osti.gov/etdeweb/servlets/purl/20869354#page=30 (Schönhardt et al., Tables 3.6 and 3.7, "
+            "methanol reforming, fumed silica, steam recovery and acid output)",
+            "https://pdf.dfcfw.com/pdf/H2_AN201202270004260894_1.pdf#page=63 (Jiangxi Black Cat design, sections "
+            "3.1, 4.2, 5.2, 8.3–8.4 and Tables 5-6, 6-1, 13-2 and 13-4)",
+            "https://publications.anl.gov/anlpubs/2021/10/171657.pdf#page=62 (Argonne, Table A17, SMR proxy for "
+            "external hydrogen)",
+            "https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=4 "
+            "(economic allocation for acid, analogous panels)",
+            "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf#page=19 (saturated steam and "
+            "condensate at 0.60 MPa absolute)",
+            "https://www.govinfo.gov/content/pkg/GOVPUB-C13-c9d934023648513856b130d4004ac597/pdf/GOVPUB-C13-c9d9340"
+            "23648513856b130d4004ac597.pdf#page=48 (hydrogen per normal cubic metre)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/GLS_Adopted_03_2"
+            "012_0.pdf#page=98 (EU glass BREF, Table 2.10 and section 3.9, high-purity fibre and energy)",
+            "https://public.xinmi.gov.cn/D250302X/6585208.jhtml (Henan Jingwei, Tables 2-1, 2-3, 4-1 and 4-3, "
+            "pressing, trimming, power and dust per declared feed tonne)",
+            "https://umccorp.com/wp-content/uploads/2023/01/UMC-Ingredients_OCI_KONASIL_TDS_K-200.pdf (10 kg paper "
+            "sack)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (empty powder sack mass proxy)",
+            "https://silicapro.com/nano-microporous-insulation-board/ (HT-1000 board size, density, uncoated "
+            "installation and protective film)",
+            "https://www.after-printing.com/greek/photo/after-printing/document/6315/Polyolefin%20Shrink%20Film%20D"
+            "ata%20Sheet.pdf (19 micrometre film and density)",
+            "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html (2023 Chinese road tonne-km and tonnes)",
+            EUROPEAN_FREIGHT + " (PEF European and overseas supply scenarios)",
+            *UTILITY_EVIDENCE[3:],
+        ],
+    }
+
+
+def reviewed_sofc_glycine():
+    """Supply one kilogram of dry industrial glycine for the GENESIS cathode."""
+    # Cangzhou Huachen, existing line only. Allocate the integrated works
+    # by July 2024 sales value. Sell the brown salt as agricultural grade.
+    value = 30_000 * 11_400
+    share = value / (value + 42_680 * 520 + 67_402 * 70)
+    site = share / 30_000
+    # Luoyang Juyang, active hexamine in commercial catalyst. Use the
+    # dedicated dryer and reboiler balance (returned condensate).
+    catalyst = 4788 * site
+    line = catalyst * 0.99 / 19_900
+    formaldehyde = 25_590.49 * line
+    power = 24_022_900 * site / 1000
+    auxiliary = 1_200_000 * line / 1000
+    # Heat released at 0.9 MPa, from 190 °C to saturated liquid.
+    heat = 160_000 * site * (2810.1 - 742.56) / 1000
+    steam = (50.4 + 16.8) * 300 * line
+    # Water balances exclude sanitary flows. Include the steam fed
+    # directly to the methanol oxidiser in the aldehyde gas supply.
+    fresh = (758.135 - 9.92) * 300 * site + (259.2 + 1) * 300 * line
+    purified = 1.524 * 300 * line + 123.9 * 300 * formaldehyde / 37_000
+    vapour = (416 + 0.2 + 2.98 + 0.2 + 0.8 + 3 + 1.44) * 300 * site + (224.64 + 1 + 4.9526) * 300 * line
+    effluent = (104 + 73.176 - 7.936) * 300 * site + (53_115.87 + 7.2 + 10_368) * line
+    residues = (60 + 5 + 1 + 10 + 0.4 + 1) * site + (19.6811 + 1 + 0.01 + 0.1) * line
+
+    # AP-42 ammonium phosphate dryer analogue. Apply the cyclone and
+    # wet scrubber to the size fractions, then normalise to reported dust.
+    fine = 0.30 * (1 - 0.80) * (1 - 0.25)
+    middle = 0.32 * (1 - 0.95) * (1 - 0.85) + 0.23 * (1 - 0.95) * (1 - 0.95)
+    coarse = 0.15 * (1 - 0.95) * (1 - 0.95)
+    dryer = (3.067 * site + 0.105 * line) / (fine + middle + coarse)
+    dust = 0.252 * site
+    # Treat identified alcohol and aldehyde as part of the VOC total.
+    methanol = (5.597 + 2.453) * site + (0.2578 + 0.096) * line
+    aldehyde = (0.005 + 0.03) * site + (0.0347 + 0.006) * line
+    voc = (13.14 + 3.054) * site + (0.2664 + 0.0839 + 0.0403 + 0.0053 + 0.0123) * line
+    # Pack and deliver the whole purchase after allocation. The original
+    # engineering model splits component manufacture equally between
+    # China and Europe. No second freight leg for ammonia at storehouse.
+    pack = (0.046 + 0.020) / 25
+    local = 73_950.2 / 403.4
+    incoming = (33_821 + 39_876.05 + 632 + 596.777 + 4788) * site
+    shipment = 0.5 * (1 + pack)
+    film = (pack + 20 * line) / 0.976
+    return {
+        "name": "Glycine, industrial powder, delivered for fuel cell cathodes",
+        "reference product": "glycine",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": [
+            material("Acetic acid, 98% in H2O, at plant", 33_821 * site * 0.99),
+            material("Chlorine, liquid, production mix, at plant", 39_876.05 * site * 0.99),
+            material("Secondary sulphur, at refinery", 596.777 * site * 0.99),
+            material("Ammonia, liquid, at regional storehouse", 17_842 * site * 0.999 + 9671.33 * line),
+            material("Methanol, at plant", 632 * site * 0.915, "GLO"),
+            material("Formaldehyde, production mix, at plant", formaldehyde),
+            {"recipe": "clic-powdered-activated-lignite-for-waste-flue-gas", "amount": 5 * site + (6.45 + 1) * line},
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Electricity, low voltage, at grid", auxiliary, "CN", "kilowatt hour"),
+            material("Heat, hard coal, at cogen, allocation exergy", heat, "CN", "megajoule"),
+            material("Steam, for chemical processes, at plant", steam),
+            material("Tap water, water balance according to MoeK 2013, at user", fresh, "CN"),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", purified, "CN"),
+            material("Treatment, sewage, to wastewater treatment, class 3", effluent / 1000, "CH", "cubic meter"),
+            material("Disposal, hazardous waste, 25% water, to hazardous waste incineration", residues, "CH"),
+            material(
+                "Disposal, used mineral oil, 10% water, to hazardous waste incineration", 0.05 * site / 0.90, "CH"
+            ),
+            material("Disposal, raw sewage sludge, to municipal incineration", 7.4792 * line, "CH"),
+            material(
+                "Chemical plant, organics",
+                share * plant_units(30_000) + 20_000 * line * plant_units(20_000),
+                unit="unit",
+            ),
+            release("Water", vapour / 1000, ("air",), "cubic meter"),
+            release("Water", effluent / 1000, ("water", "surface water"), "cubic meter"),
+            release("Hydrochloric acid", (0.235 + 0.05) * site),
+            release("Chlorine", (0.053 + 0.0432) * site),
+            release("Sulfur dioxide", (0.174 + 0.0144) * site),
+            release("Ammonia", (2.076 + 0.1412) * site + (1.1613 + 0.02 + 0.0032 + 0.0009 + 0.0005) * line),
+            release("Hydrogen sulfide", (0.36 + 0.0007) * site + (0.0014 + 0.0004) * line),
+            release("Nitrogen oxides", 1.3501 * line),
+            release("Methanol", methanol),
+            release("Formaldehyde", aldehyde),
+            release("NMVOC, non-methane volatile organic compounds", voc - methanol - aldehyde),
+            release("Particulate Matter, < 2.5 um", fine * dryer + 0.30 * dust),
+            release("Particulate Matter, > 2.5 um and < 10um", middle * dryer + 0.55 * dust),
+            release("Particulate Matter, > 10 um", coarse * dryer + 0.15 * dust),
+            release("Heat, waste", (power + auxiliary) * 3.6 + heat + 2.03 * steam, unit="megajoule"),
+            material("Polypropylene, granulate, at plant", (0.046 / 25 + 20 * line) / 0.976),
+            material("Polyethylene, LDPE, granulate, at plant", 0.020 / 25 / 0.976),
+            material("Extrusion, plastic film", film),
+            material(
+                "Transport, freight, lorry, fleet average", local * (incoming + shipment) / 1000, unit="ton kilometer"
+            ),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                shipment,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", shipment * 18, "OCE", "ton kilometer"),
+        ],
+        "rationale": (
+            "Deliver one kg of industrial glycine for the cathode powder. Use the lower assay bound of 99% "
+            "for active acetic acid. Keep the full shipment mass for freight. Use the existing integrated Chinese plant "
+            "before the proposed change to salt recovery. Include chloroacetic acid manufacture from acetic acid, "
+            "chlorine and sulphur, ammonolysis, solvent recovery, drying and salt separation. Buy only make-up "
+            "methanol. Model the hexamine catalyst from ammonia and formaldehyde with its own utilities and wastes. "
+            "Use about 92.7% of joint burdens for glycine by indicative sales value. Leave the rest with the brown "
+            "ammonium chloride and 31% hydrochloric acid. No avoided production credit. "
+            "Include a lined sack, Chinese road delivery and an overseas route for half the purchase. "
+            "The actual supplier, purity, prices, steam return, dust sizes and delivery distances are unknown. "
+            "European chemical, activated powder, packaging and waste services are proxies. Food and pharmaceutical "
+            "grades, minor treatment reagents and the separate cathode reaction are outside the model."
+        ),
+        "evidence": [
+            ACETIC_ACID_BASIS,
+            LEGACY_CHEMICAL_BASIS,
+            "https://zenodo.org/records/8250228 (GENESIS 2050 SOFC-bat, Base, NDC and PkBudg500 Brightway packages, "
+            "glycine purchase in lanthanum strontium manganite, cathode and plant links)",
+            "https://zenodo.org/records/8155003 (GENESIS SOFC manufacturing, stack and cathode locations, rows 42–46, "
+            "185–215)",
+            "https://zenodo.org/records/24278693 (CLIC 4314, publication 6515, exchange 8)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E6%B2%A7%E5%B7%9E%E5%8D%8E%E6%99%A8%E7%94%9F%E7%89"
+            "%A9%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%"
+            "E5%B7%A5%E4%B8%9A%E7%BA%A7%E7%94%98%E6%B0%A8%E9%85%B8%E5%8F%8A3%E4%B8%87%E5%90%A8%E9%A3%9F%E5%9"
+            "3%81%E7%BA%A7%E6%B0%A8%E5%9F%BA%E9%85%B8%E6%8A%80%E6%9C%AF%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%"
+            "E7%8E%AF%E8%AF%84%E6%8B%9F%E6%89%B9%E5%87%86%E7%8E%AF%E8%AF%84%E6%96%87%E4%BB%B6%E5%85%AC%E7%A4"
+            "%BA-%E9%99%84%E4%BB%B6_362527732_229718734.pdf#page=97 (Cangzhou Huachen, Tables 3.1-3 to 3.1-5, "
+            "sections 3.1.3 and 3.2.2, "
+            "Figures 3.1-6 and 3.1-7, Tables 3.1-11 and 3.1-12, coal heat in Table 2.7.3-3 and road transport in "
+            "section 5.2.8)",
+            "https://oss.ly.gov.cn/upload-file/files/20250317/7cd2fd114fc84501b4e657ecb5f8995d.pdf#page=82 (Luoyang "
+            "Juyang, Tables 2.2-8, 2.2-16, 2.2-37 to 39, 2.2-42 and 43, Figures 2.2-6 and 7)",
+            "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0530/2025053000073.pdf#page=108 "
+            "(glycine feedstocks and industrial supply)",
+            "https://patents.google.com/patent/CN116178188A/en (background, independent catalyst, steam and solvent "
+            "checks)",
+            "https://file.iyanbao.com/pdf/2f41f-2ac0d63c-f128-4fd8-bc63-96c9e01a12b9.pdf#page=50 "
+            "(July 2024 chemical prices for glycine and ammonium chloride)",
+            "https://www.100ppi.com/mprice/detail-10040073.html (15 July 2024, Liaocheng industrial 31% hydrochloric "
+            "acid)",
+            "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf#page=23 (steam enthalpies at 0.9 MPa)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf#page=14 (Tables B.2-1 to 3, "
+            "category 4, "
+            "multiple cyclone and medium wet scrubber, extrapolate the last collection band to larger particles)",
+            "https://www.xifappwovenbag.com/showroom/ammonium-chloride-99-5-with-25kg-packing.html "
+            "(25 kg industrial salt sack and liner analogue)",
+            "https://www.stats.gov.cn/sj/zxfb/202402/t20240228_1947915.html (2023 Chinese road tonne-km and tonnes)",
+            EUROPEAN_FREIGHT + " (supplier outside Europe to European factory, road and container ship)",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_airframe_polyurethane_board():
+    """Supply one kg of cast master board before shaping for the two GENESIS fuel-cell aircraft."""
+    # Model one 0.5 mm finishing pass on each face of a commercial blank.
+    # The offcuts leave without credit. Machining the master comes later.
+    board = 0.750 * 0.500 * 0.075 * 806.8
+    stock = 0.751 * 0.501 * 0.076 * 806.8 / board
+    part = stock / 176
+    glass = 27.5 * part
+    oil = 5.9 * part
+    # Ciba-Geigy example 1, formulation 1. One blank per mix, two per oven.
+    # Ambient set, then interpolate the empty oven demand at 130 °C and
+    # add a cold start and the sensible heat of the two castings.
+    mixing = 7.5 * (1.5 + 7 + 2) / 60 / board
+    oven = 4.5 * 25 / 60 + 20 * (0.4 * 0.48 + 0.6 * 0.80)
+    curing = stock * 1.45 * (130 - 20) / 3600 + oven / (2 * board)
+    faces = 2 * (0.75 * 0.5 + (0.75 + 0.5) * 0.075)
+    facing = 6 * faces / (0.006 * 4.297 * 60) / board
+    power = mixing + curing + facing
+
+    # Quanzhou's 900 m² on the sixth floor, one shift, 300 days/year.
+    # Approximate machine wear by operating time. Ovens can run overnight.
+    floor = 900 / 900_000
+    machine = (1200 * mixing / 7.5 + 2300 * facing / 6) / (300 * 8 * 25)
+    machine += 166 * (20 + 25 / 60) / (2 * board * 300 * 24 * 25)
+
+    # Ma'anshan, Table 2-6. Exclude trial raw materials. The dry borax
+    # scenario gives 6603 tonnes after decarbonation against 20 t/day
+    # of melt for 330 days. Recovered dust recirculates internally.
+    line = glass / 6000
+    carbonate = 717 * line
+    process_co2 = carbonate * (44.01 / 105.99 + 44.01 / 100.09)
+    glass_power = 23_000 * line
+    gas = 9100 * line
+    stack = gas * 0.45359237 / (1_000_000 * 0.3048**3)
+    water = 16 * 330 * line
+    lubricant = 1.5 * line
+
+    # KVIC, year 5 sales shares. Allocate growing and pressing to oil and
+    # cake. Retain the physical oil content for transport and carbon uptake.
+    share = 67.04 / (67.04 + 12.94)
+    seed = oil * share / (0.40 * 0.96437)
+    ha = seed / (2902 - 3.24)
+    irrigation = 3472 * ha
+    pump = irrigation * 9.81 * 28 / (3600 * 0.36)
+    nitrogen = 60 * ha
+    volatile = nitrogen * 0.15
+    leached = nitrogen * 0.24
+    n2o_n = nitrogen * 0.005 + volatile * 0.005 + leached * 0.011
+    spray = ha * 5 * 0.50
+    surface = ("water", "surface water")
+    return {
+        "name": "Polyurethane tooling board for airframe masters, cast and faced, delivered",
+        "reference product": "polyurethane tooling board",
+        "location": "RER",
+        "unit": "kilogram",
+        "inputs": [
+            material("Methylene diphenyl diisocyanate, at plant", 76 * part),
+            material("Polyols, at plant", (39.5 + 21.2) * part),
+            material("Zeolite, powder, at plant", 5.9 * part),
+            material("Electricity, medium voltage, at grid", power, unit="kilowatt hour"),
+            material("Building, multi-storey", floor * 6 / 80, unit="cubic meter"),
+            material("Silica sand, at plant", 3566 * line, "DE"),
+            material("Soda, powder, at plant", carbonate),
+            material("Limestone, milled, loose, at plant", carbonate, "CH"),
+            material("Borax, anhydrous, powder, at plant", 2215.5 * line),
+            material("Glass production site", glass / (266e6 * 50), unit="unit"),
+            material("Electricity, medium voltage, at grid", glass_power, "CN", "kilowatt hour"),
+            material("Natural gas, high pressure, at consumer", gas * 35.7, "CN", "megajoule"),
+            material("Tap water, water balance according to MoeK 2013, at user", water, "CN"),
+            material("Lubricating oil, at plant", lubricant),
+            material("Disposal, used mineral oil, 10% water, to hazardous waste incineration", lubricant / 0.9, "CH"),
+            release("Water", water / 1000, ("air",), "cubic meter"),
+            release("Carbon dioxide, fossil", process_co2 + stack * 120_000),
+            release("Nitrogen oxides", 9.48 * line),
+            release("Sulfur dioxide", 6.54 * line),
+            release("Particulate Matter, < 2.5 um", 6.37 * line / 2),
+            release("Particulate Matter, > 2.5 um and < 10um", 6.37 * line / 2),
+            release("Carbon monoxide, fossil", stack * 84),
+            release("Dinitrogen monoxide", stack * 2.2 + n2o_n * 44 / 28),
+            release("Methane, fossil", stack * 2.3),
+            release("NMVOC, non-methane volatile organic compounds", stack * 5.5),
+            material("Urea, as N, at regional storehouse", nitrogen),
+            material("Triple superphosphate, as P2O5, at regional storehouse", ha * 40),
+            material("Potassium chloride, as K2O, at regional storehouse", ha * 30),
+            material("Diesel, burned in agricultural machine", ha * 40.5 * 0.84, "CH"),
+            material("Organophosphorus-compounds, at regional storehouse", spray),
+            material("Electricity, low voltage, at grid", pump + seed * 0.125, "IN", "kilowatt hour"),
+            material("Steam, for chemical processes, at plant", seed * 0.10),
+            material("Oil mill", oil * share / (63_000 * 300 * 50), "CH", "unit"),
+            release("Malathion", spray, ("soil", "agricultural")),
+            release(
+                "Occupation, annual crop, irrigated", 10_000 * ha, ("natural resource", "land"), "square meter-year"
+            ),
+            release("Water, well, in ground", irrigation, ("natural resource", "in water"), "cubic meter"),
+            release("Water", irrigation * 0.40, surface, "cubic meter"),
+            release("Water", irrigation * 0.60, ("air",), "cubic meter"),
+            release("Nitrate", leached * 62 / 14, ("water", "ground-")),
+            release("Ammonia", volatile * 17 / 14),
+            release("Phosphate", ha * 40 * 0.026 * 190 / 142, surface),
+            release("Carbon dioxide, fossil", nitrogen * 44 / 28, ("air",)),
+            release("Carbon dioxide, in air", oil * 57 * 44 / 933.45, ("natural resource", "in air")),
+            release(
+                "Energy, gross calorific value, in biomass", oil * 38.031, ("natural resource", "biotic"), "megajoule"
+            ),
+            release("Heat, waste", 3.6 * (power + glass_power + pump + seed * 0.125) + gas * 35.7, unit="megajoule"),
+            material("Transport, freight, lorry, fleet average", glass + oil, unit="ton kilometer"),
+            material("Transport, transoceanic container ship", 18 * (glass + oil), "OCE", "ton kilometer"),
+            material("Transport, freight, lorry, 32t-40t gross weight, fleet average", 0.130, unit="ton kilometer"),
+            material("Transport, freight, rail", 0.240, unit="ton kilometer"),
+            material("Transport, barge", 0.270, unit="ton kilometer"),
+            material("Industrial machine, heavy, unspecified, at plant", machine),
+            release("Occupation, industrial area", floor / 6, ("natural resource", "land"), "square meter-year"),
+        ],
+        "rationale": (
+            "Supply 1 kg of finished flat tooling stock. Cast solid polyurethane with hollow glass filler and "
+            "zeolite paste, then cure, face and deliver the board. Use the Ciba-Geigy machining-stock example "
+            "with UVEK proxies for the isocyanate, two polyether grades and dry sieve. Model Chinese glass "
+            "bubbles and Indian pressed castor oil within the board supply. The grade, plant layout, oven load, "
+            "trim, dry borax basis, farm inputs and transport are representative. Count no credit for offcuts. "
+            "Leave master machining, mould making, part curing and disposal outside the board purchase."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/8155003 (GENESIS airframe Manufacturing sheets, rows 125 and 124)",
+            "https://zenodo.org/records/8250228 (assembled airframes, Airframe rows 44 and 64)",
+            "https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5 (Forcellese et al., Table 1, separate master and mould)",
+            "https://doi.org/10.5937/fmet1901048F (Fragassa et al., master blocks before machining)",
+            "https://www.qzkfq.gov.cn/zwgk/xwzx/tzgg/201909/t20190920_1922101.htm (Quanzhou, 900 t/year, 900 m², shifts, board finishing and offcuts)",
+            "https://patents.google.com/patent/US4916173A/en (Ciba-Geigy example 1, formulation 1, mixing and post-cure)",
+            "https://www.janronconsult.com/hs-classification-of-polyol-isocyanate-polyurethanes-us-customs/ (Tercapur G 200 polyether classification)",
+            "https://chemicals.basf.com/dam/jcr%3A51c9fea3-ed24-45df-888e-f8c9b6e9464d/Pluracol_TP440_2025-06-27-140418_jpch.pdf#page=1 (BASF TP440 triol)",
+            "https://zeochem.com/our-products/molecular-sieves/ (PURMOL 3A paste, half castor oil by mass)",
+            "https://www.ebaltadistribution.co.uk/images/downloads/brochures/005_ebalta_ebaboard_0800_EN.pdf#page=2 (ebaboard 0800 master board density)",
+            "https://cacomposites.com/wp-content/uploads/2023/02/All-tooling-boards-TDS-2023.pdf#page=2 (CA Composites, stock dimensions)",
+            "https://ebalta.com/downloads/en/milling-parameter/ebaboard-0800.pdf#page=1 (ebaboard 0800, finishing speed and cutting depths)",
+            "https://www.zonesunpro.com/products/zonesun-zs-vm50d-double-planetary-vacuum-mixing-machine-for-high-viscosity-paste (ZS-VM50D mixer rating)",
+            "https://www.binder-world.com/int-en/products/drying-ovens/product/fd-720 (FD 720 oven, power, loading and warm-up)",
+            "https://highperformanceinsulation.eu/wp-content/uploads/2016/08/Thermal_insulation_materials_made_of_rigid_polyurethane_foam.pdf#page=16 (specific heat analogue for rigid polyurethane)",
+            "https://www.mimr.cn/cms/index/show/cate_id/92/id/2475 (Ma'anshan, Tables 2-6 and 3-4, water balance and section 7)",
+            "https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf#page=6 (AP-42, Tables 1.4-1 and 1.4-2, gas combustion proxy)",
+            "https://www.mrpi.nl/epd-files/epd/1.1.00747.2025%20EPD%20FSG%20Castor_signed.pdf (Castor International, mechanical extraction in India and shipping)",
+            "https://media.neliti.com/media/publications/295593-energy-usage-and-benefit-cost-analysis-o-122b94b9.pdf#page=3 (Kumar et al., Haryana castor farms, Tables 3 and 4)",
+            "https://niphm.gov.in/IPMPackages/Castor.pdf#page=22 (NIPHM, malathion formulation scenario)",
+            "https://www.niti.gov.in/node/2178 (Indian reference pumping head and motor efficiency)",
+            "https://www.fao.org/4/U5835E/u5835e04.htm (FAO, surface irrigation field application efficiency)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf (IPCC 2019, Tables 11.1 and 11.3 and section 11.4)",
+            "https://www.research.ed.ac.uk/files/476079386/1-s2.0-S2666789424000588-main_1_.pdf#page=4 (F24 runoff, mineral phosphorus loss fraction)",
+            "https://www.kviconline.gov.in/pmegp/pmegpweb/docs/commonprojectprofile/CastorOil.pdf#page=5 (KVIC oil mill profile, seed throughput, products and sales)",
+            "https://dialnet.unirioja.es/descarga/articulo/5430586.pdf#page=9 (castor oil density and calorific value)",
+            "https://pubchem.ncbi.nlm.nih.gov/compound/11764524 (triricinolein formula for oil carbon content)",
+            "https://doi.org/10.4137/LPI.S40233 (steam conditioning for castor pressing)",
+            "https://www.beeindia.gov.in/WriteReadData/RTF1984/RTF-PDF-37101444b293a5d0_1777613743.pdf#page=21 (BEE, power per quintal of mustard seed as a pressing proxy)",
+            EUROPEAN_FREIGHT + " (PEF European and overseas supply scenarios)",
+            "https://www.szcg.cn/tqjg/public/uploads/files/20250117/aec64311d5a51669f3f07595ba80d539.pdf#page=64 (Table 7.3-1, floor height analogue)",
+            "https://www.sieheindustry.com/product_detail/mid-batch-dual-planetary-mixer (SXJB-50, mixer mass)",
+            "https://www.stylecnc.com/3d-cnc-router/STYLECNC-3-axis-eps-foam-cnc-router-cutter-machine.html (STM1325F, router rating and mass)",
+            "UVEK 2025, building, industrial machine, oil mill and glass site service lives and output bases",
+        ],
+    }
+
+
+def reviewed_charging_cable_tpu():
+    """Supply one kilogram of solid jacket on the two GENESIS charging cables."""
+    # Wang TPU1, then sample 2-8 adjusted from a 2000 to an 1800 g/mol
+    # polyether diol. Balance NCO and OH groups at 40% hard segment.
+    # Extrusion and trimming scrap leaves for recycling without credit.
+    compound = 1 / (1 - 0.005)
+    resin = 0.85 * compound
+    retardant = 0.15 * compound
+    polyol = 0.60 * resin
+    mdi = (polyol / 1800 + (resin - polyol) / 90.12) / (1 / 250.25 + 1 / 90.12)
+    extender = resin - polyol - mdi
+
+    # Tunhe, integrated THF route. The annual fuel and power figures
+    # exclude the upstream diol. Use the site back-pressure turbine ratio
+    # to estimate self-supply across the two lines sharing the CHP plant.
+    fuel = 21.02 * 37_021.04 / 45_772.46
+    generated = (298_995.26 + 37_021.04) * 1000 * 21.02 * 0.85 / 3.1 * (150 / 800)
+    purchased = 1 - generated / (1_042_273_329.68 + 25_893_193.03)
+    power = polyol * purchased * 25_893_193.03 / 45_772_460
+    plant = polyol * plant_units(46_000)
+    salts = 0.0012 / 54.02 / 2 * 120.37
+    solvent = 0.10151 + 0.01230 + 0.01091
+    # Close fossil carbon after the polymer and the Swiss incineration
+    # proxy's stack CO2. Route residual carbon to a flare, using THF for
+    # the carbon fraction of the unoxidised organics.
+    carbon = 1.265 * 48.04 / 90.12 + 0.063 * 48.04 / 102.09 + 0.070 * 12.01 / 32.04
+    carbon += 0.0012 * 12.01 / 54.02 + 0.0007 * 24.02 / 60.05
+    carbon -= (1 - 18.015 / 1800) * 48.04 / 72.106 + solvent * 1.7297 * 12.01 / 44.01
+    # Yantai, Tables 8-16 and 9-1. Allocate shared electricity by direct
+    # machine power consumption and keep the separate tank-heating steam.
+    power += resin * 931.59 / 1231.50 * 18_962_500 / 30_000_000
+    steam = resin * 1306.8 / 30_000
+    plant += resin * plant_units(30_000)
+
+    # Uncoated ammonium polyphosphate. DAP + P2O5 + NH3 -> 3 NH4PO3.
+    # Count only escaped fines and stack losses. Chizhou recirculates
+    # collected solids. Both product lines use the same heated reactors.
+    fines = 3 * 0.015 + 0.012 + 0.466 + (3 * 1.498 + 1.221 + 46.6) * 5 / 95
+    dust = retardant * fines / 22_500
+    ammonia = retardant * (3 * 0.060 + 0.010) / 22_500
+    moles = (retardant + dust) / (132.06 + 141.94 + 17.03)
+    pentoxide = moles * 141.94
+    power += retardant * 3800 / 29_000 + pentoxide * 0.24
+    steam += retardant * 1372 / 20_500
+    gas = retardant * 2088 / 22_500 * 35.7
+    oil = retardant * 128 / 22_500
+    plant += retardant * plant_units(22_500) + pentoxide * plant_units(4000)
+    dust += pentoxide * (0.169 + 0.396) / 4000
+
+    # Compound and extrude separately. Scale tower utilities to the
+    # machine energy rejected as heat, using the shared cooling model.
+    extrusion = 2 * 0.53 * compound
+    tower = extrusion * 3600 / 36_000_000
+    finishing = extrusion + 2 * 0.07 * compound + tower * 193.97
+    water = polyol * 8.5 + resin * 17_701.5 / 30_000
+    effluent = (water + polyol * 0.24110) * 0.25 + tower * 5875.05
+    vapour = (water + polyol * 0.24110) * 0.75 + tower * 12_008.503
+    vapour += pentoxide * (41.7 + 23.49) * 300 / 4000
+    water += tower * 17_883.56 + pentoxide * 7.782
+    # The remaining phosphorus plant water leaves for reuse and as steam.
+    # No avoided production, disposal or exported energy credit.
+    return {
+        "name": "Charging cable jacket, flame-retardant polyether TPU, extruded",
+        "reference product": "charging cable jacket, solid thermoplastic polyurethane",
+        "location": "GLO",
+        "unit": "kilogram",
+        "inputs": [
+            material("Methylene diphenyl diisocyanate, at plant", mdi),
+            material("Butane-1,4-diol, at plant", extender + polyol * 1.265),
+            material("Acetic anhydride, at plant", polyol * 0.063),
+            material("Methanol, at plant", polyol * 0.070, "GLO"),
+            material("Sodium methoxide, at plant", polyol * 0.0012, "GLO"),
+            material("Acetic acid, 98% in H2O, at plant", polyol * 0.0007),
+            material("Sulphuric acid, liquid, at plant", polyol * 0.0012),
+            material("Magnesium sulphate, at plant", polyol * salts),
+            material("Hard coal, burned in power plant", polyol * fuel, "CN", "megajoule"),
+            material(
+                "Disposal, solvents mixture, 16.5% water, to hazardous waste incineration", polyol * solvent, "CH"
+            ),
+            material("Disposal, hazardous waste, 0% water, to underground deposit", polyol * salts, "DE"),
+            release("Carbon dioxide, fossil", polyol * carbon * 0.98 * 44.01 / 12.01),
+            release("NMVOC, non-methane volatile organic compounds", polyol * carbon * 0.02 * 72.106 / 48.04),
+            material("Nitrogen, liquid, at plant", resin * 0.002 * 1.2506),
+            {"recipe": "clic-dazhou-reagent-diammonium-hydrogen-phosphate", "amount": moles * 132.06},
+            material("Phosphorus, white, liquid, at plant", pentoxide * 0.464),
+            material("Ammonia, liquid, at regional storehouse", moles * 17.03 + ammonia),
+            material("Natural gas, burned in industrial furnace 1MW", gas, "CH", "megajoule"),
+            material("Lubricating oil, at plant", oil),
+            material("Disposal, used mineral oil, 10% water, to hazardous waste incineration", oil / 0.9, "CH"),
+            release("Ammonia", ammonia),
+            release("Particulate Matter, < 2.5 um", dust / 2),
+            release("Particulate Matter, > 2.5 um and < 10um", dust / 2),
+            material("Electricity, medium voltage, at grid", power + finishing, "CN", "kilowatt hour"),
+            material("Steam, for chemical processes, at plant", steam),
+            material("Tap water, water balance according to MoeK 2013, at user", water, "CN"),
+            material("Treatment, sewage, to wastewater treatment, class 3", effluent / 1000, "CH", "cubic meter"),
+            release("Water", effluent / 1000, ("water", "surface water"), "cubic meter"),
+            release("Water", vapour / 1000, ("air",), "cubic meter"),
+            material("Chemical plant, organics", plant, unit="unit"),
+            material("Transport, freight, lorry, fleet average", 1 + 0.177 * compound, unit="ton kilometer"),
+            material("Transport, transoceanic container ship", 18, "OCE", "ton kilometer"),
+        ],
+        "rationale": (
+            "Supply 1 kg of solid outer sheathing. Interpret Tunhe's 0.70 kg of acetic acid per tonne of polyol "
+            "as active acid, consistent with the carbon balance. The native 98% grade includes its carrier water. "
+            "Make 85% polyether polyurethane and blend in 15% ammonium "
+            "polyphosphate before final extrusion. Use a Chinese production scenario including butanediol, "
+            "tetrahydrofuran production, a coal cogeneration estimate, gas flaring and solvent incineration. "
+            "Use the existing pure phosphate reagent to make the flame retardant. Include drying, compounding, "
+            "forming and cooling in China, trim and delivery with the cable. Apply no credits for recovered materials "
+            "or steam. The grade, additive, energy split, water losses, treatment and overseas delivery are "
+            "representative. This model does not certify fire performance. Exclude conductor, insulation, station "
+            "assembly and retirement."
+        ),
+        "evidence": [
+            ACETIC_ACID_BASIS,
+            LEGACY_CHEMICAL_BASIS,
+            "https://zenodo.org/records/8155003 (GENESIS, battery charging station, Manufacturing rows 271 and 341)",
+            "https://zenodo.org/records/8250228 (GENESIS, charging station rows 74 and 117)",
+            "https://www.omgevcable.com/ev-charging-cables/393.html (GENESIS reference 18, high-power cable jacket)",
+            "https://omigr.com/en/about/ (OMG cable plants in Dongguan and Anhui)",
+            "https://doi.org/10.16105/j.dxdl.1672-6901.20250071 (charging cable extrusion and polyether grade)",
+            "https://patents.google.com/patent/US20250388749A1/en (cable TPU, compounding and extrusion)",
+            "https://doi.org/10.3390/ma13214991 (Table 2, polyether TPU 2-8, hard segment and index)",
+            "https://www.pinfa.eu/wp-content/uploads/2024/09/CREPIM_Biblio_report_pinfa_2017-04-28-1.pdf#page=83 (Wang et al., Table 9, tested blend TPU1)",
+            "https://patents.google.com/patent/CN112280285B/zh (charging cable jacket additive options)",
+            "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202211/RAS_202211_000184750BED753FE8D9DDF65C4B0F3F.pdf (Tunhe, pp. 8-1-153 to 154 and 8-1-180, operating utilities and PTMEG T1800)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202312/6e8c7850285d4b99ab12fd6ec4269dc9/files/新疆蓝山屯河能源有限公司已建项目环境影响后评价报告书.pdf (Tunhe site assessment, Table 2.1-7, sections 2.2.7.7 and 2.4.1.3.8 and CHP expansion)",
+            "https://www.miit.gov.cn/n1146285/n1146352/n3054355/n3057542/n3057545/c7796801/part/7796874.pdf (Table 1, fresh water benchmark)",
+            "https://www.epa.gov/sites/default/files/2020-08/documents/fflare.pdf (controlled organic flare efficiency)",
+            "https://www.huada-chem.com/uploadfile/2025/0516/20250516014948547.pdf (Yantai acceptance study, Tables 8-16 and 9-1)",
+            "https://www.zjshjkj.com/uploadfile/upfiles/2025063016254168624a0598806.pdf#page=60 (Table 2.7.2-8 and Figure 2.7.2-11, ammonium polyphosphate)",
+            "https://sthjj.chizhou.gov.cn/file_cz/57/202202/202202259dd149d4fd5e4316ae229f2ad18cf19d.pdf (Chizhou, Tables 2.1.5-1 and 2.3.4-1, stacks DA001 to DA005)",
+            "https://www.yyth.com.cn/file/ythgf/oldData/temp/1610611117307.pdf#page=80 (phosphorus pentoxide, inputs and balances, section 3.2)",
+            "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-34874.pdf#page=17 (Table 3, industrial extrusion)",
+            "https://paperzz.com/doc/6790570/automatic-dryer-adjustment-boosts-energy-savings (Conair drying benchmark)",
+            "https://public.zhongmu.gov.cn/attachment/02%E7%99%BE%E8%81%94%E8%BE%BE%20-9.18.pdf?nw4ZMjzkgpceElweHaecU5A8ay0OWxrmkIzkOvhIzFMWG5iKyXF4AujZksMZVSNGmv1P4dada0R4EexV866Nx3kxirYSIPs=#page=34 (Zhongmu cable plant, scrap sold for recovery)",
+            "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321334.html (domestic road freight, 177 km)",
+            EUROPEAN_FREIGHT + " (PEF international freight scenario)",
+            *UTILITY_EVIDENCE[1:3],
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_copper_gelatin():
+    """Deliver one kg of technical gelatin powder for the two Chinese copper inventories."""
+    # Jiyuan Taihang, 2021 design, Tables 3-21 and 3-25. Fresh hide trimmings enter as
+    # slaughter waste (sections 3.5.1 and 3.5.7). The site's power includes its well and treatment.
+    output = 2000
+    caustic, sulfuric, hydrochloric = 2400 * 0.32 / output, 640 * 0.98 / output, 40 * 0.31 / output
+    steam = 12_606 / output  # 38.2 t/day for 330 days. Condensate is reused in the plant.
+    heat = steam * (2792.8 - 83.91) / 1000  # 1.6 MPa saturated steam from water at 20 C
+    bag = 0.17 / 25
+    haul = (4 * 50 + 177 * (1 + bag + 1.2 + 0.32 + 0.02 + 0.002)) / 1000
+
+    # Tables 3-30, 3-36 and 6-4 to 6-6. Charge only the purge to municipal treatment.
+    # IPCC 2019, Tables 6.8 and 6.8a. The first plant also treats the recirculated stream.
+    effluent = 192.06 * 330 / (1000 * output)
+    nitrogen = 655.81 * 330 / (1000 * output) * 0.0455 + effluent * 0.01284
+    river = ("water", "surface water")
+    dust = 0.373 / output
+    return {
+        "name": "Gelatin, technical grade, from fresh hide trimmings, delivered to refinery",
+        "reference product": "gelatin powder, technical grade",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Sodium hydroxide, 50% in H2O, membrane cell, at plant", caustic),
+            material("Sulphuric acid, liquid, at plant", sulfuric),
+            material("Hydrochloric acid, 30% in H2O, at plant", hydrochloric),
+            {"recipe": "clic-tailings-polyacrylamide-powder", "amount": 4 / output},
+            material("Chemical plant, organics", plant_units(output), unit="unit"),
+            material("Electricity, medium voltage, at grid", 1.6 + effluent * (0.313 - 0.028), "CN", "kilowatt hour"),
+            material("Heat, hard coal, at cogen, allocation exergy", heat, "CN", "megajoule"),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", steam, "CN"),
+            material("Kraft paper, unbleached, at plant", bag),
+            material("Transport, freight, lorry, fleet average", haul, unit="ton kilometer"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", effluent, "CH", "cubic meter"),
+            release(
+                "Water, well, in ground", 63_690 / (1000 * output), ("natural resource", "in water"), "cubic meter"
+            ),
+            release("Water", (12_190.2 + 12_606 - 10_180.5) / (1000 * output), ("air",), "cubic meter"),
+            release("Ammonia", 0.189 / output, ("air",)),
+            release("Hydrogen sulfide", 0.015 / output, ("air",)),
+            release("Particulate Matter, < 2.5 um", dust / 2, ("air",)),
+            release("Particulate Matter, > 2.5 um and < 10um", dust / 2, ("air",)),
+            release("Dinitrogen monoxide", nitrogen * 0.016 * 44 / 28, ("air",)),
+            release("Water", effluent, river, "cubic meter"),
+            release("COD, Chemical Oxygen Demand", effluent * 0.01876, river),
+            release("BOD5, Biological Oxygen Demand", effluent * 0.00416, river),
+            release("Ammonium", effluent * 0.00132 * 18 / 14, river),
+            release("Nitrogen", effluent * (0.01053 - 0.00132), river),
+            release("Phosphorus", effluent * 0.00008, river),
+            release("Suspended solids, unspecified", effluent * 0.010, river),
+            release("Sodium I", caustic * 22.99 / 40, river),
+            release("Sulfate", sulfuric * 96.06 / 98.08, river),
+            release("Chloride", hydrochloric * 35.45 / 36.46, river),
+        ],
+        "rationale": (
+            "Use the 2021 fresh-hide design for technical gelatin. Receive four kg of slaughter offcuts "
+            "without upstream livestock burdens. Include collection, extraction, filtration, drying, a paper sack "
+            "and delivery. Charge all production to gelatin. Send the filter cake to fertiliser use without credit. "
+            "Count washing, neutralisation and recycled water once. Use hydraulic treatment with an allowance for "
+            "Chinese municipal power and monitored outlet COD and nitrogen. Bound phosphorus and BOD by the sewer "
+            "load. Assume all dissolved salts leave with treated water, and split dust equally between fine and "
+            "coarse PM10. The supplier, gel strength, transport, steam conditions, salt retention and actual "
+            "effluent fate are uncertain. Exclude copper electrolysis and further processing of the cake."
+        ),
+        "evidence": [
+            "https://hbj.jiyuan.gov.cn/hjpj/hpgs/P020210926407463010366.pdf (Taihang 2021, sections 3.3–3.7 and 6.2, "
+            "fresh hide scrap, process balance, biotreatment and municipal outlet)",
+            "https://hbj.jiyuan.gov.cn/hjpj/hpgs/t983254.html (2025 expansion uses a different tanned feed)",
+            "https://www.cnmn.com.cn/ShowNews1.aspx?id=364044 (Houma copper electrolysis, gelatin after bone glue)",
+            "https://html.rhhz.net/YSJSYKXGC/html/200803008.htm (Liu et al., sections 1–3, Table 1, copper additives)",
+            "https://hbj.jiyuan.gov.cn/hjpj/hppf/P020201123436437796455.pdf#page=6 (Qinbei steam header, 1.6 MPa)",
+            "https://www.chng.com.cn/subject/detail_25ssw/-/article/pYajnwkyFhWe/v/1294311.html (Qinbei coal generation)",
+            "https://people.ohio.edu/urieli/thermo/property_tables/H2O/H2O_PresSat2.html (saturated steam enthalpy)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf "
+            "(industrial biological treatment, Tables 6.8 and 6.8a)",
+            "https://www.sciencedirect.com/science/article/pii/S0160412019308669 (Chinese sewage treatment power)",
+            "https://hbj.jiyuan.gov.cn/kyxz/tzgg/t999184.html (Jiyuan water inspection item 24, discharge before reuse)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (paper sack mass proxy)",
+            "https://www.zxchem.net/industrial-gelatin/ (technical grades and 25 kg kraft sacks)",
+            "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321334.html (177 km mean road haul, "
+            "assume 50 km for nearby trimmings)",
+            "UVEK 2025 Chinese grid and cogeneration, European reagents and Swiss hydraulic treatment power",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_copper_thiourea():
+    """Supply technical thiourea for the two identified Chinese copper refining purchases."""
+    # Xiangmei, Tables 1.4-3 and 3.3.1-10. Both lines, net of mother liquor.
+    # The cyclone and filter also return saleable product. The two damp
+    # calcium-rich residues go to cement works without a substitution credit.
+    output = 39_988.98 + 201.54 * 0.995
+    lime_nitrogen = 84_193.34 / output
+    sulfide = 18_345.60 / output
+    dust = (62.30 * 0.01 + 201.54 * 0.005) / output
+    gas = (155.66 + 57.39 + 71.40 + 53.72) / output
+    ammonia = gas * 0.028 / (0.028 + 0.206)
+    hydrogen_sulfide = gas - ammonia
+
+    # Jinhua, Table 4.2-11. Technical powder includes CaO and carbon.
+    # Taikang's specific energy includes making gaseous nitrogen on site.
+    power = lime_nitrogen * 40.16 / (1000 * 0.1229)
+    cooling = lime_nitrogen * 21_600 / (120_000 + 50_000)
+    dust += lime_nitrogen * 22.97 / 50_000
+    # Split shared services by the duty chillers in section 2.2.8.6.
+    share = 300 / (300 + 3 * 200)
+    power += share * 34_370_000 / (1000 * output)
+    cooling += share * 537_600 / output
+    purge = share * 48_000 / output
+    scrub_water = (2 / 6) * 9000 / output
+
+    # Stoichiometric acid and caustic scrubbing, 99% removal. Assume
+    # oxidation to sulfate and aerobic nitrification followed by 80% N
+    # removal. UVEK class 3 supplies sewer and hydraulic service only.
+    captured = hydrogen_sulfide * 0.99 / 34.08
+    nitrogen = ammonia * 0.99 * 14.01 / 17.03
+    acid = nitrogen / 14.01 * 98.08 / 2
+    caustic = 2 * captured * 40
+    methanol = 2.47 * 0.8 * nitrogen
+    lime = (2 - 0.8) * nitrogen / 14.01 * 74.09 / 2
+    effluent = (purge + scrub_water + caustic) / 1000
+    power += 0.714 * (64 * captured + 4.57 * nitrogen)
+    water = ("water", "surface water")
+    bag = 0.1 / 25
+    bulk_bag = lime_nitrogen * 1.572 / 1000
+    shipped = 1 + bag + lime_nitrogen + bulk_bag + acid + 2 * caustic + methanol + lime
+    return {
+        "name": "Thiourea, technical crystals for copper refining, delivered",
+        "reference product": "thiourea, technical grade, delivered",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Calcium carbide, technical grade, at plant", lime_nitrogen * 38_500 / 50_000),
+            material("Fluorspar, 97%, at plant", lime_nitrogen * 1000 / 50_000, "GLO"),
+            material("Hydrogen sulphide, H2S, at plant", sulfide),
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Steam, for chemical processes, at plant", 3.3 * 7200 / output),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", 55_272 / output, "CN"),
+            material("Tap water, water balance according to MoeK 2013, at user", cooling + scrub_water, "CN"),
+            material(
+                "Chemical plant, organics", plant_units(40_000) + lime_nitrogen * plant_units(50_000), unit="unit"
+            ),
+            material("Sulphuric acid, liquid, at plant", acid),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", caustic),
+            material("Lime, hydrated, loose, at plant", lime, "CH"),
+            material("Methanol, at plant", methanol, "GLO"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", effluent, "CH", "cubic meter"),
+            release("Water", effluent, water, "cubic meter"),
+            release("Water", (570.35 / output + cooling - purge) / 1000, ("air",), "cubic meter"),
+            release("Sulfate", (captured + acid / 98.08) * 96.06, water),
+            release("Sodium I", 2 * captured * 22.99, water),
+            release("Calcium II", lime * 40.08 / 74.09, water),
+            release("Nitrate", 0.2 * nitrogen * 62 / 14.01, water),
+            release("Dinitrogen monoxide", 0.016 * nitrogen * 44 / 28),
+            release("Carbon dioxide, fossil", methanol * 44.01 / 32.04),
+            release("Ammonia", ammonia * 0.01),
+            release("Hydrogen sulfide", hydrogen_sulfide * 0.01),
+            release("Particulate Matter, < 2.5 um", dust / 2),
+            release("Particulate Matter, > 2.5 um and < 10um", dust / 2),
+            material("Polypropylene, granulate, at plant", bulk_bag),
+            material("Extrusion, plastic film", bulk_bag),
+            material("Packaging film, LDPE, at plant", bag),
+            material("Transport, freight, lorry, fleet average", 177 * shipped / 1000, unit="ton kilometer"),
+        ],
+        "rationale": (
+            "Supply 1 kg of at least 99% thiourea from technical lime nitrogen and hydrogen sulfide. "
+            "Include nitrogen separation, nitriding, grinding, synthesis, crystallisation, drying, gas "
+            "scrubbing, wastewater treatment, packaging and delivery. Use the Chinese two-line balance, "
+            "count recovered saleable powder once and recycle the mother liquor. Assign all production "
+            "burdens to thiourea. The calcium-rich residues leave for cement use without credit. "
+            "Use UVEK hydrogen sulfide in place of coupled acetate production and European carbide, "
+            "steam and freight technology. Estimate shared power and cooling from duty chiller capacities. "
+            "Use the stack ratio to split the two gases. Assume sulfate discharge and biological nitrogen "
+            "removal. The supplier, shared loads, particle sizes, treatment, bag weights and domestic "
+            "journeys are representative. Exclude bag disposal and use in the copper bath."
+        ),
+        "evidence": [
+            "https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202412/P020241231423621345404.pdf#page=126 (Ningxia Xiangmei, Tables 1.4-3 and 3.3.1-8 to 3.3.1-11, sections 2.2.8, 3.3.1 and 3.6.4)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE-%E6%8A%A5%E6%89%B9%E5%89%8D%E5%85%AC%E7%A4%BA%E6%9D%BF--%E5%AE%81%E5%A4%8F%E9%94%A6%E5%8D%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%94%B5%E7%9F%B3%E6%B0%B0%E8%83%BA%E8%A1%8D%E7%94%9F%E4%BA%A7%E5%93%81%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BA%A7%E4%B8%9A%E9%93%BE%E4%BA%8C%E6%9C%9F%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E6%96%87%E6%9C%AC.pdf#page=172 (Ningxia Jinhua, Tables 4.1-16 and 4.2-11, section 4.2.2, technical lime nitrogen and dust return)",
+            "https://gxt.nx.gov.cn/zwgk/fdzdgknr/zdlygk/gyjn/202208/P020220811352715110509.pdf#page=2 (Ningxia energy review 25, Taikang lime nitrogen, 40.16 kg coal equivalent per tonne)",
+            "https://gxt.fujian.gov.cn/zmhd/cjwt/hjzy/202311/t20231121_6305087.htm (delivered electricity, 0.1229 kg coal equivalent per kWh)",
+            "https://19january2021snapshot.epa.gov/sites/static/files/2019-08/documents/municipal_nutrient_removal_technologies_vol_i.pdf#page=56 (EPA, oxygen and alkalinity for nitrogen removal)",
+            "https://19january2021snapshot.epa.gov/sites/static/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf#page=133 (EPA, methanol for denitrification)",
+            "https://lca-net.com/wp-content/uploads/WW-LCI-v.4_model-documentation_20210303.pdf#page=86 (WW LCI, aeration electricity per kg of oxygen)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf#page=39 (IPCC 2019, Table 6.8A, centralised aerobic treatment)",
+            "https://bulkbags.com.au/bulk_bags_docs/OS120_tech_spec.pdf (1.572 kg bulk bag proxy)",
+            "https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3321334.html (China, September 2019 road freight survey, 177 km)",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_kirka_borax():
+    """Supply the hydrated casting flux bought for the Colombian alluvial gold inventory."""
+    # Kırka Penta-I, 2016. Return the dirty product and powder to the line once.
+    net = 200_082 - 739
+    ore = 527_500 / net
+    scale = 200_082 / net
+    dry = ore * 0.95
+    oxide = dry * 0.2536
+    soda = scale * 0.00546
+    powder = scale * 0.00048
+    # Express both oxide masses as hydrated ore, including the water of crystallisation.
+    # Split the residue by the two air-dried assays in Ediz & Özdağ, Table 1.
+    product_oxide = (0.478 + 0.490) / 2
+    residue = dry + soda + powder - product_oxide * 381.37 / 139.24
+    fines = (oxide - product_oxide - 0.0678 * residue) / (0.1915 - 0.0678)
+    rejects = residue - fines
+    pond = fines / (721 * 0.40)
+    # Withdrawals for the four older lines, excluding the new Penta-V water plant.
+    water = 1_400_000 * (1 - 0.57) / (200_082 + 143_253 + 27_292 + 179_372)
+    evaporation = water + ore + soda + powder - 1 - rejects / 0.8 - fines / 0.6
+
+    # Ore production and stripping are separate in Tables 21 and 23. Add the
+    # contract tipper cycle to mine diesel, with no second loading operation.
+    mined = 2_472_586
+    stripped = ore * 6_990_602 / mined / 1000
+    rock = stripped * 2100
+    trips = ore / 25_000
+    haul = trips * (2 * 2.1 / 20 + (0.7 + 1.1 + 5 * 0.55) / 60)
+    diesel = 35.7 * (0.226 * ore / 1000 + 19.65 * haul) + 42.7 * 0.468 * stripped
+    land = ("natural resource", "land")
+    area = ore * 2_000_000 / (1000 * mined)
+    changed = ore * 2_000_000 / 51_200_000_000
+    handling = (ore * (0.080 + 0.0243 + 2 * 0.005) + rock * (0.0125 + 2 * 0.005)) / 1000
+    road = 0.35 * 2 * (2.1 * trips + 3.3 * rock / 25_000)
+    pm10 = handling * 0.35 / 0.74 + road * 1.5 / 4.9
+    pm25 = handling * 0.053 / 0.74 + road * 0.15 / 4.9
+
+    # Exclude the Penta-V coal unit from steam and electricity outputs.
+    # The existing pond service already includes the lift for the clarified water.
+    returned = fines * (1 / 0.20 - 1 / 0.60)
+    power = scale * 0.09133 + ore * 3_042_232 / 3_826_777_000 - returned * 9.81 * 30 / (0.65 * 3_600_000)
+    steam = (1_484_748 - 205_183) * 1000 * (1 - 0.075)
+    generated = 87_453_215 - 12_611_000
+    share = (scale * 1.66 * 2.6 + power * 0.91 * 3.6) / (steam * 2.6 + generated * 3.6)
+    gas = 112_411_231 * share
+    fuel = gas * 8250 * 0.004184
+    # AP-42 Tables 1.4-1 and 1.4-2, lb per million standard cubic feet of gas.
+    stack = gas * 0.45359237 / (1_000_000 * 0.3048**3)
+    bag = 1.572 / 1200
+    shipment = (1 + bag) / 1000
+    return {
+        "name": "Borax pentahydrate for casting, delivered from Kırka",
+        "reference product": "borax pentahydrate, delivered",
+        "location": "CO",
+        "unit": "kilogram",
+        "inputs": [
+            release("Borax", oxide * 381.37 / 139.24, ("natural resource", "in ground")),
+            material("Blasting", ore * (0.076 + 0.003) / 1000),
+            material("Lubricating oil, at plant", ore * 0.019 / 1000),
+            material("Diesel, burned in building machine, with particle filter", diesel, "GLO", "megajoule"),
+            material("Disposal, non-sulfidic overburden, off-site", rock, "GLO"),
+            release("Occupation, mineral extraction site", area, land, "square meter-year"),
+            release("Transformation, from unknown", changed, land, "square meter"),
+            release("Transformation, to mineral extraction site", changed, land, "square meter"),
+            release("Particulate Matter, > 10 um", handling + road - pm10),
+            release("Particulate Matter, > 2.5 um and < 10um", pm10 - pm25),
+            release("Particulate Matter, < 2.5 um", pm25 + stack * 7.6),
+            material("Soda, powder, at plant", soda),
+            {"recipe": "clic-tailings-polyacrylamide-powder", "amount": powder},
+            release("Water, well, in ground", water / 1000, ("natural resource", "in water"), "cubic meter"),
+            release("Water", evaporation / 1000, ("air",), "cubic meter"),
+            {"recipe": "clic-kirka-screened-clay-dump", "amount": rejects},
+            {"recipe": "clic-kirka-borax-pentahydrate-pond", "amount": pond},
+            material("Chemical plant, organics", plant_units(260_000), unit="unit"),
+            material("Electricity, medium voltage, at grid", power * 0.09, "TR", "kilowatt hour"),
+            material("Natural gas, high pressure, at consumer", fuel, "TR", "megajoule"),
+            release("Heat, waste", fuel + power * 0.09 * 3.6, unit="megajoule"),
+            release("Carbon dioxide, fossil", stack * 120_000),
+            release("Nitrogen oxides", stack * 190),
+            release("Carbon monoxide, fossil", stack * 84),
+            release("Dinitrogen monoxide", stack * 2.2),
+            release("Methane, fossil", stack * 2.3),
+            release("Sulfur dioxide", stack * 0.6),
+            release("NMVOC, non-methane volatile organic compounds", stack * 5.5),
+            material("Polypropylene, granulate, at plant", bag),
+            material("Extrusion, plastic film", bag),
+            material("Transport, freight, lorry, 32t-40t gross weight, fleet average", 336 / 1000, unit="ton kilometer"),
+            material("Transport, transoceanic container ship", shipment * 10_990, "OCE", "ton kilometer"),
+            material("Transport, freight, lorry, 32t-40t gross weight, fleet average", shipment * 426, "CH", "ton kilometer"),
+        ],
+        "rationale": (
+            "Supply one kg of technical pentahydrate as a hydrated flux proxy. Use the 2016 Kırka Penta-I "
+            "ore, steam, power and reagents per net kg. Include stripping, mining, crushing and refinery "
+            "capital. The line dissolved crushed ore directly. Use 5% moisture, the mean product assay and "
+            "the two local residue assays to divide the solids between the dump and lined pond. Use the "
+            "older lines' share of the site's well supply. Assume the water left after storage evaporates. "
+            "Share gas between steam and power by delivered energy. Include the remaining Turkish grid power. "
+            "Truck bulk to Bandırma, bag there and ship by container to Cartagena, then by road to El Bagre. "
+            "The supplier, grade and route are representative. Mine fuel, dust, residue assays, water losses, "
+            "gas allocation and packaging are estimates. Exclude mine closure, accidental releases, terminal "
+            "handling, bag disposal and casting at the gold plant."
+        ),
+        "evidence": [
+            "https://www.etimaden.gov.tr/storage/pages/March2023/EN-Etibor-48.pdf (nonferrous flux, formula and 1200 kg bags with or without pallets)",
+            "https://www.etiproducts.com/wp-content/uploads/2018/01/7-2017-Etibor_48_Powder.pdf (47.80–49.00% boric oxide)",
+            "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf (Court of Accounts, Tables 14, 21, 23–27 and 29, Kırka mine, contract haul, Penta-I, Penta-V coal, steam, electricity and water)",
+            "https://www.etimaden.gov.tr/storage/tenders/2018/07/TeknikSartname-1.pdf#page=15 (Sarıkaya stripping contract, 2.10 tonnes per in-situ m³)",
+            "https://www.etimaden.gov.tr/storage/tenders/2019/11/KXLL1GUH5HtM2SnX5g4otRjQTc6PlwXalWuVj09Q.pdf (2018 open pit and concentrator electricity)",
+            "https://siyasalparadigmalar.org/wp-content/uploads/2021/02/ETI%CC%87-MADEN-2019.pdf#page=20 (2018 raw tincal output)",
+            "https://www.mdpi.com/article/10.3390/su14031787/s1 (Türkbay et al., Table S2 mining explosives and oil per tonne of ore)",
+            "https://www.etimaden.gov.tr/storage/tenders/2018/12/Jj0FpTU10uifyCqBbAefkhcTEp1mzLrc0eCC9umM.pdf#page=26 (section 4.2, 5–8% moisture, tincal, clay and water)",
+            "https://www.etimaden.gov.tr/storage/tenders/2018/06/Revize-Teknik-%C5%9Eartname.pdf#page=3 (Kırka anionic flocculant powder, 12–17% acrylic acid)",
+            "https://dergipark.org.tr/tr/download/article-file/375764#page=2 (Ediz and Özdağ, Table 1, dry screen rejects and thickener underflow)",
+            "https://resmigazete.gov.tr/eskiler/2014/12/20141220-2.htm (Table 12.6 and the Kırka screen reject model for controlled dust, tipper, fuel and particle sizes)",
+            "https://evdes.enerji.gov.tr/Bildirim/Duyuru_Dosya_Getir?fileName=VAP+Usul+Esaslar.pdf#page=28 (Turkish gas lower heating value, 8250 kcal per standard cubic metre)",
+            "https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf#page=6 (AP-42 tables 1.4-1 and 1.4-2, large wall-fired boiler without NOx controls, post-NSPS)",
+            "https://bulkbags.com.au/bulk_bags_docs/OS120_tech_spec.pdf (1572 g bag, 1200 kg load, polypropylene and extrusion proxy)",
+            "https://www.rome2rio.com/s/Eski%C5%9Fehir/Band%C4%B1rma (262 km by road, allow another 74 km from Kırka)",
+            "https://pypi.org/project/searoute/1.6.2/ (Bandırma to Cartagena via Gibraltar, rounded)",
+            "https://www.rome2rio.com/es/s/Cartagena-de-Indias/El-Bagre (Colombian road leg, 426 km)",
+            *PLANT_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_aitik_dust_control_brine():
+    """Represent one kg of liquid dust suppressant before dilution in the mine truck."""
+    # Umeå trial, Table 3. One tonne of 77% flakes plus 1.6 tonnes of water.
+    # UVEK supplies anhydrous CaCl2, so include the water in the flakes once.
+    salt = 0.77 / (1 + 1.6)
+    return {
+        "name": "Dust control brine, calcium chloride solution, at mixing tank",
+        "reference product": "dust control brine, wet mass",
+        "location": "SE",
+        "unit": "kilogram",
+        # MZK 3 recirculation pump at full load. Use the quoted NaCl
+        # throughput as a proxy and a solution density of 1.29 kg/L.
+        "inputs": [
+            material("Calcium chloride, CaCl2, at plant", salt),
+            material("Tap water, water balance according to MoeK 2013, at user", 1 - salt, "SE"),
+            material("Electricity, medium voltage, at grid", 2.4 / (3_000 * 1.29), "SE", "kilowatt hour"),
+        ],
+        "rationale": (
+            "Use the Umeå liquid recipe as a functional proxy for the Aitik road spray additive. The Swedish "
+            "field trial found similar dust control from liquid calcium and magnesium chloride at comparable "
+            "application volumes. Mix 296 g of CaCl2 equivalent and 704 g of water per kg of brine. Use the "
+            "UVEK European soda plant, Swedish water and electricity for recirculation. Mixing releases heat. "
+            "Exclude final delivery, additional sprinkler water, spreading, flaking and dedicated tank construction. "
+            "The study lists a solution separately from dry road salt but gives no assay. This does not "
+            "identify the mine's actual salt, concentration or supplier."
+        ),
+        "evidence": [
+            "https://doi.org/10.1007/s11367-021-02018-5 (Sanjuan-Delmás et al., SM-A rows 6, 52 and 53, concentrate, dry road salt and separate brine)",
+            "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, rows 15 and 16)",
+            "https://www.entreprenad.com/article/view/391933/grov_plog_drog_till_aitik (Aitik, 2013, brine mixed into truck water to control dust)",
+            "https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_000801_000900/Publikation_000823/Slutrapport%20Dammbindningsprov090320.pdf (Gustafsson and Gabrielsson, material properties, Tables 3 and 4, sections 8–9, liquid performance and mixing)",
+            "https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17 (Boliden, sections 2 and 5.2, watering at Aitik and planned magnesium chloride use)",
+            "https://www.tramad.eu/wp-content/uploads/2023/07/2023-Wytwornice-MZK-1.pdf#page=3 (MZK 3, 2.4 kW, over 3000 L/h on NaCl, also handles MgCl2 and CaCl2)",
+            "https://s3.ap-southeast-2.amazonaws.com/assets.coogee.com.au/app/uploads/2021/11/29140947/Coogee-Chemicals-Calcium-Chloride-Solution-30-1-NOV-19.pdf#page=4 (30% calcium chloride, specific gravity 1.29 to 1.31)",
+            "UVEK 2025, allocated European Solvay calcium chloride at plant, Swedish tap water and electricity.",
+        ],
+    }
+
+
+def reviewed_lead_cumenesulfonate():
+    """Deliver a kilogram of the dry sodium salt specified by the South China lead workbook."""
+    # CN116023306B, example 5. Equimolar acid and cumene, with both acidic
+    # filtrates returned. Use the overall isolation yield, not a second
+    # charge of wash acid or an extra yield loss at every filtration.
+    feed = 1 / (222.24 * 0.919)
+    cumene = feed * 120.195
+    acid = feed * 98.079
+    # Upper bound from Navdeep's combined evaporation and handling loss.
+    # Count this within the yield gap. Neutralise the unused acid as sulfate.
+    vent = feed * 5 / (1450 - 450)
+    liquor = feed - vent - 1 / 222.24
+    alkali = (feed + vent) * 39.997
+
+    # Share treatment with other industrial streams. Apply HERA's model
+    # twice, to the incoming load and then only to the remaining fraction.
+    # C9H11NaO3S + NaOH + 12 O2 -> 9 CO2 + Na2SO4 + 6 H2O.
+    residue = liquor * (1 - 0.87) ** 2
+    removed = liquor - residue
+    cod = removed * 12 * 31.998
+    polish = removed * 39.997
+    # Count the fossil carbon once through final oxidation. Use only the
+    # process service for sludge, not a second biomass carbon inventory.
+    cake = cod * 0.33 / 0.25
+    water = 18.015 * (2 * feed + 6 * removed) + acid * (1 / 0.98 - 1)
+    # The UVEK caustic unit is active NaOH in 50% solution. Bring the
+    # reaction feed to 20%. Dry the filtered solids, not the whole liquor.
+    drying = 0.1
+    wastewater = water + 4 * alkali + polish - drying - 0.75 * cake
+    steps = (feed - vent) * 200.259 + 1
+    chilling = (steps - 1 + 5 * alkali) * 4.186 * (20 - 5) / 1000
+    bag = 0.17 / 25
+    shipped = cumene + acid / 0.98 + 2 * (alkali + polish) + 1 + bag
+    river = ("water", "surface water")
+    return {
+        "name": "Sodium cumenesulfonate, powder, delivered to lead refinery",
+        "reference product": "sodium cumenesulfonate, dry",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Cumene, at plant", cumene),
+            material("Sulphuric acid, liquid, at plant", acid),
+            material("Sodium hydroxide, 50% in H2O, production mix, at plant", alkali + polish),
+            *utilities(
+                annual=1200 * 12 * 0.40,
+                power=(0.7 * steps + chilling / 2 + drying * 4.87 / 28) / 3.6 + 1.32 * cod,
+                heat=1.2 * 2.75 * steps + drying * 4.87 * 27 / 28,
+                cooling=70 * steps + chilling * 1.5 / 0.04186,
+                fresh=3 * alkali,
+                wastewater=wastewater,
+                drying=drying + 0.75 * cake,
+                nitrogen=0.06 * steps,
+            ),
+            material("Process-specific burdens, municipal waste incineration", cake, "CH"),
+            material("Municipal waste incineration plant", cake / (100_000_000 * 40), "CH", "unit"),
+            material("Kraft paper, unbleached, at plant", bag),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                shipped * 200 / 1000,
+                unit="ton kilometer",
+            ),
+            release("Cumene", vent * 120.195),
+            release("Carbon dioxide, fossil", removed * 9 * 44.009),
+            release("COD, Chemical Oxygen Demand", residue * 12 * 31.998, river),
+            release("TOC, Total Organic Carbon", residue * 9 * 12.011, river),
+            release("Sodium I", (2 * (vent + removed) + residue) * 22.99, river),
+            release("Sulfate", (vent + removed) * 96.06, river),
+        ],
+        "rationale": (
+            "Preserve the active powder named in the lead workbook. Model cumene sulfonation and neutralisation "
+            "with 91.9% isolated yield after recycling the acidic filtrates. Include chilling, drying, a paper "
+            "sack and regional delivery. Assign the combined evaporation allowance to cumene and the remaining "
+            "loss to shared biological treatment with sludge incineration. This represents the workbook choice. "
+            "The smelter's actual additive, isomer mix, energy, losses, treatment and hauls are uncertain. "
+            "The Polish lignosulfonate purchase has its own evidence and supplier."
+        ),
+        "evidence": [
+            RAWCLIC_LEAD_WORKBOOK + " (PR2_Pb_CN_South rows 36–38, additive between electrolyte and fuel inputs)",
+            "https://doi.org/10.1016/j.jclepro.2023.137796 (Gao et al., plant context only)",
+            "https://patents.google.com/patent/CN116023306B/zh (examples 1 and 5, solid product, yield and recycle)",
+            "https://www.erasm.org/wp-content/uploads/2022/07/30-ERASM-Environmental-Fact-Sheet-Sodium-Cumene-Sulphonate.pdf "
+            "(industrial route and active mass basis only)",
+            "https://environmentclearance.nic.in/state/FB_ECGeneral_Report.aspx?pid=56619 "
+            "(Navdeep, section C, pp. 29–30, net cumene loss bound and 40% product capacity analogue)",
+            "https://www.heraproject.com/wp-content/uploads/2025/08/24-F-HERA-Hydrotropes-Sept-2005.pdf "
+            "(sodium cumene sulfonate biodegradation tests and section 4.1.2, one-stage removal estimate)",
+            "https://www.sembcorp.com/media/r01jv1bu/290_sembcorp_s_pioneering_high_concentration_industrial_wastewater_treatment_business_expands_to_nanjing.pdf "
+            "(shared high-strength industrial treatment in China, two biological passes assumed)",
+            "https://pubmed.ncbi.nlm.nih.gov/34397318/ (Chinese treatment power per kg of COD removed)",
+            "https://epawebapp.epa.ie/licences/lic_eDMS/090151b2800649d8.pdf#page=9 (sludge yield analogue)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20007U77.TXT (section 14.4.5, sludge solids)",
+            "https://doi.org/10.1081/DRT-200047665 (drying energy analogue for 0.1 kg assumed retained water)",
+            "https://epd.inti.gob.ar/assets/uploads/libreria/S-P-07365.pdf#page=6 (paper sack mass analogue)",
+            CHINA_SULFURIC_ACID_FREIGHT + " (assume 200 km each for delivered inputs and packed powder)",
+            *UTILITY_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_glogow_liquid_binder():
+    """Supply one wet kilogram of sodium lignosulfonate for copper briquetting."""
+    # ITS 1-2023, Tables 3.1–3.4. One air-dry tonne of unbleached
+    # sulphite pulp and its liquid coproduct. Allocate shared work by
+    # dry mass, but charge liquor concentration only to the binder.
+    solids = 0.50
+    dry_binder = (436 + 500) / 2
+    shared = solids / (900 + dry_binder)
+    finishing = solids / dry_binder
+    wood = (4.20 + 4.70) / 2 * shared
+    soda = (120 + 153) / 2 * shared
+    sulfur = (85 + 138) / 2 * shared
+    # Midpoint feed solids and steam economy from the fir mill in
+    # US4941946A. The mill's totals already include evaporation.
+    evaporation = (solids / 0.15 - 1) * 0.215 * 2.69
+    heat = ((1 + 1.5) / 2 * 4186.8 - evaporation / finishing) * shared + evaporation
+    evaporator_power = (42 + 104.2) / 2
+    power = ((237 + 318) / 2 - evaporator_power) * shared + evaporator_power * finishing
+    power += wood * (7.30 + 33.50) / 2
+    heat += wood * (0.002 + 0.008) / 2 * 4186.8
+    # The German declaration gives 45.5% carbon in the dry product.
+    # Retain that amount at the gate. Account for the rest of the
+    # allocated spruce carbon at the mill, excluding sludge carbon.
+    sludge = 22.5 / 0.75 * shared
+    retained = solids * 0.455 * 44 / 12
+    mill_co2 = wood * 779 - retained - sludge * (0.0079 + 0.237 + 0.0363 * 44 / 16 + 0.016622 * 44 / 12)
+    freshwater = (36 + 51) / 2 * shared
+    discharge = 40 * shared
+    river = ("water", "surface water")
+    # UVEK sulphite pulp for mill infrastructure and incoming freight.
+    # European PEF delivery with the barge leg represented by rail tankers.
+    return {
+        "name": "Sodium lignosulfonate, 50% solids, delivered for briquetting",
+        "reference product": "sodium lignosulfonate, liquid binder",
+        "location": "PL",
+        "unit": "kilogram",
+        "inputs": [
+            material(
+                "Pulpwood, spruce, sustainable forest management, measured as solid wood under bark, at forest road",
+                wood,
+                "DE",
+                "cubic meter",
+            ),
+            material("Soda, powder, at plant", soda),
+            material("Secondary sulphur, at refinery", sulfur),
+            material("Pulp plant", 5e-11 * 1000 * shared, unit="unit"),
+            material("Heat, natural gas, at industrial furnace 1MW", heat, "CH", "megajoule"),
+            material("Electricity, medium voltage, at grid", power, "RER", "kilowatt hour"),
+            material("Treatment, sewage, unpolluted, to wastewater treatment, class 3", discharge, "CH", "cubic meter"),
+            material("Disposal, sludge from pulp and paper production, 25% water, to sanitary landfill", sludge, "CH"),
+            material("Transport, freight, lorry, fleet average", 0.4 * 1000 * shared, unit="ton kilometer"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.130,
+                unit="ton kilometer",
+            ),
+            material("Transport, freight, rail", 0.231 * 1000 * shared + 0.240 + 0.270, unit="ton kilometer"),
+            release("Carbon dioxide, fossil", soda * 44.01 / 105.99),
+            release("Carbon dioxide, non-fossil", mill_co2),
+            release("Sulfur dioxide", 18_000 / 35_600 * shared),
+            release("Water, river", freshwater, ("natural resource", "in water"), "cubic meter"),
+            release("Water", discharge, river, "cubic meter"),
+            release("Water", freshwater - discharge - (1 - solids) / 1000, ("air",), "cubic meter"),
+            release("COD, Chemical Oxygen Demand", 26 * shared, river),
+            release("BOD5, Biological Oxygen Demand", 0.725 * shared, river),
+            release("Suspended solids, unspecified", 2.16 * shared, river),
+            release("Nitrogen", 0.185 * shared, river),
+            release("Phosphorus", 0.060 * shared, river),
+        ],
+        "rationale": (
+            "Keep the shaft furnace's liquid purchase. Use European sodium sulphite pulping and a 50% "
+            "solids concentrate as a proxy. Split shared mill work by dry output, with the evaporator "
+            "assigned to the binder alone. Include process water, a hydraulic treatment service with "
+            "separate effluent and sludge, and bulk delivery to Poland. Leave briquetting and combustion "
+            "to the furnace. The mill, formulation, recovery, effluent and delivery are estimates. "
+            "Exclude bleaching, pulp drying, separate yeast production, powder drying and packaging."
+        ),
+        "evidence": [
+            "https://doi.org/10.1111/jiec.12369 (Kulczycka et al., Table S3, KGHM shaft furnace, 2012 sodium lignosulfonate)",
+            "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR14_Cu_PO_ShaftFurnace, row 21)",
+            "https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3 (shaft furnace, liquor share in the charge)",
+            "https://patents.google.com/patent/PL249424B1/pl (conventional sulphite liquor for copper concentrate briquettes, about 50% solids)",
+            "https://burondt.ru/files/TextEtk/EtkDocsFile2985.pdf#page=219 (ITS 1-2023, section 2.4.11, Tables 3.1–3.4, 5.4 and I.2, unbleached sulphite pulp, dry lignosulfonates, evaporation included, drying excluded)",
+            "https://documents1.worldbank.org/curated/en/273261468759910210/pdf/multi-page.pdf#page=248 (Sloka mill, sodium carbonate and sulphur, gas steam, liquid output and process SO2 estimate on printed p. 240)",
+            "https://norsus.no/wp-content/uploads/OR.14.21-Open-The-2019-LCA-of-products-from-Borregaard-Sarpsborg-.pdf (NORSUS, section 2.5, dry mass split at liquor separation)",
+            "https://patents.google.com/patent/US4941946A/en (six-effect fir mill, 12–18% feed, 210–220 kg steam per tonne evaporated)",
+            "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906704 (saturated steam at 180 °C relative to water at 20 °C)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/PP_revised_BREF_2015.pdf (European Commission, section 4.1.5 and Tables 4.7–4.9, 4.14, evaporation power, treated effluent and sludge solids)",
+            "https://www.epd-global.com/getfile.php/13225218-1742388863/EPDer/Kjemikalier/NEPD-9417-8909_BGD-Sodium-lignin-biopolymer-liquid-----.pdf (German liquid grade, dry matter, carbon content and production benchmark)",
+            "https://metraco.pl/produkty-i-uslugi/uslugi-logistyczne/ (KGHM Metraco, tank wagon and road tanker logistics)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 (European supplier-to-factory transport, 130 km road, 240 km rail and 270 km waterway before mode substitution)",
+            "UVEK 2025. European sulphite pulp plant infrastructure and inbound freight, spruce uptake and paper sludge disposal. See workflow guide for allocation and sensitivity.",
+        ],
+    }
+
+
+def reviewed_samarco_liquid_coagulant():
+    """Supply one wet kilogram of the polyamine coagulant in CLIC 4575."""
+    # BASF grade chart and EP0581002A2. Convert 50:49:1 mole parts
+    # to 0.5 kg retained monomers. Include the 40% amine carrier in water.
+    parts = (50 * 92.52, 49 * 45.08, 60.10)
+    retained = [0.5 * part / fsum(parts) for part in parts]
+    epichlorohydrin, dimethylamine, diamine = (mass / 0.999 for mass in retained)
+    # Jiangmen Aima, sections 3.2 and 3.4. Allocate shared electricity and
+    # cooling by tonnes times batch hours. The coagulant reactor is cooled.
+    share = 12 / (1200 * 12 + 9600 * 8 + 9600 * 16 + 16320 * 8)
+    cooling = 240 * share
+    blowdown = 0.1 * cooling
+    # The plant estimates a 0.1% loss, 94% collection and 90% adsorption.
+    # Allocate filter carbon by the captured load. Include sorbate at disposal.
+    escaped = 0.001 * (1 - 0.94 * 0.90)
+    captured = 0.5 / 0.999 * 0.001 * 0.94 * 0.90
+    carbon = captured * 30 / 5.75
+    # The other purchased reagents use a domestic freight proxy. Include
+    # dilution water carried by 40% dimethylamine, once, in that freight.
+    reagents = epichlorohydrin + dimethylamine / 0.4 + diamine + 0.001
+    return {
+        "name": "Polyamine coagulant, liquid, 50% active, delivered to iron ore concentrator",
+        "reference product": "polyamine coagulant, 50% solution",
+        "location": "BR",
+        "unit": "kilogram",
+        "inputs": [
+            material("Epichlorohydrin, from hypochlorination of allyl chloride, at plant", epichlorohydrin),
+            {"recipe": "clic-dimethylamine-public-methylamines", "amount": dimethylamine},
+            material("Ethylenediamine, at plant", diamine),
+            material("Sulphuric acid, liquid, at plant", 0.001 * 0.98),
+            material("Water, deionised, water balance according to MoeK 2013, at plant", 0.5 - 0.00098, "CN"),
+            material("Electricity, medium voltage, at grid", 2700 * share, "CN", "kilowatt hour"),
+            material("Tap water, water balance according to MoeK 2013, at user", cooling, "CN"),
+            material(
+                "Treatment, sewage, unpolluted, to wastewater treatment, class 3", blowdown / 1000, "CH", "cubic meter"
+            ),
+            material("Chemical plant, organics", plant_units(36_720), unit="unit"),
+            {"recipe": "clic-virgin-granular-hard-coal-activated-carbon", "amount": carbon},
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": carbon + captured},
+            material("Transport, freight, rail", 0.240 * reagents, unit="ton kilometer"),
+            material("Transport, barge", 0.270 * reagents, unit="ton kilometer"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.130 * reagents + (194 + 690) / 1000,
+                unit="ton kilometer",
+            ),
+            material("Transport, transoceanic container ship", 20.55, "OCE", "ton kilometer"),
+            release("Epichlorohydrin", epichlorohydrin * escaped, ("air",)),
+            release("Dimethylamine", dimethylamine * escaped, ("air",)),
+            release("Ethylene diamine", diamine * escaped, ("air",)),
+            release("Water", (cooling - blowdown) / 1000, ("air",), "cubic meter"),
+            release("Water", blowdown / 1000, ("water", "surface water"), "cubic meter"),
+        ],
+        "rationale": (
+            "Supply the liquid coagulant separately from the dry flocculants. BASF lists the same three "
+            "reactants and places this grade at about 50% active solids. Use a published formulation for "
+            "the polymer and the Jiangmen batch process for cooling, pH adjustment, vapour collection "
+            "and filter replacement. Return the reactor rinse to production. Model bulk delivery from "
+            "China to Brazil. The manufacturer, recipe, utility split, carbon disposal and route are "
+            "estimates. Exclude disposable packaging, dilution at the mine and use in the concentrator."
+        ),
+        "evidence": [
+            "https://www.repositorio.ufop.br/handle/123456789/3508 (Ferreira, system boundary and Table 4.7, Magnafloc LT 7990)",
+            "https://zenodo.org/records/24278693 (CLIC 4575, publication 6776, exchange 11, RAWCLIC iron row 20)",
+            "https://aniq.org.mx/pqta/pdf/Magnafloc_LT7990%28MSDS%29.pdf#page=2 (BASF, CAS 42751-79-1, 45–55% by mass)",
+            "https://www.newritachemical.com/chemical-solution/wp-content/uploads/2017/03/Flocculant-Coagulant-BASF.pdf#page=13 (BASF grade chart and bulk supply)",
+            "https://data.epo.org/publication-server/rest/v1.2/patents/EP0581002NWA2/document.pdf#page=3 (polyamine composition only)",
+            "https://www.jiangmen.gov.cn/attachment/0/99/99471/1464513.pdf (Aima, sections 3.2, 3.4 and vapour treatment on p. 182. Use operating assumptions, exclude inconsistent solids balance)",
+            "https://bdd.pseau.org/outils/ouvrages/wrc_a_simple_guide_to_the_chemistry_selection_and_use_of_chemicals_for_water_and_wastewater_treatment_2009.pdf (WRC, Figure 15 and discussion of chilled reactors)",
+            "https://www.kaiping.gov.cn/kpbaihe/xxgg_27211/201910/P020191029555377959222.pdf (Jiangmen permit 440705190925, incineration of class 900-039-49)",
+            "https://www.volza.com/p/cationic-polymer/import-data/imports-in-brazil/ (LT-7990 liquid, code 932193, China and US origins in 2025)",
+            "https://www.taixing.gov.cn/cms_files/filemanager/2093841808/attach/20248/c693fb14ce374ffc92b192d054248652.pdf (SNF Taixing, sections 4.1, 4.7 and 4.9. Chinese polyamine production example)",
+            "https://www.rome2rio.com/s/Taixing/Shanghai (road scenario, 194 km)",
+            "https://www.rome2rio.com/pt/s/Porto-de-Santos/Ouro-Preto (road scenario, 690 km)",
+            "https://pypi.org/project/searoute/1.6.2/ (Shanghai to Santos, port routing, rounded to 20,550 km)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng (supplier-to-factory freight for reagents, European proxy)",
+            *UTILITY_EVIDENCE[-2:],
+        ],
+    }
+
+
+def reviewed_gansu_refining_water():
+    """Keep treatment but count the Gansu refineries' reported water emissions only once."""
+    # Direct surface-water rows per m³ in the Swiss UVEK 2025 service.
+    # Total N and P cover their species. The four organic indicators
+    # describe the same load. Sulfate is distinct from the reported sulfide.
+    overlap = {
+        "Ammonium": 0.011027,
+        "Nitrite": 0.000644,
+        "Nitrate": 0.048302,
+        "Nitrogen": 0.00049,
+        "Phosphate": 0.002715,
+        "BOD5, Biological Oxygen Demand": 0.0098229,
+        "COD, Chemical Oxygen Demand": 0.030152,
+        "DOC, Dissolved Organic Carbon": 0.0075378,
+        "TOC, Total Organic Carbon": 0.0072993,
+        "Fluoride": 3.2769e-05,
+        "Copper ion": 9.7124e-06,
+        "Nickel II": 3.9965e-06,
+        "Cadmium II": 1.4245e-07,
+        "Lead II": 9.4871e-07,
+    }
+    return {
+        "name": "Wastewater treatment with separately reported nickel refinery discharges",
+        "reference product": "treatment of Gansu nickel refinery wastewater",
+        "location": "CN",
+        "unit": "cubic meter",
+        "inputs": [
+            material("Treatment, sewage, to wastewater treatment, class 3", 1, "CH", "cubic meter"),
+            *[release(name, -amount, ("water", "surface water")) for name, amount in overlap.items()],
+        ],
+        "rationale": (
+            "Bai et al. report both a treatment purchase and direct releases from heavy metal wastewater "
+            "treatment. Use Swiss class 3 as a proxy for the average service in the two RAWCLIC refining "
+            "stages. Keep collection, treatment, energy, chemicals and sludge handling. The negative rows "
+            "cancel the Swiss surface-water estimates for metals, fluoride, nutrients and organic pollution "
+            "already represented by the twelve foreground releases. They give no credit for removing "
+            "pollution. Keep all other releases. The actual treatment train and overlap are uncertain. "
+            "Some Swiss rows include small releases from sludge disposal that cannot be separated."
+        ),
+        "evidence": [
+            "https://doi.org/10.1016/j.jenvman.2022.114949 (Bai et al., sections 2.1 and 3.3, Tables 1 and 2)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, refining from row 97)",
+            "UVEK 2025, Treatment, sewage, to wastewater treatment, class 3, CH, direct surface-water flows per m³",
+            "https://www.doka.ch/13_IV_WastewaterTreatment.pdf (sections 4, 5 and 7, pollutant loads and treatment)",
+        ],
+    }
+
+
+def reviewed_manganese_water():
+    """Model the two clarified water returns at CLIC 4682, keeping the recorded units."""
+    # Sanchazi returns clarified water from the toe of its tailings dam.
+    # The 41 m dam height is a scale estimate for the lift to the plant tank.
+    # T/GZSLXH 005 uses net head and includes the station losses in its limit.
+    power = 41 * 4.53 / 1_000
+    station = 1 / (644_546 * 70)
+    evidence = [
+        "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese)",
+        "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content"
+        "#page=84 (NRC Canada, Table 32, water emissions, settling and tailings wastewater)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN, rows 25–29)",
+        "https://zrzyt.shaanxi.gov.cn/zrzygz/tdgl/gdbh/201912/P020241224564623850274.pdf#page=112 "
+        "(Sanchazi manganese mine plan, PDF pp. 33, 87–88 and 112, dam, water circuits and sludge)",
+        "https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/dzhj/ksdzhj/P020241230633963259446.pdf "
+        "(Daxin manganese mine, section 3.2.5, reuse of concentrator water)",
+        "https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/dzhj/ksdzhj/P020241111658473117197.pdf "
+        "(Tiandeng manganese mine, section 3.3.5.1, settling of mine water and reuse in concentration)",
+        "https://mwr.guizhou.gov.cn/ztjj/rdzt/gzsslxh/jsbz/202306/P020230614552918049781.pdf "
+        "(T/GZSLXH 005–2023, p. 33 and Appendix I, 4.53 kWh per thousand tonne-metres for clear water)",
+        "UVEK 2025, Pump station, Marin, 644546 m³ per year for 70 years",
+    ]
+    key = "clic-manganese-clarified-water-return"
+    yield key, {
+        "name": "Return of clarified water at a manganese mine and concentrator",
+        "reference product": "return of clarified manganese process water",
+        "location": "CN",
+        "unit": "cubic meter",
+        "inputs": [
+            material("Electricity, medium voltage, at grid", power, "CN", "kilowatt hour"),
+            material("Pump station", station, "CH", "unit"),
+        ],
+        "rationale": (
+            "Use the Chinese manganese mine practice of settling and returning water to production. "
+            "For the secondary settling outlet, take the clarified volume at the outlet of the existing "
+            "tank. For tailings water, assume gravity clarification in the solids circuit. Model one lift "
+            "per volume, with no second sewage plant, fresh water credit or additional release. Keep "
+            "the separate water intake, power, treatment loads, stored solids and water emissions. "
+            "Use the Sanchazi dam height as a scale for an assumed 41 m net lift and the Guizhou energy "
+            "limit for centrifugal pumping of clear water. Allocate a Swiss station over its design "
+            "throughput. The reuse fraction, head, sediment losses and overlap with site power are "
+            "unknown. Exclude new ponds, external pipelines, polishing chemicals and separate sludge handling."
+        ),
+        "evidence": evidence,
+    }
+    yield "clic-manganese-tailings-water", {
+        "name": "Clarification and return of manganese concentrator tailings water",
+        "reference product": "treatment of manganese tailings wastewater",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [{"recipe": key, "amount": 1 / 1_000}],
+        "rationale": (
+            "Zhang's table separates 2.34 tonnes of tailings wastewater from 4.10 tonnes of stored "
+            "tailings per tonne of metal. The UVEK non-sulfidic storage inventory only accounts for land. "
+            "Use the water mass at 1000 kg/m³ for one return after settling. The source sulfidic solids "
+            "market would count a second solid stream. Keep the separately reported releases. The plant's "
+            "water chemistry, recycle fraction and reuse destination are uncertain."
+        ),
+        "evidence": evidence,
+    }
+
+
+def reviewed_jiangxi_zinc_water():
+    """Clarify one cubic metre of flotation water and return the two treated streams at CLIC 5023."""
+    # Qi et al., Figure 2, upper loop only. The small domestic row buys
+    # its own treatment. Count its share of the common return line once.
+    returned = (24.78 + 0.65) / 24.78
+    # Chinese lead-zinc concentrator design, sections 2.6.1 and 2.6.7.
+    # One running pump and one standby. Use the calculated head and
+    # pump efficiency, with an IE3 motor proxy (132 kW, four poles).
+    power = 1_000 * 9.81 * 143 / (3_600_000 * 0.77 * 0.956)
+    throughput = 134.82 * 24 * 200 * 15
+    pipe = pi * ((0.219 / 2 + 0.0135) ** 2 - (0.219 / 2) ** 2) * 3_100 * 950
+    return {
+        "name": "Clarification and return of zinc concentrator water, Jiangxi",
+        "reference product": "treatment and reuse of zinc concentrator process water",
+        "location": "CN",
+        "unit": "cubic meter",
+        "inputs": [
+            material("Electricity, medium voltage, at grid", power * returned, "CN", "kilowatt hour"),
+            material("Pump station", returned / throughput, "CH", "unit"),
+            material("Polyethylen (HDPE) pipe", pipe * returned / throughput, "CH"),
+            material("Disposal, plastics conduits PE or PP, as building waste", pipe * returned / throughput, "CH"),
+        ],
+        "rationale": (
+            "Qi et al. show a return from mine water treatment to zinc mining. For the 24.78 t process "
+            "stream assume gravity clarification in the existing solids circuit, followed by pumping of "
+            "the full treated volume including 0.65 t from the separate domestic treatment. No mine reuse "
+            "rate is reported. Keep fresh water, power, sewage treatment and solid disposal in the workbook. "
+            "Use a Chinese lead-zinc design for pump head, pipe and throughput. Allocate a Swiss station of "
+            "similar annual capacity and a polyethylene line over 15 years. Elevation, power already included "
+            "in mining, equipment life, water losses and dissolved contaminants are uncertain. No extra "
+            "reagents, sludge disposal, river discharge or avoided water credit are inferred."
+        ),
+        "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2_lrg.jpg (Qi et al., Figure 2, upper loop)",
+            "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro, rows 23–26 and 28)",
+            "https://sthjt.hunan.gov.cn/uploadfiles/201502/20150202154306517.pdf#page=75 (Huangni'ao lead-zinc concentrator, clarification and return, PDF pp. 75–76)",
+            "https://www.realhom.com/upload/20180704/1chi6vrtp4ss5lkn.pdf#page=89 (Chagele lead-zinc project, PDF pp. 75 and 89–90, operating time, pump and pipe)",
+            "https://eur-lex.europa.eu/eli/reg/2019/1781/oj/eng (Annex I, Table 2, IE3 motor efficiency)",
+            "https://www.kpic.co.kr/catalog/KPIC_catalog_1p_eng.pdf (P600 pipe resin, 950 kg/m³)",
+            "UVEK 2025, Pump station, Marin, installed capacity 644,546 m³ per year",
+        ],
+    }
+
+
+def reviewed_tungsten_sulfate_effluent():
+    """Treat raffinate per kilogram of dissolved sodium sulfate in CLIC 4987."""
+    # US5009788A reports 150–200 g/L and measures 184 g/L in its example.
+    volume = 1 / 184
+    sodium = 2 * 22.99 / 142.04
+    # Include only the incremental surface-water sulfate over UVEK class 4.
+    sulfate = 1 - sodium - volume * 0.14465
+    return {
+        "name": "Treatment of tungsten extraction effluent, per kg dissolved sodium sulfate",
+        "reference product": "treatment of sodium sulfate in tungsten extraction effluent",
+        "location": "US",
+        "unit": "kilogram",
+        "inputs": [
+            material("Treatment, sewage, to wastewater treatment, class 4", volume, "CH", "cubic meter"),
+            release("Sodium I", sodium, ("water", "surface water")),
+            release("Sulfate", sulfate, ("water", "surface water")),
+        ],
+        "rationale": (
+            "The study sends dissolved sodium sulfate from solvent extraction to average wastewater "
+            "treatment. Convert the salt load to effluent volume using a measured tungsten extraction "
+            "concentration. The Swiss plant represents the study's treatment scale. Assume the ions "
+            "pass through conventional treatment and subtract the sulfate already released to surface "
+            "water by that service. Keep the two wash-water flows separate. The concentration, plant "
+            "and discharge route are proxies. No salt recovery or additional water purchase is assumed."
+        ),
+        "evidence": [
+            "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Furberg et al., Tables S2, S6, S7 and S14, aqueous waste and treatment)",
+            "https://patents.google.com/patent/US5009788A/en (sodium sulfate concentration before purification, description and example)",
+            "https://www.leg.state.mn.us/archive/sonar/SONAR-04324.pdf#page=180 (Minnesota Pollution Control Agency, sulfate through aerobic treatment)",
+            "https://mro.massey.ac.nz/bitstreams/50db45a4-5a64-4f4f-8962-77a3ad634bf9/download#page=34 (dissolved sodium in treated effluent)",
+            "UVEK 2025, Swiss class 4 sewage treatment, direct sulfate to surface water per cubic metre",
+        ],
+    }
+
+
+def reviewed_tungsten_extraction_amine():
+    """Supply one kg of fresh C8–C10 tertiary amine at the factory gate for CLIC 4987."""
+    # Xinguang, Fig. 3.5-11. Use the finished grade and losses of the C8
+    # line. Adjust the reacting feed to two octyl and one decyl group.
+    active = 0.98502
+    moles = active / (2 * 130.23 + 158.28 + 17.031 - 3 * 18.015)
+    alcohol = moles * (2 * 130.23 + 158.28) + (1 - active) + 0.01498 + 0.00015 + 0.00002
+    # Charge net ammonia. The plant recovers 200 t in a separate aqueous
+    # product per 1,000 t of amine. Charge the scrubbing operations in full.
+    ammonia = moles * 17.031 + 0.00027 + 0.00003
+    # Acid liquor plus heavy ends and catalyst contain about 25% water
+    # together. Use the existing wet hazardous waste treatment service.
+    residue = 0.00827 + 0.01998
+    freight = alcohol + ammonia + 0.008 + 0.005
+    return {
+        "name": "Tertiary amine, mixed octyl and decyl, at plant",
+        "reference product": "C8–C10 tertiary amine extractant",
+        "location": "CN",
+        "unit": "kilogram",
+        "inputs": [
+            material("Fatty alcohol, from palm kernel oil, at plant", alcohol),
+            material("Ammonia, partial oxidation, liquid, at plant", ammonia),
+            material("Hydrogen, liquid, at plant", 0.025),
+            material("Copper oxide, at plant", 0.005),
+            material("Sulphuric acid, liquid, at plant", 0.008 * 0.10),
+            *utilities(
+                annual=3000,  # Shared di- and trialkyl line.
+                power=(0.7 + 5) / 2 / 3.6,
+                heat=(1.2 + 7.7) / 2 * 2.75,
+                cooling=200 * 7200 / 15000,
+                fresh=0.645 + 0.008 * 0.90,
+                wastewater=0,
+                nitrogen=(0.06 + 0.4) / 2,
+            ),
+            {"recipe": "clic-hazardous-waste-collection-and-incineration", "amount": residue},
+            material("Transport, freight, rail", 0.240 * freight, unit="ton kilometer"),
+            material("Transport, barge", 0.270 * freight, unit="ton kilometer"),
+            material(
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                0.130 * freight,
+                unit="ton kilometer",
+            ),
+            release("Hydrogen", 0.025),
+            release("Ammonia", 0.00003),
+            release("NMVOC, non-methane volatile organic compounds", 0.00002),
+        ],
+        "rationale": (
+            "Supply the fresh mixed amine used for tungsten extraction. Model a Chinese alcohol amination "
+            "plant with a palm-kernel alcohol proxy. Adapt the C8 industrial balance to an approximate "
+            "2:1 molar mix of octyl and decyl chains. Count net ammonia, hydrogen purge, gas scrubbing, "
+            "distillation residues and utility demand. The recovered aqueous ammonia takes the recovered "
+            "ammonia and water without a displacement credit. The plant, feedstock, catalyst, utilities "
+            "and waste treatment are proxies. Exclude final delivery, dilution and use at the tungsten plant."
+        ),
+        "evidence": [
+            "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Furberg et al., Tables S1, S2 and S14, solvent recovery, Alamine 336 and liquid residues)",
+            "https://doi.org/10.1016/j.jenvman.2017.07.076 (Vahidi and Zhao, Table S4, Chinese power, alcohol route and reagent forms only)",
+            "https://repository.nwu.ac.za/server/api/core/bitstreams/195138da-cfd7-4958-9553-512d4b9586f7/content#page=134 (Cognis Alamine 336 bulletin, C8–C10 tertiary amine)",
+            "https://phasetransfer.com/WhatisAliquat336andAdogen464.pdf#page=5 (historical molar split for the precursor Alamine 336)",
+            "https://sthjj.huaibei.gov.cn/group3/M00/06/5F/rBIoImDDEwqAPYIlASay8TkO-rA063.pdf#page=138 (Huaibei Xinguang, Tables 3.1-4, 3.1-12 and 3.5-13, Fig. 3.5-11. Shared line, cooling, grade, net feeds and residues)",
+            "https://static.cninfo.com.cn/finalpage/2015-10-13/1201684185.PDF#page=89 (Wansheng, Dawei fatty alcohol sources, C8–C10 amination and suppliers, PDF pp. 86, 89, 95 and 99)",
+            "https://chemical.kao.com/my/en/fcm/business/ (Kao palm kernel fatty alcohol production in Malaysia)",
+            "https://chemical.kao.com/en/products/B0002231_en/ (Kao C8 alcohol)",
+            "https://chemical.kao.com/en/products/B0009762_en/ (Kao C10 alcohol)",
+            "https://patents.google.com/patent/CN111841552B/en (mixed octyl and decyl amination, distillation and copper catalyst analogue)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng (bulk supplier-to-factory freight proxy)",
+            *UTILITY_EVIDENCE,
+        ],
+    }
+
+
+def reviewed_clic_helper_recipes():
+    """Yield the same reviewed alternatives and their precursors for authoring and provenance checks."""
+    yield "clic-sodium-dichromate-chromium-label", {
+        "name": "Sodium dichromate for potassium salt production, corrected chromium label",
+        "reference product": "sodium dichromate, anhydrous equivalent",
+        "unit": "kilogram",
+        "location": "RER",
+        "inputs": json.loads((DATA_DIR / "export" / "uvek_clic_2025_sodium_dichromate.json").read_bytes())["inputs"],
+        "rationale": (
+            "For this precursor only, use the larger surface-water chromium row as chromium III. "
+            "The other is chromium VI. UVEK 2026 distinguishes them at the same masses. Keep UVEK 2025 "
+            "inputs, uncertainty, ore-residue disposal and other releases. The European sulfuric acid route "
+            "proxies internal supply on an anhydrous basis. Its finishing energy is not split out."
+        ),
+        "evidence": [
+            "Life Cycle Inventory database of the Swiss Federal Administration, UVEK 2025 "
+            "(modified sodium dichromate inventory, see sodium-dichromate-correction.md)",
+            "https://nexus.openlca.org/ws/files/39051 (original terms of use)",
+            "https://www.openlca.org/bafu2026-version-1-is-now-available-on-nexus/ "
+            "(later UVEK ecoSpold2 inventory, chromium labels only)",
+        ],
+    }
+    yield "clic-a100-quartz-resonator", _a100_quartz_crystal()
+    yield from reviewed_calcium_silicon_recipes().items()
+    yield from reviewed_cathode_recipes().items()
+    yield from reviewed_landfill_recipes().items()
+    yield from reviewed_cantung_quebracho()
+    yield "clic-ronnskar-bone-glue", reviewed_ronnskar_bone_glue()
+    yield "clic-ronnskar-discarded-batteries", reviewed_ronnskar_discarded_batteries()
+    yield "clic-sofc-microporous-insulation", reviewed_sofc_insulation()
+    yield "clic-sofc-glycine", reviewed_sofc_glycine()
+    yield "clic-airframe-polyurethane-board", reviewed_airframe_polyurethane_board()
+    yield "clic-charging-cable-tpu", reviewed_charging_cable_tpu()
+    yield "clic-cobalt-collector-pair", reviewed_cobalt_collector_pair()
+    yield "clic-cobalt-n902", reviewed_cobalt_n902()
+    yield "clic-cobalt-hydrosulfide", reviewed_cobalt_hydrosulfide()
+    yield "clic-copper-gelatin", reviewed_copper_gelatin()
+    yield "clic-copper-thiourea", reviewed_copper_thiourea()
+    yield "clic-kirka-borax-colombia", reviewed_kirka_borax()
+    yield "clic-aitik-dust-control-brine", reviewed_aitik_dust_control_brine()
+    yield "clic-glogow-liquid-binder", reviewed_glogow_liquid_binder()
+    yield "clic-lead-sodium-cumenesulfonate", reviewed_lead_cumenesulfonate()
+    yield "clic-samarco-liquid-coagulant", reviewed_samarco_liquid_coagulant()
+    yield "clic-gansu-refining-wastewater", reviewed_gansu_refining_water()
+    yield "clic-jiangxi-zinc-water-return", reviewed_jiangxi_zinc_water()
+    yield from reviewed_manganese_water()
+    yield "clic-tungsten-sulfate-effluent", reviewed_tungsten_sulfate_effluent()
+    yield "clic-tungsten-extraction-amine", reviewed_tungsten_extraction_amine()
+    yield "clic-ronnskar-green-liquor", reviewed_ronnskar_green_liquor()
+    yield "clic-chinese-recovered-chlorine", reviewed_recovered_chlorine()
+    yield "clic-ilmenite-sulfate-pigment-processing", reviewed_sulfate_pigment_processing()
+    yield from reviewed_kroll_processing().items()
+    yield "clic-rutile-chloride-pigment-processing", reviewed_chloride_pigment_processing()
+    yield "clic-pangang-iron-concentrate", reviewed_pangang_concentrate()
+    yield "clic-spodumene-ore-complement", reviewed_spodumene_ore()
+    yield "clic-genesis-lithium-air-recovery", reviewed_genesis_lithium_recovery(lithium_air=True)
+    yield "clic-genesis-lithium-sulfur-recovery", reviewed_genesis_lithium_recovery(lithium_air=False)
+    yield "clic-pidgeon-thermal-energy", reviewed_pidgeon_fuel()
+    yield "clic-siping-biomass-steam", _siping_biomass_steam()
+    yield "clic-spiro-tert-butylamine", _spiro_tert_butylamine()
+    yield "clic-bat4ever-methylpyrrolidine", _bat4ever_methylpyrrolidine()
+    yield "clic-bat4ever-carbonate-finishing", reviewed_carbonate_finishing()[1]
+    yield "clic-ammonia-liquid-co2", reviewed_ammonia_liquid_co2()
+    yield "clic-chinese-magnesium-fluoride", reviewed_magnesium_fluoride()
+    yield "clic-chinese-recovered-carbide-slag", reviewed_carbide_slag()
+    yield from reviewed_flotation_pine_oils()
+    yield from reviewed_p507_recipes().items()
+    yield from reviewed_phenol_recipes().items()
+    yield "clic-carma-european-oil-power", reviewed_carma_oil_power()
+    yield DIAMINE, reviewed_diamine_recipe()
+    yield "clic-tungsten-ammonium-sulfide-solution", reviewed_ammonium_sulfide()
+    yield from reviewed_polysulfone_recipes().items()
+    yield COPPER_POWDER, reviewed_copper_powder()
+    yield TFE, reviewed_tfe_monomer()
+    yield R132B_WASTE, reviewed_r132b_waste()
+    yield RAM_WASH, reviewed_ram_wash()
+    yield QAPS_SOLVENT, reviewed_qaps_solvent()
+    yield from reviewed_air_filter_recipes()
+    yield from reviewed_pooled_carbon_recipes()
+    yield ANODE_STORAGE, reviewed_stockpiling_recipe()
+    yield from reviewed_brazil_steel_recipes()
+    yield from reviewed_pangang_recipes()
+    yield from reviewed_gansu_supply_recipes()
+    yield from reviewed_polish_copper_recipes()
+    yield from reviewed_turboprop_recipes()
+    yield TRIM, reviewed_gasket_trim()
+    yield PVP, reviewed_pvp()
+    yield GRAPHENE_OXIDE, reviewed_graphene_oxide()
+    yield from reviewed_graphite_recipes()
+    for alternative in reviewed_clic_recipe_alternatives().values():
+        yield alternative["recipe_id"], alternative["recipe"]
+
+
 def apply_clic_supplier_endpoints(resource, reviews=None):
     """Apply the exact-profile targets and retain review records used by other rules."""
     rules = {rule["id"]: rule for rule in resource["replace"]}
     if reviews is None:
-        for alternative in reviewed_clic_recipe_alternatives().values():
-            recipe_id, recipe = alternative["recipe_id"], alternative["recipe"]
+        for recipe_id, recipe in reviewed_clic_helper_recipes():
             if resource["recipes"].setdefault(recipe_id, recipe) != recipe:
                 raise ValueError(f"CLIC recipe collision for {recipe_id}.")
         reviews = reviewed_clic_endpoints()

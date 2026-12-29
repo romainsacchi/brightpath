@@ -11,6 +11,7 @@ from pathlib import Path
 from brightpath import DATA_DIR
 from brightpath.core.context import resolve_migration_series
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.canonical_biosphere import select_canonical_biosphere_rules
 from brightpath.migrations.schema import normalize_migration_resource
 
 _PROFILE_ID = re.compile(r"^ecoinvent-(?P<version>\d+(?:\.\d+){1,2})-(?P<kind>cutoff|consequential|biosphere)$")
@@ -49,6 +50,19 @@ def load_uvek_biosphere_resource() -> dict:
     """Load the ecoinvent 3.x to 3.10 biosphere resource used for UVEK."""
 
     return _load_uvek_resource(_UVEK_BIOSPHERE_RESOURCE, expected_axis="biosphere")
+
+
+@lru_cache(maxsize=16)
+def _packaged_uvek_biosphere_coverage(source_version: str) -> dict:
+    resource = load_uvek_biosphere_resource()
+    return select_canonical_biosphere_rules(resource, source_version, copy_rules=False)["coverage"]
+
+
+def uvek_biosphere_planning_coverage(resource: dict, source_version: str) -> dict:
+    """Read release-specific coverage without rebuilding the packaged rules for every plan."""
+    if resource is load_uvek_biosphere_resource():
+        return _packaged_uvek_biosphere_coverage(source_version)
+    return select_canonical_biosphere_rules(resource, source_version, copy_rules=False)["coverage"]
 
 
 @lru_cache(maxsize=2)

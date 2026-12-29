@@ -20,13 +20,16 @@ from brightpath.background import PackageCatalogProvider, execute_background_mig
 from brightpath.background.catalogs import CatalogNotFoundError
 from brightpath.background.clic_preparation import (
     CLIC_FOREGROUND_REVIEWS,
+    inactive_supplier_reviews,
     inactive_zero_demand,
     matches_reviewed_clic_producer,
     matches_reviewed_clic_supplier_amount,
+    published_quantity_covers,
+    published_quantity_review,
     reviewed_edit_satisfies_supplier_intent,
     reviewed_exchange_edits,
 )
-from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
+from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, forward_uvek_contexts
 from brightpath.background.uvek_quality import (
     OUTSIDE_FOREGROUND_SCOPE,
     _identity,
@@ -47,11 +50,13 @@ from brightpath.migrations.scaling import scale_exchange
 from brightpath.models import InventoryDocument
 from brightpath.normalization import normalize_inventory
 from brightpath.units import normalize_unit
+from scripts.clic_priority_cohort import collect_profile, summarize_cohort, trace_publication_history
+from scripts.queue_clic_uvek_score_gaps import read_gaps
 from scripts.review_clic_supplier_endpoints import (
     CLIC_24278693_REUSE_EXCLUSIONS,
     CLIC_24278693_SHA256,
     reviewed_clic_endpoints,
-    reviewed_clic_recipe_alternatives,
+    reviewed_clic_helper_recipes,
     reviewed_electric_road_cable,
     reviewed_mined_sodium_nitrate,
     reviewed_priority_materials,
@@ -100,6 +105,8 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-us-tungsten-sodium-hydrosulfide-at-plant": "9ae246bd15196933445ec5c7dcf37cca8b6332a464d807c11c0ad3a226a6cee7",
     "clic-yanacocha-sodium-hydrosulfide-delivered": "07951f76f258d110eaf78cd413b9f66dffb557efe6c0c6b926196d3bd426dcc1",
     "clic-spent-carbon-copper-recovery-acid-moisture": "d68dfd824c26bedb604a236a13e8ff7328eb3277e644d4046ec70108ce545b4b",
+    "clic-samarco-antiscalant": "df9135c2046886e716dafbe2180fe87220f05c06ccab494d93de8bd43f69855b",
+    "clic-samarco-flotation-meals": "83c9a8038a04262a400e619f0508f459ffe7979271d7eb063cf28e9173a69dc5",
     "clic-samarco-dry-flocculant-blend": "e9bbba1c1bde665f6aecfa6e70db161dbaaa63ef59165a38b9a9490a41eac9ae",
     "clic-spent-carbon-adsorbed-water-evaporation": "089886af49b12558a8f97780b25a2b513384f588ea8fdbaa361d9b2a8752b825",
     "clic-australian-copper-concentrate-conversion": "91b2c141a8f76824d2b0818f3ac216410d718f1dd1ff181b6ca59f1586fdd735",
@@ -108,6 +115,15 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-colombia-delivered-potassium-amyl-xanthate-pellets": "723177b323c423d2916e7c54fa32e07553c255f62b700ea0c150a7356f010ec3",
     "clic-cantung-delivered-potassium-amyl-xanthate-pellets": "9264ca87faace8df5795df95687e591bb6bfc718048c37d6c46ea0f09b2492a1",
     "clic-kaldo-slag-recovery-receipt": "206de68c857502c19c359ccb18f677c6152416acefc2708b16c4df920b2f1335",
+    "clic-yanacocha-acid-water-equipment": "4b3ae06afed1d619a7f735ded56b17ff1dff763ad4bf713088ff0f2b9944d6fc",
+    "clic-yanacocha-conventional-water-plant": "571f1bc256eaabe7af879f6ba6a2c4cb259c120507720f870186e530d06bcb5e",
+    "clic-yanacocha-reverse-osmosis-equipment": "5987ff475fcd1b41cf4bc12b94eea586d8ebc87ed84a0438f6854597c8ec1c5e",
+    "clic-south-china-silver-flotation-residue": "0fbb98b192eaca821514d790c01ad02571c6bc410fc6cfcfbc2f3e79189f6afc",
+    "clic-russian-steel-slag-to-recovery": "5cc70ba3faaea4da01c0c0f521df4e8978df72d56fbee41f7e28c3a5d2aff34b",
+    "clic-taranto-sinter-flux": "32b58c96f09d49992583116717a8ab6c0b17858fb088c8f1c2b54b356f975b7c",
+    "clic-taranto-recovered-iron-fines": "39df610982fe03b69db1db57e741a7db609ff62a7fd513959a2319be14d62c68",
+    "clic-taranto-converter-flux": "78e453c2abda05fcbae5dbc4f77c25f837d734d8c66d43dfe25ff480253d8ad7",
+    "clic-taranto-converter-slag-recovery": "e1f34540852d483081bd570d951e05a2eac37eac3cc4314d4435bd4018026e54",
     "clic-taranto-used-oil-collection-and-treatment": "2c383be2ebd0e9b12cc52a1dd7856e9f772468615fdbde60280cf8c457f86469",
     "clic-aitik-used-oil-rerefining": "6e8ea2faf1613738ca90ad89fa2559bedb2009ef05e9e0973868615f742f1e9e",
     "clic-cast-house-filter-dust-recovery-handoff": "dd4ac582c6fb52aa113f90455cf7cc8cbe62c8c9b82bf06015fabe97e7d08c1b",
@@ -118,7 +134,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-ladle-slag-receipt-and-routing": "b25480a2788204c153d758048b8861414989280cf3e61795a3fecbdad22bc442",
     "clic-converter-slag-receipt-and-routing": "6d4164bf8e3ac48c935eaf4e162c4b1d8ff027f6a8c9ca003f9818e9ca2139ea",
     "clic-kroll-mine-wastewater-clarification": "c28328c3393bf0e1ed37770519a005d30f65f9dd149de9cd6aab790cd2014fad",
-    "clic-kroll-scrubber-liquor-salt-recovery": "e931a0bf16921b74fb5017f6d71e323131c6db51377e953dfdfc68a5e689e028",
+    "clic-kroll-scrubber-liquor-salt-recovery": "276f9647c3cca1049dcbf317d2bab7be0afe6ee95fae97969163a0a25ff0dc5a",
     "clic-europe-carbon-pot-lining-energy-recovery": "f7a68f461cad9d3e43a30127456d82e838b02e636d9d0c7fed25b4e3bcd424cb",
     "clic-gulf-carbon-pot-lining-steel-feed": "e1f4b38093208407833431637622e4030f79d3727afa1155260f21623ca84bc3",
     "clic-north-america-refractory-pot-lining-leaching": "82aca012f35652ace3982037f65324eedff86c6fd0e6624d075d4ccfffc16def",
@@ -149,7 +165,6 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-perovskite-delivered-brine-bromine": "9be5df30856e866a63b9ff0e1939015fb929b5503ccf96f748a5457e26198848",
     "clic-diethyl-ether-from-ethanol-at-plant": "961508360acb2fb1bb13c6ea9f527c853cf082a03f37f8b8a62760880eb26272",
     "clic-qaps-alkaline-bath-neutralization-and-salt-disposal": "4c011da55a9a13afc29fcdf8366b052623e3260c0bcf9c64e11afe6f252c9ed9",
-    "clic-european-alumina-salt-cake-lined-disposal": "6a6098fc4477f0141f5dae78a1fcb3d1839f359bb936b77b72c45d25f18bda76",
     "clic-european-alumina-bauxite-residue-recycling-freight": "1fd6ddd8b57fd08c95f94c3428a5bdaf3634fe0fa7ef9d8060ec2c6631733194",
     "clic-global-alumina-natural-gas-combustion": "4fa6b6bf3a61e921d346a4ae4ecd6cc59ce659be01d3ac21ad634ea5fc43ea70",
     "clic-australian-alumina-natural-gas-combustion": "b63726783c870d8ff1cfe68c3727a56e35d993e2642f7e961d348263fa756578",
@@ -165,7 +180,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-roe-aluminium-fresh-cathode-carbon-block": "4a07c987761531e08a65b5c65cf039b9a097a08128cb66bbd98ebd7777b7d912",
     "clic-roe-carbon-pot-lining-cryolite-recovery": "36854d4596d067b56e1eb6a7a6b998b62f06400858f13c5ffb6ffe5bebbb102f",
     "clic-roe-refractory-pot-lining-fluoride-recovery": "76bbe958efe32c935649c945daad03d370261c327f5d593249e11a3c23f2bc1d",
-    "clic-roe-electrolysis-scrubber-sludge-pond": "50663ca74cebbcf5073aba7234368d2eeecad6a6a743b825425bb7a9e45da96e",
+    "clic-roe-electrolysis-scrubber-sludge-pond": "875ac91b6c53d6a19d8fde457eee2e3146381cb652377356e1653d68c86fc7b7",
     "clic-roe-anode-carbon-waste-landfill": "c52ee4718bb160d0d0dd1dfbd0e381a6bcba7308845230e551eef6389caeff03",
     "clic-roe-anode-refractory-external-recycling": "962e11bc0e241e39b57c68c40c0403872a92cbf3128139e6d7afae9360b212d0",
     "clic-xinjiang-ammonia-solution-28": "009b1c06b4b0fd59b35e45a60ca9bbc16f17e47ed64f50c9f0168f2ba16d842a",
@@ -176,7 +191,12 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-naphthalene-2-sulfonic-acid-delivered": "562551207136f3bd5df760395559e1950c88b27d48cfeae39ca1aad75883baf9",
     "clic-steel-lost-wax-fuel-pump-service": "d07a5697a87637afa2024b8005b7e1e7817581cb64a02458b10f45ddfcb0df54",
     "clic-dazhou-reagent-diammonium-hydrogen-phosphate": "c16c0d38e4a3525c819ba56d8b7f986c11cbd0ffb5ee484a80eeb10c70c6a4d4",
-    "clic-huainan-battery-grade-ethyl-methyl-carbonate": "4ba9a161b55cbf2f5c0c291fedfe7f48d0fa2a2c113eab5c0d0ecbd2245cc98a",
+    "clic-huainan-battery-grade-ethyl-methyl-carbonate": "6937a0cbc40371221186e23675da90bc6bc1ffaa5f7977bc5818a2920404e689",
+    "clic-shandong-road-coking-coal": "b9a58f2d70af8f9b78d55df80324e839cdd738441bfd01abd2cf800a90d2ef44",
+    "clic-shandong-secondary-ferrous-feed": "26d2534504c3e0ffad34973617f786823c18e464306d061c158c251f86a0eb9d",
+    "clic-shandong-furnace-blast": "584dbcaf2880369c0b6efee879d66c0a1b78de56e9598039bee344416b8fad07",
+    "clic-shandong-pressed-dust-pellets": "612561d4bde4185073952b24bb7777a6ee60739008574e5dbc9fc3ca17706ff9",
+    "clic-shandong-silicomanganese": "e9771226c33d2db691acbfbbcdda0843cb496424ce1b309daef4b95722270ba2",
     "clic-shandong-washed-coking-coal-supply": "55697db03521a2fee3eb854b5ef73a7ccf3bbef6c533b1b68d2fd0459710f120",
     "clic-chinese-municipal-waste-treatment-with-collection": "25fd70a96f9152001ec1d0816d84e9f88cea107a5203c6c7a684fdff5b6d607a",
     "clic-chinese-mine-conveyor-freight": "c401b3f3e2cbc2c8cf8c4b53662e7f23e8bdec039976821f3cb04c5ee4951e39",
@@ -193,7 +213,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-delivered-basalt-for-brazilian-steel": "9627a60ff7712deeb96948324bad9cec301e3be72a5445502fa192c0a1d36aac",
     "clic-delivered-european-polycarboxylates-40": "be0c63e112628dfe54f3e8f9c0d5846185e8462694da26dc798bf3ee3b5f2a9e",
     "clic-vanadium-pig-iron-delivered-fireclay": "3e92f166cf31e8640d864639e9c304cceb80a8425f4d27e114d8e46814a786e1",
-    "clic-nmvp-delivered-isopropyl-acetate": "06169c4c433e4832831bf62971ead4f1e6de70f6bd0da5490cc16aab4f3ae678",
+    "clic-nmvp-delivered-isopropyl-acetate": "474961391cba0d36b468e2b89681cd1e55303e466a6a248e845773500fb6f6ca",
     "clic-iai-africa-aluminium-medium-voltage": "240e55364e68603c78a82118cc75e943e234116669d8a77bad556015b4a0f468",
     "clic-iai-gcc-aluminium-medium-voltage": "42553f31bcbd39e6c180c39a810952d242e06d603bdf68ef27c745cc969158e4",
     "clic-chlorosulfonic-acid-nagda-proxy": "0f5210f59e886b87f8e04bb23037ad04070b25ba8c32eac22bd4d02ebd7ea0dd",
@@ -248,7 +268,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-swiss-tram-track-construction-with-land": "6658a47c386401508283c580272f163d74cd98531156171f0f690bf7614031f6",
     "clic-swiss-tram-manufacture-and-retirement": "0bee14af33f42cf951c3d8ce45e1ba6111954ed0cc720a4ccdb03e588784903f",
     "clic-swiss-tram-track-removal-to-aggregate-recycling": "af0bc466f218aa4a20868ccb671530cc7dd0c20ab1271dfe990e6a86d4d4f80e",
-    "clic-anhydrous-aluminium-chloride-zibo-plant-gate": "e47d6b23d83a823af38e9a762a32c162b39d95e0301edd10bddf4eaa09b4b0cf",
+    "clic-anhydrous-aluminium-chloride-zibo-plant-gate": "dde40b5cbf3480c55012f1f7a82c4e3ec4d266106e26e6f1d6e74346e97c5853",
     "clic-gansu-portland-425-backfill-cement": "b265ed85a2bd6a76b5757b27f2bd402bfd44b247657aabc020951d32fff83909",
     "clic-4n-aluminium-segregation-plant-gate": "2c2b130b417563044dc98b7eb31f23503c69cebf70f77744385aa4df80efb64a",
     "swiss-mineral-wool-collection-to-recycling": "c50dc04e571c11953426375ce9677ef116216e617232caf7e3dc7ddea54fde17",
@@ -308,7 +328,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "steel-312-recovery-handoff-26d9a4e5919fbd2f": "f78f886452f1858bc7742392877bd1429bb88b632bbe47f5fefd4cd1b4866fc3",
     "steel-312-recovery-handoff-5c217771c04f21c3": "19a905fc2a370a5866f020d36a06d97d355765b4ddb9ffa715f4da4768f615f8",
     "steel-312-recovery-handoff-e3787b71e999dd66": "7739705f7a20d53e4e88d179438377309e424e4983b98dbf7bd9ffb1f63db9b3",
-    "steel-312-recovery-handoff-6357875a5812fc1b": "92712f036488f70a4c489aba7b7d330bca468ae24ec2f9dc07651998d6a3de0d",
+    "steel-312-recovery-handoff-6357875a5812fc1b": "6c60dced1d142937f6d0d8ebaaecb33130084d50e5f33c5fe6ed42425d0332eb",
     "steel-312-recovery-handoff-f0326ff94722ab2f": "d3c07986be7e74bbe2bbab217e074f3a432ad9120bca148aea95a8bf7b23834b",
     # Complete venting per kilogram, plus a separate waste-accounting indicator.
     "venting-r12-waste-indicator": "729a584df7c0f398e650e10d61ac0ea12fd81ea851a436d2625798f8d4ea4f51",
@@ -326,7 +346,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-nmc-precursor-manganese-sulfate": "1aee4ff420195578a8d1a3ce3a2b016525a5db4d9a20c95dfa53a19c65b42561",
     "clic-nmc111-manganese-sulfate": "df7fc3d729451729c45cd8cb1be657df7cb992d159afb051cc4c243ed19272d1",
     "clic-rare-earth-oxalic-acid": "9c3ecfe0fda60f907271dd09807b39a2c0060ec48406f3f3bb0f0a78fc0e4e84",
-    "clic-rare-earth-dried-sludge": "9a87b7704256bb1c5d29cfdcbbd4ec90634f801e19b83b253a924d3c06ff0d9f",
+    "clic-rare-earth-dried-sludge": "646a55cdf65e79fea1ede292703a22d04db60673722f343a5a8d6660b43dfb7e",
     "clic-aluminium-investment-casting-cz": "7469e93f6f1785070700250e2caceefccc09a3ce8947d60c4f541e54750e6c10",
     "clic-methanesulfonic-acid-direct-sulfonation": "675799d26dcab32a0ff4ba2897d4f412d33487b16471dad1000d0d5f9a1a4f85",
     "clic-electric-scooter-dismantling-facility": "6302fffb9c7858e2e7023453a18de0011790be6f28166f66c4e995fb9651b364",
@@ -340,7 +360,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-brazilian-cellulase-fermentation-preparation": "99a2044255217d3a6254169170af874ae85c09f58bbfd3294ea14dfcf370d909",
     "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
     "clic-araxa-furnace-graphite-electrode": "d91def938cfae3b07829d755936acb4c58c4f74218471689e78e929961d5a4e6",
-    "clic-delivered-nca-hydroxide-precursor": "cb2dfb5c7fde80e80dbfe0b26702b6f3940d52a14f4a5d787c32700df90b4dfa",
+    "clic-delivered-nca-hydroxide-precursor": "8710a680ca59f8cb0ceb593af2a72004aea5f57fcc972d21294403c1a56703f0",
     "clic-temco-ferromanganese-slag-stock-handoff": "0c04d38f9651abb3b445d2c4e11ad524bf7373472ac5aa81c6544f290de67411",
     "clic-cast-house-dross-collection-and-landfill": "81093e4fa7f38cda71f8eb023c58a5bf188337d8ebc2d3993626016cc9347848",
     "clic-mixed-spent-pot-lining-landfill": "30919ca03fd4284a423a2242a08b64143f72ce5ce709b1d394e9f6f3ecc8298b",
@@ -780,6 +800,7 @@ def verify_workbook_counterparts(folder, proof, dependencies, provider):
                 helper = native_workbook_emission_helper(identity, correction, correction["amount"])
             else:
                 helper = workbook_emission_helper(contents, snapshot, identity, correction)
+            helper["comment"] = f"{reviewed['reason']} {companion['file']} in {proof['source']}."
             check = validate_background_links([helper], TARGET, provider)
             if any(issue.severity.value == "error" for issue in check.issues):
                 raise ValueError(f"The workbook emission correction does not match the exact target for {row['name']}.")
@@ -1172,9 +1193,16 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 or ("archived_comment" in link and exchange.get("comment") != link["archived_comment"])
             ):
                 raise ValueError(error)
+            if key == "open_supplier_intent_reviews" and link.get("allow_published_purchases") is True:
+                recorded = published_quantity_review(
+                    migration_snapshot(consumer), source_context(consumer).technosphere, proof=proof
+                )
+                if published_quantity_covers(recorded, link):
+                    continue
             if key == "open_supplier_intent_reviews" and (
                 link.get("allow_reviewed_subtotal_correction")
                 or link.get("allow_reviewed_elementary_correction")
+                or link.get("allow_reviewed_group_correction")
                 or link.get("allow_reviewed_supplier_removal")
             ):
                 edits = reviewed_exchange_edits(
@@ -1196,6 +1224,29 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 }
             )
     return findings
+
+
+def _matches_runtime_binding(row, demand, link):
+    """Check optional runtime coordinates against the same publication as the audit."""
+    if "runtime_owner" not in link:
+        return True
+    owner = migration_snapshot(row)
+    profile = source_context(row).technosphere
+    alias = row.get("activity_code")
+    expected = {"identity": list(_identity(owner)), "code": owner.get("code"), "source_version": profile.version}
+    archived = link.get("archived_exchange")
+    return (
+        profile.family == "ecoinvent"
+        and profile.system_model == "cutoff"
+        and bool(owner.get("code"))
+        and link["runtime_owner"] == expected
+        and link.get("runtime_code_aliases") == ([alias] if alias and alias != owner["code"] else [])
+        and demand.get("database") == (archived.get("database") if archived else link["archived_database"])
+        and demand.get("comment") == (archived.get("comment") if archived else link["archived_comment"])
+        and not demand.get("code")
+        and not demand.get("input")
+        and not demand.get("formula")
+    )
 
 
 def apply_reviewed_foreground_suppliers(latest, proof, provider):
@@ -1243,6 +1294,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                 or demand.get("input")
                 or demand["type"] != "technosphere"
                 or not matches_reviewed_clic_supplier_amount(demand, link)
+                or not _matches_runtime_binding(owner, demand, link)
                 or _identity(market) != target
                 or target[3] != "kilogram"
                 or (key is not None and (key != archived_key or not all(key)))
@@ -1280,13 +1332,16 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
 def apply_reviewed_background_suppliers(latest, proof, provider):
     """Restore evidenced suppliers and releases in a copy of the pinned archive."""
     revised = dict(latest)
-    for review in proof.get("inactive_background_supplier_reviews", ()):
+    inactive_edits = {}
+    for review in inactive_supplier_reviews(proof):
         for link in review["links"]:
             rid, position = link["consumer_id"], link["exchange_index"]
             row = latest[rid]
-            snapshot = migration_snapshot(row)
-            edits = reviewed_exchange_edits(snapshot, source_context(row).technosphere, proof=proof)
-            edit = edits.get(position)
+            if rid not in inactive_edits:
+                inactive_edits[rid] = reviewed_exchange_edits(
+                    migration_snapshot(row), source_context(row).technosphere, proof=proof
+                )
+            edit = inactive_edits[rid].get(position)
             if row["id"] != link["consumer_publication"] or edit is None or edit[0] is not None:
                 raise ValueError(
                     f"Invalid inactive supplier review for CLIC publication {row['id']}, "
@@ -1418,7 +1473,7 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                 else {**exchange, **dict(zip(FIELDS, target, strict=True)), "product": target[1]}
             )
             if exchanges[position] is None:
-                # Keep the archived position of a fully cancelled subtotal for the census.
+                # Keep the archived position of a consolidated or cancelled input for the census.
                 inactive = {**exchange, "amount": 0}
                 if correction.get("corrected_amount") != 0 or not inactive_zero_demand(inactive):
                     raise ValueError(
@@ -1451,7 +1506,9 @@ def apply_reviewed_foreground_amounts(latest, proof, *, kind):
             if position in positions or "archived_amount" not in correction:
                 raise ValueError(error)
             positions.add(position)
-            if kind == "quantity" and "runtime_owner" in correction:
+            if kind == "sign" and "corrected_amount" in correction:
+                raise ValueError(error)
+            if "runtime_owner" in correction:
                 edits = reviewed_exchange_edits(migration_snapshot(row), source_context(row).technosphere, proof=proof)
                 replacement = edits[position][0] if position in edits else None
                 if (
@@ -1466,8 +1523,6 @@ def apply_reviewed_foreground_amounts(latest, proof, *, kind):
             exchange = dict(exchanges[position])
             archived_amount = correction["archived_amount"]
             if kind == "sign":
-                if "corrected_amount" in correction:
-                    raise ValueError(error)
                 factor = -1
             else:
                 corrected = correction.get("corrected_amount")
@@ -1512,6 +1567,15 @@ def apply_reviewed_foreground_biosphere_names(latest, proof, provider):
         if (
             (rid, position) in positions
             or exchange != archived
+            or (
+                "runtime_owner" in review
+                and (
+                    not _matches_runtime_binding(row, exchange, review)
+                    or review.get("source_biosphere")
+                    != [source_context(row).biosphere.family, source_context(row).biosphere.version]
+                    or review.get("target_biosphere") != [OUTPUT_BIOSPHERE.family, OUTPUT_BIOSPHERE.version]
+                )
+            )
             or exchange["type"] != "biosphere"
             or any(exchange.get(field) for field in ("input", "code", "flow_id", "CAS number"))
             or old == new
@@ -1674,6 +1738,10 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
     review_links = defaultdict(list)
     reviews_by_owner = defaultdict(set)
     systems_by_review = defaultdict(list)
+    systems_with_only_one_foreground_review = defaultdict(list)
+    systems_with_two_foreground_reviews = defaultdict(list)
+    systems_with_mixed_reviews = defaultdict(list)
+    mixed_review_owners = defaultdict(set)
     for rid, row in records.items():
         if rid in passed:
             continue
@@ -1719,8 +1787,27 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
             complete_by_background[row["background"]] += 1
             for node in visited:
                 verified_helpers.update(records[node]["dry_run"].get("helper_provenance", {}))
-        for review in {key for node in blocked_by for key in reviews_by_owner.get(node, ())}:
+        foreground_questions = {key for node in blocked_by for key in reviews_by_owner.get(node, ())}
+        for review in foreground_questions:
             systems_by_review[review].append(rid)
+        if foreground_questions and len(foreground_questions) + len(mapping_gaps) <= 2 and all(
+            records[node]["direct_findings"].keys() <= tolerated | {FOREGROUND_SUPPLIER_INTENT_REVIEW}
+            and records[node]["direct_findings"].get(FOREGROUND_SUPPLIER_INTENT_REVIEW, 0)
+            == len(records[node].get("foreground_supplier_intent_findings", ()))
+            and not (records[node].get("dry_run") or {}).get("error_codes")
+            and (node in mappings or node in reviews_by_owner)
+            for node in blocked_by
+        ):
+            if mapping_gaps:
+                (question,) = foreground_questions
+                (gap,) = mapping_gaps
+                systems_with_mixed_reviews[question, gap].append(rid)
+                mixed_review_owners[question, gap].update(blocked_by)
+            elif len(foreground_questions) == 1:
+                (question,) = foreground_questions
+                systems_with_only_one_foreground_review[question].append(rid)
+            else:
+                systems_with_two_foreground_reviews[tuple(sorted(foreground_questions))].append(rid)
         observed_mapping_counts[len(mapping_gaps)] += 1
         reachable.update(mapping_gaps)
         if len(mapping_gaps) == 1 and not other_gaps:
@@ -1764,11 +1851,15 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
             "evidence": evidence,
             "links": sorted(links, key=lambda link: (link["consumer_id"], link["exchange_index"])),
             "affected_published_inventories": sorted(systems_by_review[basis, identity, sign, evidence]),
+            "potentially_completed_inventory_ids": sorted(
+                systems_with_only_one_foreground_review[basis, identity, sign, evidence]
+            ),
         }
         for (basis, identity, sign, evidence), links in review_links.items()
     ]
     foreground_reviews.sort(
         key=lambda review: (
+            -len(review["potentially_completed_inventory_ids"]),
             -len(review["affected_published_inventories"]),
             review["archived_identity"],
             review["archived_amount_sign"],
@@ -1776,6 +1867,23 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
             review["evidence"],
         )
     )
+    paired_foreground_reviews = [
+        {
+            "reviews": [
+                {
+                    "archived_identity": question[1],
+                    "links": sorted(
+                        (link["consumer_id"], link["exchange_index"]) for link in review_links[question]
+                    ),
+                }
+                for question in questions
+            ],
+            "potentially_completed_inventory_ids": sorted(ids),
+        }
+        for questions, ids in sorted(
+            systems_with_two_foreground_reviews.items(), key=lambda item: (-len(item[1]), item[0])
+        )
+    ]
     return {
         "verified_individually": len(passed & published_ids),
         "verified_with_dependencies": sum(complete_by_background.values()),
@@ -1793,6 +1901,29 @@ def dependency_coverage(records, priorities, scope, *, published_ids=None, revie
             review_batches, priorities, review_exclusions or {}, decisions or {}, group_by_supplier=True
         ),
         "foreground_supplier_intent_review_groups": foreground_reviews,
+        "paired_foreground_supplier_intent_reviews": paired_foreground_reviews,
+        "paired_foreground_and_crosswalk_reviews": [
+            {
+                "foreground_review": {
+                    "archived_identity": question[1],
+                    "links": sorted(
+                        (link["consumer_id"], link["exchange_index"])
+                        for link in review_links[question]
+                        if link["consumer_id"] in mixed_review_owners[question, gap]
+                    ),
+                },
+                "crosswalk_review": {
+                    **{field: priorities[gap][field] for field in ("identity", "rule_id", "outcome")},
+                    "dataset_ids": sorted(
+                        mixed_review_owners[question, gap].intersection(priorities[gap]["dataset_ids"])
+                    ),
+                },
+                "potentially_completed_inventory_ids": sorted(ids),
+            }
+            for (question, gap), ids in sorted(
+                systems_with_mixed_reviews.items(), key=lambda item: (-len(item[1]), item[0])
+            )
+        ],
     }
 
 
@@ -1863,9 +1994,7 @@ def reviewed_helper_provenance(resource):
         )
         if "recipe" in decision and not decision["recipe"].get("zero_burden")
     }
-    authored.update(
-        (decision["recipe_id"], decision["recipe"]) for decision in reviewed_clic_recipe_alternatives().values()
-    )
+    authored.update(reviewed_clic_helper_recipes())
     authored["clic-chilean-mined-sodium-nitrate"] = reviewed_mined_sodium_nitrate()
     provenance = {}
     for recipe_id, recipe in resource["recipes"].items():
@@ -1976,15 +2105,25 @@ def lift_scoped_exchanges(profile, snapshot, provider):
     probe["exchanges"].extend(
         {**exc, positions: index}
         for index, exc in enumerate(snapshot["exchanges"])
-        if exc["type"] in TECH_TYPES and _identity(exc) in source_catalog and not inactive_zero_demand(exc)
+        if exc["type"] == "biosphere"
+        or (exc["type"] in TECH_TYPES and _identity(exc) in source_catalog and not inactive_zero_demand(exc))
     )
-    hub = BackgroundContext(UVEK_IMPORT_SOURCE, profile.biosphere)
+    # A required release can change name at the hub, just like a purchase.
+    hub = next(
+        context for context in forward_uvek_contexts(profile, TARGET) if context.technosphere == UVEK_IMPORT_SOURCE
+    )
     run = execute_background_migration(document([probe], profile), hub, provider, SCREEN)
     lifted = run.value.data[0]["exchanges"][1:] if run.succeeded else []
     by_position = defaultdict(list)
     for exc in lifted:
-        by_position[exc.get(positions), _identity(exc)].append(exc)
-    return {**snapshot, "exchanges": lifted}, by_position
+        if exc["type"] in TECH_TYPES:
+            by_position[exc.get(positions), _identity(exc)].append(exc)
+    foreground = [
+        exc
+        for exc in snapshot["exchanges"]
+        if exc["type"] in TECH_TYPES and _identity(exc) not in source_catalog and not inactive_zero_demand(exc)
+    ]
+    return {**snapshot, "exchanges": [*lifted, *foreground]}, by_position
 
 
 def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, provider, workbook_counterparts):
@@ -2012,12 +2151,67 @@ def select_dependency_closure(dataset_ids, latest, known_missing, codes, names, 
     return {rid: row for rid, row in latest.items() if rid in selected}
 
 
+def check_activity_code(snapshot, published_code, profile, provider, targets, original):
+    """Compare a passing workbook conversion with the same inventory under its published CLIC code."""
+    if not published_code:
+        return {"status": "missing_code"}
+    if published_code == snapshot.get("code"):
+        return {"status": "same_code"}
+    alternate = document([{**snapshot, "code": published_code}], profile)
+    replay = execute_background_migration(alternate, TARGET, provider, POLICY, targets)
+    if not replay.succeeded:
+        errors = [issue for issue in replay.report.issues if issue.severity.value == "error"]
+        return {
+            "status": "blocked",
+            "error_codes": sorted({issue.code for issue in errors}),
+            "blocking_rule_ids": sorted({issue.details["rule_id"] for issue in errors if "rule_id" in issue.details}),
+        }
+
+    def approvals(run):
+        return [
+            (issue.path, issue.details.get("rule_id"), issue.message)
+            for issue in run.report.issues
+            if issue.code == "migration.uvek_supplier_quality_approved"
+        ]
+
+    # Only the owner's spelling of its code may differ. In particular, a
+    # passing fallback can still change a supplier, quantity or helper.
+    actual, *helpers = replay.value.data
+    expected, *expected_helpers = original.value.data
+    if (
+        actual.get("code") != published_code
+        or {**actual, "code": expected.get("code")} != expected
+        or helpers != expected_helpers
+        or approvals(original) != approvals(replay)
+    ):
+        return {"status": "different_result"}
+    return {"status": "equivalent"}
+
+
 def main(
-    folder, scope, verify_calls, output_path=None, vehicle_workbooks=None, premise_workbooks=None, *, dataset_ids=()
+    folder,
+    scope,
+    verify_calls,
+    output_path=None,
+    vehicle_workbooks=None,
+    premise_workbooks=None,
+    *,
+    dataset_ids=(),
+    priority_list=None,
+    check_activity_codes=False,
 ):
+    if check_activity_codes and (not verify_calls or scope == "native"):
+        raise ValueError("Activity code checks require ecoinvent dry runs.")
     migration_manifest = DATA_DIR / "migrations" / "RESOURCE_MANIFEST.json"
     manifest_digest = hashlib.sha256(migration_manifest.read_bytes()).hexdigest()
     datasets, latest, versions, known_missing, archive_sha256 = read_archive(folder)
+    cohort = None
+    if priority_list is not None:
+        if scope != "all" or dataset_ids:
+            raise ValueError("A priority list requires a full CLIC audit.")
+        with priority_list.open(encoding="utf-8") as stream:
+            cohort = {key: {} for key in read_gaps(stream)}
+        originals = latest.copy()
     if dataset_ids and scope != "all":
         raise ValueError("Explicit dataset IDs require --scope all so dependencies can use any profile.")
     if unknown := set(dataset_ids) - latest.keys():
@@ -2187,6 +2381,8 @@ def main(
         try:
             source_catalog = provider.load_technosphere(profile.technosphere).identities
         except CatalogNotFoundError:
+            if cohort is not None:
+                raise ValueError(f"Cannot reconcile priorities without the ecoinvent {version} catalog.") from None
             summaries[version] = {"datasets": count_published, "source_catalog_missing": True}
             continue
         supplier_uses = defaultdict(lambda: defaultdict(list))
@@ -2194,10 +2390,12 @@ def main(
         targets = defaultdict(set)
         workbook_bindings = defaultdict(list)
         inactive_exchanges = defaultdict(list)
+        decisions = {}
         for row in rows:
             rid = row["dataset_id"]
             snapshot = row["inventory_snapshot"]
             counts = dataset_findings[rid]
+            held_positions = {finding["exchange_index"] for finding in foreground_supplier_findings.get(rid, ())}
             for number, exchange in enumerate(snapshot["exchanges"]):
                 if exchange["type"] not in TECH_TYPES:
                     continue
@@ -2210,12 +2408,20 @@ def main(
                 )
                 if classification != "background":
                     counts[classification] += 1
+                    if cohort is not None:
+                        kind = "foreground" if classification in FOREGROUND_MATCHES else classification
+                        decisions[rid, number] = [(kind, None)]
                     if target_rid is not None:
                         foreground_edges[rid].add(target_rid)
                         if target_rid in workbook_counterparts:
                             workbook_bindings[rid].append((exchange, target_rid))
                     # Never feed archive foreground references to the supplier crosswalk.
                     targets[rid].add(tuple(str(exchange.get(key) or "") for key in FIELDS))
+                    continue
+                if number in held_positions:
+                    # The intended supplier must be established before screening the archived proxy.
+                    if cohort is not None:
+                        decisions[rid, number] = [("foreground_review", None)]
                     continue
                 identity = _identity(exchange)
                 supplier_uses[identity][rid].append(number)
@@ -2247,12 +2453,27 @@ def main(
                         )
                         for outcome, hub, rule in findings
                     ]
+                    if cohort is not None:
+                        for position in positions if number is None else (number,):
+                            decisions[rid, position] = [(kind, hub) for kind, hub, _ in reviewed]
                     for kind in {outcome for outcome, *_ in reviewed}:
                         dataset_findings[rid][kind] += count
                     for key in reviewed:
                         note = supplier_notes.setdefault(key, {"uses": Counter(), "source_versions": defaultdict(set)})
                         note["uses"][rid] += count
                         note["source_versions"][version].add(rid)
+
+        if cohort is not None:
+            collect_profile(
+                cohort,
+                originals,
+                rows,
+                profile,
+                source_catalog,
+                decisions,
+                lambda context, suppliers: lift_to_hub(context, suppliers, provider),
+                projected=None if fatal else lifted,
+            )
 
         calls = Counter()
         errors = Counter()
@@ -2303,6 +2524,10 @@ def main(
                     new_errors.add(UNREVIEWED_HELPER)
                     outcome[UNREVIEWED_HELPER] += 1
                     details["direct_findings"][UNREVIEWED_HELPER] = outcome[UNREVIEWED_HELPER]
+                if check_activity_codes and not new_errors and result.succeeded and rid in published_ids:
+                    details["activity_code_check"] = check_activity_code(
+                        snapshot, row.get("activity_code"), profile, provider, targets[rid], result
+                    )
                 errors.update(new_errors)
                 details["dry_run"] = {
                     "status": "blocked" if new_errors else "migrated",
@@ -2317,6 +2542,9 @@ def main(
                 }
                 if helpers:
                     details["dry_run"]["helper_provenance"] = helpers
+                for finding in result.report.issues:
+                    if finding.code == "migration.clic_published_quantities":
+                        details["dry_run"]["published_quantity_warning"] = finding.message
                 quantity_basis = [
                     {
                         "rule_id": finding.details["rule_id"],
@@ -2408,6 +2636,40 @@ def main(
         "datasets": {rid: row for rid, row in datasets_out.items() if rid in published_ids},
         "workbook_dependencies": workbook_out,
     }
+    if cohort is not None:
+        converted = (
+            {rid for rid, row in output["datasets"].items() if row["dependency_coverage"]["passed"]}
+            if verify_calls
+            else None
+        )
+        output["priority_cohort"] = summarize_cohort(cohort, converted=converted)
+
+        @cache
+        def historical_catalog(technosphere):
+            return provider.load_technosphere(technosphere).identities
+
+        def historical_supplier(profile, row, index, exchange):
+            catalog = historical_catalog(profile.technosphere)
+            if _identity(exchange) not in catalog:
+                return False
+            kind, _ = classify_exchange(row, index, exchange, known_missing, codes, names, catalog, latest)
+            return kind == "background"
+
+        output["priority_cohort"]["publication_history"] = trace_publication_history(
+            cohort,
+            originals,
+            versions,
+            source_context,
+            historical_supplier,
+            lambda context, suppliers: lift_to_hub(context, suppliers, provider),
+            converted=converted,
+        )
+    if check_activity_codes:
+        counts = Counter(
+            row["activity_code_check"]["status"] for row in output["datasets"].values() if "activity_code_check" in row
+        )
+        output["activity_code_checks"] = dict(sorted(counts.items()))
+        print("Published activity code checks", output["activity_code_checks"], flush=True)
     if dataset_ids:
         output["requested_dataset_ids"] = sorted(set(dataset_ids))
     out = output_path or folder / f'clic-uvek-2025-{scope}{"" if verify_calls else "-screen"}.json'
@@ -2432,7 +2694,13 @@ if __name__ == "__main__":
         help="Audit this published CLIC record and its dependencies. Repeat to select several records.",
     )
     parser.add_argument("--dry-runs", action="store_true")
+    parser.add_argument(
+        "--check-activity-codes",
+        action="store_true",
+        help="Compare successful ecoinvent dry runs under the workbook and published CLIC codes.",
+    )
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--priority-list", type=Path, help="Recheck a versioned supplier TSV against the full archive.")
     parser.add_argument(
         "--vehicle-workbooks", type=Path, help="Verify evidence against the original vehicle workbooks."
     )
@@ -2442,6 +2710,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.dataset_ids and args.scope != "all":
         parser.error("--dataset-id requires --scope all")
+    if args.check_activity_codes and (not args.dry_runs or args.scope == "native"):
+        parser.error("--check-activity-codes requires --dry-runs with --scope all or 3.12")
     main(
         args.folder,
         args.scope,
@@ -2450,4 +2720,6 @@ if __name__ == "__main__":
         args.vehicle_workbooks,
         args.premise_workbooks,
         dataset_ids=args.dataset_ids,
+        priority_list=args.priority_list,
+        check_activity_codes=args.check_activity_codes,
     )

@@ -11,11 +11,12 @@ from brightpath import DATA_DIR
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.background.uvek_import import identity as foreground_identity
-from brightpath.background.validation import _technosphere_identity
+from brightpath.background.validation import _biosphere_identity, _technosphere_identity
 from brightpath.core.reports import Issue, Severity, StageKind, StageReport
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.engine import _canonical_unit
 from brightpath.migrations.resources import _load_resource_manifest, _verify_manifest_entry
+from brightpath.migrations.schema import IDENTITY_FIELDS
 
 REVIEW_FILE = "ecoinvent-3.12-to-uvek-2025-quality.json"
 STAGE = StageKind.BACKGROUND_MIGRATION
@@ -121,6 +122,7 @@ def load_uvek_quality_review():
             or ("foreground_quantity_basis" in decision and not _valid_foreground_quantity_basis(decision))
         ):
             raise MigrationError(f"Invalid UVEK supplier quality decision {review_id}.")
+    _check_credit_pairs(payload["decisions"])
     return payload
 
 
@@ -176,10 +178,7 @@ def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
             continue
         if alternative.get("recorded_waste_demand") and not _is_recorded_positive_waste(exchange):
             continue
-        match = alternative.get("exchange_match")
-        if match is None:
-            return alternative
-        if _matches_unique_exchange(exchange, match, exchanges):
+        if _matches_alternative_inputs(alternative, exchange, exchanges):
             return alternative
     return None
 
@@ -223,16 +222,26 @@ def _workbook_amount(amount):
     return float(format(amount, ".16g"))
 
 
+def _reviewed_amounts(match):
+    """Return only exact amounts reachable by writing the reviewed rows to Excel."""
+    amount = match["amount"]
+    amounts = {amount, _workbook_amount(amount)}
+    if "source_split" in match:
+        # A workbook may be written before the version migration, after the
+        # split, or both. Rounding and multiplication need not commute.
+        split = match["source_split"]
+        migrated = _workbook_amount(split["amount"]) * split["allocation"]
+        amounts.update((migrated, _workbook_amount(migrated)))
+    return amounts
+
+
 def _matches_exchange(exchange, match):
     amount = exchange.get("amount")
-    reviewed_amount = match["amount"]
     return (
-        exchange.get("type") == "technosphere"
+        exchange.get("type") == match.get("type", "technosphere")
         and type(amount) in (int, float)
-        # The Brightway Excel writer serializes numeric cells with 16 significant digits.
-        # Match that one alternate representation, not a range of nearby quantities.
-        and (amount == reviewed_amount or amount == _workbook_amount(reviewed_amount))
-        and exchange.get("comment") == match["comment"]
+        and amount in _reviewed_amounts(match)
+        and exchange.get("comment") == match.get("comment")
     )
 
 
@@ -251,7 +260,8 @@ def _valid_native_alternative(decision):
     alternatives = reviewed_native_alternatives(decision)
     if decision["disposition"] != "keep" or not isinstance(alternatives, (list, tuple)) or not alternatives:
         return False
-    if not all(_valid_native_alternative_entry(alternative) for alternative in alternatives):
+    dependencies = decision.get("dependency_witnesses", ())
+    if not all(_valid_native_alternative_entry(alternative, dependencies) for alternative in alternatives):
         return False
     match_kinds = {"exchange_match" in entry for entry in alternatives}
     return _alternative_scopes_are_disjoint(alternatives, decision.get("foregrounds", ())) and (
@@ -265,20 +275,20 @@ def _alternative_scopes_are_disjoint(alternatives, whole_foregrounds=()):
         scopes[owner["code"], tuple(owner["identity"])].append(None)
     for entry in alternatives:
         match = entry.get("exchange_match")
-        key = (match["comment"], _workbook_amount(match["amount"])) if match is not None else None
+        keys = {(match["comment"], value) for value in _reviewed_amounts(match)} if match is not None else {None}
         for owner in entry["foregrounds"]:
             code, identity = owner["code"], tuple(owner["identity"])
-            scopes[code, identity].append(key)
+            scopes[code, identity].extend(keys)
             for alias, source in entry.get("runtime_foreground_codes", {}).items():
                 if source == code:
-                    scopes[alias, identity].append(key)
+                    scopes[alias, identity].extend(keys)
     return all(len(keys) == len(set(keys)) and (None not in keys or len(keys) == 1) for keys in scopes.values())
 
 
-def _valid_native_alternative_entry(alternative):
+def _valid_native_alternative_entry(alternative, dependencies=()):
     required = {"target_witness", "foregrounds", "reason", "evidence"}
     bases = {"conversion_factor", "mass_basis", "recorded_energy_unit", "recorded_waste_demand"}
-    optional = bases | {"exchange_match", "runtime_foreground_codes"}
+    optional = bases | {"exchange_match", "runtime_foreground_codes", "required_inputs"}
     if not (
         isinstance(alternative, dict)
         and required <= alternative.keys() <= required | optional
@@ -290,7 +300,7 @@ def _valid_native_alternative_entry(alternative):
         and alternative["evidence"]
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
         and isinstance(alternative["target_witness"], dict)
-        and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
+        and _valid_alternative_inputs(alternative, dependencies)
         and len(bases & alternative.keys()) <= 1
         and ("mass_basis" not in alternative or _valid_mass_basis(alternative["mass_basis"]))
         and (
@@ -313,14 +323,27 @@ def _valid_native_alternative_entry(alternative):
     )
 
 
+def _valid_source_split(split, amount):
+    return (
+        isinstance(split, dict)
+        and split.keys() == {"amount", "allocation"}
+        and type(split["amount"]) in (int, float)
+        and isfinite(split["amount"])
+        and type(split["allocation"]) is float
+        and 0 < split["allocation"] < 1
+        and split["amount"] * split["allocation"] == amount
+    )
+
+
 def _valid_exchange_match(match):
     return (
         isinstance(match, dict)
-        and match.keys() == {"comment", "amount"}
+        and match.keys() in ({"comment", "amount"}, {"comment", "amount", "source_split"})
         and (match["comment"] is None or (isinstance(match["comment"], str) and bool(match["comment"].strip())))
         and type(match["amount"]) in (int, float)
         and isfinite(match["amount"])
         and match["amount"] != 0
+        and ("source_split" not in match or _valid_source_split(match["source_split"], match["amount"]))
     )
 
 
@@ -338,7 +361,7 @@ def _valid_mass_basis(basis):
     )
 
 
-def native_alternative_factor(alternative, rule, source_reference):
+def native_alternative_factor(alternative, rule, source_reference, *, dependencies=()):
     """Return the factor after checking its unit basis and reference sign."""
     source_unit = _identity(rule["source"])[3]
     target_unit = alternative["target_witness"]["identity"][3]
@@ -348,7 +371,7 @@ def native_alternative_factor(alternative, rule, source_reference):
             source_unit == target_unit
             and source_unit in {"kilogram", "cubic meter"}
             and factor == source_reference == -1
-            and _valid_native_alternative_entry(alternative)
+            and _valid_native_alternative_entry(alternative, dependencies)
         ):
             return 1
         return None
@@ -356,7 +379,7 @@ def native_alternative_factor(alternative, rule, source_reference):
         if (
             source_unit == target_unit == "megajoule"
             and factor == source_reference == 1
-            and _valid_native_alternative_entry(alternative)
+            and _valid_native_alternative_entry(alternative, dependencies)
         ):
             return 3.6
         return None
@@ -365,7 +388,7 @@ def native_alternative_factor(alternative, rule, source_reference):
         if (
             source_unit != "kilogram"
             or target_unit != "kilogram"
-            or source_reference != 1
+            or source_reference not in (-1, 1)
             or "conversion_factor" in alternative
             or not _valid_mass_basis(basis)
         ):
@@ -373,6 +396,10 @@ def native_alternative_factor(alternative, rule, source_reference):
         ratio = basis["source_mass_fraction"] / basis["target_mass_fraction"]
         if not (0 < ratio and isfinite(ratio)):
             return None
+        if source_reference == -1:
+            # Convert the solids in a specific waste demand and flip its sign once.
+            match = alternative.get("exchange_match")
+            return -ratio if factor == -1 and _valid_exchange_match(match) and match["amount"] < 0 else None
         if factor == 1 or (
             factor == ratio and _identity(rule["target"]) == tuple(alternative["target_witness"]["identity"])
         ):
@@ -393,6 +420,182 @@ def reviewed_recipe_alternatives(decision):
     return (alternatives,) if isinstance(alternatives, dict) else alternatives
 
 
+def _fixed_demand(exchange):
+    return (
+        exchange is not None
+        and not exchange.get("formula")
+        and exchange.get("uncertainty type", 0) in (0, 1)
+        and not ({"loc", "minimum", "maximum", "scale", "shape"} & exchange.keys())
+    )
+
+
+def _required_identity(row):
+    return _biosphere_identity(row) if row.get("type") == "biosphere" else _identity(row)
+
+
+def _paired_credit(alternative):
+    return next((row for row in alternative.get("required_inputs", ()) if "credit_rule_id" in row), None)
+
+
+def _check_credit_pairs(decisions):
+    """Require reciprocal approvals for negative demands on positive-reference products."""
+
+    def entries(decision):
+        return (*reviewed_native_alternatives(decision), *reviewed_recipe_alternatives(decision))
+
+    def companions(entry):
+        return [row for row in entry.get("required_inputs", ()) if "credit_rule_id" not in row]
+
+    for rule_id, decision in decisions.items():
+        for entry in entries(decision):
+            if (credit := _paired_credit(entry)) is None:
+                continue
+            other_id = credit["credit_rule_id"]
+            other = decisions.get(other_id, {})
+            source = other.get("witnesses", {}).get("source", {})
+            if (
+                rule_id == other_id
+                or decision.get("confidence") not in {"medium", "high"}
+                or source.get("reference_outputs") != [[1, True]]
+                or source.get("identity") != list(_identity(credit))
+                or {**source, "role": "source"} not in decision.get("dependency_witnesses", ())
+                or not any(
+                    (peer := _paired_credit(candidate)) is not None
+                    and peer["credit_rule_id"] == rule_id
+                    and candidate.get("exchange_match") == {k: credit[k] for k in ("amount", "comment")}
+                    and candidate["foregrounds"] == entry["foregrounds"]
+                    and candidate.get("runtime_foreground_codes") == entry.get("runtime_foreground_codes")
+                    and companions(candidate) == companions(entry)
+                    for candidate in entries(other)
+                )
+            ):
+                raise MigrationError(f"Unmatched UVEK market credit in supplier decision {rule_id}.")
+
+
+def _valid_required_inputs(inputs, dependencies=()):
+    """Check the fixed exchanges that a scoped substitution relies on."""
+    if not isinstance(inputs, list) or not inputs:
+        return False
+    for row in inputs:
+        if not isinstance(row, dict) or row.get("type") not in ("technosphere", "biosphere"):
+            return False
+        fields = IDENTITY_FIELDS
+        if row["type"] == "biosphere":
+            fields = ("name", "unit", "categories")
+            categories = row.get("categories")
+            if not isinstance(categories, list) or not categories:
+                return False
+            labels = (row.get("name"), row.get("unit"), *categories)
+        else:
+            labels = (row.get(key) for key in fields)
+        credit = "credit_rule_id" in row
+        if credit:
+            fields = (*fields, "credit_rule_id")
+        if "source_split" in row:
+            if row["type"] != "technosphere" or credit:
+                return False
+            fields = (*fields, "source_split")
+        if (
+            row.keys() != {*fields, "type", "amount", "comment"}
+            or not all(isinstance(value, str) and value.strip() for value in labels)
+            or not _valid_exchange_match({k: row[k] for k in ("amount", "comment", "source_split") if k in row})
+        ):
+            return False
+        if credit:
+            # An avoided purchase is negative, but the supplier produces a positive reference.
+            if (
+                row["type"] != "technosphere"
+                or row["amount"] >= 0
+                or not isinstance(row["credit_rule_id"], str)
+                or not row["credit_rule_id"].strip()
+                or not row["name"].startswith("market for ")
+                or not any(
+                    witness.get("role") == "source"
+                    and witness.get("identity") == list(_identity(row))
+                    and witness.get("reference_outputs") == [[1, True]]
+                    for witness in dependencies
+                )
+            ):
+                return False
+        elif row["amount"] < 0:
+            # A waste market needs evidence of a negative source reference.
+            if row["type"] != "technosphere" or not (
+                row["name"].startswith("treatment of ")
+                or any(
+                    witness.get("role") == "source"
+                    and witness.get("identity") == list(_identity(row))
+                    and witness.get("reference_outputs") == [[-1, True]]
+                    for witness in dependencies
+                )
+            ):
+                return False
+    # Two separately recorded releases can share an identity. Keep the
+    # amount and the comment in the key so a duplicate cannot count twice.
+    keys = [(_required_identity(row), value, row["comment"]) for row in inputs for value in _reviewed_amounts(row)]
+    return len(keys) == len(set(keys))
+
+
+def _valid_alternative_inputs(alternative, dependencies=()):
+    if "exchange_match" not in alternative:
+        return "required_inputs" not in alternative
+    if not _valid_exchange_match(alternative["exchange_match"]):
+        return False
+    if "required_inputs" not in alternative:
+        return True
+    inputs = alternative["required_inputs"]
+    if not _valid_required_inputs(inputs, dependencies):
+        return False
+    if _paired_credit(alternative) is None:
+        return True
+    return (
+        alternative["exchange_match"]["amount"] < 0
+        and len(alternative["foregrounds"]) == 1
+        and sum("credit_rule_id" in row for row in inputs) == 1
+        and not {"reported_waste_mass", "corrected_amount", "recorded_waste_demand"} & alternative.keys()
+    )
+
+
+def _matches_alternative_inputs(alternative, exchange, exchanges):
+    whole_balance = "reported_waste_mass" in alternative or _paired_credit(alternative) is not None
+    if whole_balance or "reported_supply" in alternative:
+        # Published quantities are per unit of product. Audit snapshots can omit production.
+        outputs = [e for e in exchanges if e.get("type") == "production"]
+        if len(outputs) > 1 or any(e.get("amount") != 1 or not _fixed_demand(e) for e in outputs):
+            return False
+        if whole_balance and len(exchanges) - len(outputs) != 1 + len(alternative.get("required_inputs", ())):
+            return False
+    if "exchange_match" not in alternative:
+        return "required_inputs" not in alternative
+    return _matches_unique_exchange(exchange, alternative["exchange_match"], exchanges) and (
+        "required_inputs" not in alternative
+        or _has_required_inputs(exchange, alternative["required_inputs"], exchanges)
+    )
+
+
+def _has_required_inputs(exchange, inputs, exchanges):
+    # A second use of the same supplier or flow is allowed only when
+    # every occurrence is explicitly accounted for in the review.
+    if not _fixed_demand(exchange):
+        return False
+    expected = defaultdict(list)
+    # Only the review can assert a split. Unrecognized user fields must never extend its scope.
+    expected[exchange["type"], _required_identity(exchange)].append(
+        {key: exchange.get(key) for key in ("type", "amount", "comment")}
+    )
+    for row in inputs:
+        expected[row["type"], _required_identity(row)].append(row)
+    for (kind, identity), rows in expected.items():
+        matches = [exc for exc in exchanges if exc.get("type") == kind and _required_identity(exc) == identity]
+        if len(matches) != len(rows) or not all(_fixed_demand(exc) for exc in matches):
+            return False
+        # A single exchange cannot fulfil both the purchase and a requirement.
+        if any(sum(_matches_exchange(exc, row) for row in rows) != 1 for exc in matches):
+            return False
+        if any(sum(_matches_exchange(exc, row) for exc in matches) != 1 for row in rows):
+            return False
+    return True
+
+
 def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()):
     """Return the reviewed recipe for this foreground, if any."""
     return next(
@@ -400,15 +603,8 @@ def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
             item
             for item in reviewed_recipe_alternatives(decision)
             if _alternative_owns(item, owner)
-            and ("exchange_match" not in item or _matches_unique_exchange(exchange, item["exchange_match"], exchanges))
-            and (
-                "corrected_amount" not in item
-                or (
-                    not exchange.get("formula")
-                    and exchange.get("uncertainty type", 0) in (0, 1)
-                    and not ({"loc", "minimum", "maximum", "scale", "shape"} & exchange.keys())
-                )
-            )
+            and _matches_alternative_inputs(item, exchange, exchanges)
+            and ("corrected_amount" not in item or _fixed_demand(exchange))
         ),
         None,
     )
@@ -416,36 +612,65 @@ def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
 
 def _valid_recipe_alternative(decision):
     alternatives = reviewed_recipe_alternatives(decision)
+    dependencies = decision.get("dependency_witnesses", ())
     if not (
         decision["disposition"] == "keep"
         and "foreground_quantity_basis" not in decision
         and ("foregrounds" not in decision or _valid_foreground_scope(decision["foregrounds"]))
         and isinstance(alternatives, (list, tuple))
         and alternatives
-        and all(_valid_recipe_alternative_entry(item) for item in alternatives)
+        and all(_valid_recipe_alternative_entry(item, dependencies) for item in alternatives)
     ):
         return False
     scoped = (*alternatives, *reviewed_native_alternatives(decision))
     match_kinds = {"exchange_match" in item for item in scoped}
     return _alternative_scopes_are_disjoint(scoped, decision.get("foregrounds", ())) and (
-        bool(decision.get("foregrounds")) or len(match_kinds) == 1
+        bool(decision.get("foregrounds")) or decision.get("alternatives_only") is True or len(match_kinds) == 1
     )
 
 
-def _valid_recipe_alternative_entry(alternative):
+def _valid_reported_supply(alternative):
+    """Check a count or length reported in place of a mass proxy for an exact purchase."""
+    supply = alternative.get("reported_supply")
     return (
-        isinstance(alternative, dict)
-        and alternative.keys() - {"exchange_match", "runtime_foreground_codes", "corrected_amount"}
+        isinstance(supply, dict)
+        and supply.keys() == {"amount", "unit"}
+        and supply["unit"] in ("meter", "unit")
+        and type(supply["amount"]) in (int, float)
+        and 0 < supply["amount"] < float("inf")
+        and len(alternative.get("foregrounds", ())) == 1
+        and alternative.get("runtime_foreground_codes")
+        and alternative.get("required_inputs")
+        and any(row["type"] == "technosphere" and row["amount"] > 0 for row in alternative["required_inputs"])
+        and _valid_exchange_match(alternative.get("exchange_match"))
+        and alternative["exchange_match"]["amount"] > 0
+        and bool(alternative["exchange_match"]["comment"])
+        and not {"corrected_amount", "reported_waste_mass"} & alternative.keys()
+    )
+
+
+def _valid_recipe_alternative_entry(alternative, dependencies=()):
+    if not isinstance(alternative, dict):
+        return False
+    corrections = {"corrected_amount", "reported_waste_mass"} & alternative.keys()
+    optional = {"exchange_match", "runtime_foreground_codes", "required_inputs", "reported_supply"}
+    return (
+        len(corrections) <= 1
+        and alternative.keys() - optional - corrections
         == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
-        and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
+        and _valid_foreground_scope(alternative["foregrounds"])
+        and _valid_alternative_inputs(alternative, dependencies)
+        and ("reported_supply" not in alternative or _valid_reported_supply(alternative))
         and (
-            "corrected_amount" not in alternative
-            or (
-                "exchange_match" in alternative
-                and alternative["exchange_match"]["amount"] < 0
-                and type(alternative["corrected_amount"]) in (int, float)
-                and 0 < alternative["corrected_amount"] < float("inf")
-            )
+            "reported_waste_mass" not in alternative
+            or ("required_inputs" in alternative and len(alternative["foregrounds"]) == 1)
+        )
+        and all(
+            "exchange_match" in alternative
+            and alternative["exchange_match"]["amount"] < 0
+            and type(alternative[field]) in (int, float)
+            and 0 < alternative[field] < float("inf")
+            for field in corrections
         )
         and all(isinstance(alternative[key], str) and alternative[key].strip() for key in ("recipe_id", "reason"))
         and isinstance(alternative["fingerprint"], str)
@@ -454,9 +679,36 @@ def _valid_recipe_alternative_entry(alternative):
         and isinstance(alternative["evidence"], list)
         and bool(alternative["evidence"])
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
-        and _valid_foreground_scope(alternative["foregrounds"])
         and _valid_runtime_foreground_codes(alternative)
     )
+
+
+def _selected_recipe_rule(rule, decision, alternative):
+    """Use the same signed rule for approval and execution of a scoped recipe."""
+    target = {"recipe_ref": alternative["recipe_id"]}
+    # Match the canonical integer signs in the approval fingerprints.
+    factor = int(decision["witnesses"]["source"]["reference_outputs"][0][0])
+    if rule.get("reference_flow_sign_review", {}).get("scoped_recovered_input") == target:
+        factor = 1
+    selected = {**rule, "target": target}
+    if rule.get("conversion_factor") != factor:
+        selected["conversion_factor"] = factor
+    if "corrected_amount" in alternative:
+        selected["corrected_amount"] = alternative["corrected_amount"]
+    if "reported_waste_mass" in alternative or "reported_supply" in alternative:
+        # Bind the reported quantity, owner and source row. A generic unit
+        # conversion would extend this correction to unrelated purchases.
+        if "reported_supply" in alternative:
+            selected["corrected_amount"] = alternative["reported_supply"]["amount"]
+            selected["reported_unit"] = alternative["reported_supply"]["unit"]
+        else:
+            selected["corrected_amount"] = alternative["reported_waste_mass"]
+        selected["reviewed_exchange"] = alternative["exchange_match"]
+        selected["reviewed_foregrounds"] = alternative["foregrounds"]
+        selected["reviewed_codes"] = alternative.get("runtime_foreground_codes", {})
+    if "required_inputs" in alternative:
+        selected["required_inputs"] = alternative["required_inputs"]
+    return selected
 
 
 def _check_recipe_alternative(resource, operation, rule, source, target, decision, alternative):
@@ -470,6 +722,16 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     factor = rule.get("conversion_factor")
     sign_review = rule.get("reference_flow_sign_review", {})
     quantity_correction = sign_review.get("scoped_quantity_correction", False)
+    returned_input = sign_review.get("scoped_recovered_input") == approved_target
+    if returned_input and not (
+        source_reference == -1
+        and decision.get("alternatives_only")
+        and decision["confidence"] in {"medium", "high"}
+        and recipe
+        and recipe.get("zero_burden")
+        and alternative.get("exchange_match", {}).get("amount", 0) > 0
+    ):
+        return False
     if quantity_correction != ("corrected_amount" in alternative) or (
         quantity_correction
         and not (
@@ -479,10 +741,49 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
         )
     ):
         return False
-    # A scoped recipe measured in source units supplies its own unit conversion through its inputs.
-    unit_change = "recipe_ref" not in rule["target"] and _identity(rule["target"])[3] != _identity(rule["source"])[3]
-    exact_native_unit_change = (
-        unit_change
+    # A recipe in source units replaces the native unit or concentration conversion.
+    native = "recipe_ref" not in rule["target"]
+    source_unit = _identity(rule["source"])[3]
+    target_unit = _identity(rule["target"])[3] if native else None
+    reported_supply = "reported_supply" in alternative
+    if reported_supply and not (
+        native
+        and source_reference == factor == 1
+        and sign_review.get("source_sign") == sign_review.get("target_sign") == 1
+        and source_unit == target_unit == "kilogram"
+        and decision.get("foregrounds")
+        and decision["confidence"] in {"medium", "high"}
+        and _valid_reported_supply(alternative)
+        and recipe
+        and not recipe.get("zero_burden")
+        and _canonical_unit(recipe["unit"]) == alternative["reported_supply"]["unit"]
+    ):
+        return False
+    reported_mass = "reported_waste_mass" in alternative
+    if reported_mass and not (
+        native
+        and source_reference == factor == -1
+        and sign_review.get("target_sign") == 1
+        and source_unit == target_unit == "megajoule"
+        and decision.get("preserve_base_for_other_foregrounds") is True
+        and decision["confidence"] in {"medium", "high"}
+        and not quantity_correction
+        and alternative.get("required_inputs")
+        and recipe
+        and not recipe.get("zero_burden")
+        and _canonical_unit(recipe["unit"]) == "kilogram"
+    ):
+        return False
+    basis = decision.get("mass_basis")
+    mass_change = (
+        source_unit == target_unit == "kilogram"
+        and source_reference == 1
+        and _valid_mass_basis(basis)
+        and factor == basis["source_mass_fraction"] / basis["target_mass_fraction"]
+    )
+    exact_native_conversion = (
+        native
+        and (source_unit != target_unit or mass_change)
         and "exchange_match" in alternative
         and source_reference is not None
         and factor is not None
@@ -490,7 +791,7 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     )
     if (
         source_reference is None
-        or (factor != source_reference and not exact_native_unit_change)
+        or (factor != source_reference and not exact_native_conversion)
         or sign_review.get("status") != "verified"
         or recipe is None
         # Empty recipes require both a signed handoff and an exact exchange.
@@ -499,7 +800,8 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
             and not (
                 "exchange_match" in alternative
                 and (
-                    (rule["target"] == approved_target and decision.get("alternatives_only"))
+                    returned_input
+                    or (rule["target"] == approved_target and decision.get("alternatives_only"))
                     or (
                         sign_review.get("scoped_waste_handoff") == approved_target
                         and decision["confidence"] in {"medium", "high"}
@@ -508,14 +810,13 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
                 )
             )
         )
-        or (not quantity_correction and _canonical_unit(recipe["unit"]) != _identity(rule["source"])[3])
+        or (
+            not (quantity_correction or reported_mass or reported_supply)
+            and _canonical_unit(recipe["unit"]) != source_unit
+        )
     ):
         return False
-    alternate_rule = {**rule, "target": approved_target}
-    if factor != source_reference:
-        alternate_rule["conversion_factor"] = source_reference
-    if quantity_correction:
-        alternate_rule["corrected_amount"] = alternative["corrected_amount"]
+    alternate_rule = _selected_recipe_rule(rule, decision, alternative)
     return alternative["fingerprint"] == compatibility_rule_fingerprint(
         resource, operation, alternate_rule, source, target
     )
@@ -638,10 +939,19 @@ def supplier_review(
         if alternative:
             outputs = witnesses["source"].get("reference_outputs")
             source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
-            if operation != "replace" or native_alternative_factor(alternative, rule, source_reference) is None:
+            if (
+                operation != "replace"
+                or native_alternative_factor(
+                    alternative, rule, source_reference, dependencies=decision.get("dependency_witnesses", ())
+                )
+                is None
+            ):
                 return "stale", rule_id, "The native alternative requires a verified unit basis and reference sign."
             return "keep", rule_id, alternative["reason"]
         if recipe_alternative := recipe_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
+            recovered = sign_review.get("scoped_recovered_input")
+            if recovered == {"recipe_ref": recipe_alternative["recipe_id"]} and not _fixed_demand(exchange):
+                return OUTSIDE_FOREGROUND_SCOPE, rule_id, "The recovered input requires the reviewed fixed demand."
             if not _check_recipe_alternative(resource, operation, rule, source, target, decision, recipe_alternative):
                 return "stale", rule_id, "The foreground recipe or its reference evidence changed since review."
             return "keep", rule_id, recipe_alternative["reason"]
@@ -707,16 +1017,24 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                 )
                 if outcome[0] == "keep" and alternate:
                     source_reference = decision["witnesses"]["source"]["reference_outputs"][0][0]
+                    basis = {
+                        key: alternate[key]
+                        for key in ("mass_basis", "recorded_energy_unit", "recorded_waste_demand")
+                        if key in alternate
+                    }
+                    if credit := _paired_credit(alternate):
+                        basis["paired_credit_rule_id"] = credit["credit_rule_id"]
                     native_alternatives[dataset_index, exchange_index] = (
                         tuple(alternate["target_witness"]["identity"]),
                         outcome[1],
                         alternate["reason"],
-                        native_alternative_factor(alternate, candidates[0][1], source_reference),
-                        {
-                            key: alternate[key]
-                            for key in ("mass_basis", "recorded_energy_unit", "recorded_waste_demand")
-                            if key in alternate
-                        },
+                        native_alternative_factor(
+                            alternate,
+                            candidates[0][1],
+                            source_reference,
+                            dependencies=decision.get("dependency_witnesses", ()),
+                        ),
+                        basis,
                     )
                 elif outcome[0] in ("keep", PROVISIONAL):
                     rule = candidates[0][1]
@@ -726,14 +1044,8 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                         selected.pop("technosphere_information_loss", None)
                         evidence = provisional_recipe["evidence"]
                     elif recipe_alternate:
-                        selected = {
-                            **rule,
-                            "target": {"recipe_ref": recipe_alternate["recipe_id"]},
-                            "conversion_factor": decision["witnesses"]["source"]["reference_outputs"][0][0],
-                        }
+                        selected = _selected_recipe_rule(rule, decision, recipe_alternate)
                         selected.pop("technosphere_information_loss", None)
-                        if "corrected_amount" in recipe_alternate:
-                            selected["corrected_amount"] = recipe_alternate["corrected_amount"]
                         evidence = recipe_alternate["evidence"]
                     elif "recipe_ref" in rule.get("target", {}):
                         selected = rule
